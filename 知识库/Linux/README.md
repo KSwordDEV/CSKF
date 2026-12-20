@@ -11,6 +11,7 @@
 - [安全基线/](安全基线/README.md)
 - [审计日志/](审计日志/README.md)
 - [文件权限/](文件权限/README.md)
+- [权限边界/](权限边界/README.md)
 - [资源与cgroup/](资源与cgroup/README.md)
 - [进程状态/](进程状态/README.md)
 - [进程能力/](进程能力/README.md)
