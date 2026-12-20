@@ -1,0 +1,37 @@
+# figure
+
+<!-- kb-navigation:start -->
+
+- [binary-code-translation.png](binary-code-translation.png)
+- [computer.png](computer.png)
+- [cpu-virtualization.png](cpu-virtualization.png)
+- [dma_addr_trans.png](dma_addr_trans.png)
+- [dma_intr_remap.png](dma_intr_remap.png)
+- [ept.png](ept.png)
+- [intel-vt-x-mode.png](intel-vt-x-mode.png)
+- [intel_ring.png](intel_ring.png)
+- [intel_sensitive_non-priv_insn.png](intel_sensitive_non-priv_insn.png)
+- [interaction-of-vmm-and-guest.png](interaction-of-vmm-and-guest.png)
+- [iommu.png](iommu.png)
+- [layer.png](layer.png)
+- [overview.png](overview.png)
+- [pci-passthrough.png](pci-passthrough.png)
+- [qemu-kvm.png](qemu-kvm.png)
+- [qemu-translate-example.png](qemu-translate-example.png)
+- [scan-and-patch.png](scan-and-patch.png)
+- [shadow_pt.png](shadow_pt.png)
+- [trap-emulate.png](trap-emulate.png)
+- [type-i-vmm.png](type-i-vmm.png)
+- [type-ii-vmm.png](type-ii-vmm.png)
+- [usr-emu-dev.png](usr-emu-dev.png)
+- [virt-hardware-layer.png](virt-hardware-layer.png)
+- [virtio.png](virtio.png)
+- [virtqueue.png](virtqueue.png)
+- [vm-entry-and-exit.png](vm-entry-and-exit.png)
+- [vmcs-area.png](vmcs-area.png)
+- [vmcs-field.png](vmcs-field.png)
+- [vmm-base-vdev.png](vmm-base-vdev.png)
+- [vring.png](vring.png)
+- [vring_example.png](vring_example.png)
+
+<!-- kb-navigation:end -->

@@ -1,0 +1,10 @@
+# AI应用
+
+<!-- kb-navigation:start -->
+
+- [MCP工具与资源/](MCP工具与资源/README.md)
+- [RAG检索与隔离/](RAG检索与隔离/README.md)
+- [基础与实践/](基础与实践/README.md)
+- [审计日志/](审计日志/README.md)
+
+<!-- kb-navigation:end -->

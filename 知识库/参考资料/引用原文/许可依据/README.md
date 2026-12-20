@@ -1,0 +1,36 @@
+# 许可依据
+
+<!-- kb-navigation:start -->
+
+- [ASP.NET文档许可/](ASP.NET文档许可/README.md)
+- [AspNet接口文档许可/](AspNet接口文档许可/README.md)
+- [Azure文档许可/](Azure文档许可/README.md)
+- [Django项目许可/](Django项目许可/README.md)
+- [Electron文档许可/](Electron文档许可/README.md)
+- [Express站点许可/](Express站点许可/README.md)
+- [FastAPI项目许可/](FastAPI项目许可/README.md)
+- [Flask项目许可/](Flask项目许可/README.md)
+- [GitHub文档许可/](GitHub文档许可/README.md)
+- [Google开发者站点政策/](Google开发者站点政策/README.md)
+- [Kubernetes站点许可/](Kubernetes站点许可/README.md)
+- [LLVM项目许可/](LLVM项目许可/README.md)
+- [Laravel文档许可/](Laravel文档许可/README.md)
+- [MCP旧版许可/](MCP旧版许可/README.md)
+- [OWASP接口项目许可/](OWASP接口项目许可/README.md)
+- [OWASP项目许可/](OWASP项目许可/README.md)
+- [PostgreSQL文档许可/](PostgreSQL文档许可/README.md)
+- [PowerShell文档许可/](PowerShell文档许可/README.md)
+- [Python文档许可/](Python文档许可/README.md)
+- [SPDX规范许可/](SPDX规范许可/README.md)
+- [SQLite版权声明/](SQLite版权声明/README.md)
+- [Sigma规范许可/](Sigma规范许可/README.md)
+- [Spring文档许可/](Spring文档许可/README.md)
+- [Sysinternals文档许可/](Sysinternals文档许可/README.md)
+- [Velociraptor文档许可/](Velociraptor文档许可/README.md)
+- [Windows桌面文档许可/](Windows桌面文档许可/README.md)
+- [YARA项目许可/](YARA项目许可/README.md)
+- [jq文档许可/](jq文档许可/README.md)
+- [systemd文档许可/](systemd文档许可/README.md)
+- [检出动作许可/](检出动作许可/README.md)
+
+<!-- kb-navigation:end -->
