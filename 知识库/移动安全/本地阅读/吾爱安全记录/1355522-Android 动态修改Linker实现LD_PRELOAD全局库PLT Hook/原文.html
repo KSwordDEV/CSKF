@@ -1,0 +1,3274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="gbk" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="renderer" content="webkit" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>Android 动态修改Linker实现LD_PRELOAD全局库PLT Hook - 吾爱破解 - 52pojie.cn </title>
+<link href="https://www.52pojie.cn/thread-1355522-1-1.html" rel="canonical" />
+<link rel="preconnect" href="https://static.52pojie.cn" crossorigin>
+<link rel="preconnect" href="https://avatar.52pojie.cn">
+<link rel="preconnect" href="https://attach.52pojie.cn">
+<meta name="keywords" content="Android 动态修改Linker实现LD_PRELOAD全局库PLT Hook" />
+<meta name="description" content="[md]## 前言我们知道linux系统中存在 `LD_PRELOAD` 环境变量更改库的链接顺序，影响库的导入函数重定位，而Android使用linux是内核也包含 `LD_PRELOAD`环境变量，具体 ... " />
+<meta name="generator" content="Discuz!" />
+<meta name="MSSmartTagsPreventParsing" content="True" />
+<meta http-equiv="MSThemeCompatible" content="Yes" />
+<base href="https://www.52pojie.cn/" />
+<link rel="mask-icon" href="/favicon.svg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" size="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" size="167x167" href="apple-touch-icon-167x167.png">
+<link rel="apple-touch-icon" size="152x152" href="apple-touch-icon-152x152.png"><link rel="stylesheet" type="text/css" href="https://static.52pojie.cn/cache/style_1_common.css?ynO" /><link rel="stylesheet" type="text/css" href="https://static.52pojie.cn/cache/style_1_forum_viewthread.css?ynO" /><link rel="stylesheet" id="css_extstyle" type="text/css" href="./template/default/style/t5/style.css" />
+
+<meta name="application-name" content="吾爱破解 - 52pojie.cn" />
+<meta name="msapplication-tooltip" content="吾爱破解 - 52pojie.cn" />
+<meta name="msapplication-task" content="name=门户;action-uri=https://www.52pojie.cn/portal.php;icon-uri=https://static.52pojie.cn/static/image/common/portal.ico" />
+<meta name="msapplication-task" content="name=网站;action-uri=https://www.52pojie.cn/forum.php;icon-uri=https://static.52pojie.cn/static/image/common/bbs.ico" />
+<link rel="archives" title="吾爱破解 - 52pojie.cn" href="https://www.52pojie.cn/archiver/" />
+<link rel="stylesheet" id="css_widthauto" type="text/css" href='https://static.52pojie.cn/cache/style_1_widthauto.css?ynO' />
+
+
+<link rel="stylesheet" id="css_responsive" type="text/css" href='https://static.52pojie.cn/cache/style_1_responsive.css?ynO' />
+
+</head>
+
+<body id="nv_forum" class="pg_viewthread" onkeydown="if(event.keyCode==27) return false;">
+<div id="append_parent"></div><div id="ajaxwaitid"></div>
+<div id="toptb" class="cl">
+<div class="wp">
+<div class="z"><a href="https://space.bilibili.com/544451485" target="_blank"  rel="nofollow">官方bilibili</a><a href="thread-582852-1-1.html" target="_blank"  style="color: red">Windows破解入门</a><a href="thread-408645-1-1.html" target="_blank"  style="color: red">Android逆向入门</a></div>
+<div class="y">
+<a id="switchblind" href="javascript:;" onclick="toggleBlind(this)" title="开启辅助访问" class="switchblind"></a>
+<a href="thread-2117334-1-1.html" title="修复各种访问不了论坛、访问论坛异常、验证码异常等各种问题的大杀器！" target="_blank" >【网络诊断修复工具】</a><a href="javascript:;" id="switchwidth" onclick="widthauto(this)" title="切换到窄版" class="switchwidth">切换到窄版</a>
+<a id="sslct" href="javascript:;" onmouseover="delayShow(this, function() {showMenu({'ctrlid':'sslct','pos':'34!'})});">切换风格</a></div>
+</div>
+</div>
+
+<ul id="myprompt_menu" class="p_pop" style="display: none;" disautofocus="true">
+<li><a href="home.php?mod=space&amp;do=pm" id="pm_ntc" style="background-repeat: no-repeat; background-position: 0 50%;"><em class="prompt_news_0"></em>消息</a></li>
+<li><a href="home.php?mod=follow&amp;do=follower"><em class="prompt_follower_0"></em>新听众</a></li>
+<li class="ignore_noticeli"><a href="javascript:;" onclick="setcookie('ignore_notice', 1);hideMenu('myprompt_menu')" title="暂不提醒"><em class="ignore_notice"></em></a></li>
+</ul>
+<div id="sslct_menu" class="cl p_pop" style="display: none;">
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t1')" title="红"><i style='background:#BA350F'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t2')" title="青"><i style='background:#429296'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t3')" title="橙"><i style='background:#FE9500'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t4')" title="紫"><i style='background:#9934B7'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t5')" title="蓝"><i style='background:#0053B9'></i></span>
+</div>
+<ul id="myitem_menu" class="p_pop" style="display: none;">
+<li><a href="forum.php?mod=guide&amp;view=my">帖子</a></li>
+<li><a href="home.php?mod=space&amp;do=favorite&amp;view=me">收藏</a></li>
+<li><a href="home.php?mod=space&amp;do=friend">好友</a></li>
+</ul>
+<div id="qmenu_menu" class="p_pop " style="display: none;">
+<ul class="cl nav"><li><a href="forum.php?mod=guide" style="background-image:url(https://static.52pojie.cn/static/image/feed/guide_b.png) !important">导读</a></li>
+<li><a href="forum.php?mod=guide&view=my" style="background-image:url(https://static.52pojie.cn/static/image/feed/thread_b.png) !important">帖子</a></li>
+<li><a href="home.php?mod=space&do=favorite&view=me" style="background-image:url(https://static.52pojie.cn/static/image/feed/favorite_b.png) !important">收藏</a></li>
+<li><a href="forum.php?mod=collection&op=my" style="background-image:url(https://static.52pojie.cn/static/image/feed/collection_b.png) !important">淘帖</a></li>
+<li><a href="home.php?mod=medal" style="background-image:url(https://static.52pojie.cn/static/image/feed/medal_b.png) !important">勋章</a></li>
+<li><a href="home.php?mod=task" style="background-image:url(https://static.52pojie.cn/static/image/feed/task_b.png) !important">任务</a></li>
+<li><a href="home.php?mod=space&do=friend" style="background-image:url(https://static.52pojie.cn/static/image/feed/friend_b.png) !important">好友</a></li>
+<li><a href="misc.php?mod=ranklist" style="background-image:url(https://static.52pojie.cn/static/image/feed/ranklist_b.png) !important">排行榜</a></li>
+<li><a href="home.php?mod=spacecp&ac=credit&op=buy" title="论坛币捐助充值入口。" style="background-image:url(https://static.52pojie.cn/static/image/feed/money.png) !important">充值</a></li>
+</ul>
+<div id="fjump_menu" class="btda"></div></div><div id="hd">
+<div class="wp">
+<div class="hdc cl"><h2><a href="./" title="吾爱破解 - 52pojie.cn"><img src="https://static.52pojie.cn/static/image/common/logo.png" alt="吾爱破解 - 52pojie.cn" border="0" /></a></h2><div id="um">
+<div class="avt y"><a href="home.php?mod=space&amp;uid=2100046"><img src="https://avatar.52pojie.cn/data/avatar/002/10/00/46_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a></div>
+<p>
+<strong class="vwmy qq"><a href="home.php?mod=space&amp;uid=2100046" target="_blank" title="访问我的空间">无名</a></strong>
+<span class="pipe">|</span><a href="home.php?mod=space&amp;do=reward&amp;view=me" id="rewards" class="showmenu a" onmouseover="showMenu({'ctrlid':'rewards'})"><em class="showtipex"></em>悬赏</a><span class="pipe">|</span>
+<a href="javascript:;" id="myitem" class="showmenu" onmouseover="showMenu({'ctrlid':'myitem'});">我的</a>
+<span class="pipe">|</span><a href="home.php?mod=spacecp">设置</a>
+<span class="pipe">|</span><a href="home.php?mod=space&amp;do=pm" id="pm_ntc">消息</a>
+<span class="pipe">|</span><a href="home.php?mod=space&amp;do=notice" id="myprompt" class="a showmenu" onmouseover="showMenu({'ctrlid':'myprompt'});">提醒</a><span id="myprompt_check"></span>
+<span class="pipe">|</span><a href="member.php?mod=logging&amp;action=logout&amp;formhash=016523f8">退出</a>
+</p>
+<p>
+<img src="https://static.52pojie.cn/static/image/common/wbs.png" class="qq_bind" align="absmiddle" alt=""></a> <span class="pipe">|</span><a href="home.php?mod=spacecp&amp;ac=credit&amp;showcredit=1" id="extcreditmenu" onmouseover="delayShow(this, showCreditmenu);" class="showmenu">积分: 1346</a>
+<span class="pipe">|</span><a href="home.php?mod=spacecp&amp;ac=usergroup" id="g_upmine" class="showmenu" onmouseover="delayShow(this, showUpgradeinfo)">用户组: 凤毛麟角</a>
+</p>
+</div>
+</div>
+
+<div id="nv">
+<a href="javascript:;" id="qmenu" onmouseover="delayShow(this, function () {showMenu({'ctrlid':'qmenu','pos':'34!','ctrlclass':'a','duration':2});showForummenu(65);})">快捷导航</a>
+<ul><li id="mn_portal" ><a href="portal.php" hidefocus="true" title="吾爱破解门户"  >门户<span>吾爱破解门户</span></a></li><li class="a" id="mn_forum" ><a href="/" hidefocus="true" title="吾爱破解论坛"  >网站<span>吾爱破解论坛</span></a></li><li id="mn_Na063" onmouseover="showMenu({'ctrlid':this.id,'ctrlclass':'hover','duration':2})"><a href="forum.php?mod=guide&view=newthread" hidefocus="true" title="吾爱破解论坛新帖导读"   style="color: yellow">新帖<span>吾爱破解论坛新帖导读</span></a></li><li id="mn_forum_11" ><a href="forum.php?mod=collection" hidefocus="true" title="吾爱破解文章专辑列表"  >专辑<span>吾爱破解文章专辑列表</span></a></li><li id="mn_home_4" onmouseover="showMenu({'ctrlid':this.id,'ctrlclass':'hover','duration':2})"><a href="home.php" hidefocus="true" title="Space"  >家园<span>Space</span></a></li><li id="mn_N12a7" ><a href="misc.php?mod=ranklist" hidefocus="true" title="吾爱破解排行榜"  >排行榜<span>吾爱破解排行榜</span></a></li><li id="mn_N05be" ><a href="thread-143136-1-1.html" hidefocus="true" title="吾爱破解论坛总版规" target="_blank"  >总版规<span>吾爱破解论坛总版规</span></a></li><li id="mn_N34c9" ><a href="forum-15-1.html" hidefocus="true" title="吾爱破解论坛欢迎大家积极举报违规帖子!" target="_blank"  >投诉举报<span>吾爱破解论坛欢迎大家积极举报违规帖子!</span></a></li><li id="mn_Na678" onmouseover="showMenu({'ctrlid':this.id,'ctrlclass':'hover','duration':2})"><a href="https://down.52pojie.cn" hidefocus="true" title="爱盘，在线破解工具包，实时提供最新逆向资源！" target="_blank"   style="font-weight: bold;color: yellow">爱盘<span>爱盘，在线破解工具包，实时提供最新逆向资源！</span></a></li><li id="mn_N0a2c" ><a href="misc.php?mod=faq" hidefocus="true" title="吾爱破解论坛常见问题解答中心"  >帮助<span>吾爱破解论坛常见问题解答中心</span></a></li></ul>
+<a id="pjf_nw" class="pjf-mh" href="javascript:;" title="关注微信" data-qr="https://attach.52pojie.cn/weixin.jpg" data-t="关注官方微信：吾爱破解论坛" data-id="pojie_52" data-il="微信号:" data-cb="复制" data-ok="已复制" data-p="获取论坛最新信息，支持一键签到！"><em class="pjf-i pjf-i-wx"></em>关注微信</a></div>
+<ul class="p_pop h_pop" id="mn_Na063_menu" style="display: none"><li><a href="home.php?mod=follow&view=follow" hidefocus="true" target="_blank"  style="color: red">关注人的新帖</a></li><li><a href="forum.php?mod=guide&view=tech" hidefocus="true" target="_blank"  style="color: blue">技术新帖合集</a></li><li><a href="forum.php?mod=guide&view=soft" hidefocus="true" target="_blank"  style="color: green">最新软件合集</a></li><li><a href="forum.php?mod=forumdisplay&fid=2&filter=author&orderby=dateline" hidefocus="true" target="_blank" >原创发布新贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=5&filter=author&orderby=dateline" hidefocus="true" target="_blank" >脱壳破解新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=65&filter=author&orderby=dateline" hidefocus="true" target="_blank" >移动安全新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=32&filter=author&orderby=dateline" hidefocus="true" target="_blank" >病毒分析新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=59&filter=author&orderby=dateline" hidefocus="true" target="_blank" >软件调试新贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=6&filter=author&orderby=dateline" hidefocus="true" target="_blank" >动画发布新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=24&filter=author&orderby=dateline" hidefocus="true" target="_blank" >编程语言新帖</a></li></ul><ul class="p_pop h_pop" id="mn_home_4_menu" style="display: none"><li><a href="home.php?mod=spacecp&ac=invite" hidefocus="true" title="通过购买邀请码邀请好友注册论坛"  style="font-weight: bold;color: red">邀请好友注册</a></li></ul><div class="p_pop h_pop" id="mn_userapp_menu" style="display: none"></div><ul class="p_pop h_pop" id="mn_Na678_menu" style="display: none"><li><a href="https://down.52pojie.cn/Tools/" hidefocus="true" target="_blank" >Tools</a></li><li><a href="https://down.52pojie.cn/Logo/" hidefocus="true" target="_blank" >吾爱破解Logo</a></li><li><a href="https://down.52pojie.cn/Logo/Wallpaper/" hidefocus="true" target="_blank" >吾爱破解桌面壁纸</a></li><li><a href="https://down.52pojie.cn/%E5%90%BE%E7%88%B1%E7%A0%B4%E8%A7%A3%E8%A7%86%E9%A2%91%E6%95%99%E7%A8%8B/" hidefocus="true" target="_blank" >吾爱破解视频教程</a></li><li><a href="https://down.52pojie.cn/%E5%90%BE%E7%88%B1%E7%A0%B4%E8%A7%A3%E8%AE%BA%E5%9D%9B%E7%B2%BE%E5%8D%8E%E9%9B%86/" hidefocus="true" target="_blank" >吾爱破解论坛精华集</a></li><li><a href="https://down.52pojie.cn/Tools/Debuggers/" hidefocus="true" target="_blank" >吾爱破解专用版Ollydbg</a></li></ul><ul class="p_pop h_pop" id="mn_Ndb2c_menu" style="display: none"><li><a href="forum.php?mod=forumdisplay&fid=15&filter=typeid&typeid=182&orderby=dateline" hidefocus="true" >处理举报贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=72&filter=author&orderby=dateline" hidefocus="true" >处理站务贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=66&filter=author&orderby=dateline" hidefocus="true" >处理福利贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=10&filter=author&orderby=dateline" hidefocus="true" >处理水区贴</a></li><li><a href="forum-23-1.html" hidefocus="true" >办公区</a></li><li><a href="forum-34-1.html" hidefocus="true" >证据区</a></li></ul><div id="mu" class="cl">
+</div><div class="comiis_nav">
+   <ul class="nav_ico02">
+<li><A href="forum-2-1.html" target="_blank" title="吾爱破解坛友原创作品展示，包含Windows原创工具，也有Android、iOS和Mac OS程序相应的原创程序！"><font color="green">原创发布区</font></A></li>
+<li><A href="forum-16-1.html" target="_blank" title="精品软件推荐，软件交流天地，汇集众多精彩评论，热心会员每日更新。找你所需要的，给你我分享的！">精品软件区</A></li>
+<li><A href="forum-4-1.html" target="_blank" title="加密解密相关软件发布区，包含最新最全的软件加密解密相关工具，工欲善其事必先利其器！"><font color="green">逆向资源区</font></A></li>
+<li><A href="forum-10-1.html" target="_blank" title="据说人滴祖先生活在水里">水漫金山区</A></li>
+<li><A href="forum-50-1.html" target="_blank" title="你的计算机又受到病毒的侵扰使你不知所措了？不要着急，让我们一起帮助你解决问题！"><font color="green">病毒救援区</font></A></li>
+<li><A href="forum-66-1.html" target="_blank" title="福利资讯、经验分享">福利经验区</A></li>
+   </ul>
+   <ul class="nav_ico03">
+<li><A href="forum-5-1.html" target="_blank" title="讨论Windows软件脱壳分析、软件逆向分析、代码逆向改造、虚拟机加密分析，也包括Mac OS等其他平台程序逆向分析一切尽在此！"><font color="blue">脱壳破解区</font></A></li>
+<li><A href="forum-65-1.html" target="_blank" title="讨论Android软件脱壳分析、Android软件逆向分析、Android系统安全分析、Android软件加密分析，当然iOS等移动程序逆向分析一切尽在此！"><font color="red"><B>移动安全区</B></font></A></li>
+<li><A href="forum-32-1.html" target="_blank" title="分析研究病毒木马技术，预防病毒木马，查杀病毒木马"><font color="blue">病毒分析区</font></A></li>
+<li><A href="forum-24-1.html" target="_blank" title="学习编程探讨编程技巧，共同分享程序源代码">编程语言区</A></li>
+<li><A href="forum-6-1.html" target="_blank" title="软件脱壳、软件汉化、软件逆向相关动画教程，学习心得分享。在这里我们可以携手并进，是我们汲取知识的伟大航路！"><font color="blue">动画发布区</font></A></li>
+<li><A href="forum-41-1.html" target="_blank" title="工欲善其事 必先利其器，从这里能找到你想要的利器">安全工具区</A></li>
+   </ul>
+   <ul class="nav_ico01">
+<li><A href="forum-13-1.html" target="_blank" title="开放注册信息，版块调整公告，站点信息发布，会员违规处理等"><font color="red"><B>站点公告</B></font></A></li>
+<li><A href="thread-147931-1-1.html" target="_blank" title="【吾爱破解站点导航帖】 - [让你快速融入吾爱破解大家庭]">站点导航</A></li>
+<li><A href="thread-143136-1-1.html" target="_blank" title="吾爱破解站点总版规！"><font color="blue"><B>站点总版规</B></font></A></li>
+<li><a href="forum-25-1.html" target="_blank" title="会员、版主、勋章、友情链接申请，发帖前请认真阅读本版规则！本区可以匿名发帖、跟帖相应的申请！">申请专区</a></li>
+<li><A href="forum-39-1.html" target="_blank" title="此版块只允许发布招聘和求职相关信息！本区可以匿名发帖，欢迎正规公司前来发布招聘信息！"><font color="green"><B>招聘求职</B></font></A></li>
+<li><A href="thread-309877-1-1.html" target="_blank" title=" 版规速读，主要关于如何给自己加违规和如何消违规"><B>违规怎么办</B></A></li>
+   </ul>
+   <ul class="nav_ico04" style="width:80px;">
+<li><A href="misc.php?mod=faq" target="_blank" title="有什么问题来这里看看吧，这里有你想知道的内容！"><font color="blue"><B>站点帮助</B></font></A></li>
+<li><A href="forum-72-1.html" target="_blank" title="如果你对我们有什么意见或者建议，请在此提出">站务处理</A></li>
+   </ul>
+</div>
+<div id="scbar" class="cl">
+<form id="scbar_form" method="post" autocomplete="off" onsubmit="searchFocus($('scbar_txt'))" action="search.php?searchsubmit=yes" target="_blank">
+<input type="hidden" name="mod" id="scbar_mod" value="search" />
+<input type="hidden" name="formhash" value="016523f8" /><input type="hidden" name="srchtype" value="title" />
+<input type="hidden" name="srhfid" value="65" />
+<input type="hidden" name="srhlocality" value="forum::viewthread" />
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td class="scbar_icon_td"></td>
+<td class="scbar_txt_td"><input type="text" name="srchtxt" id="scbar_txt" autocomplete="off" x-webkit-speech speech /></td>
+<td class="scbar_type_td"><a href="javascript:;" id="scbar_type" class="xg1" onclick="showMenu(this.id)" hidefocus="true">搜索</a></td>
+<td class="scbar_btn_td"><button type="submit" name="searchsubmit" id="scbar_btn" sc="1" class="pn pnc" value="true"><strong class="xi2">搜索</strong></button></td>
+<td class="scbar_hot_td">
+<div id="scbar_hot">
+<strong class="xw1">热搜: </strong>
+
+<a href="search.php?mod=forum&amp;srchtxt=ctf&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">ctf</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=%D0%C2%CA%D6&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">新手</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=%CD%D1%BF%C7&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">脱壳</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=%BD%CC%B3%CC&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">教程</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=Crackme&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">Crackme</a>
+
+</div>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<ul id="scbar_type_menu" class="p_pop" style="display: none;"><li><a href="javascript:;" rel="curforum" fid="65" >本版</a></li><li><a href="javascript:;" rel="forum" class="curtype">帖子</a></li><li><a href="javascript:;" rel="user">用户</a></li></ul>
+
+</div>
+</div>
+
+<style id="pje_css">.pje-tag{font-weight:600}.pje-self{color:#ea8600}.pje-lz{color:#dc2626}@media(max-width:640px){#ntcwin.popuptext{left:12px!important;right:12px!important;width:auto!important}#ntcwin.popuptext .popupcredit{width:100%;background:#3a81c4;border:1px solid #0264ca;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.22)}#ntcwin.popuptext .pc_l,#ntcwin.popuptext .pc_r{display:none}#ntcwin.popuptext .pc_c{width:auto;height:auto;line-height:1.5;background:none;padding:10px 14px}#ntcwin.popuptext .pc_inner{white-space:normal;word-break:break-word;height:auto;line-height:1.5;background:none;text-align:center}#ntcwin.popuptext .pc_inner i{margin-right:0;font-size:13px;color:#fff}}</style><link rel="stylesheet" id="pjf_css" href="source/plugin/pojie52_float/static/float.css?v=1.2.2"><link rel="stylesheet" href="https://static.52pojie.cn/highlight/ir-black.min.css" /><link rel="stylesheet" href="source/plugin/zxsq_code/css/code.css" /><link rel="stylesheet" href="https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.css"><link rel="stylesheet" href="https://static.52pojie.cn/highlight/markdown.min.css" /><div id="zxsq-markdown-code-tools" style="display:none"><span class="show">显示代码</span><span class="hide">隐藏代码</span><span class="copy">复制代码</span><span class="copysucc">代码已复制到剪贴板</span></div><style>
+	a#rewards {
+		margin-right: 2px !important;
+		padding-top: 3px;
+		padding-bottom: 3px;
+		padding-left: 10px;
+		color: #333;
+			}
+		em.showtipex, em.showtipli {
+		position: relative;
+	}
+	em.showtipli {
+		right: calc(50% - 50px);
+	}
+	</style>
+<ul id="rewards_menu" class="p_pop" style="display: none;">
+		<li><a href="forum.php?mod=forumdisplay&amp;fid=8&amp;filter=specialtype&amp;specialtype=reward&amp;rewardtype=1" title="帮助坛友解决问题，同时争取论坛积分" target="_blank">挣悬赏</a></li>
+		<li class="noreward"><a href="home.php?mod=space&amp;do=reward&amp;view=me&amp;flag=1" title="请尽快完结您的悬赏" target="_blank">未完结</a></li>
+		<li><a href="thread-2083678-1-1.html" title="可按撤销规则回帖申请撤销" target="_blank">撤销悬赏</a></li>
+	</ul>
+
+<div id="wp" class="wp">
+
+
+
+
+
+
+<style id="diy_style" type="text/css"></style>
+<div id="diynavtop" class="area"></div>
+<div id="pt" class="bm cl">
+<div class="z">
+<a href="./" class="nvhm" title="首页">吾爱破解 - 52pojie.cn</a><em>&raquo;</em><a href="/">网站</a> <em>&rsaquo;</em> <a href="forum.php?gid=1">【 软件安全 】</a> <em>&rsaquo;</em> <a href="forum.php?mod=forumdisplay&amp;fid=65&amp;page=3&filter=digest&digest=1">『移动安全区』</a> <em>&rsaquo;</em> <a href="thread-1355522-1-1.html">Android 动态修改Linker实现LD_PRELOAD全局库PLT Hook</a>
+</div>
+</div>
+
+<style id="diy_style" type="text/css"></style>
+<div class="wp">
+<div id="diy1" class="area"></div>
+</div>
+
+<div id="ct" class="wp cl">
+<div id="pgt" class="pgs mbm cl ">
+<div class="pgt"><div class="pg"><strong>1</strong><a href="forum.php?mod=viewthread&tid=1355522&extra=page%3D3%26filter%3Ddigest%26digest%3D1&amp;page=2">2</a><label><input type="text" name="custompage" class="px" size="2" title="输入页码，按回车快速跳转" value="1" onkeydown="if(event.keyCode==13) {window.location='forum.php?mod=viewthread&tid=1355522&extra=page%3D3%26filter%3Ddigest%26digest%3D1&amp;page='+this.value;; doane(event);}" /><span title="共 2 页"> / 2 页</span></label><a href="forum.php?mod=viewthread&tid=1355522&extra=page%3D3%26filter%3Ddigest%26digest%3D1&amp;page=2" class="nxt">下一页</a></div></div>
+<span class="y pgb" id="visitedforums" onmouseover="$('visitedforums').id = 'visitedforumstmp';this.id = 'visitedforums';showMenu({'ctrlid':this.id,'pos':'34'})"><a href="forum.php?mod=forumdisplay&amp;fid=65&amp;page=3&filter=digest&digest=1">返回列表</a></span>
+<a id="newspecial" onmouseover="$('newspecial').id = 'newspecialtmp';this.id = 'newspecial';showMenu({'ctrlid':this.id})" onclick="showWindow('newthread', 'forum.php?mod=post&action=newthread&fid=65')" href="javascript:;" title="发新帖"><img src="https://static.52pojie.cn/static/image/common/pn_post.png" alt="发新帖" /></a></div>
+
+<ul class="p_pop" id="newspecial_menu" style="display: none">
+<li><a href="forum.php?mod=post&amp;action=newthread&amp;fid=65">发表帖子</a></li><li class="poll"><a href="forum.php?mod=post&amp;action=newthread&amp;fid=65&amp;special=1">发起投票</a></li></ul>
+
+
+<div id="postlist" class="pl bm">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td class="pls ptn pbn">
+<div class="hm ptn">
+<span class="xg1">查看:</span> <span class="xi1">12106</span><span class="pipe">|</span><span class="xg1">回复:</span> <span class="xi1">19</span>
+</div>
+</td>
+<td class="plc ptm pbn vwthd">
+<div class="y">
+<a href="forum.php?mod=redirect&amp;goto=nextoldset&amp;tid=1355522" title="上一主题"><img src="https://static.52pojie.cn/static/image/common/thread-prev.png" alt="上一主题" class="vm" /></a>
+<a href="forum.php?mod=redirect&amp;goto=nextnewset&amp;tid=1355522" title="下一主题"><img src="https://static.52pojie.cn/static/image/common/thread-next.png" alt="下一主题" class="vm" /></a>
+</div>
+<span class="xg1 side_btn">
+<a onclick="setcookie('close_leftinfo', 1);location.reload();" title="收起左侧" class="btn_s_close" href="javascript:;"><img src="https://static.52pojie.cn/static/image/common/control_l.png" alt="收起左侧" class="vm" /></a>
+</span>
+<h1 class="ts">
+<a href="forum.php?mod=forumdisplay&amp;fid=65&amp;filter=typeid&amp;typeid=236">[<font color="blue">Android 原创</font>]</a>
+<span id="thread_subject">Android 动态修改Linker实现LD_PRELOAD全局库PLT Hook</span>
+</h1>
+<span class="xg1">
+&nbsp;<img src="https://static.52pojie.cn/static/image/common/recommend_1.gif" alt="" title="评价指数 3" />
+<a href="thread-1355522-1-1.html" onclick="return copyThreadUrl(this)" >[复制链接]</a>
+</span>
+</td>
+</tr>
+</table>
+
+
+<table cellspacing="0" cellpadding="0" class="ad">
+<tr>
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table><div id="post_36511055" ><div id="threadstamp"><img src="https://static.52pojie.cn/static/image/stamp/001.gif" title="精华" /></div>
+<table id="pid36511055" class="plhin res-postfirst" summary="pid36511055" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36511055" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=295543" target="_blank" rel="nofollow" class="xw1">beichen</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+
+</div>
+</div>
+<div class="p_pop blk bui card_gender_1" id="userinfo36511055" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36511055_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=295543" target="_blank" class="xi2">beichen</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=295543&do=friend&view=me&from=space" target="_blank" class="xi2">1</a></dd>
+<dt>阅读权限</dt><dd>30</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=295543" target="_blank" class="xi2">43</a></dd>
+<dt>最后登录</dt><dd>2026-12-20</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=295543&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36511055')"><a href="home.php?mod=space&amp;uid=295543" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/data/avatar/000/29/55/43_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=295543&do=thread&type=thread&view=me&from=space" class="xi2">7</a></p>主题</th><th><p><a href="home.php?mod=space&uid=295543&do=thread&type=reply&view=me&from=space" class="xi2">65</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=295543&do=profile" class="xi2">836</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=13" target="_blank">凤毛麟角</a></em></p>
+
+<p class="side-star"><span id="g_up36511055" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level3.gif" alt="Rank: 5" /><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 5" /></span></p>
+<div id="g_up36511055_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">凤毛麟角, 积分 836, 距离下一级还需 1164 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="3">
+    <dt>精华</dt>
+    <dd>3</dd>
+  </span>
+  <span class="cr-ext1" amount="19 点">
+    <dt>威望</dt>
+    <dd>19 点</dd>
+  </span>
+  <span class="cr-ext6" amount="124 点">
+    <dt>热心值</dt>
+    <dd>124 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=295543" target="_blank" class="xi2">43</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>4820 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2014-3-13</dd>
+</dl>
+<ul class="xl xl2 o cl">
+<li class="addflw">
+<a href="home.php?mod=spacecp&amp;ac=follow&amp;op=add&amp;hash=016523f8&amp;fuid=295543" id="followmod_295543" title="收听TA" class="xi2" onclick="showWindow('followmod', this.href, 'get', 0);">收听TA</a>
+</li>
+</ul>
+<nav class="toc toc-side relative z-1 transition--300 absolute" id="markdown_toc_36511055"></nav></div>
+</td>
+<td class="plc">
+<div class="pi">
+<div id="fj" class="y">
+<label class="z">电梯直达</label>
+<input type="text" class="px p_fre z" size="2" onkeyup="$('fj_btn').href='forum.php?mod=redirect&ptid=1355522&authorid=0&postno='+this.value" onkeydown="if(event.keyCode==13) {window.location=$('fj_btn').href;return false;}" title="跳转到指定楼层" />
+<a href="javascript:;" id="fj_btn" class="z" title="跳转到指定楼层"><img src="https://static.52pojie.cn/static/image/common/fj_btn.png" alt="跳转到指定楼层" class="vm" /></a>
+</div>
+<strong>
+<a href="thread-1355522-1-1.html"   id="postnum36511055" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<font color=red><b>楼主</b></font></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36511055" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=295543" target="_blank" class="xi2">beichen</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+
+</span><em id="authorposton36511055"><span class="poston">发表于</span> 2021-1-21 11:04</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1355522&amp;page=1&amp;authorid=295543" rel="nofollow">只看该作者</a>
+<span class="none"><img src="https://static.52pojie.cn/static/image/common/arw_r.gif" class="vm" alt="回帖奖励" /></span>
+<span class="pipe show">|</span><a href="forum.php?mod=viewthread&amp;tid=1355522&amp;extra=page%3D3%26filter%3Ddigest%26digest%3D1&amp;ordertype=1" rel="nofollow" class="show">倒序浏览</a>
+</div>
+</div>
+</div><div class="pct"><style type="text/css">.pcb{margin-right:0}</style><div class="pcb">
+ 
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36511055">
+<i class="pstatus"> 本帖最后由 beichen 于 2021-1-21 11:04 编辑 </i><br />
+<div class="parsedown-markdown"><h3 id="36511055_前言">前言</h3>
+<p>我们知道linux系统中存在 <code>LD_PRELOAD</code> 环境变量更改库的链接顺序，影响库的导入函数重定位，而Android使用linux是内核也包含 <code>LD_PRELOAD</code>环境变量，具体使用路径在 <a rel="nofollow noopener" href="https://cs.android.com/android/platform/superproject/+/master:bionic/linker/linker_main.cpp;l=352" target="_blank" rel="noopener noreferrer nofollow">linker_main.cpp</a> 中(本文分析源码如未特别提及则都基于最新主分支)。在执行<code>linker</code>初始化时访问了该环境变量，后续优先加载将其作为全局库从而影响之后该进程加载的所有库的符号链接，因此后续我们将围绕该环境变量展开</p>
+<h3 id="36511055_环境变量的初始化、获取、修改">环境变量的初始化、获取、修改</h3>
+<p>环境变量的获取：获取环境变量使用libc中的<code>getenv</code>方法，而其中使用的全局变量声明为<code>extern "C" char** environ;</code>，该导出符号在<code>libc.so</code>库中，因此我们也可以通过<code>dlsym(libchandler, "environ")</code>来遍历当前进程的所有环境变量。</p>
+<p>环境变量的修改：调用libc中的<code>putenv</code>，如果不存在则添加，存在则会替换为新值</p>
+<p>环境变量的初始化：在<code>linker_main.cpp</code>文件中的<a rel="nofollow noopener" href="https://cs.android.com/android/platform/superproject/+/master:bionic/linker/linker_main.cpp;l=318" target="_blank" rel="noopener noreferrer nofollow">linker_main</a>方法中有调用<code>__libc_init_AT_SECURE(args.envp)</code>，该函数具体代码如下：</p>
+<pre><code class="language-cpp">void __libc_init_AT_SECURE(char** env) {
+&nbsp;&nbsp;// Check that the kernel provided a value for AT_SECURE.
+&nbsp;&nbsp;errno = 0;
+&nbsp;&nbsp;unsigned long is_AT_SECURE = getauxval(AT_SECURE);
+&nbsp;&nbsp;if (errno != 0) __early_abort(__LINE__);
+
+&nbsp;&nbsp;// Always ensure that STDIN/STDOUT/STDERR exist. This prevents file
+&nbsp;&nbsp;// descriptor confusion bugs where a parent process closes
+&nbsp;&nbsp;// STD*, the exec()d process calls open() for an unrelated reason,
+&nbsp;&nbsp;// the newly created file descriptor is assigned
+&nbsp;&nbsp;// 0&lt;=FD&lt;=2, and unrelated code attempts to read / write to the STD*
+&nbsp;&nbsp;// FDs.
+&nbsp;&nbsp;// In particular, this can be a security bug for setuid/setgid programs.
+&nbsp;&nbsp;// For example:
+&nbsp;&nbsp;// https://www.freebsd.org/security/advisories/FreeBSD-SA-02:23.stdio.asc
+&nbsp;&nbsp;// However, for robustness reasons, we don't limit these protections to
+&nbsp;&nbsp;// just security critical executables.
+&nbsp;&nbsp;//
+&nbsp;&nbsp;// Init is excluded from these protections unless AT_SECURE is set, as
+&nbsp;&nbsp;// /dev/null and/or /sys/fs/selinux/null will not be available at
+&nbsp;&nbsp;// early boot.
+&nbsp;&nbsp;if ((getpid() != 1) || is_AT_SECURE) {
+&nbsp; &nbsp; __nullify_closed_stdio();
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;if (is_AT_SECURE) {
+&nbsp; &nbsp; __sanitize_environment_variables(env);
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;// Now the environment has been sanitized, make it available.
+&nbsp;&nbsp;environ = __libc_shared_globals()-&gt;init_environ = env;
+
+&nbsp;&nbsp;__initialize_personality();
+}</code></pre>
+<p>该函数初始化了<code>environ</code>全局变量，但是该初始化很明显是在<code>linker</code>可执行文件内初始化的跟我们上面所说的在<code>libc.so</code>中不同，且这个时候还根本没有装载<code>libc.so</code>这个库，这就要看<code>__libc_shared_globals()</code>是如何返回的，查找申明结果查找到两个，一个是在<a rel="nofollow noopener" href="https://cs.android.com/android/platform/superproject/+/master:bionic/libc/bionic/libc_init_dynamic.cpp;l=159;drc=master;bpv=1;bpt=1" target="_blank" rel="noopener noreferrer nofollow">libc_init_dynamic.cpp</a></p>
+<pre><code class="language-cpp">extern "C" libc_shared_globals* __loader_shared_globals();
+__LIBC_HIDDEN__ libc_shared_globals* __libc_shared_globals() {
+&nbsp;&nbsp;return __loader_shared_globals();
+}</code></pre>
+<p>一个是在<a rel="nofollow noopener" href="https://cs.android.com/android/platform/superproject/+/master:bionic/libc/bionic/libc_init_static.cpp;drc=master;bpv=1;bpt=1;l=329" target="_blank" rel="noopener noreferrer nofollow">libc_init_static.cpp</a></p>
+<pre><code class="language-cpp">__LIBC_HIDDEN__ libc_shared_globals* __libc_shared_globals() {
+&nbsp;&nbsp;static libc_shared_globals globals;
+&nbsp;&nbsp;return &globals;
+}</code></pre>
+<p>可以看出第一个是调用一个外部函数，而第二个是直接返回静态变量，这是因为<code>libc</code>编译成静态库<code>libc.a</code>使用<code>libc_init_static</code>，编译成动态库<code>libc.so</code>使用<code>libc_init_dynamic</code>，因此<code>libc.so</code>中并不存在<code>__libc_shared_globals</code>方法的实现，使用IDA分析<code>libc.so</code>也可发现<code>__libc_shared_globals</code>是导入函数。那么谁实现了该函数呢，正是 <code>linker</code> 实现了该函数并导出该符号，使用IDA分析 <code>linker</code> 可发现该导出函数。因为 <code>linker</code> 模块本身要使用一些<code>libc</code>函数，而它本身又作为动态链接器无法依赖其它库，因此自身静态链接了一份<code>libc</code>，所以上面使用<code>getenv</code>实际上是访问了<code>linker</code>中局部静态变量<code>globals</code>数据</p>
+<p>环境变量的值设置：上述初始化环境变量使用<code>__libc_init_AT_SECURE(args.envp)</code>，<code>args.envp</code>正是该环境变量，函数调用向上回溯<code>__linker_init_post_relocation()</code>，继续向上回溯<a rel="nofollow noopener" href="https://cs.android.com/android/platform/superproject/+/master:bionic/linker/linker_main.cpp;l=661;bpv=0;bpt=1" target="_blank" rel="noopener noreferrer nofollow">__linker_init()</a>，该函数是 <code>linker</code> 的入口函数，其有关环境变量设置代码如下：</p>
+<pre><code class="language-cpp">extern "C" ElfW(Addr) __linker_init(void* raw_args) {
+&nbsp;&nbsp;// Initialize TLS early so system calls and errno work.
+&nbsp;&nbsp;// args中包含后续使用的环境变量
+&nbsp;&nbsp;KernelArgumentBlock args(raw_args);
+&nbsp;&nbsp;bionic_tcb temp_tcb __attribute__((uninitialized));
+&nbsp;&nbsp;linker_memclr(&temp_tcb, sizeof(temp_tcb));
+&nbsp;&nbsp;__libc_init_main_thread_early(args, &temp_tcb);
+
+&nbsp;&nbsp;...
+}</code></pre>
+<p><a rel="nofollow noopener" href="https://cs.android.com/android/platform/superproject/+/master:bionic/libc/private/KernelArgumentBlock.h;drc=master;bpv=0;bpt=1;l=30" target="_blank" rel="noopener noreferrer nofollow">KernelArgumentBlock</a>源码</p>
+<pre><code class="language-cpp">#pragma once
+
+#include &lt;elf.h&gt;
+#include &lt;link.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;sys/auxv.h&gt;
+
+#include "platform/bionic/macros.h"
+
+// When the kernel starts the dynamic linker, it passes a pointer to a block
+// of memory containing argc, the argv array, the environment variable array,
+// and the array of ELF aux vectors. This class breaks that block up into its
+// constituents for easy access.
+class KernelArgumentBlock {
+ public:
+&nbsp;&nbsp;explicit KernelArgumentBlock(void* raw_args) {
+&nbsp; &nbsp; uintptr_t* args = reinterpret_cast&lt;uintptr_t*&gt;(raw_args);
+&nbsp; &nbsp; argc = static_cast&lt;int&gt;(*args);
+&nbsp; &nbsp; argv = reinterpret_cast&lt;char**&gt;(args + 1);
+&nbsp; &nbsp; // 此处初始化环境变量
+&nbsp; &nbsp; envp = argv + argc + 1;
+
+&nbsp; &nbsp; // Skip over all environment variable definitions to find the aux vector.
+&nbsp; &nbsp; // The end of the environment block is marked by a NULL pointer.
+&nbsp; &nbsp; char** p = envp;
+&nbsp; &nbsp; while (*p != nullptr) {
+&nbsp; &nbsp;&nbsp; &nbsp;++p;
+&nbsp; &nbsp; }
+&nbsp; &nbsp; ++p; // Skip the NULL itself.
+
+&nbsp; &nbsp; auxv = reinterpret_cast&lt;ElfW(auxv_t)*&gt;(p);
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;// Similar to ::getauxval but doesn't require the libc global variables to be set up,
+&nbsp;&nbsp;// so it's safe to call this really early on.
+&nbsp;&nbsp;unsigned long getauxval(unsigned long type) {
+&nbsp; &nbsp; for (ElfW(auxv_t)* v = auxv; v-&gt;a_type != AT_NULL; ++v) {
+&nbsp; &nbsp;&nbsp; &nbsp;if (v-&gt;a_type == type) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return v-&gt;a_un.a_val;
+&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp; }
+&nbsp; &nbsp; return 0;
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;int argc;
+&nbsp;&nbsp;char** argv;
+&nbsp;&nbsp;char** envp;
+&nbsp;&nbsp;ElfW(auxv_t)* auxv;
+
+ private:
+&nbsp;&nbsp;BIONIC_DISALLOW_COPY_AND_ASSIGN(KernelArgumentBlock);
+};</code></pre>
+<p>查看源码可知原来环境变量紧跟着可执行程序参数<code>argv</code>后面，而可执行文件都是通过<code>exec</code>簇函数调用，最终都进行系统调用 <code>int execve(const char* __file, char* const* __argv, char* const* __envp);</code> 该环境变量默认是继承的父进程</p>
+<h3 id="36511055_如何设置ld_preload环境变量">如何设置LD_PRELOAD环境变量</h3>
+<p>上面分析通过 <code>putenv</code> 方法确实可以添加<code>LD_PRELOAD</code>环境变量，但是在本进程中执行时机太晚，因为 <code>linker</code> 在启动的时候才获取<code>LD_PRELOAD</code>环境变量，后面就算是设置成功但是也不会触发了，那如何才能生效呢，有以下几种方法</p>
+<ol>
+<li>在该进程的父进程设置该环境变量，然后再启动该进程，根据继承关系得到该环境变量，由于Android特性所有应用进程都是<code>zygote</code>的子进程，似乎设置<code>zygote</code>进程环境变量比较完美，但实际情况并非如此，见下面分析</li>
+<li>使用<code>exec</code>簇函数手动设置程序启动的环境变量，Android Java层<code>Runtime.exec</code>设置环境变量就是使用该方法，只是是<code>fork</code>子进程后在子进程调用<code>exec</code>簇函数</li>
+<li>使用<a rel="nofollow noopener" href="https://developer.android.google.cn/ndk/guides/wrap-script?hl=en" target="_blank" rel="noopener noreferrer nofollow">Wrap shell script</a>以全新进程运行程序，参考官网解释</li>
+</ol>
+<p>接下来分析每种方式，我们的目的是在Hook每个App中的函数。</p>
+<ol>
+<li>
+<p>方式1针对非Apk执行（如直接执行可执行文件)等可行，而这相当于在shell中设置环境变量或使用<code>Runtime.exec</code>执行。而正常Apk执行是要经过<code>zygote</code>进程<code>fork</code>，看似在<code>zygote</code>进程设置然后所有APP进程都继承，虽然如此但执行时机已经太晚，因为APP进程从<code>zygote</code>进程<code>fork</code>下来其<code>linker</code>已经初始化执行过了，且<code>zygote</code>连Java环境都已经准备好还预加载了一些代码和资源，因此后续不会在获取<code>LD_PRELOAD</code>环境变量，有关源码如下</p>
+<pre><code class="language-Java">private Runnable handleChildProc(ZygoteArguments parsedArgs,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;FileDescriptor pipeFd, boolean isZygote) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;/*
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;* By the time we get here, the native code has closed the two actual Zygote
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;* socket connections, and substituted /dev/null in their place.&nbsp;&nbsp;The LocalSocket
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;* objects still need to be closed properly.
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;*/
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;closeSocket();
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;Zygote.setAppProcessName(parsedArgs, TAG);
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// End of the postFork event.
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;Trace.traceEnd(Trace.TRACE_TAG_ACTIVITY_MANAGER);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (parsedArgs.mInvokeWith != null) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 不为null则是第三种Wrap shell script情况
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;WrapperInit.execApplication(parsedArgs.mInvokeWith,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;parsedArgs.mNiceName, parsedArgs.mTargetSdkVersion,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;VMRuntime.getCurrentInstructionSet(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;pipeFd, parsedArgs.mRemainingArgs);
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// Should not get here.
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;throw new IllegalStateException("WrapperInit.execApplication unexpectedly returned");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;} else {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;if (!isZygote) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // 这里直接执行初始化跳转至ActivityThread执行
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; return ZygoteInit.zygoteInit(parsedArgs.mTargetSdkVersion,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;parsedArgs.mDisabledCompatChanges,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;parsedArgs.mRemainingArgs, null /* classLoader */);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;} else {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; return ZygoteInit.childZygoteInit(parsedArgs.mTargetSdkVersion,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;parsedArgs.mRemainingArgs, null /* classLoader */);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }
+
+Runnable processOneCommand(ZygoteServer zygoteServer) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;String[] args;
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;try {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;args = Zygote.readArgumentList(mSocketReader);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;} catch (IOException ex) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;throw new IllegalStateException("IOException on command socket", ex);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;...略
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;pid = Zygote.forkAndSpecialize(parsedArgs.mUid, parsedArgs.mGid, parsedArgs.mGids,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; parsedArgs.mRuntimeFlags, rlimits, parsedArgs.mMountExternal, parsedArgs.mSeInfo,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; parsedArgs.mNiceName, fdsToClose, fdsToIgnore, parsedArgs.mStartChildZygote,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; parsedArgs.mInstructionSet, parsedArgs.mAppDataDir, parsedArgs.mIsTopApp,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; parsedArgs.mPkgDataInfoList, parsedArgs.mWhitelistedDataInfoList,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; parsedArgs.mBindMountAppDataDirs, parsedArgs.mBindMountAppStorageDirs);
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;try {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;if (pid == 0) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // in child
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; zygoteServer.setForkChild();
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; zygoteServer.closeServerSocket();
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; IoUtils.closeQuietly(serverPipeFd);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; serverPipeFd = null;
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; return handleChildProc(parsedArgs, childPipeFd, parsedArgs.mStartChildZygote);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;} else {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // In the parent. A pid &lt; 0 indicates a failure and will be handled in
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // handleParentProc.
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; IoUtils.closeQuietly(childPipeFd);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; childPipeFd = null;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; handleParentProc(pid, serverPipeFd);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; return null;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;} finally {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;IoUtils.closeQuietly(childPipeFd);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;IoUtils.closeQuietly(serverPipeFd);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }</code></pre>
+<p>当然还可在<code>init</code>进程设置环境变量，<code>zygote</code>从<code>init</code>进程<code>fork</code>下来则继承该环境变量</p>
+</li>
+<li>使用<code>Runtime.exec</code>执行，该情况的弊端在于本进程无法生效，后续子进程生效，而正常情况APP内执行<code>Runtime.exec</code>也只是启动<code>shell</code>执行一些短暂脚本，因此APK进程并不会被Hook。使用<code>exec</code>簇函数在当前进程执行，那完全是替换当前进程，该方式与方法3是相同道理，只是方法3执行时机是在<code>zygote</code>进程<code>fork</code>后立即执行，而本方式是在<code>App</code>执行自身代码时才能执行，相当于二次重启APP，但在实际APK执行却无法成功</li>
+<li>
+<p>使用<code>Wrap shell script</code>执行，通过文档其最基本脚本如下&nbsp;&nbsp;</p>
+<pre><code class="language-sh">#!/system/bin/sh
+exec "$@"</code></pre>
+<p>通过执行<code>shell</code>脚本内部也是调用<code>exec</code>簇函数，官方文档<a rel="nofollow noopener" href="https://developer.android.google.cn/ndk/guides/wrap-script#packaging_wrapsh" target="_blank" rel="noopener noreferrer nofollow">打包wrap.sh</a>也要求APK必须是可调试的<code>android:debuggable="true"</code>，还要设置<code>android:extractNativeLibs="true"</code>以及将<code>wrap.sh</code>打包到原生库中，这些参数作为启动参数传递给<code>zygote</code>，在<code>Zygote.java</code>中有如下代码</p>
+<pre><code class="language-Java">static void applyInvokeWithSystemProperty(ZygoteArguments args) {
+&nbsp; &nbsp; if (args.mInvokeWith == null) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;args.mInvokeWith = getWrapProperty(args.mNiceName);
+&nbsp; &nbsp; }
+}
+public static String getWrapProperty(String appName) {
+&nbsp; &nbsp; if (appName == null || appName.isEmpty()) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return null;
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; String propertyValue = SystemProperties.get("wrap." + appName);
+&nbsp; &nbsp; if (propertyValue != null && !propertyValue.isEmpty()) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return propertyValue;
+&nbsp; &nbsp; }
+&nbsp; &nbsp; return null;
+}</code></pre>
+<p>也就是可以设置全局属性<code>wrap.apppackage</code>来指定<code>Wrap shell script</code>脚本位置方便我们测试。接着上面<code>handleChildProc</code>函数分析，当<code>parsedArgs.mInvokeWith != null</code>执行<code>WrapperInit.execApplication</code>源码如下</p>
+<pre><code class="language-Java"> public static void execApplication(String invokeWith, String niceName,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;int targetSdkVersion, String instructionSet, FileDescriptor pipeFd,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;String[] args) {
+&nbsp; &nbsp; StringBuilder command = new StringBuilder(invokeWith);
+
+&nbsp; &nbsp; final String appProcess;
+&nbsp; &nbsp; if (VMRuntime.is64BitInstructionSet(instructionSet)) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;appProcess = "/system/bin/app_process64";
+&nbsp; &nbsp; } else {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;appProcess = "/system/bin/app_process32";
+&nbsp; &nbsp; }
+&nbsp; &nbsp; command.append(' ');
+&nbsp; &nbsp; command.append(appProcess);
+
+&nbsp; &nbsp; // Generate bare minimum of debug information to be able to backtrace through JITed code.
+&nbsp; &nbsp; // We assume that if the invoke wrapper is used, backtraces are desirable:
+&nbsp; &nbsp; //&nbsp;&nbsp;* The wrap.sh script can only be used by debuggable apps, which would enable this flag
+&nbsp; &nbsp; //&nbsp; &nbsp; without the script anyway (the fork-zygote path).&nbsp;&nbsp;So this makes the two consistent.
+&nbsp; &nbsp; //&nbsp;&nbsp;* The wrap.* property can only be used on userdebug builds and is likely to be used by
+&nbsp; &nbsp; //&nbsp; &nbsp; developers (e.g. enable debug-malloc), in which case backtraces are also useful.
+&nbsp; &nbsp; command.append(" -Xcompiler-option --generate-mini-debug-info");
+
+&nbsp; &nbsp; command.append(" /system/bin --application");
+&nbsp; &nbsp; if (niceName != null) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;command.append(" '--nice-name=").append(niceName).append("'");
+&nbsp; &nbsp; }
+&nbsp; &nbsp; command.append(" com.android.internal.os.WrapperInit ");
+&nbsp; &nbsp; command.append(pipeFd != null ? pipeFd.getInt$() : 0);
+&nbsp; &nbsp; command.append(' ');
+&nbsp; &nbsp; command.append(targetSdkVersion);
+&nbsp; &nbsp; Zygote.appendQuotedShellArgs(command, args);
+&nbsp; &nbsp; preserveCapabilities();
+&nbsp; &nbsp; Zygote.execShell(command.toString());
+}</code></pre>
+<p>也就是将我们的<code>Wrap shell script</code>当作shell执行参数，其展开命令如下</p>
+<pre><code class="language-sh">sh -c mywrap.sh /system/bin/app_process64 -Xcompiler-option --generate-mini-debug-info /system/bin --application --nice-name=App包名 com.android.internal.os.WrapperInit pipeFd 手机SDK版本 android.app.ActivityThread seq=数字</code></pre>
+<p>其中 <code>android.app.ActivityThread seq=数字</code> 是启动Apk传递过来的参数<code>args</code>，回过头来方式2使用<code>exec</code>构造该执行参数即可。这种方式从<code>app_process</code>启动Apk与启动Java程序类似，只是相应参数，uid，Java环境不同，Apk包含Android上下文而Java程序则不包含。使用<code>app_process</code>执行必然又会需要动态链接，因此重新运行<code>linker</code>使我们设置的环境变量生效。因此我们可以修改<code>Wrap shell script</code>脚本如下</p>
+<pre><code class="language-sh"> #!/system/bin/sh
+ export LD_PRELOAD=/data/local/tmp/ld-test.so
+ exec "$@"</code></pre>
+<p>设置全局属性<code>setprop wrap.app.package path/to/mywrap.sh</code>,或者直接设置属性<code>setprop wrap.app.package LD_PRELOAD=/data/local/tmp/ld-test.so</code>根据shell命令展开都能生效，<strong>注意预加载so库的位数要与APP位数匹配，脚本和so的执行权限和selinux属性</strong></p>
+</li>
+</ol>
+<p>三种方式都有其优劣势，方式1如果在<code>init</code>进程设置环境变量，那么<code>zygote</code>就会包含，进而传染给所有APP，但是同样所有APP都被Hook无法指定APP生效，且修改难度大。方式2使用<code>exec</code>子进程生效而本进程由于执行时机较晚不会成功。方式3则有更多的权限限制及打包限制。</p>
+<h3 id="36511055_测试-ld_preload">测试 LD_PRELOAD</h3>
+<p>方式1 <code>init</code>进程注入其结果显而易见且操作困难（解锁<code>boot.img</code>，修改<code>init</code>/<code>启动脚本.rc</code>等总之要在很早的时机拿到执行权限，可以通过<code>Magisk</code>实现，这里不做讲解，当然也可以重新编译源码模拟测试）因此不做测试。</p>
+<p>方式2 <code>Runtime.exec</code>子进程生效不做测试</p>
+<p>方式3 设置<code>Wrap shell script</code>测试如下，为了方便直接设置全局属性<code>wrap.app.package=mywrap.sh</code>预加载库<code>ld-test.so</code>源码如下</p>
+<pre><code class="language-cpp">#include &lt;dlfcn.h&gt;
+#include &lt;android/log.h&gt;
+#include &lt;cstring&gt;
+#include "hook_module.h"
+
+#define C_API extern "C"
+#define PUBLIC_METHOD __attribute__ ((visibility ("default")))
+
+#define LOGD(format, ...) __android_log_print(ANDROID_LOG_DEBUG, "PreloadTest", format, ##__VA_ARGS__);
+
+C_API PUBLIC_METHOD int access(const char *pathname, int mode) {
+&nbsp; &nbsp; static int (*orig_access)(const char *pathname, int mode) = nullptr;
+&nbsp; &nbsp; if (orig_access == nullptr) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;void *libc = dlopen("libc.so", 0);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (libc == nullptr) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;return 0;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;orig_access = reinterpret_cast&lt;int (*)(const char *, int)&gt;(dlsym(libc, "access"));
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (orig_access == nullptr) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;return 0;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }
+&nbsp; &nbsp; // 避免陷入死循环,高版本调用__android_log_print会访问access函数请求/dev/socket/logdw权限
+&nbsp; &nbsp; // 因此此时再调用__android_log_print则会陷入死循环
+&nbsp; &nbsp; if (strcmp("/dev/socket/logdw", pathname) == 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return orig_access(pathname, mode);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; LOGD("Hook模块监听access函数,路径: %s, mode: %d", pathname, mode);
+&nbsp; &nbsp; if (strcmp("/data/local/tmp/ld-test.txt", pathname) == 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 如果是我们测试文件访问则返回-1没有该文件
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return -1;
+&nbsp; &nbsp; }
+&nbsp; &nbsp; return orig_access(pathname, mode);
+}
+
+static __attribute__((constructor)) void Init() {
+&nbsp; &nbsp; LOGD("LD_PRELOAD模块被加载");
+}</code></pre>
+<p>Java相关源码如下</p>
+<pre><code class="language-Java">package org.sfandroid.nativehook.test;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import org.sfandroid.nativehook.test.databinding.ActivityMainBinding;
+
+import java.io.File;
+
+public class MainActivity extends AppCompatActivity implements View.OnClickListener {
+
+&nbsp; &nbsp; private ActivityMainBinding binding;
+
+&nbsp; &nbsp; static {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;System.loadLibrary("native-lib");
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; @Override
+&nbsp; &nbsp; protected void onCreate(Bundle savedInstanceState) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;super.onCreate(savedInstanceState);
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;binding = ActivityMainBinding.inflate(getLayoutInflater());
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;setContentView(binding.getRoot());
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;findViewById(R.id.btn_test).setOnClickListener(this);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;findViewById(R.id.btn_test1).setOnClickListener(this);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// Example of a call to a native method
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; public native String stringFromJNI();
+&nbsp; &nbsp; public native void execShell();
+&nbsp; &nbsp; @Override
+&nbsp; &nbsp; public void onClick(View v) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;switch (v.getId()) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;case R.id.btn_test:
+//&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; stringFromJNI();
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; Log.d("PreloadTest", "文件存在: " + new File("/data/local/tmp/ld-test.txt").exists());
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;case R.id.btn_test1:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; try {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;execShell();
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; } catch (Throwable e) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;Log.e("PreloadTest", "执行错误", e);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; }
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }
+}</code></pre>
+<p>使用Android11官方x86_64模拟器，测试64位，将预加载库库放至<code>/data/local/tmp</code>目录下，并创建<code>data/local/tmp/ld-test.txt</code>测试文件，关闭<code>selinux</code>方便后续测试，命令如下</p>
+<pre><code class="language-sh">adb root
+adb push path/to/ld-test.so /data/local/tmp
+adb shell touch /data/local/tmp/ld-test.txt
+adb shell chmod 777 /data/local/tmp/libld-test.so
+adb shell chmod 666 /data/local/tmp/ld-test.txt
+adb shell setenforce 0</code></pre>
+<p>当我们未设置<code>wrap.org.sfandroid.nativehook.test</code>属性时执行测试结果如下</p>
+<pre><code>7667-7667/? D/PreloadTest: 文件存在: true</code></pre>
+<p>上面我们创建了测试文件因此它是真实存在的而当我们执行<code>adb shell setprop wrap.org.sfandroid.nativehook.test "LD_PRELOAD=/data/local/tmp/libld-test.so"</code>后重新运行APP测试结果如下</p>
+<pre><code>7806-7806/? D/PreloadTest: Hook模块监听access函数,路径: /dev/urandom, mode: 4
+7806-7806/? D/PreloadTest: Hook模块监听access函数,路径: /dev/__properties__/property_info, mode: 4
+7806-7806/? D/PreloadTest: LD_PRELOAD模块被加载
+7806-7806/? D/PreloadTest: Hook模块监听access函数,路径: /dev/boringssl/selftest/1cca4bc9f53317a49929af0b9283b0f20d38a542739d7db04ff0aa7ca9b9dcd1, mode: 0
+7806-7806/? D/PreloadTest: Hook模块监听access函数,路径: /dev/boringssl/selftest/1cca4bc9f53317a49929af0b9283b0f20d38a542739d7db04ff0aa7ca9b9dcd1, mode: 0
+7806-7806/? D/PreloadTest: Hook模块监听access函数,路径: /vendor/overlay, mode: 0
+7806-7806/? D/PreloadTest: Hook模块监听access函数,路径: /vendor/overlay/config/config.xml, mode: 0
+
+...省略部分
+
+7806-7806/? D/PreloadTest: Hook模块监听access函数,路径: /data/local/tmp/ld-test.txt, mode: 0
+7806-7806/? D/PreloadTest: 文件存在: false</code></pre>
+<p>可以看到<code>libld-test.so</code>确实被首先加载，并影响了Java层调用<code>File.exist</code>（native层调用access函数）结果，从而达到屏蔽的效果。</p>
+<p>我们尝试了<code>wrap.sh</code>脚本方式需要设置环境变量或指定打包那么再测试一下直接构造<code>exec</code>执行参数试试，跟踪<code>Zygote.exeShell</code>最终调用<code>execv</code>函数，而它<code>return execve(name, argv, environ);</code>，因此只需要将<code>LD_PRELOAD</code>添加到当前进程环境变量然后调用<code>execv</code>函数即可，有关native代码如下</p>
+<pre><code class="language-cpp">extern "C"
+JNIEXPORT void JNICALL
+Java_org_sfandroid_nativehook_test_MainActivity_execShell(JNIEnv *env, jobject thiz) {
+&nbsp; &nbsp; char *ld_preload = getenv("LD_PRELOAD");
+&nbsp; &nbsp; if (ld_preload != nullptr) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 已经包含了LD_PRELOAD环境变量则不用再执行了
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;LOGD("已经存在LD_PRELOAD变量: %s", ld_preload);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return;
+&nbsp; &nbsp; }
+&nbsp; &nbsp; putenv((char *) "LD_PRELOAD=/data/local/tmp/libld-test.so");
+&nbsp; &nbsp; // pipeFd是开机后的一个socket文件写入，只要不重启该值不会变，为了方便本次设备为40固定即可
+&nbsp; &nbsp; const char *args[] = {"/system/bin/sh", "-c",
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;"/system/bin/app_process64 -Xcompiler-option --generate-mini-debug-info /system/bin --application --nice-name=org.sfandroid.nativehook.test com.android.internal.os.WrapperInit 40 30 android.app.ActivityThread seq=130",
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;nullptr};
+&nbsp; &nbsp; execv(args[0], (char *const *) args);
+}</code></pre>
+<p>这就相当于手动执行<code>wrap.sh</code>脚本，只是时间在App应用执行时，原理虽然通过但是执行却得到以下结果</p>
+<pre><code class="language-bash">596-789/? W/InputDispatcher: channel '7c0090b org.sfandroid.nativehook.test/org.sfandroid.nativehook.test.MainActivity (server)' ~ Consumer closed input channel or an error occurred.&nbsp;&nbsp;events=0x9
+596-789/? E/InputDispatcher: channel '7c0090b org.sfandroid.nativehook.test/org.sfandroid.nativehook.test.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+596-2056/? I/system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+0-0/? I/binder: undelivered TRANSACTION_COMPLETE
+0-0/? I/binder: undelivered transaction 858386, process died.
+9687-9687/? D/PreloadTest: Hook模块监听access函数,路径: /dev/urandom, mode: 4
+9687-9687/? D/PreloadTest: Hook模块监听access函数,路径: /dev/__properties__/property_info, mode: 4
+9687-9687/? D/PreloadTest: LD_PRELOAD模块被加载
+9687-9687/? D/PreloadTest: Hook模块监听access函数,路径: /system/bin/app_process64, mode: 1
+596-2930/? I/WindowManager: WIN DEATH: Window{7c0090b u0 org.sfandroid.nativehook.test/org.sfandroid.nativehook.test.MainActivity}
+596-2930/? W/InputDispatcher: Attempted to unregister already unregistered input channel '7c0090b org.sfandroid.nativehook.test/org.sfandroid.nativehook.test.MainActivity (server)'
+596-2921/? I/ActivityManager: Process org.sfandroid.nativehook.test (pid 9687) has died: fg&nbsp;&nbsp;TOP 
+9687-9687/? I/sh: type=1400 audit(0.0:180): avc: denied { execute } for path="/data/local/tmp/libld-test.so" dev="dm-5" ino=65540 scontext=u:r:untrusted_app:s0:c153,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=1 app=org.sfandroid.nativehook.test
+300-300/? I/Zygote: Process 9687 exited due to signal 9 (Killed)
+596-2056/? I/system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+0-0/? I/init: Untracked pid 9723 received signal 9
+596-2921/? W/ActivityTaskManager: Force removing ActivityRecord{c639d07 u0 org.sfandroid.nativehook.test/.MainActivity t34}: app died, no saved state
+</code></pre>
+<p><code>ActivityManager: Process org.sfandroid.nativehook.test (pid 9687) has died: fg&nbsp;&nbsp;TOP</code>最终进程会死亡被<code>kill</code>掉，当然你有可能看不到<code>PreloadTest: LD_PRELOAD模块被加载</code>该日志，因为进程过早就被杀死掉了，多次尝试可能会查看到（我也试了很多次才出现），这证明<code>exec</code>执行确实我们的环境变量已生效，只是因为其它原因被杀死而已。这与<code>wrap.sh</code>方式相同只是执行时机一个在<code>zygote fork</code>后就执行，一个在APP启动后才执行，而之所以被杀也不难猜测，因为APP环境全部都准备好的<code>system_server</code>里已经包含该APP的进程信息，而我们执行<code>execv</code>又把这些数据给清除掉了，这理所当然会被<code>system_server</code>认为APP可能已经死亡了因此被杀死。而在<code>zygote fork</code>后执行该APP环境根本还未执行，<code>system_server</code>没有它的记录，因此可以成功。具体原因可以分析源码，这里就不分析了，因为这离我们主题更远，且我们不走这条路径。</p>
+<p>综上分析可实现的路径要么在父进程设置子进程生效要么就设置<code>Wrap shell script</code>，而我们针对APP指定进程生效最简单方法是设置<code>wrap.app.package</code>全局属性，但同时也需要root权限，注入<code>init</code>进程太麻烦也无法指定APP生效。即使<code>LD_PRELOAD</code>生效我们也无法在Hook模块内拦截<code>dlopen,dlsym</code>等函数，因为我们Hook模块内部要使用它获取原函数地址，就算自己实现<code>dlopen,dlsym</code>函数但是在Android7.0以上的命名空间限制<code>caller</code>的地址都变成我们的Hook模块内的地址，那么跨命名空间调用就会存在问题。</p>
+<p>经过以上分析引入了我们本文章的主题 <strong>动态修改Linker实现LD_PRELOAD效果</strong> 该方式避免了上面的缺点，优点如下</p>
+<ol>
+<li>APP进程内生效，可以指定进程</li>
+<li>可以重打包到APP内部无需权限，也可进程注入</li>
+<li>可以HOOK指定模块（如<code>libandroid-runtime.so</code>等）</li>
+<li>可以Hook <code>dlopen,dlsym</code>等符号，不受命名空间限制</li>
+<li>进程<code>fork</code>子进程默认继承</li>
+</ol>
+<h3 id="36511055_`ld_preload`原理分析"><code>LD_PRELOAD</code>原理分析</h3>
+<p>上面已经分析过在<code>linker_main</code>函数中获取该环境变量，紧接着往下分析</p>
+<pre><code class="language-cpp">static ElfW(Addr) linker_main(KernelArgumentBlock& args, const char* exe_to_load) {
+&nbsp;&nbsp;...省略
+
+&nbsp;&nbsp;if (!getauxval(AT_SECURE)) {
+&nbsp; &nbsp; ldpath_env = getenv("LD_LIBRARY_PATH");
+&nbsp; &nbsp; if (ldpath_env != nullptr) {
+&nbsp; &nbsp;&nbsp; &nbsp;INFO("[ LD_LIBRARY_PATH set to \"%s\" ]", ldpath_env);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; // 获取该环境变量
+&nbsp; &nbsp; ldpreload_env = getenv("LD_PRELOAD");
+&nbsp; &nbsp; if (ldpreload_env != nullptr) {
+&nbsp; &nbsp;&nbsp; &nbsp;INFO("[ LD_PRELOAD set to \"%s\" ]", ldpreload_env);
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;...省略
+
+&nbsp;&nbsp;// Use LD_LIBRARY_PATH and LD_PRELOAD (but only if we aren't setuid/setgid).
+&nbsp;&nbsp;parse_LD_LIBRARY_PATH(ldpath_env);
+&nbsp;&nbsp;// 解析环境变量
+&nbsp;&nbsp;parse_LD_PRELOAD(ldpreload_env);
+
+&nbsp;&nbsp;std::vector&lt;android_namespace_t*&gt; namespaces = init_default_namespaces(exe_info.path.c_str());
+
+&nbsp;&nbsp;if (!si-&gt;prelink_image()) __linker_cannot_link(g_argv[0]);
+
+&nbsp;&nbsp;// add somain to global group
+&nbsp;&nbsp;si-&gt;set_dt_flags_1(si-&gt;get_dt_flags_1() | DF_1_GLOBAL);
+&nbsp;&nbsp;// ... and add it to all other linked namespaces
+&nbsp;&nbsp;for (auto linked_ns : namespaces) {
+&nbsp; &nbsp; if (linked_ns != &g_default_namespace) {
+&nbsp; &nbsp;&nbsp; &nbsp;linked_ns-&gt;add_soinfo(somain);
+&nbsp; &nbsp;&nbsp; &nbsp;somain-&gt;add_secondary_namespace(linked_ns);
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;linker_setup_exe_static_tls(g_argv[0]);
+
+&nbsp;&nbsp;// Load ld_preloads and dependencies.
+&nbsp;&nbsp;std::vector&lt;const char*&gt; needed_library_name_list;
+&nbsp;&nbsp;size_t ld_preloads_count = 0;
+
+&nbsp;&nbsp;// 将预加载模块作为库的依赖最先添加到加载任务队列
+&nbsp;&nbsp;for (const auto& ld_preload_name : g_ld_preload_names) {
+&nbsp; &nbsp; needed_library_name_list.push_back(ld_preload_name.c_str());
+&nbsp; &nbsp; ++ld_preloads_count;
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;// 其次才添加可执行文件的依赖项
+&nbsp;&nbsp;for_each_dt_needed(si, [&](const char* name) {
+&nbsp; &nbsp; needed_library_name_list.push_back(name);
+&nbsp;&nbsp;});
+
+&nbsp;&nbsp;const char** needed_library_names = &needed_library_name_list[0];
+&nbsp;&nbsp;size_t needed_libraries_count = needed_library_name_list.size();
+
+&nbsp;&nbsp;// 调用find_libraries加载库
+&nbsp;&nbsp;if (needed_libraries_count &gt; 0 &&
+&nbsp; &nbsp;&nbsp; &nbsp;!find_libraries(&g_default_namespace,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; si,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; needed_library_names,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; needed_libraries_count,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; nullptr,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; &g_ld_preloads,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; ld_preloads_count,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; RTLD_GLOBAL,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; nullptr,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; true /* add_as_children */,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; &namespaces)) {
+&nbsp; &nbsp; __linker_cannot_link(g_argv[0]);
+&nbsp;&nbsp;} 
+&nbsp;&nbsp;...省略
+}</code></pre>
+<p>上面分析<code>LD_PRELOAD</code>库最先添加到加载队列，然后调用<code>find_libraries</code>执行加载，此时<code>needed_library_names</code>最前面的元素就是预加载库，继续查看源码</p>
+<pre><code class="language-cpp">/*
+&nbsp; &nbsp; ns&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;加载的命名空间=调用者的命名空间
+&nbsp; &nbsp; start_with&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;调用者的soinfo
+&nbsp; &nbsp; library_names&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;所有加载库名称
+&nbsp; &nbsp; library_names_count&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;加载库数量
+&nbsp; &nbsp; soinfos&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;保存加载完成的soinfo
+&nbsp; &nbsp; ld_preloads&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;保存预加载库,没有可以为null
+&nbsp; &nbsp; ld_preloads_count&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;预加载库数量
+&nbsp; &nbsp; extinfo&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;Android调用附带
+&nbsp; &nbsp; add_as_children&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; 是否作为start_with的子库
+&nbsp; &nbsp; search_linked_namespaces&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; 查询链接命名空间
+&nbsp; &nbsp; namespaces&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;链接命名空间
+*/
+bool find_libraries(android_namespace_t* ns,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;soinfo* start_with,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;const char* const library_names[],
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;size_t library_names_count,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;soinfo* soinfos[],
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;std::vector&lt;soinfo*&gt;* ld_preloads,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;size_t ld_preloads_count,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;int rtld_flags,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;const android_dlextinfo* extinfo,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;bool add_as_children,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;std::vector&lt;android_namespace_t*&gt;* namespaces) {
+&nbsp;&nbsp;// Step 0: prepare.
+&nbsp;&nbsp;std::unordered_map&lt;const soinfo*, ElfReader&gt; readers_map;
+&nbsp;&nbsp;LoadTaskList load_tasks;
+
+&nbsp;&nbsp;for (size_t i = 0; i &lt; library_names_count; ++i) {
+&nbsp; &nbsp; const char* name = library_names[i];
+&nbsp; &nbsp; load_tasks.push_back(LoadTask::create(name, start_with, ns, &readers_map));
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;// If soinfos array is null allocate one on stack.
+&nbsp;&nbsp;// The array is needed in case of failure; for example
+&nbsp;&nbsp;// when library_names[] = {libone.so, libtwo.so} and libone.so
+&nbsp;&nbsp;// is loaded correctly but libtwo.so failed for some reason.
+&nbsp;&nbsp;// In this case libone.so should be unloaded on return.
+&nbsp;&nbsp;// See also implementation of failure_guard below.
+
+&nbsp;&nbsp;if (soinfos == nullptr) {
+&nbsp; &nbsp; size_t soinfos_size = sizeof(soinfo*)*library_names_count;
+&nbsp; &nbsp; soinfos = reinterpret_cast&lt;soinfo**&gt;(alloca(soinfos_size));
+&nbsp; &nbsp; memset(soinfos, 0, soinfos_size);
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;// list of libraries to link - see step 2.
+&nbsp;&nbsp;size_t soinfos_count = 0;
+
+&nbsp;&nbsp;auto scope_guard = android::base::make_scope_guard([&]() {
+&nbsp; &nbsp; for (LoadTask* t : load_tasks) {
+&nbsp; &nbsp;&nbsp; &nbsp;LoadTask::deleter(t);
+&nbsp; &nbsp; }
+&nbsp;&nbsp;});
+
+&nbsp;&nbsp;ZipArchiveCache zip_archive_cache;
+
+&nbsp;&nbsp;// Step 1: expand the list of load_tasks to include
+&nbsp;&nbsp;// all DT_NEEDED libraries (do not load them just yet)
+&nbsp;&nbsp;for (size_t i = 0; i&lt;load_tasks.size(); ++i) {
+&nbsp; &nbsp; LoadTask* task = load_tasks[i];
+&nbsp; &nbsp; soinfo* needed_by = task-&gt;get_needed_by();
+
+&nbsp; &nbsp; bool is_dt_needed = needed_by != nullptr && (needed_by != start_with || add_as_children);
+&nbsp; &nbsp; task-&gt;set_extinfo(is_dt_needed ? nullptr : extinfo);
+&nbsp; &nbsp; task-&gt;set_dt_needed(is_dt_needed);
+
+&nbsp; &nbsp; LD_LOG(kLogDlopen, "find_libraries(ns=%s): task=%s, is_dt_needed=%d", ns-&gt;get_name(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;task-&gt;get_name(), is_dt_needed);
+
+&nbsp; &nbsp; // Note: start from the namespace that is stored in the LoadTask. This namespace
+&nbsp; &nbsp; // is different from the current namespace when the LoadTask is for a transitive
+&nbsp; &nbsp; // dependency and the lib that created the LoadTask is not found in the
+&nbsp; &nbsp; // current namespace but in one of the linked namespace.
+&nbsp; &nbsp; if (!find_library_internal(const_cast&lt;android_namespace_t*&gt;(task-&gt;get_start_from()),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; task,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; &zip_archive_cache,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; &load_tasks,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; rtld_flags)) {
+&nbsp; &nbsp;&nbsp; &nbsp;return false;
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; soinfo* si = task-&gt;get_soinfo();
+
+&nbsp; &nbsp; if (is_dt_needed) {
+&nbsp; &nbsp;&nbsp; &nbsp;needed_by-&gt;add_child(si);
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; // When ld_preloads is not null, the first
+&nbsp; &nbsp; // ld_preloads_count libs are in fact ld_preloads.
+&nbsp; &nbsp; // 如果预加载库不为空则保存到ld_preloads中
+&nbsp; &nbsp; if (ld_preloads != nullptr && soinfos_count &lt; ld_preloads_count) {
+&nbsp; &nbsp;&nbsp; &nbsp;ld_preloads-&gt;push_back(si);
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; if (soinfos_count &lt; library_names_count) {
+&nbsp; &nbsp;&nbsp; &nbsp;soinfos[soinfos_count++] = si;
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+&nbsp;&nbsp;// 第一步已经完成so的加载，并都存在对应的soinfo
+
+&nbsp;&nbsp;// Step 2: Load libraries in random order (see b/24047022)
+&nbsp;&nbsp;LoadTaskList load_list;
+&nbsp;&nbsp;for (auto&& task : load_tasks) {
+&nbsp; &nbsp; soinfo* si = task-&gt;get_soinfo();
+&nbsp; &nbsp; auto pred = [&](const LoadTask* t) {
+&nbsp; &nbsp;&nbsp; &nbsp;return t-&gt;get_soinfo() == si;
+&nbsp; &nbsp; };
+
+&nbsp; &nbsp; // 库还未链接则添加到加载列表
+&nbsp; &nbsp; if (!si-&gt;is_linked() &&
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;std::find_if(load_list.begin(), load_list.end(), pred) == load_list.end() ) {
+&nbsp; &nbsp;&nbsp; &nbsp;load_list.push_back(task);
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+&nbsp;&nbsp;...省略
+
+&nbsp;&nbsp;// Step 3: pre-link all DT_NEEDED libraries in breadth first order.
+&nbsp;&nbsp;for (auto&& task : load_tasks) {
+&nbsp; &nbsp; soinfo* si = task-&gt;get_soinfo();
+&nbsp; &nbsp; // 第三步预链接解析所有Dynamic Section
+&nbsp; &nbsp; if (!si-&gt;is_linked() && !si-&gt;prelink_image()) {
+&nbsp; &nbsp;&nbsp; &nbsp;return false;
+&nbsp; &nbsp; }
+&nbsp; &nbsp; register_soinfo_tls(si);
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;// Step 4: Construct the global group. Note: DF_1_GLOBAL bit of a library is
+&nbsp;&nbsp;// determined at step 3.
+
+&nbsp;&nbsp;// Step 4-1: DF_1_GLOBAL bit is force set for LD_PRELOADed libs because they
+&nbsp;&nbsp;// must be added to the global group
+&nbsp;&nbsp;// 第四步构造全局组，这里使用了上面的预加载库，设置全局标志
+&nbsp;&nbsp;if (ld_preloads != nullptr) {
+&nbsp; &nbsp; for (auto&& si : *ld_preloads) {
+&nbsp; &nbsp;&nbsp; &nbsp;si-&gt;set_dt_flags_1(si-&gt;get_dt_flags_1() | DF_1_GLOBAL);
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;// Step 4-2: Gather all DF_1_GLOBAL libs which were newly loaded during this
+&nbsp;&nbsp;// run. These will be the new member of the global group
+&nbsp;&nbsp;soinfo_list_t new_global_group_members;
+&nbsp;&nbsp;for (auto&& task : load_tasks) {
+&nbsp; &nbsp; soinfo* si = task-&gt;get_soinfo();
+&nbsp; &nbsp; if (!si-&gt;is_linked() && (si-&gt;get_dt_flags_1() & DF_1_GLOBAL) != 0) {
+&nbsp; &nbsp;&nbsp; &nbsp;// 本次加载的全局库作为新的全局组
+&nbsp; &nbsp;&nbsp; &nbsp;new_global_group_members.push_back(si);
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;// Step 4-3: Add the new global group members to all the linked namespaces
+&nbsp;&nbsp;if (namespaces != nullptr) {
+&nbsp; &nbsp; for (auto linked_ns : *namespaces) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 将新的全局组添加到所有链接命名空间
+&nbsp; &nbsp;&nbsp; &nbsp;for (auto si : new_global_group_members) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (si-&gt;get_primary_namespace() != linked_ns) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; linked_ns-&gt;add_soinfo(si);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; si-&gt;add_secondary_namespace(linked_ns);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;// Step 5: Collect roots of local_groups.
+&nbsp;&nbsp;// Whenever needed_by-&gt;si link crosses a namespace boundary it forms its own local_group.
+&nbsp;&nbsp;// Here we collect new roots to link them separately later on. Note that we need to avoid
+&nbsp;&nbsp;// collecting duplicates. Also the order is important. They need to be linked in the same
+&nbsp;&nbsp;// BFS order we link individual libraries.
+&nbsp;&nbsp;std::vector&lt;soinfo*&gt; local_group_roots;
+&nbsp;&nbsp;if (start_with != nullptr && add_as_children) {
+&nbsp; &nbsp; local_group_roots.push_back(start_with);
+&nbsp;&nbsp;} else {
+&nbsp; &nbsp; CHECK(soinfos_count == 1);
+&nbsp; &nbsp; local_group_roots.push_back(soinfos[0]);
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;for (auto&& task : load_tasks) {
+&nbsp; &nbsp; soinfo* si = task-&gt;get_soinfo();
+&nbsp; &nbsp; soinfo* needed_by = task-&gt;get_needed_by();
+&nbsp; &nbsp; bool is_dt_needed = needed_by != nullptr && (needed_by != start_with || add_as_children);
+&nbsp; &nbsp; android_namespace_t* needed_by_ns =
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;is_dt_needed ? needed_by-&gt;get_primary_namespace() : ns;
+
+&nbsp; &nbsp; if (!si-&gt;is_linked() && si-&gt;get_primary_namespace() != needed_by_ns) {
+&nbsp; &nbsp;&nbsp; &nbsp;auto it = std::find(local_group_roots.begin(), local_group_roots.end(), si);
+&nbsp; &nbsp;&nbsp; &nbsp;LD_LOG(kLogDlopen,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; "Crossing namespace boundary (si=%s@%p, si_ns=%s@%p, needed_by=%s@%p, ns=%s@%p, needed_by_ns=%s@%p) adding to local_group_roots: %s",
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; si-&gt;get_realpath(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; si,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; si-&gt;get_primary_namespace()-&gt;get_name(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; si-&gt;get_primary_namespace(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; needed_by == nullptr ? "(nullptr)" : needed_by-&gt;get_realpath(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; needed_by,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; ns-&gt;get_name(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; ns,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; needed_by_ns-&gt;get_name(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; needed_by_ns,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; it == local_group_roots.end() ? "yes" : "no");
+
+&nbsp; &nbsp;&nbsp; &nbsp;if (it == local_group_roots.end()) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;local_group_roots.push_back(si);
+&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;// Step 6: Link all local groups
+&nbsp;&nbsp;for (auto root : local_group_roots) {
+&nbsp; &nbsp; soinfo_list_t local_group;
+&nbsp; &nbsp; android_namespace_t* local_group_ns = root-&gt;get_primary_namespace();
+
+&nbsp; &nbsp; walk_dependencies_tree(root,
+&nbsp; &nbsp;&nbsp; &nbsp;[&] (soinfo* si) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (local_group_ns-&gt;is_accessible(si)) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; local_group.push_back(si);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; return kWalkContinue;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;} else {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; return kWalkSkip;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;});
+
+&nbsp; &nbsp; // 获取全局组包含的soinfo，因为预加载库是一起加载的跟local_group_ns是同一个命名空间
+&nbsp; &nbsp; // 所有这里的全局组已经包含了预加载库
+&nbsp; &nbsp; soinfo_list_t global_group = local_group_ns-&gt;get_global_group();
+&nbsp; &nbsp; SymbolLookupList lookup_list(global_group, local_group);
+&nbsp; &nbsp; soinfo* local_group_root = local_group.front();
+
+&nbsp; &nbsp; bool linked = local_group.visit([&](soinfo* si) {
+&nbsp; &nbsp;&nbsp; &nbsp;// Even though local group may contain accessible soinfos from other namespaces
+&nbsp; &nbsp;&nbsp; &nbsp;// we should avoid linking them (because if they are not linked -&gt; they
+&nbsp; &nbsp;&nbsp; &nbsp;// are in the local_group_roots and will be linked later).
+&nbsp; &nbsp;&nbsp; &nbsp;if (!si-&gt;is_linked() && si-&gt;get_primary_namespace() == local_group_ns) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;const android_dlextinfo* link_extinfo = nullptr;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (si == soinfos[0] || reserved_address_recursive) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // Only forward extinfo for the first library unless the recursive
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // flag is set.
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; link_extinfo = extinfo;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (__libc_shared_globals()-&gt;load_hook) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; __libc_shared_globals()-&gt;load_hook(si-&gt;load_bias, si-&gt;phdr, si-&gt;phnum);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;lookup_list.set_dt_symbolic_lib(si-&gt;has_DT_SYMBOLIC ? si : nullptr);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 链接库使用上面的lookup_list
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (!si-&gt;link_image(lookup_list, local_group_root, link_extinfo, &relro_fd_offset) ||
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;!get_cfi_shadow()-&gt;AfterLoad(si, solist_get_head())) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; return false;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;}
+
+&nbsp; &nbsp;&nbsp; &nbsp;return true;
+&nbsp; &nbsp; });
+
+&nbsp; &nbsp; if (!linked) {
+&nbsp; &nbsp;&nbsp; &nbsp;return false;
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+&nbsp;&nbsp;...省略
+
+&nbsp;&nbsp;return true;
+}</code></pre>
+<p>经上面代码注释了解到预加载库作为首先加载的库，且库调用<code>si-&gt;set_dt_flags_1(si-&gt;get_dt_flags_1() | DF_1_GLOBAL);</code>设置了<code>DF_1_GLOBAL</code>标志，后续再将全局库添加到它所有的链接命名空间内</p>
+<pre><code class="language-cpp">&nbsp;&nbsp;if (namespaces != nullptr) {
+&nbsp; &nbsp; for (auto linked_ns : *namespaces) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 将新的全局组添加到所有链接命名空间
+&nbsp; &nbsp;&nbsp; &nbsp;for (auto si : new_global_group_members) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (si-&gt;get_primary_namespace() != linked_ns) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; linked_ns-&gt;add_soinfo(si);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; si-&gt;add_secondary_namespace(linked_ns);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;// 获取全局库就是根据 DF_1_GLOBAL 来获取
+&nbsp;&nbsp;soinfo_list_t android_namespace_t::get_global_group() {
+&nbsp;&nbsp;soinfo_list_t global_group;
+&nbsp;&nbsp;soinfo_list().for_each([&](soinfo* si) {
+&nbsp; &nbsp; if ((si-&gt;get_dt_flags_1() & DF_1_GLOBAL) != 0) {
+&nbsp; &nbsp;&nbsp; &nbsp;global_group.push_back(si);
+&nbsp; &nbsp; }
+&nbsp;&nbsp;});
+
+&nbsp;&nbsp;return global_group;
+}</code></pre>
+<p>我们后面添加全局库就按照这个步骤来，后续查找符号时全局库集合调用<code>local_group_ns-&gt;get_global_group();</code>，因为我们本身加载的全局库跟待加载的库都在一个命名空间所以这里包含了我们的全局库，接下来开始链接库<code>si-&gt;link_image(lookup_list, local_group_root, link_extinfo, &relro_fd_offset) ||!get_cfi_shadow()-&gt;AfterLoad(si, solist_get_head())</code> 其中<code>lookup_list</code>包含了全局组和本地组，其中<code>link_image</code>中调用了<code>relocate(lookup_list)</code>来重定向库的导入符号</p>
+<pre><code class="language-cpp">bool soinfo::link_image(const SymbolLookupList& lookup_list, soinfo* local_group_root,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;const android_dlextinfo* extinfo, size_t* relro_fd_offset) {
+&nbsp;&nbsp;if (is_image_linked()) {
+&nbsp; &nbsp; // already linked.
+&nbsp; &nbsp; return true;
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;if (g_is_ldd && !is_main_executable()) {
+&nbsp; &nbsp; async_safe_format_fd(STDOUT_FILENO, "\t%s =&gt; %s (%p)\n", get_soname(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; get_realpath(), reinterpret_cast&lt;void*&gt;(base));
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;local_group_root_ = local_group_root;
+&nbsp;&nbsp;if (local_group_root_ == nullptr) {
+&nbsp; &nbsp; local_group_root_ = this;
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;if ((flags_ & FLAG_LINKER) == 0 && local_group_root_ == this) {
+&nbsp; &nbsp; target_sdk_version_ = get_application_target_sdk_version();
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;...省略
+
+&nbsp;&nbsp;if (!relocate(lookup_list)) {
+&nbsp; &nbsp; return false;
+&nbsp;&nbsp;}
+&nbsp;&nbsp;...省略
+}</code></pre>
+<p>符号重定向源码分析</p>
+<pre><code class="language-cpp">bool soinfo::relocate(const SymbolLookupList& lookup_list) {
+
+&nbsp;&nbsp;VersionTracker version_tracker;
+
+&nbsp;&nbsp;if (!version_tracker.init(this)) {
+&nbsp; &nbsp; return false;
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;Relocator relocator(version_tracker, lookup_list);
+&nbsp;&nbsp;relocator.si = this;
+&nbsp;&nbsp;relocator.si_strtab = strtab_;
+&nbsp;&nbsp;relocator.si_strtab_size = has_min_version(1) ? strtab_size_ : SIZE_MAX;
+&nbsp;&nbsp;relocator.si_symtab = symtab_;
+&nbsp;&nbsp;relocator.tlsdesc_args = &tlsdesc_args_;
+&nbsp;&nbsp;relocator.tls_tp_base = __libc_shared_globals()-&gt;static_tls_layout.offset_thread_pointer();
+
+&nbsp;&nbsp;if (android_relocs_ != nullptr) {
+&nbsp; &nbsp; // check signature
+&nbsp; &nbsp; if (android_relocs_size_ &gt; 3 &&
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;android_relocs_[0] == 'A' &&
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;android_relocs_[1] == 'P' &&
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;android_relocs_[2] == 'S' &&
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;android_relocs_[3] == '2') {
+&nbsp; &nbsp;&nbsp; &nbsp;DEBUG("[ android relocating %s ]", get_realpath());
+
+&nbsp; &nbsp;&nbsp; &nbsp;const uint8_t* packed_relocs = android_relocs_ + 4;
+&nbsp; &nbsp;&nbsp; &nbsp;const size_t packed_relocs_size = android_relocs_size_ - 4;
+
+&nbsp; &nbsp;&nbsp; &nbsp;if (!packed_relocate&lt;RelocMode::Typical&gt;(relocator, sleb128_decoder(packed_relocs, packed_relocs_size))) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return false;
+&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp; } else {
+&nbsp; &nbsp;&nbsp; &nbsp;DL_ERR("bad android relocation header.");
+&nbsp; &nbsp;&nbsp; &nbsp;return false;
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;if (relr_ != nullptr) {
+&nbsp; &nbsp; DEBUG("[ relocating %s relr ]", get_realpath());
+&nbsp; &nbsp; if (!relocate_relr()) {
+&nbsp; &nbsp;&nbsp; &nbsp;return false;
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+// rela重定向
+#if defined(USE_RELA)
+&nbsp;&nbsp;if (rela_ != nullptr) {
+&nbsp; &nbsp; DEBUG("[ relocating %s rela ]", get_realpath());
+
+&nbsp; &nbsp; if (!plain_relocate&lt;RelocMode::Typical&gt;(relocator, rela_, rela_count_)) {
+&nbsp; &nbsp;&nbsp; &nbsp;return false;
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+&nbsp;&nbsp;if (plt_rela_ != nullptr) {
+&nbsp; &nbsp; DEBUG("[ relocating %s plt rela ]", get_realpath());
+&nbsp; &nbsp; if (!plain_relocate&lt;RelocMode::JumpTable&gt;(relocator, plt_rela_, plt_rela_count_)) {
+&nbsp; &nbsp;&nbsp; &nbsp;return false;
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+#else
+// rel重定向
+&nbsp;&nbsp;if (rel_ != nullptr) {
+&nbsp; &nbsp; DEBUG("[ relocating %s rel ]", get_realpath());
+&nbsp; &nbsp; if (!plain_relocate&lt;RelocMode::Typical&gt;(relocator, rel_, rel_count_)) {
+&nbsp; &nbsp;&nbsp; &nbsp;return false;
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+&nbsp;&nbsp;if (plt_rel_ != nullptr) {
+&nbsp; &nbsp; DEBUG("[ relocating %s plt rel ]", get_realpath());
+&nbsp; &nbsp; if (!plain_relocate&lt;RelocMode::JumpTable&gt;(relocator, plt_rel_, plt_rel_count_)) {
+&nbsp; &nbsp;&nbsp; &nbsp;return false;
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+#endif
+
+&nbsp;&nbsp;// Once the tlsdesc_args_ vector's size is finalized, we can write the addresses of its elements
+&nbsp;&nbsp;// into the TLSDESC relocations.
+#if defined(__aarch64__)
+&nbsp;&nbsp;// Bionic currently only implements TLSDESC for arm64.
+&nbsp;&nbsp;for (const std::pair&lt;TlsDescriptor*, size_t&gt;& pair : relocator.deferred_tlsdesc_relocs) {
+&nbsp; &nbsp; TlsDescriptor* desc = pair.first;
+&nbsp; &nbsp; desc-&gt;func = tlsdesc_resolver_dynamic;
+&nbsp; &nbsp; desc-&gt;arg = reinterpret_cast&lt;size_t&gt;(&tlsdesc_args_[pair.second]);
+&nbsp;&nbsp;}
+#endif
+
+&nbsp;&nbsp;return true;
+}</code></pre>
+<p>最终调用 <code>plain_relocate()</code></p>
+<pre><code class="language-cpp">template &lt;RelocMode OptMode, typename ...Args&gt;
+static bool plain_relocate(Relocator& relocator, Args ...args) {
+&nbsp;&nbsp;return needs_slow_relocate_loop(relocator) ?
+&nbsp; &nbsp;&nbsp; &nbsp;plain_relocate_impl&lt;RelocMode::General&gt;(relocator, args...) :
+&nbsp; &nbsp;&nbsp; &nbsp;plain_relocate_impl&lt;OptMode&gt;(relocator, args...);
+}
+
+template &lt;RelocMode Mode&gt;
+__attribute__((noinline))
+static bool plain_relocate_impl(Relocator& relocator, rel_t* rels, size_t rel_count) {
+&nbsp;&nbsp;for (size_t i = 0; i &lt; rel_count; ++i) {
+&nbsp; &nbsp; if (!process_relocation&lt;Mode&gt;(relocator, rels[i])) {
+&nbsp; &nbsp;&nbsp; &nbsp;return false;
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+&nbsp;&nbsp;return true;
+}
+
+template &lt;RelocMode Mode&gt;
+__attribute__((always_inline))
+static inline bool process_relocation(Relocator& relocator, const rel_t& reloc) {
+&nbsp;&nbsp;return Mode == RelocMode::General ?
+&nbsp; &nbsp;&nbsp; &nbsp;process_relocation_general(relocator, reloc) :
+&nbsp; &nbsp;&nbsp; &nbsp;process_relocation_impl&lt;Mode&gt;(relocator, reloc);
+}
+
+__attribute__((noinline))
+static bool process_relocation_general(Relocator& relocator, const rel_t& reloc) {
+&nbsp;&nbsp;return process_relocation_impl&lt;RelocMode::General&gt;(relocator, reloc);
+}</code></pre>
+<p>最终实现符号重定向是在<code>process_relocation_impl</code>方法</p>
+<pre><code class="language-cpp">template &lt;RelocMode Mode&gt;
+__attribute__((always_inline))
+static bool process_relocation_impl(Relocator& relocator, const rel_t& reloc) {
+&nbsp;&nbsp;constexpr bool IsGeneral = Mode == RelocMode::General;
+
+&nbsp;&nbsp;void* const rel_target = reinterpret_cast&lt;void*&gt;(reloc.r_offset + relocator.si-&gt;load_bias);
+&nbsp;&nbsp;const uint32_t r_type = ELFW(R_TYPE)(reloc.r_info);
+&nbsp;&nbsp;const uint32_t r_sym = ELFW(R_SYM)(reloc.r_info);
+
+&nbsp;&nbsp;soinfo* found_in = nullptr;
+&nbsp;&nbsp;const ElfW(Sym)* sym = nullptr;
+&nbsp;&nbsp;const char* sym_name = nullptr;
+&nbsp;&nbsp;ElfW(Addr) sym_addr = 0;
+
+&nbsp;&nbsp;if (r_sym != 0) {
+&nbsp; &nbsp; // 获取重定向的符号名
+&nbsp; &nbsp; sym_name = relocator.get_string(relocator.si_symtab[r_sym].st_name);
+&nbsp;&nbsp;}
+
+ ...省略
+
+#if defined(USE_RELA)
+&nbsp;&nbsp;auto get_addend_rel&nbsp; &nbsp;= [&]() -&gt; ElfW(Addr) { return reloc.r_addend; };
+&nbsp;&nbsp;auto get_addend_norel = [&]() -&gt; ElfW(Addr) { return reloc.r_addend; };
+#else
+&nbsp;&nbsp;auto get_addend_rel&nbsp; &nbsp;= [&]() -&gt; ElfW(Addr) { return *static_cast&lt;ElfW(Addr)*&gt;(rel_target); };
+&nbsp;&nbsp;auto get_addend_norel = [&]() -&gt; ElfW(Addr) { return 0; };
+#endif
+&nbsp; &nbsp; // 通常符号都不是STT_TLS类型
+&nbsp;&nbsp;if (IsGeneral && is_tls_reloc(r_type)) {
+&nbsp; &nbsp; ... 省略
+&nbsp;&nbsp;} else {
+&nbsp; &nbsp; if (r_sym == 0) {
+&nbsp; &nbsp;&nbsp; &nbsp;// Do nothing.
+&nbsp; &nbsp; } else {
+&nbsp; &nbsp;&nbsp; &nbsp;// 这里具体查找符号
+&nbsp; &nbsp;&nbsp; &nbsp;if (!lookup_symbol&lt;IsGeneral&gt;(relocator, r_sym, sym_name, &found_in, &sym)) return false;
+&nbsp; &nbsp;&nbsp; &nbsp;if (sym != nullptr) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;const bool should_protect_segments = handle_text_relocs &&
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;found_in == relocator.si &&
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;ELF_ST_TYPE(sym-&gt;st_info) == STT_GNU_IFUNC;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (should_protect_segments && !protect_segments()) return false;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 计算符号地址ElfW(Sym) 加上模块基址
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;sym_addr = found_in-&gt;resolve_symbol_address(sym);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (should_protect_segments && !unprotect_segments()) return false;
+&nbsp; &nbsp;&nbsp; &nbsp;} else if constexpr (IsGeneral) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// A weak reference to an undefined symbol. We typically use a zero symbol address, but
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// use the relocation base for PC-relative relocations, so that the value written is zero.
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;switch (r_type) {
+#if defined(__x86_64__)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; case R_X86_64_PC32:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;sym_addr = reinterpret_cast&lt;ElfW(Addr)&gt;(rel_target);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;break;
+#elif defined(__i386__)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; case R_386_PC32:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;sym_addr = reinterpret_cast&lt;ElfW(Addr)&gt;(rel_target);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;break;
+#endif
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;// 大部分符号类型都是 R_GENERIC_JUMP_SLOT 
+&nbsp;&nbsp;if constexpr (IsGeneral || Mode == RelocMode::JumpTable) {
+&nbsp; &nbsp; if (r_type == R_GENERIC_JUMP_SLOT) {
+&nbsp; &nbsp;&nbsp; &nbsp;count_relocation_if&lt;IsGeneral&gt;(kRelocAbsolute);
+&nbsp; &nbsp;&nbsp; &nbsp;const ElfW(Addr) result = sym_addr + get_addend_norel();
+&nbsp; &nbsp;&nbsp; &nbsp;trace_reloc("RELO JMP_SLOT %16p &lt;- %16p %s",
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;rel_target, reinterpret_cast&lt;void*&gt;(result), sym_name);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 赋值
+&nbsp; &nbsp;&nbsp; &nbsp;*static_cast&lt;ElfW(Addr)*&gt;(rel_target) = result;
+&nbsp; &nbsp;&nbsp; &nbsp;return true;
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+&nbsp;&nbsp;...省略其它类型符号地址计算及赋值
+}</code></pre>
+<p>其中最关键的符号查找调用<code>lookup_symbol</code></p>
+<pre><code class="language-cpp">template &lt;bool DoLogging&gt;
+__attribute__((always_inline))
+// relocator 就是前面传进来包含全局组和本地组的soinfos，全局组排在最前面
+static inline bool lookup_symbol(Relocator& relocator, uint32_t r_sym, const char* sym_name,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;soinfo** found_in, const ElfW(Sym)** sym) {
+&nbsp;&nbsp;if (r_sym == relocator.cache_sym_val) {
+&nbsp; &nbsp; // 如果是上次查询到的符号则没有必要再次查询
+&nbsp; &nbsp; *found_in = relocator.cache_si;
+&nbsp; &nbsp; *sym = relocator.cache_sym;
+&nbsp; &nbsp; count_relocation_if&lt;DoLogging&gt;(kRelocSymbolCached);
+&nbsp;&nbsp;} else {
+&nbsp; &nbsp; // 判断版本是否匹配
+&nbsp; &nbsp; const version_info* vi = nullptr;
+&nbsp; &nbsp; if (!relocator.si-&gt;lookup_version_info(relocator.version_tracker, r_sym, sym_name, &vi)) {
+&nbsp; &nbsp;&nbsp; &nbsp;return false;
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; soinfo* local_found_in = nullptr;
+&nbsp; &nbsp; // 最终调用soinfo_do_lookup查询符号
+&nbsp; &nbsp; const ElfW(Sym)* local_sym = soinfo_do_lookup(sym_name, vi, &local_found_in, relocator.lookup_list);
+
+&nbsp; &nbsp; relocator.cache_sym_val = r_sym;
+&nbsp; &nbsp; relocator.cache_si = local_found_in;
+&nbsp; &nbsp; relocator.cache_sym = local_sym;
+&nbsp; &nbsp; *found_in = local_found_in;
+&nbsp; &nbsp; *sym = local_sym;
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;if (*sym == nullptr) {
+&nbsp; &nbsp; if (ELF_ST_BIND(relocator.si_symtab[r_sym].st_info) != STB_WEAK) {
+&nbsp; &nbsp;&nbsp; &nbsp;DL_ERR("cannot locate symbol \"%s\" referenced by \"%s\"...", sym_name, relocator.si-&gt;get_realpath());
+&nbsp; &nbsp;&nbsp; &nbsp;return false;
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;count_relocation_if&lt;DoLogging&gt;(kRelocSymbol);
+&nbsp;&nbsp;return true;
+}
+
+const ElfW(Sym)* soinfo_do_lookup(const char* name, const version_info* vi,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; soinfo** si_found_in, const SymbolLookupList& lookup_list) {
+&nbsp;&nbsp;return lookup_list.needs_slow_path() ?
+&nbsp; &nbsp;&nbsp; &nbsp;soinfo_do_lookup_impl&lt;true&gt;(name, vi, si_found_in, lookup_list) :
+&nbsp; &nbsp;&nbsp; &nbsp;soinfo_do_lookup_impl&lt;false&gt;(name, vi, si_found_in, lookup_list);
+}
+
+template &lt;bool IsGeneral&gt;
+__attribute__((noinline)) static const ElfW(Sym)*
+// 最终查找符号的实现函数
+soinfo_do_lookup_impl(const char* name, const version_info* vi,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; soinfo** si_found_in, const SymbolLookupList& lookup_list) {
+&nbsp;&nbsp;const auto [ hash, name_len ] = calculate_gnu_hash(name);
+&nbsp;&nbsp;constexpr uint32_t kBloomMaskBits = sizeof(ElfW(Addr)) * 8;
+&nbsp;&nbsp;SymbolName elf_symbol_name(name);
+&nbsp;&nbsp;// 这里的lookup_list正是调用 link_image传入的SymbolLookupLib，全局库在最前面
+&nbsp;&nbsp;const SymbolLookupLib* end = lookup_list.end();
+&nbsp;&nbsp;const SymbolLookupLib* it = lookup_list.begin();
+
+&nbsp;&nbsp;while (true) {
+&nbsp; &nbsp; const SymbolLookupLib* lib;
+&nbsp; &nbsp; uint32_t sym_idx;
+
+&nbsp; &nbsp; // Iterate over libraries until we find one whose Bloom filter matches the symbol we're
+&nbsp; &nbsp; // searching for.
+&nbsp; &nbsp; // 每个库挨个查找有没有指定符号
+&nbsp; &nbsp; while (true) {
+&nbsp; &nbsp;&nbsp; &nbsp;if (it == end) return nullptr;
+&nbsp; &nbsp;&nbsp; &nbsp;lib = it++;
+
+&nbsp; &nbsp;&nbsp; &nbsp;if (IsGeneral && lib-&gt;needs_sysv_lookup()) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 没有hash表则直接查找符号名
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (const ElfW(Sym)* sym = lib-&gt;si_-&gt;find_symbol_by_name(elf_symbol_name, vi)) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; *si_found_in = lib-&gt;si_;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; return sym;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;continue;
+&nbsp; &nbsp;&nbsp; &nbsp;}
+
+&nbsp; &nbsp;&nbsp; &nbsp;if (IsGeneral) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;TRACE_TYPE(LOOKUP, "SEARCH %s in %s@%p (gnu)",
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; name, lib-&gt;si_-&gt;get_realpath(), reinterpret_cast&lt;void*&gt;(lib-&gt;si_-&gt;base));
+&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp;&nbsp;&nbsp;// 计算符号hash桶查询链
+&nbsp; &nbsp;&nbsp; &nbsp;const uint32_t word_num = (hash / kBloomMaskBits) & lib-&gt;gnu_maskwords_;
+&nbsp; &nbsp;&nbsp; &nbsp;const ElfW(Addr) bloom_word = lib-&gt;gnu_bloom_filter_[word_num];
+&nbsp; &nbsp;&nbsp; &nbsp;const uint32_t h1 = hash % kBloomMaskBits;
+&nbsp; &nbsp;&nbsp; &nbsp;const uint32_t h2 = (hash &gt;&gt; lib-&gt;gnu_shift2_) % kBloomMaskBits;
+
+&nbsp; &nbsp;&nbsp; &nbsp;if ((1 & (bloom_word &gt;&gt; h1) & (bloom_word &gt;&gt; h2)) == 1) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;sym_idx = lib-&gt;gnu_bucket_[hash % lib-&gt;gnu_nbucket_];
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (sym_idx != 0) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;}
+
+&nbsp; &nbsp;&nbsp; &nbsp;if (IsGeneral) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;TRACE_TYPE(LOOKUP, "NOT FOUND %s in %s@%p",
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; name, lib-&gt;si_-&gt;get_realpath(), reinterpret_cast&lt;void*&gt;(lib-&gt;si_-&gt;base));
+&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; // Search the library's hash table chain.
+&nbsp; &nbsp; ElfW(Versym) verneed = kVersymNotNeeded;
+&nbsp; &nbsp; bool calculated_verneed = false;
+
+&nbsp; &nbsp; uint32_t chain_value = 0;
+&nbsp; &nbsp; const ElfW(Sym)* sym = nullptr;
+&nbsp; &nbsp; // 根据符号hash快速查找
+&nbsp; &nbsp; do {
+&nbsp; &nbsp;&nbsp; &nbsp;sym = lib-&gt;symtab_ + sym_idx;
+&nbsp; &nbsp;&nbsp; &nbsp;chain_value = lib-&gt;gnu_chain_[sym_idx];
+&nbsp; &nbsp;&nbsp; &nbsp;if ((chain_value &gt;&gt; 1) == (hash &gt;&gt; 1)) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (vi != nullptr && !calculated_verneed) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; calculated_verneed = true;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; verneed = find_verdef_version_index(lib-&gt;si_, vi);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 查找必须版本匹配且符号被定义为全局
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (check_symbol_version(lib-&gt;versym_, sym_idx, verneed) &&
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;static_cast&lt;size_t&gt;(sym-&gt;st_name) + name_len + 1 &lt;= lib-&gt;strtab_size_ &&
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;memcmp(lib-&gt;strtab_ + sym-&gt;st_name, name, name_len + 1) == 0 &&
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;is_symbol_global_and_defined(lib-&gt;si_, sym)) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; *si_found_in = lib-&gt;si_;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; if (IsGeneral) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;TRACE_TYPE(LOOKUP, "FOUND %s in %s (%p) %zd",
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;name, lib-&gt;si_-&gt;get_realpath(), reinterpret_cast&lt;void*&gt;(sym-&gt;st_value),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;static_cast&lt;size_t&gt;(sym-&gt;st_size));
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; }
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; return sym;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;++sym_idx;
+&nbsp; &nbsp; } while ((chain_value & 1) == 0);
+
+&nbsp; &nbsp; if (IsGeneral) {
+&nbsp; &nbsp;&nbsp; &nbsp;TRACE_TYPE(LOOKUP, "NOT FOUND %s in %s@%p",
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;name, lib-&gt;si_-&gt;get_realpath(), reinterpret_cast&lt;void*&gt;(lib-&gt;si_-&gt;base));
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+}</code></pre>
+<p>可以发现最终实现符号查找在<code>soinfo_do_lookup_impl</code>查找规则是先查找全局库后查找依赖库，有hash表则查询hash表没用则直接查询符号名称，hash表也分为<code>elf hash</code>（低版本）与<code>gnu hash</code>（高版本）</p>
+<p>因此我们已经知道了添加全局库的步骤如下</p>
+<ol>
+<li>将该全局库<code>soinfo</code>添加<code>DF_1_GLOBAL</code>标志<code>si-&gt;set_dt_flags_1(si-&gt;get_dt_flags_1() | DF_1_GLOBAL)</code></li>
+<li>添加该<code>soinfo</code>到所有链接命名空间<code>linked_ns-&gt;add_soinfo(si);si-&gt;add_secondary_namespace(linked_ns);</code></li>
+</ol>
+<p>分析源码也可知只有在<code>linker</code>初始化执行时才会有全局库的加载，后续使用<code>dlopen</code>并未解析，那么后续创建的命名空间也会包含全局库吗</p>
+<pre><code class="language-cpp">android_namespace_t* create_namespace(const void* caller_addr,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;const char* name,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;const char* ld_library_path,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;const char* default_library_path,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;uint64_t type,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;const char* permitted_when_isolated_path,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;android_namespace_t* parent_namespace) {
+&nbsp;&nbsp;// 创建命名空间肯定会有一个父命名空间&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;
+&nbsp;&nbsp;if (parent_namespace == nullptr) {
+&nbsp; &nbsp; // if parent_namespace is nullptr -&gt; set it to the caller namespace
+&nbsp; &nbsp; soinfo* caller_soinfo = find_containing_library(caller_addr);
+
+&nbsp; &nbsp; parent_namespace = caller_soinfo != nullptr ?
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;caller_soinfo-&gt;get_primary_namespace() :
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;g_anonymous_namespace;
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;ProtectedDataGuard guard;
+&nbsp;&nbsp;std::vector&lt;std::string&gt; ld_library_paths;
+&nbsp;&nbsp;std::vector&lt;std::string&gt; default_library_paths;
+&nbsp;&nbsp;std::vector&lt;std::string&gt; permitted_paths;
+
+&nbsp;&nbsp;parse_path(ld_library_path, ":", &ld_library_paths);
+&nbsp;&nbsp;parse_path(default_library_path, ":", &default_library_paths);
+&nbsp;&nbsp;parse_path(permitted_when_isolated_path, ":", &permitted_paths);
+
+&nbsp;&nbsp;android_namespace_t* ns = new (g_namespace_allocator.alloc()) android_namespace_t();
+&nbsp;&nbsp;ns-&gt;set_name(name);
+&nbsp;&nbsp;ns-&gt;set_isolated((type & ANDROID_NAMESPACE_TYPE_ISOLATED) != 0);
+&nbsp;&nbsp;ns-&gt;set_greylist_enabled((type & ANDROID_NAMESPACE_TYPE_GREYLIST_ENABLED) != 0);
+&nbsp;&nbsp;ns-&gt;set_also_used_as_anonymous((type & ANDROID_NAMESPACE_TYPE_ALSO_USED_AS_ANONYMOUS) != 0);
+
+&nbsp;&nbsp;// Android Java加载库会附带ANDROID_NAMESPACE_TYPE_SHARED标志
+&nbsp;&nbsp;if ((type & ANDROID_NAMESPACE_TYPE_SHARED) != 0) {
+&nbsp; &nbsp; // append parent namespace paths.
+&nbsp; &nbsp; // 复制父命名空间的库加载路径，以及允许的路径
+&nbsp; &nbsp; std::copy(parent_namespace-&gt;get_ld_library_paths().begin(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;parent_namespace-&gt;get_ld_library_paths().end(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;back_inserter(ld_library_paths));
+
+&nbsp; &nbsp; std::copy(parent_namespace-&gt;get_default_library_paths().begin(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;parent_namespace-&gt;get_default_library_paths().end(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;back_inserter(default_library_paths));
+
+&nbsp; &nbsp; std::copy(parent_namespace-&gt;get_permitted_paths().begin(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;parent_namespace-&gt;get_permitted_paths().end(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;back_inserter(permitted_paths));
+
+&nbsp; &nbsp; // If shared - clone the parent namespace
+&nbsp; &nbsp; // Java调用完全继承所有soinfo
+&nbsp; &nbsp; add_soinfos_to_namespace(parent_namespace-&gt;soinfo_list(), ns);
+&nbsp; &nbsp; // and copy parent namespace links
+&nbsp; &nbsp; // 同时继承链接命名空间
+&nbsp; &nbsp; for (auto& link : parent_namespace-&gt;linked_namespaces()) {
+&nbsp; &nbsp;&nbsp; &nbsp;ns-&gt;add_linked_namespace(link.linked_namespace(), link.shared_lib_sonames(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; link.allow_all_shared_libs());
+&nbsp; &nbsp; }
+&nbsp;&nbsp;} else {
+&nbsp; &nbsp; // If not shared - copy only the shared group
+&nbsp; &nbsp; // 非Java调用只复制共享的库
+&nbsp; &nbsp; add_soinfos_to_namespace(parent_namespace-&gt;get_shared_group(), ns);
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;ns-&gt;set_ld_library_paths(std::move(ld_library_paths));
+&nbsp;&nbsp;ns-&gt;set_default_library_paths(std::move(default_library_paths));
+&nbsp;&nbsp;ns-&gt;set_permitted_paths(std::move(permitted_paths));
+
+&nbsp;&nbsp;if (ns-&gt;is_also_used_as_anonymous() && !set_anonymous_namespace(ns)) {
+&nbsp; &nbsp; DL_ERR("failed to set namespace: [name=\"%s\", ld_library_path=\"%s\", default_library_paths=\"%s\""
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;" permitted_paths=\"%s\"] as the anonymous namespace",
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;ns-&gt;get_name(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;android::base::Join(ns-&gt;get_ld_library_paths(), ':').c_str(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;android::base::Join(ns-&gt;get_default_library_paths(), ':').c_str(),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;android::base::Join(ns-&gt;get_permitted_paths(), ':').c_str());
+&nbsp; &nbsp; return nullptr;
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;return ns;
+}
+
+soinfo_list_t android_namespace_t::get_shared_group() {
+&nbsp;&nbsp;if (this == &g_default_namespace) {
+&nbsp; &nbsp; return get_global_group();
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;soinfo_list_t shared_group;
+&nbsp;&nbsp;soinfo_list().for_each([&](soinfo* si) {
+&nbsp; &nbsp; if ((si-&gt;get_rtld_flags() & RTLD_GLOBAL) != 0) {
+&nbsp; &nbsp;&nbsp; &nbsp;shared_group.push_back(si);
+&nbsp; &nbsp; }
+&nbsp;&nbsp;});
+
+&nbsp;&nbsp;return shared_group;
+}</code></pre>
+<p>这里JAVA使用命名空间一般有两个，都是跟<code>ClassLoader</code>绑定在一起，包含系统<code>ClassLoader</code>和应用<code>ClassLoader</code>，关于命名空间介绍可以查看我的另一篇文章<a href="https://www.52pojie.cn/thread-948942-1-1.html" target="_blank" rel="noopener noreferrer nofollow">Android7.0以上命名空间详解(dlopen限制)</a>，<code>get_shared_group</code>查找了命名空间内<code>soinfo</code>的<code>RTLD_GLOBAL</code>库查找，所以只要我们将全局库添加至所有命名空间并设置好标志后续创建的库都会默认包含我们的库。</p>
+<p>分析到这里我们的目的已经很明确了：1.设置全局标志。2.将库添加到所有命名空间。当然Android7.0以下没有命名空间则直接省略第二步。</p>
+<h3 id="36511055_代码实现添加全局库--参考[fake-linker](https://github.com/sanfengandroid/fake-linker)源码">代码实现添加全局库&nbsp;&nbsp;参考<a rel="nofollow noopener" href="https://github.com/sanfengAndroid/fake-linker" target="_blank" rel="noopener noreferrer nofollow">fake-linker</a>源码</h3>
+<ol>
+<li>
+<p>获取所有命名空间</p>
+<p>在<code>linker_main.cpp</code>中有<code>static soinfo* solist;</code>全局静态变量，通过它可以获取到所有已加载的<code>soinfo</code>进而得到所有命名空间，执行时机越早则找到的命名空间越全，可能存在部分Android使用的命名空间无法找到，只需要在Hook模块特殊处理<code>android_dlopen_ext</code>确保添加全局库即可</p>
+</li>
+<li>
+<p>设置全局库</p>
+<p>参考项目<a rel="nofollow noopener" href="https://github.com/sanfengAndroid/fake-linker" target="_blank" rel="noopener noreferrer nofollow">fake-linker</a>源码</p>
+</li>
+<li>
+<p>项目其它的一些处理</p>
+<ol>
+<li>每个Android版本<code>soinfo</code>几乎都有变动，且不同版本使用STL版本可能还不一样，因此针对每个API等级一个库，目前支持Android 5.0~Android 11</li>
+<li>源码涉及到一些<code>linker</code>内部符号查找，通过解析节区符号表来实现，通常来说<code>linker</code>都没有去除内部符号表，但是其它模块几乎都是去除掉的，因此对于某些特别手机<code>linker</code>去除掉内部符号表则无法使用</li>
+<li>由于执行时机的问题某些模块（&quot;libjavacore.so&quot;, &quot;libnativehelper.so&quot;, &quot;libnativeloader.so&quot;, &quot;libart.so&quot;, &quot;libopenjdk.so&quot;，我们在Application执行其系统环境已经准备好了）已经链接过了，这时需要调用提供的接口重新链接符号</li>
+<li>模块内部处理了<code>dlopen,dlsym</code>等函数，Hook模块可以拦截这些函数，然后调用提供的接口就可以恢复环境</li>
+<li>内部提供手动重链接和系统重链接，手动重链接自己实现解析符号因此可以设置过滤项</li>
+</ol>
+</li>
+</ol>
+<h3 id="36511055_总结">总结</h3>
+<p>通过设置<code>LD_PRELOAD</code>环境变量一是执行时机问题，二是权限问题，三是某些符号无法拦截等缺陷，而我们手动更改设置全局库则不受这些影响，甚至可以控制指定模块，指定符号的Hook，只是内部解析符号和适配Android版本稍微麻烦一点。</p>
+<p>上面代码分析可能有些乱，但是你只需要记住Android7.0以下全局库只需要设置<code>soinfo</code>的全局标志即可，Android7.0以上命名空间限制则还要要将全局库<code>soinfo</code>添加到所有命名空间即可，后续创建的命名空间必然继承全局库，然后因为执行时机问题一些库已经加载并链接了，因此我们要重新链接它的导入符号。</p>
+<p>其它的更多使用请等待更新。</p></div>
+<div class="parsedown-markdown-end_FLAG_ZXSQ" style="display:none"></div><br />
+原文链接点击这里<font size="5"> <a rel="nofollow noopener" href="https://sanfengandroid.github.io/2021/01/10/modify-linker-to-implement-plt-hook/" target="_blank">原文</a></font></td></tr></table>
+
+
+</div>
+<div id="comment_36511055" class="cm">
+</div>
+
+<h3 class="psth xs1"><span class="icon_ring vm"></span>免费评分</h3>
+<dl id="ratelog_36511055" class="rate">
+<dd style="margin:0">
+<div id="post_rate_36511055"></div>
+<table class="ratl">
+<tr>
+<th class="xw1" width="120"><a href="forum.php?mod=misc&amp;action=viewratings&amp;tid=1355522&amp;pid=36511055" onclick="showWindow('viewratings', this.href)" title="查看全部评分"> 参与人数 <span class="xi1">11</span></a></th><th class="xw1" width="80">吾爱币 <i><span class="xi1">+11</span></i></th>
+<th class="xw1" width="80">热心值 <i><span class="xi1">+11</span></i></th>
+<th>
+<a href="javascript:;" onclick="toggleRatelogCollapse('ratelog_36511055', this);" class="y xi2 op">收起</a>
+<i class="txt_h">理由</i>
+</th>
+</tr>
+<tbody class="ratl_l"><tr id="rate_36511055_1528250">
+<td>
+<a href="home.php?mod=space&amp;uid=1528250" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/52/82/50_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1528250" target="_blank">yuanyxh</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">用心讨论，共获提升！</td>
+</tr>
+<tr id="rate_36511055_824356">
+<td>
+<a href="home.php?mod=space&amp;uid=824356" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/82/43/56_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=824356" target="_blank">fengbolee</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">用心讨论，共获提升！</td>
+</tr>
+<tr id="rate_36511055_1082479">
+<td>
+<a href="home.php?mod=space&amp;uid=1082479" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/08/24/79_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1082479" target="_blank">azcolf</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">用心讨论，共获提升！</td>
+</tr>
+<tr id="rate_36511055_452479">
+<td>
+<a href="home.php?mod=space&amp;uid=452479" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/45/24/79_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=452479" target="_blank">独行风云</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">感谢发布原创作品，吾爱破解论坛因你更精彩！</td>
+</tr>
+<tr id="rate_36511055_1046203">
+<td>
+<a href="home.php?mod=space&amp;uid=1046203" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/04/62/03_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1046203" target="_blank">5omggx</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">用心讨论，共获提升！</td>
+</tr>
+<tr id="rate_36511055_1156522">
+<td>
+<a href="home.php?mod=space&amp;uid=1156522" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/15/65/22_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1156522" target="_blank">qaz007</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">用心讨论，共获提升！</td>
+</tr>
+<tr id="rate_36511055_1161663">
+<td>
+<a href="home.php?mod=space&amp;uid=1161663" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/16/16/63_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1161663" target="_blank">gaosld</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_36511055_1563680">
+<td>
+<a href="home.php?mod=space&amp;uid=1563680" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/56/36/80_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1563680" target="_blank">JMBQ</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">鼓励转贴优秀软件安全工具和文档！</td>
+</tr>
+<tr id="rate_36511055_1395630">
+<td>
+<a href="home.php?mod=space&amp;uid=1395630" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/39/56/30_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1395630" target="_blank">tomatobobot</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_36511055_684733">
+<td>
+<a href="home.php?mod=space&amp;uid=684733" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/68/47/33_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=684733" target="_blank">_pan</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">用心讨论，共获提升！</td>
+</tr>
+<tr id="rate_36511055_1555733">
+<td>
+<a href="home.php?mod=space&amp;uid=1555733" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/55/57/33_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1555733" target="_blank">杨辣子</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">牛逼！</td>
+</tr>
+</tbody>
+</table>
+<p class="ratc">
+<a href="forum.php?mod=misc&amp;action=viewratings&amp;tid=1355522&amp;pid=36511055" onclick="showWindow('viewratings', this.href)" title="查看全部评分" class="xi2">查看全部评分</a>
+</p>
+</dd>
+</dl>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div id="p_btn" class="mtw mbm hm cl">
+<a href="home.php?mod=spacecp&amp;ac=favorite&amp;type=thread&amp;id=1355522&amp;formhash=016523f8" rel="nofollow" id="k_favorite" onclick="showWindow(this.id, this.href, 'get', 0);" onmouseover="this.title = $('favoritenumber').innerHTML + ' 人收藏'" title="收藏本帖"><i><img src="https://static.52pojie.cn/static/image/common/fav.gif" alt="收藏" />收藏<span id="favoritenumber">35</span></i></a>
+<a href="javascript:;" id="ak_rate" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1355522&pid=36511055', 'get', -1);return false;" title="评分表立场"><i><img src="https://static.52pojie.cn/static/image/common/agree.gif" alt="免费评分" />免费评分</i></a>
+<a href="forum.php?mod=collection&amp;action=edit&amp;op=addthread&amp;tid=1355522" rel="nofollow" id="k_collect" onclick="showWindow(this.id, this.href);return false;" onmouseover="this.title = $('collectionnumber').innerHTML + ' 人淘帖'" title="淘好帖进专辑"><i><img src="https://static.52pojie.cn/static/image/common/collection.png" alt="分享" />淘帖<span id="collectionnumber" style="display:none">0</span></i></a>
+<a id="recommend_add" href="forum.php?mod=misc&amp;action=recommend&amp;do=add&amp;tid=1355522&amp;hash=016523f8" rel="nofollow" onclick="ajaxmenu(this, 3000, 1, 0, '43', 'recommendupdate(1)');return false;" onmouseover="this.title = $('recommendv_add').innerHTML + ' 人有用'" title="顶一下"><i><img src="https://static.52pojie.cn/static/image/common/rec_add.gif" alt="有用" />有用<span id="recommendv_add">3</span></i></a>
+<a id="pjf_sh" class="pjf-mh" href="javascript:;" title="微信分享" data-u="https://www.52pojie.cn/thread-1355522-1-1.html" data-t="Android 动态修改Linker实现LD_PRELOAD全局库PLT Hook" data-s="(出处: 吾爱破解 - 52pojie.cn)" data-mt="微信扫码分享帖子" data-g="打开微信「扫一扫」，点击右上角即可发送给好友或分享到朋友圈" data-cb="复制帖子链接" data-ok="已复制" data-ld="二维码生成中..." data-er="二维码加载失败，请点击下方复制链接" data-js="source/plugin/pojie52_float/static/qr.js?v=1.2.2"><i><em class="pjf-i pjf-i-wx"></em>微信分享</i></a></div>
+<div class="vw50_kfc_pb"><span style="color:#008000;"><p>发帖前要善用<strong>【<a href="//www.52pojie.cn/search.php"target="_blank">论坛搜索</a>】</strong>功能，那里可能会有你要找的答案或者已经有人发布过相同内容了，请勿重复发帖。</p></span></div></td>
+</tr>
+<tr id="_postposition36511055"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('miscreport36511055', 'misc.php?mod=report&rtype=post&rid=36511055&tid=1355522&fid=65', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_36594588" ><table id="pid36594588" class="plhin" summary="pid36594588" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36594588" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=295543" target="_blank" rel="nofollow" class="xw1">beichen</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+
+</div>
+</div>
+<div class="p_pop blk bui card_gender_1" id="userinfo36594588" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36594588_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=295543" target="_blank" class="xi2">beichen</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=295543&do=friend&view=me&from=space" target="_blank" class="xi2">1</a></dd>
+<dt>阅读权限</dt><dd>30</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=295543" target="_blank" class="xi2">43</a></dd>
+<dt>最后登录</dt><dd>2026-12-20</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=295543&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36594588')"><a href="home.php?mod=space&amp;uid=295543" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/data/avatar/000/29/55/43_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=295543&do=thread&type=thread&view=me&from=space" class="xi2">7</a></p>主题</th><th><p><a href="home.php?mod=space&uid=295543&do=thread&type=reply&view=me&from=space" class="xi2">65</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=295543&do=profile" class="xi2">836</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=13" target="_blank">凤毛麟角</a></em></p>
+
+<p class="side-star"><span id="g_up36594588" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level3.gif" alt="Rank: 5" /><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 5" /></span></p>
+<div id="g_up36594588_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">凤毛麟角, 积分 836, 距离下一级还需 1164 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="3">
+    <dt>精华</dt>
+    <dd>3</dd>
+  </span>
+  <span class="cr-ext1" amount="19 点">
+    <dt>威望</dt>
+    <dd>19 点</dd>
+  </span>
+  <span class="cr-ext6" amount="124 点">
+    <dt>热心值</dt>
+    <dd>124 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=295543" target="_blank" class="xi2">43</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>4820 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2014-3-13</dd>
+</dl>
+<ul class="xl xl2 o cl">
+<li class="addflw">
+<a href="home.php?mod=spacecp&amp;ac=follow&amp;op=add&amp;hash=016523f8&amp;fuid=295543" id="followmod_295543" title="收听TA" class="xi2" onclick="showWindow('followmod', this.href, 'get', 0);">收听TA</a>
+</li>
+</ul>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1355522&pid=36594588"   id="postnum36594588" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+推荐
+</a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36594588" src="https://static.52pojie.cn/static/image/common/ico_lz.png" />
+<span class="firstauthor">&nbsp;楼主</span><span class="pipe">|</span>
+<span class="res-author"><a href="home.php?mod=space&amp;uid=295543" target="_blank" class="xi2">beichen</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+
+</span><em id="authorposton36594588"><span class="poston">发表于</span> 2021-1-26 09:22</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1355522&amp;page=1&amp;authorid=295543" rel="nofollow">只看该作者</a>
+<span class="pipe">|</span><span class="pje-tag pje-lz">楼主</span></div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36594588">
+<div class="quote"><blockquote><font size="2"><a href="https://www.52pojie.cn/forum.php?mod=redirect&amp;goto=findpost&amp;pid=36586652&amp;ptid=1355522" target="_blank"><font color="#999999">FraMeQ 发表于 2021-1-25 17:42</font></a></font><br />
+setprop wrap.app.package 不是更好用吗。整这么复杂</blockquote></div><br />
+上面说了 setprop wrap.app.package需要root权限,且无法拦截dlsym函数,动态修改可以植入App内部无需权限</td></tr></table>
+
+
+</div>
+<div id="comment_36594588" class="cm">
+</div>
+
+<div id="post_rate_div_36594588"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="vw50_kfc_pb"><a href="https://www.52pojie.cn/thread-143136-1-1.html" target="_blank"><font color=red> 【吾爱破解论坛总版规】 - [让你充分了解吾爱破解论坛行为规则]</font></a></div></td>
+</tr>
+<tr id="_postposition36594588"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1355522&amp;pid=36594588&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_36594588').innerHTML ? $('review_support_36594588').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_36594588"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1355522&pid=36594588', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport36594588', 'misc.php?mod=report&rtype=post&rid=36594588&tid=1355522&fid=65', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_36513879" ><table id="pid36513879" class="plhin" summary="pid36513879" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36513879" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=662256" target="_blank" rel="nofollow" class="xw1">回不去的时光</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo36513879" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36513879_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=662256" target="_blank" class="xi2">回不去的时光</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=662256&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=662256" target="_blank" class="xi2">15</a></dd>
+<dt>最后登录</dt><dd>2026-6-27</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=662256&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36513879')"><a href="home.php?mod=space&amp;uid=662256" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=662256&do=thread&type=thread&view=me&from=space" class="xi2">15</a></p>主题</th><th><p><a href="home.php?mod=space&uid=662256&do=thread&type=reply&view=me&from=space" class="xi2">112</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=662256&do=profile" class="xi2">58</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up36513879" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up36513879_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 58, 距离下一级还需 142 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="38 点">
+    <dt>热心值</dt>
+    <dd>38 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=662256" target="_blank" class="xi2">15</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>99 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2017-7-21</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1355522&pid=36513879"   id="postnum36513879" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>3</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36513879" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=662256" target="_blank" class="xi2">回不去的时光</a>
+</span><em id="authorposton36513879"><span class="poston">发表于</span> 2021-1-21 12:34</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1355522&amp;page=1&amp;authorid=662256" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="vw50_kfc_pt"><a href="https://www.52pojie.cn/thread-602644-1-1.html" target="_blank"><font color=red>吾爱破解论坛没有任何官方QQ群，禁止留联系方式，禁止任何商业交易。</font></a></div><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36513879">
+看不懂，但是好像很厉害</td></tr></table>
+
+
+</div>
+<div id="comment_36513879" class="cm">
+</div>
+
+<div id="post_rate_div_36513879"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="vw50_kfc_pb"><a href="https://www.52pojie.cn/misc.php?mod=faq&action=faq&id=4&messageid=47" target="_blank"><font color=red>如何升级？如何获得积分？积分对应解释说明！</font></a></div></td>
+</tr>
+<tr id="_postposition36513879"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1355522&amp;pid=36513879&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_36513879').innerHTML ? $('review_support_36513879').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_36513879"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1355522&pid=36513879', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport36513879', 'misc.php?mod=report&rtype=post&rid=36513879&tid=1355522&fid=65', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_36514617" ><table id="pid36514617" class="plhin" summary="pid36514617" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36514617" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1429104" target="_blank" rel="nofollow" class="xw1">liujieboss</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo36514617" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36514617_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1429104" target="_blank" class="xi2">liujieboss</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1429104&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1429104" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2021-10-1</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1429104&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36514617')"><a href="home.php?mod=space&amp;uid=1429104" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1429104&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1429104&do=thread&type=reply&view=me&from=space" class="xi2">114</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1429104&do=profile" class="xi2">35</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up36514617" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up36514617_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 35, 距离下一级还需 165 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1429104" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>313 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2020-7-21</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1355522&pid=36514617"   id="postnum36514617" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>4</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36514617" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1429104" target="_blank" class="xi2">liujieboss</a>
+</span><em id="authorposton36514617"><span class="poston">发表于</span> 2021-1-21 13:16</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1355522&amp;page=1&amp;authorid=1429104" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="vw50_kfc_pt"><a href="https://www.52pojie.cn/misc.php?mod=faq" target="_blank"><font color=blue>《站点帮助文档》有什么问题来这里看看吧，这里有你想知道的内容！</font></a></div><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36514617">
+牛批，看得眼花<img src="https://static.52pojie.cn/static/image/smiley/default/sleepy.gif" smilieid="865" border="0" alt="" /></td></tr></table>
+
+
+</div>
+<div id="comment_36514617" class="cm">
+</div>
+
+<div id="post_rate_div_36514617"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="vw50_kfc_pb"><a href="thread-61079-1-1.html" target="_blank"><font color=red>呼吁大家发布原创作品添加吾爱破解论坛标识！</font></a></div></td>
+</tr>
+<tr id="_postposition36514617"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1355522&amp;pid=36514617&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_36514617').innerHTML ? $('review_support_36514617').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_36514617"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1355522&pid=36514617', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport36514617', 'misc.php?mod=report&rtype=post&rid=36514617&tid=1355522&fid=65', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_36521815" ><table id="pid36521815" class="plhin" summary="pid36521815" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36521815" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1327900" target="_blank" rel="nofollow" class="xw1">Eaglecad</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo36521815" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36521815_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1327900" target="_blank" class="xi2">Eaglecad</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1327900&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1327900" target="_blank" class="xi2">2</a></dd>
+<dt>最后登录</dt><dd>2026-12-12</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1327900&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36521815')"><a href="home.php?mod=space&amp;uid=1327900" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1327900&do=thread&type=thread&view=me&from=space" class="xi2">1</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1327900&do=thread&type=reply&view=me&from=space" class="xi2">498</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1327900&do=profile" class="xi2">83</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up36521815" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up36521815_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 83, 距离下一级还需 117 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="25 点">
+    <dt>热心值</dt>
+    <dd>25 点</dd>
+  </span>
+  <span class="cr-ext4" amount="2 点">
+    <dt>悬赏值</dt>
+    <dd>2 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1327900" target="_blank" class="xi2">2</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>5093 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2020-2-14</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1355522&pid=36521815"   id="postnum36521815" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>5</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36521815" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1327900" target="_blank" class="xi2">Eaglecad</a>
+</span><em id="authorposton36521815"><span class="poston">发表于</span> 2021-1-21 19:17</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1355522&amp;page=1&amp;authorid=1327900" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36521815">
+好家伙，这么多，眼珠子都累了</td></tr></table>
+
+
+</div>
+<div id="comment_36521815" class="cm">
+</div>
+
+<div id="post_rate_div_36521815"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="vw50_kfc_pb"><a href="https://www.52pojie.cn/thread-69716-1-1.html" target="_blank"><font color=red>如何快速判断一个文件是否为病毒！</font></a></div></td>
+</tr>
+<tr id="_postposition36521815"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1355522&amp;pid=36521815&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_36521815').innerHTML ? $('review_support_36521815').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_36521815"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1355522&pid=36521815', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport36521815', 'misc.php?mod=report&rtype=post&rid=36521815&tid=1355522&fid=65', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_36586652" ><table id="pid36586652" class="plhin" summary="pid36586652" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36586652" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=371387" target="_blank" rel="nofollow" class="xw1">FraMeQ</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_1" id="userinfo36586652" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36586652_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=371387" target="_blank" class="xi2">FraMeQ</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=371387&do=friend&view=me&from=space" target="_blank" class="xi2">3</a></dd>
+<dt>阅读权限</dt><dd>25</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=371387" target="_blank" class="xi2">27</a></dd>
+<dt>最后登录</dt><dd>2025-8-21</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=371387&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36586652')"><a href="home.php?mod=space&amp;uid=371387" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/data/avatar/000/37/13/87_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=371387&do=thread&type=thread&view=me&from=space" class="xi2">10</a></p>主题</th><th><p><a href="home.php?mod=space&uid=371387&do=thread&type=reply&view=me&from=space" class="xi2">119</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=371387&do=profile" class="xi2">447</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=12" target="_blank">出类拔萃</a></em></p>
+
+<p class="side-star"><span id="g_up36586652" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level3.gif" alt="Rank: 4" /></span></p>
+<div id="g_up36586652_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">出类拔萃, 积分 447, 距离下一级还需 353 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="2">
+    <dt>精华</dt>
+    <dd>2</dd>
+  </span>
+  <span class="cr-ext1" amount="12 点">
+    <dt>威望</dt>
+    <dd>12 点</dd>
+  </span>
+  <span class="cr-ext6" amount="124 点">
+    <dt>热心值</dt>
+    <dd>124 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=371387" target="_blank" class="xi2">27</a></dd>
+  </span>
+  <span class="cr-ext3" amount="3 点">
+    <dt>贡献值</dt>
+    <dd>3 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>472 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2015-2-1</dd>
+</dl>
+<p class="md_ctrl"><a href="home.php?mod=medal"><img id="md_36586652_47" src="https://static.52pojie.cn/static/image/common/t510.gif" alt="2016安全挑战赛纪念勋章" title="" onmouseover="showMenu({'ctrlid':this.id, 'menuid':'md_47_menu', 'pos':'12!'})" /></a></p><ul class="xl xl2 o cl">
+<li class="addflw">
+<a href="home.php?mod=spacecp&amp;ac=follow&amp;op=add&amp;hash=016523f8&amp;fuid=371387" id="followmod_371387" title="收听TA" class="xi2" onclick="showWindow('followmod', this.href, 'get', 0);">收听TA</a>
+</li>
+</ul>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1355522&pid=36586652"   id="postnum36586652" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>6</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36586652" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=371387" target="_blank" class="xi2">FraMeQ</a>
+</span><em id="authorposton36586652"><span class="poston">发表于</span> 2021-1-25 17:42</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1355522&amp;page=1&amp;authorid=371387" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36586652">
+setprop wrap.app.package 不是更好用吗。整这么复杂</td></tr></table>
+
+
+</div>
+<div id="comment_36586652" class="cm">
+</div>
+
+<div id="post_rate_div_36586652"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition36586652"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1355522&amp;pid=36586652&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_36586652').innerHTML ? $('review_support_36586652').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_36586652"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1355522&pid=36586652', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport36586652', 'misc.php?mod=report&rtype=post&rid=36586652&tid=1355522&fid=65', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_36590739" ><table id="pid36590739" class="plhin" summary="pid36590739" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36590739" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=796361" target="_blank" rel="nofollow" class="xw1">澳洲烧卖</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo36590739" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36590739_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=796361" target="_blank" class="xi2">澳洲烧卖</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=796361&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=796361" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2026-6-7</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=796361&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36590739')"><a href="home.php?mod=space&amp;uid=796361" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=796361&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=796361&do=thread&type=reply&view=me&from=space" class="xi2">65</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=796361&do=profile" class="xi2">7</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up36590739" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up36590739_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 7, 距离下一级还需 193 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=796361" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>360 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2018-3-13</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1355522&pid=36590739"   id="postnum36590739" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>7</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36590739" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=796361" target="_blank" class="xi2">澳洲烧卖</a>
+</span><em id="authorposton36590739"><span class="poston">发表于</span> 2021-1-25 22:23</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1355522&amp;page=1&amp;authorid=796361" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36590739">
+感谢楼主分享</td></tr></table>
+
+
+</div>
+<div id="comment_36590739" class="cm">
+</div>
+
+<div id="post_rate_div_36590739"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition36590739"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1355522&amp;pid=36590739&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_36590739').innerHTML ? $('review_support_36590739').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_36590739"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1355522&pid=36590739', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport36590739', 'misc.php?mod=report&rtype=post&rid=36590739&tid=1355522&fid=65', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_36607276" ><table id="pid36607276" class="plhin" summary="pid36607276" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36607276" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1604073" target="_blank" rel="nofollow" class="xw1">程月凛</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_1" id="userinfo36607276" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36607276_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1604073" target="_blank" class="xi2">程月凛</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1604073&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1604073" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2022-9-4</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1604073&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36607276')"><a href="home.php?mod=space&amp;uid=1604073" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1604073&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1604073&do=thread&type=reply&view=me&from=space" class="xi2">10</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1604073&do=profile" class="xi2">4</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up36607276" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up36607276_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 4, 距离下一级还需 196 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1604073" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>431 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2021-1-24</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1355522&pid=36607276"   id="postnum36607276" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>8</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36607276" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1604073" target="_blank" class="xi2">程月凛</a>
+</span><em id="authorposton36607276"><span class="poston">发表于</span> 2021-1-26 18:30</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1355522&amp;page=1&amp;authorid=1604073" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36607276">
+大佬值得让人尊敬<img src="https://static.52pojie.cn/static/image/smiley/default/17.gif" smilieid="893" border="0" alt="" /></td></tr></table>
+
+
+</div>
+<div id="comment_36607276" class="cm">
+</div>
+
+<div id="post_rate_div_36607276"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition36607276"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1355522&amp;pid=36607276&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_36607276').innerHTML ? $('review_support_36607276').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_36607276"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1355522&pid=36607276', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport36607276', 'misc.php?mod=report&rtype=post&rid=36607276&tid=1355522&fid=65', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_36614226" ><table id="pid36614226" class="plhin" summary="pid36614226" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36614226" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1156522" target="_blank" rel="nofollow" class="xw1">qaz007</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo36614226" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36614226_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1156522" target="_blank" class="xi2">qaz007</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1156522&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1156522" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2026-3-13</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1156522&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36614226')"><a href="home.php?mod=space&amp;uid=1156522" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1156522&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1156522&do=thread&type=reply&view=me&from=space" class="xi2">37</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1156522&do=profile" class="xi2">4</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up36614226" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up36614226_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 4, 距离下一级还需 196 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1156522" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>3097 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2019-7-21</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1355522&pid=36614226"   id="postnum36614226" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>9</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36614226" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1156522" target="_blank" class="xi2">qaz007</a>
+</span><em id="authorposton36614226"><span class="poston">发表于</span> 2021-1-27 08:51</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1355522&amp;page=1&amp;authorid=1156522" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36614226">
+感谢楼主分享。</td></tr></table>
+
+
+</div>
+<div id="comment_36614226" class="cm">
+</div>
+
+<div id="post_rate_div_36614226"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition36614226"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1355522&amp;pid=36614226&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_36614226').innerHTML ? $('review_support_36614226').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_36614226"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1355522&pid=36614226', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport36614226', 'misc.php?mod=report&rtype=post&rid=36614226&tid=1355522&fid=65', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_36643580" ><table id="pid36643580" class="plhin" summary="pid36643580" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36643580" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1545928" target="_blank" rel="nofollow" class="xw1">kakaka169</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_1" id="userinfo36643580" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36643580_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1545928" target="_blank" class="xi2">kakaka169</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1545928&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1545928" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2025-5-14</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1545928&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36643580')"><a href="home.php?mod=space&amp;uid=1545928" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1545928&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1545928&do=thread&type=reply&view=me&from=space" class="xi2">5</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1545928&do=profile" class="xi2">2</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up36643580" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up36643580_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 2, 距离下一级还需 198 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1545928" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>10 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2020-11-11</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1355522&pid=36643580"   id="postnum36643580" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>10</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36643580" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1545928" target="_blank" class="xi2">kakaka169</a>
+</span><em id="authorposton36643580"><span class="poston">发表于</span> 2021-1-28 15:25</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1355522&amp;page=1&amp;authorid=1545928" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36643580">
+收获很多了</td></tr></table>
+
+
+</div>
+<div id="comment_36643580" class="cm">
+</div>
+
+<div id="post_rate_div_36643580"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition36643580"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1355522&amp;pid=36643580&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_36643580').innerHTML ? $('review_support_36643580').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_36643580"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1355522&pid=36643580', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport36643580', 'misc.php?mod=report&rtype=post&rid=36643580&tid=1355522&fid=65', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="postlistreply" class="pl"><div id="post_new" class="viewthread_table" style="display: none"></div></div>
+</div>
+
+
+<form method="post" autocomplete="off" name="modactions" id="modactions">
+<input type="hidden" name="formhash" value="016523f8" />
+<input type="hidden" name="optgroup" />
+<input type="hidden" name="operation" />
+<input type="hidden" name="listextra" value="page%3D3%26filter%3Ddigest%26digest%3D1" />
+<input type="hidden" name="page" value="1" />
+</form>
+
+
+<div class="pgbtn"><a href="forum.php?mod=viewthread&amp;tid=1355522&extra=page%3D3%26filter%3Ddigest%26digest%3D1&amp;page=2" hidefocus="true" class="bm_h">下一页 &raquo;</a></div>
+
+<div class="pgs mtm mbm cl">
+<div class="pg"><strong>1</strong><a href="forum.php?mod=viewthread&tid=1355522&extra=page%3D3%26filter%3Ddigest%26digest%3D1&amp;page=2">2</a><label><input type="text" name="custompage" class="px" size="2" title="输入页码，按回车快速跳转" value="1" onkeydown="if(event.keyCode==13) {window.location='forum.php?mod=viewthread&tid=1355522&extra=page%3D3%26filter%3Ddigest%26digest%3D1&amp;page='+this.value;; doane(event);}" /><span title="共 2 页"> / 2 页</span></label><a href="forum.php?mod=viewthread&tid=1355522&extra=page%3D3%26filter%3Ddigest%26digest%3D1&amp;page=2" class="nxt">下一页</a></div><span class="pgb y" id="visitedforumstmp" onmouseover="$('visitedforums').id = 'visitedforumstmp';this.id = 'visitedforums';showMenu({'ctrlid':this.id,'pos':'21'})"><a href="forum.php?mod=forumdisplay&amp;fid=65&amp;page=3&filter=digest&digest=1">返回列表</a></span>
+<a id="newspecialtmp" onmouseover="$('newspecial').id = 'newspecialtmp';this.id = 'newspecial';showMenu({'ctrlid':this.id})" onclick="showWindow('newthread', 'forum.php?mod=post&action=newthread&fid=65')" href="javascript:;" title="发新帖"><img src="https://static.52pojie.cn/static/image/common/pn_post.png" alt="发新帖" /></a>
+</div>
+
+<div id="diyfastposttop" class="area"></div>
+
+
+<div id="f_pst" class="pl bm bmw">
+<form method="post" autocomplete="off" id="fastpostform" action="forum.php?mod=post&amp;action=reply&amp;fid=65&amp;tid=1355522&amp;extra=page%3D3%26filter%3Ddigest%26digest%3D1&amp;replysubmit=yes&amp;infloat=yes&amp;handlekey=fastpost" onSubmit="return fastpostvalidate(this)">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td class="pls">
+<div class="avatar avtm"><img src="https://avatar.52pojie.cn/data/avatar/002/10/00/46_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></div></td>
+<td class="plc">
+
+
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+
+<span id="fastpostreturn"></span>
+
+
+<div class="cl">
+<div id="fastposteditor">
+<div class="tedt mtn">
+<div class="bar">
+<span class="y">
+<a href="forum.php?mod=post&amp;action=reply&amp;fid=65&amp;tid=1355522" onclick="return switchAdvanceMode(this.href)">高级模式</a>
+</span>
+<div class="fpd">
+<a href="javascript:;" title="文字加粗" class="fbld">B</a>
+<a href="javascript:;" title="设置文字颜色" class="fclr" id="fastpostforecolor">Color</a>
+<a id="fastpostimg" href="javascript:;" title="图片" class="fmg">Image</a>
+<a id="fastposturl" href="javascript:;" title="添加链接" class="flnk">Link</a>
+<a id="fastpostquote" href="javascript:;" title="引用" class="fqt">Quote</a>
+<a id="fastpostcode" href="javascript:;" title="代码" class="fcd">Code</a>
+<a href="javascript:;" class="fsml" id="fastpostsml">Smilies</a>
+
+<a id="fastpostat" href="javascript:;" title="@朋友" class="fat">@朋友</a>
+</div></div>
+<div class="area">
+<div class="pt hm">
+抱歉，管理员设置了本版块发表于 1095 天以前的主题自动关闭，不再接受新回复
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="seccheck_fastpost">
+</div>
+
+
+<input type="hidden" name="formhash" value="016523f8" />
+<input type="hidden" name="usesig" value="1" />
+<input type="hidden" name="subject" value="  " />
+<p class="ptm pnpost">
+<a href="home.php?mod=spacecp&amp;ac=credit&amp;op=rule&amp;fid=65" class="y" target="_blank">本版积分规则</a>
+<button  onmouseover="checkpostrule('seccheck_fastpost', 'ac=reply');this.onmouseover=null" name="replysubmit" id="fastpostsubmit" class="pn pnc vm" value="replysubmit" tabindex="5"><strong>发表回复</strong></button>
+<span id="pje_rr" style="display:none" data-u="2100046" data-d="7" data-n="10" data-m="检测到您近期已发布过相同内容的回复，请勿重复刷屏或无意义灌水，欢迎结合本帖内容分享具体使用体验或问题！"></span>
+
+
+<span style="padding:0 5px; color:#f44336"><strong>警告：本版块禁止<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=143136&amp;pid=9180499" target="_blank" style="font-style: italic; text-decoration-line: underline;">『灌水』</a>或回复与主题无关内容，违者重罚！</strong></span>
+
+
+<label class="lb"><input type="checkbox" name="adddynamic" class="pc" value="1" />回帖并转播</label>
+<label for="fastpostrefresh"><input id="fastpostrefresh" type="checkbox" class="pc" />回帖后跳转到最后一页</label>
+
+</p>
+</td>
+</tr>
+</table>
+</form>
+</div>
+
+
+
+<div id="visitedforums_menu" class="p_pop blk cl" style="display: none;">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td id="v_forums">
+<h3 class="mbn pbn bbda xg1">浏览过的版块</h3>
+<ul class="xl xl1">
+<li><a href="forum-16-1.html">『精品软件区』</a></li></ul>
+</td>
+</tr>
+</table>
+</div>
+<div id="md_47_menu" class="tip tip_4" style="display: none;">
+<div class="tip_horn"></div>
+<div class="tip_c">
+<h4>2016安全挑战赛纪念勋章</h4>
+<p>参加吾爱破解2016安全挑战赛获得的纪念勋章</p>
+</div>
+</div>
+
+
+</div>
+
+<div class="wp mtn">
+<div id="diy3" class="area"></div>
+</div>
+
+	</div>
+<div class="wp vw50_kfc_f"><div class="res-footer-note"><P align=left><BR><FONT color=#ff0000>免责声明：<BR>吾爱破解所发布的一切破解补丁、注册机和注册信息及软件的解密分析文章仅限用于学习和研究目的；不得将上述内容用于商业或者非法用途，否则，一切后果请用户自负。本站信息来自网络，版权争议与本站无关。您必须在下载后的24个小时之内，从您的电脑中彻底删除上述内容。如果您喜欢该程序，请支持正版软件，购买注册，得到更好的正版服务。如有侵权请邮件与我们联系处理。</FONT></P>
+<P align=right><FONT color=#ff0000 face="Comic Sans MS">Mail To:Service@52pojie.cn</FONT></P></div></div><div id="pjf" hidden class="pjf-b pjf-44 pjf-mh" style="bottom:70px;right:5px;z-index:99" data-css="source/plugin/pojie52_float/static/float.css?v=1.2.2" data-mw="740"><div><a href="forum.php?mod=post&amp;action=reply&amp;fid=65&amp;tid=1355522&amp;extra=page%253D3%2526filter%253Ddigest%2526digest%253D1&amp;page=1" onclick="showWindow('reply',this.href);return false" title="快速回复"><em class="pjf-i pjf-i-reply"></em><b>快速<br>回复</b></a></div><div><a id="pjf_f" href="home.php?mod=spacecp&amp;ac=favorite&amp;type=thread&amp;id=1355522&amp;formhash=016523f8" onclick="showWindow('k_favorite',this.href,'get',0);return false" title="收藏帖子" data-s="人已收藏"><em class="pjf-i pjf-i-fav"></em><b>收藏<br>帖子</b></a></div><div><a id="pjf_c" href="https://www.52pojie.cn/thread-1355522-1-1.html" title="复制链接" data-t="Android 动态修改Linker实现LD_PRELOAD全局库PLT Hook" data-s="(出处: 吾爱破解 - 52pojie.cn)" data-ok="链接已复制" data-no="复制失败，请手动复制"><em class="pjf-i pjf-i-copy"></em><b>复制<br>链接</b></a><i id="pjf_m"></i></div><div><a href="forum-65-1.html" title="返回列表"><em class="pjf-i pjf-i-list"></em><b>返回<br>列表</b></a></div><div id="pjf_w"><a id="pjf_wb" href="javascript:;" title="关注微信"><em class="pjf-i pjf-i-wx"></em><b>关注<br>微信</b></a><div class="p"><img data-src="https://attach.52pojie.cn/weixin.jpg" width="180" height="180" alt="关注微信"></div></div><div id="pjf_t" class="h"><a id="pjf_tb" href="javascript:;" title="返回顶部"><em class="pjf-i pjf-i-top"></em><b>返回<br>顶部</b></a></div></div>
+
+
+
+
+
+
+<div id="ft" class="wp cl">
+<div id="flk" class="y">
+<p>
+<a href="forum.php?mod=rss" target="_blank" >RSS订阅</a><span class="pipe">|</span><a href="forum.php?mod=misc&action=showdarkroom" >小黑屋</a><span class="pipe">|</span><a href="thread-2084166-1-1.html" target="_blank" >处罚记录</a><span class="pipe">|</span><a href="mailto:Service@52pojie.cn" target="_blank" >联系我们</a><span class="pipe">|</span><strong><a href="https://www.52pojie.cn" target="_blank">吾爱破解 - 52pojie.cn</a></strong>
+( <a href="https://beian.miit.gov.cn/" rel="nofollow" target="_blank">京ICP备16042023号 | 京公网安备 11010502030087号</a> )</p>
+<p class="xs0">
+GMT+8, 2026-12-20 21:27<span id="debuginfo">
+</span>
+</p>
+</div>
+<div id="frt">
+<p>Powered by <strong>Discuz!</strong></p>
+<p class="xs0">Copyright &copy; 2001-2020, Tencent Cloud.</p>
+</div></div>
+
+
+
+<div id="scrolltop">
+<span><a href="forum.php?mod=post&amp;action=reply&amp;fid=65&amp;tid=1355522&amp;extra=page%3D3%26filter%3Ddigest%26digest%3D1&amp;page=1" onclick="showWindow('reply', this.href)" class="replyfast" title="快速回复"><b>快速回复</b></a></span>
+<span hidefocus="true"><a title="返回顶部" onclick="window.scrollTo('0','0')" class="scrolltopa" ><b>返回顶部</b></a></span>
+<span>
+<a href="forum-65-1.html" hidefocus="true" class="returnlist" title="返回列表"><b>返回列表</b></a>
+</span>
+</div>
+
+<script>var STYLEID = '1', STATICURL = 'https://static.52pojie.cn/static/', IMGDIR = 'https://static.52pojie.cn/static/image/common', VERHASH = 'ynO', charset = 'gbk', discuz_uid = '2100046', cookiepre = 'htVC_2132_', cookiedomain = '', cookiepath = '/', showusercard = '0', attackevasive = '0', disallowfloat = 'login|newthread', creditnotice = '1|威望|点,2|吾爱币|CB,3|贡献值|点,4|悬赏值|点,5|采纳率|%,6|热心值|点,8|违规|次', defaultstyle = './template/default/style/t5', REPORTURL = 'aHR0cHM6Ly93d3cuNTJwb2ppZS5jbi9mb3J1bS5waHA/bW9kPXZpZXd0aHJlYWQmdGlkPTEzNTU1MjImZXh0cmE9cGFnZSUzRDMlMjZmaWx0ZXIlM0RkaWdlc3QlMjZkaWdlc3QlM0Qx', SITEURL = 'https://www.52pojie.cn/', JSPATH = 'https://static.52pojie.cn/cache/', CSSPATH = 'https://static.52pojie.cn/cache/style_', DYNAMICURL = '';</script><script src="https://static.52pojie.cn/cache/common.js?ynO"></script><script>HTMLNODE.className += ' widthauto'</script><script src="https://static.52pojie.cn/cache/forum.js?ynO"></script><script>
+initSearchmenu('scbar', '');
+</script><script src="https://static.52pojie.cn/highlight/highlight.min.js" charset="utf-8"></script><script>hljs.initHighlightingOnLoad();</script><script src="https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.js"></script><script>var fid = parseInt('65'), tid = parseInt('1355522');</script><script src="https://static.52pojie.cn/cache/forum_viewthread.js?ynO"></script><script>zoomstatus = parseInt(1);var imagemaxwidth = '1080';var aimgcount = new Array();</script><script>(function(){var basePath = window.location.href.split('#')[0].split('/').pop();tocbot.init({tocSelector: '#markdown_toc_36511055',contentSelector: '#postmessage_36511055',headingSelector: 'h1, h2, h3',collapseDepth: 0,ignoreSelector: '.attach_nopermission h3',basePath: basePath});})();</script><script>
+var postminchars = parseInt('8');
+var postmaxchars = parseInt('0');
+var disablepostctrl = parseInt('0');
+</script><script src="https://static.52pojie.cn/cache/seditor.js?ynO"></script><script src="https://static.52pojie.cn/cache/at.js?ynO"></script><script>(function(w,d){if(w.__pjeRrInit)return;w.__pjeRrInit=1;var el=d.getElementById("pje_rr");if(!el)return;var uid=el.getAttribute("data-u")||(w.discuz_uid?String(w.discuz_uid):"");var msg=el.getAttribute("data-m")||"";if(!uid||!msg)return;var key="pje_rr_"+uid,TTL=(parseInt(el.getAttribute("data-d"),10)||7)*86400000,MAX=parseInt(el.getAttribute("data-n"),10)||10,pending="";var reM=null,reSm=null,reBb=null,reWs=null,reP=null;function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\r?\n/g,"<br>");}function initRe(){if(reM)return;reM=new RegExp("\\[(img|media|audio|flash|attach|attachimg)\\b[^\\]]*\\][\\s\\S]*?\\[/\\1\\]","gi");reSm=new RegExp("\\{:(?:soso_[a-z0-9_]+|\\d+_\\d+):\\}","gi");reBb=new RegExp("\\[/?(?:b|i|u|s|color|size|font|align|url|email|indent|float|list|\\*|p|backcolor|free|hide|postbg|qq|img|attach|attachimg|code|media|audio|flash|table|tr|td|hr|fly|sup|sub|quote)(?:=[^\\]]*)?\\]","gi");reWs=new RegExp("[\\s\\u00A0\\u3000\\u200B-\\u200F\\u20E3\\uFE00-\\uFE0F\\uFEFF]+","g");try{reP=new RegExp("[\\p{P}\\p{S}\\p{C}]+","gu");}catch(e){reP=new RegExp("[!\"#$%&'()*+,\\-./:;<=>?@\\[\\\\\\]^_`{|}~\\u3001-\\u303F\\uFF00-\\uFFEF\\u2010-\\u2027]+","g");}}function fp(raw){if(!raw)return "";initRe();var s=String(raw),i;s=s.replace(reM,"").replace(reSm,"").replace(reBb,"").replace(reWs,"").replace(reP,"").toLowerCase();var len=w.Array&&Array.from?Array.from(s).length:s.length;if(len<4)return "";var h=2166136261;for(i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h+(h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24))>>>0;}return h.toString(36);}function loadList(){var now=+new Date(),raw=w.localStorage.getItem(key),arr=[],out=[],i;if(raw){arr=JSON.parse(raw);if(Object.prototype.toString.call(arr)!=="[object Array]")arr=[];}for(i=0;i<arr.length;i++){if(arr[i]&&arr[i].length>=2&&typeof arr[i][0]==="string"&&(now-Number(arr[i][1]))<TTL)out.push([arr[i][0],Number(arr[i][1])]);}if(out.length>MAX)out=out.slice(out.length-MAX);return out;}function hasHash(h){var list=loadList(),i;for(i=0;i<list.length;i++){if(list[i][0]===h)return true;}return false;}function saveHash(h){if(!h)return;var now=+new Date(),list=loadList(),out=[],i;for(i=0;i<list.length;i++){if(list[i][0]!==h)out.push(list[i]);}out.push([h,now]);if(out.length>MAX)out=out.slice(out.length-MAX);w.localStorage.setItem(key,JSON.stringify(out));}function hookSucceed(){var orig=w.succeedhandle_fastpost;if(typeof orig==="function"&&!orig.__pjeW){var wr=function(){try{if(pending){saveHash(pending);pending="";}}catch(x){pending="";}return orig.apply(this,arguments);};wr.__pjeW=1;w.succeedhandle_fastpost=wr;}}function wrapPc(){var orig=w.fastpostvalidate;if(typeof orig==="function"&&!orig.__pjeW){var wr=function(theform,noajaxpost){try{var m=theform&&theform.message?theform.message.value:"";var h=fp(m);if(h){if(hasHash(h)){if(typeof w.showError==="function"){w.showError(esc(msg));}else{w.alert(msg);}return false;}pending=h;hookSucceed();}else{pending="";}}catch(x){pending="";}return orig.apply(this,arguments);};wr.__pjeW=1;w.fastpostvalidate=wr;}}wrapPc();if(!w.fastpostvalidate||!w.fastpostvalidate.__pjeW){if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",wrapPc);w.addEventListener("load",wrapPc);}})(window,document);</script><script>if(getcookie('fastpostrefresh') == 1) {$('fastpostrefresh').checked=true;}</script><script>
+$("fastpostmessage").style.background = 'url(https://static.52pojie.cn/static/image/common/bj.gif) no-repeat left top';
+
+$("fastpostmessage").onfocus = function (){
+$("fastpostmessage").style = '';
+}
+$("fastpostmessage").onblur = function (){
+if($("fastpostmessage").value == ''){
+$("fastpostmessage").style.background = 'url(https://static.52pojie.cn/static/image/common/bj.gif) no-repeat left top';
+}
+}
+
+ </script><script>
+new lazyload();
+</script><script>document.onkeyup = function(e){keyPageScroll(e, 0, 1, 'forum.php?mod=viewthread&tid=1355522&extra=page%3D3%26filter%3Ddigest%26digest%3D1', 1);}</script><script>
+function succeedhandle_followmod(url, msg, values) {
+var fObj = $('followmod_'+values['fuid']);
+if(values['type'] == 'add') {
+fObj.innerHTML = '不收听';
+fObj.href = 'home.php?mod=spacecp&ac=follow&op=del&fuid='+values['fuid'];
+} else if(values['type'] == 'del') {
+fObj.innerHTML = '收听TA';
+fObj.href = 'home.php?mod=spacecp&ac=follow&op=add&hash=016523f8&fuid='+values['fuid'];
+}
+}
+fixed_avatar([36511055,36594588,36513879,36514617,36521815,36586652,36590739,36607276,36614226,36643580], 1);
+</script><script src="source/plugin/pojie52_float/static/float.js?v=1.2.2" defer></script><script src="source/plugin/zxsq_markdown/js/code-tools.js?ver=2.8.6"></script><script src="source/plugin/zxsq_markdown/js/zoom.js?ver=2.8.6"></script><script type="text/x-mathjax-config">
+	MathJax.Hub.Config({ 
+		tex2jax: {
+			inlineMath: [["$","$"], ['\\(','\\)']],
+			processClass: "math-render",
+			ignoreClass: "pct",
+		},
+		skipTags: ['script', 'noscript', 'style', 'textarea', 'pre','code','a'],
+		showProcessingMessages: false,
+		messageStyle: "none",
+		TeX: { equationNumbers: {autoNumber: "AMS"} },
+	});
+</script><script src="https://lib.baomitu.com/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML&noContrib"></script><script>
+var mw_brush = eval({"asm":["Asm","true"],"c":["C","true"],"cpp":["C++","true"],"csharp":["C#","true"],"java":["Java","true"],"python":["Python","true"],"lua":["Lua","true"],"html":["HTML","true"],"php":["PHP","true"],"javascript":["JavaScript","true"],"css":["CSS","true"],"golang":["Golang","true"],"objc":["Objective-C","true"],"applescript":["AppleScript","true"],"actionscript3":["Actionscript3","true"],"bash":["Bash shell","true"],"coldfusion":["ColdFusion","true"],"delphi":["Delphi","true"],"diff":["Diff","true"],"erlang":["Erlang","true"],"groovy":["Groovy","true"],"javafx":["JavaFX","true"],"pascal":["Pascal","true"],"patch":["Patch","true"],"perl":["Perl","true"],"text":["Plain Text","true"],"powershell":["PowerShell","true"],"ruby":["Ruby","true"],"rails":["Ruby on Rails","true"],"sass":["Sass","true"],"scala":["Scala","true"],"scss":["Scss","true"],"shell":["Shell","true"],"sql":["SQL","true"],"vb":["Visual Basic","true"],"vbnet":["Visual Basic .NET","true"],"xhtml":["XHTML","true"],"xml":["XML","true"],"xslt":["XSLT","true"],"aauto":["AAuto","true"],"il":["IL","true"]});
+var mw_gutter = 1;
+var mw_lang_codebox = { 'select_lang': '请输入要插入的代码<br>选择语言：', 'show_gutter': '显示行号：', 'your_code': '你的代码：', 'close': '关闭', 'submit': '提交', 'cancle': '取消' };
+</script><script src="https://static.52pojie.cn/mw_syntaxhighlighter/static/js/mw_syntaxhighlighter.js?ynO"></script><script reload="1">mw_syntaxhighlighter("fastpost");</script><script src="/static/js/index.min.js" async defer></script><script src="https://static.52pojie.cn/noti/noti.js?ynO"></script><script>
+time=1797773246;
+activemode = true;
+hookCredit();
+if(activemode)ifvisible.now();
+setTimeout(function () { noti_run('&type=3_3_1&h=016523f8', 10000, 180000);}, 90000);
+</script><script>
+var _hmt = _hmt || [];
+(function() {
+ var hm = document.createElement("script");
+ hm.src = "https://hm.baidu.com/hm.js?46d556462595ed05e05f009cdafff31a";
+ var s = document.getElementsByTagName("script")[0]; 
+ s.parentNode.insertBefore(hm, s);
+})();
+</script><script src="home.php?mod=spacecp&ac=pm&op=checknewpm&rand=1797773246"></script><script src="home.php?mod=spacecp&ac=follow&op=checkfeed&rand=1797773246"></script><script>_attachEvent(window, 'scroll', function () { showTopLink(); });checkBlind();</script></body>
+</html>

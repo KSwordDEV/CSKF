@@ -1,0 +1,405 @@
+# 吾爱破解 移动安全区 本地归档索引
+
+取得时间：2026-12-20　共 358 篇（精华 313 + 补充精选 45；精华列表 314 项剔除 1 篇「删帖」空帖）。
+全文、原始 HTML 与图片仅存本地，路径相对本文件；许可待核实，不随公开仓库分发。分类为按标题关键词粗分，仅供浏览参考。
+
+评价/热度取自列表页图标；补充精选无列表评价，记为 0。
+
+## 逆向分析（80）
+
+| # | 标题 | 作者 | 发表 | 评价 | 热度 | 批次 | 本地目录 | 原帖 |
+| ---: | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| 1 | QQ音乐源高解析度无损音质下载App接口分析 | QiuChenly | 发表于 2023-3-3 14:30 | 92 | 0 | 精华 | `1753585-QQ音乐源高解析度无损音质下载App接口分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1753585&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 2 | Fake Location 1.3.2.2专业版破解分析 | mengxinb | 发表于 2024-8-18 18:05 | 84 | 2050 | 精华 | `1955462-Fake Location 1.3.2.2专业版破解分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1955462&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 3 | 《教我兄弟学Android逆向01 编写第一个Android程序》 | 会飞的丑小鸭 | 发表于 2017-9-30 14:27 | 78 | 0 | 精华 | `648530-《教我兄弟学Android逆向01 编写第一个Android程序》` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=648530&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 4 | xx助手之天天酷跑外挂详细分析 | hu3167343 | 发表于 2014-5-18 17:39 | 35 | 0 | 精华 | `259410-xx助手之天天酷跑外挂详细分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=259410&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 5 | VMOS Pro 3.1.1最新版全方位破解分析 | mengxinb | 发表于 2025-8-6 16:59 | 32 | 669 | 精华 | `2051458-VMOS Pro 3.1.1最新版全方位破解分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2051458&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 6 | 浅谈如何破解美女薄情馆7.5.2的套图下载 | 落华无痕 | 发表于 2014-4-30 21:54 | 25 | 0 | 精华 | `255429-浅谈如何破解美女薄情馆7.5.2的套图下载` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=255429&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 7 | 鸿蒙逆向 -- SHCTF - Android？Harmony！题解 | yur0 | 发表于 2024-10-18 12:43 | 23 | 477 | 精华 | `1973595-鸿蒙逆向 -- SHCTF - Android？Harmony！题解` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1973595&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 8 | 【Android】安卓手机下xx.apk JAVA破解之旅 | 元亨利之贞 | 发表于 2013-4-7 20:18 | 23 | 0 | 精华 | `191522-【Android】安卓手机下xx.apk JAVA破解之旅` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=191522&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 9 | 某通信监控软件爆破分析(2014.12.25更新) | lies2014 | 发表于 2014-12-17 12:50 | 22 | 0 | 精华 | `313439-某通信监控软件爆破分析(2014.12.25更新)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=313439&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 10 | 某视频app的逆向初体验 | zglbinary | 发表于 2022-7-26 11:09 | 20 | 0 | 精华 | `1666787-某视频app的逆向初体验` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1666787&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 11 | 详谈 《VIP帐号共享 v1.1》 应用去广告及敏感权限 | qtfreet00 | 发表于 2015-3-4 12:20 | 20 | 0 | 精华 | `334801-详谈 《VIP帐号共享 v1.1》 应用去广告及敏感权限` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=334801&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 12 | app逆向笔记(已完结)【2024.4.20更新】 | 418 | 发表于 2023-4-15 17:28 | 17 | 0 | 精华 | `1774297-app逆向笔记(已完结)【2024.4.20更新】` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1774297&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 13 | 某手游il2cpp逆向分析----libtprt保护 | 无问且问 | 发表于 2025-3-2 17:32 | 15 | 223 | 精华 | `2010789-某手游il2cpp逆向分析----libtprt保护` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2010789&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 14 | 某手游反外挂分析 | 我是小三 | 发表于 2017-11-1 14:25 | 15 | 0 | 精华 | `657224-某手游反外挂分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=657224&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 15 | Android逆向之动态调试总结 | Thend | 发表于 2014-9-25 23:51 | 15 | 0 | 精华 | `293648-Android逆向之动态调试总结` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=293648&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 16 | 琢石成器之自动化去广告神器(Green Creator) | 菜鸡葫芦娃 | 发表于 2017-8-7 09:31 | 14 | 0 | 精华 | `632955-琢石成器之自动化去广告神器(Green Creator)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=632955&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 17 | 用PHP帮你刷关---记一次分析游戏并写出挂机软件的过程 | puluter | 发表于 2017-2-9 10:54 | 14 | 0 | 精华 | `579200-用PHP帮你刷关---记一次分析游戏并写出挂机软件的过程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=579200&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 18 | 教你在不懂Smali语法的前提下如何破解安卓软件 | 挥着翅膀男孩 | 发表于 2015-6-14 00:33 | 14 | 0 | 精华 | `373814-教你在不懂Smali语法的前提下如何破解安卓软件` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=373814&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 19 | 《安卓逆向这档事》第二十三课、黑盒魔法之Unidbg | 正己 | 发表于 2024-12-27 21:06 | 13 | 320 | 精华 | `1995107-《安卓逆向这档事》第二十三课、黑盒魔法之Unidbg` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1995107&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 20 | 雨神的一个CrackMe分析 | wnagzihxain | 发表于 2016-10-18 13:10 | 13 | 0 | 精华 | `545871-雨神的一个CrackMe分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=545871&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 21 | 鬼哥讲TL大厦的相关分析 | 听鬼哥说故事 | 发表于 2014-9-25 12:03 | 13 | 0 | 精华 | `293533-鬼哥讲TL大厦的相关分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=293533&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 22 | Fake Location 授权分析以及后门分析 | 方块君 | 发表于 2024-12-3 21:00 | 12 | 257 | 精华 | `1988024-Fake Location 授权分析以及后门分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1988024&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 23 | 某虚拟定位APP从破解到原理分析 | 我是小三 | 发表于 2018-10-28 19:28 | 12 | 0 | 精华 | `813494-某虚拟定位APP从破解到原理分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=813494&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 24 | JSC文件反编译及游戏小改 | TSIR | 发表于 2018-10-30 15:11 | 11 | 0 | 精华 | `814217-JSC文件反编译及游戏小改` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=814217&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 25 | 安卓Unity3d游戏的逆向分析 | Free-Man | 发表于 2014-11-23 01:13 | 11 | 0 | 精华 | `307501-安卓Unity3d游戏的逆向分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=307501&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 26 | 猿人学安卓逆向对抗比赛（1-5题） | 漁滒 | 发表于 2022-5-20 19:25 | 9 | 0 | 精华 | `1638817-猿人学安卓逆向对抗比赛（1-5题）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1638817&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 27 | 一种通用超简单的Android Java Native方法Hook，无需依赖任何Hook框架 | beichen | 发表于 2021-3-2 12:15 | 9 | 0 | 精华 | `1381225-一种通用超简单的Android Java Native方法Hook，无需依赖任何Hook框架` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1381225&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 28 | Lua游戏逆向及破解方法介绍 | Gslab | 发表于 2016-4-27 11:11 | 9 | 0 | 精华 | `492729-Lua游戏逆向及破解方法介绍` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=492729&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 29 | 利用移动支付函数特征 破解移动新游“猎魔勇士1” | 御剑 | 发表于 2014-4-23 14:42 | 9 | 0 | 精华 | `253731-利用移动支付函数特征 破解移动新游“猎魔勇士1”` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=253731&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 30 | 某短视频指纹和纯算 sig3 逆向分析 | Nulsec | 发表于 2025-12-16 22:27 | 8 | 0 | 精华 | `2080428-某短视频指纹和纯算 sig3 逆向分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2080428&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 31 | Android10 aarch64 dlopen Hook | CIBao | 发表于 2020-7-22 20:32 | 8 | 0 | 精华 | `1226153-Android10 aarch64 dlopen Hook` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1226153&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 32 | 听鬼哥说关于个别软件的保护绕过分析 | 听鬼哥说故事 | 发表于 2014-8-18 12:59 | 8 | 0 | 精华 | `285325-听鬼哥说关于个别软件的保护绕过分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=285325&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 33 | 《安卓逆向这档事》十一、实战系列 利用内嵌模块hook设备信息 完成软件破解 | 芽衣 | 发表于 2023-6-17 19:37 | 7 | 0 | 精华 | `1798397-《安卓逆向这档事》十一、实战系列 利用内嵌模块hook设备信息 完成软件破解` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1798397&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 34 | 陕西省网络空间安全技术大赛安卓破解试题分析（一） | 挥汗如雨 | 发表于 2017-4-25 17:32 | 7 | 0 | 精华 | `602744-陕西省网络空间安全技术大赛安卓破解试题分析（一）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=602744&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 35 | 某短视频虚拟机分析和还原 | 金罡 | 发表于 2024-6-26 17:30 | 6 | 240 | 精华 | `1938453-某短视频虚拟机分析和还原` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1938453&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 36 | Android逆向-java代码基础（2） | BubblePig | 发表于 2018-1-8 01:35 | 6 | 0 | 精华 | `684492-Android逆向-java代码基础（2）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=684492&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 37 | 破解安卓软件的积分 之二 | zzcqm | 发表于 2013-6-5 23:52 | 6 | 0 | 精华 | `198954-破解安卓软件的积分 之二` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=198954&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 38 | unity3d手游破解（三）--基于inline hook | chinamima | 发表于 2018-4-25 09:57 | 5 | 0 | 精华 | `730806-unity3d手游破解（三）--基于inline hook` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=730806&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 39 | U3D——异次元战姬（九游）逆向分析秒杀 | dwq308 | 发表于 2018-1-23 14:40 | 5 | 0 | 精华 | `690591-U3D——异次元战姬（九游）逆向分析秒杀` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=690591&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 40 | 陕西省网络空间安全技术大赛安卓破解试题分析（三） | Enigma_G | 发表于 2017-5-1 05:49 | 5 | 0 | 精华 | `604320-陕西省网络空间安全技术大赛安卓破解试题分析（三）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=604320&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 41 | 吾爱破解2016安全挑战赛第3题Android溢出题分析 | HoS | 发表于 2016-4-14 11:15 | 5 | 0 | 精华 | `488333-吾爱破解2016安全挑战赛第3题Android溢出题分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=488333&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 42 | 某APK注册机制分析与多思路破解方法 | killer5 | 发表于 2015-7-25 14:32 | 5 | 0 | 精华 | `390537-某APK注册机制分析与多思路破解方法` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=390537&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 43 | 2014某比赛apk逆向分析 | JoyChou | 发表于 2014-7-28 22:55 | 5 | 0 | 精华 | `279201-2014某比赛apk逆向分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=279201&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 44 | 拳皇97 for Android 破解分析 | 小试锋芒 | 发表于 2013-8-19 10:40 | 5 | 0 | 精华 | `210259-拳皇97 for Android 破解分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=210259&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 45 | 360分析复现(中) | chenchenchen777 | 发表于 2024-12-30 14:18 | 4 | 0 | 精华 | `1995660-360分析复现(中)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1995660&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 46 | 记一次unity的资源逆向 | fjqzlqh | 发表于 2022-12-5 20:00 | 4 | 0 | 精华 | `1723000-记一次unity的资源逆向` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1723000&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 47 | 【2021春节】安卓中级题逆向总结 | Light紫星 | 发表于 2021-2-27 08:52 | 4 | 0 | 精华 | `1378761-【2021春节】安卓中级题逆向总结` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1378761&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 48 | Android中WebView的跨域漏洞分析和应用被克隆问题情景还原(免Root获取应用沙盒数据) | jiangwei212 | 发表于 2018-4-2 08:43 | 4 | 0 | 精华 | `720369-Android中WebView的跨域漏洞分析和应用被克隆问题情景还原(免Root获取应用沙盒数据)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=720369&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 49 | 开源Hook框架-epic-实现浅析(1) | S18 | 发表于 2019-3-27 22:51 | 4 | 0 | 精华 | `913275-开源Hook框架-epic-实现浅析(1)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=913275&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 50 | 2017腾讯游戏安全技术竞赛 Round 1 标准及进阶题解分析 | Ericky | 发表于 2017-12-1 20:37 | 4 | 0 | 精华 | `670430-2017腾讯游戏安全技术竞赛 Round 1 标准及进阶题解分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=670430&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 51 | Hook Android C代码(Cydia Substrate) | PJ头狼 | 发表于 2016-9-25 10:54 | 4 | 0 | 精华 | `540077-Hook Android C代码(Cydia Substrate)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=540077&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 52 | 某日遊mmap模塊化保護簡單分析 | ngiokweng | 发表于 2025-5-6 22:56 | 3 | 0 | 精华 | `2029498-某日遊mmap模塊化保護簡單分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2029498&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 53 | 吾爱破解2024红包题安卓部分wp | WXjzc | 发表于 2024-2-25 10:51 | 3 | 0 | 精华 | `1893125-吾爱破解2024红包题安卓部分wp` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1893125&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 54 | Android 动态修改Linker实现LD_PRELOAD全局库PLT Hook | beichen | 发表于 2021-1-21 11:04 | 3 | 0 | 精华 | `1355522-Android 动态修改Linker实现LD_PRELOAD全局库PLT Hook` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1355522&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 55 | Android逆向-java代码基础（4） | BubblePig | 发表于 2018-1-11 10:23 | 3 | 0 | 精华 | `685752-Android逆向-java代码基础（4）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=685752&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 56 | 记一次FGO逆向过程 chapter1 | ss22219 | 发表于 2018-2-9 09:23 | 3 | 0 | 精华 | `697357-记一次FGO逆向过程 chapter1` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=697357&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 57 | 吾爱破解2024红包题部分WriteUP | cattie | 发表于 2024-2-25 07:52 | 2 | 0 | 精华 | `1888883-吾爱破解2024红包题部分WriteUP` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1888883&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 58 | 某公司otp生成的so层分析备忘 | L剑仙 | 发表于 2019-11-30 09:10 | 2 | 0 | 精华 | `1065350-某公司otp生成的so层分析备忘` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1065350&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 59 | 从OWASP CrackMe学Android逆向(二) | Se8s0n | 发表于 2019-11-5 11:13 | 2 | 0 | 精华 | `1048837-从OWASP CrackMe学Android逆向(二)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1048837&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 60 | 《魔法密码》详细分析 | lzc090 | 发表于 2019-1-11 21:57 | 2 | 0 | 精华 | `852183-《魔法密码》详细分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=852183&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 61 | Android中静态方式分析破解视频编辑应用「Vue」水印问题 | jiangwei212 | 发表于 2018-5-3 08:29 | 2 | 0 | 精华 | `734225-Android中静态方式分析破解视频编辑应用「Vue」水印问题` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=734225&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 62 | 一枚KeyGenMe分析 | Ericky | 发表于 2016-1-3 19:12 | 2 | 0 | 精华 | `453784-一枚KeyGenMe分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=453784&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 63 | 第二届MSC分析 | Ericky | 发表于 2015-12-7 11:44 | 2 | 0 | 精华 | `443147-第二届MSC分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=443147&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 64 | 陕西省网络空间安全技术大赛安卓破解试题分析（二） | 挥汗如雨 | 发表于 2017-4-26 23:05 | 2 | 0 | 精华 | `603169-陕西省网络空间安全技术大赛安卓破解试题分析（二）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=603169&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 65 | 吾爱破解2016安全挑战赛cm7 Android CrackMe 分析详解 | currwin | 发表于 2016-4-4 22:13 | 2 | 0 | 精华 | `484892-吾爱破解2016安全挑战赛cm7 Android CrackMe 分析详解` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=484892&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 66 | JNINativeInterfaceHook & trace | ThomasKing | 发表于 2015-5-8 12:34 | 2 | 0 | 精华 | `360642-JNINativeInterfaceHook & trace` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=360642&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 67 | 超强call3正式版 的简单分析 | 御剑 | 发表于 2014-4-24 14:48 | 2 | 0 | 精华 | `253944-超强call3正式版 的简单分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=253944&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 68 | 破解安卓软件的积分 | zzcqm | 发表于 2013-6-1 00:22 | 2 | 0 | 精华 | `198374-破解安卓软件的积分` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=198374&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 69 | 【Android】apk破解之“异常”破解（附视频） | 元亨利之贞 | 发表于 2013-5-13 20:16 | 2 | 0 | 精华 | `196268-【Android】apk破解之“异常”破解（附视频）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=196268&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 70 | android 程序反编译 | xiaocainiaok | 发表于 2011-6-9 12:17 | 2 | 0 | 精华 | `94659-android 程序反编译` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=94659&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 71 | 某虚拟定位 解锁教学 | 低调(d-iao) | 发表于 2021-5-27 21:15 | 1 | 0 | 精华 | `1448384-某虚拟定位 解锁教学` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1448384&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 72 | 某糖/某彩直播APP flutter逆向 -blutter | xxc | 发表于 2025-2-18 08:16 | 0 | 233 | 补充 | `2007204-某糖_某彩直播APP flutter逆向 -blutter` | [原帖](https://www.52pojie.cn/thread-2007204-1-2.html) |
+| 73 | 《安卓逆向这档事》番外实战篇3-拨云见日之浅谈Flutter逆向 | 正己 | 发表于 2024-8-5 17:36 | 0 | 219 | 补充 | `1951619-《安卓逆向这档事》番外实战篇3-拨云见日之浅谈Flutter逆向` | [原帖](https://www.52pojie.cn/thread-1951619-1-8.html) |
+| 74 | App 逆向核心 Hook 脚本集合：全面解析与实用技巧 | seventeenJoy | 发表于 2026-3-9 11:16 | 0 | 216 | 补充 | `2095379-App 逆向核心 Hook 脚本集合：全面解析与实用技巧` | [原帖](https://www.52pojie.cn/thread-2095379-1-9.html) |
+| 75 | 一道CrackMe的分析 | Enigma_G | 发表于 2017-4-27 12:11 | 0 | 0 | 精华 | `603265-一道CrackMe的分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=603265&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 76 | 记一次resources.arsc文件hex修改原理分析 | pwelyn | 发表于 2015-8-31 10:43 | 0 | 0 | 精华 | `407624-记一次resources.arsc文件hex修改原理分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=407624&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 77 | 吾爱破解2016安全挑战赛第5题Android溢出题 | enimey | 发表于 2016-4-7 14:26 | 0 | 0 | 精华 | `485820-吾爱破解2016安全挑战赛第5题Android溢出题` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=485820&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 78 | 基于HOOK的Anti-debug调用点trace和Anti-anti | ThomasKing | 发表于 2015-4-16 20:32 | 0 | 0 | 精华 | `352710-基于HOOK的Anti-debug调用点trace和Anti-anti` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=352710&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 79 | 「中医伤科学」APK 逆向修改：JS 注入繁转简+去密码+为缺少谷歌框架的华为鸿蒙做适配 | 66431898 | 发表于 2026-7-28 20:24 | 0 | 0 | 补充 | `2119975-「中医伤科学」APK 逆向修改：JS 注入繁转简+去密码+为缺少谷歌框架的华为鸿蒙做适配` | [原帖](https://www.52pojie.cn/thread-2119975-1-4.html) |
+| 80 | 安卓 APK 逆向经验分享 | 1245124511 | 发表于 2026-8-31 11:47 | 0 | 0 | 补充 | `2125546-安卓 APK 逆向经验分享` | [原帖](https://www.52pojie.cn/thread-2125546-1-3.html) |
+
+## 脱壳（20）
+
+| # | 标题 | 作者 | 发表 | 评价 | 热度 | 批次 | 本地目录 | 原帖 |
+| ---: | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| 1 | 腾讯应用加固的脱壳分析和修复 | zzage | 发表于 2015-2-12 17:08 | 20 | 0 | 精华 | `330022-腾讯应用加固的脱壳分析和修复` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=330022&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 2 | xxx加固 之 动态脱壳 | qtfreet00 | 发表于 2015-11-19 13:37 | 15 | 0 | 精华 | `435746-xxx加固 之 动态脱壳` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=435746&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 3 | APK加固之静态脱壳机编写入门 | 我是小三 | 发表于 2015-10-30 21:08 | 11 | 0 | 精华 | `426890-APK加固之静态脱壳机编写入门` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=426890&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 4 | 《2015移动安全挑战赛》第三题的APK脱壳解法 | zzage | 发表于 2015-1-26 22:14 | 11 | 0 | 精华 | `322672-《2015移动安全挑战赛》第三题的APK脱壳解法` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=322672&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 5 | 360官网脱壳分析-2017-04-04 | 欧阳锋锋 | 发表于 2017-4-4 23:45 | 10 | 0 | 精华 | `595960-360官网脱壳分析-2017-04-04` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=595960&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 6 | FART：ART环境下基于主动调用的自动化脱壳方案 | hanbinglengyue | 发表于 2019-7-16 18:31 | 7 | 0 | 精华 | `991217-FART：ART环境下基于主动调用的自动化脱壳方案` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=991217&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 7 | Android通用脱壳机FUPK3 | currwin | 发表于 2018-8-16 10:42 | 7 | 0 | 精华 | `783465-Android通用脱壳机FUPK3` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=783465&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 8 | 某数字公司VMP脱壳简记 | S18 | 发表于 2017-12-24 18:56 | 7 | 0 | 精华 | `679354-某数字公司VMP脱壳简记` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=679354&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 9 | 三六零 so加壳 动态脱法 | 我是小三 | 发表于 2015-4-25 21:11 | 7 | 0 | 精华 | `356096-三六零 so加壳 动态脱法` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=356096&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 10 | 拨云见日：安卓APP脱壳的本质以及如何快速发现ART下的脱壳点 | hanbinglengyue | 发表于 2019-9-19 20:55 | 5 | 0 | 精华 | `1026370-拨云见日：安卓APP脱壳的本质以及如何快速发现ART下的脱壳点` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1026370&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 11 | 360脱壳-native函数还原笔记-2017-06-25 | 欧阳锋锋 | 发表于 2017-6-25 12:25 | 5 | 0 | 精华 | `619391-360脱壳-native函数还原笔记-2017-06-25` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=619391&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 12 | 分享一个自己做的函数抽取壳 | luoyesiqiu | 发表于 2022-1-15 12:20 | 3 | 0 | 精华 | `1576245-分享一个自己做的函数抽取壳` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1576245&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 13 | 通过ida dump Uinity3D的加密dll | xiaobaiyey | 发表于 2015-8-9 12:32 | 3 | 0 | 精华 | `398266-通过ida dump Uinity3D的加密dll` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=398266&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 14 | 以Xp0intCTF的so fun为例利用Zjdroid安卓脱壳步骤（以及排查出错问题） | whklhh | 发表于 2017-10-25 03:45 | 2 | 0 | 精华 | `655071-以Xp0intCTF的so fun为例利用Zjdroid安卓脱壳步骤（以及排查出错问题）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=655071&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 15 | 梆梆官网加固免费版逆向脱壳及原理分析-2017-03-08-调整格式 | 欧阳锋锋 | 发表于 2017-3-9 20:14 | 1 | 0 | 精华 | `586058-梆梆官网加固免费版逆向脱壳及原理分析-2017-03-08-调整格式` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=586058&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 16 | dumpdecrypted.dylib 原理分析 | tylinux | 发表于 2018-3-13 16:44 | 0 | 0 | 精华 | `708501-dumpdecrypted.dylib 原理分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=708501&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 17 | 安卓逆向实战：某 App 360脱壳、加密协议还原与请求伪造全记录（学习记录贴） | Milo1210 | 发表于 2025-12-20 00:56 | 0 | 0 | 补充 | `2081208-安卓逆向实战：某 App 360脱壳、加密协议还原与请求伪造全记录（学习记录贴）` | [原帖](https://www.52pojie.cn/thread-2081208-1-1.html) |
+| 18 | 加固的 Unity 儿童教育（**巴士学汉字） APP：脱壳、签名校验三连、热更 DLL 硬刚 | Cencrack | 发表于 2026-8-16 19:56 | 0 | 0 | 补充 | `2123294-加固的 Unity 儿童教育（__巴士学汉字） APP：脱壳、签名校验三连、热更 DLL 硬刚` | [原帖](https://www.52pojie.cn/thread-2123294-1-1.html) |
+| 19 | ai逆向某智能摄像头APK逆向分析实战：脱壳、去签名校验全流程 | 220e285 | 发表于 2026-6-24 23:05 | 0 | 0 | 补充 | `2114252-ai逆向某智能摄像头APK逆向分析实战：脱壳、去签名校验全流程` | [原帖](https://www.52pojie.cn/thread-2114252-1-7.html) |
+| 20 | 记录首次对安卓APK进行脱壳反编译的步骤 | Victor365 | 发表于 2026-5-29 11:30 | 0 | 0 | 补充 | `2110136-记录首次对安卓APK进行脱壳反编译的步骤` | [原帖](https://www.52pojie.cn/thread-2110136-1-3.html) |
+
+## 加固与对抗（32）
+
+| # | 标题 | 作者 | 发表 | 评价 | 热度 | 批次 | 本地目录 | 原帖 |
+| ---: | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| 1 | 《教我兄弟学Android逆向10 静态分析反调试apk》 | 会飞的丑小鸭 | 发表于 2018-6-8 13:00 | 22 | 0 | 精华 | `749955-《教我兄弟学Android逆向10 静态分析反调试apk》` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=749955&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 2 | 入门级加固--3种加固方式学习记录 | 顺利毕业 | 发表于 2019-10-26 14:03 | 18 | 0 | 精华 | `1043762-入门级加固--3种加固方式学习记录` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1043762&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 3 | 《安卓逆向这档事》六、校验的N次方-签名校验对抗、PM代{过}{滤}理、IO重定向 | 正己 | 发表于 2022-12-29 09:18 | 14 | 0 | 精华 | `1731181-《安卓逆向这档事》六、校验的N次方-签名校验对抗、PM代{过}{滤}理、IO重定向` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1731181&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 4 | 某密企业版加固反调试与VMP分析 | xiaowaaa | 发表于 2026-2-25 11:29 | 6 | 0 | 精华 | `2093062-某密企业版加固反调试与VMP分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2093062&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 5 | 某老牌反作弊产品分析-(存在加密漏洞可被中间人攻击) | 我是小三 | 发表于 2022-6-18 12:21 | 6 | 0 | 精华 | `1650833-某老牌反作弊产品分析-(存在加密漏洞可被中间人攻击)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1650833&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 6 | 《常见Java层反调试技术之root检测方式总结》 | roysue | 发表于 2023-3-22 15:50 | 6 | 0 | 精华 | `1763111-《常见Java层反调试技术之root检测方式总结》` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1763111&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 7 | 使用Java Deobfuscator对JEB Decompiler反混淆 | coldnight | 发表于 2018-3-29 13:21 | 6 | 0 | 精华 | `718568-使用Java Deobfuscator对JEB Decompiler反混淆` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=718568&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 8 | 繁华一个CM的反调试技术实现与逆向 | wnagzihxain | 发表于 2017-2-10 14:43 | 6 | 0 | 精华 | `579531-繁华一个CM的反调试技术实现与逆向` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=579531&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 9 | APK加固之类抽取分析与修复 | 我是小三 | 发表于 2015-8-25 14:38 | 6 | 0 | 精华 | `405255-APK加固之类抽取分析与修复` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=405255&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 10 | ELF 导入表/导出表 加固原理分析与实现 | fnv1c | 发表于 2021-8-6 01:07 | 5 | 0 | 精华 | `1489271-ELF 导入表_导出表 加固原理分析与实现` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1489271&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 11 | 某外买APP设备指纹风控分析 | 我是小三 | 发表于 2021-9-17 16:48 | 5 | 0 | 精华 | `1514662-某外买APP设备指纹风控分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1514662&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 12 | 某加固的尝试（一） | straceme | 发表于 2019-10-12 10:44 | 5 | 0 | 精华 | `1036606-某加固的尝试（一）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1036606&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 13 | [原创] 从零开始绕过 DexProtector 加固的 Frida 检测（二）-app更新后的检测快速处理 | fyrlove | 发表于 2026-1-12 17:08 | 4 | 0 | 精华 | `2086038-[原创] 从零开始绕过 DexProtector 加固的 Frida 检测（二）-app更新后的检测` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2086038&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 14 | 记录一次Unity加固的探索与实现 | Shangwendada | 发表于 2025-11-4 11:24 | 4 | 0 | 精华 | `2069859-记录一次Unity加固的探索与实现` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2069859&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 15 | 【系列文章】阿里 sgmian 番外篇:阿里花指令与数据类型规范 | rsds0duck | 发表于 2026-11-5 11:57 | 3 | 0 | 精华 | `2135889-【系列文章】阿里 sgmian 番外篇_阿里花指令与数据类型规范` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2135889&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 16 | 某企业加固dex vmp简单分析 | linglian | 发表于 2026-6-6 11:24 | 3 | 0 | 精华 | `2111432-某企业加固dex vmp简单分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2111432&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 17 | 使用Unidbg模拟执行去除OLLVM-BR混淆 | A4r0n | 发表于 2025-8-11 14:05 | 3 | 0 | 精华 | `2052520-使用Unidbg模拟执行去除OLLVM-BR混淆` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2052520&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 18 | 控制流平坦化反混淆（春节红包活动Android高级题） | circle2 | 发表于 2024-6-24 13:29 | 3 | 0 | 精华 | `1937641-控制流平坦化反混淆（春节红包活动Android高级题）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1937641&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 19 | 利用angr去除混淆的优势，不足与实践 | Rimao | 发表于 2021-7-29 11:11 | 3 | 0 | 精华 | `1484714-利用angr去除混淆的优势，不足与实践` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1484714&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 20 | 从零开始绕过 DexProtector 加固的 Frida 检测 | fyrlove | 发表于 2025-11-20 22:32 | 2 | 0 | 精华 | `2074484-从零开始绕过 DexProtector 加固的 Frida 检测` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2074484&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 21 | Anti-Bot安全SDK SGAVMP浅析 | 我是小三 | 发表于 2021-1-6 15:41 | 2 | 0 | 精华 | `1345201-Anti-Bot安全SDK SGAVMP浅析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1345201&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 22 | 记录一次加固逆向分析以及加固步骤详解 | Shangwendada | 发表于 2025-2-20 18:05 | 1 | 0 | 精华 | `2008061-记录一次加固逆向分析以及加固步骤详解` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2008061&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 23 | ollvm的混淆反混淆和定制修改 | 大王叫我来挖坟 | 发表于 2017-5-19 10:57 | 1 | 0 | 精华 | `609511-ollvm的混淆反混淆和定制修改` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=609511&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 24 | 某Guard的SO加固探秘(有趣的GNUHash) | ngiokweng | 发表于 2025-6-19 22:43 | 0 | 0 | 精华 | `2040136-某Guard的SO加固探秘(有趣的GNUHash)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2040136&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 25 | 逆向修改内核，绕过TracerPID反调试 | 527900417 | 发表于 2018-5-2 16:10 | 0 | 0 | 精华 | `733981-逆向修改内核，绕过TracerPID反调试` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=733981&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 26 | 某环逆向 TOP3：反作弊与反调试 | hoshu | 发表于 2026-9-26 17:49 | 0 | 0 | 补充 | `2129956-某环逆向 TOP3：反作弊与反调试` | [原帖](https://www.52pojie.cn/thread-2129956-1-1.html) |
+| 27 | Android逆向学习（六）绕过app签名校验，通过frida，io重定向 | Rytter | 发表于 2024-1-9 22:02 | 0 | 0 | 补充 | `1878652-Android逆向学习（六）绕过app签名校验，通过frida，io重定向` | [原帖](https://www.52pojie.cn/thread-1878652-1-5.html) |
+| 28 | 逆向破解 椒盐音乐 12.6.0-play：混淆、防护与遥测的拆解笔记 | lwxl | 发表于 2026-11-25 22:43 | 0 | 0 | 补充 | `2139716-逆向破解 椒盐音乐 12.6.0-play：混淆、防护与遥测的拆解笔记` | [原帖](https://www.52pojie.cn/thread-2139716-1-1.html) |
+| 29 | [AI-generated]某企业加固加载Frida流程 | Pueritia | 发表于 2026-11-2 20:10 | 0 | 0 | 补充 | `2135420-[AI-generated]某企业加固加载Frida流程` | [原帖](https://www.52pojie.cn/thread-2135420-1-1.html) |
+| 30 | 全流程使用AI对某解压应用（E盾加固）逆向分析与Vibe避坑 | 0xGuoguo | 发表于 2026-10-16 16:30 | 0 | 0 | 补充 | `2132838-全流程使用AI对某解压应用（E盾加固）逆向分析与Vibe避坑` | [原帖](https://www.52pojie.cn/thread-2132838-1-2.html) |
+| 31 | 某加固记牌器hook免登录VIP破解思路 | laoser | 发表于 2024-8-2 02:03 | 0 | 0 | 补充 | `1950508-某加固记牌器hook免登录VIP破解思路` | [原帖](https://www.52pojie.cn/thread-1950508-1-2.html) |
+| 32 | 【系列文章】阿里 sgmian 第二篇:签名命令分析 70102 之 VMP 分析 | rsds0duck | 发表于 2026-11-8 02:08 | 0 | 0 | 补充 | `2136312-【系列文章】阿里 sgmian 第二篇_签名命令分析 70102 之 VMP 分析` | [原帖](https://www.52pojie.cn/thread-2136312-1-2.html) |
+
+## 网络与加密协议（77）
+
+| # | 标题 | 作者 | 发表 | 评价 | 热度 | 批次 | 本地目录 | 原帖 |
+| ---: | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| 1 | 元气骑士存档解密（Unity IL2Cpp 游戏逆向记录） | mlgmxyysd | 发表于 2023-10-10 20:40 | 52 | 0 | 精华 | `1842883-元气骑士存档解密（Unity IL2Cpp 游戏逆向记录）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1842883&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 2 | wx支付流程以及加密的分析 | 三年三班三井寿 | 发表于 2020-1-4 21:01 | 50 | 0 | 精华 | `1085646-wx支付流程以及加密的分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1085646&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 3 | 意外发现的Android硬核https抓包， 在多个app亲测ok, 自定义ssl也无用哦~ | ogli324 | 发表于 2021-3-30 16:53 | 42 | 0 | 精华 | `1405917-意外发现的Android硬核https抓包， 在多个app亲测ok, 自定义ssl也无用哦~` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1405917&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 4 | 安卓抓包&破解的2个实例 | spguangz | 发表于 2015-10-27 21:30 | 33 | 0 | 精华 | `425994-安卓抓包&破解的2个实例` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=425994&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 5 | android系统https抓包问题分析 | psych1 | 发表于 2020-7-5 20:53 | 31 | 0 | 精华 | `1213657-android系统https抓包问题分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1213657&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 6 | 某摄像头协议分析 | 旧年白白白 | 发表于 2023-7-12 16:13 | 23 | 0 | 精华 | `1807699-某摄像头协议分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1807699&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 7 | 豆瓣app 网络请求签名算法分析与解密 | 初亦泽 | 发表于 2020-9-7 15:20 | 21 | 0 | 精华 | `1262453-豆瓣app 网络请求签名算法分析与解密` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1262453&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 8 | xx度灰app加密算法分析还原 | red1y | 发表于 2022-9-21 21:32 | 20 | 0 | 精华 | `1691013-xx度灰app加密算法分析还原` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1691013&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 9 | [最新版新增技能免CD]火柴人联盟v1.16.1去签名验证去广告Android内购破解(附smali... | dryzh | 发表于 2017-6-28 22:40 | 19 | 0 | 精华 | `620244-[最新版新增技能免CD]火柴人联盟v1.16.1去签名验证去广告Android内购破解(附smali` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=620244&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 10 | 安卓协议逆向之frida hook百例 | xiaoc996 | 发表于 2022-11-12 18:21 | 16 | 0 | 精华 | `1711668-安卓协议逆向之frida hook百例` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1711668&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 11 | 某拉雅的登录协议复现 | 你就是我的阳光 | 发表于 2022-7-7 19:15 | 14 | 0 | 精华 | `1658810-某拉雅的登录协议复现` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1658810&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 12 | 扒尽手游的底裤——Cocos2dx与LuaJIT完全解密 | ttimasdf | 发表于 2017-11-18 01:31 | 14 | 0 | 精华 | `664517-扒尽手游的底裤——Cocos2dx与LuaJIT完全解密` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=664517&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 13 | 全流程使用AI，完成一次APK重打包。改包名、绕过 Native 校验、重建签名并去掉奖励... | fyrlove | 发表于 2026-4-2 14:24 | 13 | 423 | 精华 | `2100927-全流程使用AI，完成一次APK重打包。改包名、绕过 Native 校验、重建签名并去掉奖励...` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2100927&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 14 | 保姆级教程 - 某漫画软件签名参数逆向 | xsk666 | 发表于 2023-10-6 12:30 | 13 | 0 | 精华 | `1840995-保姆级教程 - 某漫画软件签名参数逆向` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1840995&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 15 | Android逆向之旅---破解某应用加密算法(动态调试so和hook so代码) | jiangwei212 | 发表于 2018-12-17 08:40 | 13 | 0 | 精华 | `839971-Android逆向之旅---破解某应用加密算法(动态调试so和hook so代码)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=839971&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 16 | Android中"最右App"的签名算法解析(ARM指令学习恶心篇) | jiangwei212 | 发表于 2019-2-25 08:35 | 13 | 0 | 精华 | `878748-Android中_最右App_的签名算法解析(ARM指令学习恶心篇)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=878748&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 17 | Android爆破应用签名的一种全新高效方式(Native+服务器验证) | jiangwei212 | 发表于 2017-5-8 08:41 | 12 | 0 | 精华 | `606272-Android爆破应用签名的一种全新高效方式(Native+服务器验证)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=606272&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 18 | Android中锁屏密码算法解析以及破解方案 | jiangwei212 | 发表于 2017-7-17 08:43 | 12 | 0 | 精华 | `624637-Android中锁屏密码算法解析以及破解方案` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=624637&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 19 | 如何正确深扒某9UAPP网络请求加密获取接口 | ShiJiong | 发表于 2020-4-5 11:28 | 11 | 0 | 精华 | `1149036-如何正确深扒某9UAPP网络请求加密获取接口` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1149036&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 20 | byd王朝白盒AES分析 | xiayutianz | 发表于 2025-11-11 17:02 | 10 | 0 | 精华 | `2071762-byd王朝白盒AES分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2071762&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 21 | Android 某东Sign与cipher解密 | 胡家二少 | 发表于 2022-12-21 15:50 | 10 | 0 | 精华 | `1729121-Android 某东Sign与cipher解密` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1729121&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 22 | 安卓某app_sign逆向分析过程 | a976606645 | 发表于 2022-11-20 04:53 | 10 | 0 | 精华 | `1715751-安卓某app_sign逆向分析过程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1715751&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 23 | 某企业办公APP逆向TCP协议分析 | 不甘被强煎的蛋 | 发表于 2019-8-19 08:04 | 10 | 0 | 精华 | `1010585-某企业办公APP逆向TCP协议分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1010585&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 24 | 使用python+aiohttp还原某度某吧私信的websocket+protobuf+RSA/AES加密流程 | Starry-OvO | 发表于 2022-6-13 20:51 | 9 | 0 | 精华 | `1648818-使用python+aiohttp还原某度某吧私信的websocket+protobuf+RSA_AE` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1648818&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 25 | 日常破解--从XCTF的app3题目简单了解安卓备份文件以及sqliteCipher加密数据库 | windy_ll | 发表于 2019-12-30 12:43 | 9 | 0 | 精华 | `1082706-日常破解--从XCTF的app3题目简单了解安卓备份文件以及sqliteCipher加密数据库` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1082706&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 26 | Android中分析某短视频的数据请求加密协议(第二篇) | jiangwei212 | 发表于 2018-1-2 08:35 | 9 | 0 | 精华 | `682323-Android中分析某短视频的数据请求加密协议(第二篇)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=682323&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 27 | 【放置江湖】弱联网手游，网络协议分析修改。每天签到可获得35元宝 | unity | 发表于 2018-1-17 14:49 | 9 | 0 | 精华 | `688222-【放置江湖】弱联网手游，网络协议分析修改。每天签到可获得35元宝` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=688222&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 28 | 短信拦截马之加密号码分析2 | trirocks | 发表于 2015-12-1 08:44 | 9 | 0 | 精华 | `440490-短信拦截马之加密号码分析2` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=440490&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 29 | 某音adult_version防护分析&加密分析&邀请机制刷vip分析 | red1y | 发表于 2022-10-23 19:04 | 7 | 0 | 精华 | `1702859-某音adult_version防护分析&加密分析&邀请机制刷vip分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1702859&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 30 | 开心消消乐lua脚本解密 | wmsuper | 发表于 2017-5-25 14:00 | 7 | 0 | 精华 | `611248-开心消消乐lua脚本解密` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=611248&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 31 | 某车联网五零#光DFA攻击白盒AES | chenchenchen777 | 发表于 2024-12-26 13:52 | 6 | 0 | 精华 | `1994669-某车联网五零#光DFA攻击白盒AES` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1994669&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 32 | 某东到家 app so signkeyV1 参数分析 | qinless | 发表于 2021-11-12 14:14 | 6 | 0 | 精华 | `1542726-某东到家 app so signkeyV1 参数分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1542726&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 33 | 【放置江湖】LUA手游 基于HOOK 解密修改流程 | unity | 发表于 2018-1-3 12:46 | 6 | 0 | 精华 | `682778-【放置江湖】LUA手游 基于HOOK 解密修改流程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=682778&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 34 | 简单算法分析 | lakshmi | 发表于 2016-1-20 14:31 | 6 | 0 | 精华 | `459491-简单算法分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=459491&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 35 | Android逆向之旅---分析某直播App的协议加密原理以及调用加密方法进行协议参数构造 | jiangwei212 | 发表于 2017-10-23 08:40 | 6 | 0 | 精华 | `654477-Android逆向之旅---分析某直播App的协议加密原理以及调用加密方法进行协议参数构造` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=654477&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 36 | 无源码加解密实现 && NDK Native Hook | ThomasKing | 发表于 2014-9-8 17:30 | 6 | 0 | 精华 | `290396-无源码加解密实现 && NDK Native Hook` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=290396&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 37 | 某应用AntiToken算法分析 | xiayutianz | 发表于 2025-12-6 16:24 | 5 | 0 | 精华 | `2078117-某应用AntiToken算法分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2078117&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 38 | 某对app算法分析 | xiayutianz | 发表于 2025-11-15 17:31 | 5 | 0 | 精华 | `2073103-某对app算法分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2073103&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 39 | 2020春节红包第三题算法静态分析 | 昨夜星辰恰似你 | 发表于 2020-2-9 17:02 | 5 | 0 | 精华 | `1101220-2020春节红包第三题算法静态分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1101220&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 40 | 恋恋加密算法解析 | 无名侠 | 发表于 2016-4-20 17:30 | 5 | 0 | 精华 | `490628-恋恋加密算法解析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=490628&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 41 | coco2dx_lua脚本解密（上下集） | 低调(d-iao) | 发表于 2015-8-16 23:46 | 5 | 0 | 精华 | `401689-coco2dx_lua脚本解密（上下集）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=401689&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 42 | 【开源】DEX加密工具 | 御剑 | 发表于 2014-11-28 18:45 | 5 | 0 | 精华 | `309054-【开源】DEX加密工具` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=309054&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 43 | 第二届强网杯-Picturelock-文件AES加密解密 | skywilling | 发表于 2018-5-28 20:11 | 4 | 0 | 精华 | `745278-第二届强网杯-Picturelock-文件AES加密解密` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=745278&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 44 | 简单粗暴的so加解密实现 | ThomasKing | 发表于 2014-8-27 08:59 | 4 | 0 | 精华 | `287563-简单粗暴的so加解密实现` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=287563&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 45 | Dexguard6.X 最新解密脚本（for Strings） | Ericky | 发表于 2014-12-12 18:58 | 4 | 0 | 精华 | `312414-Dexguard6.X 最新解密脚本（for Strings）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=312414&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 46 | 记一次使用 Xposed RPC 和 BurpGuard 应对金融APP参数签名及加密的详细过程 | yinsel | 发表于 2024-9-12 23:08 | 3 | 0 | 精华 | `1964051-记一次使用 Xposed RPC 和 BurpGuard 应对金融APP参数签名及加密的详细过程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1964051&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 47 | frida 详细分析某 gojni 协议 | iokeyz | 发表于 2022-10-12 14:30 | 3 | 0 | 精华 | `1698434-frida 详细分析某 gojni 协议` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1698434&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 48 | so文件动态加解密的CrackMe | genliese | 发表于 2021-3-19 19:46 | 3 | 0 | 精华 | `1396626-so文件动态加解密的CrackMe` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1396626&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 49 | xhs新版shield算法 | 三年三班三井寿 | 发表于 2020-10-28 02:17 | 3 | 0 | 精华 | `1292385-xhs新版shield算法` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1292385&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 50 | 浅析android手游lua脚本的加密与解密（番外篇之反编译的对抗） | littleNA | 发表于 2018-7-9 23:11 | 3 | 0 | 精华 | `763394-浅析android手游lua脚本的加密与解密（番外篇之反编译的对抗）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=763394&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 51 | 对某航软件URL参数的解密 | 会飞的丑小鸭 | 发表于 2017-8-1 11:03 | 3 | 0 | 精华 | `630888-对某航软件URL参数的解密` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=630888&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 52 | 2018ddctf安卓RSA-ida动态调试so(180423-每日破解) | 小白670 | 发表于 2018-4-23 23:10 | 3 | 0 | 精华 | `730208-2018ddctf安卓RSA-ida动态调试so(180423-每日破解)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=730208&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 53 | 开心消消乐过签名验证方法及分析 | xiaobaiyey | 发表于 2015-8-12 22:35 | 3 | 0 | 精华 | `399873-开心消消乐过签名验证方法及分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=399873&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 54 | 三国kill字符串加密算法分析 | Ericky | 发表于 2015-7-27 00:02 | 3 | 0 | 精华 | `391486-三国kill字符串加密算法分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=391486&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 55 | xhs 6.73+ XYshield算法 | 三年三班三井寿 | 发表于 2020-12-22 11:32 | 2 | 0 | 精华 | `1334705-xhs 6.73+ XYshield算法` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1334705&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 56 | 他x星qiu算法分析 | xiayutianz | 发表于 2025-11-21 18:03 | 1 | 0 | 精华 | `2074694-他x星qiu算法分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2074694&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 57 | [原创]某视频APP七神签名之X-Gorgon生成逻辑逆向分析——古法逆向与AI辅助结合 | czb789661 | 发表于 2026-5-11 22:28 | 1 | 0 | 精华 | `2107248-[原创]某视频APP七神签名之X-Gorgon生成逻辑逆向分析——古法逆向与AI辅助结合` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2107248&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 58 | 使用trace进行算法还原 | neilwu | 发表于 2021-11-2 11:40 | 1 | 0 | 精华 | `1537069-使用trace进行算法还原` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1537069&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 59 | 从零开始的LLVM快速入门:自己动手实现基于llvm的字符串加密 | NavilleZhang | 发表于 2018-4-9 15:04 | 1 | 0 | 精华 | `723543-从零开始的LLVM快速入门_自己动手实现基于llvm的字符串加密` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=723543&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 60 | 《安卓逆向这档事》二十、抓包学得好，牢饭吃得饱(上) | 正己 | 发表于 2024-7-18 16:30 | 0 | 403 | 补充 | `1945285-《安卓逆向这档事》二十、抓包学得好，牢饭吃得饱(上)` | [原帖](https://www.52pojie.cn/thread-1945285-1-4.html) |
+| 61 | 某开门软件签名算法、蓝牙开门、密码开门分析 | 方块君 | 发表于 2025-1-19 20:48 | 0 | 393 | 补充 | `2001133-某开门软件签名算法、蓝牙开门、密码开门分析` | [原帖](https://www.52pojie.cn/thread-2001133-1-5.html) |
+| 62 | [修正版]某修仙肉鸽游戏协议逆向分析折腾记录 | wuhuaguo888 | 发表于 2025-9-3 12:20 | 0 | 252 | 补充 | `2057659-[修正版]某修仙肉鸽游戏协议逆向分析折腾记录` | [原帖](https://www.52pojie.cn/thread-2057659-1-4.html) |
+| 63 | 《安卓逆向这档事》第二十二课、抓包学得好，牢饭吃得饱(下) | 正己 | 发表于 2024-11-16 12:54 | 0 | 219 | 补充 | `1982444-《安卓逆向这档事》第二十二课、抓包学得好，牢饭吃得饱(下)` | [原帖](https://www.52pojie.cn/thread-1982444-1-6.html) |
+| 64 | 《安卓逆向这档事》第二十一课、抓包学得好，牢饭吃得饱(中) | 正己 | 发表于 2024-9-26 12:26 | 0 | 204 | 补充 | `1967845-《安卓逆向这档事》第二十一课、抓包学得好，牢饭吃得饱(中)` | [原帖](https://www.52pojie.cn/thread-1967845-1-7.html) |
+| 65 | 血族手游Lua脚本及资源文件解密 | abel_xu | 发表于 2018-1-12 09:11 | 0 | 0 | 精华 | `686127-血族手游Lua脚本及资源文件解密` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=686127&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 66 | 记一次Android逆向算法分析《阿里聚安全攻防挑战赛预赛第一题》 | skywilling | 发表于 2017-5-7 21:57 | 0 | 0 | 精华 | `606216-记一次Android逆向算法分析《阿里聚安全攻防挑战赛预赛第一题》` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=606216&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 67 | Discord Android 协议逆向实战 —— 从 APK 反编译到 Windows 协议 DLL 全流程 | jiemiao | 发表于 2026-7-28 17:28 | 0 | 0 | 补充 | `2119947-Discord Android 协议逆向实战 —— 从 APK 反编译到 Windows 协议 DL` | [原帖](https://www.52pojie.cn/thread-2119947-1-5.html) |
+| 68 | 小c惠生活 APP 请求签名算法逆向分析记录【本人新手逆向学习】 | guanguilin | 发表于 2026-6-11 10:58 | 0 | 0 | 补充 | `2112304-小c惠生活 APP 请求签名算法逆向分析记录【本人新手逆向学习】` | [原帖](https://www.52pojie.cn/thread-2112304-1-7.html) |
+| 69 | 某酷 x-sign  x-mini-wua  x-umt 算法逆向分析 | 我是不会改名的 | 发表于 2026-11-8 12:40 | 0 | 0 | 补充 | `2136348-某酷 x-sign x-mini-wua x-umt 算法逆向分析` | [原帖](https://www.52pojie.cn/thread-2136348-1-2.html) |
+| 70 | 记一次协议逆向 | Delov | 发表于 2026-11-22 17:19 | 0 | 0 | 补充 | `2139118-记一次协议逆向` | [原帖](https://www.52pojie.cn/thread-2139118-1-2.html) |
+| 71 | 某西北地区校园跑软件静态分析：环境检测、Hook 识别与网易易盾加密链路 | G0dxiyu | 发表于 2026-10-14 13:15 | 0 | 0 | 补充 | `2132435-某西北地区校园跑软件静态分析：环境检测、Hook 识别与网易易盾加密链路` | [原帖](https://www.52pojie.cn/thread-2132435-1-3.html) |
+| 72 | 某练通登录sign算法逆向 | Evan422 | 发表于 2024-4-21 03:15 | 0 | 0 | 补充 | `1915954-某练通登录sign算法逆向` | [原帖](https://www.52pojie.cn/thread-1915954-1-3.html) |
+| 73 | frida-analykit + wireshark 流量抓包（上）-初探libssl体验无视证书的实时https抓包 | ZSAIm | 发表于 2025-4-16 23:47 | 0 | 0 | 补充 | `2024874-frida-analykit + wireshark 流量抓包（上）-初探libssl体验无视证书的` | [原帖](https://www.52pojie.cn/thread-2024874-1-4.html) |
+| 74 | 某乖逻辑分析签名逆向与开发云查询设备情况系统 | xingtuyu01 | 发表于 2026-10-29 19:46 | 0 | 0 | 补充 | `2134854-某乖逻辑分析签名逆向与开发云查询设备情况系统` | [原帖](https://www.52pojie.cn/thread-2134854-1-4.html) |
+| 75 | 针对天天跳绳逆向抓包，刷作业的研究 | Liyunpeng | 发表于 2026-8-12 10:13 | 0 | 0 | 补充 | `2122540-针对天天跳绳逆向抓包，刷作业的研究` | [原帖](https://www.52pojie.cn/thread-2122540-1-4.html) |
+| 76 | 雷电9 Android9 + Burp + Frida 抓包实操 | qiangcxq | 发表于 2026-6-5 14:14 | 0 | 0 | 补充 | `2111305-雷电9 Android9 + Burp + Frida 抓包实操` | [原帖](https://www.52pojie.cn/thread-2111305-1-4.html) |
+| 77 | 实战经验top2 so分析：静态定面 · 黑盒转白盒 · unidbg/Qiling 动态定值 | hoshu | 发表于 2026-10-1 00:43 | 0 | 0 | 补充 | `2130558-实战经验top2 so分析：静态定面 · 黑盒转白盒 · unidbg_Qiling 动态定值` | [原帖](https://www.52pojie.cn/thread-2130558-1-5.html) |
+
+## 环境与工具（61）
+
+| # | 标题 | 作者 | 发表 | 评价 | 热度 | 批次 | 本地目录 | 原帖 |
+| ---: | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| 1 | [教程]绕开华为通道，获取解锁码解锁BootLoader | Mr.Lemon | 发表于 2018-11-4 00:15 | 128 | 0 | 精华 | `816065-[教程]绕开华为通道，获取解锁码解锁BootLoader` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=816065&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 2 | 新手学安卓去广告学破解入门 之 环境配置及对比法学习 | qtfreet00 | 发表于 2015-3-7 21:31 | 88 | 0 | 精华 | `335766-新手学安卓去广告学破解入门 之 环境配置及对比法学习` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=335766&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 3 | Android手机端破解神器MT的内购VIP功能破解教程 | jiangwei212 | 发表于 2017-11-6 08:43 | 55 | 0 | 精华 | `658525-Android手机端破解神器MT的内购VIP功能破解教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=658525&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 4 | 【安卓教程】安卓破解三部曲 （上） | 低调(d-iao) | 发表于 2013-12-8 21:27 | 32 | 0 | 精华 | `227593-【安卓教程】安卓破解三部曲 （上）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=227593&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 5 | 用Xposed把支付宝资产改成100w | behindeye | 发表于 2019-1-14 10:23 | 31 | 0 | 精华 | `853102-用Xposed把支付宝资产改成100w` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=853102&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 6 | [实例]利用IDA Pro分析Android软件基础教程 | 淡然出尘 | 发表于 2014-2-13 01:38 | 29 | 0 | 精华 | `237886-[实例]利用IDA Pro分析Android软件基础教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=237886&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 7 | unity游戏生成与修改so文件教程 | 迷之裙摆 | 发表于 2017-6-21 23:52 | 24 | 0 | 精华 | `618515-unity游戏生成与修改so文件教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=618515&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 8 | 《教我兄弟学Android逆向12 编写xposed模块》 | 会飞的丑小鸭 | 发表于 2019-1-9 12:45 | 23 | 0 | 精华 | `850885-《教我兄弟学Android逆向12 编写xposed模块》` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=850885&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 9 | 【Android】跟着鬼哥学so修改 | 听鬼哥说故事 | 发表于 2014-12-19 09:38 | 22 | 0 | 精华 | `313869-【Android】跟着鬼哥学so修改` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=313869&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 10 | Xposed-微信自动加好友功能实现 | hjw45611 | 发表于 2019-2-18 22:58 | 19 | 0 | 精华 | `872046-Xposed-微信自动加好友功能实现` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=872046&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 11 | 铃声多多系列去广告去推荐教程 | qtfreet00 | 发表于 2015-2-16 10:34 | 17 | 0 | 精华 | `331055-铃声多多系列去广告去推荐教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=331055&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 12 | TapTap某高分跑酷游戏实现自动奔跑教程-破解验证分析 | CrazyNut | 发表于 2018-12-27 18:04 | 15 | 0 | 精华 | `845252-TapTap某高分跑酷游戏实现自动奔跑教程-破解验证分析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=845252&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 13 | 带你开发一款给Apk中自动注入代码工具icodetools(完善篇) | jiangwei212 | 发表于 2016-12-7 18:54 | 14 | 0 | 精华 | `562423-带你开发一款给Apk中自动注入代码工具icodetools(完善篇)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=562423&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 14 | U3D游戏《跳舞的线》破解详细教程 | CrazyNut | 发表于 2018-12-2 23:04 | 13 | 0 | 精华 | `832484-U3D游戏《跳舞的线》破解详细教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=832484&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 15 | Xposed________给微信加个按钮 | Jione | 发表于 2017-12-13 18:29 | 13 | 0 | 精华 | `675013-Xposed________给微信加个按钮` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=675013&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 16 | 《同声翻译超级版》支付宝内购破解之思路分析及图文教程 | pk196371 | 发表于 2015-8-8 13:33 | 13 | 0 | 精华 | `397868-《同声翻译超级版》支付宝内购破解之思路分析及图文教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=397868&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 17 | Vibe Coding 从源码阅读到模块开发：基于最新版 Magisk Zygisk，移植实现一个带 We... | fyrlove | 发表于 2026-5-12 22:33 | 11 | 0 | 精华 | `2107426-Vibe Coding 从源码阅读到模块开发：基于最新版 Magisk Zygisk，移植实现一个带` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2107426&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 18 | （新人）某兔子游戏 内购破解教程 | yikuaiyingbi | 发表于 2018-5-28 14:07 | 11 | 0 | 精华 | `745128-（新人）某兔子游戏 内购破解教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=745128&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 19 | 【水果忍者炫酷版】内购破解IDE工具图文思路流程，基本通杀 所有电信游戏。 | hupengpeng | 发表于 2015-3-4 23:55 | 11 | 0 | 精华 | `334969-【水果忍者炫酷版】内购破解IDE工具图文思路流程，基本通杀 所有电信游戏。` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=334969&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 20 | 安卓逆向入门笔记(四)——动态调试以及安卓逆向的那些常规手段 | sigewangdaiduie | 发表于 2023-12-23 23:15 | 10 | 213 | 精华 | `1872463-安卓逆向入门笔记(四)——动态调试以及安卓逆向的那些常规手段` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1872463&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 21 | Xposed那些事儿 -- xposed框架的检测和反制 | 楠楠熊 | 发表于 2018-1-26 00:25 | 10 | 0 | 精华 | `691584-Xposed那些事儿 -- xposed框架的检测和反制` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=691584&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 22 | XPosed微信自动生成二维码 | XOR | 发表于 2018-11-16 23:33 | 10 | 0 | 精华 | `823709-XPosed微信自动生成二维码` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=823709&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 23 | 利用frida 探究对于模拟器下arm so加载 | chenchenchen777 | 发表于 2025-4-7 13:01 | 9 | 0 | 精华 | `2022064-利用frida 探究对于模拟器下arm so加载` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2022064&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 24 | Lsposed 技术原理探讨 && 基本安装使用 | roysue | 发表于 2022-9-29 13:59 | 9 | 0 | 精华 | `1694093-Lsposed 技术原理探讨 && 基本安装使用` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1694093&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 25 | U3D游戏《东方新世界》Il2Cpp破解详细教程 | CrazyNut | 发表于 2018-11-10 17:50 | 9 | 0 | 精华 | `818645-U3D游戏《东方新世界》Il2Cpp破解详细教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=818645&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 26 | Calcu 计算器简单去广告教程+修改应用名称 | 2314902431 | 发表于 2015-3-5 17:34 | 9 | 0 | 精华 | `335155-Calcu 计算器简单去广告教程+修改应用名称` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=335155&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 27 | 【练习】IDA调试Android native（Crackme） | PJ头狼 | 发表于 2016-11-27 18:26 | 8 | 0 | 精华 | `559205-【练习】IDA调试Android native（Crackme）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=559205&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 28 | android动态加载dex支持art | xiaobaiyey | 发表于 2017-3-17 15:16 | 7 | 0 | 精华 | `590192-android动态加载dex支持art` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=590192&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 29 | 仨笨贼1.0 内购破解教程 | 小试锋芒 | 发表于 2013-12-27 08:52 | 7 | 0 | 精华 | `230683-仨笨贼1.0 内购破解教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=230683&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 30 | gg修改器官方视频教程文字版 Part1 | BeneficialWeb | 发表于 2022-5-28 22:44 | 6 | 0 | 精华 | `1642338-gg修改器官方视频教程文字版 Part1` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1642338&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 31 | 源码编译（3）——Xposed源码定制 | 随风而行aa | 发表于 2022-4-26 09:24 | 6 | 0 | 精华 | `1627814-源码编译（3）——Xposed源码定制` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1627814&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 32 | XPOSED魔改一：获取特征 | roysue | 发表于 2020-4-5 16:09 | 6 | 0 | 精华 | `1149210-XPOSED魔改一：获取特征` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1149210&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 33 | Xposed快速入门例子（二）----- 调方法的合适时机 | 影月 | 发表于 2018-8-25 09:50 | 6 | 0 | 精华 | `787479-Xposed快速入门例子（二）----- 调方法的合适时机` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=787479&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 34 | luckfollowme arm  学习篇(1) --环境搭建1 | 2016976438 | 发表于 2023-4-26 01:01 | 5 | 0 | 精华 | `1778681-luckfollowme arm 学习篇(1) --环境搭建1` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1778681&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 35 | XCTF黑客精神—Frida RPC爆破 | genliese | 发表于 2021-4-9 21:04 | 5 | 0 | 精华 | `1414060-XCTF黑客精神—Frida RPC爆破` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1414060&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 36 | 《乐活兔》详细教程 | lzc090 | 发表于 2019-1-6 01:07 | 5 | 0 | 精华 | `849354-《乐活兔》详细教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=849354&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 37 | Frida操作手册-Android环境准备 | 菜鸡葫芦娃 | 发表于 2018-12-9 15:43 | 5 | 0 | 精华 | `836277-Frida操作手册-Android环境准备` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=836277&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 38 | AndFTP 3.5 破解教程 | 小试锋芒 | 发表于 2013-12-19 22:04 | 5 | 0 | 精华 | `229557-AndFTP 3.5 破解教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=229557&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 39 | 易经卜卦Android版 网络验证破解教程 | 小试锋芒 | 发表于 2013-12-20 08:25 | 5 | 0 | 精华 | `229602-易经卜卦Android版 网络验证破解教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=229602&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 40 | r0re 自动逆向分析工具实战记录：全通看雪 Android CTF，完整使用指南和源码解析 | fyrlove | 发表于 2026-8-12 10:50 | 4 | 0 | 精华 | `2122552-r0re 自动逆向分析工具实战记录：全通看雪 Android CTF，完整使用指南和源码解析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2122552&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 41 | Dex文件结构-ReadDex解析器实现 | OrientalGlass | 发表于 2024-12-26 13:37 | 4 | 0 | 精华 | `1994664-Dex文件结构-ReadDex解析器实现` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1994664&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 42 | frida 检测 | 2016976438 | 发表于 2023-5-9 19:34 | 4 | 0 | 精华 | `1783400-frida 检测` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1783400&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 43 | Dexguard分析&钛备份破解 | Ericky | 发表于 2014-12-10 17:50 | 4 | 0 | 精华 | `311989-Dexguard分析&钛备份破解` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=311989&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 44 | 从0到1构建一个Hook工具之Inline Hook篇（五） | n1ng | 发表于 2026-5-8 21:05 | 3 | 0 | 精华 | `2106751-从0到1构建一个Hook工具之Inline Hook篇（五）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2106751&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 45 | 【Fireyer】一款Android平台环境检测应用 | iofomo | 发表于 2024-5-28 10:58 | 3 | 0 | 精华 | `1928962-【Fireyer】一款Android平台环境检测应用` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1928962&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 46 | 【练手】阿里crackme的新解法-frida | watchdoge | 发表于 2017-5-15 20:54 | 2 | 0 | 精华 | `608505-【练手】阿里crackme的新解法-frida` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=608505&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 47 | capstone2llvmir入门---如何把汇编转换为llvmir | L剑仙 | 发表于 2021-5-10 10:08 | 1 | 0 | 精华 | `1436845-capstone2llvmir入门---如何把汇编转换为llvmir` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1436845&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 48 | 从零开始LLVM的快速入门:操作IR来保护常量 | NavilleZhang | 发表于 2018-4-9 14:58 | 1 | 0 | 精华 | `723541-从零开始LLVM的快速入门_操作IR来保护常量` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=723541&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 49 | 新浪微博2.5.1 for Android 去广告教程 | zzage | 发表于 2011-8-19 02:10 | 1 | 0 | 精华 | `104818-新浪微博2.5.1 for Android 去广告教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=104818&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 50 | 最强逆向大模型GLM-5.3无道德无限制驱动Frida Stalker绕过银行某梆检测 | x1ny | 发表于 2026-9-5 11:30 | 0 | 347 | 补充 | `2126497-最强逆向大模型GLM-5.3无道德无限制驱动Frida Stalker绕过银行某梆检测` | [原帖](https://www.52pojie.cn/thread-2126497-1-2.html) |
+| 51 | Frida 脚本一键持久化方案：将 Frida 脚本打包至 Xposed 模块、直接注入APP、so、dll | MicroBlock | 发表于 2025-11-12 01:18 | 0 | 306 | 补充 | `2071836-Frida 脚本一键持久化方案：将 Frida 脚本打包至 Xposed 模块、直接注入APP、so` | [原帖](https://www.52pojie.cn/thread-2071836-1-10.html) |
+| 52 | 《安卓逆向这档事》一、模拟器环境搭建 | 正己 | 发表于 2022-10-2 17:13 | 0 | 0 | 精华 | `1695141-《安卓逆向这档事》一、模拟器环境搭建` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1695141&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 53 | 【手机端】TXT听书V1.8.0 简单优化教程教程 | 淡然出尘 | 发表于 2013-12-16 12:08 | 0 | 0 | 精华 | `228936-【手机端】TXT听书V1.8.0 简单优化教程教程` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=228936&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 54 | 神庙逃亡（Temple Run）IL2CPP 逆向实战：从 APK 到 Frida 实现角色无敌 | jet58 | 发表于 2026-1-20 14:56 | 0 | 0 | 补充 | `2087643-神庙逃亡（Temple Run）IL2CPP 逆向实战：从 APK 到 Frida 实现角色无敌` | [原帖](https://www.52pojie.cn/thread-2087643-1-6.html) |
+| 55 | 一次完整的 Unity Mono 安卓游戏逆向：Frida Hook 绕过碰撞死亡判定 | jet58 | 发表于 2026-1-4 17:41 | 0 | 0 | 补充 | `2084229-一次完整的 Unity Mono 安卓游戏逆向：Frida Hook 绕过碰撞死亡判定` | [原帖](https://www.52pojie.cn/thread-2084229-1-10.html) |
+| 56 | 代理全灭、Frida 被秒、改包被咬——最后用 Linux 内核自带的 uprobe 把 Flutter ... | haojiguang | 发表于 2026-11-29 13:59 | 0 | 0 | 补充 | `2140233-代理全灭、Frida 被秒、改包被咬——最后用 Linux 内核自带的 uprobe 把 Flutt` | [原帖](https://www.52pojie.cn/thread-2140233-1-1.html) |
+| 57 | 非root环境下Frida完全内置apk打包方案及2种注入方式回顾 | 笑对VS人生 | 发表于 2024-11-19 08:31 | 0 | 0 | 补充 | `1983320-非root环境下Frida完全内置apk打包方案及2种注入方式回顾` | [原帖](https://www.52pojie.cn/thread-1983320-1-6.html) |
+| 58 | 安卓逆向入门笔记（八）—— frida Hook | sigewangdaiduie | 发表于 2026-3-10 17:33 | 0 | 0 | 补充 | `2095679-安卓逆向入门笔记（八）—— frida Hook` | [原帖](https://www.52pojie.cn/thread-2095679-1-8.html) |
+| 59 | 破解伪装聊天HYB APP的VIP功能，学习flutter下的so修改 | verber34 | 发表于 2026-4-8 09:00 | 0 | 0 | 补充 | `2101843-破解伪装聊天HYB APP的VIP功能，学习flutter下的so修改` | [原帖](https://www.52pojie.cn/thread-2101843-1-1.html) |
+| 60 | 从0到1构建一个Hook工具之注入器篇（一） | n1ng | 发表于 2026-3-16 13:34 | 0 | 0 | 补充 | `2097088-从0到1构建一个Hook工具之注入器篇（一）` | [原帖](https://www.52pojie.cn/thread-2097088-1-3.html) |
+| 61 | 网易某某老鼠逆向记录 —— 补环境调试与动调调试 | hoshu | 发表于 2026-11-14 22:56 | 0 | 0 | 补充 | `2137722-网易某某老鼠逆向记录 —— 补环境调试与动调调试` | [原帖](https://www.52pojie.cn/thread-2137722-1-3.html) |
+
+## 恶意代码与取证（1）
+
+| # | 标题 | 作者 | 发表 | 评价 | 热度 | 批次 | 本地目录 | 原帖 |
+| ---: | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| 1 | 【多栈实战】某黑产软件全链路逆向实录 (下) | JiGuro | 发表于 2026-6-20 23:03 | 14 | 0 | 精华 | `2113640-【多栈实战】某黑产软件全链路逆向实录 (下)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2113640&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+
+## iOS逆向（21）
+
+| # | 标题 | 作者 | 发表 | 评价 | 热度 | 批次 | 本地目录 | 原帖 |
+| ---: | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| 1 | iOS逆向 - 微信自动添加好友 | TKkk | 发表于 2017-9-4 17:28 | 38 | 0 | 精华 | `641432-iOS逆向 - 微信自动添加好友` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=641432&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 2 | iOS逆向-手把手教你写支付宝蚂蚁森林收集能量助手 | 小花匠 | 发表于 2017-11-16 11:09 | 24 | 0 | 精华 | `663576-iOS逆向-手把手教你写支付宝蚂蚁森林收集能量助手` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=663576&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 3 | iOS非越狱开发 (一) | 清新 | 发表于 2018-10-8 17:25 | 20 | 0 | 精华 | `804964-iOS非越狱开发 (一)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=804964&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 4 | ios版抖音协议加密算法及源码 | usualwyy | 发表于 2019-4-7 18:37 | 18 | 0 | 精华 | `923013-ios版抖音协议加密算法及源码` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=923013&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 5 | iOS逆向实践记录-让非6s机型在SpringBoard拥有3DTouch | zzzla | 发表于 2016-1-25 17:47 | 18 | 0 | 精华 | `461115-iOS逆向实践记录-让非6s机型在SpringBoard拥有3DTouch` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=461115&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 6 | iOS逆向-如何让抖音自动播放下一个视频(懒人癌) | nododo1027 | 发表于 2019-2-13 16:34 | 16 | 0 | 精华 | `865083-iOS逆向-如何让抖音自动播放下一个视频(懒人癌)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=865083&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 7 | iOS12-利用MonkeyApp免越狱编写插件 | wstclzy2010 | 发表于 2019-4-24 13:10 | 16 | 0 | 精华 | `938885-iOS12-利用MonkeyApp免越狱编写插件` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=938885&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 8 | CVE-2020-27950 iOS内核信息泄露 | wnagzihxain | 发表于 2021-1-12 11:28 | 12 | 0 | 精华 | `1349099-CVE-2020-27950 iOS内核信息泄露` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1349099&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 9 | 关于IOS QQ6.0抖动窗口那些事 | brack | 发表于 2015-12-3 23:09 | 11 | 0 | 精华 | `441666-关于IOS QQ6.0抖动窗口那些事` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=441666&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 10 | iOS越狱检测app及frida过检测 | andyhah | 发表于 2023-6-6 21:26 | 8 | 0 | 精华 | `1794327-iOS越狱检测app及frida过检测` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1794327&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 11 | ppp买菜IOS版设备风控浅析与算法还原 | 我是小三 | 发表于 2021-11-2 20:40 | 7 | 0 | 精华 | `1537322-ppp买菜IOS版设备风控浅析与算法还原` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1537322&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 12 | iOS逆向-Unity3D游戏辅助开发 | 平而不凡 | 发表于 2019-12-6 15:17 | 7 | 0 | 精华 | `1068991-iOS逆向-Unity3D游戏辅助开发` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1068991&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 13 | iOS逆向-微信一键阅读所有消息 | 平而不凡 | 发表于 2018-12-5 18:14 | 7 | 0 | 精华 | `834220-iOS逆向-微信一键阅读所有消息` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=834220&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 14 | 《挑战不用macOS逆向iOS APP》之两百元成本的iOS逆向环境搭建 | roysue | 发表于 2023-4-4 18:25 | 5 | 0 | 精华 | `1769605-《挑战不用macOS逆向iOS APP》之两百元成本的iOS逆向环境搭建` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1769605&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 15 | iOS DeviceCheck：苹果设备身份链与黑灰产对抗的攻防博弈 | 我是小三 | 发表于 2026-6-24 17:00 | 4 | 0 | 精华 | `2114213-iOS DeviceCheck：苹果设备身份链与黑灰产对抗的攻防博弈` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2114213&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 16 | 《挑战不用macOS逆向iOS APP》之ObjC语法、iOS应用开发、及Objection自动化hook入门 | roysue | 发表于 2023-5-9 14:19 | 4 | 0 | 精华 | `1783256-《挑战不用macOS逆向iOS APP》之ObjC语法、iOS应用开发、及Objection自动化h` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1783256&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 17 | iOS App的商业级环境检测手段 - 基于某讯A<E Framework 详解 | hitachimako | 发表于 2026-7-1 18:24 | 3 | 0 | 精华 | `2115245-iOS App的商业级环境检测手段 - 基于某讯A_E Framework 详解` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2115245&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 18 | 【AI辅助】iOS p12证书签名软件的逆向分析 + 证书获取 | yjr888 | 发表于 2026-4-1 16:54 | 2 | 0 | 精华 | `2100769-【AI辅助】iOS p12证书签名软件的逆向分析 + 证书获取` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2100769&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 19 | 在安卓上跑 iOS 逆向环境：iDroid + Frida Gadget 踩坑实录 | jiang08 | 发表于 2026-12-18 13:57 | 0 | 0 | 补充 | `2143257-在安卓上跑 iOS 逆向环境：iDroid + Frida Gadget 踩坑实录` | [原帖](https://www.52pojie.cn/thread-2143257-1-1.html) |
+| 20 | [原创]【iOS逆向与安全】让 Claude、Codex 控制 iPhone，iOS MCP 来了 | witchan | 发表于 2026-5-7 17:06 | 0 | 0 | 补充 | `2106530-[原创]【iOS逆向与安全】让 Claude、Codex 控制 iPhone，iOS MCP 来了` | [原帖](https://www.52pojie.cn/thread-2106530-1-2.html) |
+| 21 | 【AI辅助】iOS p12证书签名软件的逆向分析 + 证书获取（新） | MeItemi | 发表于 2026-7-6 19:56 | 0 | 0 | 补充 | `2115938-【AI辅助】iOS p12证书签名软件的逆向分析 + 证书获取（新）` | [原帖](https://www.52pojie.cn/thread-2115938-1-2.html) |
+
+## 其他（66）
+
+| # | 标题 | 作者 | 发表 | 评价 | 热度 | 批次 | 本地目录 | 原帖 |
+| ---: | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| 1 | Android支付宝蚂蚁森林能量自动收取插件开发原理解析 | jiangwei212 | 发表于 2018-9-10 08:48 | 86 | 0 | 精华 | `794312-Android支付宝蚂蚁森林能量自动收取插件开发原理解析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=794312&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 2 | 去除优酷、土豆的广告（详细，长文） | jhan | 发表于 2018-3-28 20:02 | 53 | 0 | 精华 | `718208-去除优酷、土豆的广告（详细，长文）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=718208&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 3 | Base64 编码原理 && 实现 | roysue | 发表于 2022-11-18 19:30 | 49 | 0 | 精华 | `1715164-Base64 编码原理 && 实现` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1715164&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 4 | 探秘金山隐私保险箱 | hu3167343 | 发表于 2014-7-10 19:25 | 49 | 0 | 精华 | `272781-探秘金山隐私保险箱` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=272781&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 5 | 你的不足，我来补 | 低调(d-iao) | 发表于 2021-7-22 01:20 | 38 | 0 | 精华 | `1479899-你的不足，我来补` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1479899&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 6 | 解开Windows微信4.0版本的手机聊天记录备份文件 | xuxinhang | 发表于 2025-10-29 21:00 | 36 | 612 | 精华 | `2068774-解开Windows微信4.0版本的手机聊天记录备份文件` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2068774&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 7 | 安卓移动游戏确定发短信秒破！ | Enet | 发表于 2014-1-19 12:43 | 32 | 0 | 精华 | `234559-安卓移动游戏确定发短信秒破！` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=234559&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 8 | FLV：不许动手动脚 | iokeyz | 发表于 2022-12-11 14:42 | 25 | 0 | 精华 | `1725455-FLV：不许动手动脚` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1725455&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 9 | 某易手游反外挂产品原理浅析 | 我是小三 | 发表于 2019-8-9 09:30 | 23 | 0 | 精华 | `1005352-某易手游反外挂产品原理浅析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1005352&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 10 | 不用开安卓游戏也能肝……脱机挂揭秘与简记(1) | 艾莉希雅 | 发表于 2017-1-15 14:48 | 23 | 0 | 精华 | `573847-不用开安卓游戏也能肝……脱机挂揭秘与简记(1)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=573847&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 11 | 2020年春节红包第四题wp | 梦游枪手 | 发表于 2020-2-10 03:03 | 21 | 0 | 精华 | `1101266-2020年春节红包第四题wp` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1101266&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 12 | 秒破移动所有android游戏 以亡灵杀手例 | 满城风雨 | 发表于 2013-9-17 13:29 | 20 | 0 | 精华 | `214173-秒破移动所有android游戏 以亡灵杀手例` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=214173&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 13 | 某移动端防作弊产品技术原理浅析 | 我是小三 | 发表于 2019-5-18 07:09 | 18 | 0 | 精华 | `958703-某移动端防作弊产品技术原理浅析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=958703&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 14 | Smali注入之打造属于自己的安卓crack利器（6月14日更新，待续。。。） | 落华无痕 | 发表于 2014-5-2 11:33 | 18 | 0 | 精华 | `255754-Smali注入之打造属于自己的安卓crack利器（6月14日更新，待续。。。）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=255754&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 15 | 修改源码实现全局(无需root)注入躲开注入检测 | 大王叫我来挖坟 | 发表于 2016-12-14 12:59 | 15 | 0 | 精华 | `564459-修改源码实现全局(无需root)注入躲开注入检测` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=564459&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 16 | 攻防世界Mobile-黑客精神解题思路分享 | 顶风能尿三丈远 | 发表于 2020-12-31 09:24 | 13 | 0 | 精华 | `1341098-攻防世界Mobile-黑客精神解题思路分享` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1341098&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 17 | 汇编与反汇编神器Unicorn | Richor | 发表于 2019-9-19 15:40 | 13 | 0 | 精华 | `1026209-汇编与反汇编神器Unicorn` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1026209&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 18 | Android so(ELF)文件解析 | windy_ll | 发表于 2020-10-12 09:21 | 12 | 0 | 精华 | `1282554-Android so(ELF)文件解析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1282554&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 19 | MIUI9绕开联网和插卡打开未知来源 | qintangtao | 发表于 2017-12-15 16:36 | 12 | 0 | 精华 | `675777-MIUI9绕开联网和插卡打开未知来源` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=675777&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 20 | Android微信即刻视频下载器插件开发过程原理详解 | jiangwei212 | 发表于 2019-4-15 08:28 | 9 | 0 | 精华 | `930036-Android微信即刻视频下载器插件开发过程原理详解` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=930036&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 21 | Unity3D练习之自定义金币购入数量，锁定金币数量及增加HP，实现对敌人的大反击 | myoldid | 发表于 2015-2-2 20:57 | 9 | 0 | 精华 | `325806-Unity3D练习之自定义金币购入数量，锁定金币数量及增加HP，实现对敌人的大反击` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=325806&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 22 | 两道简单的CTF | Anonymous、 | 发表于 2018-11-12 15:38 | 7 | 0 | 精华 | `820158-两道简单的CTF` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=820158&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 23 | 娜迦14年挑战赛第二阶段四道题题解 | wnagzihxain | 发表于 2017-10-2 16:33 | 6 | 0 | 精华 | `648979-娜迦14年挑战赛第二阶段四道题题解` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=648979&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 24 | 2017腾讯游戏安全技术竞赛 Round 2 第一题详细题解 | Ericky | 发表于 2017-12-1 20:43 | 6 | 0 | 精华 | `670433-2017腾讯游戏安全技术竞赛 Round 2 第一题详细题解` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=670433&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 25 | Gslab游戏安全竞赛学生组WP | FraMeQ | 发表于 2017-7-26 09:54 | 6 | 0 | 精华 | `628437-Gslab游戏安全竞赛学生组WP` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=628437&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 26 | 小红书APP Unidbg  shield  分享知识点 | 胡凯莉 | 发表于 2023-6-26 16:56 | 5 | 0 | 精华 | `1801751-小红书APP Unidbg shield 分享知识点` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1801751&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 27 | Android7.0以上命名空间详解(dlopen限制)附上010editor模块 | beichen | 发表于 2019-5-6 12:05 | 5 | 0 | 精华 | `948942-Android7.0以上命名空间详解(dlopen限制)附上010editor模块` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=948942&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 28 | 2019看雪CTF_晋级赛Q1_第二题_变形金钢 | S18 | 发表于 2019-5-7 14:29 | 5 | 0 | 精华 | `949997-2019看雪CTF_晋级赛Q1_第二题_变形金钢` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=949997&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 29 | 2016zctf_android1-200 writeup-【详细】 | UNCLE | 发表于 2016-2-25 15:36 | 5 | 0 | 精华 | `469259-2016zctf_android1-200 writeup-【详细】` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=469259&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 30 | android-pixel4a-刷机系列-(1)Aosp下载编译 | 2016976438 | 发表于 2023-6-29 21:13 | 4 | 0 | 精华 | `1803079-android-pixel4a-刷机系列-(1)Aosp下载编译` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1803079&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 31 | (0626补充) 一封来自私信里的sos信号 | 低调(d-iao) | 发表于 2021-6-25 19:27 | 4 | 0 | 精华 | `1465418-(0626补充) 一封来自私信里的sos信号` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1465418&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 32 | wmctf2020 reverse easy_apk | neilwu | 发表于 2020-8-11 10:08 | 4 | 0 | 精华 | `1243722-wmctf2020 reverse easy_apk` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1243722&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 33 | 2020春节解题领红包之一、二、三WP | AssassinQ | 发表于 2020-2-9 16:01 | 4 | 0 | 精华 | `1101176-2020春节解题领红包之一、二、三WP` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1101176&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 34 | 新手的JNI学习总结 | Enigma_G | 发表于 2017-4-26 20:08 | 4 | 0 | 精华 | `603120-新手的JNI学习总结` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=603120&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 35 | 2025腾讯游戏安全技术竞赛 安卓初赛 | lrhtony | 发表于 2025-4-14 23:43 | 3 | 0 | 精华 | `2024227-2025腾讯游戏安全技术竞赛 安卓初赛` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2024227&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 36 | 2025騰訊遊戲安全大賽(安卓決賽) | ngiokweng | 发表于 2025-4-14 11:01 | 3 | 0 | 精华 | `2023994-2025騰訊遊戲安全大賽(安卓決賽)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2023994&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 37 | 腾讯游戏安全2024初赛安卓复现 | rea1 | 发表于 2024-6-2 17:52 | 3 | 0 | 精华 | `1930752-腾讯游戏安全2024初赛安卓复现` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1930752&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 38 | 【Android】深入Binder底层拦截 | iofomo | 发表于 2023-12-7 19:06 | 3 | 0 | 精华 | `1866468-【Android】深入Binder底层拦截` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1866468&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 39 | 源码编译（1）——Android 6.0源码编译 | 随风而行aa | 发表于 2022-4-25 14:59 | 3 | 0 | 精华 | `1627508-源码编译（1）——Android 6.0源码编译` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1627508&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 40 | DDCTF2018安卓全部题目详解 | fxb960704 | 发表于 2018-4-23 13:27 | 3 | 0 | 精华 | `729925-DDCTF2018安卓全部题目详解` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=729925&extra=page%3D4%26filter%3Ddigest%26digest%3D1) |
+| 41 | 2017腾讯游戏安全技术竞赛 Round 2 第二题详细题解 | Ericky | 发表于 2017-12-1 20:55 | 3 | 0 | 精华 | `670439-2017腾讯游戏安全技术竞赛 Round 2 第二题详细题解` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=670439&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 42 | Keygen Challenge | h_one | 发表于 2014-6-7 16:29 | 3 | 0 | 精华 | `263666-Keygen Challenge` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=263666&extra=page%3D7%26filter%3Ddigest%26digest%3D1) |
+| 43 | 【零基础可复现】2026 春节 Android 中级题（Java→so→unidbg 全流程） | 破解小白：） | 发表于 2026-3-4 15:02 | 2 | 0 | 精华 | `2094408-【零基础可复现】2026 春节 Android 中级题（Java→so→unidbg 全流程）` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2094408&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 44 | 跨进程内存读写的攻防博弈：从内核缺页陷阱到应用层数据溯源 | jbczzz | 发表于 2026-6-5 20:03 | 2 | 0 | 精华 | `2111373-跨进程内存读写的攻防博弈：从内核缺页陷阱到应用层数据溯源` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2111373&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 45 | android-pixel4a-刷机系列-(6)出厂镜像编译kernelsu内核 | 2016976438 | 发表于 2023-7-7 04:48 | 2 | 0 | 精华 | `1805684-android-pixel4a-刷机系列-(6)出厂镜像编译kernelsu内核` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1805684&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 46 | XCTF mobile新手区解题记录以及一些总结和思考 | windy_ll | 发表于 2020-3-28 17:41 | 2 | 0 | 精华 | `1142980-XCTF mobile新手区解题记录以及一些总结和思考` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1142980&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 47 | CVE-2019-8605 FROM UAF TO TFP0 | wnagzihxain | 发表于 2021-1-30 19:50 | 2 | 0 | 精华 | `1362420-CVE-2019-8605 FROM UAF TO TFP0` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1362420&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 48 | 实战：Crakeme01 | 宸道移动安全 | 发表于 2020-9-16 16:51 | 2 | 0 | 精华 | `1268587-实战：Crakeme01` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1268587&extra=page%3D3%26filter%3Ddigest%26digest%3D1) |
+| 49 | Android Backup 文件解析 | nikoxves | 发表于 2015-12-17 12:01 | 2 | 0 | 精华 | `447261-Android Backup 文件解析` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=447261&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 50 | SSCTF安卓第一题 | Enigma_G | 发表于 2017-5-12 00:40 | 2 | 0 | 精华 | `607391-SSCTF安卓第一题` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=607391&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 51 | GoogleCTF for APK | FraMeQ | 发表于 2017-6-23 17:27 | 2 | 0 | 精华 | `618981-GoogleCTF for APK` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=618981&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 52 | 菜鸟之2015MSC解题思路 | Ericky | 发表于 2015-1-28 17:43 | 2 | 0 | 精华 | `323068-菜鸟之2015MSC解题思路` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=323068&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 53 | 2025騰訊遊戲安全大賽(安卓初賽) | ngiokweng | 发表于 2025-4-14 09:57 | 1 | 0 | 精华 | `2023964-2025騰訊遊戲安全大賽(安卓初賽)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2023964&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 54 | 利用编译器优化干掉控制流平坦化flatten | L剑仙 | 发表于 2021-3-8 17:23 | 1 | 0 | 精华 | `1386178-利用编译器优化干掉控制流平坦化flatten` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1386178&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 55 | ELF文件格式学习，ELF section修复 | 藿香正气 | 发表于 2017-5-11 15:01 | 1 | 0 | 精华 | `607221-ELF文件格式学习，ELF section修复` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=607221&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 56 | Reversing android crackme | Sound | 发表于 2016-3-1 02:57 | 1 | 0 | 精华 | `470508-Reversing android crackme` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=470508&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 57 | 从时间片轮转到调用级并发：unidbg 单后端多线程架构重构 | mxyoor | 发表于 2026-7-15 08:22 | 0 | 0 | 精华 | `2117230-从时间片轮转到调用级并发：unidbg 单后端多线程架构重构` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2117230&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 58 | 2025吾愛解題領紅包活動(Android題解) | ngiokweng | 发表于 2025-2-13 09:44 | 0 | 0 | 精华 | `2005850-2025吾愛解題領紅包活動(Android題解)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2005850&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 59 | 领域特定虚拟机DSVM指令完整还原 | jbczzz | 发表于 2026-6-22 00:11 | 0 | 0 | 精华 | `2113743-领域特定虚拟机DSVM指令完整还原` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2113743&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 60 | Android从ELF-Loader到自定义Linker的实现及原理 | OrientalGlass | 发表于 2026-4-4 17:00 | 0 | 0 | 精华 | `2101321-Android从ELF-Loader到自定义Linker的实现及原理` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2101321&extra=page%3D1%26filter%3Ddigest%26digest%3D1) |
+| 61 | 【2025春节】解题领红包之安卓篇 | 爱飞的猫 | 发表于 2025-2-14 06:40 | 0 | 0 | 精华 | `2006142-【2025春节】解题领红包之安卓篇` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2006142&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 62 | 【2025春节】解题领红包之六(安卓版)——Writeup | jackyyue_cn | 发表于 2025-2-13 17:14 | 0 | 0 | 精华 | `2005863-【2025春节】解题领红包之六(安卓版)——Writeup` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=2005863&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 63 | ebpf在Android安全上的应用：ebpf的一些基础知识(上篇) | windy_ll | 发表于 2024-4-24 18:42 | 0 | 0 | 精华 | `1917339-ebpf在Android安全上的应用：ebpf的一些基础知识(上篇)` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1917339&extra=page%3D2%26filter%3Ddigest%26digest%3D1) |
+| 64 | Gslab 2017游戏安全技术竞赛 writeup | ripples | 发表于 2017-8-4 02:36 | 0 | 0 | 精华 | `631950-Gslab 2017游戏安全技术竞赛 writeup` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=631950&extra=page%3D5%26filter%3Ddigest%26digest%3D1) |
+| 65 | ELF section修复的一些思考 | ThomasKing | 发表于 2014-10-1 19:58 | 0 | 0 | 精华 | `294642-ELF section修复的一些思考` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=294642&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+| 66 | ELF DIY For Android | ThomasKing | 发表于 2014-10-15 08:44 | 0 | 0 | 精华 | `296896-ELF DIY For Android` | [原帖](https://www.52pojie.cn/forum.php?mod=viewthread&tid=296896&extra=page%3D6%26filter%3Ddigest%26digest%3D1) |
+
