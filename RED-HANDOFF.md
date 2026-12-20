@@ -50,26 +50,26 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | A5 | 调用栈欺骗 | 栈回溯原理、栈帧伪造、线程栈欺骗实现拆解、参数欺骗与检测点 | 知识库/红队与对抗/终端检测机制深挖/调用栈欺骗 | WangWei_CM认领 |
 | A6 | 进程注入全家族源码拆解 | CreateRemoteThread、APC、Early Bird、线程劫持、反射加载、sRDI、手动映射、Module Stomping、Process Hollowing、Doppelgänging、Herpaderping、CLR 注入、BOF | 知识库/红队与对抗/内存与执行环境/进程注入家族 | WangWei_CM认领 |
 | A7 | 睡眠混淆与内存加密 | 计时器与 APC 机制、Ekko/Foliage/DeathSleep 等公开实现的加密-休眠-恢复流程，以及内存扫描盲区 | 知识库/红队与对抗/终端检测机制深挖/睡眠混淆与内存加密 | WangWei_CM认领 |
-| A8 | 行为规避与环境指纹 | 延时与用户交互检测、沙箱/虚拟机指纹、父子进程链与命令行混淆、信誉分与签名依赖 | 知识库/红队与对抗/终端检测机制深挖/行为规避与环境指纹 | 待认领 |
-| A9 | 终端安全产品篡改与驱动滥用 | 服务停止与保护机制、白驱动 IOCTL 滥用的公开研究梳理，仅做机理与防御分析，不在本机加载驱动 | 知识库/红队与对抗/终端检测机制深挖/终端篡改与驱动滥用 | 待认领 |
-| A10 | 内核回调与驱动检测模型 | 进程/线程/映像回调、文件微过滤、内核 ETW-TI 的注册方式、能力边界与盲区 | 知识库/红队与对抗/终端检测机制深挖/内核回调与驱动检测 | 待认领 |
-| A11 | PE 格式与载荷加载链 | PE 头与节区、导出/导入、重定位、TLS 回调、shellcode 编码器与加载器（Donut 等）源码拆解 | 知识库/红队与对抗/内存与执行环境/PE格式与加载器 | 待认领 |
-| A12 | 反射加载与托管代码执行 | .NET 程序集反射加载、CLR Hosting、C# 编译加载、AppDomain、无文件托管执行链 | 知识库/红队与对抗/内存与执行环境/托管代码执行 | 待认领 |
-| A13 | 内存取证与执行痕迹 | 分配类型与权限、隐藏内存、字符串与句柄痕迹、Volatility 类工具插件与 Malfind 原理 | 知识库/红队与对抗/内存与执行环境/内存取证与痕迹 | 待认领 |
-| B1 | 无文件执行与脚本引擎 | PowerShell 引擎与 AMSI 交互、WSH、MSHTA、LOLBAS 与 GTFOBins 机制的逐项拆解 | 知识库/红队与对抗/内存与执行环境/无文件执行与脚本引擎 | 待认领 |
-| B2 | Linux 进程注入与内存执行 | ptrace、/proc/pid/mem、memfd、LD_PRELOAD、ELF 加载与用户态 hook | 知识库/红队与对抗/Linux与内核攻防/Linux进程注入与内存执行 | 待认领 |
+| A8 | 行为规避与环境指纹 | 延时与用户交互检测、沙箱/虚拟机指纹、父子进程链与命令行混淆、信誉分与签名依赖 | 知识库/红队与对抗/终端检测机制深挖/行为规避与环境指纹 | WangWei_CM认领 |
+| A9 | 终端安全产品篡改与驱动滥用 | 服务停止与保护机制、白驱动 IOCTL 滥用的公开研究梳理，仅做机理与防御分析，不在本机加载驱动 | 知识库/红队与对抗/终端检测机制深挖/终端篡改与驱动滥用 | WangWei_CM认领 |
+| A10 | 内核回调与驱动检测模型 | 进程/线程/映像回调、文件微过滤、内核 ETW-TI 的注册方式、能力边界与盲区 | 知识库/红队与对抗/终端检测机制深挖/内核回调与驱动检测 | WangWei_CM认领 |
+| A11 | PE 格式与载荷加载链 | PE 头与节区、导出/导入、重定位、TLS 回调、shellcode 编码器与加载器（Donut 等）源码拆解 | 知识库/红队与对抗/内存与执行环境/PE格式与加载器 | WangWei_CM认领 |
+| A12 | 反射加载与托管代码执行 | .NET 程序集反射加载、CLR Hosting、C# 编译加载、AppDomain、无文件托管执行链 | 知识库/红队与对抗/内存与执行环境/托管代码执行 | WangWei_CM认领 |
+| A13 | 内存取证与执行痕迹 | 分配类型与权限、隐藏内存、字符串与句柄痕迹、Volatility 类工具插件与 Malfind 原理 | 知识库/红队与对抗/内存与执行环境/内存取证与痕迹 | WangWei_CM认领 |
+| B1 | 无文件执行与脚本引擎 | PowerShell 引擎与 AMSI 交互、WSH、MSHTA、LOLBAS 与 GTFOBins 机制的逐项拆解 | 知识库/红队与对抗/内存与执行环境/无文件执行与脚本引擎 | WangWei_CM认领 |
+| B2 | Linux 进程注入与内存执行 | ptrace、/proc/pid/mem、memfd、LD_PRELOAD、ELF 加载与用户态 hook | 知识库/红队与对抗/Linux与内核攻防/Linux进程注入与内存执行 | WangWei_CM认领 |
 | C1 | Windows 启动链全景 | UEFI/Bootmgr、Winlogon、Explorer、Run 键、启动目录、服务、驱动、计划任务、COM、WMI、Active Setup 的触发顺序与可见性对照 | 知识库/红队与对抗/持久化与启动链/Windows启动链全景 | WangWei_CM认领 |
 | C2 | Linux 持久化全景 | systemd unit/timer/generator、cron/anacron、init.d、rc.local、ld.so.preload、PAM、SSH、dbus、套接字激活、包管理钩子 | 知识库/红队与对抗/持久化与启动链/Linux持久化全景 | WangWei_CM认领 |
-| C3 | macOS 持久化 | launchd 域与 plist、LaunchAgents/Daemons、登录项、配置描述文件、opendirectory | 知识库/红队与对抗/持久化与启动链/macOS持久化 | 待认领 |
-| C4 | 容器与云工作负载持久化 | 云元数据、IAM 长期凭据、K8s ServiceAccount、DaemonSet、Admission 控制器与集群后门 | 知识库/红队与对抗/容器与云原生/持久化与后门 | 待认领 |
+| C3 | macOS 持久化 | launchd 域与 plist、LaunchAgents/Daemons、登录项、配置描述文件、opendirectory | 知识库/红队与对抗/持久化与启动链/macOS持久化 | WangWei_CM认领 |
+| C4 | 容器与云工作负载持久化 | 云元数据、IAM 长期凭据、K8s ServiceAccount、DaemonSet、Admission 控制器与集群后门 | 知识库/红队与对抗/容器与云原生/持久化与后门 | WangWei_CM认领 |
 | D1 | LSASS 保护与凭据读取机理 | PPL、Credential Guard、RunAsPPL、内存读取与驱动路径、访问控制与审计事件 | 知识库/红队与对抗/凭据获取与身份攻击/LSASS保护与凭据读取 | WangWei_CM认领 |
-| D2 | DPAPI 与浏览器凭据加密 | DPAPI 主密钥与保护链、Chrome/Edge 凭据与 Cookie 加密、Linux keyring | 知识库/红队与对抗/凭据获取与身份攻击/DPAPI与浏览器凭据 | 待认领 |
-| D3 | Windows 令牌与权限模型 | 访问令牌类型、UAC、特权与完整性级别、模拟与命名管道、服务权限 | 知识库/红队与对抗/凭据获取与身份攻击/令牌与权限模型 | 待认领 |
+| D2 | DPAPI 与浏览器凭据加密 | DPAPI 主密钥与保护链、Chrome/Edge 凭据与 Cookie 加密、Linux keyring | 知识库/红队与对抗/凭据获取与身份攻击/DPAPI与浏览器凭据 | WangWei_CM认领 |
+| D3 | Windows 令牌与权限模型 | 访问令牌类型、UAC、特权与完整性级别、模拟与命名管道、服务权限 | 知识库/红队与对抗/凭据获取与身份攻击/令牌与权限模型 | WangWei_CM认领 |
 | D4 | Kerberos 攻击族 | AS-REP Roasting、Kerberoasting、黄金/白银票据、S4U2Self/Proxy、委派、票据请求与日志特征 | 知识库/红队与对抗/凭据获取与身份攻击/Kerberos攻击族 | WangWei_CM认领 |
-| D5 | NTLM 与认证中继 | NTLM 协商流程、SMB/LDAP/HTTP 中继、签名与 Extended Protection 条件、强制认证公开研究与防御 | 知识库/红队与对抗/凭据获取与身份攻击/NTLM与认证中继 | 待认领 |
-| D6 | ADCS 与 PKI 攻击 | 模板字段、CA 配置、ESC1–ESC8 原理、Certipy 源码拆解与审计修复 | 知识库/红队与对抗/凭据获取与身份攻击/ADCS与PKI攻击 | 待认领 |
-| D7 | 云身份与 OAuth 滥用 | Entra ID/AWS IAM/OAuth 设备码、同意钓鱼、令牌窃取与云元数据服务机理 | 知识库/红队与对抗/容器与云原生/云身份与OAuth滥用 | 待认领 |
-| D8 | 口令攻击与凭据复用 | hashcat 模式与哈希格式、喷洒策略、传递哈希/票据/密钥、哈希提取与存储机制 | 知识库/红队与对抗/凭据获取与身份攻击/口令攻击与凭据复用 | 待认领 |
+| D5 | NTLM 与认证中继 | NTLM 协商流程、SMB/LDAP/HTTP 中继、签名与 Extended Protection 条件、强制认证公开研究与防御 | 知识库/红队与对抗/凭据获取与身份攻击/NTLM与认证中继 | WangWei_CM认领 |
+| D6 | ADCS 与 PKI 攻击 | 模板字段、CA 配置、ESC1–ESC8 原理、Certipy 源码拆解与审计修复 | 知识库/红队与对抗/凭据获取与身份攻击/ADCS与PKI攻击 | WangWei_CM认领 |
+| D7 | 云身份与 OAuth 滥用 | Entra ID/AWS IAM/OAuth 设备码、同意钓鱼、令牌窃取与云元数据服务机理 | 知识库/红队与对抗/容器与云原生/云身份与OAuth滥用 | WangWei_CM认领 |
+| D8 | 口令攻击与凭据复用 | hashcat 模式与哈希格式、喷洒策略、传递哈希/票据/密钥、哈希提取与存储机制 | 知识库/红队与对抗/凭据获取与身份攻击/口令攻击与凭据复用 | WangWei_CM认领 |
 | E1 | 反向代理钓鱼与 AiTM | Evilginx 类框架源码拆解：phishlet、代理与会话劫持、Cookie 窃取、双因素绕过链、防御侧检测 | 知识库/红队与对抗/初始访问与多阶段利用/反向代理钓鱼与AiTM | 待认领 |
 | E2 | 恶意容器文件与投递格式 | HTML smuggling、LNK/HTA、ISO/IMG、OneNote、MSDT 类漏洞、ClickFix 诱饵与邮件网关检测 | 知识库/红队与对抗/初始访问与多阶段利用/投递格式与恶意附件 | 待认领 |
 | E3 | 网络名称解析与局域网欺骗 | LLMNR/NBT-NS/mDNS、DHCP、DNS 欺骗，Responder 类机制与防御配置 | 知识库/红队与对抗/初始访问与多阶段利用/局域网名称解析欺骗 | 待认领 |
