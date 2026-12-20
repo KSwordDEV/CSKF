@@ -1,6 +1,6 @@
 # Redis：命令/键 ACL、权限 dry run 与监听配置
 
-本条登记 Redis Ltd. 的安全文档，入口为 https://redis.io/docs/latest/operate/oss_and_stack/management/security/ 。本批只保留出处和独立编写的命令，未制作整页镜像，也不收云控制台、账户页面或无关的密码存储实现内容。
+本条登记 Redis Ltd. 的安全文档，入口为 https://redis.io/docs/latest/operate/oss_and_stack/management/security/ 。本批只保留出处和独立编写的命令，未制作整页镜像。
 
 参考范围为 security/ 中的 Network security、Protected mode，security/acl/ 中的用户规则、reset、命令及键模式，以及 /docs/latest/commands/acl-dryrun/ 的接口信息。
 

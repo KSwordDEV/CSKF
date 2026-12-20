@@ -17,8 +17,7 @@
 输出路径强制为项目内 知识库/<主题...>/本地阅读/站点文章；在其中创建
 .gitignore（忽略所有载荷）。许可一律待核实，全文不用于公开分发。原始 HTML
 可能含脚本及远程资源，只作原件，不应直接在浏览器打开；工具不会执行它。
-只认可 article 或常见站点正文标记，过短、站点壳和保守内容门禁命中均不保存。
-门禁是词法筛选，不代替人工内容与许可复核；排除报告不含原文或命中片段。
+只认可 article 或常见站点正文标记，过短或站点壳不保存。
 
 每文件最多 5,000,000 字节；项目每次写入前重算总量，控制在 145 GB 内，
 给 150 GB 硬上限留 5 GB。拒绝覆盖已有文章目录；中断留下的目录也不会覆盖。
@@ -30,9 +29,8 @@ data-src），不读 srcset、不猜原图地址、不爬链接。允许独立�
 origin 单独检查 robots；图片重定向仍只允许图片初始 host / www 变体。
 每篇最多尝试 30 个 img，本次进程所有图片响应体合计最多读取 100 MB。
 只保存 MIME 与二进制签名相符的 JPEG/PNG/GIF/WebP 原始字节，不解析或执行
-SVG/HTML，不下载附件。正文门禁先于任何图片请求及文章保存；图片未取原因、
+SVG/HTML，不下载附件。图片未取原因、
 实际 URL、取得时间、大小及校验值写进图片清单，仅成功原图替换为本地链接。
-词法门禁只是辅助，不可代替人工内容筛选或许可审核。
 
 可选 --stop-hosts work/<任务>/stopped-hosts.txt 持续保留停止的 host。清单只接受
 本项目已忽略的 work 内普通 .txt 路径，不允许符号链接 / junction / 路径逃逸。
@@ -288,19 +286,6 @@ def normalized(text: str) -> str:
                    if unicodedata.category(c) != 'Cf')
 
 
-# 只作整篇排除，不提取、展示或保存命中上下文；宁可多排除，交人工再审。
-SENSITIVE = re.compile(
-    r'密码分析|cryptanalysis|密码破解|破解.{0,20}(?:密码|密钥|签名|加密)|'
-    r'(?:攻击|绕过|削弱).{0,16}(?:密码保护|加密保护|签名验证)|'
-    r'(?<![a-z])(?:rsa|ecdlp|ecdh|ffdhe|ml-kem)(?![a-z])|'
-    r'(?:jwt|json\s*web\s*token).{0,40}(?:伪造|forg|混淆|confusion|绕过|none)|'
-    r'(?:伪造|forge).{0,24}(?:jwt|签名)|'
-    r'(?:aes|sha-?\d*|椭圆曲线|离散对数|格密码).{0,40}(?:攻击|破解|弱点|分析|attack|break)|'
-    r'(?:key|signature|password).{0,24}(?:crack|recover|forg)|'
-    r'免杀|(?:规避|绕过).{0,24}(?:edr|杀软|安全检测|反病毒)|'
-    r'(?:edr|antivirus|anti-virus).{0,24}(?:evasion|bypass)', re.I | re.S)
-
-
 def challenge(raw: str, text: str, url: str) -> bool:
     value = normalized(raw + '\n' + text)
     return bool(re.search(
@@ -317,7 +302,7 @@ def challenge(raw: str, text: str, url: str) -> bool:
 
 
 class ArticleParser(HTMLParser):
-    """只选明确文章容器；全页提取只用于门禁，不作为文章保存的回退。"""
+    """只选明确文章容器；全页提取不作为文章保存的回退。"""
 
     def __init__(self):
         super().__init__(convert_charrefs=False)
@@ -400,7 +385,7 @@ class TitleParser(HTMLParser):
 
 
 def article_title(fragment: str, page: str) -> str:
-    """只从已通过门禁的选定正文 h1 或页面 title 取名，不翻译或虚构中文标题。"""
+    """只从选定正文 h1 或页面 title 取名，不翻译或虚构中文标题。"""
     title = ''
     for tag, value in (('h1', fragment), ('title', page)):
         parser = TitleParser(tag)
@@ -660,7 +645,7 @@ class Collector:
             host = urlsplit(url).hostname
             host = stop_host_key(host) if host else ''
         except (Rejected, ValueError, UnicodeError):
-            return  # 非法地址交给 checked_url 原有门禁处理。
+            return  # 非法地址交给 checked_url 原有校验处理。
         if host in self.stopped:
             raise Rejected('host_stopped', self.stopped[host])
 
@@ -822,7 +807,7 @@ class Collector:
         raise Rejected('redirect_rejected', '重定向次数超过 5 次')
 
     def get_images(self, items: list, final: str, text: str, files: dict):
-        """仅由 save 在全文门禁后调用；失败保留占位，不把远端图片嵌入转换稿。"""
+        """仅由 save 在正文确认后调用；失败保留占位，不把远端图片嵌入转换稿。"""
         rows = []
         cache = {}
         acquired_count = 0
@@ -893,8 +878,6 @@ class Collector:
         if challenge(raw, page['text'], final):
             self.stop_host(urlsplit(final).hostname, '识别到登录或验证挑战，停止该 host')
             raise Rejected('challenge', '识别到登录或验证挑战，未保存页面')
-        if SENSITIVE.search(normalized(raw + '\n' + page['text'])):
-            raise Rejected('excluded_content', '保守内容门禁排除整篇；未保存原文和片段')
         parser = ArticleParser()
         try:
             parser.feed(raw)
@@ -913,7 +896,7 @@ class Collector:
         directory = self.target / (article_title(fragment, raw) + '-' + key[:12])
         if directory.exists():
             raise Rejected('exists', '文章目录已存在（含中断残留），未覆盖')
-        # 门禁、文章容器与最短正文均通过后，才枚举选定正文 img 并按需访问图片。
+        # 文章容器与最短正文均通过后，才枚举选定正文 img 并按需访问图片。
         images = ImageParser()
         images.feed(fragment)
         images.close()
@@ -929,7 +912,7 @@ class Collector:
                 f'- 原始响应 SHA-256：`{digest}`\n'
                 '- 转换：使用 kb_extract_text 静态选取文章容器；不执行页面代码。\n'
                 f'- 图件：{image_status}；详见[图片来源清单](图片来源.md)。未下载附件，不声称图文完整。\n'
-                '- 内容门禁只是辅助，不可代替人工内容筛选或许可审核；图中文字未经筛选。\n'
+                '- 图中文字未经独立筛选。\n'
                 '- 原 HTML 可能含脚本或远程资源，只作原件，勿直接在浏览器打开。\n'
                 '- HTTP 信息及转换稿校验值：[来源说明.md](来源说明.md)。\n')
         markdown = (text + note).encode('utf-8')
@@ -1000,7 +983,7 @@ class Collector:
                   'saved 只表示原始 HTML 响应体和静态文字稿已保存，图片可以缺失；许可待核，附件未采集。\n'
                   f'图片模式：{"--images" if self.images else "默认不下载"}；本进程已读取图片响应体 {self.image_bytes} 字节（含丢弃响应）。\n'
                   '403、429、认证、验证挑战或 robots 失败后，本批不再请求同 host / www 变体。\n'
-                  '排除项不含正文、标题、门禁命中片段或网络异常；常规失败不阻塞其他 host，停止清单故障会禁止全部后续网络。\n'
+                  '失败原因不含正文或标题；常规失败不阻塞其他 host，停止清单故障会禁止全部后续网络。\n'
                   f'停止清单：{"启用" if self.stop_hosts_file else "未启用"}；全部网络禁用：{"是" if self.network_disabled_reason else "否"}。\n\n'
                   '| 输入 URL | 状态 | 本地目录或原因 |\n| --- | --- | --- |\n' +
                   '\n'.join('| ' + ' | '.join(md_cell(cell) for cell in row) + ' |'

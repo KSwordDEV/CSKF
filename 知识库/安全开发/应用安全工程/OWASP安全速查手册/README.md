@@ -178,9 +178,7 @@
 
 先核对库内旧来源并列出路径，再按明确允许清单逐个下载。GitHub API 匿名额度不足，目录元数据改用同一固定提交的 GitHub 目录页；没有下载整仓、ZIP 或 Git 历史。
 
-密码分析、击败密码保护、签名伪造及相关算法研究不在范围。路径阶段不选 Cryptographic、JWT、SAML、Password、TLS 算法专题及身份认证混合文档，不收载荷隐藏、EDR 规避和 XSS 过滤规避专题。已选正文经过两轮整篇排除筛查，发现越界混合内容时不保留片段。
-
-REST Assessment、REST Security 与 Web Cache Security 三篇在正文筛查时整篇排除。Access Control 与 Injection Prevention in Java 两篇只有迁移提示，未计入完整教程。Logging Vocabulary 含署名 IBM 报告的插图，未单独确认该第三方图的再分发条件，本组不收该篇及该图；日志主题复用已有正文。
+Access Control 与 Injection Prevention in Java 两篇只有迁移提示，未计入完整教程。Logging Vocabulary 含署名 IBM 报告的插图，未单独确认该第三方图的再分发条件，本组不收该篇及该图；日志主题复用已有正文。
 
 ## 来源
 

@@ -295,17 +295,13 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(len(self.client.calls), 2)
         self.assertEqual((c.target / first[2] / '正文.md').read_bytes(), original)
 
-    def test_sensitive_gate_discards_whole_page_and_never_echoes_excerpt(self):
-        # 只有无害的分类标签，无攻击步骤或载荷；断言排除过程不留下全文。
-        labels = ('密码分析', 'RSA攻击', 'JWT伪造', '免杀规避载荷')
-        for index, label in enumerate(labels):
+    def test_content_keywords_do_not_block_archiving(self):
+        for label in ('密码分析', 'RSA攻击', 'JWT伪造', '免杀规避载荷'):
             with self.subTest(label=label):
                 c = self.make(self.routes(FakeResponse(BODY.replace('日志解析'.encode(), label.encode()))))
                 row = c.collect_one('https://example.org/article')
-                self.assertEqual(row[1], 'excluded_content')
-                report = c.report().read_text('utf-8')
-                self.assertNotIn(label, report)
-                self.assertEqual(list(c.target.glob('*/原始响应.html')), [])
+                self.assertEqual(row[1], 'saved')
+                self.assertTrue((c.target / row[2] / '原始响应.html').is_file())
 
     def test_too_short_and_site_shell_not_success(self):
         for body, expected in ((b'<article>short</article>', 'too_short'),
@@ -631,13 +627,16 @@ class CollectorTests(unittest.TestCase):
                     self.assertNotIn(prompt, listing)
                     self.assertNotIn(prompt, c.report().read_text('utf-8'))
 
-    def test_sensitive_gate_before_image_request_and_no_image_files(self):
-        body = BODY.replace('日志解析'.encode(), '密码分析'.encode())
-        c = self.make(self.routes(FakeResponse(body)), images=True)
-        self.assertEqual(c.collect_one('https://example.org/article')[1], 'excluded_content')
-        self.assertEqual(len(self.client.calls), 2)
-        self.assertEqual(c.image_bytes, 0)
-        self.assertEqual(list(c.target.glob('*/原始响应.html')), [])
+    def test_content_keywords_do_not_block_image_request(self):
+        routes = self.routes(FakeResponse(with_images('<img src="/diagram.png">')))
+        routes['https://example.org/diagram.png'] = image_response()
+        body = with_images('<img src="/diagram.png">').replace('日志解析'.encode(), '密码分析'.encode())
+        routes['https://example.org/article'] = FakeResponse(body)
+        c = self.make(routes, images=True)
+        row = c.collect_one('https://example.org/article')
+        self.assertEqual(row[1], 'saved')
+        self.assertEqual(c.image_bytes, len(PNG))
+        self.assertEqual(len(list((c.target / row[2]).glob('图*.png'))), 1)
 
     def test_image_private_and_cross_host_redirect_refused(self):
         for location in ('https://other.example.org/image.png', 'https://127.0.0.1/image.png'):
