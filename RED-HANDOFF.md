@@ -54,7 +54,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | A9 | 终端安全产品篡改与驱动滥用 | 服务停止与保护机制、白驱动 IOCTL 滥用的公开研究梳理，仅做机理与防御分析，不在本机加载驱动 | 知识库/红队与对抗/终端检测机制深挖/终端篡改与驱动滥用 | WangWei_CM认领 |
 | A11 | PE 格式与载荷加载链 | PE 头与节区、导出/导入、重定位、TLS 回调、shellcode 编码器与加载器（Donut 等）源码拆解 | 知识库/红队与对抗/内存与执行环境/PE格式与加载器 | WangWei_CM认领 |
 | A13 | 内存取证与执行痕迹 | 分配类型与权限、隐藏内存、字符串与句柄痕迹、Volatility 类工具插件与 Malfind 原理 | 知识库/红队与对抗/内存与执行环境/内存取证与痕迹 | WangWei_CM认领 |
-| B1 | 无文件执行与脚本引擎 | PowerShell 引擎与 AMSI 交互、WSH、MSHTA、LOLBAS 与 GTFOBins 机制的逐项拆解 | 知识库/红队与对抗/内存与执行环境/无文件执行与脚本引擎 | WangWei_CM认领 |
 | B2 | Linux 进程注入与内存执行 | ptrace、/proc/pid/mem、memfd、LD_PRELOAD、ELF 加载与用户态 hook | 知识库/红队与对抗/Linux与内核攻防/Linux进程注入与内存执行 | WangWei_CM认领 |
 | C1 | Windows 启动链全景 | UEFI/Bootmgr、Winlogon、Explorer、Run 键、启动目录、服务、驱动、计划任务、COM、WMI、Active Setup 的触发顺序与可见性对照 | 知识库/红队与对抗/持久化与启动链/Windows启动链全景 | WangWei_CM认领 |
 | C2 | Linux 持久化全景 | systemd unit/timer/generator、cron/anacron、init.d、rc.local、ld.so.preload、PAM、SSH、dbus、套接字激活、包管理钩子 | 知识库/红队与对抗/持久化与启动链/Linux持久化全景 | WangWei_CM认领 |
