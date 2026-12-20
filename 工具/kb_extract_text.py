@@ -179,11 +179,22 @@ def _skip(node: _Node) -> bool:
 
 
 def _raw_text(node: _Node) -> str:
-    """pre 内不折叠空白，仍过滤脚本；br 对应真实代码换行。"""
+    """保留代码空白；br 与 Expressive Code 的明确行容器恢复换行。"""
     if _skip(node):
         return ''
     if node.tag == 'br':
         return '\n'
+    if node.tag in {'pre', 'code'}:
+        # Expressive Code 的行可能只有 div 边界而没有换行字符。
+        # 只接受整组明确标记的直接子行；不能给普通高亮 span 或任意 div 猜换行。
+        items = [child for child in node.children
+                 if not (isinstance(child, str) and not child.strip())]
+        if items and all(isinstance(child, _Node) and child.tag == 'div'
+                         and 'ec-line' in child.attrs.get('class', '').split()
+                         for child in items):
+            # 空行的高亮容器有时内含单个 LF 占位；行边界已由 join 提供，不能算两行。
+            rows = [_raw_text(child) for child in items if not _skip(child)]
+            return '\n'.join('' if row in {'\n', '\r\n'} else row for row in rows)
     return ''.join(child if isinstance(child, str) else _raw_text(child)
                    for child in node.children)
 
