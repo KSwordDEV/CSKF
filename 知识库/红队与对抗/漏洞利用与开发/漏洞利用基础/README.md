@@ -19,7 +19,7 @@
 | [拆解注释/pwntools-ROP与GDB注释.md](拆解注释/pwntools-ROP与GDB注释.md) | `rop.py`、`gdb.py` 文档字符串的要点与对应行号 |
 | [检测映射.md](检测映射.md) | 本地漏洞利用教学的进程/崩溃/缓解观测面、Sigma/YARA/Suricata 方向与隔离验证矩阵（全部未运行） |
 | [上游原文/README.md](上游原文/README.md) | 四个来源的地址、固定提交、许可、选取与排除 |
-| [上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt) | 35 个上游文件的 SHA-256 清单（路径相对 `上游原文/`） |
+| [上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt) | 36 个上游文件的 SHA-256 清单（路径相对 `上游原文/`） |
 
 ## 建议阅读顺序
 
@@ -33,13 +33,13 @@
 
 - 专题内容来自对固定提交上游文件的**静态阅读与推导**；未编译、未运行任何 how2heap 示例、pwntools 代码或自建靶场程序。
 - 文中“来源原文”指可直接在上游文件中读到的语句，均给出文件与行号；“机制说明/预期”是按通用编译与分配器知识补充的解释，已在各节标注。
-- 校验：在 `上游原文/` 执行 `sha256sum -c SHA256SUMS.txt`，35 个文件全部 `OK`（2026-12-21）。文件不含 `README.md` 与 `SHA256SUMS.txt` 自身；合计 292,265 字节，最大文件为 `pwntools/pwnlib/rop/rop.py`（66,816 字节），全部小于 5 MB。
+- 校验：在 `上游原文/` 执行 `sha256sum -c SHA256SUMS.txt`，36 个文件全部 `OK`（2026-12-21）。清单不含归档索引 `上游原文/README.md` 与 `SHA256SUMS.txt` 自身；上游项目自带的 `how2heap/README.md` 作为逐字原文计入清单。36 个上游文件合计 313,766 字节，最大文件为 `pwntools/pwnlib/rop/rop.py`（66,816 字节），全部小于 5 MB。
 
 ## 来源与许可摘要
 
 | 来源 | 固定版本 | 许可 | 归档内容 |
 | --- | --- | --- | --- |
-| [shellphish/how2heap](https://github.com/shellphish/how2heap) | `0205b88e1da730f582de259f59638b10da4956e7` | MIT（`how2heap/LICENSE`） | 13 个文件：12 个 C 示例与 LICENSE（未复制上游 README），含基础分配器示例、tcache poisoning 两版本、unsafe unlink、fastbin dup、null byte 等 |
+| [shellphish/how2heap](https://github.com/shellphish/how2heap) | `0205b88e1da730f582de259f59638b10da4956e7` | MIT（`how2heap/LICENSE`） | 14 个文件：12 个 C 示例、LICENSE 与上游 README，含基础分配器示例、tcache poisoning 两版本、unsafe unlink、fastbin dup、null byte 等 |
 | [Gallopsled/pwntools](https://github.com/Gallopsled/pwntools) | `c14d7326c1b45b14f660491cd315f08dbae9cc5e` | 主要为 MIT，少数 GPL/BSD（`pwntools/LICENSE-pwntools.txt`）；例外目录未选 | `docs/source/` 7 篇文档、`pwnlib/rop/rop.py`、`pwnlib/gdb.py` |
 | [MicrosoftDocs/win32](https://github.com/MicrosoftDocs/win32) | `bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583` | 文档 CC BY 4.0（`microsoft-win32/LICENSE`）；代码 MIT（`LICENSE-CODE`） | CFG、PE 元数据、缓冲区溢出、DEP 四篇 |
 | [torvalds/linux](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git) | `1e61db4fe7c354e8414e0ea90424301678ab0d41` | GPL-2.0 WITH Linux-syscall-note（`linux/COPYING`）及许可原文 | 内核自我保护、CET 影子栈、x86-64 内存布局三篇 |
