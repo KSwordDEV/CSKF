@@ -58,19 +58,17 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | C1 | Windows 启动链全景 | UEFI/Bootmgr、Winlogon、Explorer、Run 键、启动目录、服务、驱动、计划任务、COM、WMI、Active Setup 的触发顺序与可见性对照 | 知识库/红队与对抗/持久化与启动链/Windows启动链全景 | WangWei_CM认领 |
 | C2 | Linux 持久化全景 | systemd unit/timer/generator、cron/anacron、init.d、rc.local、ld.so.preload、PAM、SSH、dbus、套接字激活、包管理钩子 | 知识库/红队与对抗/持久化与启动链/Linux持久化全景 | WangWei_CM认领 |
 | C3 | macOS 持久化 | launchd 域与 plist、LaunchAgents/Daemons、登录项、配置描述文件、opendirectory | 知识库/红队与对抗/持久化与启动链/macOS持久化 | WangWei_CM认领 |
-| C4 | 容器与云工作负载持久化 | 云元数据、IAM 长期凭据、K8s ServiceAccount、DaemonSet、Admission 控制器与集群后门 | 知识库/红队与对抗/容器与云原生/持久化与后门 | WangWei_CM认领 |
 | D1 | LSASS 保护与凭据读取机理 | PPL、Credential Guard、RunAsPPL、内存读取与驱动路径、访问控制与审计事件 | 知识库/红队与对抗/凭据获取与身份攻击/LSASS保护与凭据读取 | WangWei_CM认领 |
 | D3 | Windows 令牌与权限模型 | 访问令牌类型、UAC、特权与完整性级别、模拟与命名管道、服务权限 | 知识库/红队与对抗/凭据获取与身份攻击/令牌与权限模型 | WangWei_CM认领 |
 | D4 | Kerberos 攻击族 | AS-REP Roasting、Kerberoasting、黄金/白银票据、S4U2Self/Proxy、委派、票据请求与日志特征 | 知识库/红队与对抗/凭据获取与身份攻击/Kerberos攻击族 | WangWei_CM认领 |
 | D5 | NTLM 与认证中继 | NTLM 协商流程、SMB/LDAP/HTTP 中继、签名与 Extended Protection 条件、强制认证公开研究与防御 | 知识库/红队与对抗/凭据获取与身份攻击/NTLM与认证中继 | WangWei_CM认领 |
-| D6 | ADCS 与 PKI 攻击 | 模板字段、CA 配置、ESC1–ESC8 原理、Certipy 源码拆解与审计修复 | 知识库/红队与对抗/凭据获取与身份攻击/ADCS与PKI攻击 | WangWei_CM认领 |
 | D7 | 云身份与 OAuth 滥用 | Entra ID/AWS IAM/OAuth 设备码、同意钓鱼、令牌窃取与云元数据服务机理 | 知识库/红队与对抗/容器与云原生/云身份与OAuth滥用 | WangWei_CM认领 |
 | D8 | 口令攻击与凭据复用 | hashcat 模式与哈希格式、喷洒策略、传递哈希/票据/密钥、哈希提取与存储机制 | 知识库/红队与对抗/凭据获取与身份攻击/口令攻击与凭据复用 | WangWei_CM认领 |
-| E1 | 反向代理钓鱼与 AiTM | Evilginx 类框架源码拆解：phishlet、代理与会话劫持、Cookie 窃取、双因素绕过链、防御侧检测 | 知识库/红队与对抗/初始访问与多阶段利用/反向代理钓鱼与AiTM | 待认领 |
-| E2 | 恶意容器文件与投递格式 | HTML smuggling、LNK/HTA、ISO/IMG、OneNote、MSDT 类漏洞、ClickFix 诱饵与邮件网关检测 | 知识库/红队与对抗/初始访问与多阶段利用/投递格式与恶意附件 | 待认领 |
-| E3 | 网络名称解析与局域网欺骗 | LLMNR/NBT-NS/mDNS、DHCP、DNS 欺骗，Responder 类机制与防御配置 | 知识库/红队与对抗/初始访问与多阶段利用/局域网名称解析欺骗 | 待认领 |
-| E4 | 漏洞利用开发基础 | 栈溢出、ROP、堆利用、常见漏洞类型、公开练习与调试记录；只使用公开教学与自有靶场 | 知识库/红队与对抗/漏洞利用与开发/漏洞利用基础 | 待认领 |
-| E5 | 公开漏洞复现与 PoC 分析规范 | 固定版本环境、补丁对比、PoC 阅读与最小复现、检测与修复映射 | 知识库/红队与对抗/漏洞利用与开发/PoC分析与复现规范 | 待认领 |
+| E1 | 反向代理钓鱼与 AiTM | Evilginx 类框架源码拆解：phishlet、代理与会话劫持、Cookie 窃取、双因素绕过链、防御侧检测 | 知识库/红队与对抗/初始访问与多阶段利用/反向代理钓鱼与AiTM | WangWei_CM认领 |
+| E2 | 恶意容器文件与投递格式 | HTML smuggling、LNK/HTA、ISO/IMG、OneNote、MSDT 类漏洞、ClickFix 诱饵与邮件网关检测 | 知识库/红队与对抗/初始访问与多阶段利用/投递格式与恶意附件 | WangWei_CM认领 |
+| E3 | 网络名称解析与局域网欺骗 | LLMNR/NBT-NS/mDNS、DHCP、DNS 欺骗，Responder 类机制与防御配置 | 知识库/红队与对抗/初始访问与多阶段利用/局域网名称解析欺骗 | WangWei_CM认领 |
+| E4 | 漏洞利用开发基础 | 栈溢出、ROP、堆利用、常见漏洞类型、公开练习与调试记录；只使用公开教学与自有靶场 | 知识库/红队与对抗/漏洞利用与开发/漏洞利用基础 | WangWei_CM认领 |
+| E5 | 公开漏洞复现与 PoC 分析规范 | 固定版本环境、补丁对比、PoC 阅读与最小复现、检测与修复映射 | 知识库/红队与对抗/漏洞利用与开发/PoC分析与复现规范 | WangWei_CM认领 |
 | F1 | Sliver 源码架构拆解 | server/client/implant 结构、mTLS/HTTP/QUIC/DNS/WireGuard 传输、C2 profile、扩展与审计日志 | 知识库/红队与对抗/控制通道与远程任务/Sliver源码架构 | WangWei_CM认领 |
 | F2 | 开源 C2 框架架构对照 | Mythic、Havoc、Empire 等的任务模型、payload 生成、profile 与模块机制对照 | 知识库/红队与对抗/控制通道与远程任务/开源C2框架架构 | 待认领 |
 | F3 | C2 流量与协议特征 | Stager、malleable profile、域前置/重定向、TLS 指纹（JA3/JA4）、DNS 隧道与检测 | 知识库/红队与对抗/控制通道与远程任务/C2流量与协议特征 | 待认领 |
