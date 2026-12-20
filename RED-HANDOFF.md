@@ -27,6 +27,69 @@
 
 PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立贡献机制图、公开原文、环境矩阵、检测、修复或失败案例，提案通过前不计为已完成覆盖。
 
+## 深水区专题计划（第二批）
+
+第一批归档以广度为主（上游测试定义、工具文档、框架配置）。第二批转入机制深挖、源码拆解和证据链，每个专题按同一标准交付：
+
+1. 机制长文：原理、关键数据结构与调用链、版本差异、前提条件、失败现象与检测盲区。
+2. 上游原文：固定提交的源码、配置、官方文档或研究文章；许可不明只登记来源，不公开分发全文。
+3. 代码拆解：对选中的关键文件做逐段中文注释，必要时把大文件拆成可单独阅读的片段并保留原文对应关系。
+4. 检测映射：列出该机制对应的系统观测点（Sysmon、Windows 审计、ETW、AMSI、auditd、eBPF、网络日志）以及 Sigma/YARA/Suricata 规则入口。
+5. 来源说明与证据状态：明确区分“仅静态阅读”“来源报告”“本机隔离环境实测”，未执行的不写成已实测。
+
+专题只用于学习与归档，不在本机对真实目标执行载荷或探测。每个专题使用独立目录和独立来源说明，单文件不超过 5 MB。
+
+认领规则：开始某项时把状态列写成 `WangWei_CM认领`，完成后删除该行，并在 [建设进度](项目文档/建设进度.md) 登记交付物与证据状态。未标认领的行可以直接认领。
+
+| 编号 | 专题 | 交付重点 | 目标目录 | 状态 |
+| --- | --- | --- | --- | --- |
+| A1 | AMSI 架构与绕过机制 | amsi.dll 接口与提供程序、AMSI 触发点（PowerShell、VBScript、.NET、COM）、内存补丁与降级路径；微软文档与公开实现源码拆解 | 知识库/红队与对抗/终端检测机制深挖/AMSI架构与绕过 | WangWei_CM认领 |
+| A2 | ETW 架构与遥测绕过 | Provider/会话/消费者模型、EtwEventWrite 调用链、TI Provider 与 .NET ETW、常见篡改路径与补盲方向 | 知识库/红队与对抗/终端检测机制深挖/ETW架构与绕过 | WangWei_CM认领 |
+| A3 | 用户态钩子与解除 | ntdll inline hook、IAT/EAT 钩子、钩子类型判定、恢复与重映射、检测钩子的方法 | 知识库/红队与对抗/终端检测机制深挖/用户态钩子与解除 | WangWei_CM认领 |
+| A4 | 直接与间接系统调用 | 系统调用号解析（Hell's Gate、Halo's Gate、SysWhispers 等）、直接/间接 syscall、新鲜度校验与异常调用栈特征 | 知识库/红队与对抗/终端检测机制深挖/直接与间接系统调用 | WangWei_CM认领 |
+| A5 | 调用栈欺骗 | 栈回溯原理、栈帧伪造、线程栈欺骗实现拆解、参数欺骗与检测点 | 知识库/红队与对抗/终端检测机制深挖/调用栈欺骗 | WangWei_CM认领 |
+| A6 | 进程注入全家族源码拆解 | CreateRemoteThread、APC、Early Bird、线程劫持、反射加载、sRDI、手动映射、Module Stomping、Process Hollowing、Doppelgänging、Herpaderping、CLR 注入、BOF | 知识库/红队与对抗/内存与执行环境/进程注入家族 | WangWei_CM认领 |
+| A7 | 睡眠混淆与内存加密 | 计时器与 APC 机制、Ekko/Foliage/DeathSleep 等公开实现的加密-休眠-恢复流程，以及内存扫描盲区 | 知识库/红队与对抗/终端检测机制深挖/睡眠混淆与内存加密 | WangWei_CM认领 |
+| A8 | 行为规避与环境指纹 | 延时与用户交互检测、沙箱/虚拟机指纹、父子进程链与命令行混淆、信誉分与签名依赖 | 知识库/红队与对抗/终端检测机制深挖/行为规避与环境指纹 | 待认领 |
+| A9 | 终端安全产品篡改与驱动滥用 | 服务停止与保护机制、白驱动 IOCTL 滥用的公开研究梳理，仅做机理与防御分析，不在本机加载驱动 | 知识库/红队与对抗/终端检测机制深挖/终端篡改与驱动滥用 | 待认领 |
+| A10 | 内核回调与驱动检测模型 | 进程/线程/映像回调、文件微过滤、内核 ETW-TI 的注册方式、能力边界与盲区 | 知识库/红队与对抗/终端检测机制深挖/内核回调与驱动检测 | 待认领 |
+| A11 | PE 格式与载荷加载链 | PE 头与节区、导出/导入、重定位、TLS 回调、shellcode 编码器与加载器（Donut 等）源码拆解 | 知识库/红队与对抗/内存与执行环境/PE格式与加载器 | 待认领 |
+| A12 | 反射加载与托管代码执行 | .NET 程序集反射加载、CLR Hosting、C# 编译加载、AppDomain、无文件托管执行链 | 知识库/红队与对抗/内存与执行环境/托管代码执行 | 待认领 |
+| A13 | 内存取证与执行痕迹 | 分配类型与权限、隐藏内存、字符串与句柄痕迹、Volatility 类工具插件与 Malfind 原理 | 知识库/红队与对抗/内存与执行环境/内存取证与痕迹 | 待认领 |
+| B1 | 无文件执行与脚本引擎 | PowerShell 引擎与 AMSI 交互、WSH、MSHTA、LOLBAS 与 GTFOBins 机制的逐项拆解 | 知识库/红队与对抗/内存与执行环境/无文件执行与脚本引擎 | 待认领 |
+| B2 | Linux 进程注入与内存执行 | ptrace、/proc/pid/mem、memfd、LD_PRELOAD、ELF 加载与用户态 hook | 知识库/红队与对抗/Linux与内核攻防/Linux进程注入与内存执行 | 待认领 |
+| C1 | Windows 启动链全景 | UEFI/Bootmgr、Winlogon、Explorer、Run 键、启动目录、服务、驱动、计划任务、COM、WMI、Active Setup 的触发顺序与可见性对照 | 知识库/红队与对抗/持久化与启动链/Windows启动链全景 | WangWei_CM认领 |
+| C2 | Linux 持久化全景 | systemd unit/timer/generator、cron/anacron、init.d、rc.local、ld.so.preload、PAM、SSH、dbus、套接字激活、包管理钩子 | 知识库/红队与对抗/持久化与启动链/Linux持久化全景 | WangWei_CM认领 |
+| C3 | macOS 持久化 | launchd 域与 plist、LaunchAgents/Daemons、登录项、配置描述文件、opendirectory | 知识库/红队与对抗/持久化与启动链/macOS持久化 | 待认领 |
+| C4 | 容器与云工作负载持久化 | 云元数据、IAM 长期凭据、K8s ServiceAccount、DaemonSet、Admission 控制器与集群后门 | 知识库/红队与对抗/容器与云原生/持久化与后门 | 待认领 |
+| D1 | LSASS 保护与凭据读取机理 | PPL、Credential Guard、RunAsPPL、内存读取与驱动路径、访问控制与审计事件 | 知识库/红队与对抗/凭据获取与身份攻击/LSASS保护与凭据读取 | WangWei_CM认领 |
+| D2 | DPAPI 与浏览器凭据加密 | DPAPI 主密钥与保护链、Chrome/Edge 凭据与 Cookie 加密、Linux keyring | 知识库/红队与对抗/凭据获取与身份攻击/DPAPI与浏览器凭据 | 待认领 |
+| D3 | Windows 令牌与权限模型 | 访问令牌类型、UAC、特权与完整性级别、模拟与命名管道、服务权限 | 知识库/红队与对抗/凭据获取与身份攻击/令牌与权限模型 | 待认领 |
+| D4 | Kerberos 攻击族 | AS-REP Roasting、Kerberoasting、黄金/白银票据、S4U2Self/Proxy、委派、票据请求与日志特征 | 知识库/红队与对抗/凭据获取与身份攻击/Kerberos攻击族 | WangWei_CM认领 |
+| D5 | NTLM 与认证中继 | NTLM 协商流程、SMB/LDAP/HTTP 中继、签名与 Extended Protection 条件、强制认证公开研究与防御 | 知识库/红队与对抗/凭据获取与身份攻击/NTLM与认证中继 | 待认领 |
+| D6 | ADCS 与 PKI 攻击 | 模板字段、CA 配置、ESC1–ESC8 原理、Certipy 源码拆解与审计修复 | 知识库/红队与对抗/凭据获取与身份攻击/ADCS与PKI攻击 | 待认领 |
+| D7 | 云身份与 OAuth 滥用 | Entra ID/AWS IAM/OAuth 设备码、同意钓鱼、令牌窃取与云元数据服务机理 | 知识库/红队与对抗/容器与云原生/云身份与OAuth滥用 | 待认领 |
+| D8 | 口令攻击与凭据复用 | hashcat 模式与哈希格式、喷洒策略、传递哈希/票据/密钥、哈希提取与存储机制 | 知识库/红队与对抗/凭据获取与身份攻击/口令攻击与凭据复用 | 待认领 |
+| E1 | 反向代理钓鱼与 AiTM | Evilginx 类框架源码拆解：phishlet、代理与会话劫持、Cookie 窃取、双因素绕过链、防御侧检测 | 知识库/红队与对抗/初始访问与多阶段利用/反向代理钓鱼与AiTM | 待认领 |
+| E2 | 恶意容器文件与投递格式 | HTML smuggling、LNK/HTA、ISO/IMG、OneNote、MSDT 类漏洞、ClickFix 诱饵与邮件网关检测 | 知识库/红队与对抗/初始访问与多阶段利用/投递格式与恶意附件 | 待认领 |
+| E3 | 网络名称解析与局域网欺骗 | LLMNR/NBT-NS/mDNS、DHCP、DNS 欺骗，Responder 类机制与防御配置 | 知识库/红队与对抗/初始访问与多阶段利用/局域网名称解析欺骗 | 待认领 |
+| E4 | 漏洞利用开发基础 | 栈溢出、ROP、堆利用、常见漏洞类型、公开练习与调试记录；只使用公开教学与自有靶场 | 知识库/红队与对抗/漏洞利用与开发/漏洞利用基础 | 待认领 |
+| E5 | 公开漏洞复现与 PoC 分析规范 | 固定版本环境、补丁对比、PoC 阅读与最小复现、检测与修复映射 | 知识库/红队与对抗/漏洞利用与开发/PoC分析与复现规范 | 待认领 |
+| F1 | Sliver 源码架构拆解 | server/client/implant 结构、mTLS/HTTP/QUIC/DNS/WireGuard 传输、C2 profile、扩展与审计日志 | 知识库/红队与对抗/控制通道与远程任务/Sliver源码架构 | WangWei_CM认领 |
+| F2 | 开源 C2 框架架构对照 | Mythic、Havoc、Empire 等的任务模型、payload 生成、profile 与模块机制对照 | 知识库/红队与对抗/控制通道与远程任务/开源C2框架架构 | 待认领 |
+| F3 | C2 流量与协议特征 | Stager、malleable profile、域前置/重定向、TLS 指纹（JA3/JA4）、DNS 隧道与检测 | 知识库/红队与对抗/控制通道与远程任务/C2流量与协议特征 | 待认领 |
+| F4 | 内网横向移动机制 | PSExec、WMI、WinRM、DCOM、SMB、RDP、远程服务创建与凭据注入及日志特征 | 知识库/红队与对抗/网络与内网移动/横向移动机制 | 待认领 |
+| G1 | Linux 提权全集 | SUID/SGID、capabilities、sudo 配置、定时任务、环境变量、内核漏洞与 GTFOBins 拆解 | 知识库/红队与对抗/Linux与内核攻防/Linux提权 | 待认领 |
+| G2 | eBPF 监控与内核可见性 | eBPF 程序类型与 hook 点、以防守侧运行时监控为主，兼析 rootkit 对抗机理 | 知识库/红队与对抗/Linux与内核攻防/eBPF监控与内核可见性 | 待认领 |
+| G3 | 内核模块与 LKM rootkit 分析 | 内核模块加载、系统调用表与 kprobe 篡改、隐藏进程/文件机理、检测方法 | 知识库/红队与对抗/Linux与内核攻防/内核模块与rootkit分析 | 待认领 |
+| G4 | 容器逃逸机制 | 特权容器、挂载与 cgroup、CAP_SYS_ADMIN、namespace、runc 等运行时漏洞与加固 | 知识库/红队与对抗/容器与云原生/容器逃逸 | 待认领 |
+| G5 | Kubernetes 攻击面 | RBAC、ServiceAccount Token、etcd、kubelet、Admission Controller、NetworkPolicy 与审计 | 知识库/红队与对抗/容器与云原生/Kubernetes攻击面 | 待认领 |
+| H1 | Windows 审计与 Sysmon 事件拆解 | 关键事件 ID 与字段、配置基线、采集链与日志缺失场景 | 知识库/红队与对抗/检测工程与证据/Windows审计与Sysmon | 待认领 |
+| H2 | Sigma 与 YARA 规则拆解 | 规则语法、字段修饰符、转换与误报治理，结合库内规则库写中文注释 | 知识库/红队与对抗/检测工程与证据/Sigma与YARA规则拆解 | 待认领 |
+| H3 | 网络检测与协议日志 | Suricata 规则与 Zeek 日志字段、协议解析、常见攻击流量特征与规避面 | 知识库/红队与对抗/检测工程与证据/网络检测与协议日志 | 待认领 |
+| H4 | 遥测覆盖对比与盲区分析 | 用户态钩子、内核回调、ETW-TI、驱动各自可见范围对照，给出覆盖矩阵与验证方法 | 知识库/红队与对抗/检测工程与证据/遥测覆盖与盲区 | 待认领 |
+| H5 | 隔离实验环境与证据规范 | 虚拟机/快照/隔离网络、样本处理、证据留存与回滚，区分预期与实测 | 知识库/红队与对抗/检测工程与证据/隔离实验规范 | 待认领 |
+
 ## 社区提案格式
 
 提案用 Markdown 说明以下内容，相关资料用相对链接关联：
