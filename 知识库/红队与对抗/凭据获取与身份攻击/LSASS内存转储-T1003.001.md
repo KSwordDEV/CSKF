@@ -15,7 +15,7 @@ T1003.001（OS Credential Dumping: LSASS Memory）在 Atomic Red Team 中有 14 
 - 参数：`-accepteula` 接受许可协议、非交互；`-ma` 写完整转储（含所有可读内存区域）；`lsass.exe` 是目标进程名；最后是输出文件路径。
 - 预期观察：`C:\Windows\Temp\lsass_dump.dmp` 生成，大小通常数十 MB 以上；ProcDump 输出 `Dump 1 complete`。该文件含正在使用的凭据材料，属于敏感数据，不应复制进知识库或作为证据明文留存。
 - 检测线索：Sysmon 事件 ID 10（ProcessAccess）中目标为 `lsass.exe`、`GrantedAccess` 含 `0x1010` 或 `0x1410` 等典型掩码；事件 ID 11（FileCreate）出现 `.dmp`；安全日志 4656/4663 对 `lsass.exe` 的对象访问（需开启对象访问审核）；ProcDump 自身的命令行与进程名可被 4688 记录。字段与规则前提见 [Sysmon 日志采集](../../检测响应/Sysmon日志采集/模块化Sysmon检测配置-olafhartong/README.md)、[Windows 审计证据](../../检测响应/Windows审计证据/README.md)、[Sigma 规则目录](../../检测响应/Sigma规则/README.md)。
-- 清理与回滚：第 40 行 `del "#{output_file}" >nul 2> nul`；转储文件删除后无注册表或系统状态需要恢复。
+- 清理与回滚：第 41 行 `del "#{output_file}" >nul 2> nul`；转储文件删除后无注册表或系统状态需要恢复。
 
 ## 原子 2：comsvcs.dll MiniDump（第 44 行定义，第 53 行命令）
 
@@ -28,7 +28,7 @@ C:\Windows\System32\rundll32.exe C:\windows\System32\comsvcs.dll, MiniDump (Get-
 - 参数：`rundll32.exe <dll>,<入口函数>` 调用导出函数；`(Get-Process lsass).id` 取得 LSASS 的 PID；第二个参数是输出路径；`full` 指定完整转储（`0` 也可表示 mini）。PID 与路径之间以空格分隔，路径含空格时需引号。
 - 预期观察：`%TEMP%\lsass-comsvcs.dmp` 生成；`rundll32.exe` 进程在命令行里可见 `comsvcs.dll, MiniDump`。
 - 检测线索：命令行含 `comsvcs` 与 `MiniDump` 的 `rundll32.exe`、`lsass.exe` 的 ProcessAccess、临时目录出现 `.dmp`；该写法在公开检测规则里覆盖较广，可对照 [Sigma 规则目录](../../检测响应/Sigma规则/README.md) 的命令行规则字段前提（[为 4688 PowerShell 筛选规则写清 Sigma 字段前提](../../检测响应/Sigma规则/为%204688%20PowerShell%20筛选规则写清%20Sigma%20字段前提.md)）；进程链与文件事件采集见 [Sysmon 日志采集](../../检测响应/Sysmon日志采集/模块化Sysmon检测配置-olafhartong/README.md)。
-- 清理与回滚：第 55 行 `Remove-Item $env:TEMP\lsass-comsvcs.dmp -ErrorAction Ignore`。
+- 清理与回滚：第 56 行 `Remove-Item $env:TEMP\lsass-comsvcs.dmp -ErrorAction Ignore`。
 
 ## 原子 6：Mimikatz 离线解析转储文件（第 141 行定义，第 177 行命令）
 

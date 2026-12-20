@@ -44,7 +44,7 @@ ntdsutil "ac i ntds" "ifm" "create full #{output_folder}" q q
 - 参数：`ac i ntds` 进入 `ntdsutil` 后激活实例 `ntds`；`ifm` 进入从介质安装子模式；`create full <目录>` 生成完整快照集；两个 `q` 逐级退出。命令以多个独立参数传入，也可以用交互方式逐行输入。
 - 预期观察：`C:\Windows\Temp\ntds_T1003` 下出现 `Active Directory`、`registry` 两个子目录；`ntdsutil` 输出导出进度并以退出码 0 结束。该目录包含域内全部账户哈希材料。
 - 检测线索：`ntdsutil.exe` 命令行含 `ifm` 与 `create full`（4688）；辅以输出目录的文件创建事件（Sysmon ID 11）。Windows 11/Server 2025 起默认把 `ntdsutil` 的参数与调用者写入目录服务日志，旧版本需依赖命令行审核或进程遥测。审计前提见 [Windows 权限与审计基线](../../Windows/安全基线/Windows权限与审计基线/README.md)。
-- 清理与回滚：第 110 行 `rmdir /q /s #{output_folder} >nul 2>&1`；不涉及目录数据库本身改动，删除输出目录即回滚。
+- 清理与回滚：第 111 行 `rmdir /q /s #{output_folder} >nul 2>&1`；不涉及目录数据库本身改动，删除输出目录即回滚。
 
 ## 原子 4：WMI 创建卷影副本（第 115 行定义，第 136 行命令）
 

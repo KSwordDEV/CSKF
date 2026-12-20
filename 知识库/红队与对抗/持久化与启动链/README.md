@@ -35,7 +35,7 @@
 | T1098.003 | Additional Cloud Roles | 2 | 117 | [yaml](AtomicRedTeam/atomics/T1098.003/T1098.003.yaml) / [md](AtomicRedTeam/atomics/T1098.003/T1098.003.md) |
 | T1098.004 | SSH Authorized Keys | 1 | 21 | [yaml](AtomicRedTeam/atomics/T1098.004/T1098.004.yaml) / [md](AtomicRedTeam/atomics/T1098.004/T1098.004.md) |
 
-原子数合计 104 个，全部为上游 YAML 中的 `atomic_tests` 条目；只归档了各技术目录下的 `.yaml` 与 `.md`，以及仓库根部的 `LICENSE.txt`、`README.md`。
+原子数合计 106 个，全部为上游 YAML 中的 `atomic_tests` 条目；只归档了各技术目录下的 `.yaml` 与 `.md`，以及仓库根部的 `LICENSE.txt`、`README.md`。
 
 ## 目录结构
 

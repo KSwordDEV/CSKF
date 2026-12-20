@@ -15,7 +15,7 @@ Set-ItemProperty "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\" 
 - 参数：`Set-ItemProperty` 的 `-Force` 覆盖已有值；值数据用逗号加空格分隔多个程序，这是 Winlogon 解析 `Userinit`/`Shell` 的格式。
 - 预期观察：值被改写为新字符串；下次登录若被 Winlogon 采用，会先运行 `explorer.exe` 再运行指定程序。恢复前不改回 `Shell` 会改变登录界面行为。
 - 检测线索：注册表写入路径 `\Microsoft\Windows NT\CurrentVersion\Winlogon`，Sysmon 事件 ID 13 可见；进程侧关注登录后 `winlogon.exe` 子进程链与 `userinit.exe` 之后的异常子进程，事件字段见 [Windows 审计证据](../../检测响应/Windows审计证据/README.md) 的 4688/4624 章节，审计策略前提见 [Windows 权限与审计基线](../../Windows/安全基线/Windows权限与审计基线/README.md)；离线痕迹见 [Windows 取证痕迹手册](../../数字取证/Windows痕迹/Windows取证痕迹手册-Psmths/README.md)。
-- 清理与回滚：YAML 第 21 行 `Remove-ItemProperty -Path "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\" -Name "Shell" -Force -ErrorAction Ignore`，删掉 HKCU 值后回落到 HKLM 默认。上游原子把新值写死为 `explorer.exe, cmd.exe`，不保存原值，清理即删除而非还原；若 HKCU 原本有自定义 `Shell`，删除会丢失原配置。
+- 清理与回滚：YAML 第 22 行 `Remove-ItemProperty -Path "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\" -Name "Shell" -Force -ErrorAction Ignore`，删掉 HKCU 值后回落到 HKLM 默认。上游原子把新值写死为 `explorer.exe, cmd.exe`，不保存原值，清理即删除而非还原；若 HKCU 原本有自定义 `Shell`，删除会丢失原配置。
 
 ## 原子：HKCU Winlogon Userinit 值（T1547.004 第 25 行定义，第 39 行命令）
 
@@ -28,7 +28,7 @@ Set-ItemProperty "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\" 
 - 参数：`Userinit.exe, <路径>` 保留原用户初始化程序；`-Force` 直接覆盖。
 - 预期观察：登录时在 `userinit.exe` 之后出现额外进程；写入本身只改注册表值。
 - 检测线索：关注 `userinit.exe` 的子进程是否包含非 `explorer.exe` 目标；注册表与进程两类遥测对照 [Sigma 规则目录](../../检测响应/Sigma规则/README.md) 的进程创建规则前提。
-- 清理与回滚：第 41 行 `Remove-ItemProperty -Path "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\" -Name "Userinit" -Force -ErrorAction Ignore`。
+- 清理与回滚：第 42 行 `Remove-ItemProperty -Path "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\" -Name "Userinit" -Force -ErrorAction Ignore`。
 
 ## 原子：HKLM Winlogon Shell 值（T1547.004 第 75 行定义，第 89 行命令）
 
@@ -41,7 +41,7 @@ Set-ItemProperty "HKLM:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\" 
 - 参数：同 HKCU 版本；默认 `binary_to_execute` 为 `C:\Windows\System32\cmd.exe`。
 - 预期观察：`HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon\Shell` 变为 `explorer.exe, cmd.exe`；登录时加载 cmd。写入后若 `Shell` 格式写错，可能导致登录后只有命令行或桌面不加载，测试应在可回滚的快照内进行。
 - 检测线索：HKLM 注册表写入要求管理员上下文；`winlogon.exe` 加载异常模块或用 [YARA 文件规则](../../检测响应/YARA文件规则/README.md) 检查被指向的二进制；[Windows 服务与启动项查看方式](../../Windows/服务管理/按服务名列出启动账户、映像配置与启动方式.md) 可对照系统服务配置，但 Winlogon 值不在服务列表中，需单独查注册表。
-- 清理与回滚：第 91 行 `Remove-ItemProperty -Path "HKLM:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\" -Name "Shell" -Force -ErrorAction Ignore`。注意清理是删除值而不是恢复 `explorer.exe`：HKCU 下若有同名值会重新生效，HKLM 下若无 `Shell` 值，Winlogon 行为依赖系统默认，回滚前应先用 `reg export` 备份整个 Winlogon 键。
+- 清理与回滚：第 92 行 `Remove-ItemProperty -Path "HKLM:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\" -Name "Shell" -Force -ErrorAction Ignore`。注意清理是删除值而不是恢复 `explorer.exe`：HKCU 下若有同名值会重新生效，HKLM 下若无 `Shell` 值，Winlogon 行为依赖系统默认，回滚前应先用 `reg export` 备份整个 Winlogon 键。
 
 ## 原子：Active Setup 新建组件（T1547.014 第 4 行定义，第 23 行命令）
 

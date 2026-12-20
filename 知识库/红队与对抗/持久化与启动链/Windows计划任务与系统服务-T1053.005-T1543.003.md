@@ -16,7 +16,7 @@ schtasks /create /tn "T1053_005_OnStartup" /sc onstart /ru system /tr "cmd.exe /
 - 参数：`/tn` 任务名，`/sc onlogon|onstart` 触发类型，`/tr` 要运行的程序，`/ru` 运行账户。上游任务名固定为 `T1053_005_OnLogon` 与 `T1053_005_OnStartup`，便于清理与检测规则定位。
 - 预期观察：任务计划程序中新增两个任务；登录或系统启动时启动 `cmd.exe /c calc.exe`。创建后不会立即运行，需触发条件满足。
 - 检测线索：安全日志 4698（创建计划任务）、4699（删除）与 4702（更新），事件字段与判读见 [4698 事件说明](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4698(S) A scheduled task was created-bde1ef8ce203/正文.md)、[4702 事件说明](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4702(S) A scheduled task was updated-093550c6f755/正文.md)；`schtasks.exe` 的命令行需要 4688 审核策略，前提见 [Windows 权限与审计基线](../../Windows/安全基线/Windows权限与审计基线/README.md)。
-- 清理与回滚：第 15–16 行 `schtasks /delete /tn "T1053_005_OnLogon" /f >nul 2>&1` 与 `schtasks /delete /tn "T1053_005_OnStartup" /f >nul 2>&1`。
+- 清理与回滚：第 15–17 行（`cleanup_command` 起）`schtasks /delete /tn "T1053_005_OnLogon" /f >nul 2>&1` 与 `schtasks /delete /tn "T1053_005_OnStartup" /f >nul 2>&1`。
 
 ## 原子：PowerShell 注册登录触发任务（T1053.005 第 77 行定义，第 88 行命令）
 
@@ -34,7 +34,7 @@ Register-ScheduledTask AtomicTask -InputObject $object
 - 参数：`-Execute` 动作程序；`-AtLogon` 当前用户登录触发；`-GroupId` 以组为主体；`-RunLevel Highest` 提权运行；`-Settings` 用默认设置集；`Register-ScheduledTask` 的 `AtomicTask` 是任务名，`-InputObject` 接收组装好的对象。
 - 预期观察：任务计划程序中多出 `AtomicTask`，主体为 Administrators，登录时运行 `calc.exe`。
 - 检测线索：4698 事件包含任务 XML，可看 `UserId`、`LogonType`、`RunLevel` 与动作路径；主体是组而不是具体用户属于值得关注的特征。规则思路见 [按主机统计五分钟内的服务路径候选事件](../../检测响应/Sigma规则/按主机统计五分钟内的服务路径候选事件.md)（同文演示了事件聚合的写法）。
-- 清理与回滚：第 95 行 `Unregister-ScheduledTask -TaskName "AtomicTask" -confirm:$false >$null 2>&1`。
+- 清理与回滚：第 96 行 `Unregister-ScheduledTask -TaskName "AtomicTask" -confirm:$false >$null 2>&1`。
 
 ## 原子：按 XML 注册带隐藏属性的任务（T1053.005 第 181 行定义，第 205 行命令）
 
@@ -48,7 +48,7 @@ Invoke-CimMethod -ClassName PS_ScheduledTask -NameSpace "Root\Microsoft\Windows\
 - 参数：`-Force $true` 允许覆盖同名任务；`Xml` 为完整任务 XML 字符串；任务名由 XML 内 `<RegistrationInfo>`/`<URI>` 决定，上游清理按 `atomic red team` 名称删除。
 - 预期观察：任务注册成功，在任务计划程序默认视图中可能因 `Hidden=true` 不显示或难以发现，`schtasks /query` 仍可列出。
 - 检测线索：4698 事件与导出任务 XML 中的 `<Hidden>true</Hidden>`；`schtasks /query /xml` 或直接读取 `C:\Windows\System32\Tasks` 下文件可以绕过界面隐藏。批量核查思路见 [Windows 审计证据](../../检测响应/Windows审计证据/README.md) 与 [Sysmon 日志采集](../../检测响应/Sysmon日志采集/模块化Sysmon检测配置-olafhartong/README.md)。
-- 清理与回滚：第 208 行 `Unregister-ScheduledTask -TaskName "atomic red team" -confirm:$false >$null 2>&1`。
+- 清理与回滚：第 209 行 `Unregister-ScheduledTask -TaskName "atomic red team" -confirm:$false >$null 2>&1`。
 
 ## 原子：改写 Fax 服务的 binPath（T1543.003 第 5 行定义，第 25 行命令）
 
@@ -62,7 +62,7 @@ sc start #{service_name}
 - 参数：`sc config <服务名> binPath= "<路径>"` 注意等号后有空格；`sc start` 启动；`-noexit` 让 PowerShell 不因命令结束退出，`-c` 执行给定字符串。
 - 预期观察：服务 `Fax` 的 `ImagePath` 变为 PowerShell 命令；启动后出现由 `services.exe` 拉起的 `powershell.exe`，打印 `T1543.003 Test`。服务以服务账户身份运行，桌面交互受限。
 - 检测线索：系统日志 7045（服务安装，仅新建时）不一定出现，改写已有服务更多依赖 4697 或注册表 `HKLM\SYSTEM\CurrentControlSet\Services\<名>\ImagePath` 变更；规则写法见 [为 System 7045 写服务路径候选规则](../../检测响应/Sigma规则/为 System 7045 写服务路径候选规则.md) 与 [4697 事件说明](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4697(S) A service was installed in the system-5566faa5adcc/正文.md)；服务配置的离线查看方法见 [按服务名列出启动账户、映像配置与启动方式](../../Windows/服务管理/按服务名列出启动账户、映像配置与启动方式.md)。
-- 清理与回滚：第 28 行 `sc config #{service_name} binPath= "#{service_binpath}" >nul 2>&1` 写回默认 `fxssvc.exe`。清理只恢复 `binPath`，不停止已启动的服务；若服务原本为禁用状态，`sc config` 不会恢复启动类型。
+- 清理与回滚：第 29 行 `sc config #{service_name} binPath= "#{service_binpath}" >nul 2>&1` 写回默认 `fxssvc.exe`。清理只恢复 `binPath`，不停止已启动的服务；若服务原本为禁用状态，`sc config` 不会恢复启动类型。
 
 ## 原子：sc create 安装服务（T1543.003 第 31 行定义，第 68 行命令）
 
@@ -76,7 +76,7 @@ sc.exe start #{service_name}
 - 参数：`binPath=` 服务映像路径（等号后必须有空格）；`start=` 启动类型 `auto|demand|disabled`；`type=` 服务类型 `Own|share|kernel|filesys|rec`；`sc start` 立即启动。
 - 预期观察：新服务出现在服务列表，启动类型自动；`sc start` 后以服务身份运行指定程序，默认程序是上游的测试用 `AtomicService.exe`。
 - 检测线索：系统日志 7045 记录服务名、映像路径、启动类型与服务账户，格式说明见 [为 System 7045 写服务路径候选规则](../../检测响应/Sigma规则/为 System 7045 写服务路径候选规则.md)；安全日志 4697 见上文链接；服务安装后注册表 `Services\<名>` 可离线核对（[Windows 取证痕迹手册](../../数字取证/Windows痕迹/Windows取证痕迹手册-Psmths/README.md)）。
-- 清理与回滚：第 71–72 行 `sc.exe stop #{service_name} >nul 2>&1` 与 `sc.exe delete #{service_name} >nul 2>&1`。`sc delete` 只是标记删除，服务句柄释放后才从注册表消失。
+- 清理与回滚：第 71–73 行 `sc.exe stop #{service_name} >nul 2>&1` 与 `sc.exe delete #{service_name} >nul 2>&1`。`sc delete` 只是标记删除，服务句柄释放后才从注册表消失。
 
 ## 原子：New-Service 安装服务（T1543.003 第 74 行定义，第 103 行命令）
 
@@ -90,7 +90,7 @@ Start-Service -Name "#{service_name}"
 - 参数：`-Name` 服务名；`-BinaryPathName` 映像路径；`Start-Service` 启动。
 - 预期观察：服务登记并运行；因为未设置 `-StartupType`，默认手动启动，测试只演示注册与启动动作。
 - 检测线索：同 7045/4697；`New-Service` 的调用进程通常是 `powershell.exe`，可与 `sc.exe` 路径区分。服务对象权限与可写性检查见 [用 AccessChk 复核指定实验账户的服务对象写权限](../../Windows/服务管理/用%20AccessChk%20复核指定实验账户的服务对象写权限.md)。
-- 清理与回滚：第 106–108 行先 `Stop-Service`，再用 `(Get-WmiObject Win32_Service -filter "name='#{service_name}'").Delete()` 删除，`try/catch` 吞掉删除异常。
+- 清理与回滚：第 106–109 行先 `Stop-Service`，再用 `(Get-WmiObject Win32_Service -filter "name='#{service_name}'").Delete()` 删除，`try/catch` 吞掉删除异常。
 
 ## 其余原子
 

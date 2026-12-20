@@ -14,7 +14,7 @@ reg save HKLM\security %temp%\security
 
 - 用途：把 SAM、SYSTEM、SECURITY 三个注册表配置单元保存为文件到 `%temp%`。SAM 存本地账户哈希，SYSTEM 存解密所需的 SysKey（boot key），SECURITY 存 LSA 机密与缓存域凭据；三个文件合起来可离线还原口令哈希。
 - 适用与前提：windows、command_prompt，`elevation_required` 为 true（管理员；`HKLM\security` 实际仅 SYSTEM 可读，管理员直接 `reg save` 该单元常失败，上游把三条并列写，实际可读性取决于权限，未在本机核实）。上游未限定版本，`reg save` 自 Windows NT 起存在。`%temp%` 随执行账户变化。
-- 参数：`reg save <键路径> <文件>` 保存配置单元；`/y` 在清理与后续原子中用于覆盖已存在文件。上游第 14–16 行没有 `/y`，文件已存在时会提示确认。
+- 参数：`reg save <键路径> <文件>` 保存配置单元；`/y` 在清理与后续原子中用于覆盖已存在文件。上游第 15–17 行（`command` 块内）没有 `/y`，文件已存在时会提示确认。
 - 预期观察：`%temp%` 下出现 `sam`、`system`、`security` 三个无扩展名文件（注册表配置单元格式）。文件是敏感凭据材料，不应提交或长期明文保存。
 - 检测线索：`HKLM\SAM`、`HKLM\SYSTEM`、`HKLM\SECURITY` 的句柄访问与 `reg.exe` 命令行（4688）；Sysmon 事件 ID 11 文件创建于 `%TEMP%`；`reg save` 目录中有 `sam`/`system` 等无扩展名文件。审核前提见 [Windows 权限与审计基线](../../Windows/安全基线/Windows权限与审计基线/README.md)，事件字段见 [Windows 审计证据](../../检测响应/Windows审计证据/README.md)。
 - 清理与回滚：第 18–20 行 `del %temp%\sam >nul 2> nul`、`del %temp%\system >nul 2> nul`、`del %temp%\security >nul 2> nul`；`reg save` 不修改系统状态，删除文件即回滚。
@@ -30,7 +30,7 @@ esentutl.exe /y /vss #{file_path} /d #{copy_dest}/#{file_name}
 - 参数：`/y` 覆盖目标同名文件不询问；`/vss` 使用卷影快照读取；`/d <目标路径>` 指定输出；路径用正斜杠写注册表默认值字符串，`esentutl` 接受正斜杠。
 - 预期观察：`%temp%\SAM` 生成，大小与原始文件一致；`esentutl` 输出复制进度与结果。
 - 检测线索：`esentutl.exe` 命令行含 `/vss` 与 `config\SAM`；`SAM` 文件读取会触发对象访问审核（若开启 SACL 审核）；该工具的合法用途多为 ESE 数据库维护，出现在 `config\SAM` 上较可疑。规则与字段参考 [Sigma 规则目录](../../检测响应/Sigma规则/README.md) 与 [Windows 审计证据](../../检测响应/Windows审计证据/README.md)。
-- 清理与回滚：第 90 行 `del #{copy_dest}\#{file_name} >nul 2>&1`。
+- 清理与回滚：第 91 行 `del #{copy_dest}\#{file_name} >nul 2>&1`。
 
 ## 原子：以 SYSTEM 身份导出 LSA Secrets（T1003.004 第 4 行定义，第 28 行命令）
 

@@ -16,7 +16,7 @@ echo "* * * * * #{command}" > #{tmp_cron} && crontab #{tmp_cron}
 - 参数：`crontab -l` 列出当前表，`> /tmp/notevil` 覆盖写入固定文件名；`* * * * *` 为分、时、日、月、周五个字段，表示每分钟；`crontab <文件>` 用文件内容替换当前用户的表。
 - 预期观察：`crontab -l` 只剩一条每分钟执行的行；原有条目在下一次 `crontab /tmp/notevil` 前不再生效。`/tmp/notevil` 是固定路径，若之前已存在会被覆盖。
 - 检测线索：`/var/spool/cron/crontabs/<user>`（Debian 系）或 `/var/spool/cron/<user>`（RHEL 系）的内容变化；`crontab` 命令执行可经 `execve` 审计（[Linux 审计规则与说明](../../Linux/审计日志/Linux审计规则与说明-Neo23x0/README.md)）；文件完整性监控见 [osquery 文件完整性监控](../../检测响应/基础与实践/osquery文件完整性监控/README.md)；`/tmp` 下的临时文件与 `CRON` 日志行。
-- 清理与回滚：第 25 行 `crontab /tmp/notevil` 用备份还原。清理命令不删除 `/tmp/persistevil` 与 `/tmp/notevil`；若原用户没有 crontab，`crontab -l` 会报错并留下空文件，还原后为空表。
+- 清理与回滚：第 26 行 `crontab /tmp/notevil` 用备份还原。清理命令不删除 `/tmp/persistevil` 与 `/tmp/notevil`；若原用户没有 crontab，`crontab -l` 会报错并留下空文件，还原后为空表。
 
 ## 原子：写入 /etc/cron.d 条目（T1053.003 第 56 行定义，第 74 行命令）
 
@@ -29,7 +29,7 @@ echo "#{command}" > /etc/cron.d/#{cron_script_name}
 - 参数：与用户 crontab 不同，`/etc/cron.d` 每行在五个时间字段后多一个运行用户字段（示例为 `root`）。
 - 预期观察：`/etc/cron.d/persistevil` 出现，cron 每 5 分钟把 `Hello from Atomic Red Team` 追加到 `/tmp/atomic.log`。
 - 检测线索：`/etc/cron.d` 新文件（osquery FIM、inotify、AIDE）；cron 日志会记录 `(root) CMD (...)`；文件时间戳与属主异常；[Linux 审计规则](../../Linux/审计日志/Linux审计规则与说明-Neo23x0/README.md) 可监控该目录的写入与改名。
-- 清理与回滚：第 76 行 `rm /etc/cron.d/#{cron_script_name} -f`；原子 2（第 27 行定义）同法写入 `/etc/cron.daily`、`.hourly`、`.monthly`、`.weekly`，清理逐目录 `rm ... -f`，留下的 `/tmp/atomic.log` 不在清理范围。原子 4（第 78 行）向 `/var/spool/cron/crontabs/#{cron_script_name}` 追加，属于按用户文件直接写入，清理 `rm /var/spool/cron/crontabs/#{cron_script_name} -f`。
+- 清理与回滚：第 77 行 `rm /etc/cron.d/#{cron_script_name} -f`；原子 2（第 27 行定义）同法写入 `/etc/cron.daily`、`.hourly`、`.monthly`、`.weekly`，清理逐目录 `rm ... -f`，留下的 `/tmp/atomic.log` 不在清理范围。原子 4（第 78 行）向 `/var/spool/cron/crontabs/#{cron_script_name}` 追加，属于按用户文件直接写入，清理 `rm /var/spool/cron/crontabs/#{cron_script_name} -f`。
 
 ## 原子：系统级 systemd 单元（T1543.002 第 4 行定义，第 44 行命令）
 
@@ -87,7 +87,7 @@ loginctl enable-linger $USER
 - 参数：`systemctl --user` 操作用户级实例（`~/.config/systemd/user`）；`Restart=always` 使进程退出后自动重启；`enable-linger` 为指定用户开启 linger。
 - 预期观察：`~/.config/systemd/user/sysmon.service` 存在，`systemctl --user status sysmon.service` 显示 active（running），`loginctl show-user <user> -p Linger` 为 `Linger=yes`。
 - 检测线索：`~/.config/systemd/user/` 下新增单元（尤其不在桌面发行版默认列表中）；`loginctl enable-linger` 写入 `/var/lib/systemd/linger/<user>` 文件，该文件可被 FIM 或 osquery 文件查询发现；用户级 `systemd --user` 下的 `python3` 常驻进程，进程树父进程为 `systemd` 用户实例；`Restart=always` 会产生重复的启动记录。
-- 清理与回滚：第 205–208 行 `systemctl --user stop/disable sysmon.service`、`rm -f` 单元文件与 `sysmon.py`；未关闭 linger，回滚时需另行 `loginctl disable-linger $USER` 并核对 `/var/lib/systemd/linger/`。
+- 清理与回滚：第 205–210 行 `systemctl --user stop/disable sysmon.service`、`rm -f` 单元文件、`sysmon.py` 与 `#{pglog_path}`；未关闭 linger，回滚时需另行 `loginctl disable-linger $USER` 并核对 `/var/lib/systemd/linger/`。
 
 ## 其余原子
 
