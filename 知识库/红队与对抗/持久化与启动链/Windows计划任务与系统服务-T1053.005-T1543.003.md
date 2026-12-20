@@ -15,7 +15,7 @@ schtasks /create /tn "T1053_005_OnStartup" /sc onstart /ru system /tr "cmd.exe /
 - 适用与前提：windows、command_prompt，`elevation_required` 为 true；`schtasks` 自 Windows Vista/Server 2008 起为系统自带命令，更早版本行为不同，上游未限定最低版本。`/ru system` 用于系统启动触发器，需要管理员。
 - 参数：`/tn` 任务名，`/sc onlogon|onstart` 触发类型，`/tr` 要运行的程序，`/ru` 运行账户。上游任务名固定为 `T1053_005_OnLogon` 与 `T1053_005_OnStartup`，便于清理与检测规则定位。
 - 预期观察：任务计划程序中新增两个任务；登录或系统启动时启动 `cmd.exe /c calc.exe`。创建后不会立即运行，需触发条件满足。
-- 检测线索：安全日志 4698（创建计划任务）、4699（删除）与 4702（更新），事件字段与判读见 [4698 事件说明](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4698(S) A scheduled task was created-bde1ef8ce203/正文.md)、[4702 事件说明](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4702(S) A scheduled task was updated-093550c6f755/正文.md)；`schtasks.exe` 的命令行需要 4688 审核策略，前提见 [Windows 权限与审计基线](../../Windows/安全基线/Windows权限与审计基线/README.md)。
+- 检测线索：安全日志 4698（创建计划任务）、4699（删除）与 4702（更新），事件字段与判读见 4698 事件说明 A scheduled task was created-bde1ef8ce203/正文.md)、4702 事件说明 A scheduled task was updated-093550c6f755/正文.md)；`schtasks.exe` 的命令行需要 4688 审核策略，前提见 [Windows 权限与审计基线](../../Windows/安全基线/Windows权限与审计基线/README.md)。
 - 清理与回滚：第 15–17 行（`cleanup_command` 起）`schtasks /delete /tn "T1053_005_OnLogon" /f >nul 2>&1` 与 `schtasks /delete /tn "T1053_005_OnStartup" /f >nul 2>&1`。
 
 ## 原子：PowerShell 注册登录触发任务（T1053.005 第 77 行定义，第 88 行命令）
@@ -61,7 +61,7 @@ sc start #{service_name}
 - 适用与前提：windows、command_prompt，`elevation_required` 为 true；`sc config` 修改服务配置需要管理员。默认参数 `service_name=Fax`、`service_binpath=C:\WINDOWS\system32\fxssvc.exe`。Fax 服务在部分 Windows 版本默认禁用或不存在，能否启动取决于系统状态。
 - 参数：`sc config <服务名> binPath= "<路径>"` 注意等号后有空格；`sc start` 启动；`-noexit` 让 PowerShell 不因命令结束退出，`-c` 执行给定字符串。
 - 预期观察：服务 `Fax` 的 `ImagePath` 变为 PowerShell 命令；启动后出现由 `services.exe` 拉起的 `powershell.exe`，打印 `T1543.003 Test`。服务以服务账户身份运行，桌面交互受限。
-- 检测线索：系统日志 7045（服务安装，仅新建时）不一定出现，改写已有服务更多依赖 4697 或注册表 `HKLM\SYSTEM\CurrentControlSet\Services\<名>\ImagePath` 变更；规则写法见 [为 System 7045 写服务路径候选规则](../../检测响应/Sigma规则/为 System 7045 写服务路径候选规则.md) 与 [4697 事件说明](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4697(S) A service was installed in the system-5566faa5adcc/正文.md)；服务配置的离线查看方法见 [按服务名列出启动账户、映像配置与启动方式](../../Windows/服务管理/按服务名列出启动账户、映像配置与启动方式.md)。
+- 检测线索：系统日志 7045（服务安装，仅新建时）不一定出现，改写已有服务更多依赖 4697 或注册表 `HKLM\SYSTEM\CurrentControlSet\Services\<名>\ImagePath` 变更；规则写法见 [为 System 7045 写服务路径候选规则](../../检测响应/Sigma规则/为 System 7045 写服务路径候选规则.md) 与 4697 事件说明 A service was installed in the system-5566faa5adcc/正文.md)；服务配置的离线查看方法见 [按服务名列出启动账户、映像配置与启动方式](../../Windows/服务管理/按服务名列出启动账户、映像配置与启动方式.md)。
 - 清理与回滚：第 29 行 `sc config #{service_name} binPath= "#{service_binpath}" >nul 2>&1` 写回默认 `fxssvc.exe`。清理只恢复 `binPath`，不停止已启动的服务；若服务原本为禁用状态，`sc config` 不会恢复启动类型。
 
 ## 原子：sc create 安装服务（T1543.003 第 31 行定义，第 68 行命令）
@@ -113,7 +113,7 @@ Start-Service -Name "#{service_name}"
 ## 关联检测与防御资料
 
 - [Sigma 规则：为 System 7045 写服务路径候选规则](../../检测响应/Sigma规则/为%20System%207045%20写服务路径候选规则.md)、[按主机统计五分钟内的服务路径候选事件](../../检测响应/Sigma规则/按主机统计五分钟内的服务路径候选事件.md)。
-- [Windows 审计证据：4697 服务安装](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4697(S)%20A%20service%20was%20installed%20in%20the%20system-5566faa5adcc/正文.md)、[4698 计划任务创建](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4698(S)%20A%20scheduled%20task%20was%20created-bde1ef8ce203/正文.md)。
+- Windows 审计证据：4697 服务安装%20A%20service%20was%20installed%20in%20the%20system-5566faa5adcc/正文.md)、4698 计划任务创建%20A%20scheduled%20task%20was%20created-bde1ef8ce203/正文.md)。
 - [Windows 服务管理：按服务名列出启动账户、映像配置与启动方式](../../Windows/服务管理/按服务名列出启动账户、映像配置与启动方式.md)。
 - [Sysmon 日志采集](../../检测响应/Sysmon日志采集/模块化Sysmon检测配置-olafhartong/README.md)、[Windows 权限与审计基线](../../Windows/安全基线/Windows权限与审计基线/README.md)。
 

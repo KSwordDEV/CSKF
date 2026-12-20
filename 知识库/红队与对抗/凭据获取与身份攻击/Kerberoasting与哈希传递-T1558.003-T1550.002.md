@@ -14,7 +14,7 @@ setspn -T #{domain_name} -Q */*
 - 适用与前提：windows、command_prompt，`elevation_required` 未设；YAML 的 dependency 要求计算机已加入域，默认 `domain_name=%USERDNSDOMAIN%`。`setspn.exe` 随远程服务器管理工具或域成员默认安装（Windows 7 起域内客户端自带）。任意域用户可查询。
 - 参数：`-T <域>` 指定目标域；`-Q */*` 查询所有服务类型；`-Q` 仅查询不修改（`-A`/`-S` 才是写入类参数）。
 - 预期观察：输出每个 SPN 对应的 `CN=<账户>,CN=Users,DC=...` 与 SPN 列表（如 `MSSQLSvc/host:1433`、`HTTP/intranet`）。服务账户中若有高权限或弱口令账户，就是后续申请票据的目标。
-- 检测线索：`setspn.exe -Q */*` 命令行（4688）属于侦察行为，单次查询噪声低但特征明确；随后关键事件是 4769（申请服务票据），见 [4769 事件说明](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4769(S, F) A Kerberos service ticket was requested-9b0757f87e27/正文.md)；域账户清点可对照 [限定 OU 清点实验域托管服务账户](../../身份权限/ActiveDirectory目录/限定%20OU%20清点实验域托管服务账户.md)。
+- 检测线索：`setspn.exe -Q */*` 命令行（4688）属于侦察行为，单次查询噪声低但特征明确；随后关键事件是 4769（申请服务票据），见 4769 事件说明 A Kerberos service ticket was requested-9b0757f87e27/正文.md)；域账户清点可对照 [限定 OU 清点实验域托管服务账户](../../身份权限/ActiveDirectory目录/限定%20OU%20清点实验域托管服务账户.md)。
 - 清理与回滚：只读命令，无 `cleanup_command`，不修改目录。
 
 ## 原子：用 .NET 类为单个 SPN 申请票据（T1558.003 第 107 行定义，第 123 行命令）
@@ -29,7 +29,7 @@ New-Object System.IdentityModel.Tokens.KerberosRequestorSecurityToken -ArgumentL
 - 适用与前提：windows、powershell，`elevation_required` 未设；YAML 的 dependency 要求计算机已加入域。`System.IdentityModel` 在 .NET Framework 3.0+ 可用，Windows PowerShell 5.1 均带；PowerShell 7 无该程序集，需在 Windows PowerShell 下运行。`$env:LogonServer` 形如 `\\DC01`，`trimStart('\')` 去掉前导反斜杠后拼上 DNS 域名得到域控 FQDN；`$env:UserDnsDomain` 为当前用户所属 DNS 域名。
 - 参数：`Add-Type -AssemblyName` 加载程序集；`-ArgumentList "HTTP/$ComputerFQDN"` 指定要申请的 SPN（HTTP 服务类型 + 主机）。SPN 必须是域内已注册的，否则请求失败（KDC 返回 `KDC_ERR_S_PRINCIPAL_UNKNOWN`，票据事件 4769 失败）。
 - 预期观察：当前会话的 Kerberos 票据缓存多出一张 HTTP 服务票据；`klist` 可见。该票据用服务账户密钥加密，明文口令需离线破解得出。原子 5（第 129 行）把单个 SPN 换成 `setspn` 结果的批量循环。
-- 检测线索：4769 事件中 `Ticket Encryption Type` 为 `0x17`（RC4-HMAC）且服务账户应使用 AES 时属于 Kerberoasting 常见特征；同一账户短时间申请大量不同 SPN 的 4769 更可疑；事件字段见 [4769 事件说明](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4769(S, F) A Kerberos service ticket was requested-9b0757f87e27/正文.md)，同页 [4768 事件说明](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4768(S, F) A Kerberos authentication ticket (TGT) was requested-f447c941d4b6/正文.md) 可对照 TGT 申请。
+- 检测线索：4769 事件中 `Ticket Encryption Type` 为 `0x17`（RC4-HMAC）且服务账户应使用 AES 时属于 Kerberoasting 常见特征；同一账户短时间申请大量不同 SPN 的 4769 更可疑；事件字段见 4769 事件说明 A Kerberos service ticket was requested-9b0757f87e27/正文.md)，同页 4768 事件说明 A Kerberos authentication ticket (TGT) was requested-f447c941d4b6/正文.md) 可对照 TGT 申请。
 - 清理与回滚：无 `cleanup_command`；票据缓存中的 TGS 会随登录会话结束或 `klist purge` 清除，不影响目录数据。
 
 ## 原子：PowerShell 批量申请全部 SPN 票据（T1558.003 第 129 行定义，第 150 行命令）
@@ -70,7 +70,7 @@ cmd.exe /c "#{local_folder}\#{local_executable}" kerberoast #{flags} /outfile:"#
 - 适用与前提：windows、command_prompt，`elevation_required` 未设（Mimikatz 的 `sekurlsa::pth` 通常需要管理员权限以创建进程与注入凭据）；YAML 的 dependency 要求 `#{mimikatz_path}` 指向 `mimikatz.exe`（默认 `%tmp%\mimikatz\x64\mimikatz.exe`，未归档）。默认 `user_name=Administrator`、`domain=%userdnsdomain%`、`ntlm` 为上游占位串。目标账户需存在于目标主机或域中，且 SMB/服务允许 NTLM 认证（禁用 NTLM 或开启“仅 Kerberos”策略时失败）。
 - 参数：`sekurlsa::pth` 创建新登录会话；`/user:` 目标用户名；`/domain:` 目标域；`/ntlm:` 32 位十六进制 NTLM 哈希。上游只给这三个参数，未指定 `/run:`，默认启动 `cmd.exe`。
 - 预期观察：弹出一个以目标用户身份运行的 `cmd.exe`，在其中访问远程共享 `\\host\c$` 时以该用户通过 NTLM 认证；本机安全日志出现 4624 类型 3 的网络登录、4648 显式凭据登录，来源为被控主机。本机身份与权限仍受目标账户在远程主机上的权限限制。
-- 检测线索：安全日志 4624 类型 3（网络登录）使用 NTLM 且无对应 4768/4769；4648 显示显式凭据；`mimikatz.exe` 命令行；Sysmon 进程创建。事件字段见 [4624 事件说明](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4624(S) An account was successfully logged on-88c0ed555825/正文.md)、[4648 事件说明](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4648(S) A logon was attempted using explicit credentials-3219e9385296/正文.md)。
+- 检测线索：安全日志 4624 类型 3（网络登录）使用 NTLM 且无对应 4768/4769；4648 显示显式凭据；`mimikatz.exe` 命令行；Sysmon 进程创建。事件字段见 4624 事件说明 An account was successfully logged on-88c0ed555825/正文.md)、4648 事件说明 A logon was attempted using explicit credentials-3219e9385296/正文.md)。
 - 清理与回滚：无 `cleanup_command`；关闭派生进程（`cmd.exe`）即结束该会话，Mimikatz 本身不写入持久配置。若哈希来自已泄露账户，处置为重置该账户口令（重置后 NTLM 哈希变化）。
 
 ## 原子：crackmapexec 哈希传递执行命令（T1550.002 第 47 行定义，第 83 行命令）
@@ -83,7 +83,7 @@ cmd.exe /c "#{local_folder}\#{local_executable}" kerberoast #{flags} /outfile:"#
 - 适用与前提：上游 `supported_platforms` 标为 windows、executor 为 command_prompt，但 `crackmapexec.exe` 通常是 Linux 上的 Python 工具（Windows 有 cme 移植版），且该可执行文件需自行准备（默认 `C:\CrackMapExecWin\crackmapexec.exe`，未归档），未在本机核实。需要网络可达目标、目标开放相应服务（SMB 445、WinRM 5985）且允许 NTLM。
 - 参数：`#{domain}` 目标域或主机；`-u` 用户名；`-H` 哈希（与 `-p` 明文二选一）；`-x` 通过 `cmd.exe` 执行命令（`-X` 走 PowerShell）。默认 `user_name=Administrator`、`ntlm` 为占位串。
 - 预期观察：工具输出目标主机的认证结果（`[+]` 与 `(Pwn3d!)` 表示管理员权限），并回显 `whoami` 的输出；远程主机安全日志出现 4624 类型 3 与 4688 中 `cmd.exe` 子进程。
-- 检测线索：短时间对多台主机的 4624 类型 3（NTLM）尝试、`Status` 为失败后的成功；远程服务日志中的 `cmd.exe`/`powershell.exe` 进程创建；导出流量中 SMB 认证的 NTLMSSP 协商（流量侧不在本篇范围，见 [检测响应](../../检测响应/README.md) 的网络检测目录）。也可对照 [4776 事件说明](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4776(S, F) The computer attempted to validate the credentials for an account-9f9221246bf6/正文.md) 看凭据验证记录。
+- 检测线索：短时间对多台主机的 4624 类型 3（NTLM）尝试、`Status` 为失败后的成功；远程服务日志中的 `cmd.exe`/`powershell.exe` 进程创建；导出流量中 SMB 认证的 NTLMSSP 协商（流量侧不在本篇范围，见 [检测响应](../../检测响应/README.md) 的网络检测目录）。也可对照 4776 事件说明 The computer attempted to validate the credentials for an account-9f9221246bf6/正文.md) 看凭据验证记录。
 - 清理与回滚：无 `cleanup_command`；执行的是单次命令，无落地持久化（除非 `-x` 指定了写操作）；被执行的远程命令本身的影响需按具体 `command` 评估。
 
 ## 其余原子
@@ -94,7 +94,7 @@ cmd.exe /c "#{local_folder}\#{local_executable}" kerberoast #{flags} /outfile:"#
 
 ## 关联检测与防御资料
 
-- [Windows 审计证据：4768 TGT 请求](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4768(S,%20F)%20A%20Kerberos%20authentication%20ticket%20(TGT)%20was%20requested-f447c941d4b6/正文.md)、[4769 服务票据请求](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4769(S,%20F)%20A%20Kerberos%20service%20ticket%20was%20requested-9b0757f87e27/正文.md)、[4776 凭据验证](../../检测响应/Windows审计证据/官方事件与策略/本地阅读/站点文章/4776(S,%20F)%20The%20computer%20attempted%20to%20validate%20the%20credentials%20for%20an%20account-9f9221246bf6/正文.md)。
+- Windows 审计证据：4768 TGT 请求%20A%20Kerberos%20authentication%20ticket%20(TGT)%20was%20requested-f447c941d4b6/正文.md)、4769 服务票据请求%20A%20Kerberos%20service%20ticket%20was%20requested-9b0757f87e27/正文.md)、4776 凭据验证%20The%20computer%20attempted%20to%20validate%20the%20credentials%20for%20an%20account-9f9221246bf6/正文.md)。
 - [Sigma 规则：关联同一账户先失败后成功的登录事件](../../检测响应/Sigma规则/关联同一账户先失败后成功的登录事件.md)、[Sigma 规则目录](../../检测响应/Sigma规则/README.md)。
 - [身份权限/ActiveDirectory 目录](../../身份权限/ActiveDirectory目录/README.md)：[限定 OU 清点实验域托管服务账户](../../身份权限/ActiveDirectory目录/限定%20OU%20清点实验域托管服务账户.md)、[区分实验域组的直接成员与递归成员](../../身份权限/ActiveDirectory目录/区分实验域组的直接成员与递归成员.md)。
 - [Sysmon 日志采集](../../检测响应/Sysmon日志采集/模块化Sysmon检测配置-olafhartong/README.md)、[Windows 日志分析源码归档](../../检测响应/Windows日志分析/Windows日志分析源码-sans-blue-team/README.md)。
