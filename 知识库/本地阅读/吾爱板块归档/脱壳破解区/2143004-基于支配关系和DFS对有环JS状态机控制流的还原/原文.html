@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="gbk" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="renderer" content="webkit" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>基于支配关系和DFS对有环JS状态机控制流的还原 - 吾爱破解 - 52pojie.cn </title>
+<link href="https://www.52pojie.cn/thread-2143004-1-1.html" rel="canonical" />
+<link rel="preconnect" href="https://static.52pojie.cn" crossorigin>
+<link rel="preconnect" href="https://avatar.52pojie.cn">
+<link rel="preconnect" href="https://attach.52pojie.cn">
+<meta name="keywords" content="基于支配关系和DFS对有环JS状态机控制流的还原" />
+<meta name="description" content="[md]-## 目录+ 一、前言+ 二、认识混淆样本：线性控制流与有环控制流 - 普通（线性）控制流和有环控制流的区别 - 认识混淆样本中的状态机+ 三、建图 ... " />
+<meta name="generator" content="Discuz!" />
+<meta name="MSSmartTagsPreventParsing" content="True" />
+<meta http-equiv="MSThemeCompatible" content="Yes" />
+<base href="https://www.52pojie.cn/" />
+<link rel="mask-icon" href="/favicon.svg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" size="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" size="167x167" href="apple-touch-icon-167x167.png">
+<link rel="apple-touch-icon" size="152x152" href="apple-touch-icon-152x152.png"><link rel="stylesheet" type="text/css" href="https://static.52pojie.cn/cache/style_1_common.css?ynO" /><link rel="stylesheet" type="text/css" href="https://static.52pojie.cn/cache/style_1_forum_viewthread.css?ynO" /><link rel="stylesheet" id="css_extstyle" type="text/css" href="./template/default/style/t5/style.css" />
+
+<meta name="application-name" content="吾爱破解 - 52pojie.cn" />
+<meta name="msapplication-tooltip" content="吾爱破解 - 52pojie.cn" />
+<meta name="msapplication-task" content="name=门户;action-uri=https://www.52pojie.cn/portal.php;icon-uri=https://static.52pojie.cn/static/image/common/portal.ico" />
+<meta name="msapplication-task" content="name=网站;action-uri=https://www.52pojie.cn/forum.php;icon-uri=https://static.52pojie.cn/static/image/common/bbs.ico" />
+<link rel="archives" title="吾爱破解 - 52pojie.cn" href="https://www.52pojie.cn/archiver/" />
+<link rel="stylesheet" id="css_widthauto" type="text/css" href='https://static.52pojie.cn/cache/style_1_widthauto.css?ynO' />
+
+
+<link rel="stylesheet" id="css_responsive" type="text/css" href='https://static.52pojie.cn/cache/style_1_responsive.css?ynO' />
+
+</head>
+
+<body id="nv_forum" class="pg_viewthread" onkeydown="if(event.keyCode==27) return false;">
+<div id="append_parent"></div><div id="ajaxwaitid"></div>
+<div id="toptb" class="cl">
+<div class="wp">
+<div class="z"><a href="https://space.bilibili.com/544451485" target="_blank"  rel="nofollow">官方bilibili</a><a href="thread-582852-1-1.html" target="_blank"  style="color: red">Windows破解入门</a><a href="thread-408645-1-1.html" target="_blank"  style="color: red">Android逆向入门</a></div>
+<div class="y">
+<a id="switchblind" href="javascript:;" onclick="toggleBlind(this)" title="开启辅助访问" class="switchblind"></a>
+<a href="thread-2117334-1-1.html" title="修复各种访问不了论坛、访问论坛异常、验证码异常等各种问题的大杀器！" target="_blank" >【网络诊断修复工具】</a><a href="javascript:;" id="switchwidth" onclick="widthauto(this)" title="切换到窄版" class="switchwidth">切换到窄版</a>
+<a id="sslct" href="javascript:;" onmouseover="delayShow(this, function() {showMenu({'ctrlid':'sslct','pos':'34!'})});">切换风格</a></div>
+</div>
+</div>
+
+<ul id="myprompt_menu" class="p_pop" style="display: none;" disautofocus="true">
+<li><a href="home.php?mod=space&amp;do=pm" id="pm_ntc" style="background-repeat: no-repeat; background-position: 0 50%;"><em class="prompt_news_0"></em>消息</a></li>
+<li><a href="home.php?mod=follow&amp;do=follower"><em class="prompt_follower_0"></em>新听众</a></li>
+<li class="ignore_noticeli"><a href="javascript:;" onclick="setcookie('ignore_notice', 1);hideMenu('myprompt_menu')" title="暂不提醒"><em class="ignore_notice"></em></a></li>
+</ul>
+<div id="sslct_menu" class="cl p_pop" style="display: none;">
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t1')" title="红"><i style='background:#BA350F'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t2')" title="青"><i style='background:#429296'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t3')" title="橙"><i style='background:#FE9500'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t4')" title="紫"><i style='background:#9934B7'></i></span>
+<span class="sslct_btn" onclick="extstyle('./template/default/style/t5')" title="蓝"><i style='background:#0053B9'></i></span>
+</div>
+<ul id="myitem_menu" class="p_pop" style="display: none;">
+<li><a href="forum.php?mod=guide&amp;view=my">帖子</a></li>
+<li><a href="home.php?mod=space&amp;do=favorite&amp;view=me">收藏</a></li>
+<li><a href="home.php?mod=space&amp;do=friend">好友</a></li>
+</ul>
+<div id="qmenu_menu" class="p_pop " style="display: none;">
+<ul class="cl nav"><li><a href="forum.php?mod=guide" style="background-image:url(https://static.52pojie.cn/static/image/feed/guide_b.png) !important">导读</a></li>
+<li><a href="forum.php?mod=guide&view=my" style="background-image:url(https://static.52pojie.cn/static/image/feed/thread_b.png) !important">帖子</a></li>
+<li><a href="home.php?mod=space&do=favorite&view=me" style="background-image:url(https://static.52pojie.cn/static/image/feed/favorite_b.png) !important">收藏</a></li>
+<li><a href="forum.php?mod=collection&op=my" style="background-image:url(https://static.52pojie.cn/static/image/feed/collection_b.png) !important">淘帖</a></li>
+<li><a href="home.php?mod=medal" style="background-image:url(https://static.52pojie.cn/static/image/feed/medal_b.png) !important">勋章</a></li>
+<li><a href="home.php?mod=task" style="background-image:url(https://static.52pojie.cn/static/image/feed/task_b.png) !important">任务</a></li>
+<li><a href="home.php?mod=space&do=friend" style="background-image:url(https://static.52pojie.cn/static/image/feed/friend_b.png) !important">好友</a></li>
+<li><a href="misc.php?mod=ranklist" style="background-image:url(https://static.52pojie.cn/static/image/feed/ranklist_b.png) !important">排行榜</a></li>
+<li><a href="home.php?mod=spacecp&ac=credit&op=buy" title="论坛币捐助充值入口。" style="background-image:url(https://static.52pojie.cn/static/image/feed/money.png) !important">充值</a></li>
+</ul>
+<div id="fjump_menu" class="btda"></div></div><div id="hd">
+<div class="wp">
+<div class="hdc cl"><h2><a href="./" title="吾爱破解 - 52pojie.cn"><img src="https://static.52pojie.cn/static/image/common/logo.png" alt="吾爱破解 - 52pojie.cn" border="0" /></a></h2><div id="um">
+<div class="avt y"><a href="home.php?mod=space&amp;uid=2100046"><img src="https://avatar.52pojie.cn/data/avatar/002/10/00/46_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a></div>
+<p>
+<strong class="vwmy qq"><a href="home.php?mod=space&amp;uid=2100046" target="_blank" title="访问我的空间">无名</a></strong>
+<span class="pipe">|</span><a href="home.php?mod=space&amp;do=reward&amp;view=me" id="rewards" class="showmenu a" onmouseover="showMenu({'ctrlid':'rewards'})"><em class="showtipex"></em>悬赏</a><span class="pipe">|</span>
+<a href="javascript:;" id="myitem" class="showmenu" onmouseover="showMenu({'ctrlid':'myitem'});">我的</a>
+<span class="pipe">|</span><a href="home.php?mod=spacecp">设置</a>
+<span class="pipe">|</span><a href="home.php?mod=space&amp;do=pm" id="pm_ntc">消息</a>
+<span class="pipe">|</span><a href="home.php?mod=space&amp;do=notice" id="myprompt" class="a showmenu" onmouseover="showMenu({'ctrlid':'myprompt'});">提醒</a><span id="myprompt_check"></span>
+<span class="pipe">|</span><a href="member.php?mod=logging&amp;action=logout&amp;formhash=016523f8">退出</a>
+</p>
+<p>
+<img src="https://static.52pojie.cn/static/image/common/wbs.png" class="qq_bind" align="absmiddle" alt=""></a> <span class="pipe">|</span><a href="home.php?mod=spacecp&amp;ac=credit&amp;showcredit=1" id="extcreditmenu" onmouseover="delayShow(this, showCreditmenu);" class="showmenu">积分: 1346</a>
+<span class="pipe">|</span><a href="home.php?mod=spacecp&amp;ac=usergroup" id="g_upmine" class="showmenu" onmouseover="delayShow(this, showUpgradeinfo)">用户组: 凤毛麟角</a>
+</p>
+</div>
+</div>
+
+<div id="nv">
+<a href="javascript:;" id="qmenu" onmouseover="delayShow(this, function () {showMenu({'ctrlid':'qmenu','pos':'34!','ctrlclass':'a','duration':2});showForummenu(5);})">快捷导航</a>
+<ul><li id="mn_portal" ><a href="portal.php" hidefocus="true" title="吾爱破解门户"  >门户<span>吾爱破解门户</span></a></li><li class="a" id="mn_forum" ><a href="/" hidefocus="true" title="吾爱破解论坛"  >网站<span>吾爱破解论坛</span></a></li><li id="mn_Na063" onmouseover="showMenu({'ctrlid':this.id,'ctrlclass':'hover','duration':2})"><a href="forum.php?mod=guide&view=newthread" hidefocus="true" title="吾爱破解论坛新帖导读"   style="color: yellow">新帖<span>吾爱破解论坛新帖导读</span></a></li><li id="mn_forum_11" ><a href="forum.php?mod=collection" hidefocus="true" title="吾爱破解文章专辑列表"  >专辑<span>吾爱破解文章专辑列表</span></a></li><li id="mn_home_4" onmouseover="showMenu({'ctrlid':this.id,'ctrlclass':'hover','duration':2})"><a href="home.php" hidefocus="true" title="Space"  >家园<span>Space</span></a></li><li id="mn_N12a7" ><a href="misc.php?mod=ranklist" hidefocus="true" title="吾爱破解排行榜"  >排行榜<span>吾爱破解排行榜</span></a></li><li id="mn_N05be" ><a href="thread-143136-1-1.html" hidefocus="true" title="吾爱破解论坛总版规" target="_blank"  >总版规<span>吾爱破解论坛总版规</span></a></li><li id="mn_N34c9" ><a href="forum-15-1.html" hidefocus="true" title="吾爱破解论坛欢迎大家积极举报违规帖子!" target="_blank"  >投诉举报<span>吾爱破解论坛欢迎大家积极举报违规帖子!</span></a></li><li id="mn_Na678" onmouseover="showMenu({'ctrlid':this.id,'ctrlclass':'hover','duration':2})"><a href="https://down.52pojie.cn" hidefocus="true" title="爱盘，在线破解工具包，实时提供最新逆向资源！" target="_blank"   style="font-weight: bold;color: yellow">爱盘<span>爱盘，在线破解工具包，实时提供最新逆向资源！</span></a></li><li id="mn_N0a2c" ><a href="misc.php?mod=faq" hidefocus="true" title="吾爱破解论坛常见问题解答中心"  >帮助<span>吾爱破解论坛常见问题解答中心</span></a></li></ul>
+<a id="pjf_nw" class="pjf-mh" href="javascript:;" title="关注微信" data-qr="https://attach.52pojie.cn/weixin.jpg" data-t="关注官方微信：吾爱破解论坛" data-id="pojie_52" data-il="微信号:" data-cb="复制" data-ok="已复制" data-p="获取论坛最新信息，支持一键签到！"><em class="pjf-i pjf-i-wx"></em>关注微信</a></div>
+<ul class="p_pop h_pop" id="mn_Na063_menu" style="display: none"><li><a href="home.php?mod=follow&view=follow" hidefocus="true" target="_blank"  style="color: red">关注人的新帖</a></li><li><a href="forum.php?mod=guide&view=tech" hidefocus="true" target="_blank"  style="color: blue">技术新帖合集</a></li><li><a href="forum.php?mod=guide&view=soft" hidefocus="true" target="_blank"  style="color: green">最新软件合集</a></li><li><a href="forum.php?mod=forumdisplay&fid=2&filter=author&orderby=dateline" hidefocus="true" target="_blank" >原创发布新贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=5&filter=author&orderby=dateline" hidefocus="true" target="_blank" >脱壳破解新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=65&filter=author&orderby=dateline" hidefocus="true" target="_blank" >移动安全新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=32&filter=author&orderby=dateline" hidefocus="true" target="_blank" >病毒分析新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=59&filter=author&orderby=dateline" hidefocus="true" target="_blank" >软件调试新贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=6&filter=author&orderby=dateline" hidefocus="true" target="_blank" >动画发布新帖</a></li><li><a href="forum.php?mod=forumdisplay&fid=24&filter=author&orderby=dateline" hidefocus="true" target="_blank" >编程语言新帖</a></li></ul><ul class="p_pop h_pop" id="mn_home_4_menu" style="display: none"><li><a href="home.php?mod=spacecp&ac=invite" hidefocus="true" title="通过购买邀请码邀请好友注册论坛"  style="font-weight: bold;color: red">邀请好友注册</a></li></ul><div class="p_pop h_pop" id="mn_userapp_menu" style="display: none"></div><ul class="p_pop h_pop" id="mn_Na678_menu" style="display: none"><li><a href="https://down.52pojie.cn/Tools/" hidefocus="true" target="_blank" >Tools</a></li><li><a href="https://down.52pojie.cn/Logo/" hidefocus="true" target="_blank" >吾爱破解Logo</a></li><li><a href="https://down.52pojie.cn/Logo/Wallpaper/" hidefocus="true" target="_blank" >吾爱破解桌面壁纸</a></li><li><a href="https://down.52pojie.cn/%E5%90%BE%E7%88%B1%E7%A0%B4%E8%A7%A3%E8%A7%86%E9%A2%91%E6%95%99%E7%A8%8B/" hidefocus="true" target="_blank" >吾爱破解视频教程</a></li><li><a href="https://down.52pojie.cn/%E5%90%BE%E7%88%B1%E7%A0%B4%E8%A7%A3%E8%AE%BA%E5%9D%9B%E7%B2%BE%E5%8D%8E%E9%9B%86/" hidefocus="true" target="_blank" >吾爱破解论坛精华集</a></li><li><a href="https://down.52pojie.cn/Tools/Debuggers/" hidefocus="true" target="_blank" >吾爱破解专用版Ollydbg</a></li></ul><ul class="p_pop h_pop" id="mn_Ndb2c_menu" style="display: none"><li><a href="forum.php?mod=forumdisplay&fid=15&filter=typeid&typeid=182&orderby=dateline" hidefocus="true" >处理举报贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=72&filter=author&orderby=dateline" hidefocus="true" >处理站务贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=66&filter=author&orderby=dateline" hidefocus="true" >处理福利贴</a></li><li><a href="forum.php?mod=forumdisplay&fid=10&filter=author&orderby=dateline" hidefocus="true" >处理水区贴</a></li><li><a href="forum-23-1.html" hidefocus="true" >办公区</a></li><li><a href="forum-34-1.html" hidefocus="true" >证据区</a></li></ul><div id="mu" class="cl">
+</div><div class="comiis_nav">
+   <ul class="nav_ico02">
+<li><A href="forum-2-1.html" target="_blank" title="吾爱破解坛友原创作品展示，包含Windows原创工具，也有Android、iOS和Mac OS程序相应的原创程序！"><font color="green">原创发布区</font></A></li>
+<li><A href="forum-16-1.html" target="_blank" title="精品软件推荐，软件交流天地，汇集众多精彩评论，热心会员每日更新。找你所需要的，给你我分享的！">精品软件区</A></li>
+<li><A href="forum-4-1.html" target="_blank" title="加密解密相关软件发布区，包含最新最全的软件加密解密相关工具，工欲善其事必先利其器！"><font color="green">逆向资源区</font></A></li>
+<li><A href="forum-10-1.html" target="_blank" title="据说人滴祖先生活在水里">水漫金山区</A></li>
+<li><A href="forum-50-1.html" target="_blank" title="你的计算机又受到病毒的侵扰使你不知所措了？不要着急，让我们一起帮助你解决问题！"><font color="green">病毒救援区</font></A></li>
+<li><A href="forum-66-1.html" target="_blank" title="福利资讯、经验分享">福利经验区</A></li>
+   </ul>
+   <ul class="nav_ico03">
+<li><A href="forum-5-1.html" target="_blank" title="讨论Windows软件脱壳分析、软件逆向分析、代码逆向改造、虚拟机加密分析，也包括Mac OS等其他平台程序逆向分析一切尽在此！"><font color="blue">脱壳破解区</font></A></li>
+<li><A href="forum-65-1.html" target="_blank" title="讨论Android软件脱壳分析、Android软件逆向分析、Android系统安全分析、Android软件加密分析，当然iOS等移动程序逆向分析一切尽在此！"><font color="red"><B>移动安全区</B></font></A></li>
+<li><A href="forum-32-1.html" target="_blank" title="分析研究病毒木马技术，预防病毒木马，查杀病毒木马"><font color="blue">病毒分析区</font></A></li>
+<li><A href="forum-24-1.html" target="_blank" title="学习编程探讨编程技巧，共同分享程序源代码">编程语言区</A></li>
+<li><A href="forum-6-1.html" target="_blank" title="软件脱壳、软件汉化、软件逆向相关动画教程，学习心得分享。在这里我们可以携手并进，是我们汲取知识的伟大航路！"><font color="blue">动画发布区</font></A></li>
+<li><A href="forum-41-1.html" target="_blank" title="工欲善其事 必先利其器，从这里能找到你想要的利器">安全工具区</A></li>
+   </ul>
+   <ul class="nav_ico01">
+<li><A href="forum-13-1.html" target="_blank" title="开放注册信息，版块调整公告，站点信息发布，会员违规处理等"><font color="red"><B>站点公告</B></font></A></li>
+<li><A href="thread-147931-1-1.html" target="_blank" title="【吾爱破解站点导航帖】 - [让你快速融入吾爱破解大家庭]">站点导航</A></li>
+<li><A href="thread-143136-1-1.html" target="_blank" title="吾爱破解站点总版规！"><font color="blue"><B>站点总版规</B></font></A></li>
+<li><a href="forum-25-1.html" target="_blank" title="会员、版主、勋章、友情链接申请，发帖前请认真阅读本版规则！本区可以匿名发帖、跟帖相应的申请！">申请专区</a></li>
+<li><A href="forum-39-1.html" target="_blank" title="此版块只允许发布招聘和求职相关信息！本区可以匿名发帖，欢迎正规公司前来发布招聘信息！"><font color="green"><B>招聘求职</B></font></A></li>
+<li><A href="thread-309877-1-1.html" target="_blank" title=" 版规速读，主要关于如何给自己加违规和如何消违规"><B>违规怎么办</B></A></li>
+   </ul>
+   <ul class="nav_ico04" style="width:80px;">
+<li><A href="misc.php?mod=faq" target="_blank" title="有什么问题来这里看看吧，这里有你想知道的内容！"><font color="blue"><B>站点帮助</B></font></A></li>
+<li><A href="forum-72-1.html" target="_blank" title="如果你对我们有什么意见或者建议，请在此提出">站务处理</A></li>
+   </ul>
+</div>
+<div id="scbar" class="cl">
+<form id="scbar_form" method="post" autocomplete="off" onsubmit="searchFocus($('scbar_txt'))" action="search.php?searchsubmit=yes" target="_blank">
+<input type="hidden" name="mod" id="scbar_mod" value="search" />
+<input type="hidden" name="formhash" value="016523f8" /><input type="hidden" name="srchtype" value="title" />
+<input type="hidden" name="srhfid" value="5" />
+<input type="hidden" name="srhlocality" value="forum::viewthread" />
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td class="scbar_icon_td"></td>
+<td class="scbar_txt_td"><input type="text" name="srchtxt" id="scbar_txt" autocomplete="off" x-webkit-speech speech /></td>
+<td class="scbar_type_td"><a href="javascript:;" id="scbar_type" class="xg1" onclick="showMenu(this.id)" hidefocus="true">搜索</a></td>
+<td class="scbar_btn_td"><button type="submit" name="searchsubmit" id="scbar_btn" sc="1" class="pn pnc" value="true"><strong class="xi2">搜索</strong></button></td>
+<td class="scbar_hot_td">
+<div id="scbar_hot">
+<strong class="xw1">热搜: </strong>
+
+<a href="search.php?mod=forum&amp;srchtxt=ctf&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">ctf</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=%D0%C2%CA%D6&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">新手</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=%CD%D1%BF%C7&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">脱壳</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=%BD%CC%B3%CC&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">教程</a>
+
+
+
+<a href="search.php?mod=forum&amp;srchtxt=Crackme&amp;formhash=016523f8&amp;searchsubmit=true&amp;source=hotsearch" target="_blank" class="xi2" sc="1">Crackme</a>
+
+</div>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<ul id="scbar_type_menu" class="p_pop" style="display: none;"><li><a href="javascript:;" rel="curforum" fid="5" >本版</a></li><li><a href="javascript:;" rel="forum" class="curtype">帖子</a></li><li><a href="javascript:;" rel="user">用户</a></li></ul>
+
+</div>
+</div>
+
+<style id="pje_css">.pje-tag{font-weight:600}.pje-self{color:#ea8600}.pje-lz{color:#dc2626}@media(max-width:640px){#ntcwin.popuptext{left:12px!important;right:12px!important;width:auto!important}#ntcwin.popuptext .popupcredit{width:100%;background:#3a81c4;border:1px solid #0264ca;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.22)}#ntcwin.popuptext .pc_l,#ntcwin.popuptext .pc_r{display:none}#ntcwin.popuptext .pc_c{width:auto;height:auto;line-height:1.5;background:none;padding:10px 14px}#ntcwin.popuptext .pc_inner{white-space:normal;word-break:break-word;height:auto;line-height:1.5;background:none;text-align:center}#ntcwin.popuptext .pc_inner i{margin-right:0;font-size:13px;color:#fff}}</style><link rel="stylesheet" id="pjf_css" href="source/plugin/pojie52_float/static/float.css?v=1.2.2"><link rel="stylesheet" href="https://static.52pojie.cn/highlight/ir-black.min.css" /><link rel="stylesheet" href="source/plugin/zxsq_code/css/code.css" /><link rel="stylesheet" href="https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.css"><link rel="stylesheet" href="https://static.52pojie.cn/highlight/markdown.min.css" /><div id="zxsq-markdown-code-tools" style="display:none"><span class="show">显示代码</span><span class="hide">隐藏代码</span><span class="copy">复制代码</span><span class="copysucc">代码已复制到剪贴板</span></div><style>
+	a#rewards {
+		margin-right: 2px !important;
+		padding-top: 3px;
+		padding-bottom: 3px;
+		padding-left: 10px;
+		color: #333;
+			}
+		em.showtipex, em.showtipli {
+		position: relative;
+	}
+	em.showtipli {
+		right: calc(50% - 50px);
+	}
+	</style>
+<ul id="rewards_menu" class="p_pop" style="display: none;">
+		<li><a href="forum.php?mod=forumdisplay&amp;fid=8&amp;filter=specialtype&amp;specialtype=reward&amp;rewardtype=1" title="帮助坛友解决问题，同时争取论坛积分" target="_blank">挣悬赏</a></li>
+		<li class="noreward"><a href="home.php?mod=space&amp;do=reward&amp;view=me&amp;flag=1" title="请尽快完结您的悬赏" target="_blank">未完结</a></li>
+		<li><a href="thread-2083678-1-1.html" title="可按撤销规则回帖申请撤销" target="_blank">撤销悬赏</a></li>
+	</ul>
+
+<div id="wp" class="wp">
+
+
+
+
+
+
+<style id="diy_style" type="text/css"></style>
+<div id="diynavtop" class="area"></div>
+<div id="pt" class="bm cl">
+<div class="z">
+<a href="./" class="nvhm" title="首页">吾爱破解 - 52pojie.cn</a><em>&raquo;</em><a href="/">网站</a> <em>&rsaquo;</em> <a href="forum.php?gid=1">【 软件安全 】</a> <em>&rsaquo;</em> <a href="forum.php?mod=forumdisplay&amp;fid=5&amp;page=1&filter=digest&digest=1">『脱壳破解区』</a> <em>&rsaquo;</em> <a href="thread-2143004-1-1.html">基于支配关系和DFS对有环JS状态机控制流的还原</a>
+</div>
+</div>
+
+<style id="diy_style" type="text/css"></style>
+<div class="wp">
+<div id="diy1" class="area"></div>
+</div>
+
+<div id="ct" class="wp cl">
+<div id="pgt" class="pgs mbm cl ">
+<div class="pgt"></div>
+<span class="y pgb" id="visitedforums" onmouseover="$('visitedforums').id = 'visitedforumstmp';this.id = 'visitedforums';showMenu({'ctrlid':this.id,'pos':'34'})"><a href="forum.php?mod=forumdisplay&amp;fid=5&amp;page=1&filter=digest&digest=1">返回列表</a></span>
+<a id="newspecial" onmouseover="$('newspecial').id = 'newspecialtmp';this.id = 'newspecial';showMenu({'ctrlid':this.id})" onclick="showWindow('newthread', 'forum.php?mod=post&action=newthread&fid=5')" href="javascript:;" title="发新帖"><img src="https://static.52pojie.cn/static/image/common/pn_post.png" alt="发新帖" /></a><a id="post_reply" onclick="showWindow('reply', 'forum.php?mod=post&action=reply&fid=5&tid=2143004')" href="javascript:;" title="回复"><img src="https://static.52pojie.cn/static/image/common/pn_reply.png" alt="回复" /></a>
+</div>
+
+<ul class="p_pop" id="newspecial_menu" style="display: none">
+<li><a href="forum.php?mod=post&amp;action=newthread&amp;fid=5">发表帖子</a></li><li class="poll"><a href="forum.php?mod=post&amp;action=newthread&amp;fid=5&amp;special=1">发起投票</a></li></ul>
+
+
+<div id="postlist" class="pl bm">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td class="pls ptn pbn">
+<div class="hm ptn">
+<span class="xg1">查看:</span> <span class="xi1">671</span><span class="pipe">|</span><span class="xg1">回复:</span> <span class="xi1">3</span>
+</div>
+</td>
+<td class="plc ptm pbn vwthd">
+<div class="y">
+<a href="forum.php?mod=redirect&amp;goto=nextoldset&amp;tid=2143004" title="上一主题"><img src="https://static.52pojie.cn/static/image/common/thread-prev.png" alt="上一主题" class="vm" /></a>
+<a href="forum.php?mod=redirect&amp;goto=nextnewset&amp;tid=2143004" title="下一主题"><img src="https://static.52pojie.cn/static/image/common/thread-next.png" alt="下一主题" class="vm" /></a>
+</div>
+<span class="xg1 side_btn">
+<a onclick="setcookie('close_leftinfo', 1);location.reload();" title="收起左侧" class="btn_s_close" href="javascript:;"><img src="https://static.52pojie.cn/static/image/common/control_l.png" alt="收起左侧" class="vm" /></a>
+</span>
+<h1 class="ts">
+<a href="forum.php?mod=forumdisplay&amp;fid=5&amp;filter=typeid&amp;typeid=378">[<font color="blue">Web逆向</font>]</a>
+<span id="thread_subject">基于支配关系和DFS对有环JS状态机控制流的还原</span>
+</h1>
+<span class="xg1">
+&nbsp;<img src="https://static.52pojie.cn/static/image/common/recommend_1.gif" alt="" title="评价指数 1" />
+<a href="thread-2143004-1-1.html" onclick="return copyThreadUrl(this)" >[复制链接]</a>
+</span>
+</td>
+</tr>
+</table>
+
+
+<table cellspacing="0" cellpadding="0" class="ad">
+<tr>
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table><div id="post_56351079" ><div id="threadstamp"><img src="https://static.52pojie.cn/static/image/stamp/001.gif" title="精华" /></div>
+<table id="pid56351079" class="plhin res-postfirst" summary="pid56351079" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar56351079" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=2470531" target="_blank" rel="nofollow" class="xw1">gfy1129</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+<a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=3" target="_blank"><img src="https://attach.52pojie.cn/common/ec/common_3_verify_icon.png" class="vm" alt="吾是土豪" title="吾是土豪" /></a>
+
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo56351079" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo56351079_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=2470531" target="_blank" class="xi2">gfy1129</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=2470531&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>30</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=2470531" target="_blank" class="xi2">18</a></dd>
+<dt>最后登录</dt><dd>2026-12-20</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=2470531&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo56351079')"><a href="home.php?mod=space&amp;uid=2470531" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/data/avatar/002/47/05/31_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=2470531&do=thread&type=thread&view=me&from=space" class="xi2">3</a></p>主题</th><th><p><a href="home.php?mod=space&uid=2470531&do=thread&type=reply&view=me&from=space" class="xi2">7</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=2470531&do=profile" class="xi2">945</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=13" target="_blank">凤毛麟角</a></em></p>
+
+<p class="side-star"><span id="g_up56351079" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level3.gif" alt="Rank: 5" /><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 5" /></span></p>
+<div id="g_up56351079_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">凤毛麟角, 积分 945, 距离下一级还需 1055 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="4">
+    <dt>精华</dt>
+    <dd>4</dd>
+  </span>
+  <span class="cr-ext1" amount="24 点">
+    <dt>威望</dt>
+    <dd>24 点</dd>
+  </span>
+  <span class="cr-ext6" amount="53 点">
+    <dt>热心值</dt>
+    <dd>53 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=2470531" target="_blank" class="xi2">18</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>992 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2026-3-5</dd>
+</dl>
+<p class="md_ctrl"><a href="home.php?mod=medal"><img id="md_56351079_10" src="https://static.52pojie.cn/static/image/common/cf.gif" alt="论坛一级财富奖章" title="" onmouseover="showMenu({'ctrlid':this.id, 'menuid':'md_10_menu', 'pos':'12!'})" /></a></p><ul class="xl xl2 o cl">
+<li class="addflw">
+<a href="home.php?mod=spacecp&amp;ac=follow&amp;op=add&amp;hash=016523f8&amp;fuid=2470531" id="followmod_2470531" title="收听TA" class="xi2" onclick="showWindow('followmod', this.href, 'get', 0);">收听TA</a>
+</li>
+</ul>
+<nav class="toc toc-side relative z-1 transition--300 absolute" id="markdown_toc_56351079"></nav></div>
+</td>
+<td class="plc">
+<div class="pi">
+<div id="fj" class="y">
+<label class="z">电梯直达</label>
+<input type="text" class="px p_fre z" size="2" onkeyup="$('fj_btn').href='forum.php?mod=redirect&ptid=2143004&authorid=0&postno='+this.value" onkeydown="if(event.keyCode==13) {window.location=$('fj_btn').href;return false;}" title="跳转到指定楼层" />
+<a href="javascript:;" id="fj_btn" class="z" title="跳转到指定楼层"><img src="https://static.52pojie.cn/static/image/common/fj_btn.png" alt="跳转到指定楼层" class="vm" /></a>
+</div>
+<strong>
+<a href="thread-2143004-1-1.html"   id="postnum56351079" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<font color=red><b>楼主</b></font></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon56351079" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=2470531" target="_blank" class="xi2">gfy1129</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+<a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=3" target="_blank"><img src="https://attach.52pojie.cn/common/ec/common_3_verify_icon.png" class="vm" alt="吾是土豪" title="吾是土豪" /></a>
+
+</span><em id="authorposton56351079"><span class="poston">发表于</span> 2026-12-17 09:31</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=2143004&amp;page=1&amp;authorid=2470531" rel="nofollow">只看该作者</a>
+<span class="none"><img src="https://static.52pojie.cn/static/image/common/arw_r.gif" class="vm" alt="回帖奖励" /></span>
+<span class="pipe show">|</span><a href="forum.php?mod=viewthread&amp;tid=2143004&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;ordertype=1" rel="nofollow" class="show">倒序浏览</a>
+</div>
+</div>
+</div><div class="pct"><style type="text/css">.pcb{margin-right:0}</style><div class="pcb">
+ 
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_56351079">
+<i class="pstatus"> 本帖最后由 gfy1129 于 2026-12-17 09:34 编辑 </i><br />
+<div class="parsedown-markdown"><hr />
+<h3 id="56351079_目录">目录</h3>
+<ul>
+<li>一、前言</li>
+<li>二、认识混淆样本：线性控制流与有环控制流
+<ul>
+<li>普通（线性）控制流和有环控制流的区别</li>
+<li>认识混淆样本中的状态机</li>
+</ul></li>
+<li>三、建图：把状态机抽象为图
+<ul>
+<li>图怎么建</li>
+<li>什么是邻接表</li>
+<li>怎么实现</li>
+</ul></li>
+<li>四、找环：DFS三色标记与候选回边
+<ul>
+<li>这一步的目的是什么</li>
+<li>怎么找/实现</li>
+</ul></li>
+<li>五、判环：支配集与循环合法性
+<ul>
+<li>这一步的目的是什么</li>
+<li>什么是非法环</li>
+<li>应该怎么判断环的合法性</li>
+<li>什么是支配集（支配关系）</li>
+<li>怎么求节点的支配集
+<ul>
+<li>公式化步骤</li>
+<li>具体实现-求逆邻接表</li>
+<li>具体实现-完整函数</li>
+<li>调用</li>
+</ul></li>
+</ul></li>
+<li>六、还原准备：自然循环体、出口与条件映射
+<ul>
+<li>求环体节点
+<ul>
+<li>误区1：从环头出发按照邻接表遍历到环尾</li>
+<li>误区2：反向遍历只沿一条前驱链走</li>
+<li>实现</li>
+</ul></li>
+<li>求出边（出口）</li>
+<li>取case语句和条件映射
+<ul>
+<li>这一步的目的是什么</li>
+<li>具体实现</li>
+</ul></li>
+</ul></li>
+<li>七、自然循环的代码还原
+<ul>
+<li>语句拼接器（函数）
+<ul>
+<li>这个的作用是什么</li>
+<li>怎么实现的</li>
+</ul></li>
+<li>对状态机的还原
+<ul>
+<li>整体流程：先收集，再统一替换</li>
+<li>收集：把每个状态机还原成语句数组</li>
+<li>替换：traverse(ast, restoreWhile)</li>
+</ul></li>
+<li>小结</li>
+</ul></li>
+</ul>
+<h2 id="56351079_一、前言">一、前言</h2>
+<ol>
+<li>这一篇主要分享一些理论学习，并将其应用在一个混淆样本上；下一篇考虑将其应用在大型控制流防护的实战中（阿里系的居多），再做分享。</li>
+<li>选取的demo为蔡老板星球中关于控制流的一个混淆样本，不同的是，这个篇博客采用图论算法的方式去解决这个控制流。</li>
+<li>混淆样本和ast脚本我会放在附件中。</li>
+<li>可以结合附件中的ast脚本看此文</li>
+</ol>
+<h2 id="56351079_二、认识混淆样本：线性控制流与有环控制流">二、认识混淆样本：线性控制流与有环控制流</h2>
+<h3 id="56351079_普通（线性）控制流和有环控制流的区别">普通（线性）控制流和有环控制流的区别</h3>
+<p>这里从GeeTest4截取了普通控制流的代码，如下所示，这些小的控制流在GeeTest4中有200+个，但是处理起来也是非常的公式化，不在此赘述。分析这个普通的控制流，可以发现执行顺序，为线性的 19 -&gt; 18 -&gt; 17 -&gt;16 -&gt;15 -&gt; return 。那何为有环的控制流呢？可以看我在case 16中跳转到下一个节点的两个注释跳转代码。</p>
+<pre><code class="language-plain">function V(p1767, p1768, p1769) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;var v5761 = 19;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;var test;&nbsp;&nbsp;//改为环之后的新增变量
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;for (; v5761 !== 14;) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; switch (v5761) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;case 19:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;for (var s = p1767["length"], i = 0, r = new Y(p1768); i &lt; s; ++i) p1767[i] && ++r[p1767[i] - 1];
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;v5761 = 18;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;case 18:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;var o,
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; a = new Y(p1768);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; test = test + 1; //改为环之后的新增代码
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;v5761 = 17;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;case 17:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;for (i = 1; i &lt; p1768; ++i) a[i] = a[i - 1] + r[i - 1] &lt;&lt; 1;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;v5761 = 16;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;case 16:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if (p1769) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; o = new Y(1 &lt;&lt; p1768);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; var u = 15 - p1768;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; for (i = 0; i &lt; s; ++i) if (p1767[i]) for (var c = i &lt;&lt; 4 | p1767[i], _ = p1768 - p1767[i], h = a[p1767[i] - 1]++ &lt;&lt; _, l = h | (1 &lt;&lt; _) - 1; h &lt;= l; ++h) o[p[h] &gt;&gt; u] = c;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;} else for (o = new Y(s), i = 0; i &lt; s; ++i) p1767[i] && (o[i] = p[a[p1767[i] - 1]++] &gt;&gt; 15 - p1767[i]);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 原混淆样本的 下一个节点跳转 v5761 = 15;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 改为环之后的节点跳转 test&gt;100 ? v5761 = 15 : v5761 = 18;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;case 15:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;return o;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; }
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;}</code></pre>
+<p>节点16由原来的16 -&gt; 15，改为了先判断test这个变量是否大于100，如果不是大于100，则16 -&gt; 18 -&gt; 17 -&gt; 16，再进行一次判断，显而易见，这变成了一个循环结构，如图2-1所示。</p>
+<p>如果把之前的普通（线性）控制流还原，用一个数组依次收集前驱后继的语法块，还原跳转语序，然后对整个for/while整体替换即可。</p>
+<p>如果对改造之后有环的控制流就行还原时，用一个数组收集语序的代码块就无法解决这种环的问题了，需要把这个环还原为while块，中间还有一些其他的细节性的问题，比如环是否合法，多出口...等等这些琐碎的问题.这正是本篇博客要解决的问题：如何将这类有环状态机还原为结构清晰的 while 循环。</p>
+<p><img src="https://pic1.imgdb.cn/i/035FYTSiwzTooVYq0T5Qbo.png?w=900&amp;fmt=png" alt="图2-1" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p><div align="center">[b]图2-1 对比线性结构和环状结构</strong></div></p>
+<p>解决这类问题一般有两类方法①模式匹配 ②图论算法，个人主观感觉图论算法的通用性可能会更强一点，所以我采用的是图论算法去解决这个问题。</p>
+<h3 id="56351079_认识混淆样本中的状态机">认识混淆样本中的状态机</h3>
+<p>本次选取的样本包含三个状态机，跳转结构清晰、规则，没有过多其他混淆逻辑的干扰，很适合作为有环控制流还原的 demo。样本中有一部分 VMP 代码，不予理会。</p>
+<pre><code class="language-plain">var e = n || 7;
+&nbsp;&nbsp;while (1) {
+&nbsp; &nbsp; switch (e) {
+&nbsp; &nbsp;&nbsp; &nbsp;case 0:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;H = 55;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;I = 8;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;J = 55;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;e = 14;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;break;
+&nbsp; &nbsp;&nbsp; &nbsp;case 1:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;c = 125;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;v = 55;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;p = 106;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;e = 15;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;break;
+&nbsp; &nbsp;&nbsp; &nbsp;// 后续省略
+&nbsp; &nbsp;&nbsp;&nbsp;var a = n || 3;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;while (1) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; switch (a) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;case 0:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;g = "length";
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;a = 1;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;case 1:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;c = "";
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;a = 10;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;case 2:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;a = 8;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 后续省略
+&nbsp; &nbsp;&nbsp; &nbsp;while (1) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;switch ($) {
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; case 0:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;$ = 4;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; case 1:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;var t, r, s, h, o, a, g, c, p, y, w, C, b, m, x, O, S, j, k, q, z, A, B, D, E, F, G, H, I, J, K, L, M, N, P, Q, R, T, U, V, W, X, Y, Z, _, nn, en, ln, un, dn, fn, $n, tn, rn, sn, hn, on, an, gn, cn, vn;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;$ = 7;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; case 2:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;return vn;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;break;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; case 3:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;h = e;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;o = v;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;a = h[o];
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;g = 1;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;c = a[g];
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;p = e;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;y = v;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;w = p[y];
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;C = 0;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;b = w[C];
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;m = e;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;x = v;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;O = m[x];
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;S = 3;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;j = O[S];
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;k = u;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;q = d;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;z = f;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;A = i;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;vn = c[b](j, k, q, z, A);
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;$ = 5;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;break;
+&nbsp; &nbsp; // 后续省略 </code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">状态机</th>
+<th style="text-align: center;">节点数</th>
+<th style="text-align: center;">控制流形状</th>
+<th style="text-align: center;">还原目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>switch(e)</code></td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">无环单链</td>
+<td style="text-align: center;">顺序语句</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>switch($)</code></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">无环菱形</td>
+<td style="text-align: center;"><code>if/else</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>switch(a)</code></td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">有环结构</td>
+<td style="text-align: center;"><code>while (!t)</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>表2-1 三个状态机对比</strong></p>
+<p>这三个状态机采用的形同的调度模式，用while(1)持续的进行调度，case块规则，case最后一个语句为break语句，前序语句为下一个状态跳转的赋值，x = N 比如e = 15; a = 8; 表示分支结构的三目运算符跳转赋值，x = cond ? A : B，根据不同的状态跳转到不同的后续节点，比如case 7:&nbsp;&nbsp;a = !t ? 11 : 5;</p>
+<p>可以将每个case当做一个节点，把每个状态机抽象为一个图，如图2-2所示。后续的建图也是将case抽象为图中的节点，用邻接表表示（会在第三章节介绍）。</p>
+<p><img src="https://pic1.imgdb.cn/i/035FYTT5N0BpVtwNyRJQwH.png?w=900&amp;fmt=png" alt="图2-2" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p><div align="center">[b]图2-2 三个状态机的节点跳转</strong></div></p>
+<h2 id="56351079_三、建图：把状态机抽象为图">三、建图：把状态机抽象为图</h2>
+<h3 id="56351079_图怎么建">图怎么建</h3>
+<p>这里采用邻接表的方式进行建图。</p>
+<h3 id="56351079_什么是邻接表">什么是邻接表</h3>
+<p>就是记录从该节点出发，可以到达哪些节点的一个映射表。</p>
+<pre><code class="language-plain">{
+&nbsp;&nbsp;节点1 ： [可到达节点1，可到达节点2，...],
+&nbsp;&nbsp;节点2 ： [可到达节点1，可到达节点2，...],
+&nbsp;&nbsp;...
+}</code></pre>
+<p>比如图2-2中，switch($)这个状态机，对于节点7，就可以记为 1 : [ 7 ] , 7 : [ 3 , 6 ], 3 : [5],...&nbsp; &nbsp;,最终如下示代码。</p>
+<pre><code class="language-plain">const graph = {
+&nbsp; &nbsp; 1: [7],
+&nbsp; &nbsp; 7: [3, 6], // 条件分支：s → 3，!s → 6
+&nbsp; &nbsp; 3: [5],
+&nbsp; &nbsp; 5: [4],
+&nbsp; &nbsp; 6: [0],
+&nbsp; &nbsp; 0: [4],
+&nbsp; &nbsp; 4: [2],
+&nbsp; &nbsp; 2: []&nbsp; &nbsp;&nbsp; &nbsp;// 出口节点，没有后继
+};</code></pre>
+<h3 id="56351079_怎么实现">怎么实现</h3>
+<pre><code class="language-plain">1. 利用ast遍历 switch 中的每个 case：
+&nbsp; &nbsp;1.1 将 case 的数值作为当前节点 current
+&nbsp; &nbsp;1.2 读取 case 末尾的状态转移语句
+&nbsp; &nbsp;// 这里的过滤条件视具体情况而变 无法通用
+&nbsp; &nbsp;1.3 根据转移形式记录后继节点：
+
+&nbsp; &nbsp;&nbsp; &nbsp; ① current 中以 return 结束：
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; graph[current] ← []
+
+&nbsp; &nbsp;&nbsp; &nbsp; ② 状态赋值为 state = N：
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; graph[current] ← [N]
+
+&nbsp; &nbsp;&nbsp; &nbsp; ③ 状态赋值为 state = cond ? A : B：
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; graph[current] ← [A, B]
+
+2. 不满足上述形式的 case 直接跳过
+3. 返回 graph</code></pre>
+<p>控制台输出三个图的映射，如图3-1所示。</p>
+<p><img src="https://pic1.imgdb.cn/i/035FYTSobV5Ob9hlh1w92A.png" alt="图3-1" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p><div align="center">[b]图3-1 控制台输出建图映射</strong></div></p>
+<h2 id="56351079_四、找环：dfs三色标记与候选回边">四、找环：DFS三色标记与候选回边</h2>
+<h3 id="56351079_这一步的目的是什么">这一步的目的是什么</h3>
+<p>判断/找出来当前状态机的图中是否有环。</p>
+<h3 id="56351079_怎么找/实现">怎么找/实现</h3>
+<p>基于dfs对图进行遍历，“DFS三色标记”(dfs不了解的同学自行去了解，这里不再赘述)，就是对节点进行标记，有三种状态，0-未访问过，1-正在访问（栈中元素，未出栈），2-已访问过（已出栈元素）。</p>
+<p>找到环的判断是：当前访问的节点在栈中存在（节点状态为1）就表示有回边，存在环。具体遍历实现可见动图2-3。</p>
+<p><img src="https://pic1.imgdb.cn/i/035FYTU1fEyKQ0m6JRvIRL.gif" alt="图2-3" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p><div align="center">[b]图2-3 dfs找环遍历演示（gif动图）</strong></div></p>
+<p>伪代码实现。</p>
+<pre><code class="language-javascript">DFS(v):
+&nbsp; &nbsp; victor_status[v] = 1&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 标记节点状态为1
+&nbsp; &nbsp; stack.push(v)
+
+&nbsp; &nbsp; for u in graph[v]:&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // 便利当前节点的所有后继节点
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if victor_status[u] == 0:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;DFS(u)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 未访问 → 递归
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;else if victor_status[u] == 1:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;back.push([v, u])&nbsp; &nbsp;&nbsp; &nbsp; // 回边：u 还在栈里，即存在环，存为回边
+
+&nbsp; &nbsp; victor_status[v] = 2&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 这个节点遍历完毕，出栈，状态标记为2
+&nbsp; &nbsp; stack.pop()
+
+DFS(传入状态机的入口节点)</code></pre>
+<p>具体代码实现。</p>
+<pre><code class="language-javascript">// victor_statue 0-未访问过 1-正在访问的栈中（未出栈） 2-已经访问过（已出栈）
+const dfs = function (victor,stack,back,victor_status,graph){
+&nbsp; &nbsp; victor_status.set(victor,1)
+&nbsp; &nbsp; stack.push(victor)
+
+&nbsp; &nbsp; for(let v of graph.get(victor) || []){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;let v_s = victor_status.get(v) || 0;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(v_s === 1){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 当前访问的对象节点指向在栈中的对象节点 8-&gt;7 ,意思是 从7开始的时候，走了一小圈经过了8 又指向了7
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 所以说8到7有回边&nbsp;&nbsp;初步判断7是环头
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// [victor,v] ---&gt; [环尾（当前访问节点），环头（历史访问节点）]
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;back.push([victor,v])
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;else if(v_s === 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;dfs(v,stack,back,victor_status,graph)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }
+&nbsp; &nbsp; victor_status.set(victor,2)
+&nbsp; &nbsp; stack.pop()
+}
+
+// enterPoint 当stack前图的入口节点
+// stack 栈，back 回边，传入为初始化[]
+// new Map() 节点状态映射表
+// innerMap 当前图的邻接表
+dfs(enterPoint,stack,back,new Map(),innerMap)</code></pre>
+<p>遍历这三个状态机，最终能拿到对应的回边数组，以及判是否有环。</p>
+<pre><code class="language-javascript">// 控制台输出
+e_7 为无环状态机
+a_3 存在回边 [ [ 8, 7 ] ] 即为有环状态机
+$_1 为无环状态机</code></pre>
+<h2 id="56351079_五、判环：支配集与循环合法性">五、判环：支配集与循环合法性</h2>
+<p>上一步dfs已经找出来哪些状态机有环，且找到了对应的回边数组，比如<a href="https://www.52pojie.cn/wiki/8,7">8,7</a>，即表示 [环尾（当前访问节点），环头（历史访问节点）]，为什么还要这一步？</p>
+<h3 id="56351079_这一步的目的是什么-1">这一步的目的是什么</h3>
+<p>判断上一步找出来的回边所在的环是否合法。</p>
+<h3 id="56351079_什么是非法环">什么是非法环</h3>
+<p>非法环就是不可约，即存在多入口的环。</p>
+<p>图2-4所示，在将环还原为while块时，只能有一个入口，图中的环存在0 -&gt; 1和2 -&gt; 3都可以进入循环体{1, 3, 4}中，这类多入口的环，如果在其他的混淆中，应该可以还原为goto语句，但是在js层面的混淆中，我的做法是对这个状态机原封不动保留（避免伤害语义）。</p>
+<p><img src="https://pic1.imgdb.cn/i/035FYTSmSOGgvm1eECtL0H.png" alt="图2-4" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p><div align="center">[b]图2-4 非法环（不可约）示例</strong></div></p>
+<h3 id="56351079_应该怎么判断环的合法性">应该怎么判断环的合法性</h3>
+<p>[注：可以先看4,5小结]</p>
+<p>求每个节点的支配集（支配关系），只有环头节点支配环尾节点的环，才是合法环，才能被安全的还原为while。</p>
+<p>若环头支配环尾，即，到达环尾节点的每一条路径都经过环头节点，如果存在一条绕过环头也能到达环尾的路径（多入口），则环头不支配环尾，说明这个环不是单入口。</p>
+<h3 id="56351079_什么是支配集（支配关系）">什么是支配集（支配关系）</h3>
+<p>从入口出发，到达节点n的每一条路径都经过节点d，就可以说“d支配n ”,&nbsp;&nbsp;dom(n)就是包含了所有支配n节点组成的集合。</p>
+<h3 id="56351079_怎么求节点的支配集">怎么求节点的支配集</h3>
+<p>我了解到的，有两种，①迭代数据流（朴素版）的方法 ② Lengauer-Tarjan算法（其他文章中有提及到的方法），但是我搜ai出来了一大堆，我没有再去深入了解。</p>
+<p>我们这里采用朴素版的，算法简单，时空复杂度高，但是ast脚本没有性能要求。Tarjan 的时间复杂度近线性，性能佳，但是没必要。</p>
+<p>接下来是用迭代数据流（朴素版）求节点支配集的步骤：</p>
+<h4 id="56351079_公式化步骤">公式化步骤</h4>
+<pre><code class="language-javascript">//对每个节点初始化：
+dom(入口节点) = {入口节点}；
+dom(其他节点) = {全集}；
+
+// 迭代数据流（朴素版） 支配集的公式
+dom(当前节点) = (dom(前驱节点1) ∩ dom(前驱节点2) ∩ ... dom(前驱节点n) )+ {当前节点}
+
+changed = true
+while(changed){
+ changed = false
+&nbsp;&nbsp;dom(当前节点) = (dom(前驱节点1) ∩ dom(前驱节点2) ∩ ... dom(前驱节点n) )+ {当前节点}
+if 只要有节点的支配集发生变化 :
+&nbsp; &nbsp;changed = true&nbsp;&nbsp;//重新刷一遍各个节点的支配集 直到没有节点的支配集发生变化
+}
+</code></pre>
+<h4 id="56351079_具体实现-求逆邻接表">具体实现-求逆邻接表</h4>
+<p>上述的 支配集的公式 中涉及到了“前驱节点”，而第三章求的邻接表是，每个节点的“后继节点”，所以在具体实现求节点的支配集中，需要求当前状态机的逆邻接表。</p>
+<table>
+<thead>
+<tr>
+<th>表</th>
+<th>方向</th>
+<th>回答的问题</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>邻接表</td>
+<td>节点 → 后继</td>
+<td>我能去哪</td>
+<td>DFS 遍历、找回边、生成代码时沿后继走</td>
+</tr>
+<tr>
+<td>逆邻接表</td>
+<td>节点 → 前驱</td>
+<td>谁来找我</td>
+<td>求支配集（对前驱的 dom 求交集）、自然循环反向可达、出口分析</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-javascript">// 入参为邻接表map
+// 遍历 邻接表的值，把邻接表的值当做逆邻接表的键存入新的map中，注意存为数组
+const invert = function (graph){
+&nbsp; &nbsp; const invert_map = new Map()
+&nbsp; &nbsp; for(i of graph){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;for(j of i[1]){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;if(!invert_map.has(j)){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; invert_map.set(j,[])
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;invert_map.get(j).push(i[0])
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }
+&nbsp; &nbsp; return invert_map
+}</code></pre>
+<h4 id="56351079_具体实现-完整函数">具体实现-完整函数</h4>
+<p>朴素版求节点支配集的算法并不难，可以自己先手动算几个图的支配集，明白了原理之后写代码更顺手（但是现在基本上没人再手写代码了吧）。</p>
+<pre><code class="language-javascript">// 求每个节点的支配集
+const dominators = function(enterPoint, graph, invert_graph){
+&nbsp; &nbsp; const dominators_map = new Map()
+&nbsp; &nbsp; const nodes = [...graph.keys()];&nbsp; &nbsp; // 该图的全部节点（把 Map 的所有键展开成数组）
+
+&nbsp; &nbsp; // 初始化支配集 入口节点的支配集就是自己 其他节点的支配集是全集
+&nbsp; &nbsp; for(const node of nodes)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;dominators_map.set(node,new Set(nodes))
+&nbsp; &nbsp; dominators_map.set(enterPoint,new Set([enterPoint]))
+
+&nbsp; &nbsp; let changed = true;
+&nbsp; &nbsp; while(changed){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;changed = false&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 每轮开始先假设没人变化
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;for(let node of nodes){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;if(node === enterPoint) continue&nbsp;&nbsp;// 入口固定是 {入口}，跳过
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 创建一个新的集合 方便与之前已经存的集合做对比
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;const new_dom = new Set()
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;new_dom.add(node)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 每个节点都支配自己
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 先拿到当前节点的前驱节点数组（入口没有前驱，兜底空数组）
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;let pre_node = invert_graph.get(node) || [];
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 如果存在多个前驱 需要对这多个前驱做交集
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;if(pre_node.length &gt; 0){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // 先复制第一个前驱的支配集，作为交集起点（必须复制，不能直接引用）
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; let inter = new Set(dominators_map.get(pre_node[0]))
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // 再和其余前驱逐个求交集 如果前驱节点只有一个 ，就是 dom(前驱节点) + 当前节点 ，即不进入循环去做交集
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; for(let i = 1; i &lt; pre_node.length; i++){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;inter = intersect(inter, dominators_map.get(pre_node[i]))
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; }
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // 交集并进 new_dom
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; for(const x of inter) new_dom.add(x)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;}
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 只有变小才更新，并标记本轮有变化
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;if(new_dom.size !== dominators_map.get(node).size){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; dominators_map.set(node, new_dom)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; changed = true
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}
+&nbsp; &nbsp; }
+
+&nbsp; &nbsp; return dominators_map
+}
+</code></pre>
+<h4 id="56351079_调用">调用</h4>
+<pre><code class="language-plain">// 外层的循环遍历每一个状态机
+&nbsp; &nbsp;&nbsp; &nbsp;// 入参为入enterPoint口节点 innerMap邻接表 invert_graph逆邻接表
+&nbsp; &nbsp;&nbsp; &nbsp;const dominators_map = dominators(enterPoint, innerMap, invert_graph);
+&nbsp; &nbsp;&nbsp; &nbsp;const head = back[0][1];
+&nbsp; &nbsp;&nbsp; &nbsp;const tail = back[0][0]
+&nbsp; &nbsp;&nbsp; &nbsp;if(dominators_map.get(tail).has(head)){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // console.log(key,'是一个合法环')
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // 继续写后续的业务代码
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; }
+&nbsp; &nbsp;&nbsp; &nbsp;else{
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;console.log("key,'是一个非法环'")&nbsp;&nbsp;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;}</code></pre>
+<h2 id="56351079_六、还原准备：自然循环体、出口与条件映射">六、还原准备：自然循环体、出口与条件映射</h2>
+<h3 id="56351079_求环体节点">求环体节点</h3>
+<p>前边已经求得了，邻接表和逆邻接表和环头环尾（back回边数组的元素）。但是下求环体节点的方式可能有两个误区，我提前说一下误区，然后展示正确的做法。</p>
+<h4 id="56351079_误区1：从环头出发按照邻接表遍历到环尾">误区1：从环头出发按照邻接表遍历到环尾</h4>
+<p>这样的做法是错误的。因为环头和环体节点都可能带有出边，所以不能靠正向遍历来确定环体，而应该用逆邻接表从环尾反向遍历。</p>
+<p>如图 6-1 所示，head=7、tail=8，出口边有两条：7-&gt;5（从环头引出）和 12-&gt;9（从环体节点引出）。如果从环头 7 正向遍历，就会顺着出口边把 5、6、4、9、10 这些环外节点也收进环体。</p>
+<p>正确的做法是：从环尾 8 出发，沿逆邻接表反向遍历，遇到环头 7 就停；这样只收集能回到环尾的节点，不会经过出口链上的环外节点。</p>
+<p><img src="https://pic1.imgdb.cn/i/035FYTSkDWYmbmV5461Oez.png?w=900&amp;fmt=png" alt="图6-1" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p><div align="center">[b]图6-1 误区1示例图</strong></div></p>
+<h4 id="56351079_误区2：反向遍历只沿一条前驱链走">误区2：反向遍历只沿一条前驱链走</h4>
+<p>反向遍历的只沿单链前驱走时，对于存在菱形结构的环，就会漏节点。</p>
+<p>如图6-2从环尾8反向遍历时，沿单链走 8-&gt;14-&gt;12/13-&gt;11-&gt;7就会把13/12节点漏掉。</p>
+<p>实质上，这就是一个图的搜索/遍历，求出可达集合，与遍历顺序和策略无关，所以这里用dfs/bfs都可以解决问题，这也是对应正确的做法。</p>
+<p><img src="https://pic1.imgdb.cn/i/035FYTTb3Ip4FyMd3IHjn9.png?w=800&amp;fmt=png" alt="图6-2" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p><div align="center">[b]图6-2 误区2示例图</strong></div></p>
+<hr />
+<h4 id="56351079_实现">实现</h4>
+<p>这里用两种遍历分别实现同样求环体的功能，bfs相对好理解一点，读者自行判断。</p>
+<p>在实际的应用场景，误区或者小细节类的东西只会更多，这两个误区只是针对这个混淆样本。</p>
+<pre><code class="language-javascript">// bfs版：从环尾沿逆邻接表反向遍历，求环体
+const get_loop_body = function (head, tail, invert_graph) {
+&nbsp;&nbsp;const body = new Set([head])&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 环头直接放进去
+&nbsp;&nbsp;const queue = [tail]&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // 队列：先进先出
+
+&nbsp;&nbsp;while (queue.length !== 0) {
+&nbsp; &nbsp; const cur_node = queue.shift()&nbsp;&nbsp;// 取队头
+
+&nbsp; &nbsp; if (body.has(cur_node)) continue // 已访问（含环头）→ 跳过，不展开
+
+&nbsp; &nbsp; body.add(cur_node)
+
+&nbsp; &nbsp; // 把所有前驱加入队尾
+&nbsp; &nbsp; for (const i of invert_graph.get(cur_node) || []) {
+&nbsp; &nbsp;&nbsp; &nbsp;queue.push(i)
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+&nbsp;&nbsp;return body
+}
+// dfs递归版：从环尾沿逆邻接表反向 DFS，求环体
+const get_loop_body = function (head, tail, invert_graph) {
+&nbsp;&nbsp;const body = new Set([head])&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 环头直接预置在 body 里
+
+&nbsp;&nbsp;const visit = function (node) {
+&nbsp; &nbsp; if (body.has(node)) return&nbsp; &nbsp;&nbsp; &nbsp;// 已访问（含环头）→ 停，回到上一层
+
+&nbsp; &nbsp; body.add(node)
+
+&nbsp; &nbsp; const pre_nodes = invert_graph.get(node) || []
+&nbsp; &nbsp; for (const prev of pre_nodes) {
+&nbsp; &nbsp;&nbsp; &nbsp;visit(prev)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 递归进入前驱
+&nbsp; &nbsp; }
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;visit(tail)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // 从环尾开始
+&nbsp;&nbsp;return body
+}</code></pre>
+<h3 id="56351079_求出边（出口）">求出边（出口）</h3>
+<p>遍历环体 body 中的每个节点，检查它的每一条出边：如果这条边的终点不在 body 里，那它就是从环内指向环外的出口边。</p>
+<p>出口边要记录成 [来源节点, 目标节点]。因为后面生成 while 时需要区分：来源是环头 → 变成循环条件；来源是环体中间节点 → 变成 break / return。</p>
+<pre><code class="language-javascript">const get_loop_exit = function (body,graph) {
+&nbsp;&nbsp;const exit_node = []
+&nbsp;&nbsp;const temp = []
+&nbsp;&nbsp;for(let node of body)
+&nbsp; &nbsp; for(let i of graph.get(node))
+&nbsp; &nbsp;&nbsp; &nbsp;temp.push([node,i])
+
+&nbsp;&nbsp;for(let node of temp)
+&nbsp; &nbsp; if(!body.has(node[1]))
+&nbsp; &nbsp;&nbsp; &nbsp;exit_node.push(node)
+
+&nbsp;&nbsp;return exit_node
+}</code></pre>
+<h3 id="56351079_取case语句和条件映射">取case语句和条件映射</h3>
+<h4 id="56351079_这一步的目的是什么-2">这一步的目的是什么</h4>
+<p>这一步目的是拿到两张表。</p>
+<p>①每个状态机中case的索引和对应语句块的映射表；</p>
+<pre><code class="language-plain">{
+&nbsp;&nbsp;状态机1：{
+&nbsp; &nbsp; case4 : 语句4;
+&nbsp; &nbsp; ...
+&nbsp;&nbsp;},
+&nbsp; &nbsp; 状态机2：{
+&nbsp; &nbsp; case6 : 语句6;
+&nbsp; &nbsp; ...
+&nbsp;&nbsp;}
+}</code></pre>
+<p>②每个分支结构的条件判断映射表；如下示代码中，表示状态机a_3，存在当!t为true时，7-&gt;11,否则7-&gt;5; 这里的分支条件判断是从三元运算符中解析出来的。</p>
+<pre><code class="language-json">{
+&nbsp;&nbsp;'e_7' =&gt; Map(0) {},
+&nbsp;&nbsp;'a_3' =&gt; Map(2) { '7-&gt;11' =&gt; '!t', '7-&gt;5' =&gt; '!(!t)' },
+&nbsp;&nbsp;'$_1' =&gt; Map(2) { '7-&gt;3' =&gt; 's', '7-&gt;6' =&gt; '!(s)' }
+}</code></pre>
+<pre><code>&nbsp; &nbsp; 拿到这两张表是为了后续还原语序和分支结构的判断条件。</code></pre>
+<h4 id="56351079_具体实现">具体实现</h4>
+<p>遍历 SwitchStatement&nbsp;&nbsp;，定位到case数组，遍历case内的元素，再加上一些比如break的判断和三元运算符的判断，以及一些边界的收紧，就能很快的拿到对应的两个映射表，这属于ast的具体操作，不在此赘述。</p>
+<pre><code class="language-javascript">//具体看看放在这里是否合适 不合适的话可以删掉
+const graph_case_map = new Map()
+const graph_fork_map = new Map()
+const get_map = {
+&nbsp;&nbsp;SwitchStatement(path) {
+&nbsp; &nbsp; // 拿到switch的入口值
+&nbsp; &nbsp; const switch_inner_value = path.get('discriminant').node.name;
+&nbsp; &nbsp; const binding = path.scope.getBinding(switch_inner_value);
+&nbsp; &nbsp; if (!binding) return;
+&nbsp; &nbsp; const def_switch_inner_value = binding.path;
+&nbsp; &nbsp; const init = def_switch_inner_value.get('init')
+&nbsp; &nbsp; const init_right = init.get('right');
+&nbsp; &nbsp; if (!types.isLogicalExpression(init.node)) return;
+&nbsp; &nbsp; if (!types.isNumericLiteral(init_right.node)) return;
+&nbsp; &nbsp; // console.log(switch_inner_value,'---',init_right.node.value)
+&nbsp; &nbsp; const case_map = new Map()
+&nbsp; &nbsp; const fork_map = new Map()
+&nbsp; &nbsp; const cases = path.get('cases');
+&nbsp; &nbsp; for(const i of cases){
+&nbsp; &nbsp;&nbsp; &nbsp;const consequent = i.get('consequent')
+&nbsp; &nbsp;&nbsp; &nbsp;const case_index = i.get('test').node.value
+&nbsp; &nbsp;&nbsp; &nbsp;const temp = []
+&nbsp; &nbsp;&nbsp; &nbsp;for(const con of consequent){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(types.isBreakStatement(con.node)) continue
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// console.log('-------/\n')
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// console.log(con.toString())
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(types.isExpressionStatement(con.node))
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; if(types.isAssignmentExpression(con.get('expression').node))
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;if(con.get('expression').get('left').node.name === switch_inner_value){
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if(!types.isConditionalExpression(con.get('expression').get('right').node)) continue
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 一下是针对三元运算符的 即 出现分支 取对应的分支条件
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;const ConditionalPath = con.get('expression').get('right')
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;const test = ConditionalPath.get('test')
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;const fork_index1 = ConditionalPath.get('consequent').node.value;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;const fork_index2 = ConditionalPath.get('alternate').node.value;
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;fork_map.set(case_index + '-&gt;' + fork_index1,test.toString())
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;fork_map.set(case_index + '-&gt;' + fork_index2,'!'+'('+test.toString()+')')
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;temp.push(types.cloneNode(con.node))
+&nbsp; &nbsp;&nbsp; &nbsp;}
+&nbsp; &nbsp;&nbsp; &nbsp;case_map.set(case_index,temp)
+&nbsp; &nbsp; }
+&nbsp; &nbsp; let key = switch_inner_value + '_' + init_right.node.value
+&nbsp; &nbsp; graph_case_map.set(key,case_map)
+&nbsp; &nbsp; graph_fork_map.set(key,fork_map)
+&nbsp;&nbsp;}
+}</code></pre>
+<h2 id="56351079_七、自然循环的代码还原">七、自然循环的代码还原</h2>
+<h3 id="56351079_语句拼接器（函数）">语句拼接器（函数）</h3>
+<h4 id="56351079_这个的作用是什么">这个的作用是什么</h4>
+<p>经过第六章的处理，现在有了 case_map（节点的业务语句）、cond_map（分支边的条件）、环体 body 和出口 exit，但这些还只是图上的节点。要生成代码，还差一步：把“沿图走一遍经过的节点”翻译成语句数组，这就是语句拼接器 chain_stament 的作用。它不关心图里有没有环，只做三件事：沿后继走、按顺序收集节点的业务语句、遇到二分支生成 if/else。</p>
+<p>如图7-1，无论有环还是无环的状态机都有可能存在类似线性/分支的次序语句，这个语句拼接函数是有环和无环两类共用的函数。</p>
+<p><strong>注：这两种情况是当前样本中出现过的情况，在其他的混淆中情况可能不同且更复杂，具体实现视混淆情况而变</strong></p>
+<p><img src="https://pic1.imgdb.cn/i/035FYTTSZZhcbe8LfyLf9N.png?w=900&amp;fmt=png" alt="图7-1" target="_blank" rel="noopener noreferrer nofollow" /></p>
+<p><div align="center">[b]图7-1 线性和分支图</strong></div></p>
+<h4 id="56351079_怎么实现的">怎么实现的</h4>
+<p>伪代码实现：</p>
+<pre><code class="language-json">chain_stament(enterPoint, graph, case_map, cond_map, stop):
+&nbsp; &nbsp; 输入: 起点, 邻接表, 节点→业务语句, "节点-&gt;后继"→条件, 停止节点集合
+&nbsp; &nbsp; 输出: 语句数组；失败返回 null
+
+&nbsp; &nbsp; out = []&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 拼好的语句
+&nbsp; &nbsp; used = 空集合&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; // 防止意外成环
+&nbsp; &nbsp; cur = enterPoint
+
+&nbsp; &nbsp; 重复 (最多 |graph| 次):
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if cur 不存在: break
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if cur ∈ stop: break&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 到边界，停
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if cur ∈ used: return null&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 意外成环
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;used.add(cur)
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;out += case_map[cur]&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 收集当前节点的业务语句
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;nexts = graph[cur] || []
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if nexts 为空: break&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// return / 出口
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if nexts 只有 1 个:&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 单后继，继续走
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;cur = nexts[0]
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;continue
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 二分支：nexts[0] 真分支，nexts[1] 假分支
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;a = nexts[0]
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;b = nexts[1]
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;join = find_join(a, b)&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 两条分支的第一次汇合点
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if join 为 null: return null
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;cond = cond_map[cur + "-&gt;" + a]&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 真分支的条件
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if cond 不存在: return null
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;subStop = stop ∪ {join}&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 两支都停在 join
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;thenStmts = chain_stament(a, graph, case_map, cond_map, subStop)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;elseStmts = chain_stament(b, graph, case_map, cond_map, subStop)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if thenStmts 为 null 或 elseStmts 为 null: return null
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;out += if (cond) { thenStmts } else { elseStmts }
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;cur = join&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;// 从汇合点继续
+
+&nbsp; &nbsp; return out</code></pre>
+<p>辅助函数find_join:</p>
+<pre><code class="language-json">find_join(a, b):
+&nbsp; &nbsp; seen = 空集合
+
+&nbsp; &nbsp; // 从 a 沿唯一后继往前走，记下经过的节点
+&nbsp; &nbsp; cur = a
+&nbsp; &nbsp; while cur 存在:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;seen.add(cur)
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;nexts = graph[cur] || []
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if nexts 数量 ≠ 1: break
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;cur = nexts[0]
+
+&nbsp; &nbsp; // 从 b 沿唯一后继往前走，第一次撞见 seen 中的节点就是汇合点
+&nbsp; &nbsp; cur = b
+&nbsp; &nbsp; while cur 存在:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if cur ∈ seen: return cur
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;nexts = graph[cur] || []
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if nexts 数量 ≠ 1: return null
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;cur = nexts[0]
+
+&nbsp; &nbsp; return null</code></pre>
+<h3 id="56351079_对状态机的还原">对状态机的还原</h3>
+<h4 id="56351079_整体流程：先收集，再统一替换">整体流程：先收集，再统一替换</h4>
+<p>整体流程分两步：</p>
+<p>①收集：遍历 graph_dic 里的每个状态机（key 形如 a_3，即“状态变量_入口&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;值”），算出它还原后的语句数组，存进 restore_stmts（key → 语句数组）；</p>
+<p>②替换：全部状态机都算完后，traverse(ast, restoreWhile) 重新遍历 AST，找到 while(1){switch(状态变量)}，按 key 查restore_stmts表替换。</p>
+<h4 id="56351079_收集：把每个状态机还原成语句数组">收集：把每个状态机还原成语句数组</h4>
+<p>需要对有环和无环的状态机分开处理，在ast主脚本中会写一个判断逻辑，便于分别处理以下两种类型的状态机。</p>
+<p>对于无环的状态机，直接用chain_stament语句拼接函数还原语序，然后放入映射中即可。</p>
+<p>对于有环的状态机，切分为，环前+环体+环后，三段，这三段分别用chain_stament语句拼接函数还原语序，然后用 types.whileStatement&nbsp;&nbsp;构造出while循环即可。</p>
+<pre><code class="language-javascript">遍历每个图（状态机）:
+&nbsp; &nbsp; // 取当前状态机的case语句映射和条件映射表
+&nbsp; &nbsp; const case_map = graph_case_map.get(key)
+&nbsp; &nbsp; const cond_map = graph_fork_map.get(key)
+
+&nbsp;&nbsp;// 存在回边数组就是有环
+&nbsp;&nbsp;if (back.length !== 0){
+
+&nbsp; &nbsp; //根据第五章节的内容还会进行一个环的合法性的判断
+&nbsp; &nbsp; if 合法环:
+&nbsp; &nbsp; // 第六章：先求环体、出口
+&nbsp; &nbsp; body = get_loop_body(head, tail, invert_graph)
+&nbsp; &nbsp; exit = get_loop_exit(body, innerMap)
+
+&nbsp; &nbsp; // 只还原“单回边 + 单出口 + 出口在环头”的简单 while
+&nbsp; &nbsp; if back 只有 1 条 且 exit 只有 1 条 且 exit[0] 的起点 == head:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 环头在环内的后继；以及进入环体的条件
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;inner_next = head 的后继中第一个属于 body 的节点
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;cond = cond_map.get(head + "-&gt;" + inner_next)
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 用 7.1 的拼接器切三段：环前 / 环体 / 环后
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;before = chain_stament(enterPoint, innerMap, case_map, cond_map, stop = {head})
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;inner&nbsp;&nbsp;= chain_stament(inner_next, innerMap, case_map, cond_map, stop = {head})
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;after&nbsp;&nbsp;= chain_stament(exit[0] 的终点, innerMap, case_map, cond_map, stop = 空集)
+
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 三段都拼成功、条件也拿到，才组装 while
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;if cond 存在 且 before、inner、after 都不为 null:
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;restore_stmts[当前状态机的标识] = before + while(cond){inner} + after
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;// 否则：拼接失败或条件缺失，不写入，保留原 switch
+&nbsp; &nbsp; // 否则：环的形状不支持，不写入，保留原 switch
+&nbsp;&nbsp;}
+&nbsp;&nbsp;else{
+&nbsp; &nbsp; // 这里处理无环状态机
+
+&nbsp; &nbsp; // 这里用7.1实现的语句拼接函数组成正确的语序并返回
+&nbsp; &nbsp; const stmts = chain_stament(enterPoint, innerMap, case_map, cond_map, new Set())
+&nbsp; &nbsp; // 将还原语序之后的数组存入映射中，在所有状态机存完之后，统一还原
+&nbsp; &nbsp; restore_stmts.set(当前状态机的标识,stmts)
+&nbsp;&nbsp;}</code></pre>
+<h4 id="56351079_替换：`traverse(ast,-restorewhile)`">替换：<code>traverse(ast, restoreWhile)</code></h4>
+<pre><code class="language-javascript">restoreWhile ={
+遍历 AST 中每个 while 语句:
+&nbsp; &nbsp; if 循环条件不是 1: 跳过
+&nbsp; &nbsp; if 循环体不是"只有一条 switch 语句": 跳过
+
+&nbsp; &nbsp; state = switch 的状态变量名
+&nbsp; &nbsp; entry = 该状态变量声明里的初始值&nbsp; &nbsp;&nbsp; &nbsp;// 如 var a = n || 3 → 3
+&nbsp; &nbsp; key = state + "_" + entry
+
+&nbsp; &nbsp; if key 不在 restore_stmts 中: 跳过
+&nbsp; &nbsp; 用 restore_stmts[key] 替换整个 while(1){switch}
+}
+
+traverse(ast, restoreWhile)</code></pre>
+<h3 id="56351079_小结">小结</h3>
+<p>正常解完混淆之后，应该替换文件，触发请求，分析是否能拿到期待的响应，从而判断这个解混淆的过程是否伤害到了语义。但是这个混淆样本没有对应的题目，采用了新开一个ai对话，让ai分析是否伤害语义。</p>
+<p><img src="https://pic1.imgdb.cn/i/035FYTTbRHL2soN9t3vrPi.png?w=900&amp;fmt=png" alt="AI 语义检查" target="_blank" rel="noopener noreferrer nofollow" /></p></div>
+<div class="parsedown-markdown-end_FLAG_ZXSQ" style="display:none"></div></u></u></strong></td></tr></table>
+
+<div class="pattl">
+
+<ignore_js_op>
+<dl class="tattl">
+<dt>
+<img src="https://static.52pojie.cn/static/image/filetype/zip.gif" border="0" class="vm" alt="" />
+</dt>
+<dd>
+<p class="attnm">
+
+<a href="forum.php?mod=misc&amp;action=attachpay&amp;aid=2903946&amp;tid=2143004" onclick="showWindow('attachpay', this.href)">blog5.7z</a>
+
+<div class="tip tip_4" id="aid2903946_menu" style="display: none" disautofocus="true">
+<div class="tip_c">
+<p class="y">2026-12-17 09:34 上传</p>
+<p>点击文件名下载附件</p>
+下载积分: 吾爱币 -1 CB<br />
+</div>
+<div class="tip_horn"></div>
+</div>
+</p>
+<p>86.3 KB, 下载次数: 4, 下载积分: 吾爱币 -1 CB</p>
+<p>
+
+售价: <strong>1 CB吾爱币</strong> &nbsp;[<a href="forum.php?mod=misc&amp;action=viewattachpayments&amp;aid=2903946" onclick="showWindow('attachpay', this.href)" target="_blank">记录</a>]
+
+&nbsp;[<a href="forum.php?mod=misc&amp;action=attachpay&amp;aid=2903946&amp;tid=2143004" onclick="showWindow('attachpay', this.href)">购买</a>]
+
+</p>
+
+
+</dd>
+</dl>
+</ignore_js_op>
+</div>
+
+</div>
+<div id="comment_56351079" class="cm">
+</div>
+
+<h3 class="psth xs1"><span class="icon_ring vm"></span>免费评分</h3>
+<dl id="ratelog_56351079" class="rate">
+<dd style="margin:0">
+<div id="post_rate_56351079"></div>
+<table class="ratl">
+<tr>
+<th class="xw1" width="120"><a href="forum.php?mod=misc&amp;action=viewratings&amp;tid=2143004&amp;pid=56351079" onclick="showWindow('viewratings', this.href)" title="查看全部评分"> 参与人数 <span class="xi1">9</span></a></th><th class="xw1" width="80">吾爱币 <i><span class="xi1">+10</span></i></th>
+<th class="xw1" width="80">热心值 <i><span class="xi1">+9</span></i></th>
+<th>
+<a href="javascript:;" onclick="toggleRatelogCollapse('ratelog_56351079', this);" class="y xi2 op">收起</a>
+<i class="txt_h">理由</i>
+</th>
+</tr>
+<tbody class="ratl_l"><tr id="rate_56351079_2094691">
+<td>
+<a href="home.php?mod=space&amp;uid=2094691" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/002/09/46/91_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=2094691" target="_blank">windofsummer</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">热心回复！</td>
+</tr>
+<tr id="rate_56351079_2545641">
+<td>
+<a href="home.php?mod=space&amp;uid=2545641" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/002/54/56/41_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=2545641" target="_blank">WW7721</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">热心回复！</td>
+</tr>
+<tr id="rate_56351079_2524942">
+<td>
+<a href="home.php?mod=space&amp;uid=2524942" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/002/52/49/42_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=2524942" target="_blank">iiiiiii1</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">牛逼</td>
+</tr>
+<tr id="rate_56351079_2277830">
+<td>
+<a href="home.php?mod=space&amp;uid=2277830" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/002/27/78/30_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=2277830" target="_blank">laotzudao0</a>
+</td><td class="xi1"> + 2</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">我很赞同！</td>
+</tr>
+<tr id="rate_56351079_2529318">
+<td>
+<a href="home.php?mod=space&amp;uid=2529318" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/002/52/93/18_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=2529318" target="_blank">twinkle5025</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">用心讨论，共获提升！</td>
+</tr>
+<tr id="rate_56351079_2202746">
+<td>
+<a href="home.php?mod=space&amp;uid=2202746" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/002/20/27/46_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=2202746" target="_blank">laozhang4201</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">热心回复！</td>
+</tr>
+<tr id="rate_56351079_1925642">
+<td>
+<a href="home.php?mod=space&amp;uid=1925642" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/001/92/56/42_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=1925642" target="_blank">allspark</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">用心讨论，共获提升！</td>
+</tr>
+<tr id="rate_56351079_685131">
+<td>
+<a href="home.php?mod=space&amp;uid=685131" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/000/68/51/31_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=685131" target="_blank">zycode</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+<tr id="rate_56351079_2481911">
+<td>
+<a href="home.php?mod=space&amp;uid=2481911" target="_blank"><img src="https://avatar.52pojie.cn/data/avatar/002/48/19/11_avatar_small.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_small.gif'" /></a> <a href="home.php?mod=space&amp;uid=2481911" target="_blank">FZZZP</a>
+</td><td class="xi1"> + 1</td>
+<td class="xi1"> + 1</td>
+<td class="xg1">谢谢@Thanks！</td>
+</tr>
+</tbody>
+</table>
+<p class="ratc">
+<a href="forum.php?mod=misc&amp;action=viewratings&amp;tid=2143004&amp;pid=56351079" onclick="showWindow('viewratings', this.href)" title="查看全部评分" class="xi2">查看全部评分</a>
+</p>
+</dd>
+</dl>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div id="p_btn" class="mtw mbm hm cl">
+<a href="home.php?mod=spacecp&amp;ac=favorite&amp;type=thread&amp;id=2143004&amp;formhash=016523f8" rel="nofollow" id="k_favorite" onclick="showWindow(this.id, this.href, 'get', 0);" onmouseover="this.title = $('favoritenumber').innerHTML + ' 人收藏'" title="收藏本帖"><i><img src="https://static.52pojie.cn/static/image/common/fav.gif" alt="收藏" />收藏<span id="favoritenumber">9</span></i></a>
+<a href="javascript:;" id="ak_rate" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=2143004&pid=56351079', 'get', -1);return false;" title="评分表立场"><i><img src="https://static.52pojie.cn/static/image/common/agree.gif" alt="免费评分" />免费评分</i></a>
+<a href="forum.php?mod=collection&amp;action=edit&amp;op=addthread&amp;tid=2143004" rel="nofollow" id="k_collect" onclick="showWindow(this.id, this.href);return false;" onmouseover="this.title = $('collectionnumber').innerHTML + ' 人淘帖'" title="淘好帖进专辑"><i><img src="https://static.52pojie.cn/static/image/common/collection.png" alt="分享" />淘帖<span id="collectionnumber" style="display:none">0</span></i></a>
+<a id="recommend_add" href="forum.php?mod=misc&amp;action=recommend&amp;do=add&amp;tid=2143004&amp;hash=016523f8" rel="nofollow" onclick="ajaxmenu(this, 3000, 1, 0, '43', 'recommendupdate(1)');return false;" onmouseover="this.title = $('recommendv_add').innerHTML + ' 人有用'" title="顶一下"><i><img src="https://static.52pojie.cn/static/image/common/rec_add.gif" alt="有用" />有用<span id="recommendv_add">1</span></i></a>
+<a id="pjf_sh" class="pjf-mh" href="javascript:;" title="微信分享" data-u="https://www.52pojie.cn/thread-2143004-1-1.html" data-t="基于支配关系和DFS对有环JS状态机控制流的还原" data-s="(出处: 吾爱破解 - 52pojie.cn)" data-mt="微信扫码分享帖子" data-g="打开微信「扫一扫」，点击右上角即可发送给好友或分享到朋友圈" data-cb="复制帖子链接" data-ok="已复制" data-ld="二维码生成中..." data-er="二维码加载失败，请点击下方复制链接" data-js="source/plugin/pojie52_float/static/qr.js?v=1.2.2"><i><em class="pjf-i pjf-i-wx"></em>微信分享</i></a></div>
+<div class="vw50_kfc_pb"><span style="color:#008000;"><p>发帖前要善用<strong>【<a href="//www.52pojie.cn/search.php"target="_blank">论坛搜索</a>】</strong>功能，那里可能会有你要找的答案或者已经有人发布过相同内容了，请勿重复发帖。</p></span></div></td>
+</tr>
+<tr id="_postposition56351079"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="cmmnt" href="forum.php?mod=misc&amp;action=comment&amp;tid=2143004&amp;pid=56351079&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=1" onclick="showWindow('comment', this.href, 'get', 0)">点评</a><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=5&amp;tid=2143004&amp;reppost=56351079&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=1" rel="nofollow" onclick="showWindow('reply', this.href)">回复</a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('miscreport56351079', 'misc.php?mod=report&rtype=post&rid=56351079&tid=2143004&fid=5', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_56352635" ><table id="pid56352635" class="plhin" summary="pid56352635" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar56352635" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=2470531" target="_blank" rel="nofollow" class="xw1">gfy1129</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+<a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=3" target="_blank"><img src="https://attach.52pojie.cn/common/ec/common_3_verify_icon.png" class="vm" alt="吾是土豪" title="吾是土豪" /></a>
+
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo56352635" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo56352635_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=2470531" target="_blank" class="xi2">gfy1129</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=2470531&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>30</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=2470531" target="_blank" class="xi2">18</a></dd>
+<dt>最后登录</dt><dd>2026-12-20</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=2470531&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo56352635')"><a href="home.php?mod=space&amp;uid=2470531" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/data/avatar/002/47/05/31_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=2470531&do=thread&type=thread&view=me&from=space" class="xi2">3</a></p>主题</th><th><p><a href="home.php?mod=space&uid=2470531&do=thread&type=reply&view=me&from=space" class="xi2">7</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=2470531&do=profile" class="xi2">945</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=13" target="_blank">凤毛麟角</a></em></p>
+
+<p class="side-star"><span id="g_up56352635" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level3.gif" alt="Rank: 5" /><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 5" /></span></p>
+<div id="g_up56352635_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">凤毛麟角, 积分 945, 距离下一级还需 1055 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="4">
+    <dt>精华</dt>
+    <dd>4</dd>
+  </span>
+  <span class="cr-ext1" amount="24 点">
+    <dt>威望</dt>
+    <dd>24 点</dd>
+  </span>
+  <span class="cr-ext6" amount="53 点">
+    <dt>热心值</dt>
+    <dd>53 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=2470531" target="_blank" class="xi2">18</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>992 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2026-3-5</dd>
+</dl>
+<p class="md_ctrl"><a href="home.php?mod=medal"><img id="md_56352635_10" src="https://static.52pojie.cn/static/image/common/cf.gif" alt="论坛一级财富奖章" title="" onmouseover="showMenu({'ctrlid':this.id, 'menuid':'md_10_menu', 'pos':'12!'})" /></a></p><ul class="xl xl2 o cl">
+<li class="addflw">
+<a href="home.php?mod=spacecp&amp;ac=follow&amp;op=add&amp;hash=016523f8&amp;fuid=2470531" id="followmod_2470531" title="收听TA" class="xi2" onclick="showWindow('followmod', this.href, 'get', 0);">收听TA</a>
+</li>
+</ul>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=2143004&pid=56352635"   id="postnum56352635" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<font color=red><b>沙发</b></font></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon56352635" src="https://static.52pojie.cn/static/image/common/ico_lz.png" />
+<span class="firstauthor">&nbsp;楼主</span><span class="pipe">|</span>
+<span class="res-author"><a href="home.php?mod=space&amp;uid=2470531" target="_blank" class="xi2">gfy1129</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+<a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=3" target="_blank"><img src="https://attach.52pojie.cn/common/ec/common_3_verify_icon.png" class="vm" alt="吾是土豪" title="吾是土豪" /></a>
+
+</span><em id="authorposton56352635"><span class="poston">发表于</span> 2026-12-17 13:33</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=2143004&amp;page=1&amp;authorid=2470531" rel="nofollow">只看该作者</a>
+<span class="pipe">|</span><span class="pje-tag pje-lz">楼主</span></div>
+</div>
+</div><div class="pct"><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_56352635">
+为什么审核了这么久</td></tr></table>
+
+
+</div>
+<div id="comment_56352635" class="cm">
+</div>
+
+<div id="post_rate_div_56352635"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="vw50_kfc_pb"><a href="https://www.52pojie.cn/thread-143136-1-1.html" target="_blank"><font color=red> 【吾爱破解论坛总版规】 - [让你充分了解吾爱破解论坛行为规则]</font></a></div></td>
+</tr>
+<tr id="_postposition56352635"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="cmmnt" href="forum.php?mod=misc&amp;action=comment&amp;tid=2143004&amp;pid=56352635&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=1" onclick="showWindow('comment', this.href, 'get', 0)">点评</a><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=5&amp;tid=2143004&amp;repquote=56352635&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=1" rel="nofollow" onclick="showWindow('reply', this.href)">回复</a>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=2143004&amp;pid=56352635&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_56352635').innerHTML ? $('review_support_56352635').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_56352635"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=2143004&pid=56352635', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport56352635', 'misc.php?mod=report&rtype=post&rid=56352635&tid=2143004&fid=5', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_56354141" ><table id="pid56354141" class="plhin" summary="pid56354141" cellspacing="0" cellpadding="0">
+<tr>
+ <td class="pls" rowspan="2">
+<div id="favatar56354141" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=2470531" target="_blank" rel="nofollow" class="xw1">gfy1129</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+<a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=3" target="_blank"><img src="https://attach.52pojie.cn/common/ec/common_3_verify_icon.png" class="vm" alt="吾是土豪" title="吾是土豪" /></a>
+
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo56354141" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo56354141_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=2470531" target="_blank" class="xi2">gfy1129</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=2470531&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>30</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=2470531" target="_blank" class="xi2">18</a></dd>
+<dt>最后登录</dt><dd>2026-12-20</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=2470531&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo56354141')"><a href="home.php?mod=space&amp;uid=2470531" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/data/avatar/002/47/05/31_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=2470531&do=thread&type=thread&view=me&from=space" class="xi2">3</a></p>主题</th><th><p><a href="home.php?mod=space&uid=2470531&do=thread&type=reply&view=me&from=space" class="xi2">7</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=2470531&do=profile" class="xi2">945</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=13" target="_blank">凤毛麟角</a></em></p>
+
+<p class="side-star"><span id="g_up56354141" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level3.gif" alt="Rank: 5" /><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 5" /></span></p>
+<div id="g_up56354141_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">凤毛麟角, 积分 945, 距离下一级还需 1055 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="4">
+    <dt>精华</dt>
+    <dd>4</dd>
+  </span>
+  <span class="cr-ext1" amount="24 点">
+    <dt>威望</dt>
+    <dd>24 点</dd>
+  </span>
+  <span class="cr-ext6" amount="53 点">
+    <dt>热心值</dt>
+    <dd>53 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=2470531" target="_blank" class="xi2">18</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>992 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2026-3-5</dd>
+</dl>
+<p class="md_ctrl"><a href="home.php?mod=medal"><img id="md_56354141_10" src="https://static.52pojie.cn/static/image/common/cf.gif" alt="论坛一级财富奖章" title="" onmouseover="showMenu({'ctrlid':this.id, 'menuid':'md_10_menu', 'pos':'12!'})" /></a></p><ul class="xl xl2 o cl">
+<li class="addflw">
+<a href="home.php?mod=spacecp&amp;ac=follow&amp;op=add&amp;hash=016523f8&amp;fuid=2470531" id="followmod_2470531" title="收听TA" class="xi2" onclick="showWindow('followmod', this.href, 'get', 0);">收听TA</a>
+</li>
+</ul>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=2143004&pid=56354141"   id="postnum56354141" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>3</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon56354141" src="https://static.52pojie.cn/static/image/common/ico_lz.png" />
+<span class="firstauthor">&nbsp;楼主</span><span class="pipe">|</span>
+<span class="res-author"><a href="home.php?mod=space&amp;uid=2470531" target="_blank" class="xi2">gfy1129</a><a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=2" target="_blank"><img src="https://attach.52pojie.cn/common/c8/common_2_verify_icon.gif" class="vm" alt="论坛大牛" title="论坛大牛" /></a>
+<a href="home.php?mod=spacecp&amp;ac=profile&amp;op=verify&amp;vid=3" target="_blank"><img src="https://attach.52pojie.cn/common/ec/common_3_verify_icon.png" class="vm" alt="吾是土豪" title="吾是土豪" /></a>
+
+</span><em id="authorposton56354141"><span class="poston">发表于</span> 2026-12-17 17:20</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=2143004&amp;page=1&amp;authorid=2470531" rel="nofollow">只看该作者</a>
+<span class="pipe">|</span><span class="pje-tag pje-lz">楼主</span></div>
+</div>
+</div><div class="pct"><div class="vw50_kfc_pt"><a href="https://www.52pojie.cn/thread-602644-1-1.html" target="_blank"><font color=red>吾爱破解论坛没有任何官方QQ群，禁止留联系方式，禁止任何商业交易。</font></a></div><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_56354141">
+在实际情况中，抽象成图这一步和各种复杂的情况会有很多难度会比较大，这个混淆样本恰好比较规范比较好建图，情况也比较可控。</td></tr></table>
+
+
+</div>
+<div id="comment_56354141" class="cm">
+</div>
+
+<div id="post_rate_div_56354141"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="vw50_kfc_pb"><a href="https://www.52pojie.cn/misc.php?mod=faq&action=faq&id=4&messageid=47" target="_blank"><font color=red>如何升级？如何获得积分？积分对应解释说明！</font></a></div></td>
+</tr>
+<tr id="_postposition56354141"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="cmmnt" href="forum.php?mod=misc&amp;action=comment&amp;tid=2143004&amp;pid=56354141&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=1" onclick="showWindow('comment', this.href, 'get', 0)">点评</a><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=5&amp;tid=2143004&amp;repquote=56354141&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=1" rel="nofollow" onclick="showWindow('reply', this.href)">回复</a>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=2143004&amp;pid=56354141&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_56354141').innerHTML ? $('review_support_56354141').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_56354141"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=2143004&pid=56354141', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport56354141', 'misc.php?mod=report&rtype=post&rid=56354141&tid=2143004&fid=5', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="post_56364999" ><table id="pid56364999" class="plhin" summary="pid56364999" cellspacing="0" cellpadding="0">
+<tr>
+ <a name="lastpost"></a><td class="pls" rowspan="2">
+<div id="favatar56364999" class="pls cl favatar">
+<div class="pi">
+<div class="authi"><a href="home.php?mod=space&amp;uid=2547784" target="_blank" rel="nofollow" class="xw1">MarSeventh</a>
+</div>
+</div>
+<div class="p_pop blk bui card_gender_0" id="userinfo56364999" style="display: none; margin-top: -11px;">
+<div class="m z">
+<div id="userinfo56364999_ma"></div>
+</div>
+<div class="i y">
+<div>
+<strong><a href="home.php?mod=space&amp;uid=2547784" target="_blank" class="xi2">MarSeventh</a></strong>
+<em>当前离线</em>
+</div><dt>好友</dt><dd><a href="home.php?mod=space&uid=2547784&do=friend&view=me&from=space" target="_blank" class="xi2">0</a></dd>
+<dt>阅读权限</dt><dd>10</dd>
+<span style="color:Blue;"><dt>听众</dt><dd><a href="home.php?mod=follow&do=follower&uid=2547784" target="_blank" class="xi2">0</a></dd>
+<dt>最后登录</dt><dd>2026-12-20</dd>
+<div class="imicn">
+<a href="home.php?mod=space&amp;uid=2547784&amp;do=profile" target="_blank" title="查看详细资料"><img src="https://static.52pojie.cn/static/image/common/userinfo.gif" alt="查看详细资料" /></a>
+</div>
+<div id="avatarfeed"><span id="threadsortswait"></span></div>
+</div>
+</div>
+<div>
+<div class="avatar" onmouseover="showauthor(this, 'userinfo56364999')"><a href="home.php?mod=space&amp;uid=2547784" class="avtm" target="_blank" rel="nofollow"><img src="https://avatar.52pojie.cn/images/noavatar_middle.gif" /></a></div>
+</div>
+<div class="tns xg2"><table cellspacing="0" cellpadding="0"><th><p><a href="home.php?mod=space&uid=2547784&do=thread&type=thread&view=me&from=space" class="xi2">0</a></p>主题</th><th><p><a href="home.php?mod=space&uid=2547784&do=thread&type=reply&view=me&from=space" class="xi2">62</a></p>回帖</th><td><p><a href="home.php?mod=space&uid=2547784&do=profile" class="xi2">6</a></p>积分</td></table></div>
+<p class="side-group"><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=10" target="_blank">锋芒初露</a></em></p>
+
+<p class="side-star"><span id="g_up56364999" onmouseover="showMenu({'ctrlid':this.id, 'pos':'12!'});"><img src="https://static.52pojie.cn/static/image/common/star_level1.gif" alt="Rank: 1" /></span></p>
+<div id="g_up56364999_menu" class="tip tip_4" style="display: none;"><div class="tip_horn"></div><div class="tip_c">锋芒初露, 积分 6, 距离下一级还需 194 积分</div></div>
+
+
+
+<dl class="pil cl credit-list">
+  <span class="cr-digest" amount="0">
+    <dt>精华</dt>
+    <dd>0</dd>
+  </span>
+  <span class="cr-ext1" amount="0 点">
+    <dt>威望</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext6" amount="0 点">
+    <dt>热心值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext4" amount="0 点">
+    <dt>悬赏值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-follower">
+    <dt>听众</dt>
+    <dd><a href="home.php?mod=follow&do=follower&uid=2547784" target="_blank" class="xi2">0</a></dd>
+  </span>
+  <span class="cr-ext3" amount="0 点">
+    <dt>贡献值</dt>
+    <dd>0 点</dd>
+  </span>
+  <span class="cr-ext2">
+    <dt>吾爱币</dt>
+    <dd>62 CB</dd>
+  </span>
+  <span class="cr-ext8" amount="0 次">
+    <dt>违规</dt>
+    <dd>0 次</dd>
+  </span>
+  <dt>注册时间</dt>
+  <dd>2026-11-11</dd>
+</dl>
+</div>
+</td>
+<td class="plc">
+<div class="pi">
+<strong>
+<a href="forum.php?mod=redirect&goto=findpost&ptid=2143004&pid=56364999"   id="postnum56364999" onclick="setCopy(this.href, '帖子地址复制成功');return false;">
+<em>4</em><sup>#</sup></a>
+</strong>
+<div class="pti">
+<div class="pdbt">
+</div>
+<div class="authi">
+<img class="authicn vm" id="authicon56364999" src="https://static.52pojie.cn/static/image/common/online_member.gif" />
+<span class="res-author"><a href="home.php?mod=space&amp;uid=2547784" target="_blank" class="xi2">MarSeventh</a>
+</span><em id="authorposton56364999"><span class="poston">发表于</span> 2026-12-20 10:16</em>
+<span class="pipe">|</span>
+<a href="forum.php?mod=viewthread&amp;tid=2143004&amp;page=1&amp;authorid=2547784" rel="nofollow">只看该作者</a>
+</div>
+</div>
+</div><div class="pct"><div class="vw50_kfc_pt"><a href="https://www.52pojie.cn/misc.php?mod=faq" target="_blank"><font color=blue>《站点帮助文档》有什么问题来这里看看吧，这里有你想知道的内容！</font></a></div><div class="pcb">
+<div class="t_fsz">
+<table cellspacing="0" cellpadding="0"><tr><td class="t_f" id="postmessage_56364999">
+感谢大佬分享，先mark一下</td></tr></table>
+
+
+</div>
+<div id="comment_56364999" class="cm">
+</div>
+
+<div id="post_rate_div_56364999"></div>
+</div>
+</div>
+
+</td></tr>
+<tr><td class="plc plm">
+<div class="vw50_kfc_pb"><a href="thread-61079-1-1.html" target="_blank"><font color=red>呼吁大家发布原创作品添加吾爱破解论坛标识！</font></a></div></td>
+</tr>
+<tr id="_postposition56364999"></tr>
+<tr>
+<td class="pls"></td>
+<td class="plc" style="overflow:visible;">
+<div class="po hin">
+<div class="pob cl">
+<em>
+<a class="cmmnt" href="forum.php?mod=misc&amp;action=comment&amp;tid=2143004&amp;pid=56364999&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=1" onclick="showWindow('comment', this.href, 'get', 0)">点评</a><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=5&amp;tid=2143004&amp;repquote=56364999&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=1" rel="nofollow" onclick="showWindow('reply', this.href)">回复</a>
+<a class="replyadd" href="forum.php?mod=misc&amp;action=postreview&amp;do=support&amp;tid=2143004&amp;pid=56364999&amp;hash=016523f8" onclick="ajaxmenu(this, 3000, 1, 0, '43', '');return false;" onmouseover="this.title = ($('review_support_56364999').innerHTML ? $('review_support_56364999').innerHTML : 0) + ' 人 支持'">支持 <span id="review_support_56364999"></span></a>
+</em>
+
+<p>
+<a href="javascript:;" onclick="showWindow('rate', 'forum.php?mod=misc&action=rate&tid=2143004&pid=56364999', 'get', -1);return false;">免费评分</a>
+<a href="javascript:;" onclick="showWindow('miscreport56364999', 'misc.php?mod=report&rtype=post&rid=56364999&tid=2143004&fid=5', 'get', -1);return false;">举报</a>
+</p>
+
+</div>
+</div>
+</td>
+</tr>
+<tr class="ad">
+<td class="pls">
+</td>
+<td class="plc">
+</td>
+</tr>
+</table>
+</div><div id="postlistreply" class="pl"><div id="post_new" class="viewthread_table" style="display: none"></div></div>
+</div>
+
+
+<form method="post" autocomplete="off" name="modactions" id="modactions">
+<input type="hidden" name="formhash" value="016523f8" />
+<input type="hidden" name="optgroup" />
+<input type="hidden" name="operation" />
+<input type="hidden" name="listextra" value="page%3D1%26filter%3Ddigest%26digest%3D1" />
+<input type="hidden" name="page" value="1" />
+</form>
+
+
+
+<div class="pgs mtm mbm cl">
+<span class="pgb y" id="visitedforumstmp" onmouseover="$('visitedforums').id = 'visitedforumstmp';this.id = 'visitedforums';showMenu({'ctrlid':this.id,'pos':'21'})"><a href="forum.php?mod=forumdisplay&amp;fid=5&amp;page=1&filter=digest&digest=1">返回列表</a></span>
+<a id="newspecialtmp" onmouseover="$('newspecial').id = 'newspecialtmp';this.id = 'newspecial';showMenu({'ctrlid':this.id})" onclick="showWindow('newthread', 'forum.php?mod=post&action=newthread&fid=5')" href="javascript:;" title="发新帖"><img src="https://static.52pojie.cn/static/image/common/pn_post.png" alt="发新帖" /></a>
+<a id="post_replytmp" onclick="showWindow('reply', 'forum.php?mod=post&action=reply&fid=5&tid=2143004')" href="javascript:;" title="回复"><img src="https://static.52pojie.cn/static/image/common/pn_reply.png" alt="回复" /></a>
+</div>
+
+<div id="diyfastposttop" class="area"></div>
+
+
+<div id="f_pst" class="pl bm bmw">
+<form method="post" autocomplete="off" id="fastpostform" action="forum.php?mod=post&amp;action=reply&amp;fid=5&amp;tid=2143004&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;replysubmit=yes&amp;infloat=yes&amp;handlekey=fastpost" onSubmit="return fastpostvalidate(this)">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td class="pls">
+<div class="avatar avtm"><img src="https://avatar.52pojie.cn/data/avatar/002/10/00/46_avatar_middle.jpg" onerror="this.onerror=null;this.src='https://avatar.52pojie.cn/images/noavatar_middle.gif'" /></div></td>
+<td class="plc">
+
+
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+
+<span id="fastpostreturn"></span>
+
+
+<div class="cl">
+<div id="fastposteditor">
+<div class="tedt mtn">
+<div class="bar">
+<span class="y">
+<a href="forum.php?mod=post&amp;action=reply&amp;fid=5&amp;tid=2143004" onclick="return switchAdvanceMode(this.href)">高级模式</a>
+</span>
+<div class="fpd">
+<a href="javascript:;" title="文字加粗" class="fbld" onclick="seditor_insertunit('fastpost', '[b]', '[/b]');doane(event);">B</a>
+<a href="javascript:;" title="设置文字颜色" class="fclr" id="fastpostforecolor" onclick="showColorBox(this.id, 2, 'fastpost');doane(event);">Color</a>
+<a id="fastpostimg" href="javascript:;" title="图片" class="fmg" onclick="seditor_menu('fastpost', 'img');doane(event);">Image</a>
+<a id="fastposturl" href="javascript:;" title="添加链接" class="flnk" onclick="seditor_menu('fastpost', 'url');doane(event);">Link</a>
+<a id="fastpostquote" href="javascript:;" title="引用" class="fqt" onclick="seditor_menu('fastpost', 'quote');doane(event);">Quote</a>
+<a id="fastpostcode" href="javascript:;" title="代码" class="fcd" onclick="seditor_menu('fastpost', 'code');doane(event);">Code</a>
+<a href="javascript:;" class="fsml" id="fastpostsml" onclick="showMenu({'ctrlid':this.id,'evt':'click','layer':2});return false;">Smilies</a>
+
+
+<a id="fastpostat" href="javascript:;" title="@朋友" class="fat" onclick="seditor_menu('fastpost', 'at');doane(event);">@朋友</a>
+<span class="pipe z">|</span><span id="spanButtonPlaceholder">上传</span></div></div>
+<div class="area">
+<textarea rows="6" cols="80" name="message" id="fastpostmessage" onKeyDown="seditor_ctlent(event, 'fastpostvalidate($(\'fastpostform\'))');" tabindex="4" class="pt"></textarea>
+</div>
+</div>
+</div>
+</div>
+<div id="seccheck_fastpost">
+</div>
+
+
+
+<input type="hidden" name="posttime" id="posttime" value="1797793278" />
+<div class="upfl">
+<table cellpadding="0" cellspacing="0" border="0" id="attach_tblheader" style="display: none;">
+<tr>
+<td>点击附件文件名添加到帖子内容中</td>
+<td class="atds">描述</td>
+<td class="attv">
+阅读权限
+<img src="https://static.52pojie.cn/static/image/common/faq.gif" alt="Tip" class="vm" onmouseover="showTip(this)" tip="阅读权限按由高到低排列，高于或等于选中组的用户才可以阅读，<b><font color=blue>添加权限后请勿勾选下方的“转播给听众”功能，否则会导致帖子内容泄漏。</font></b>" />
+</td>
+<td class="attpr">吾爱币</td><td class="attc"></td>
+</tr>
+</table>
+<div class="fieldset flash" id="attachlist"></div>
+
+</div>
+
+<input type="hidden" name="formhash" value="016523f8" />
+<input type="hidden" name="usesig" value="1" />
+<input type="hidden" name="subject" value="  " />
+<p class="ptm pnpost">
+<a href="home.php?mod=spacecp&amp;ac=credit&amp;op=rule&amp;fid=5" class="y" target="_blank">本版积分规则</a>
+<button type="submit"  onmouseover="checkpostrule('seccheck_fastpost', 'ac=reply');this.onmouseover=null" name="replysubmit" id="fastpostsubmit" class="pn pnc vm" value="replysubmit" tabindex="5"><strong>发表回复</strong></button>
+<span id="pje_rr" style="display:none" data-u="2100046" data-d="7" data-n="10" data-m="检测到您近期已发布过相同内容的回复，请勿重复刷屏或无意义灌水，欢迎结合本帖内容分享具体使用体验或问题！"></span>
+
+
+<span style="padding:0 5px; color:#f44336"><strong>警告：本版块禁止<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=143136&amp;pid=9180499" target="_blank" style="font-style: italic; text-decoration-line: underline;">『灌水』</a>或回复与主题无关内容，违者重罚！</strong></span>
+
+
+<label class="lb"><input type="checkbox" name="adddynamic" class="pc" value="1" />回帖并转播</label>
+<label for="fastpostrefresh"><input id="fastpostrefresh" type="checkbox" class="pc" />回帖后跳转到最后一页</label>
+
+</p>
+</td>
+</tr>
+</table>
+</form>
+</div>
+
+
+
+<div id="visitedforums_menu" class="p_pop blk cl" style="display: none;">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td id="v_forums">
+<h3 class="mbn pbn bbda xg1">浏览过的版块</h3>
+<ul class="xl xl1">
+<li><a href="forum-41-1.html">『安全工具区』</a></li><li><a href="forum-22-1.html">『UnPackMe◇CrackMe◇KeyGenMe◇ReverseMe』</a></li><li><a href="forum-4-1.html">『逆向资源区』</a></li><li><a href="forum-59-1.html">『软件调试区』</a></li></ul>
+</td>
+</tr>
+</table>
+</div>
+<div id="md_10_menu" class="tip tip_4" style="display: none;">
+<div class="tip_horn"></div>
+<div class="tip_c">
+<h4>论坛一级财富奖章</h4>
+<p>论坛一级财富奖章，购买消耗1000CB，拥有此勋章，将成为论坛高富帅！</p>
+</div>
+</div>
+
+
+</div>
+
+<div class="wp mtn">
+<div id="diy3" class="area"></div>
+</div>
+
+	</div>
+<div class="wp vw50_kfc_f"><div class="res-footer-note"><P align=left><BR><FONT color=#ff0000>免责声明：<BR>吾爱破解所发布的一切破解补丁、注册机和注册信息及软件的解密分析文章仅限用于学习和研究目的；不得将上述内容用于商业或者非法用途，否则，一切后果请用户自负。本站信息来自网络，版权争议与本站无关。您必须在下载后的24个小时之内，从您的电脑中彻底删除上述内容。如果您喜欢该程序，请支持正版软件，购买注册，得到更好的正版服务。如有侵权请邮件与我们联系处理。</FONT></P>
+<P align=right><FONT color=#ff0000 face="Comic Sans MS">Mail To:Service@52pojie.cn</FONT></P></div></div><div id="pjf" hidden class="pjf-b pjf-44 pjf-mh" style="bottom:70px;right:5px;z-index:99" data-css="source/plugin/pojie52_float/static/float.css?v=1.2.2" data-mw="740"><div><a href="forum.php?mod=post&amp;action=reply&amp;fid=5&amp;tid=2143004&amp;extra=page%253D1%2526filter%253Ddigest%2526digest%253D1&amp;page=1" onclick="showWindow('reply',this.href);return false" title="快速回复"><em class="pjf-i pjf-i-reply"></em><b>快速<br>回复</b></a></div><div><a id="pjf_f" href="home.php?mod=spacecp&amp;ac=favorite&amp;type=thread&amp;id=2143004&amp;formhash=016523f8" onclick="showWindow('k_favorite',this.href,'get',0);return false" title="收藏帖子" data-s="人已收藏"><em class="pjf-i pjf-i-fav"></em><b>收藏<br>帖子</b></a></div><div><a id="pjf_c" href="https://www.52pojie.cn/thread-2143004-1-1.html" title="复制链接" data-t="基于支配关系和DFS对有环JS状态机控制流的还原" data-s="(出处: 吾爱破解 - 52pojie.cn)" data-ok="链接已复制" data-no="复制失败，请手动复制"><em class="pjf-i pjf-i-copy"></em><b>复制<br>链接</b></a><i id="pjf_m"></i></div><div><a href="forum-5-1.html" title="返回列表"><em class="pjf-i pjf-i-list"></em><b>返回<br>列表</b></a></div><div id="pjf_w"><a id="pjf_wb" href="javascript:;" title="关注微信"><em class="pjf-i pjf-i-wx"></em><b>关注<br>微信</b></a><div class="p"><img data-src="https://attach.52pojie.cn/weixin.jpg" width="180" height="180" alt="关注微信"></div></div><div id="pjf_t" class="h"><a id="pjf_tb" href="javascript:;" title="返回顶部"><em class="pjf-i pjf-i-top"></em><b>返回<br>顶部</b></a></div></div>
+
+
+
+
+
+
+<div id="ft" class="wp cl">
+<div id="flk" class="y">
+<p>
+<a href="forum.php?mod=rss" target="_blank" >RSS订阅</a><span class="pipe">|</span><a href="forum.php?mod=misc&action=showdarkroom" >小黑屋</a><span class="pipe">|</span><a href="thread-2084166-1-1.html" target="_blank" >处罚记录</a><span class="pipe">|</span><a href="mailto:Service@52pojie.cn" target="_blank" >联系我们</a><span class="pipe">|</span><strong><a href="https://www.52pojie.cn" target="_blank">吾爱破解 - 52pojie.cn</a></strong>
+( <a href="https://beian.miit.gov.cn/" rel="nofollow" target="_blank">京ICP备16042023号 | 京公网安备 11010502030087号</a> )</p>
+<p class="xs0">
+GMT+8, 2026-12-21 03:01<span id="debuginfo">
+</span>
+</p>
+</div>
+<div id="frt">
+<p>Powered by <strong>Discuz!</strong></p>
+<p class="xs0">Copyright &copy; 2001-2020, Tencent Cloud.</p>
+</div></div>
+
+
+
+<div id="scrolltop">
+<span><a href="forum.php?mod=post&amp;action=reply&amp;fid=5&amp;tid=2143004&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1&amp;page=1" onclick="showWindow('reply', this.href)" class="replyfast" title="快速回复"><b>快速回复</b></a></span>
+<span hidefocus="true"><a title="返回顶部" onclick="window.scrollTo('0','0')" class="scrolltopa" ><b>返回顶部</b></a></span>
+<span>
+<a href="forum-5-1.html" hidefocus="true" class="returnlist" title="返回列表"><b>返回列表</b></a>
+</span>
+</div>
+
+<script>var STYLEID = '1', STATICURL = 'https://static.52pojie.cn/static/', IMGDIR = 'https://static.52pojie.cn/static/image/common', VERHASH = 'ynO', charset = 'gbk', discuz_uid = '2100046', cookiepre = 'htVC_2132_', cookiedomain = '', cookiepath = '/', showusercard = '0', attackevasive = '0', disallowfloat = 'login|newthread', creditnotice = '1|威望|点,2|吾爱币|CB,3|贡献值|点,4|悬赏值|点,5|采纳率|%,6|热心值|点,8|违规|次', defaultstyle = './template/default/style/t5', REPORTURL = 'aHR0cHM6Ly93d3cuNTJwb2ppZS5jbi9mb3J1bS5waHA/bW9kPXZpZXd0aHJlYWQmdGlkPTIxNDMwMDQmZXh0cmE9cGFnZSUzRDElMjZmaWx0ZXIlM0RkaWdlc3QlMjZkaWdlc3QlM0Qx', SITEURL = 'https://www.52pojie.cn/', JSPATH = 'https://static.52pojie.cn/cache/', CSSPATH = 'https://static.52pojie.cn/cache/style_', DYNAMICURL = '';</script><script src="https://static.52pojie.cn/cache/common.js?ynO"></script><script>HTMLNODE.className += ' widthauto'</script><script src="https://static.52pojie.cn/cache/forum.js?ynO"></script><script>
+initSearchmenu('scbar', '');
+</script><script src="https://static.52pojie.cn/highlight/highlight.min.js" charset="utf-8"></script><script>hljs.initHighlightingOnLoad();</script><script src="https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.js"></script><script>var fid = parseInt('5'), tid = parseInt('2143004');</script><script src="https://static.52pojie.cn/cache/forum_viewthread.js?ynO"></script><script>zoomstatus = parseInt(1);var imagemaxwidth = '1080';var aimgcount = new Array();</script><script>(function(){var basePath = window.location.href.split('#')[0].split('/').pop();tocbot.init({tocSelector: '#markdown_toc_56351079',contentSelector: '#postmessage_56351079',headingSelector: 'h1, h2, h3',collapseDepth: 0,ignoreSelector: '.attach_nopermission h3',basePath: basePath});})();</script><script>
+var postminchars = parseInt('8');
+var postmaxchars = parseInt('0');
+var disablepostctrl = parseInt('0');
+</script><script src="https://static.52pojie.cn/cache/seditor.js?ynO"></script><script reload="1">smilies_show('fastpostsmiliesdiv', 8, 'fastpost');</script><script src="https://static.52pojie.cn/cache/at.js?ynO"></script><script>
+var editorid = '';
+var ATTACHNUM = {'imageused':0,'imageunused':0,'attachused':0,'attachunused':0}, ATTACHUNUSEDAID = new Array(), IMGUNUSEDAID = new Array();
+</script><script src="https://static.52pojie.cn/cache/upload.js?ynO"></script><script>
+var upload = new SWFUpload({
+upload_url: "https://www.52pojie.cn/misc.php?mod=swfupload&action=swfupload&operation=upload&fid=5",
+post_params: {"uid" : "2100046", "hash":"9a41ecc79abc39e4a1e14f1ed44fb5de"},
+file_size_limit : "4096",
+file_types : "*.rar;*.7z;*.zip;*.txt;*.jpg;*.gif;*.png",
+file_types_description : "All Support Formats",
+file_upload_limit : 0,
+file_queue_limit : 0,
+swfupload_preload_handler : preLoad,
+swfupload_load_failed_handler : loadFailed,
+file_dialog_start_handler : fileDialogStart,
+file_queued_handler : fileQueued,
+file_queue_error_handler : fileQueueError,
+file_dialog_complete_handler : fileDialogComplete,
+upload_start_handler : uploadStart,
+upload_progress_handler : uploadProgress,
+upload_error_handler : uploadError,
+upload_success_handler : uploadSuccess,
+upload_complete_handler : uploadComplete,
+button_image_url : "https://static.52pojie.cn/static/image/common/uploadbutton_small.png",
+button_placeholder_id : "spanButtonPlaceholder",
+button_width: 17,
+button_height: 25,
+button_cursor:SWFUpload.CURSOR.HAND,
+button_window_mode: "transparent",
+custom_settings : {
+progressTarget : "attachlist",
+uploadSource: 'forum',
+uploadType: 'attach',
+maxSizePerDay: 52428800,
+uploadFrom: 'fastpost'
+},
+debug: false
+});
+</script><script>(function(w,d){if(w.__pjeRrInit)return;w.__pjeRrInit=1;var el=d.getElementById("pje_rr");if(!el)return;var uid=el.getAttribute("data-u")||(w.discuz_uid?String(w.discuz_uid):"");var msg=el.getAttribute("data-m")||"";if(!uid||!msg)return;var key="pje_rr_"+uid,TTL=(parseInt(el.getAttribute("data-d"),10)||7)*86400000,MAX=parseInt(el.getAttribute("data-n"),10)||10,pending="";var reM=null,reSm=null,reBb=null,reWs=null,reP=null;function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\r?\n/g,"<br>");}function initRe(){if(reM)return;reM=new RegExp("\\[(img|media|audio|flash|attach|attachimg)\\b[^\\]]*\\][\\s\\S]*?\\[/\\1\\]","gi");reSm=new RegExp("\\{:(?:soso_[a-z0-9_]+|\\d+_\\d+):\\}","gi");reBb=new RegExp("\\[/?(?:b|i|u|s|color|size|font|align|url|email|indent|float|list|\\*|p|backcolor|free|hide|postbg|qq|img|attach|attachimg|code|media|audio|flash|table|tr|td|hr|fly|sup|sub|quote)(?:=[^\\]]*)?\\]","gi");reWs=new RegExp("[\\s\\u00A0\\u3000\\u200B-\\u200F\\u20E3\\uFE00-\\uFE0F\\uFEFF]+","g");try{reP=new RegExp("[\\p{P}\\p{S}\\p{C}]+","gu");}catch(e){reP=new RegExp("[!\"#$%&'()*+,\\-./:;<=>?@\\[\\\\\\]^_`{|}~\\u3001-\\u303F\\uFF00-\\uFFEF\\u2010-\\u2027]+","g");}}function fp(raw){if(!raw)return "";initRe();var s=String(raw),i;s=s.replace(reM,"").replace(reSm,"").replace(reBb,"").replace(reWs,"").replace(reP,"").toLowerCase();var len=w.Array&&Array.from?Array.from(s).length:s.length;if(len<4)return "";var h=2166136261;for(i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h+(h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24))>>>0;}return h.toString(36);}function loadList(){var now=+new Date(),raw=w.localStorage.getItem(key),arr=[],out=[],i;if(raw){arr=JSON.parse(raw);if(Object.prototype.toString.call(arr)!=="[object Array]")arr=[];}for(i=0;i<arr.length;i++){if(arr[i]&&arr[i].length>=2&&typeof arr[i][0]==="string"&&(now-Number(arr[i][1]))<TTL)out.push([arr[i][0],Number(arr[i][1])]);}if(out.length>MAX)out=out.slice(out.length-MAX);return out;}function hasHash(h){var list=loadList(),i;for(i=0;i<list.length;i++){if(list[i][0]===h)return true;}return false;}function saveHash(h){if(!h)return;var now=+new Date(),list=loadList(),out=[],i;for(i=0;i<list.length;i++){if(list[i][0]!==h)out.push(list[i]);}out.push([h,now]);if(out.length>MAX)out=out.slice(out.length-MAX);w.localStorage.setItem(key,JSON.stringify(out));}function hookSucceed(){var orig=w.succeedhandle_fastpost;if(typeof orig==="function"&&!orig.__pjeW){var wr=function(){try{if(pending){saveHash(pending);pending="";}}catch(x){pending="";}return orig.apply(this,arguments);};wr.__pjeW=1;w.succeedhandle_fastpost=wr;}}function wrapPc(){var orig=w.fastpostvalidate;if(typeof orig==="function"&&!orig.__pjeW){var wr=function(theform,noajaxpost){try{var m=theform&&theform.message?theform.message.value:"";var h=fp(m);if(h){if(hasHash(h)){if(typeof w.showError==="function"){w.showError(esc(msg));}else{w.alert(msg);}return false;}pending=h;hookSucceed();}else{pending="";}}catch(x){pending="";}return orig.apply(this,arguments);};wr.__pjeW=1;w.fastpostvalidate=wr;}}wrapPc();if(!w.fastpostvalidate||!w.fastpostvalidate.__pjeW){if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",wrapPc);w.addEventListener("load",wrapPc);}})(window,document);</script><script>if(getcookie('fastpostrefresh') == 1) {$('fastpostrefresh').checked=true;}</script><script>
+$("fastpostmessage").style.background = 'url(https://static.52pojie.cn/static/image/common/bj.gif) no-repeat left top';
+
+$("fastpostmessage").onfocus = function (){
+$("fastpostmessage").style = '';
+}
+$("fastpostmessage").onblur = function (){
+if($("fastpostmessage").value == ''){
+$("fastpostmessage").style.background = 'url(https://static.52pojie.cn/static/image/common/bj.gif) no-repeat left top';
+}
+}
+
+ </script><script>
+new lazyload();
+</script><script>document.onkeyup = function(e){keyPageScroll(e, 0, 0, 'forum.php?mod=viewthread&tid=2143004&extra=page%3D1%26filter%3Ddigest%26digest%3D1', 1);}</script><script>
+function succeedhandle_followmod(url, msg, values) {
+var fObj = $('followmod_'+values['fuid']);
+if(values['type'] == 'add') {
+fObj.innerHTML = '不收听';
+fObj.href = 'home.php?mod=spacecp&ac=follow&op=del&fuid='+values['fuid'];
+} else if(values['type'] == 'del') {
+fObj.innerHTML = '收听TA';
+fObj.href = 'home.php?mod=spacecp&ac=follow&op=add&hash=016523f8&fuid='+values['fuid'];
+}
+}
+fixed_avatar([56351079,56352635,56354141,56364999], 1);
+</script><script src="source/plugin/pojie52_float/static/float.js?v=1.2.2" defer></script><script src="source/plugin/zxsq_markdown/js/code-tools.js?ver=2.8.6"></script><script src="source/plugin/zxsq_markdown/js/zoom.js?ver=2.8.6"></script><script type="text/x-mathjax-config">
+	MathJax.Hub.Config({ 
+		tex2jax: {
+			inlineMath: [["$","$"], ['\\(','\\)']],
+			processClass: "math-render",
+			ignoreClass: "pct",
+		},
+		skipTags: ['script', 'noscript', 'style', 'textarea', 'pre','code','a'],
+		showProcessingMessages: false,
+		messageStyle: "none",
+		TeX: { equationNumbers: {autoNumber: "AMS"} },
+	});
+</script><script src="https://lib.baomitu.com/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML&noContrib"></script><script>
+var mw_brush = eval({"asm":["Asm","true"],"c":["C","true"],"cpp":["C++","true"],"csharp":["C#","true"],"java":["Java","true"],"python":["Python","true"],"lua":["Lua","true"],"html":["HTML","true"],"php":["PHP","true"],"javascript":["JavaScript","true"],"css":["CSS","true"],"golang":["Golang","true"],"objc":["Objective-C","true"],"applescript":["AppleScript","true"],"actionscript3":["Actionscript3","true"],"bash":["Bash shell","true"],"coldfusion":["ColdFusion","true"],"delphi":["Delphi","true"],"diff":["Diff","true"],"erlang":["Erlang","true"],"groovy":["Groovy","true"],"javafx":["JavaFX","true"],"pascal":["Pascal","true"],"patch":["Patch","true"],"perl":["Perl","true"],"text":["Plain Text","true"],"powershell":["PowerShell","true"],"ruby":["Ruby","true"],"rails":["Ruby on Rails","true"],"sass":["Sass","true"],"scala":["Scala","true"],"scss":["Scss","true"],"shell":["Shell","true"],"sql":["SQL","true"],"vb":["Visual Basic","true"],"vbnet":["Visual Basic .NET","true"],"xhtml":["XHTML","true"],"xml":["XML","true"],"xslt":["XSLT","true"],"aauto":["AAuto","true"],"il":["IL","true"]});
+var mw_gutter = 1;
+var mw_lang_codebox = { 'select_lang': '请输入要插入的代码<br>选择语言：', 'show_gutter': '显示行号：', 'your_code': '你的代码：', 'close': '关闭', 'submit': '提交', 'cancle': '取消' };
+</script><script src="https://static.52pojie.cn/mw_syntaxhighlighter/static/js/mw_syntaxhighlighter.js?ynO"></script><script reload="1">mw_syntaxhighlighter("fastpost");</script><script src="/static/js/index.min.js" async defer></script><script src="https://static.52pojie.cn/noti/noti.js?ynO"></script><script>
+time=1797793278;
+activemode = true;
+hookCredit();
+if(activemode)ifvisible.now();
+setTimeout(function () { noti_run('&type=3_3_1&h=016523f8', 10000, 180000);}, 90000);
+</script><script>
+var _hmt = _hmt || [];
+(function() {
+ var hm = document.createElement("script");
+ hm.src = "https://hm.baidu.com/hm.js?46d556462595ed05e05f009cdafff31a";
+ var s = document.getElementsByTagName("script")[0]; 
+ s.parentNode.insertBefore(hm, s);
+})();
+</script><script src="home.php?mod=spacecp&ac=pm&op=checknewpm&rand=1797793278"></script><script src="home.php?mod=spacecp&ac=follow&op=checkfeed&rand=1797793278"></script><script>_attachEvent(window, 'scroll', function () { showTopLink(); });checkBlind();</script></body>
+</html>
