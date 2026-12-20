@@ -1,4 +1,4 @@
-# iOS权限
+# 权限
 
 <!-- kb-navigation:start -->
 
