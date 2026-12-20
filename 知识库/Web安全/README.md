@@ -1,5 +1,7 @@
 # Web安全
 
+按漏洞、变体和判断前提查阅：[常规 Web 漏洞与变体](常见漏洞与变体/README.md)。
+
 <!-- kb-navigation:start -->
 
 - [CSRF防护/](CSRF防护/README.md)
