@@ -238,6 +238,45 @@ class CollectorTests(unittest.TestCase):
                 self.assertEqual(c.collect_one('https://example.org/article')[1], expected)
                 self.assertEqual(response.read_calls, 0)
 
+    def test_rejected_type_reports_fixed_category_without_reading_body(self):
+        for media in ('text/markdown', 'application/json', 'application/zip'):
+            with self.subTest(media=media):
+                response = FakeResponse(headers={'Content-Type': media + '; secret=DO_NOT_LOG'})
+                c = self.make(self.routes(response))
+                row = c.collect_one('https://example.org/article')
+                self.assertEqual(row[1], 'not_html')
+                self.assertIn('Content-Type 分类：' + media, row[2])
+                self.assertNotIn('DO_NOT_LOG', row[2])
+                self.assertEqual(response.read_calls, 0)
+                self.assertTrue(response.closed)
+                self.assertEqual(list(c.target.glob('*/原始响应.html')), [])
+
+    def test_rejected_type_does_not_echo_unknown_or_missing_header(self):
+        for headers, category in (({'Content-Type': 'application/x-PRIVATE_VALUE; a=PRIVATE_PARAM'},
+                                   '其他（不回显）'),
+                                  ({'X-Unused': 'PRIVATE_VALUE'}, '缺失')):
+            with self.subTest(category=category):
+                response = FakeResponse(headers=headers)
+                c = self.make(self.routes(response))
+                row = c.collect_one('https://example.org/article')
+                self.assertEqual(row[1], 'not_html')
+                self.assertIn('Content-Type 分类：' + category, row[2])
+                self.assertNotIn('PRIVATE', row[2])
+                self.assertNotIn('private', row[2])
+                self.assertEqual(response.read_calls, 0)
+
+    def test_robots_wrong_type_diagnostic_still_stops_host(self):
+        response = FakeResponse(headers={'Content-Type': 'application/json; token=DO_NOT_LOG'})
+        c = self.make({'https://example.org/robots.txt': response})
+        row = c.collect_one('https://example.org/article')
+        self.assertEqual(row[1], 'robots_unavailable')
+        self.assertIn('Content-Type 分类：application/json', row[2])
+        self.assertNotIn('DO_NOT_LOG', row[2])
+        self.assertEqual(response.read_calls, 0)
+        self.assertTrue(response.closed)
+        self.assertEqual(c.collect_one('https://example.org/next')[1], 'host_stopped')
+        self.assertEqual(len(self.client.calls), 1)
+
     def test_redirect_cross_host_private_and_downgrade_rejected(self):
         for location in ('https://other.org/article', 'https://127.0.0.1/article',
                          'https://10.0.0.1/article', 'http://example.org/article'):

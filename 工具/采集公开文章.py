@@ -78,6 +78,11 @@ IMAGE_COUNT_LIMIT = 30
 IMAGE_TOTAL_LIMIT = 100_000_000
 IMAGE_MEDIA = {'image/jpeg': 'jpg', 'image/png': 'png',
                'image/gif': 'gif', 'image/webp': 'webp'}
+# 只回显固定类型名称，不输出响应头参数、任意自定义值或其他响应头。
+# 此集合仅供拒绝日志分类，不增加文章/robots/图片的接受类型。
+REPORTED_MEDIA = frozenset({'text/plain', 'text/markdown', 'application/markdown',
+                            'text/html', 'application/xhtml+xml', 'application/json',
+                            'application/pdf', 'application/zip', 'application/octet-stream'})
 BOT = 'PublicArticleResearchArchive'
 USER_AGENT = BOT + '/1.0 (offline research archiving; respects robots; no login)'
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
@@ -85,7 +90,7 @@ STOP_HOSTS_HEADER = '# PublicArticleResearchArchive stop-hosts v1'
 
 
 class Rejected(Exception):
-    """固定原因文字，不把响应体、网络异常或代理秘密带进报告。"""
+    """固定原因模板，不把响应体、任意响应头、网络异常或代理秘密带进报告。"""
 
     def __init__(self, status: str, reason: str):
         super().__init__(reason)
@@ -732,8 +737,12 @@ class Collector:
                     raise Rejected('challenge', '图片地址返回 HTML，未读取和保存验证壳')
                 if image:
                     raise Rejected('image_type', '图片类型未知或不受支持（含 SVG）；未读取正文')
+                # 诊断只区分常见类型、缺失和其他类型；不读取拒绝响应体。
+                # 不能把类型不兼容自动判成WAF，也不能据此放宽允许列表。
+                hint = media if media in REPORTED_MEDIA else '缺失' if not media else '其他（不回显）'
                 raise Rejected('not_html' if not robots else 'robots_unavailable',
-                               '响应类型不是所需的文章 HTML / robots 纯文本；未读取正文')
+                               '响应类型不是所需的文章 HTML / robots 纯文本；'
+                               f'Content-Type 分类：{hint}；未读取正文')
             data = bounded_read(response, limit, self.consume_image if image else None,
                                 (lambda: IMAGE_TOTAL_LIMIT - self.image_bytes) if image else None)
             return status, headers, data
