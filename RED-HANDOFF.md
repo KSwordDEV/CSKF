@@ -60,7 +60,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | C3 | macOS 持久化 | launchd 域与 plist、LaunchAgents/Daemons、登录项、配置描述文件、opendirectory | 知识库/红队与对抗/持久化与启动链/macOS持久化 | WangWei_CM认领 |
 | C4 | 容器与云工作负载持久化 | 云元数据、IAM 长期凭据、K8s ServiceAccount、DaemonSet、Admission 控制器与集群后门 | 知识库/红队与对抗/容器与云原生/持久化与后门 | WangWei_CM认领 |
 | D1 | LSASS 保护与凭据读取机理 | PPL、Credential Guard、RunAsPPL、内存读取与驱动路径、访问控制与审计事件 | 知识库/红队与对抗/凭据获取与身份攻击/LSASS保护与凭据读取 | WangWei_CM认领 |
-| D2 | DPAPI 与浏览器凭据加密 | DPAPI 主密钥与保护链、Chrome/Edge 凭据与 Cookie 加密、Linux keyring | 知识库/红队与对抗/凭据获取与身份攻击/DPAPI与浏览器凭据 | WangWei_CM认领 |
 | D3 | Windows 令牌与权限模型 | 访问令牌类型、UAC、特权与完整性级别、模拟与命名管道、服务权限 | 知识库/红队与对抗/凭据获取与身份攻击/令牌与权限模型 | WangWei_CM认领 |
 | D4 | Kerberos 攻击族 | AS-REP Roasting、Kerberoasting、黄金/白银票据、S4U2Self/Proxy、委派、票据请求与日志特征 | 知识库/红队与对抗/凭据获取与身份攻击/Kerberos攻击族 | WangWei_CM认领 |
 | D5 | NTLM 与认证中继 | NTLM 协商流程、SMB/LDAP/HTTP 中继、签名与 Extended Protection 条件、强制认证公开研究与防御 | 知识库/红队与对抗/凭据获取与身份攻击/NTLM与认证中继 | WangWei_CM认领 |
