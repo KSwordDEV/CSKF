@@ -50,14 +50,10 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | A5 | 调用栈欺骗 | 栈回溯原理、栈帧伪造、线程栈欺骗实现拆解、参数欺骗与检测点 | 知识库/红队与对抗/终端检测机制深挖/调用栈欺骗 | WangWei_CM认领 |
 | A6 | 进程注入全家族源码拆解 | CreateRemoteThread、APC、Early Bird、线程劫持、反射加载、sRDI、手动映射、Module Stomping、Process Hollowing、Doppelgänging、Herpaderping、CLR 注入、BOF | 知识库/红队与对抗/内存与执行环境/进程注入家族 | WangWei_CM认领 |
 | A7 | 睡眠混淆与内存加密 | 计时器与 APC 机制、Ekko/Foliage/DeathSleep 等公开实现的加密-休眠-恢复流程，以及内存扫描盲区 | 知识库/红队与对抗/终端检测机制深挖/睡眠混淆与内存加密 | WangWei_CM认领 |
-| A8 | 行为规避与环境指纹 | 延时与用户交互检测、沙箱/虚拟机指纹、父子进程链与命令行混淆、信誉分与签名依赖 | 知识库/红队与对抗/终端检测机制深挖/行为规避与环境指纹 | WangWei_CM认领 |
-| A9 | 终端安全产品篡改与驱动滥用 | 服务停止与保护机制、白驱动 IOCTL 滥用的公开研究梳理，仅做机理与防御分析，不在本机加载驱动 | 知识库/红队与对抗/终端检测机制深挖/终端篡改与驱动滥用 | WangWei_CM认领 |
-| B2 | Linux 进程注入与内存执行 | ptrace、/proc/pid/mem、memfd、LD_PRELOAD、ELF 加载与用户态 hook | 知识库/红队与对抗/Linux与内核攻防/Linux进程注入与内存执行 | WangWei_CM认领 |
 | C1 | Windows 启动链全景 | UEFI/Bootmgr、Winlogon、Explorer、Run 键、启动目录、服务、驱动、计划任务、COM、WMI、Active Setup 的触发顺序与可见性对照 | 知识库/红队与对抗/持久化与启动链/Windows启动链全景 | WangWei_CM认领 |
 | C2 | Linux 持久化全景 | systemd unit/timer/generator、cron/anacron、init.d、rc.local、ld.so.preload、PAM、SSH、dbus、套接字激活、包管理钩子 | 知识库/红队与对抗/持久化与启动链/Linux持久化全景 | WangWei_CM认领 |
 | D1 | LSASS 保护与凭据读取机理 | PPL、Credential Guard、RunAsPPL、内存读取与驱动路径、访问控制与审计事件 | 知识库/红队与对抗/凭据获取与身份攻击/LSASS保护与凭据读取 | WangWei_CM认领 |
 | D4 | Kerberos 攻击族 | AS-REP Roasting、Kerberoasting、黄金/白银票据、S4U2Self/Proxy、委派、票据请求与日志特征 | 知识库/红队与对抗/凭据获取与身份攻击/Kerberos攻击族 | WangWei_CM认领 |
-| D5 | NTLM 与认证中继 | NTLM 协商流程、SMB/LDAP/HTTP 中继、签名与 Extended Protection 条件、强制认证公开研究与防御 | 知识库/红队与对抗/凭据获取与身份攻击/NTLM与认证中继 | WangWei_CM认领 |
 | D8 | 口令攻击与凭据复用 | hashcat 模式与哈希格式、喷洒策略、传递哈希/票据/密钥、哈希提取与存储机制 | 知识库/红队与对抗/凭据获取与身份攻击/口令攻击与凭据复用 | WangWei_CM认领 |
 | E2 | 恶意容器文件与投递格式 | HTML smuggling、LNK/HTA、ISO/IMG、OneNote、MSDT 类漏洞、ClickFix 诱饵与邮件网关检测 | 知识库/红队与对抗/初始访问与多阶段利用/投递格式与恶意附件 | WangWei_CM认领 |
 | E3 | 网络名称解析与局域网欺骗 | LLMNR/NBT-NS/mDNS、DHCP、DNS 欺骗，Responder 类机制与防御配置 | 知识库/红队与对抗/初始访问与多阶段利用/局域网名称解析欺骗 | WangWei_CM认领 |
