@@ -52,7 +52,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | A7 | 睡眠混淆与内存加密 | 计时器与 APC 机制、Ekko/Foliage/DeathSleep 等公开实现的加密-休眠-恢复流程，以及内存扫描盲区 | 知识库/红队与对抗/终端检测机制深挖/睡眠混淆与内存加密 | WangWei_CM认领 |
 | A8 | 行为规避与环境指纹 | 延时与用户交互检测、沙箱/虚拟机指纹、父子进程链与命令行混淆、信誉分与签名依赖 | 知识库/红队与对抗/终端检测机制深挖/行为规避与环境指纹 | WangWei_CM认领 |
 | A9 | 终端安全产品篡改与驱动滥用 | 服务停止与保护机制、白驱动 IOCTL 滥用的公开研究梳理，仅做机理与防御分析，不在本机加载驱动 | 知识库/红队与对抗/终端检测机制深挖/终端篡改与驱动滥用 | WangWei_CM认领 |
-| A11 | PE 格式与载荷加载链 | PE 头与节区、导出/导入、重定位、TLS 回调、shellcode 编码器与加载器（Donut 等）源码拆解 | 知识库/红队与对抗/内存与执行环境/PE格式与加载器 | WangWei_CM认领 |
 | B2 | Linux 进程注入与内存执行 | ptrace、/proc/pid/mem、memfd、LD_PRELOAD、ELF 加载与用户态 hook | 知识库/红队与对抗/Linux与内核攻防/Linux进程注入与内存执行 | WangWei_CM认领 |
 | C1 | Windows 启动链全景 | UEFI/Bootmgr、Winlogon、Explorer、Run 键、启动目录、服务、驱动、计划任务、COM、WMI、Active Setup 的触发顺序与可见性对照 | 知识库/红队与对抗/持久化与启动链/Windows启动链全景 | WangWei_CM认领 |
 | C2 | Linux 持久化全景 | systemd unit/timer/generator、cron/anacron、init.d、rc.local、ld.so.preload、PAM、SSH、dbus、套接字激活、包管理钩子 | 知识库/红队与对抗/持久化与启动链/Linux持久化全景 | WangWei_CM认领 |
@@ -70,7 +69,7 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | F4 | 内网横向移动机制 | PSExec、WMI、WinRM、DCOM、SMB、RDP、远程服务创建与凭据注入及日志特征 | 知识库/红队与对抗/网络与内网移动/横向移动机制 | WangWei_CM认领 |
 | G1 | Linux 提权全集 | SUID/SGID、capabilities、sudo 配置、定时任务、环境变量、内核漏洞与 GTFOBins 拆解 | 知识库/红队与对抗/Linux与内核攻防/Linux提权 | WangWei_CM认领 |
 | G2 | eBPF 监控与内核可见性 | eBPF 程序类型与 hook 点、以防守侧运行时监控为主，兼析 rootkit 对抗机理 | 知识库/红队与对抗/Linux与内核攻防/eBPF监控与内核可见性 | WangWei_CM认领 |
-| G3 | 内核模块与 LKM rootkit 分析 | 内核模块加载、系统调用表与 kprobe 篡改、隐藏进程/文件机理、检测方法 | 知识库/红队与对抗/Linux与内核攻防/内核模块与rootkit分析 | 待认领 |
+| G3 | 内核模块与 LKM rootkit 分析 | 内核模块加载、系统调用表与 kprobe 篡改、隐藏进程/文件机理、检测方法 | 知识库/红队与对抗/Linux与内核攻防/内核模块与rootkit分析 | WangWei_CM认领 |
 | G4 | 容器逃逸机制 | 特权容器、挂载与 cgroup、CAP_SYS_ADMIN、namespace、runc 等运行时漏洞与加固 | 知识库/红队与对抗/容器与云原生/容器逃逸 | 待认领 |
 | G5 | Kubernetes 攻击面 | RBAC、ServiceAccount Token、etcd、kubelet、Admission Controller、NetworkPolicy 与审计 | 知识库/红队与对抗/容器与云原生/Kubernetes攻击面 | 待认领 |
 | H1 | Windows 审计与 Sysmon 事件拆解 | 关键事件 ID 与字段、配置基线、采集链与日志缺失场景 | 知识库/红队与对抗/检测工程与证据/Windows审计与Sysmon | 待认领 |
