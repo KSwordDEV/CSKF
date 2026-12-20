@@ -56,7 +56,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | D4 | Kerberos 攻击族 | AS-REP Roasting、Kerberoasting、黄金/白银票据、S4U2Self/Proxy、委派、票据请求与日志特征 | 知识库/红队与对抗/凭据获取与身份攻击/Kerberos攻击族 | WangWei_CM认领 |
 | D8 | 口令攻击与凭据复用 | hashcat 模式与哈希格式、喷洒策略、传递哈希/票据/密钥、哈希提取与存储机制 | 知识库/红队与对抗/凭据获取与身份攻击/口令攻击与凭据复用 | WangWei_CM认领 |
 | E2 | 恶意容器文件与投递格式 | HTML smuggling、LNK/HTA、ISO/IMG、OneNote、MSDT 类漏洞、ClickFix 诱饵与邮件网关检测 | 知识库/红队与对抗/初始访问与多阶段利用/投递格式与恶意附件 | WangWei_CM认领 |
-| E3 | 网络名称解析与局域网欺骗 | LLMNR/NBT-NS/mDNS、DHCP、DNS 欺骗，Responder 类机制与防御配置 | 知识库/红队与对抗/初始访问与多阶段利用/局域网名称解析欺骗 | WangWei_CM认领 |
 | E4 | 漏洞利用开发基础 | 栈溢出、ROP、堆利用、常见漏洞类型、公开练习与调试记录；只使用公开教学与自有靶场 | 知识库/红队与对抗/漏洞利用与开发/漏洞利用基础 | WangWei_CM认领 |
 | E5 | 公开漏洞复现与 PoC 分析规范 | 固定版本环境、补丁对比、PoC 阅读与最小复现、检测与修复映射 | 知识库/红队与对抗/漏洞利用与开发/PoC分析与复现规范 | WangWei_CM认领 |
 | F1 | Sliver 源码架构拆解 | server/client/implant 结构、mTLS/HTTP/QUIC/DNS/WireGuard 传输、C2 profile、扩展与审计日志 | 知识库/红队与对抗/控制通道与远程任务/Sliver源码架构 | WangWei_CM认领 |
