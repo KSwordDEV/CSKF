@@ -32,6 +32,10 @@
 | 文档与媒体转换 | [服务端文档与媒体渲染](../../安全开发/应用安全工程/OWASP安全速查手册/cheatsheets/Server_Side_Document_and_Media_Rendering_Cheat_Sheet.md) | 上传后的转换器可能另有外部资源加载和进程隔离边界；与上传存储、取回授权分别检查。 |
 | XS-Leaks | [跨站信息泄漏](../../安全开发/应用安全工程/OWASP安全速查手册/cheatsheets/XS_Leaks_Cheat_Sheet.md) | 区分可观察差异、稳定推断与实际敏感信息。保留浏览器、缓存及跨源隔离条件，避免将不稳定差异直接归因为数据泄漏。 |
 
+## 浏览器机制补充
+
+[MDN 浏览器安全](../浏览器边界/MDN浏览器安全/README.md)补充 Permissions Policy、混合内容、`upgrade-insecure-requests`、CSP `sandbox` 与 CHIPS 五篇机制页，分别说明权限继承、升级/阻断、文档能力限制和 Cookie 分区条件。它们有助于解释防护生效条件，不替代具体漏洞的影响验证；动态兼容表未完整取得，全文与两张上游截图仅本地保存。
+
 ## 把阅读结果写成可核对的记录
 
 先记录数据或资源属于谁，再写输入在哪次解析或状态变化中改变了含义。回归断言应覆盖以下内容：
