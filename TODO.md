@@ -3,7 +3,7 @@ Repo=https://github.com/KSwordDEV/CSKF.git (旧WangWei-CM/CyberSecurityKnowledge
 基准日=2026-12-21
 
 #0 Read
-AGENTS.md·项目文档/{项目规划,写作规范,数据契约,新增资料,版本管理}.md·RED-HANDOFF.md·BLUE-HANDOFF.md
+AGENTS.md·项目文档/{建设目标,写作规范,数据契约,新增资料,版本管理}.md·RED-HANDOFF.md·BLUE-HANDOFF.md
 + 样例 知识库/检测响应/终端检测机制深挖/直接与间接系统调用/ (README.md·机制与源码拆解.md·拆解注释/·检测映射.md·上游原文/·来源说明) → 仿结构&文风
 + 命令卡实测样例 知识库/Web安全/操作命令卡/README.md & 实测清单.md
 

@@ -1,25 +1,18 @@
 # GitHub Pages 版本浏览
 
-公开页面地址：<https://ksworddev.github.io/CSKF/>
+公开页面：<https://ksworddev.github.io/CSKF/>
 
-- 顶部左侧的 CSKF 可返回主题首页。搜索框位于窗口顶部中央，右侧是文件、章节、变更和提交工具。正文上方的标签切换主题首页、学习路线、练习任务和最近阅读。首页和子目录每个分类各占一张卡片，点击整张卡片进入分类，点文章名打开正文。页底保留 README 和项目文档。
-- 主题首页顶部展示项目介绍、KSword 仓库、捐助和 QQ 群链接。发布时从 KSword 主仓库 README 的 Sponsor 附件下载捐助图，检查大小与图片格式。点击“捐助”后才加载图片。下载失败或直接使用 docs 时，链接指向 KSword 的 Sponsor 段落。
-- “文件目录”在左侧打开。窗口宽度达到 1200 像素时默认展开，点击按钮可以收起。窄屏上目录浮在正文上方，打开文件后自动收起。提交历史始终从右侧打开。
-- 左栏用树状目录展示文件。点击文件夹就地展开或折叠，可同时展开多个分支。筛选只匹配已展开的文件和目录，并保留匹配项的上级路径。点击“全部折叠”收起所有分支。上述操作保留正文位置。打开文章时自动展开对应路径并高亮当前文件。旧的 `view=files` 链接会在所选版本的首页展开对应目录。
-- CSKF 右边的三个图标依次为撤销导航、重做导航、上一级。前两个按钮沿浏览记录前后移动，包括在文件栏中访问的目录。第三个按钮进入上层目录。
-- 首页、Windows 和二进制分类提供 [Winbindex](https://ksworddev.github.io/CSKF/winbindex/) 入口，可按版本查找和下载 Windows 二进制文件。可下载范围取决于上游索引和 Microsoft 符号服务器。
-- 在顶部输入关键词，或按 `/`、`Ctrl+K`、`⌘K` 搜索当前版本的 Markdown 标题、文件名和目录。空格分隔多个关键词，结果可按方向筛选。不检索全文。纯占位页和只含自动导航的目录页仍可从文件列表打开。
-- 文章页可点击路径中的任一级目录。点击“章节”可跳转到本文小节与同目录文章。阅读时跳过以 title 开头的 YAML 文件头，原文件和变更对比保留元数据。
-- 最近阅读在当前浏览器记录最多 12 篇 Markdown 文章的路径、版本和滚动位置，可从“最近阅读”清空。打开记录时保留原提交。浏览器禁用本地存储时，其他导航仍可用。
-- 点击“提交”切换版本，点击“变更”打开当前提交的对比，点击“清单”可展开或收起变更文件列表。对比中的站内链接在对应一侧的提交中打开。窄对比区域按块上下展示前后版本，目录变更分布按需展开。
-- 按 main 可达提交选择历史版本，所有正文读取都固定在完整 commit SHA。
-- 提交对比以第一父提交为基准；根提交与空版本对比。分类分布和文件状态来自 Git，识别内容完全相同的路径移动；带内容修改的移动可能显示为删除、新增。
-- Markdown 变更按段落对齐后渲染前后内容；源代码按文本行对齐，原图双栏预览。大文件或段落超限时显示完整对照，非文本文件保留路径与原文件入口。
-- 页面仅展示远端版本，公开页面不打包知识库正文、原图或本地阅读目录；按需从 GitHub 对应提交读取。不执行收录的 HTML、源码或命令。Markdown 使用随附的 MIT 许可 marked 库，原始 HTML 中仅保留有限安全标签。
-- GitHub Actions 从各版本的知识库、学习任务、项目文档生成标题与路径目录，相同内容树复用同一份导航。目录树、导航和变更使用静态 JSON，仅作为发布派生数据，不是知识库的记录或索引。仓库原生文件仍是唯一来源，不提交生成数据。
+页面从 GitHub 对应提交按需读取知识库、学习任务与项目文档，只展示远端版本；不打包正文、原图或本地阅读目录，不执行收录的 HTML、源码或命令。导航与变更静态 JSON 仅作发布派生数据，不替代仓库原生文件。
 
 ## 启用
-仓库管理员打开 Settings → Pages，选择 GitHub Actions 作为 Source。合并或推送 main 后自动部署，也可从 Actions 手动运行 Deploy versioned knowledge browser。
-若暂不使用 Actions，可选 Deploy from a branch，选择 main /docs；该方式按文件名和目录导航，从公共 GitHub API 逐页读取历史，受未授权 API 频率和每次提交最多 3,000 个变更文件的返回限制。建议使用 Actions 静态历史索引。
 
-本地预览：在提交这些文件后运行 `python 工具/build_pages.py --output /tmp/cskf-pages`，再运行 `python -m http.server 8080 --directory /tmp/cskf-pages` 后打开 http://localhost:8080 。正文仍需连接 GitHub，原来的本地 Python 阅读服务保持不变。
+仓库管理员在 Settings → Pages 选择 GitHub Actions 作为 Source；合并或推送 main 后自动部署，也可在 Actions 手动运行。不启用 Actions 时可选 Deploy from a branch（main /docs），但按公共 GitHub API 逐页读取，受未授权频率与单次提交最多 3,000 变更文件限制。
+
+本地预览：
+
+```powershell
+python 工具/build_pages.py --output /tmp/cskf-pages
+python -m http.server 8080 --directory /tmp/cskf-pages
+```
+
+打开 http://localhost:8080。正文仍需连接 GitHub；本地 Python 阅读服务见 [查询指南](查询指南.md)。
