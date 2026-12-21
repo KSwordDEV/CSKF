@@ -44,7 +44,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | 编号 | 专题 | 交付重点 | 目标目录 | 状态 |
 | --- | --- | --- | --- | --- |
 | A5 | 调用栈欺骗 | 栈回溯原理、栈帧伪造、线程栈欺骗实现拆解、参数欺骗与检测点 | 知识库/红队与对抗/终端检测机制深挖/调用栈欺骗 | WangWei_CM认领 |
-| A7 | 睡眠混淆与内存加密 | 计时器与 APC 机制、Ekko/Foliage/DeathSleep 等公开实现的加密-休眠-恢复流程，以及内存扫描盲区 | 知识库/红队与对抗/终端检测机制深挖/睡眠混淆与内存加密 | WangWei_CM认领 |
 | D4 | Kerberos 攻击族 | AS-REP Roasting、Kerberoasting、黄金/白银票据、S4U2Self/Proxy、委派、票据请求与日志特征 | 知识库/红队与对抗/凭据获取与身份攻击/Kerberos攻击族 | WangWei_CM认领 |
 | F1 | Sliver 源码架构拆解 | server/client/implant 结构、mTLS/HTTP/QUIC/DNS/WireGuard 传输、C2 profile、扩展与审计日志 | 知识库/红队与对抗/控制通道与远程任务/Sliver源码架构 | WangWei_CM认领 |
 | F2 | 开源 C2 框架架构对照 | Mythic、Havoc、Empire 等的任务模型、payload 生成、profile 与模块机制对照 | 知识库/红队与对抗/控制通道与远程任务/开源C2框架架构 | WangWei_CM认领 |
