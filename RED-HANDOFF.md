@@ -45,7 +45,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | --- | --- | --- | --- | --- |
 | A5 | 调用栈欺骗 | 栈回溯原理、栈帧伪造、线程栈欺骗实现拆解、参数欺骗与检测点 | 知识库/红队与对抗/终端检测机制深挖/调用栈欺骗 | WangWei_CM认领 |
 | A7 | 睡眠混淆与内存加密 | 计时器与 APC 机制、Ekko/Foliage/DeathSleep 等公开实现的加密-休眠-恢复流程，以及内存扫描盲区 | 知识库/红队与对抗/终端检测机制深挖/睡眠混淆与内存加密 | WangWei_CM认领 |
-| C1 | Windows 启动链全景 | UEFI/Bootmgr、Winlogon、Explorer、Run 键、启动目录、服务、驱动、计划任务、COM、WMI、Active Setup 的触发顺序与可见性对照 | 知识库/红队与对抗/持久化与启动链/Windows启动链全景 | WangWei_CM认领 |
 | C2 | Linux 持久化全景 | systemd unit/timer/generator、cron/anacron、init.d、rc.local、ld.so.preload、PAM、SSH、dbus、套接字激活、包管理钩子 | 知识库/红队与对抗/持久化与启动链/Linux持久化全景 | WangWei_CM认领 |
 | D4 | Kerberos 攻击族 | AS-REP Roasting、Kerberoasting、黄金/白银票据、S4U2Self/Proxy、委派、票据请求与日志特征 | 知识库/红队与对抗/凭据获取与身份攻击/Kerberos攻击族 | WangWei_CM认领 |
 | F1 | Sliver 源码架构拆解 | server/client/implant 结构、mTLS/HTTP/QUIC/DNS/WireGuard 传输、C2 profile、扩展与审计日志 | 知识库/红队与对抗/控制通道与远程任务/Sliver源码架构 | WangWei_CM认领 |
