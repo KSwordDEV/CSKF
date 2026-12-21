@@ -1,18 +1,18 @@
 # 来源说明：内核模块与 rootkit 分析
 
-本页登记 `知识库/红队与对抗/Linux与内核攻防/内核模块与rootkit分析/` 专题的上游来源、固定提交、许可与校验方式。取得日期：上游原文 **2026-12-20**；本来源说明 **2026-12-21**。
+本页登记 `知识库/Linux/Linux与内核攻防/内核模块与rootkit分析/` 专题的上游来源、固定提交、许可与校验方式。取得日期：上游原文 **2026-12-20**；本来源说明 **2026-12-21**。
 
 ## 一、已归档来源
 
 | 上游 | 发布者 | 固定提交 | 许可 | 归档目录 | 选定范围 |
 | --- | --- | --- | --- | --- | --- |
-| [linux](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git) | torvalds | `adc218676eef25575469234709c2d87185ca223a`（v6.12） | GPL-2.0（`COPYING`、`LICENSES/preferred/GPL-2.0`、`LICENSES/exceptions/Linux-syscall-note`） | [知识库/红队与对抗/Linux与内核攻防/内核模块与rootkit分析/上游原文/linux](../../../../知识库/红队与对抗/Linux与内核攻防/内核模块与rootkit分析/上游原文/linux) | `Documentation/admin-guide/{tainted-kernels,module-signing}.rst`、`Documentation/trace/{kprobes,kprobetrace,ftrace-uses}.rst`、`kernel/module/{main,procfs,sysfs,signing,kallsyms,tracking}.c`、`kernel/module/internal.h`、`include/linux/{module,list,kprobes,ftrace,kallsyms,proc_fs,seq_file}.h`、`include/uapi/linux/module.h`、`kernel/{kprobes.c,kallsyms.c,params.c}`、`kernel/trace/ftrace.c`、`fs/proc/{generic,base,inode,root}.c`、`COPYING`、`LICENSES/...`（31 个文件） |
-| Diamorphine | m0nad | `7f0aaf1a60797558330b2a30f45017a255da38ef` | BSD-3-Clause（`LICENSE.txt`）；`diamorphine.c:709` `MODULE_LICENSE("Dual BSD/GPL")` | [上游原文/Diamorphine](../../../../知识库/红队与对抗/Linux与内核攻防/内核模块与rootkit分析/上游原文/Diamorphine) | `diamorphine.c`、`diamorphine.h`、`Makefile`、`README.md`、`LICENSE.txt`（5 个文件） |
-| LiME | 504ensicsLabs | `7511bffe797df9d87ae4db853ef123745cc5bc2c` | GPL-2.0-only（`LICENSE` 为 GPLv2 全文；源文件 `SPDX-License-Identifier: GPL-2.0-only`，`src/main.c:9`） | [上游原文/LiME](../../../../知识库/红队与对抗/Linux与内核攻防/内核模块与rootkit分析/上游原文/LiME) | `src/{main.c,lime.h,disk.c,tcp.c}`、`README.md`、`LICENSE`（6 个文件） |
-| ftrace-hook | ilammy | `ff7bad4cd3de3d5ed8fe2baf8a1676d1cec7b5d8` | GPL-2.0（`LICENSE`）；`ftrace_hook.c:21` `MODULE_LICENSE("GPL")` | [上游原文/ftrace-hook](../../../../知识库/红队与对抗/Linux与内核攻防/内核模块与rootkit分析/上游原文/ftrace-hook) | `ftrace_hook.c`、`LICENSE`、`Makefile`、`README.rst`（4 个文件） |
-| kmod | kmod-project | `dfdaf669bf2c432527911341db17dac68c9c2dca` | LGPL-2.1（`COPYING`）；`tools/*.c` 与 `libkmod/libkmod-module.c` 头部 `SPDX-License-Identifier: GPL-2.0-or-later`（`tools/insmod.c:1`、`tools/lsmod.c:1`） | [上游原文/kmod](../../../../知识库/红队与对抗/Linux与内核攻防/内核模块与rootkit分析/上游原文/kmod) | `man/{kmod,insmod,rmmod,lsmod,modinfo,modprobe}.8.scd`、`man/modprobe.d.5.scd`、`libkmod/libkmod-module.c`、`tools/{insmod,lsmod}.c`、`COPYING`（11 个文件） |
+| [linux](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git) | torvalds | `adc218676eef25575469234709c2d87185ca223a`（v6.12） | GPL-2.0（`COPYING`、`LICENSES/preferred/GPL-2.0`、`LICENSES/exceptions/Linux-syscall-note`） | [知识库/Linux/Linux与内核攻防/内核模块与rootkit分析/上游原文/linux](../../../Linux/Linux与内核攻防/内核模块与rootkit分析/上游原文/linux) | `Documentation/admin-guide/{tainted-kernels,module-signing}.rst`、`Documentation/trace/{kprobes,kprobetrace,ftrace-uses}.rst`、`kernel/module/{main,procfs,sysfs,signing,kallsyms,tracking}.c`、`kernel/module/internal.h`、`include/linux/{module,list,kprobes,ftrace,kallsyms,proc_fs,seq_file}.h`、`include/uapi/linux/module.h`、`kernel/{kprobes.c,kallsyms.c,params.c}`、`kernel/trace/ftrace.c`、`fs/proc/{generic,base,inode,root}.c`、`COPYING`、`LICENSES/...`（31 个文件） |
+| Diamorphine | m0nad | `7f0aaf1a60797558330b2a30f45017a255da38ef` | BSD-3-Clause（`LICENSE.txt`）；`diamorphine.c:709` `MODULE_LICENSE("Dual BSD/GPL")` | [上游原文/Diamorphine](../../../Linux/Linux与内核攻防/内核模块与rootkit分析/上游原文/Diamorphine) | `diamorphine.c`、`diamorphine.h`、`Makefile`、`README.md`、`LICENSE.txt`（5 个文件） |
+| LiME | 504ensicsLabs | `7511bffe797df9d87ae4db853ef123745cc5bc2c` | GPL-2.0-only（`LICENSE` 为 GPLv2 全文；源文件 `SPDX-License-Identifier: GPL-2.0-only`，`src/main.c:9`） | [上游原文/LiME](../../../Linux/Linux与内核攻防/内核模块与rootkit分析/上游原文/LiME) | `src/{main.c,lime.h,disk.c,tcp.c}`、`README.md`、`LICENSE`（6 个文件） |
+| ftrace-hook | ilammy | `ff7bad4cd3de3d5ed8fe2baf8a1676d1cec7b5d8` | GPL-2.0（`LICENSE`）；`ftrace_hook.c:21` `MODULE_LICENSE("GPL")` | [上游原文/ftrace-hook](../../../Linux/Linux与内核攻防/内核模块与rootkit分析/上游原文/ftrace-hook) | `ftrace_hook.c`、`LICENSE`、`Makefile`、`README.rst`（4 个文件） |
+| kmod | kmod-project | `dfdaf669bf2c432527911341db17dac68c9c2dca` | LGPL-2.1（`COPYING`）；`tools/*.c` 与 `libkmod/libkmod-module.c` 头部 `SPDX-License-Identifier: GPL-2.0-or-later`（`tools/insmod.c:1`、`tools/lsmod.c:1`） | [上游原文/kmod](../../../Linux/Linux与内核攻防/内核模块与rootkit分析/上游原文/kmod) | `man/{kmod,insmod,rmmod,lsmod,modinfo,modprobe}.8.scd`、`man/modprobe.d.5.scd`、`libkmod/libkmod-module.c`、`tools/{insmod,lsmod}.c`、`COPYING`（11 个文件） |
 
-`modprobe.d.5.scd` 说明：该文件在 [Linux持久化全景/上游原文/kmod](../../../../知识库/红队与对抗/持久化与启动链/Linux持久化全景/上游原文/kmod/man/modprobe.d.5.scd) 已有同版本归档；本专题保留了一份以便 `上游原文/kmod` 自洽，正文的“不重复复制”说明与该校验并存。以 `上游原文/SHA256SUMS.txt` 为准。
+`modprobe.d.5.scd` 说明：该文件在 [Linux持久化全景/上游原文/kmod](../../../检测响应/持久化与启动链/Linux持久化全景/上游原文/kmod/man/modprobe.d.5.scd) 已有同版本归档；本专题保留了一份以便 `上游原文/kmod` 自洽，正文的“不重复复制”说明与该校验并存。以 `上游原文/SHA256SUMS.txt` 为准。
 
 ## 二、仅登记未复制
 
@@ -41,4 +41,4 @@
 4. `/proc/<pid>/stat` 的 `flags` 字段是否直接导出 `task->flags`（用于查 `PF_INVISIBLE=0x01000000`）为推演，需实测确认。
 5. 规则（Sigma/YARA/Suricata 方向）未用工具做语法校验，也未做样本命中验证。
 6. `arch/x86` 的 `x64_sys_call` 生成代码未归档，`flipswitch_func` 的适用范围（具体内核版本/配置）只按 Diamorphine 源码注释与 `LINUX_VERSION_CODE` 条件推断。
-7. kmod 中 `modprobe.d.5.scd` 与 [Linux持久化全景](../../../../知识库/红队与对抗/持久化与启动链/Linux持久化全景/上游原文/kmod) 的归档重复，未做去重处理（两份内容一致，提交相同）。
+7. kmod 中 `modprobe.d.5.scd` 与 [Linux持久化全景](../../../检测响应/持久化与启动链/Linux持久化全景/上游原文/kmod) 的归档重复，未做去重处理（两份内容一致，提交相同）。

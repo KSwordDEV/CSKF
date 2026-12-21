@@ -1,15 +1,15 @@
 # ADCS 与 PKI 攻击：来源说明
 
-本说明对应专题 [ADCS 与 PKI 攻击](../../../红队与对抗/凭据获取与身份攻击/ADCS与PKI攻击/README.md)。记录该专题归档的来源、固定提交、取得日期、许可依据、选定/排除范围，以及只登记未复制的研究文章。取得日期统一为 **2026-12-20**。
+本说明对应专题 [ADCS 与 PKI 攻击](../../../身份权限/凭据获取与身份攻击/ADCS与PKI攻击/README.md)。记录该专题归档的来源、固定提交、取得日期、许可依据、选定/排除范围，以及只登记未复制的研究文章。取得日期统一为 **2026-12-20**。
 
 ## 一、已归档并复制选定文件的来源
 
 | 上游 / 发布者 | 仓库 URL | 固定提交 | 许可依据 | 归档目录 | 选取与排除 |
 | --- | --- | --- | --- | --- | --- |
-| ly4k / Certipy（作者 ly4k） | <https://github.com/ly4k/Certipy> | `3ae34426c58d266a1979ff9607514c3d7fe1aa21` | MIT；归档 `Certipy/LICENSE` 为 MIT 全文，版权声明保留。库内 [开源红队工具手册/Certipy](../../../红队与对抗/开源红队工具手册/Certipy/README.md) 为同一来源。 | [上游原文/Certipy](../../../红队与对抗/凭据获取与身份攻击/ADCS与PKI攻击/上游原文/Certipy/README.md) | 选 `README.md`、LICENSE、`commands/{find,ca,relay}.py`、`lib/{req,channel_binding,constants}.py`；排除测试、CI/配置、其余命令、缓存与构建产物。 |
-| MicrosoftDocs / windowsserverdocs（Microsoft Learn AD CS 文档） | <https://github.com/MicrosoftDocs/windowsserverdocs> | `2bba87e96cb3fca7eecb177c4a75686160c4742d` | 仓库根 `LICENSE` 为 Creative Commons Attribution 4.0 International（CC BY 4.0）；文档需保留署名与许可。归档 `microsoft-windowsserverdocs/LICENSE` 保留原文。 | [上游原文/microsoft-windowsserverdocs](../../../红队与对抗/凭据获取与身份攻击/ADCS与PKI攻击/上游原文/microsoft-windowsserverdocs/LICENSE) | 仅取 `WindowsServerDocs/identity/ad-cs/` 下 7 篇直接相关 Markdown 与 LICENSE；排除图片、其他页面、历史目录、构建文件。 |
-| GhostPack / Certify | <https://github.com/GhostPack/Certify> | `ce9a4d27d2f18d391c141ebdc8cb82fa5f6b88e3` | 3-clause BSD；`LICENSE` 首行为 “Certify is provided under the 3-clause BSD license below.”，归档保留版权声明与条款。 | [上游原文/GhostPack-Certify](../../../红队与对抗/凭据获取与身份攻击/ADCS与PKI攻击/上游原文/GhostPack-Certify/README.md) | 选 `README.md`、LICENSE、模板/CA/Domain 与 Web Enrollment 相关 `.cs`；排除工程文件、构建产物、混淆/二进制发布物、其余命令和图片。 |
-| GhostPack / PSPKIAudit | <https://github.com/GhostPack/PSPKIAudit> | `ab1c606daf46df2e4bf413ce55d32733ad872c66` | MS-PL（Microsoft Public License）；归档 `License.md` 保留全文。README 标明 beta，并提示未发现漏洞不保证安全、缓解不保证不中断业务。 | [上游原文/GhostPack-PSPKIAudit](../../../红队与对抗/凭据获取与身份攻击/ADCS与PKI攻击/上游原文/GhostPack-PSPKIAudit/README.md) | 选 `README.md`、`License.md`、`Code/Invoke-PKIAudit.ps1`、`Code/Get-CertRequest.ps1`；排除发行包/构建脚本/其他脚本/图片。 |
+| ly4k / Certipy（作者 ly4k） | <https://github.com/ly4k/Certipy> | `3ae34426c58d266a1979ff9607514c3d7fe1aa21` | MIT；归档 `Certipy/LICENSE` 为 MIT 全文，版权声明保留。库内 [开源红队工具手册/Certipy](../../引用原文/开源红队工具手册/Certipy/README.md) 为同一来源。 | [上游原文/Certipy](../../../身份权限/凭据获取与身份攻击/ADCS与PKI攻击/上游原文/Certipy/README.md) | 选 `README.md`、LICENSE、`commands/{find,ca,relay}.py`、`lib/{req,channel_binding,constants}.py`；排除测试、CI/配置、其余命令、缓存与构建产物。 |
+| MicrosoftDocs / windowsserverdocs（Microsoft Learn AD CS 文档） | <https://github.com/MicrosoftDocs/windowsserverdocs> | `2bba87e96cb3fca7eecb177c4a75686160c4742d` | 仓库根 `LICENSE` 为 Creative Commons Attribution 4.0 International（CC BY 4.0）；文档需保留署名与许可。归档 `microsoft-windowsserverdocs/LICENSE` 保留原文。 | [上游原文/microsoft-windowsserverdocs](../../../身份权限/凭据获取与身份攻击/ADCS与PKI攻击/上游原文/microsoft-windowsserverdocs/LICENSE) | 仅取 `WindowsServerDocs/identity/ad-cs/` 下 7 篇直接相关 Markdown 与 LICENSE；排除图片、其他页面、历史目录、构建文件。 |
+| GhostPack / Certify | <https://github.com/GhostPack/Certify> | `ce9a4d27d2f18d391c141ebdc8cb82fa5f6b88e3` | 3-clause BSD；`LICENSE` 首行为 “Certify is provided under the 3-clause BSD license below.”，归档保留版权声明与条款。 | [上游原文/GhostPack-Certify](../../../身份权限/凭据获取与身份攻击/ADCS与PKI攻击/上游原文/GhostPack-Certify/README.md) | 选 `README.md`、LICENSE、模板/CA/Domain 与 Web Enrollment 相关 `.cs`；排除工程文件、构建产物、混淆/二进制发布物、其余命令和图片。 |
+| GhostPack / PSPKIAudit | <https://github.com/GhostPack/PSPKIAudit> | `ab1c606daf46df2e4bf413ce55d32733ad872c66` | MS-PL（Microsoft Public License）；归档 `License.md` 保留全文。README 标明 beta，并提示未发现漏洞不保证安全、缓解不保证不中断业务。 | [上游原文/GhostPack-PSPKIAudit](../../../身份权限/凭据获取与身份攻击/ADCS与PKI攻击/上游原文/GhostPack-PSPKIAudit/README.md) | 选 `README.md`、`License.md`、`Code/Invoke-PKIAudit.ps1`、`Code/Get-CertRequest.ps1`；排除发行包/构建脚本/其他脚本/图片。 |
 
 固定提交均通过本地克隆后的 `git rev-parse HEAD` 核验。正文与拆解注释中的行号对应这些提交副本。未改动上游源码或文档；补充解释、注释与检测设计写在专题目录，归档原文路径独立。
 

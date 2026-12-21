@@ -4,7 +4,7 @@
 
 - **slug**：云身份与OAuth滥用（专题目录、来源说明与交接目录同名）。
 - **专题范围**：D7 云身份与 OAuth 滥用——Entra ID 委派/应用权限、同意与同意钓鱼、OAuth 2.0 设备授权流程（RFC 8628）、OAuth 安全最佳实践（RFC 9700）、MSAL Python 与 ROADtools 的设备码实现、AWS IAM 角色信任、`iam:PassRole` 与 CloudTrail 记录边界、AWS/Azure 实例元数据与托管标识凭据链。只做机理与防御分析。
-- **归档目录**：[知识库/红队与对抗/容器与云原生/云身份与OAuth滥用](../../../红队与对抗/容器与云原生/云身份与OAuth滥用/README.md)。
+- **归档目录**：[知识库/云与容器/容器与云原生/云身份与OAuth滥用](../../../云与容器/容器与云原生/云身份与OAuth滥用/README.md)。
 - **取得日期**：全部归档上游文件与 RFC 文本统一为 **2026-12-20**；本说明编写与校验日期为 **2026-12-21**。
 - **证据状态**：仅静态阅读与源码分析；未登录 Microsoft Entra/AWS 控制台，未调用 Graph、STS、IMDS、Entra token 端点，未发起设备码流程、同意授权、令牌交换或 AssumeRole，未安装、导入或运行 MSAL Python/ROADtools/botocore，未执行检测规则或任何攻击/测试命令。本机实测为空。
 - **归档方式**：公开 GitHub 仓库浅克隆到临时目录，以 `git rev-parse HEAD` 记录提交，再用 `git show <commit>:<path>` 导出选定文件并保留仓库内相对路径与许可文件；RFC 从 RFC Editor 下载纯文本。AWS IAM 文档内容提交与取得时 HEAD 不同，取法见下。临时克隆在交付前删除；不含 `.git`、二进制、图片、构建产物。原文与补写内容分开，补写部分按项目 MIT 许可发布。
@@ -81,7 +81,7 @@
 ## 校验清单
 
 - **总计**：43 个上游文件，1,085,952 字节；最大单文件 160,177 字节（`msal-python/msal/application.py`），全部小于 5 MB。
-- **上游说明与清单**：[上游原文/README.md](../../../红队与对抗/容器与云原生/云身份与OAuth滥用/上游原文/README.md)、[上游原文/SHA256SUMS.txt](../../../红队与对抗/容器与云原生/云身份与OAuth滥用/上游原文/SHA256SUMS.txt)。
+- **上游说明与清单**：[上游原文/README.md](../../../云与容器/容器与云原生/云身份与OAuth滥用/上游原文/README.md)、[上游原文/SHA256SUMS.txt](../../../云与容器/容器与云原生/云身份与OAuth滥用/上游原文/SHA256SUMS.txt)。
 - **校验命令**（在上游原文目录执行）：`sha256sum -c SHA256SUMS.txt`。
 - **校验结果**：2026-12-21 执行完成，43 条全部返回 `OK`，退出码 0。SHA 清单覆盖除 `上游原文/README.md` 与 `SHA256SUMS.txt` 自身以外的全部上游内容文件（含各来源 README 与许可）。
 - **固定提交比对**：entra-docs 14 个、botocore 4 个、msal-python 5 个、ROADtools 3 个、aws-iam-docs 12 个均与对应固定提交的 Git 对象字节一致；ATT&CK 仓库的 `LICENSE.txt`、`README.md` 与固定提交字节一致；派生 STIX 子集的 6 个对象与固定提交完整 bundle 中同 ID 对象完全相等。

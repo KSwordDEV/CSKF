@@ -1,6 +1,6 @@
 # eBPF 监控与内核可见性：来源说明
 
-本说明对应专题 [eBPF 监控与内核可见性](../../../红队与对抗/Linux与内核攻防/eBPF监控与内核可见性/README.md)。归档日期统一记为 **2026-12-20**，本说明整理日期为 **2026-12-21**。保存内容全部是公开源码、文档、规则与许可文本，以及本库补写说明；未保存真实凭据、个人数据或任何恶意载荷二进制。这是静态资料归档，未编译、加载或运行上游项目、示例、测试和检测规则。
+本说明对应专题 [eBPF 监控与内核可见性](../../../Linux/Linux与内核攻防/eBPF监控与内核可见性/README.md)。归档日期统一记为 **2026-12-20**，本说明整理日期为 **2026-12-21**。保存内容全部是公开源码、文档、规则与许可文本，以及本库补写说明；未保存真实凭据、个人数据或任何恶意载荷二进制。这是静态资料归档，未编译、加载或运行上游项目、示例、测试和检测规则。
 
 ## 1. 已归档来源清单
 
@@ -30,11 +30,11 @@
 - 火绒安全 — eBPF Rootkit 分析报告：<https://www.huorong.cn/document/tech/vir_report/2027>。要点：样本使用多个 tracepoint 程序与多个 map 的公开描述。
 - Gui774ume/ebpfkit：<https://github.com/Gui774ume/ebpfkit>（HEAD `5727985eab7eca7255ca5cb7c74133c0074e3324`）及其监控项目 <https://github.com/Gui774ume/ebpfkit-monitor>（HEAD `d5876ce2085d8f61da035b6321757923276445e5`）。仅登记，未归档，未核实许可与文件范围，正文未引用其代码行号。
 
-任务书提及的 “nohide” 未检索到同名公开 eBPF 项目（GitHub 仓库搜索、代码搜索与对已归档 bad-bpf/nysm/TripleCross/Tetragon 源码的关键字检索均无结果）；专题按“不隐藏名单/反隐藏”概念处理并标注待核实，见 [检测映射](../../../红队与对抗/Linux与内核攻防/eBPF监控与内核可见性/检测映射.md) 第 6 节。
+任务书提及的 “nohide” 未检索到同名公开 eBPF 项目（GitHub 仓库搜索、代码搜索与对已归档 bad-bpf/nysm/TripleCross/Tetragon 源码的关键字检索均无结果）；专题按“不隐藏名单/反隐藏”概念处理并标注待核实，见 [检测映射](../../../Linux/Linux与内核攻防/eBPF监控与内核可见性/检测映射.md) 第 6 节。
 
 ## 3. 取得方式与选定范围
 
-从上述 GitHub 仓库按固定提交经 `raw.githubusercontent.com` 取得文本文件，经本地代理 `http://127.0.0.1:17897`；按 [上游原文/README.md](../../../红队与对抗/Linux与内核攻防/eBPF监控与内核可见性/上游原文/README.md) 的目录结构保存。未对上游运行脚本、构建、测试或应用补丁。选取原则：
+从上述 GitHub 仓库按固定提交经 `raw.githubusercontent.com` 取得文本文件，经本地代理 `http://127.0.0.1:17897`；按 [上游原文/README.md](../../../Linux/Linux与内核攻防/eBPF监控与内核可见性/上游原文/README.md) 的目录结构保存。未对上游运行脚本、构建、测试或应用补丁。选取原则：
 
 - **Linux 内核**：选取 `include/uapi/linux/{bpf,bpf_common}.h`、`include/linux/bpf.h`、`kernel/bpf/{syscall,verifier,ringbuf,arraymap,bpf_lsm}.c`、`kernel/trace/bpf_trace.c`、`Documentation/bpf/{index,ringbuf,btf,verifier}.rst`、`samples/bpf/trace_output{,_user}.c` 及 3 个许可文件。用于核对 `bpf()` 命令、程序/map 类型、helper 编号与文档注释、验证器入口与权限分级、ring buffer 与 array map 实现、BPF LSM hook 表、`bpf_probe_write_user` 与 `bpf_override_return` 实现。排除完整内核树、其他架构、测试与未引用的子系统。
 - **libbpf**：保存 `LICENSE`、`LICENSE.BSD-2-Clause` 与 `src/{bpf_helpers.h,bpf_core_read.h,bpf_tracing.h,libbpf.h}`。用于核对 `SEC()`、map 定义宏、CO-RE 读取宏、寄存器宏与用户态 API 声明；其余源文件与构建产物排除。
@@ -52,11 +52,11 @@
 
 ## 5. 校验清单
 
-目标目录 [上游原文/SHA256SUMS.txt](../../../红队与对抗/Linux与内核攻防/eBPF监控与内核可见性/上游原文/SHA256SUMS.txt) 共 82 条，逐项覆盖 9 个来源目录的全部归档文件（linux 18、libbpf 6、bcc 7、cilium-ebpf 14、tetragon 7、falco-rules 3、bad-bpf 10、nysm 4、triplecross 13）。归档时用 Python 按清单重算 SHA-256，82 条全部一致、无缺失文件。清单不包含专题派生文档、`上游原文/README.md` 与 `SHA256SUMS.txt` 自身。校验方式：在 `上游原文/` 下执行 `sha256sum -c SHA256SUMS.txt`（Windows 环境可用 `python -c` 按清单重算比对）。
+目标目录 [上游原文/SHA256SUMS.txt](../../../Linux/Linux与内核攻防/eBPF监控与内核可见性/上游原文/SHA256SUMS.txt) 共 82 条，逐项覆盖 9 个来源目录的全部归档文件（linux 18、libbpf 6、bcc 7、cilium-ebpf 14、tetragon 7、falco-rules 3、bad-bpf 10、nysm 4、triplecross 13）。归档时用 Python 按清单重算 SHA-256，82 条全部一致、无缺失文件。清单不包含专题派生文档、`上游原文/README.md` 与 `SHA256SUMS.txt` 自身。校验方式：在 `上游原文/` 下执行 `sha256sum -c SHA256SUMS.txt`（Windows 环境可用 `python -c` 按清单重算比对）。
 
 ## 6. 未执行声明
 
-未编译任何 BPF C 代码或 Go/Rust 程序；未加载任何 BPF 程序、map 或 link 到内核；未运行 bad-bpf、nysm、TripleCross、Tetragon、Falco 或 bcc 工具；未在目标主机核对 `kernel.unprivileged_bpf_disabled`、`CONFIG_BPF_KPROBE_OVERRIDE`、`CONFIG_BPF_LSM`、`/sys/kernel/btf/vmlinux`、`/sys/kernel/security/lsm`、`CONFIG_AUDIT` 与内核日志；未采集 auditd/eBPF/内核/网络日志。机制推导见 [机制与源码拆解](../../../红队与对抗/Linux与内核攻防/eBPF监控与内核可见性/机制与源码拆解.md)，观测点与规则方向见 [检测映射](../../../红队与对抗/Linux与内核攻防/eBPF监控与内核可见性/检测映射.md)。
+未编译任何 BPF C 代码或 Go/Rust 程序；未加载任何 BPF 程序、map 或 link 到内核；未运行 bad-bpf、nysm、TripleCross、Tetragon、Falco 或 bcc 工具；未在目标主机核对 `kernel.unprivileged_bpf_disabled`、`CONFIG_BPF_KPROBE_OVERRIDE`、`CONFIG_BPF_LSM`、`/sys/kernel/btf/vmlinux`、`/sys/kernel/security/lsm`、`CONFIG_AUDIT` 与内核日志；未采集 auditd/eBPF/内核/网络日志。机制推导见 [机制与源码拆解](../../../Linux/Linux与内核攻防/eBPF监控与内核可见性/机制与源码拆解.md)，观测点与规则方向见 [检测映射](../../../Linux/Linux与内核攻防/eBPF监控与内核可见性/检测映射.md)。
 
 ## 7. 已知缺口
 

@@ -1,14 +1,14 @@
 # Linux 提权：来源说明
 
-本说明对应专题 [Linux 提权](../../../红队与对抗/Linux与内核攻防/Linux提权/README.md)。归档取得日期统一记为 2026-12-20，本说明整理日期 2026-12-21。所有上游原文以固定提交克隆后按选定范围复制到专题的 `上游原文/` 目录，未改动文件内容；本专题的补写文字另存为独立 Markdown 文件。
+本说明对应专题 [Linux 提权](../../../Linux/Linux与内核攻防/Linux提权/README.md)。归档取得日期统一记为 2026-12-20，本说明整理日期 2026-12-21。所有上游原文以固定提交克隆后按选定范围复制到专题的 `上游原文/` 目录，未改动文件内容；本专题的补写文字另存为独立 Markdown 文件。
 
 ## 1. 已归档并复制全文来源
 
 | 上游 | 发布者 | 固定提交 | 许可 | 归档目录 | 选定范围 |
 | --- | --- | --- | --- | --- | --- |
-| GTFOBins/GTFOBins.github.io | GTFOBins 维护者（<https://github.com/GTFOBins/GTFOBins.github.io>） | `acd524623f9c406acedd2754ebd9c2431f3675ad` | GPL-3.0（`上游原文/gtfobins/LICENSE`） | [gtfobins](../../../../知识库/红队与对抗/Linux与内核攻防/Linux提权/上游原文/gtfobins/) | `_gtfobins/` 全部 478 个条目文件、`README.md`、`scope.md`、`api.json`、`mitre.json`、`LICENSE` |
-| mzet-/linux-exploit-suggester | mzet-（<https://github.com/mzet-/linux-exploit-suggester>） | `ac83741d8fd315ad5b3aae0cb3c32a715edee76a` | GPL-3.0（`上游原文/les/LICENSE`） | [les](../../../../知识库/红队与对抗/Linux与内核攻防/Linux提权/上游原文/les/) | `linux-exploit-suggester.sh`（`VERSION=v1.2`）、`README.md`、`CHANGELOG`、`LICENSE` |
-| peass-ng/PEASS-ng | PEASS-ng 维护者（<https://github.com/peass-ng/PEASS-ng>） | `4de11b0bfd5fb1d58834172aa95afd2843d3b286` | GPL-3.0（`上游原文/peass/LICENSE`） | [peass](../../../../知识库/红队与对抗/Linux与内核攻防/Linux提权/上游原文/peass/) | `linPEAS/README.md`、`linPEAS/builder/linpeas_parts/` 下 34 个文件（清单见 [上游原文/README.md](../../../../知识库/红队与对抗/Linux与内核攻防/Linux提权/上游原文/README.md)）、`LICENSE` |
+| GTFOBins/GTFOBins.github.io | GTFOBins 维护者（<https://github.com/GTFOBins/GTFOBins.github.io>） | `acd524623f9c406acedd2754ebd9c2431f3675ad` | GPL-3.0（`上游原文/gtfobins/LICENSE`） | [gtfobins](../../../Linux/Linux与内核攻防/Linux提权/上游原文/gtfobins/) | `_gtfobins/` 全部 478 个条目文件、`README.md`、`scope.md`、`api.json`、`mitre.json`、`LICENSE` |
+| mzet-/linux-exploit-suggester | mzet-（<https://github.com/mzet-/linux-exploit-suggester>） | `ac83741d8fd315ad5b3aae0cb3c32a715edee76a` | GPL-3.0（`上游原文/les/LICENSE`） | [les](../../../Linux/Linux与内核攻防/Linux提权/上游原文/les/) | `linux-exploit-suggester.sh`（`VERSION=v1.2`）、`README.md`、`CHANGELOG`、`LICENSE` |
+| peass-ng/PEASS-ng | PEASS-ng 维护者（<https://github.com/peass-ng/PEASS-ng>） | `4de11b0bfd5fb1d58834172aa95afd2843d3b286` | GPL-3.0（`上游原文/peass/LICENSE`） | [peass](../../../Linux/Linux与内核攻防/Linux提权/上游原文/peass/) | `linPEAS/README.md`、`linPEAS/builder/linpeas_parts/` 下 34 个文件（清单见 [上游原文/README.md](../../../Linux/Linux与内核攻防/Linux提权/上游原文/README.md)）、`LICENSE` |
 
 说明：
 
@@ -23,14 +23,14 @@
 | --- | --- | --- | --- |
 | exploitdb（Exploit-DB）具体 PoC 代码 | 未固定 | 版权与体积；本专题只做机制说明，不复制利用代码 | 机制文中以 CVE 编号与公开分析文章引用 |
 | Qualys 的 Baron Samedit 分析文章、PwnKit 分析文章 | 未固定（URL 引用） | 第三方文章版权，未取得复制许可 | 仅链接引用（见机制文 §4.3、§4.4） |
-| PEASS-ng 其余文件（其他 linPEAS 脚本、tests、图片、winPEAS 等） | 同 PEASS-ng 提交 | 与本专题机制无关；控制总量 | 不复制，[上游原文/README.md](../../../../知识库/红队与对抗/Linux与内核攻防/Linux提权/上游原文/README.md) 的排除范围中列明 |
+| PEASS-ng 其余文件（其他 linPEAS 脚本、tests、图片、winPEAS 等） | 同 PEASS-ng 提交 | 与本专题机制无关；控制总量 | 不复制，[上游原文/README.md](../../../Linux/Linux与内核攻防/Linux提权/上游原文/README.md) 的排除范围中列明 |
 | GTFOBins 站点构建脚本与网站页面（Jekyll 模板、`_layouts` 等） | 同 GTFOBins 提交 | 站点生成物，非条目数据 | 不复制 |
 
 本专题未复制任何漏洞利用代码、未下载任何二进制载荷。
 
 ## 3. 取得方式与选定范围
 
-- 取得方式：在 `work/redteam/g1-linux-privesc/tmp/` 下对三个仓库各做一次浅克隆，记录 `git rev-parse HEAD` 与提交日期，然后按第 1 节的范围复制到 `知识库/红队与对抗/Linux与内核攻防/Linux提权/上游原文/`，保留各仓库 `LICENSE`。
+- 取得方式：在 `work/redteam/g1-linux-privesc/tmp/` 下对三个仓库各做一次浅克隆，记录 `git rev-parse HEAD` 与提交日期，然后按第 1 节的范围复制到 `知识库/Linux/Linux与内核攻防/Linux提权/上游原文/`，保留各仓库 `LICENSE`。
 - 复制后计算 `SHA256SUMS.txt`（相对 `上游原文/` 目录，格式 `hash  ./相对路径`），逐条复验；复验结果见第 4 节。
 - 读取方式：只对复制后的文件做静态阅读（读脚本文本、YAML 条目），未执行任何上游脚本。
 - 临时克隆目录：`work/redteam/g1-linux-privesc/tmp/` 已在归档与校验完成后清理；清理记录见工作包 handoff（`work/redteam/g1-linux-privesc/handoff.md`，不属知识库正文）。

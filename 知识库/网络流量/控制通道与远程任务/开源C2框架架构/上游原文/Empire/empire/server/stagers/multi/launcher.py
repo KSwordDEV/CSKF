@@ -1,0 +1,138 @@
+from empire.server.core.exceptions import StagerGenerationException
+
+
+class Stager:
+    def __init__(self, mainMenu):
+        self.info = {
+            "Name": "Launcher",
+            "Authors": [
+                {
+                    "Name": "Will Schroeder",
+                    "Handle": "@harmj0y",
+                    "Link": "https://twitter.com/harmj0y",
+                }
+            ],
+            "Description": "Generates a one-liner stage0 launcher for Empire.",
+            "Comments": [""],
+        }
+
+        self.options = {
+            "Listener": {
+                "Description": "Listener to generate stager for.",
+                "Required": True,
+                "Value": "",
+            },
+            "Language": {
+                "Description": "Language of the stager to generate.",
+                "Required": True,
+                "Value": "powershell",
+                "SuggestedValues": [
+                    "powershell",
+                    "python",
+                    "ironpython",
+                    "csharp",
+                    "go",
+                ],
+                "Strict": True,
+            },
+            "OutFile": {
+                "Description": "Filename that should be used for the generated output.",
+                "Required": False,
+                "Value": "",
+            },
+            "Base64": {
+                "Description": "Base64 encode the output.",
+                "Required": True,
+                "Value": True,
+            },
+            "Obfuscate": {
+                "Description": "Obfuscate the launcher powershell code, uses the ObfuscateCommand for obfuscation types.",
+                "Required": False,
+                "Value": False,
+                "DependsOn": [{"name": "Language", "values": ["powershell"]}],
+            },
+            "ObfuscateCommand": {
+                "Description": "The Invoke-Obfuscation command to use.",
+                "Required": False,
+                "Value": r"Token\All\1",
+                "DependsOn": [
+                    {"name": "Language", "values": ["powershell"]},
+                    {"name": "Obfuscate", "values": ["True"]},
+                ],
+            },
+            "UserAgent": {
+                "Description": "User-agent string to use for the staging request (default, none, or other).",
+                "Required": False,
+                "Value": "default",
+            },
+            "Proxy": {
+                "Description": "Proxy to use for request (default, none, or other).",
+                "Required": False,
+                "Value": "default",
+            },
+            "ProxyCreds": {
+                "Description": r"Proxy credentials ([domain\]username:password) to use for request (default, none, or other).",
+                "Required": False,
+                "Value": "default",
+            },
+            "Bypasses": {
+                "Description": "Bypasses as a space separated list to be prepended to the launcher",
+                "Required": False,
+                "Value": "",
+                "BypassLanguage": "powershell",
+                "BypassLanguageOverrides": {"python": "python"},
+            },
+        }
+
+        self.mainMenu = mainMenu
+
+    def generate(self):
+        # extract all of our options
+        language = self.options["Language"]["Value"]
+        listener_name = self.options["Listener"]["Value"]
+        base64 = self.options["Base64"]["Value"]
+        obfuscate = self.options["Obfuscate"]["Value"]
+        obfuscate_command = self.options["ObfuscateCommand"]["Value"]
+        user_agent = self.options["UserAgent"]["Value"]
+        proxy = self.options["Proxy"]["Value"]
+        proxy_creds = self.options["ProxyCreds"]["Value"]
+
+        encode = base64
+        invoke_obfuscation = obfuscate
+
+        if language in ("csharp", "ironpython"):
+            launcher = self.mainMenu.stagergenv2.generate_exe_oneliner_routed(
+                language=language,
+                obfuscate=invoke_obfuscation,
+                obfuscation_command=obfuscate_command,
+                encode=encode,
+                listener_name=listener_name,
+                bypasses=self.options["Bypasses"]["Value"],
+            )
+
+        elif language == "go":
+            launcher = self.mainMenu.stagergenv2.generate_go_exe_oneliner_routed(
+                language=language,
+                listener_name=listener_name,
+                encode=encode,
+                obfuscate=invoke_obfuscation,
+                obfuscation_command=obfuscate_command,
+                bypasses=self.options["Bypasses"]["Value"],
+            )
+        else:
+            launcher = self.mainMenu.stagergenv2.generate_launcher(
+                listener_name,
+                language=language,
+                encode=encode,
+                obfuscate=invoke_obfuscation,
+                obfuscation_command=obfuscate_command,
+                user_agent=user_agent,
+                proxy=proxy,
+                proxy_creds=proxy_creds,
+                bypasses=self.options["Bypasses"]["Value"],
+            )
+
+        if not launcher:
+            raise StagerGenerationException("Error in launcher command generation.")
+
+        return launcher

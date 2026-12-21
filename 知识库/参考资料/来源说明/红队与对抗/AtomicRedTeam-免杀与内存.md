@@ -40,15 +40,15 @@
 - 合计 51 个技术目录、218 个文件、1,712,718 字节；单文件最大 110,651 字节（`T1055.011/src/ntlib/ntddk.h`），均小于 5 MB。
 - 保留的扩展名与文件：每个技术目录内的 `.yaml`、`.md`；`src/` 下的 `.c`、`.cc`、`.cpp`、`.h`、`.hpp`、`.cs`、`.go`、`.ps1`、`.psm1`、`.bat`、`.cmd`、`.sh`、`.py`、`.rb`、`.pl`、`.vbs`、`.js`、`.txt`、`.inf`、`.sct`、`.hta`、`.html`、`.xml`、`.xoml`、`.rsp`、`.csproj`、`.sln`、`.config`、`.targets`、`.hhp` 与 `Makefile`；另含仓库根 `LICENSE.txt`、`README.md`（每个主题各一份）。
 - 排除的二进制与大型文件：`bin/` 及 `src/` 下的 `.exe`、`.dll`、`.msi`、`.cab`、`.zip`、`.nupkg`、`.lib`、`.pdb`、`.chm`、`.cpl`、`.xlsm`、`.docx`、`.raw`、`.ddnsi`、`.bin`、`.gitkeep` 等；`src/` 中名为 `packages`、`bin`、`obj`、`coreclr` 的目录整体跳过；`T1218.008/src/odbcconf net.*/packages/` 第三方包未保存。YAML 中仍保留这些文件在 `PathToAtomicsFolder` 或远程 URL 的引用，因此依赖二进制的测试在本归档内不能直接运行。
-- 未选取的技术：`T1562`（Impair Defenses）与 `T1211`（Exploitation for Defense Evasion）在该提交的 `atomics/` 中不存在目录；`T1564.006`（Run Virtual Instance，依赖约 78 MB 的 VirtualBox MSI 与 cab）与 `T1564.008`（Email Hiding Rules，邮件系统场景）未纳入。缺失情况已在 [EDR 对抗与终端监控 README](../../../红队与对抗/EDR对抗与终端监控/README.md) 记录。
+- 未选取的技术：`T1562`（Impair Defenses）与 `T1211`（Exploitation for Defense Evasion）在该提交的 `atomics/` 中不存在目录；`T1564.006`（Run Virtual Instance，依赖约 78 MB 的 VirtualBox MSI 与 cab）与 `T1564.008`（Email Hiding Rules，邮件系统场景）未纳入。缺失情况已在 [EDR 对抗与终端监控 README](../../../检测响应/EDR对抗与终端监控/README.md) 记录。
 
 ## 校验值
 
 逐文件 SHA-256 以 `sha256sum` 格式保存在各主题根目录，路径相对该主题目录：
 
-- [免杀与终端规避/校验清单.sha256](../../../红队与对抗/免杀与终端规避/校验清单.sha256)
-- [EDR 对抗与终端监控/校验清单.sha256](../../../红队与对抗/EDR对抗与终端监控/校验清单.sha256)
-- [内存驻留与进程执行/校验清单.sha256](../../../红队与对抗/内存驻留与进程执行/校验清单.sha256)
+- [免杀与终端规避/校验清单.sha256](../../../检测响应/免杀与终端规避/校验清单.sha256)
+- [EDR 对抗与终端监控/校验清单.sha256](../../../检测响应/EDR对抗与终端监控/校验清单.sha256)
+- [内存驻留与进程执行/校验清单.sha256](../../../检测响应/内存驻留与进程执行/校验清单.sha256)
 
 校验清单只覆盖上游原文与许可文件，不包含本库补写的 README 与中文注释。
 
@@ -75,9 +75,9 @@
 
 ## 主题入口
 
-- [免杀与终端规避 README](../../../红队与对抗/免杀与终端规避/README.md)
-- [EDR 对抗与终端监控 README](../../../红队与对抗/EDR对抗与终端监控/README.md)
-- [内存驻留与进程执行 README](../../../红队与对抗/内存驻留与进程执行/README.md)
+- [免杀与终端规避 README](../../../检测响应/免杀与终端规避/README.md)
+- [EDR 对抗与终端监控 README](../../../检测响应/EDR对抗与终端监控/README.md)
+- [内存驻留与进程执行 README](../../../检测响应/内存驻留与进程执行/README.md)
 - [红队与对抗总览](../../../红队与对抗/README.md)
 
 本说明、主题 README 与中文注释由本库补写；上游原文按 `AtomicRedTeam/` 相对路径原样保存，未做改写。

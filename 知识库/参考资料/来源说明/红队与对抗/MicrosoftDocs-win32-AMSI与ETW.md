@@ -8,6 +8,6 @@
 - 取得方式：`git clone --depth 1 --filter=blob:none --sparse`，再 sparse-checkout 取 `desktop-src/AMSI` 与实际选定的 `desktop-src/ETW` 文档；没有携带上游 Git 历史。
 - 选定范围：`desktop-src/AMSI/**`（Markdown、`toc.yml`、`images/*`）与 ETW 的 `about-event-tracing.md`、`event-tracing-sessions.md`、`configuring-and-starting-an-event-tracing-session.md`、`consuming-events.md`、`event-tracing-tools.md`、`event-tracing-samples.md`、`enumerating-providers.md`。
 - 排除：其余 ETW 参考页、驱动开发章节、`index` 与仓库其他目录。
-- 归档位置：[终端检测机制官方文档](../../../../知识库/红队与对抗/终端检测机制官方文档/README.md)。
+- 归档位置：[终端检测机制官方文档](../../../检测响应/终端检测机制官方文档/README.md)。
 - 校验：该目录下 `MicrosoftDocs-win32/SHA256SUMS.txt` 列出 26 个文件的 SHA-256。
 - 状态：静态文档，原文未翻译、未改动；未在本机执行 AMSI 调用或 ETW 会话。

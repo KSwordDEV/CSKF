@@ -1,6 +1,6 @@
 # 来源说明：macOS 持久化（launchd、登录项、配置描述文件、OpenDirectory）
 
-本页登记专题 [macOS持久化](../../../红队与对抗/持久化与启动链/macOS持久化/README.md) 使用的公开来源、许可依据、选取和排除范围以及校验方式。归档取得日期统一为 **2026-12-20**。专题全程只做静态阅读与源码对照，没有编译、加载 plist、运行 Atomic 用例或采集本机日志。
+本页登记专题 [macOS持久化](../../../检测响应/持久化与启动链/macOS持久化/README.md) 使用的公开来源、许可依据、选取和排除范围以及校验方式。归档取得日期统一为 **2026-12-20**。专题全程只做静态阅读与源码对照，没有编译、加载 plist、运行 Atomic 用例或采集本机日志。
 
 ## 1. 已归档来源
 
@@ -10,7 +10,7 @@
 | Apple `OpenDirectory` | <https://github.com/apple-oss-distributions/OpenDirectory>，提交 `ced844f36c8a1c5b548cf4047f5620c34fa507da`（标签 `OpenDirectory-146`，2021-10-06） | Apple Public Source License 2.0（`APPLE_LICENSE`） | 客户端 `CFODNode.c`、`CFODRecord.c`、`CFODSession.c`、`transaction.c/h`、`ODNode.m`、`ODRecord.m` 及许可，共 8 个文件 |
 | Red Canary `Atomic Red Team` | <https://github.com/redcanaryco/atomic-red-team>，提交 `a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6` | MIT License，`Copyright (c) 2018 Red Canary` | T1543.001、T1543.004、T1547.015、T1037.002、T1647 的 md/yaml 及 4 个 macOS 引用文件、LICENSE，共 15 个文件 |
 
-归档位置：`知识库/红队与对抗/持久化与启动链/macOS持久化/上游原文/`，逐来源的选取和排除说明见 [上游原文/README.md](../../../红队与对抗/持久化与启动链/macOS持久化/上游原文/README.md)。
+归档位置：`知识库/检测响应/持久化与启动链/macOS持久化/上游原文/`，逐来源的选取和排除说明见 [上游原文/README.md](../../../检测响应/持久化与启动链/macOS持久化/上游原文/README.md)。
 
 ### 选取与排除
 
@@ -36,7 +36,7 @@
 | MITRE ATT&CK 更新说明（2022-04） | <https://attack.mitre.org/resources/updates/updates-april-2022/> | 记录 T1547.011 Plist Modification 被撤销并改为 T1647 | 同上 |
 | MITRE ATT&CK STIX 数据仓库 | <https://github.com/mitre-attack/attack-stix-data> | 未固定提交（未归档） | 未检得明确开放许可文件，未复制数据；不使用其内容作为归档依据 |
 
-以上页面的要点仅作中文转述，来源报告中涉及的事实已在 [机制与源码拆解.md](../../../红队与对抗/持久化与启动链/macOS持久化/机制与源码拆解.md) 与 [检测映射.md](../../../红队与对抗/持久化与启动链/macOS持久化/检测映射.md) 中标注“来源报告”。
+以上页面的要点仅作中文转述，来源报告中涉及的事实已在 [机制与源码拆解.md](../../../检测响应/持久化与启动链/macOS持久化/机制与源码拆解.md) 与 [检测映射.md](../../../检测响应/持久化与启动链/macOS持久化/检测映射.md) 中标注“来源报告”。
 
 ### 未归档来源的主要事实摘要
 
@@ -47,7 +47,7 @@
 
 ## 3. 校验清单与核验
 
-- 校验清单：[上游原文/SHA256SUMS.txt](../../../红队与对抗/持久化与启动链/macOS持久化/上游原文/SHA256SUMS.txt)，共 **33** 条，格式为 `sha256sum` 默认的“哈希 + 两空格 + 相对路径”。
+- 校验清单：[上游原文/SHA256SUMS.txt](../../../检测响应/持久化与启动链/macOS持久化/上游原文/SHA256SUMS.txt)，共 **33** 条，格式为 `sha256sum` 默认的“哈希 + 两空格 + 相对路径”。
 - 核验命令：在 `上游原文/` 目录执行 `sha256sum -c SHA256SUMS.txt`。2026-12-20 已实际执行，33 条均返回 `OK`。
 - 清单覆盖保存的全部上游文件，包括 3 份许可文本；不包含 `上游原文/README.md`、`SHA256SUMS.txt` 自身。
 - 归档文件合计 645145 字节（不含 README 与清单），最大单文件 `launchd/src/core.c` 为 329002 字节；没有二进制、构建产物、`.git` 或超过 5 MB 的单文件。
@@ -57,6 +57,6 @@
 
 - 本库保存的源码用于静态解释 2021 年快照；不代表当前 macOS 版本完整实现。Apple 部署指南中的 `SMAppService`、BTM 声明式状态是较新系统特性，需与旧源码分开引用。
 - Atomic Red Team 文件是测试模板，不是行为发生或检测命中的证明；模板中的文件路径、键名和“应看到”的注释只作为线索。`T1547.015` 的 BTM 文件路径、`T1543.001` 的 `emond` 规则匹配性、`T1037.002` 的偏好文件路径差异均在专题中列为待验证问题。
-- 所有检测规则方向均为预期推理，本机没有 macOS 实测；隔离验证设计见 [检测映射.md](../../../红队与对抗/持久化与启动链/macOS持久化/检测映射.md) 第 6 节。
+- 所有检测规则方向均为预期推理，本机没有 macOS 实测；隔离验证设计见 [检测映射.md](../../../检测响应/持久化与启动链/macOS持久化/检测映射.md) 第 6 节。
 
 取得日期：2026-12-20。
