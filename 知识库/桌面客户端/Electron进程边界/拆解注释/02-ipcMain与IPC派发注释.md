@@ -6,12 +6,13 @@
 - `上游原文/electron/lib/browser/ipc-dispatch.ts`（原路径 `lib/browser/ipc-dispatch.ts`）
 - `上游原文/electron/lib/browser/ipc-main-internal.ts`（原路径 `lib/browser/ipc-main-internal.ts`）
 - `上游原文/electron/lib/common/ipc-messages.ts`（原路径 `lib/common/ipc-messages.ts`）
+- `上游原文/electron/lib/browser/rpc-server.ts`（原路径 `lib/browser/rpc-server.ts`）
 - `上游原文/electron/shell/common/api/api.mojom`（原路径 `shell/common/api/api.mojom`）
 - `上游原文/electron/shell/browser/api/electron_api_ipc_dispatch.cc`（原路径 `shell/browser/api/electron_api_ipc_dispatch.cc`）
 
 上游 `electron/electron`，标签 `v45.8.2`，提交 `829b69e8cb3579771a0412e5ba35f46aabc55de8`，MIT。TS 文件为 Electron 项目原创；C++ 文件头署名 `Copyright (c) 2026 Anthropic, PBC.`，同按 MIT 许可。代码块保留原文，`//` 后中文为本库补写注释；行号指上游原文行号，节选中 `...` 表示省略的源码。
 
-本版的一个关键事实：在较早的 Electron 中，渲染进程发来的 IPC 会先变成主进程 JS 里的 `ipc` 事件，由 `lib/browser/rpc-server.ts` 等脚本用 JavaScript 逐层 `emit` 转发；而在 `v45.8.2` 中，派发已经下沉到 C++ 的 `electron_api_ipc_dispatch.cc`，由绑定对象在启动时接收 `ipcMain` 与 `ipcMainInternal` 两个 JS `IpcMainImpl` 实例（`%Promise%` 构造器由 C++ 在自己的 `Setup` 里取得，见第 2 节），之后直接在 C++ 里查注册表、调用 JS 函数、组装回复。JS 层只剩 `IpcMainImpl` 这个轻量注册表加几行引导脚本。看旧文章或旧版源码里的 `rpc-server.ts` 调用链，不能直接套用到本提交。
+本版的一个关键事实：在较早的 Electron 中，渲染进程发来的 IPC 会先变成主进程 JS 里的 `ipc` 事件，由 `lib/browser/rpc-server.ts` 等脚本用 JavaScript 逐层 `emit` 转发；而在 `v45.8.2` 中，公开 IPC 的派发已经下沉到 C++ 的 `electron_api_ipc_dispatch.cc`，由绑定对象在启动时接收 `ipcMain` 与 `ipcMainInternal` 两个 JS `IpcMainImpl` 实例（`%Promise%` 构造器由 C++ 在自己的 `Setup` 里取得，见第 2 节），之后直接在 C++ 里查注册表、调用 JS 函数、组装回复。JS 层只剩 `IpcMainImpl` 这个轻量注册表加几行引导脚本；`lib/browser/rpc-server.ts` 在本提交仍然存在，但只剩 14 行，只负责在 `ipcMainInternal` 上处理 `BROWSER_GET_PROCESS_MEMORY_INFO` 与 `BROWSER_PRELOAD_ERROR` 两条内部通道（见第 1.2 节）。看旧文章或旧版源码里的 `rpc-server.ts` 调用链，不能直接套用到本提交。
 
 ## 1. JS 侧：`ipcMain` 只是单例 + 一张 `Map`（`ipc-main.ts` L1-5，`ipc-main-impl.ts` L1-35）
 
@@ -102,7 +103,7 @@ export const enum IPC_MESSAGES {
 }
 ```
 
-`IPC_MESSAGES` 是 `const enum`，只在编译期内联为字符串字面量；其中 `BROWSER_PRELOAD_ERROR`、`BROWSER_GET_PROCESS_MEMORY_INFO` 与 `preload_environment.cc` 中硬编码的通道名一致（见 `05-沙箱预加载与模块白名单注释.md`）。`ipc-dispatch.ts` 自身只做注入，不注册任何通道监听器；`ipcMainInternal` 在 JS 侧由谁监听、错误如何汇总到主进程控制台，仍取决于未归档的其它主进程脚本。
+`IPC_MESSAGES` 是 `const enum`，只在编译期内联为字符串字面量；其中 `BROWSER_PRELOAD_ERROR`、`BROWSER_GET_PROCESS_MEMORY_INFO` 与 `preload_environment.cc` 中硬编码的通道名一致（见 `05-沙箱预加载与模块白名单注释.md`）。`ipc-dispatch.ts` 自身只做注入，不注册任何通道监听器；本提交中 `ipcMainInternal` 的两条内部通道处理器位于 `lib/browser/rpc-server.ts` L1-L14（见第 1.2 节）。
 
 C++ 侧接收这些 Mojo 调用的接口定义在 [`shell/common/api/api.mojom`](../上游原文/electron/shell/common/api/api.mojom) L100-L128（中文注释为补写）：
 
@@ -140,6 +141,33 @@ interface ElectronApiIPC {
 ```
 
 接口注释仍使用“from the ipcMain JavaScript object”的旧说法，实际浏览器侧实现已把这些调用转给 `ipc_dispatch` 的 C++ 函数（第 8～12 节）。四个 `internal` 布尔参数对应 `IpcMainEvent`/`SendMessage` 等调用中的 `internal` 实参，决定消息只投递给 `ipcMainInternal` 还是走公开派发面。
+
+### 1.2 `ipcMainInternal` 的内部通道处理器（`lib/browser/rpc-server.ts` L1-14）
+
+`ipc-dispatch.ts` 只注入两个 `IpcMainImpl` 实例，并不注册监听器；本提交中 `ipcMainInternal` 的通道处理器位于 `lib/browser/rpc-server.ts`，全文只有 14 行：
+
+```ts
+// lib/browser/rpc-server.ts L1-14（全文）
+import { ipcMainInternal } from '@electron/internal/browser/ipc-main-internal';
+import { IPC_MESSAGES } from '@electron/internal/common/ipc-messages';
+
+ipcMainInternal.handle(IPC_MESSAGES.BROWSER_GET_PROCESS_MEMORY_INFO, function (event) {
+  if (event.type !== 'frame') return;
+  // Report the calling frame's own renderer process, which for an
+  // out-of-process iframe is not the main frame's.
+  return event.sender._getProcessMemoryInfo(event.processId);
+});
+
+ipcMainInternal.on(IPC_MESSAGES.BROWSER_PRELOAD_ERROR, function (event, preloadPath: string, error: Error) {
+  if (event.type !== 'frame') return;
+  event.sender?.emit('preload-error', event, preloadPath, error);
+});
+```
+
+- L4-L9：`BROWSER_GET_PROCESS_MEMORY_INFO` 用 `handle` 注册，对应渲染端 `preload_environment.cc` L120-L150 经 `ipcRendererInternal` 发出的 `invoke`；只处理 `event.type === 'frame'` 的事件，并把调用交给 `event.sender._getProcessMemoryInfo(event.processId)`。源码注释提醒：进程外 iframe 应报告调用 frame 自己的渲染进程，而不是主框架的进程。
+- L11-L14：`BROWSER_PRELOAD_ERROR` 用 `on` 注册，对应渲染端 `ReportPreloadError`（`preload_environment.cc` L173-L187）经 `ipcRendererInternal` 发出的 `send`；同样只接受 frame 事件，随后在 `event.sender` 上触发 `preload-error` 事件，参数为 `(event, preloadPath, error)`。这与 `api.mojom` L10-L23 中 `PreloadScriptData.error` 的注释“surfaced via the 'preload-error' event”相呼应。
+
+这两条通道都只通过 `ipcRendererInternal`（`internal=true`）发送、只进入 `ipcMainInternal`，应用用 `ipcMain.on(...)`/`ipcMain.handle(...)` 注册的同名通道收不到。`rpc-server.ts` 未处理 `IPC_MESSAGES` 枚举中的其余条目（`GUEST_VIEW_*`、`IMPORT_SHARED_TEXTURE_RELEASE_RENDERER_TO_MAIN` 等）；`event.sender._getProcessMemoryInfo` 的实现与 `preload-error` 事件的公开文档不在本专题已归档的 28 个文件中。
 
 ## 2. C++ 侧注册表：`Registry` 与一次性注入（`electron_api_ipc_dispatch.cc` L34-45、L880-909）
 
