@@ -1,0 +1,64 @@
+# SPIRE 零信任工作负载身份：来源说明
+
+本说明对应专题 [SPIRE 零信任工作负载身份](../../../身份权限/凭据获取与身份攻击/企业身份与信任关系/SPIRE零信任工作负载身份/README.md)，记录该专题固定上游、归档范围与排除原则、仅登记未复制的模块、取得方式与校验结果、未执行声明与已知缺口。全部工作为**静态阅读**：只读归档与 SHA-256 校验；**未执行、未实测**任何上游程序、脚本、测试、扫描器或检测规则。取得日期为 **2026-12-21**。
+
+## 一、已归档并复制选定文件的来源
+
+| 上游 | 发布者 | 固定提交/版本 | 许可 | 归档目录 | 选定范围 |
+| --- | --- | --- | --- | --- | --- |
+| <https://github.com/spiffe/spire>（标签 `v1.16.1`，annotated tag 对象 `9f6b8f8e9b2e391c6c27d8b124edaa31d59fe750`） | SPIFFE / SPIRE 项目及贡献者（CNCF） | 解引用提交 `c81100d0ea9d9975dfdc12a378cdc3ad25b41a5a`；提交日期 `2026-12-14T12:18:17-03:00`；主题 `Update CHANGELOG for 1.16.1 release (#7497)` | Apache-2.0，`LICENSE` 原文随附（`上游原文/SPIRE-v1.16.1/LICENSE`，201 行），Go 源文件头版权行保持原样 | [上游原文/SPIRE-v1.16.1](../../../身份权限/凭据获取与身份攻击/企业身份与信任关系/SPIRE零信任工作负载身份/上游原文/README.md)（文件位于 `上游原文/SPIRE-v1.16.1/`） | 共 90 个文件、1,142,801 字节、31,180 行：根目录 4、`doc/` 9、`proto/` 2、`cmd/` 6、`pkg/common/` 17、`pkg/agent/` 24、`pkg/server/` 28；逐文件清单与体量见上游原文说明 |
+
+**选取原则**：以 50～90 个核心文件为上限（实际 90 个），围绕“节点/工作负载证明 → 注册条目与选择器 → CA/密钥与 SVID 签发 → Bundle 与联邦 → Agent 数据面/Workload API/SDS → Server 控制面/授权/审计”的机制主线，只取与上述链路直接相关的许可与说明文件、核心 Go 源文件、2 个 proto 定义与 9 篇关键文档；未复制整仓。
+
+**分组覆盖**：
+
+- 根目录 4 个：`LICENSE`（许可原文）、`README.md`（项目说明）、`go.mod`（模块与依赖版本）、`SECURITY.md`（安全披露）。
+- `doc/` 9 个：`SPIRE101.md`、`authorization_policy_engine.md`、`logging.md`、`spire_server.md`、`spire_agent.md`、`yaml_configuration.md`、`scaling_spire.md`、`plugin_server_datastore_sql.md`、`plugin_agent_workloadattestor_unix.md`。
+- `proto/` 2 个：`proto/spire/common/common.proto`、`proto/private/server/journal/journal.proto`。
+- `cmd/` 6 个：`spire-server/cli/run/run.go`、`spire-server/cli/entry/create.go`、`spire-server/cli/entry/update.go`、`spire-server/cli/token/generate.go`、`spire-agent/cli/run/run.go`、`spire-agent/cli/api/fetch_x509.go`。
+- `pkg/common/` 17 个：选择器解析与集合（`selector/selector.go`、`selector/set.go`）；X.509 工具（`x509util/cert.go`、`x509util/dns.go`、`x509util/keyid.go`）；SVID CSR 与上游 CA 辅助（`x509svid/csr.go`、`x509svid/upstreamca.go`）；JWT 校验与 OIDC 密钥集（`jwtsvid/validate.go`、`jwtutil/keyset.go`）；Bundle 转换、编解码与裁剪（`bundleutil/bundle.go`、`bundleutil/marshal.go`、`bundleutil/unmarshal.go`）；对端进程跟踪（`peertracker/peertracker.go`、`peertracker/listener.go`、`peertracker/tracker_linux.go`、`peertracker/uds.go`）；SPIFFE ID 保留路径（`idutil/spiffeid.go`）。
+- `pkg/agent/` 24 个：主装配 `agent.go`；节点证明 `attestor/node/node.go`、工作负载证明 `attestor/workload/workload.go`；端点与 Workload API、SDS 处理 `endpoints/endpoints.go`、`endpoints/workload/handler.go`、`endpoints/sdsv3/handler.go`、`endpoints/middleware.go`；同步与缓存 `manager/manager.go`、`manager/sync.go`、`manager/cache/{lru_cache,x509_lru_cache,jwt_cache,bundle_cache,wit_lru_cache}.go`；Server 客户端 `client/client.go`、`client/xds.go`；SVID 轮换与下发 `svid/rotator.go`、`svid/store/service.go`、`storage/storage.go`、`workloadkey/workloadkey.go`；委托身份与 Broker API `api/delegatedidentity/v1/service.go`、`broker/api/service.go`；插件门面 `plugin/workloadattestor/v1.go`、`plugin/workloadattestor/unix/unix_posix.go`。
+- `pkg/server/` 28 个：主装配 `server.go`；管理 API `api/entry/v1/service.go`、`api/agent/v1/service.go`、`api/svid/v1/service.go`、`api/bundle/v1/service.go`；中间件 `api/middleware/audit.go`、`api/middleware/authorization.go`；授权策略 `authpolicy/policy.go`；授权条目缓存 `authorizedentries/cache.go`；CA 与轮换 `ca/ca.go`、`ca/upstream_client.go`、`ca/validation.go`、`ca/manager/manager.go`、`ca/manager/slot.go`、`ca/manager/journal.go`、`ca/rotator/rotator.go`；凭据模板与校验 `credtemplate/builder.go`、`credvalidator/validator.go`；注册条目清理 `registration/manager.go`；Server SVID `svid/rotator.go`；端点与认证 `endpoints/endpoints.go`、`endpoints/auth.go`、`endpoints/authorized_entryfetcher.go`、`endpoints/bundle/server.go`；Bundle 联邦 `bundle/client/manager.go`、`bundle/client/client.go`、`bundle/pubmanager/pubmanager.go`；存储接口 `datastore/datastore.go`。
+
+**排除范围**：只做固定标签浅克隆与稀疏检出（`pkg`、`cmd`、`proto`、`doc`、`conf`），未检出 Git 历史。排除 `*_test.*`、`test/`、`tests/`、`testdata/` 与测试夹具；排除生成物与编译产物（`*.pb.go`、`go.sum`、`vendor/`、二进制、镜像、构建输出）；排除图片视频等媒体（含 `doc/images/`）、大型 JSON/YAML 样例与 `conf/` 示例目录；排除 `support/`、`examples/`、`ci/`、部署清单与打包脚本；排除与主线间接相关或体量较大的外围模块，详见第二节与第五节。
+
+**版本选择理由**：`v1.16.1` 是本次取得时的固定发布标签，包含 WIT-SVID（实验性）、联邦 Bundle 客户端与发布器、委托身份、Broker API、SVIDStore 推送、CA Journal/槽位轮换机制以及对 `spire-server`、`spire-agent`、`logging.md` 等文档的当前实现说明。固定该标签与解引用提交后，专题内全部 `路径:行号` 与机制结论均以其为准。
+
+**原文与中文说明分离**：原文按仓库相对路径存放于 `上游原文/SPIRE-v1.16.1/`，保留原始字节（UTF-8 无 BOM、LF），文件头版权与 `LICENSE` 均未改动；本库的中文拆解见 [机制与源码拆解.md](../../../身份权限/凭据获取与身份攻击/企业身份与信任关系/SPIRE零信任工作负载身份/机制与源码拆解.md)、[拆解注释/README.md](../../../身份权限/凭据获取与身份攻击/企业身份与信任关系/SPIRE零信任工作负载身份/拆解注释/README.md) 与 [检测映射.md](../../../身份权限/凭据获取与身份攻击/企业身份与信任关系/SPIRE零信任工作负载身份/检测映射.md)，不改动上游文件。
+
+## 二、仅登记来源、未复制全文的来源
+
+下表登记正文或拆解中提及、但未纳入 90 文件归档集合的模块与来源；对这些内容只在已归档调用点、接口定义或官方文档明确说明的范围内描述，不把未归档实现当作已核验事实。
+
+| 上游/内容 | 固定版本 | 未复制原因 | 库内处理 |
+| --- | --- | --- | --- |
+| `pkg/server/api/audit`、`pkg/server/api/rpccontext` 与 `pkg/server/api/middleware` 其余文件（含 OPA `opaAuth`） | `v1.16.1`（`c81100d0ea9d9975dfdc12a378cdc3ad25b41a5a`） | 审计字段拼装、调用者上下文、限流上下文与授权中间件完整实现未在 90 文件集合内 | 机制文第 12 章与第 14 章、检测映射第 3 与第 7 节仅按文档、已归档中间件入口与 API 调用点描述，不逐行推断审计输出与拒绝矩阵 |
+| `pkg/server/datastore/sqlstore*`（SQL schema、迁移与查询）、`pkg/server/cache/*`（entrycache、nodecache）、`pkg/server/catalog` | `v1.16.1` | 数据库 schema、表名、列名、外键、索引与缓存装配体量较大且不属于主线 90 文件 | 机制文按 `pkg/server/datastore/datastore.go` 接口与 `doc/plugin_server_datastore_sql.md` 语义描述；检测映射中的 SQL 证据标为按实体/接口语义的未执行草稿，不列真实表名与列名 |
+| `pkg/server/plugin/*`（KeyManager、NodeAttestor、DataStore、UpstreamAuthority、Notifier、BundlePublisher、SVIDStore 等插件实现与接口）、`pkg/server/authpolicy/policy.rego` 与 `policy_data.json` | `v1.16.1` | 插件种类与实现体量超出范围；默认 Rego 策略允许矩阵未归档 | 机制文只描述已归档 `authpolicy/policy.go`、调用点与 `doc/authorization_policy_engine.md` 明确的内容；默认策略的具体允许矩阵不断言，列为未归档边界 |
+| `pkg/server/ca/lifetime`、`pkg/server/ca/ca_health.go`、`pkg/server/ca/manager` 未归档文件、`pkg/server/node/manager.go` 等 | `v1.16.1` | `MaxSVIDTTL`、`MaxSVIDTTLForCATTL` 等公式与节点/健康管理实现未归档 | 机制文与注释 02 明确标注激活阈值依赖未归档 `ca/lifetime`，只描述已归档 `slot.go`、`manager.go` 的准备阈值与调用语义，不外推公式常数 |
+| `pkg/agent/manager/storecache`、`pkg/agent/catalog`、`pkg/agent/rpccontext`、`pkg/agent/manager` 未归档装配、`pkg/agent/manager/cache/lru_cache.go` 未逐行阅读的订阅/更新部分、`pkg/agent/client` 其余连接/xDS 文件（dial、nodeconn、serviceconfig、update、util 等） | `v1.16.1` | 连接拨号、xDS 路由与缓存装配实现不在选定集合，或仅部分内容在本次阅读范围 | 机制文只覆盖已归档 `manager/sync.go`、`manager/manager.go`、`client/client.go`、`client/xds.go` 的校验与同步片段；检测映射第 4 与第 7 节将其列为盲区 |
+| `pkg/agent/plugin/{keymanager,nodeattestor,svidstore}/*`、其它平台 WorkloadAttestor 插件（Kubernetes、Docker、systemd 等）、`pkg/agent/plugin/workloadattestor/unix` 的其它平台文件、`pkg/agent/endpoints/sdsv3` 其余 builder 细节、`pkg/agent/api`（admin API 与 TLS 鉴权）、`pkg/agent/broker` 的 TLS/allowlist 包装与 metadata header 检查 | `v1.16.1` | 插件实现与平台差异超出 90 文件范围；Broker 外层 TLS/allowlist 包装未归档 | 主文只在已归档 `workloadattestor/unix/unix_posix.go`、`workloadattestor/v1.go`、`broker/api/service.go`、`delegatedidentity/v1/service.go` 范围内描述；其余插件与包装层列为未归档边界 |
+| `pkg/common/diskutil`（`AtomicWritePrivateFile`、`WritePrivateFile`、`WritePubliclyReadableFile` 等权限实现）、`pkg/common/pluginconf`、`pkg/common/catalog`、`pkg/common/telemetry`、`pkg/common/auth`、`pkg/common/rotationutil`、`pkg/common/nodeutil`、`pkg/common/cryptoutil`、`pkg/common/util`、`pkg/common/peertracker` 非 Linux 平台实现 | `v1.16.1` | 通用工具、权限落盘细节与非 Linux 实现不在 90 文件范围 | 机制文与检测映射中对文件权限、审计落盘与非 Linux 跟踪行为只作静态推断并明确注明未核对、未实测 |
+| `cmd/` 其余子命令（server 的 `federation`、`bundle`、`agent`、`entry` 其余子命令，agent 的其它 API 命令，`validate`、`upgrade` 等）、`conf/` 示例、`support/oidc-discovery-provider`、其余 `doc/plugin_*` 文档、proto 其余定义与 `*.pb.go` 生成代码、第三方依赖（`go-spiffe`、`go-jose`、OPA、gopsutil、SQL 驱动等） | `v1.16.1`；第三方依赖版本见 `go.mod` | 与主线机制间接相关或属于生成物、示例与外部依赖 | 不归档、不推断其内部实现；仅在已归档 `go.mod`、CLI 入口与文档明确提及处登记依赖或调用关系 |
+| Sigma、YARA、Suricata 检测规则与部署元数据（Kubernetes、容器、云部署清单、日志采集配置） | 无固定上游（未取得、未固定） | 不属于本专题固定源码仓库；本任务只归档选定上游原文并编写静态检测映射草稿 | 仅在 [检测映射.md](../../../身份权限/凭据获取与身份攻击/企业身份与信任关系/SPIRE零信任工作负载身份/检测映射.md) 中写观测字段判据、源码依据与未执行的查询/验证方向草稿，不写可部署规则正文 |
+| 其它公开资料（SPIFFE 规范、Envoy SDS 文档、OPA 文档、云厂商工作负载身份文档等） | 未逐一取得 | 不属本专题固定上游，库内已有相邻专题与来源说明 | 仅在专题 README 与本源说明中以相对链接引用相邻目录与来源说明，不作为固定版本机制结论的直接依据 |
+
+## 三、取得方式与校验
+
+- **取得方式**：上游来自 GitHub 仓库 `spiffe/spire`，按标签 `v1.16.1` 浅克隆并稀疏检出 `pkg`、`cmd`、`proto`、`doc`、`conf`，未检出 Git 历史、未复制整仓。经核对，标签为 annotated tag 对象 `9f6b8f8e9b2e391c6c27d8b124edaa31d59fe750`，解引用提交为 `c81100d0ea9d9975dfdc12a378cdc3ad25b41a5a`，提交日期 `2026-12-14T12:18:17-03:00`，提交主题 `Update CHANGELOG for 1.16.1 release (#7497)`。取得日期 2026-12-21。
+- **归档保存**：选定 90 个内容文件按仓库相对路径复制到 `上游原文/SPIRE-v1.16.1/`，保留原始字节（UTF-8 无 BOM、LF 行尾，未改写版权头或文件内容），实际归档 90 个文件、1,142,801 字节、31,180 行。分组体量：根目录 4 个/38,866 字节/625 行；`doc/` 9 个/264,530 字节/3,514 行；`proto/` 2 个/9,376 字节/310 行；`cmd/` 6 个/127,623 字节/3,570 行；`pkg/common/` 17 个/49,798 字节/1,897 行；`pkg/agent/` 24 个/298,056 字节/9,656 行；`pkg/server/` 28 个/354,552 字节/11,608 行。单文件最大为 `doc/spire_server.md`（106,982 字节、991 行），全部文件小于 5 MB。
+- **校验清单**：[SHA256SUMS.txt](../../../身份权限/凭据获取与身份攻击/企业身份与信任关系/SPIRE零信任工作负载身份/上游原文/SHA256SUMS.txt) 共 90 行、10,076 字节，每行格式为 `<64 位小写十六进制 SHA-256><两个空格>SPIRE-v1.16.1/<仓库相对路径>`，按路径字典序升序排列，UTF-8 无 BOM、LF；清单不包含 `上游原文/README.md` 与清单自身，但包含上游自身的 `SPIRE-v1.16.1/README.md` 与 `SPIRE-v1.16.1/LICENSE`。清单自身 SHA-256 为 `2aea292815348c39be557ce51e5ba46fe365367d0e8177dee9ea360477daf602`。
+- **复验结果**：归档时已用 Python `hashlib.sha256` 按清单逐行读取 `SPIRE-v1.16.1/<路径>` 重新计算并比较，90 个文件全部一致，0 个不匹配。复验方法：在 `上游原文/` 目录执行 `sha256sum -c SHA256SUMS.txt`（Windows 可在 Git Bash 或带 `sha256sum` 的环境执行），或在任意目录用 Python `hashlib.sha256` 逐行复算；同时可核对清单自身字节数与 SHA-256。逐文件字节数、行数与 SHA-256 前 16 位见 [上游原文/README.md](../../../身份权限/凭据获取与身份攻击/企业身份与信任关系/SPIRE零信任工作负载身份/上游原文/README.md)，注释节选的复验方法见 [拆解注释/README.md](../../../身份权限/凭据获取与身份攻击/企业身份与信任关系/SPIRE零信任工作负载身份/拆解注释/README.md)。
+- **工作文件**：整理过程中的临时草稿、抽取与校验脚本位于仓库外临时工作目录；交付前不在知识库正文中为临时路径建立链接，仅保留上游归档原文、专题正文与本源说明。
+
+## 四、未执行声明
+
+本专题全部内容为**静态阅读**、源码文本分析、公开文档核对、逐行节选与 SHA-256 校验。没有安装、编译、启动或运行 SPIRE Server、SPIRE Agent、任何插件（KeyManager、NodeAttestor、WorkloadAttestor、UpstreamAuthority、DataStore、Notifier、BundlePublisher、SVIDStore）、SQLite/PostgreSQL/MySQL 或 Kubernetes CRD datastore、Envoy、OPA、Go 工具链、CLI、容器、脚本、测试或扫描器；没有执行节点证明、Join Token 生成或消耗、注册条目创建/更新/删除、授权条目同步、CA 准备/激活/轮换、taint/revoke、X.509/JWT/WIT 签发或校验、Bundle 编解码/联邦/发布、Workload API/SDS 调用、Delegated Identity、Broker API、SVIDStore 推送、审计或告警查询；也没有运行任何 Sigma/YARA/Suricata 规则，或执行 [检测映射.md](../../../身份权限/凭据获取与身份攻击/企业身份与信任关系/SPIRE零信任工作负载身份/检测映射.md) 中的查询与验证步骤。所有运行期行为、实际日志格式、实际文件权限、实际数据库 schema、联邦传播时序与检测命中率均**未实测**，属于静态推断或明确标注的盲区，不是实测结果。
+
+## 五、已知缺口
+
+- **未归档实现导致的核对缺口**：未归档 `pkg/server/api/audit`、`pkg/server/api/rpccontext` 与 OPA 中间件完整实现，无法逐行确认审计字段拼装、无客户端证书请求在各路径的拒绝行为与 OPA 默认策略允许矩阵；未归档 SQL schema 与迁移，无法给出真实表名、列名、外键与索引；未归档 `pkg/server/ca/lifetime`，无法确认 `MaxSVIDTTLForCATTL` 公式与文档所称 1/6、7 天激活阈值的精确对应关系；未归档插件实现、`pkg/agent/client` 其余连接/xDS 文件、Broker TLS/allowlist 包装、Agent admin API、`pkg/common/diskutil` 权限实现与 `pkg/common/peertracker` 非 Linux 平台实现，相关行为只能按接口、文档与调用点作静态说明。
+- **文档与源码静态观察差异**：`doc/plugin_agent_workloadattestor_unix.md` L46-49 称 Workload API 尚不支持限流，但 `doc/spire_agent.md` L219-258 与 `pkg/agent/endpoints/workload/handler.go` 已实现实验性 `experimental.ratelimit`；`doc/spire_server.md` L169-175 描述 CA 激活阈值 1/6 与 7 天，而 `pkg/server/ca/manager/slot.go` L716-720 的准备阈值使用 `min(lifetime/2, 30 天)`；`pkg/server/endpoints/endpoints.go` L490-496 使用 `tls.RequestClientCert`，`pkg/server/endpoints/auth.go` L73-76 在无客户端证书时返回 nil，且 Server UDS 仅在启用审计时使用 PeerTracker；`pkg/server/api/agent/v1/service.go` L665-682 先删除 Join Token 再检查过期，L574-580 对调用方自选 token 未见熵校验；`pkg/agent/broker/api/service.go` L148-162 对未登记 UDS 调用者返回 nil，`pkg/agent/endpoints/endpoints.go` L140 在公共 Workload API socket 注册 gRPC reflection，而 security header 中间件只覆盖 `/SpiffeWorkloadAPI/` 前缀。以上均为主文第 14 章所列的静态观察，不构成漏洞结论或实测结果。
+- **其它静态观察差异**：`pkg/common/bundleutil/bundle.go` 的 `PruneBundle` 对 `NotAfter=0` 的 proto 注释语义与代码按 `time.Unix(0,0)` 视为过期存在差异，且 `newBundle` 只保留 `TrustDomainId` 而丢弃 `RefreshHint` 与 `SequenceNumber`；`pkg/common/bundleutil/marshal.go` 的 `StandardJWKS` 省略 `use`，而 `unmarshal.go` 将缺 `use` 判为错误，往返可能失败；`pkg/server/api/svid/v1/service.go` 的 `BatchNewX509SVID` 到 `newX509SVID` 不校验 CSR URI SAN 与注册条目一致（`MintX509SVID` 则要求唯一 URI SAN）；`pkg/server/credvalidator/validator.go` 的 JWT/WIT 校验使用不验签的解析做签发后形态校验，`pkg/server/ca/ca.go` 的 `signX509SVID` 本身不调用 `credvalidator`；`pkg/agent/svid/store/service.go` 的 `deleteSVID` 将 `InvalidArgument` 返回为成功。详见 [机制与源码拆解.md](../../../身份权限/凭据获取与身份攻击/企业身份与信任关系/SPIRE零信任工作负载身份/机制与源码拆解.md) 第 14 章与五篇逐段注释。
+- **未实测的行为**：所有运行时行为均未在真实或隔离环境中验证，包括节点证明与重证明、Join Token 过期与一次性、注册条目变更传播、授权条目同步与缓存重建、X.509/JWT/WIT 签发及轮换时序、CA 准备/激活/taint/revoke、Bundle 合并/裁剪与联邦传播、Workload API/SDS 调用与限流、PeerTracker 对进程退出的检测、Unix 工作负载证明结果、委托身份与 Broker API、SVIDStore 推送、审计日志实际输出与告警字段、实际文件权限与 UDS 所有权，以及检测映射中观测字段、查询方向与误报/漏报边界。
+- **版本与许可边界**：固定提交 `c81100d0ea9d9975dfdc12a378cdc3ad25b41a5a` 之后的版本演化不在覆盖范围；如上游后续修复上述静态观察差异，应以对应版本重新归档、复核并更新正文。上游原文许可为 Apache-2.0，版权头与 `LICENSE` 随原文保留，本专题不修改原文，也不对其重新许可；本库补写的中文机制文、注释、检测映射与本说明的引用范围仅以归档的 90 个文件及明确标注的官方文档为准。
