@@ -577,42 +577,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-SHC-19 | 加载器对照与版本差异 | 不同 Windows 版本的 API 变化、受控目录与权限、AV/EDR 行为差异 | `Shellcode/版本差异.md` | 候选 |
 | R-SHC-20 | 授权靶场加载验证 | 在隔离虚拟机验证生成—加载—执行—清理全流程并保存输出与快照 | `Shellcode/靶场验证.md` | 候选 |
 
-### 七、命令卡：密码学与 PKI
-
-建议目录：`知识库/安全开发/密码学基础/命令卡/`，配属 `知识库/身份权限/证书身份与运维/` 与现有哈希/口令材料；机制正文与命令卡互相链接。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-CRY-01 | 哈希与校验 | `sha256sum`/`md5sum`/`b2sum`、文件校验、编码(base64/hex)转换 | `密码学命令卡/哈希与校验.md` | 候选 |
-| R-CRY-02 | OpenSSL 对称加解密 | `enc` 命令、算法与模式、salt、pbkdf2、兼容性注意 | `密码学命令卡/OpenSSL对称加密.md` | 候选 |
-| R-CRY-03 | OpenSSL 非对称操作 | RSA/EC 密钥生成、`pkeyutl`、`rsautl` 已弃用说明、签名验签 | `密码学命令卡/OpenSSL非对称.md` | 候选 |
-| R-CRY-04 | X.509 证书解析 | `x509 -text`、subject/SAN/用途/有效期、DER 与 PEM 转换 | `密码学命令卡/证书解析.md` | 候选 |
-| R-CRY-05 | CSR 与自建 CA | 生成私钥、CSR、自签 CA、签发证书与链拼接 | `密码学命令卡/CSR与CA.md` | 候选 |
-| R-CRY-06 | TLS 连接与证书链验证 | `openssl s_client`、SNI、`-showcerts`、`-verify_return_error`、证书不匹配 | `密码学命令卡/TLS连接验证.md` | 候选 |
-| R-CRY-07 | TLS 版本与套件检查 | `-tls1_2`/`-cipher`、版本探测循环、testssl.sh/sslyze 用法与解读 | `密码学命令卡/TLS配置检查.md` | 候选 |
-| R-CRY-08 | 证书吊销检查 | CRL 获取与校验、OCSP 查询、`verify -crl_check`、离线缓存影响 | `密码学命令卡/吊销检查.md` | 候选 |
-| R-CRY-09 | SSH 密钥操作 | `ssh-keygen` 生成/指纹/格式转换、公钥授权、known_hosts 校验、证书签名 | `密码学命令卡/SSH密钥.md` | 候选 |
-| R-CRY-10 | GPG 密钥与加解密 | 密钥导入/导出、加密/签名/验证、对称加密、信任模型 | `密码学命令卡/GPG.md` | 候选 |
-| R-CRY-11 | age 与其它现代工具 | age 密钥生成/加密/解密、与 GPG 的适用差异 | `密码学命令卡/age.md` | 候选 |
-| R-CRY-12 | hashcat 模式选择 | 常见模式号：MD5 0、NTLM 1000、SHA1 100、SHA256 1400、Kerberos 7500/13100/18200、NetNTLMv2 5600、WPA 22000、JWT 16500 | `密码学命令卡/hashcat模式.md` | 候选 |
-| R-CRY-13 | hashcat 攻击方式 | 字典、规则、掩码、组合、混合、`--increment`、`--show`、`--potfile` | `密码学命令卡/hashcat攻击方式.md` | 候选 |
-| R-CRY-14 | hashcat 设备与状态 | `-I`/`-d`、工作模式、`--benchmark`、`--status`、`--restore`、温度与驱动问题 | `密码学命令卡/hashcat运行管理.md` | 候选 |
-| R-CRY-15 | John the Ripper 用法 | 自动识别格式、`--format`、`--wordlist`、`--rules`、`--show`、与 hashcat 的取舍 | `密码学命令卡/John用法.md` | 候选 |
-| R-CRY-16 | 压缩包与文档口令 | zip2john/rar2john/7z2john/pdf2john/office2john 提取与破解 | `密码学命令卡/文档口令.md` | 候选 |
-| R-CRY-17 | 字典生成与裁剪 | crunch、cewl、hashcat 规则、词表合并与排序、按目标环境调整 | `密码学命令卡/字典生成.md` | 候选 |
-| R-CRY-18 | 哈希格式与识别 | `hashid`/`hash-identifier`、长度与字符集判断、常见格式转换 | `密码学命令卡/哈希识别.md` | 候选 |
-| R-CRY-19 | Windows/Linux 凭据哈希 | NTLM、NetNTLMv1/v2、Kerberos 票据导出后与 hashcat 模式对应 | `密码学命令卡/系统凭据哈希.md` | 候选 |
-| R-CRY-20 | 加密文件与密钥查找 | 私钥文件、passphrase、历史配置、`.ssh`/`.pem`/`.pfx` 转换与检查 | `密码学命令卡/密钥查找.md` | 候选 |
-| R-CRY-21 | PFX/P12 与 Java Keystore | openssl pkcs12 导出/解析、keytool 列表与导出、口令保护 | `密码学命令卡/PKCS12与Keystore.md` | 候选 |
-| R-CRY-22 | JWT/签名验证 | HS/RS/ES 算法区分、公钥获取、验签命令与常见实现缺陷验证 | `密码学命令卡/JWT验签.md` | 候选 |
-| R-CRY-23 | 随机数与弱密钥线索 | 弱熵、固定 IV/盐、可预测 token、时间种子案例的静态检查方法 | `密码学命令卡/弱随机与弱密钥.md` | 候选 |
-| R-CRY-24 | 常见口令存储格式 | bcrypt/scrypt/argon2/PBKDF2 前缀识别与参数含义、不可逆与可验证区别 | `密码学命令卡/口令存储格式.md` | 候选 |
-| R-CRY-25 | 密码学配置与误用检查 | 明文传输、ECB 模式、固定 IV、无认证加密、算法废弃清单 | `密码学命令卡/配置误用检查.md` | 候选 |
-| R-CRY-26 | 证书透明度与公开证据 | crt.sh 查询、CT 日志与 SAN 核对、结果时效标注 | `密码学命令卡/证书透明度.md` | 候选 |
-| R-CRY-27 | 协议级 TLS 检查 | STARTTLS(SMTP/IMAP/LDAP)、被动识别、握手失败与降级 | `密码学命令卡/STARTTLS检查.md` | 候选 |
-| R-CRY-28 | 签名验证流程 | detached signature、gpg/openssl 校验发布包、校验值与来源核对 | `密码学命令卡/签名验证流程.md` | 候选 |
-| R-CRY-29 | 密码学命令的授权边界 | 破解与探测仅用于自有/授权样本；保存证据、耗时与结果级别 | `密码学命令卡/授权与证据.md` | 候选 |
-
 ### 八、命令卡：Windows 域与横向执行
 
 建议目录：`知识库/网络流量/网络与内网移动/横向移动机制/命令卡/Windows横向/`。
