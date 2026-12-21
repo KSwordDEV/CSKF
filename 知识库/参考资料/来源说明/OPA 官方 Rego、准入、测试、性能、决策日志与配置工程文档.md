@@ -6,7 +6,7 @@
 
 选定范围为 docs/docs/configuration.md、docs/docs/kubernetes/primer.md、docs/docs/management-decision-logs.md、docs/docs/monitoring.md、docs/docs/policy-language.md、docs/docs/policy-performance.md、docs/docs/policy-testing.md。未列出的文件、图片、图标、已收图件、第三方目录、单独授权材料和外链内容均不在范围内。
 
-使用时须遵守每页 Rego v1、运行模式和版本说明，不能把 main 当作已发布稳定版。原记录的保留安排为暂存原始 md，主会话提炼后按契约清理，保留原始 SHA-256 和稳定出处；实际原文保留方式以项目现行约定为准。
+使用时须遵守每页 Rego v1、运行模式和版本说明，不能把 main 当作已发布稳定版。原记录的保留安排为暂存原始 md，提炼后按契约清理，保留原始 SHA-256 和稳定出处；实际原文保留方式以项目现行约定为准。
 
 - [许可与署名：许可全文.txt](../附件/OPA%20官方%20Rego、准入、测试、性能、决策日志与配置工程文档/许可全文.txt)
 - [许可与署名：上游说明.txt](../附件/OPA%20官方%20Rego、准入、测试、性能、决策日志与配置工程文档/上游说明.txt)

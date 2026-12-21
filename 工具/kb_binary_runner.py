@@ -109,7 +109,7 @@ def _windows_limits() -> dict:
         code = ctypes.get_last_error()
         return BinaryRunnerError(
             f"Windows 资源隔离失败：{api}，WinError {code}: {ctypes.FormatError(code).strip()}。"
-            "若宿主不允许嵌套 job，请由主会话选择可嵌套的独立进程宿主或受限容器；未降级到无约束运行。"
+            "若宿主不允许嵌套 job，请改用可嵌套的独立进程宿主或受限容器；未降级到无约束运行。"
         )
 
     # SECURITY_ATTRIBUTES=NULL 创建不可继承 handle；匿名 job 不暴露全局名字。

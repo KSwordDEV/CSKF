@@ -6,7 +6,7 @@
 
 选定文件为 content/en/docs/concepts/cluster-administration/logging.md、content/en/docs/concepts/containers/images.md、content/en/docs/concepts/containers/runtime-class.md、content/en/docs/concepts/policy/resource-quotas.md、content/en/docs/concepts/security/pod-security-admission.md、content/en/docs/concepts/security/rbac-good-practices.md、content/en/docs/concepts/services-networking/network-policies.md、content/en/docs/concepts/workloads/pods/sidecar-containers.md、content/en/docs/reference/access-authn-authz/admission-controllers.md、content/en/docs/reference/access-authn-authz/rbac.md、content/en/docs/reference/access-authn-authz/validating-admission-policy.md、content/en/docs/tasks/administer-cluster/dns-debugging-resolution.md、content/en/docs/tasks/configure-pod-container/configure-service-account.md、content/en/docs/tasks/debug/debug-cluster/audit.md。其他文件、图片、图标、已收图件、第三方目录、单独授权材料及外链内容均不在本条范围内。
 
-这是发展中的 main 文档，使用时应优先看各页 feature-state/version 标记，并对照实际集群版本。原记录的保留安排为暂存原始 md，主会话提炼后按契约清理，保留原始 SHA-256 和稳定出处；实际原文保留方式以项目现行约定为准。
+这是发展中的 main 文档，使用时应优先看各页 feature-state/version 标记，并对照实际集群版本。原记录的保留安排为暂存原始 md，提炼后按契约清理，保留原始 SHA-256 和稳定出处；实际原文保留方式以项目现行约定为准。
 
 - [许可与署名：许可全文.txt](../附件/Kubernetes%20官方资源权限、容器、网络、日志与准入工程文档/许可全文.txt)
 - [许可与署名：上游说明.txt](../附件/Kubernetes%20官方资源权限、容器、网络、日志与准入工程文档/上游说明.txt)
