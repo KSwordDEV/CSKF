@@ -518,65 +518,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-SCN-24 | 扫描速率与告警控制 | 并发、延时、分片、日志文件、WAF/IDS 触发迹象与降速策略 | `扫描/速率与告警控制.md` | 候选 |
 | R-SCN-25 | 扫描报告结构 | 每主机结论、证据文件、复现命令、风险分级与授权说明字段 | `扫描/报告结构.md` | 候选 |
 
-### 五、命令卡：Metasploit 工具链
-
-建议目录：`知识库/二进制/漏洞利用与开发/Metasploit命令卡/`，上游原文引用 `知识库/参考资料/引用原文/` 内已有材料并标注适用版本。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-MSF-01 | msfconsole 启动与工作区 | 非交互 `-x`、资源脚本、日志、数据库初始化 `msfdb` 状态检查 | `MSF/启动与工作区.md` | 候选 |
-| R-MSF-02 | 搜索与模块信息 | `search` 过滤、`use`/`info`/`show options`、模块路径与版本 | `MSF/搜索与模块信息.md` | 候选 |
-| R-MSF-03 | 目标与参数设置 | `set`/`setg`/`unset`、`RHOSTS`/`RPORT`/`TARGETURI`、批量目标与线程 | `MSF/目标与参数.md` | 候选 |
-| R-MSF-04 | check 与 exploit 执行 | `check` 能力差异、`run`/`exploit`、`-j`、超时与失败输出 | `MSF/执行模块.md` | 候选 |
-| R-MSF-05 | Payload 选择 | staged 与 stageless、Windows/Linux、meterpreter/普通 shell 的区别 | `MSF/Payload选择.md` | 候选 |
-| R-MSF-06 | multi/handler 监听 | `exploit/multi/handler` 配置、`ExitOnSession`、后台监听与端口占用 | `MSF/监听Handler.md` | 候选 |
-| R-MSF-07 | 会话管理 | `sessions`/`-i`/`-k`、后台切换、会话编号与日志 | `MSF/会话管理.md` | 候选 |
-| R-MSF-08 | 路由与代理 | `route`、`socks_proxy`、`portfwd`、`autoroute` 与内网可达性验证 | `MSF/路由与代理.md` | 候选 |
-| R-MSF-09 | msfvenom 基础生成 | `-p`/`-f`/`-o`、LHOST/LPORT、架构选择、校验与文件类型 | `MSF/msfvenom基础.md` | 候选 |
-| R-MSF-10 | msfvenom 输出格式 | `exe`/`elf`/`macho`/`raw`/`c`/`python`/`powershell`/`bash` 的适用场景 | `MSF/msfvenom格式.md` | 候选 |
-| R-MSF-11 | msfvenom 编码与 badchars | `-e`/`-i`/`-b`、`--smallest`、编码器与检测影响 | `MSF/msfvenom编码.md` | 候选 |
-| R-MSF-12 | shellcode 与二进制检查 | `file`/`checksec`/`strings`、入口结构、失败加载原因 | `MSF/载荷检查.md` | 候选 |
-| R-MSF-13 | auxiliary scanner 模块 | 端口扫描、服务枚举、登录爆破模块选择与 safe/aggressive 区别 | `MSF/辅助扫描模块.md` | 候选 |
-| R-MSF-14 | Meterpreter 基础命令 | `sysinfo`/`getuid`/`ipconfig`/`ps`/`pwd`/`ls`/`cat`、命令历史保存 | `MSF/Meterpreter基础.md` | 候选 |
-| R-MSF-15 | Meterpreter 文件与下载 | `download`/`upload`/`edit`、路径限制、失败原因 | `MSF/Meterpreter文件.md` | 候选 |
-| R-MSF-16 | Meterpreter 提权 | `getsystem` 前提与结果、`getprivs`、本地提权模块入口 | `MSF/Meterpreter提权.md` | 候选 |
-| R-MSF-17 | Meterpreter 凭据与侦察 | `hashdump`、`kiwi`、`screenshot`、`webcam_snap` 等命令前提与日志 | `MSF/Meterpreter凭据.md` | 候选 |
-| R-MSF-18 | Meterpreter 网络与端口 | `portfwd`、`route`、`arp_scanner`、`netsh` 命令桥 | `MSF/Meterpreter网络.md` | 候选 |
-| R-MSF-19 | 后渗透模块 | `post/windows/gather/*`、`post/linux/gather/*` 的选择与输出解读 | `MSF/后渗透模块.md` | 候选 |
-| R-MSF-20 | 进程迁移与稳定性 | `migrate` 选择、权限要求、迁移失败原因与恢复 | `MSF/进程迁移.md` | 候选 |
-| R-MSF-21 | 持久化模块 | 计划任务/服务/启动项模块参数、残留清理与检测对应 | `MSF/持久化模块.md` | 候选 |
-| R-MSF-22 | 资源脚本 rc | `.rc` 文件结构、批量执行、变量与错误处理 | `MSF/资源脚本.md` | 候选 |
-| R-MSF-23 | 日志与证据导出 | `spool`、数据库导出、`notes`/`loot`/`creds` 列表与清理 | `MSF/日志与证据.md` | 候选 |
-| R-MSF-24 | 版本与依赖问题 | Ruby 版本、gem 依赖、模块加载错误、payload 缺失的排查 | `MSF/版本与依赖.md` | 候选 |
-| R-MSF-25 | 常见模块失败判读 | 目标不可达、参数缺失、payload 不匹配、反连失败的回显对照 | `MSF/失败判读.md` | 候选 |
-
-### 六、命令卡：Shellcode 与载荷基础
-
-建议目录：`知识库/二进制/漏洞利用与开发/Shellcode命令卡/`，机制正文链接现有注入、加载链与内存漏洞专题。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-SHC-01 | Shellcode 基础概念 | 机器码与位置无关、入口/退出、x86/x64、Windows/Linux 调用约定差异 | `Shellcode/基础概念.md` | 候选 |
-| R-SHC-02 | 生成与提取 | msfvenom `-f raw/c`、pwntools `asm`/`shellcraft`、nasm、十六进制查看 | `Shellcode/生成与提取.md` | 候选 |
-| R-SHC-03 | 字节序与架构 | 小端、指令长度、x86/x64 差异、ARM 交叉编译基础 | `Shellcode/架构差异.md` | 候选 |
-| R-SHC-04 | badchars 与 NULL 字节 | 常见坏字符来源、编码影响、检查方法与受限场景 | `Shellcode/坏字符处理.md` | 候选 |
-| R-SHC-05 | Windows 加载器基础 | `VirtualAlloc`/`RtlMoveMemory`/`CreateThread`/`WaitForSingleObject` 的调用顺序与权限 | `Shellcode/Windows加载器.md` | 候选 |
-| R-SHC-06 | 虚拟内存与保护 | `VirtualProtect`、RWX 与分页权限、CFG/DEP 对执行的影响 | `Shellcode/内存保护.md` | 候选 |
-| R-SHC-07 | 远程进程注入基础 | `OpenProcess`/`VirtualAllocEx`/`WriteProcessMemory`/`CreateRemoteThread` 参数与权限前提 | `Shellcode/远程注入.md` | 候选 |
-| R-SHC-08 | 进程注入变体 | APC 注入、EarlyBird、线程劫持、模块注入的前提与差异 | `Shellcode/注入变体.md` | 候选 |
-| R-SHC-09 | 会话分离与自删除 | 进程启动方式、句柄继承、文件占用与自删除原理 | `Shellcode/执行与清理.md` | 候选 |
-| R-SHC-10 | PowerShell 加载方式 | `-EncodedCommand`、`Add-Type`、反射加载的程序集前提 | `Shellcode/PowerShell加载.md` | 候选 |
-| R-SHC-11 | .NET 载荷基础 | `Assembly.Load`、内存程序集、C# 编译与运行前提 | `Shellcode/DotNet载荷.md` | 候选 |
-| R-SHC-12 | Linux 执行型 shellcode | x86_64 `execve`/`/bin/sh`、系统调用号、`exit` 收尾、静态检查 | `Shellcode/Linux执行.md` | 候选 |
-| R-SHC-13 | Linux 下载与执行片段 | `socket`/`connect`/`execve` 结构、失败返回与依赖 libc 的差异 | `Shellcode/Linux网络片段.md` | 候选 |
-| R-SHC-14 | 加密与编码载荷 | XOR/RC4/AES 包裹结构、密钥位置、解密桩代码与样本对照 | `Shellcode/加密载荷.md` | 候选 |
-| R-SHC-15 | 分阶段加载 | stager 与 stage 结构、下载器、内存接收与校验 | `Shellcode/分阶段加载.md` | 候选 |
-| R-SHC-16 | 调试与反汇编 | x64dbg/IDA/Ghidra 观察入口、单步、寄存器与栈，验证 shellcode 行为 | `Shellcode/调试验证.md` | 候选 |
-| R-SHC-17 | 执行失败排查 | 位数错误、入口不对、DEP/CFG、杀软拦截、退出码与崩溃定位 | `Shellcode/失败排查.md` | 候选 |
-| R-SHC-18 | 检测观测点 | Sysmon 8/10、ETW、AMSI、内存扫描、进程/线程创建与模块加载 | `Shellcode/检测观测.md` | 候选 |
-| R-SHC-19 | 加载器对照与版本差异 | 不同 Windows 版本的 API 变化、受控目录与权限、AV/EDR 行为差异 | `Shellcode/版本差异.md` | 候选 |
-| R-SHC-20 | 授权靶场加载验证 | 在隔离虚拟机验证生成—加载—执行—清理全流程并保存输出与快照 | `Shellcode/靶场验证.md` | 候选 |
-
 ### 八、命令卡：Windows 域与横向执行
 
 建议目录：`知识库/网络流量/网络与内网移动/横向移动机制/命令卡/Windows横向/`。
