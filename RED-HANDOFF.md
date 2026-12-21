@@ -43,6 +43,7 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 
 | 编号 | 专题 | 交付重点 | 目标目录 | 状态 |
 | --- | --- | --- | --- | --- |
+| — | Electron 与桌面 IPC | 主进程、渲染进程、preload 与沙箱的进程边界；contextBridge 代理、ipcMain/ipcRenderer 路由、senderFrame 校验与导航限制 | 知识库/桌面客户端/Electron进程边界 | WangWei_CM认领 |
 
 ## 扩展研究与资料收集方向
 
