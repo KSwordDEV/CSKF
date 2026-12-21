@@ -25,8 +25,20 @@
 
 上述文件均按原字节保存，未翻译、未改写；中文说明与注释另存，不覆盖原文。
 
+## 与拆解注释的对应
+
+| 上游目录 | archive 内文件 | 对应库内注释 |
+| --- | --- | --- |
+| `MinHook/` | `src/hook.c`、`src/trampoline.c`、`src/trampoline.h`、`src/buffer.c`、`src/buffer.h`、`include/MinHook.h`、`src/hde/` | [拆解注释/MinHook-内联钩子与跳板.md](../拆解注释/MinHook-内联钩子与跳板.md) |
+| `Detours/` | `src/detours.cpp`、`src/detours.h`、`src/disasm.cpp` | [拆解注释/Detours-事务式内联钩子.md](../拆解注释/Detours-事务式内联钩子.md) |
+| `UnhookMe/` | `README.md`、`UnhookMe/UnhookMe.cpp`、`UnhookMe/resolver.h`、`UnhookMe/resolver.cpp`、`UnhookMe/PE.h` | [拆解注释/UnhookMe-动态解析与按文件去钩.md](../拆解注释/UnhookMe-动态解析与按文件去钩.md) |
+| `pe-sieve/` | `scanners/code_scanner.cpp`、`scanners/code_scanner.h`、`scanners/patch_analyzer.cpp`、`scanners/patch_analyzer.h`、`scanners/iat_scanner.cpp`、`scanners/iat_scanner.h`、`scanners/hook_targets_resolver.cpp`、`scanners/hook_targets_resolver.h`、`scanners/patch_list.h` | [拆解注释/pe-sieve-内存代码比对与钩子识别.md](../拆解注释/pe-sieve-内存代码比对与钩子识别.md) |
+
+四个仓库的总述在 [../机制与源码拆解.md](../机制与源码拆解.md)。
+
 ## 取得与校验
 
 - 取得日期：2026-12-20。取得方式：Git 克隆固定提交（Detours 使用 `--depth 1 --filter=blob:none --sparse`，其余为浅克隆），未保存下载包与 Git 历史。
-- 校验：`sha256sum -c SHA256SUMS.txt`（在本目录运行）覆盖除 `SHA256SUMS.txt` 外的 39 个文件，共 569,147 字节；单文件最大 168,955 字节（`Detours/src/disasm.cpp`）。
+- 校验：`SHA256SUMS.txt` 共 39 行，覆盖四个仓库的 38 个上游文件（564,636 字节）与本目录的 `README.md`；在本目录运行 `sha256sum -c SHA256SUMS.txt`，39 项全部为 `OK`。按仓库分：MinHook 16 个（119,027 字节）、Detours 5 个（317,358 字节）、UnhookMe 6 个（75,065 字节）、pe-sieve 11 个（53,186 字节）。单文件最大 168,955 字节（`Detours/src/disasm.cpp`）。本目录另含 `README.md` 与 `SHA256SUMS.txt` 两个库内文件，不计入上述 38 个上游文件。
+- 注：`README.md` 为库内自写说明，不是上游文件；它也在校验清单中，修改本文件后须同步更新 `SHA256SUMS.txt` 对应行。
 - 状态：仅静态阅读与哈希校验，未编译、未加载、未运行任何源码或二进制。
