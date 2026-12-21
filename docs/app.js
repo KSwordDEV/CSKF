@@ -40,6 +40,35 @@ let activeRecord=null, inputTimer, scrollTimer;
 const dirname=parentOf;
 const excluded=isPrivate;
 const directory={dir:'',sha:'',serial:0,positions:new Map()};
+let lastDepth=history.state?.depth||0;
+
+function pushEntry(data,url){
+  lastDepth=(history.state?.depth||0)+1;
+  history.pushState({...data,depth:lastDepth},'',url);
+}
+function parentTarget(){
+  if(navigation.directory&&(!directoryWide.matches||history.state?.browsing)){
+    return directory.dir?{view:'files',dir:dirname(directory.dir)}:null;
+  }
+  const r=state.route;
+  if(r.view==='home'&&!r.dir)return null;
+  const target=upRoute(r);
+  if(target.view==='files'&&navigation.directory&&directory.dir===target.dir){
+    const parent=folderRoute(target.dir);
+    if(parent.view!=='files')return parent;
+    return {view:'files',dir:dirname(target.dir)};
+  }
+  return target;
+}
+function syncTravel(){
+  const depth=history.state?.depth||0;
+  $('go-back').disabled=!depth;
+  $('go-forward').disabled=depth>=lastDepth;
+  const up=parentTarget();
+  $('go-up').disabled=!up;
+  $('go-up').title=up?'上一级 · '+(up.dir?title(up.dir):({home:'主题首页',files:'全部文件',routes:'学习路线',tasks:'练习任务'})[up.view]):'上一级';
+}
+
 
 function syncNavigation(){
   const hasPanel=['read','changes'].includes(state.mode)&&!!$('file-navigator')?.childElementCount;
@@ -49,18 +78,18 @@ function syncNavigation(){
   document.body.dataset.filesOpen=String(visible);
   document.body.dataset.directoryDocked=String(docked);
   document.body.dataset.overlay=String(overlay);
-  $('go-back').disabled=!overlay&&!history.state?.depth;
-  $('go-up').disabled=navigation.directory&&!docked?!directory.dir:state.mode==='home'&&!state.route.dir;
+  syncTravel();
   for(const kind of ['history','directory']){
     $(kind+'-panel').hidden=!navigation[kind];
     $(kind+'-toggle').setAttribute('aria-expanded',String(navigation[kind]));
   }
   $('main').inert=navigation.history||(navigation.directory&&!docked);
+  $('primary').inert=overlay;
   $('directory-panel').inert=navigation.history;
   $('files-toggle').hidden=!hasPanel;
   $('files-toggle').setAttribute('aria-expanded',String(visible));
   $('files-toggle').title=state.mode==='changes'?'变更文件列表':'章节与同目录文章';
-  $('files-toggle').textContent=state.mode==='changes'?'变更文件':'章节';
+  $('files-toggle').textContent=state.mode==='changes'?'清单':'章节';
 }
 function setNavigation(which,open){
   if(open){
@@ -101,7 +130,7 @@ $('close-directory').onclick=()=>{
   setNavigation('directory',false);
   $('directory-toggle').focus({preventScroll:true});
 };
-$('directory-up').onclick=()=>openDirectory(dirname(directory.dir));
+$('directory-root').onclick=()=>browseDirectory('');
 $('directory-filter').oninput=filterDirectory;
 filesWide.addEventListener('change',e=>{
   navigation.files=e.matches&&!directoryWide.matches;
@@ -249,18 +278,18 @@ function updateToolbar(keepInput){
 async function go(target,{replace=false,pop=false,y=0,initial=false,keepInput=false,keepDirectory=null}={}){
   const request={...target,v:target.v||state.current?.sha||state.latestSha};
   const {page:r,folder}=directoryTarget(request,state.current?.sha,initial||pop||replace);
-  if(!r)return openDirectory(folder);
+  if(!r)return browseDirectory(folder);
   const restore=pop||initial?history.state?.directory:null;
-  if(folder!==null)history.replaceState(history.state,'',address(r));
+  if(folder!==null)history.replaceState({...history.state,browsing:true,directory:folder},'',address(r));
   clearTimeout(inputTimer);clearTimeout(scrollTimer);
   if(!initial&&!pop)rememberPosition();
   if(pop)saveRecord();
   if(!keepInput)$('find').blur();
   if(!pop&&!initial){
-    const directoryPath=navigation.directory&&r.from==='files'?directory.dir:null;
+    const directoryPath=navigation.directory&&(r.from==='files'||history.state?.browsing)?directory.dir:null;
     history.replaceState({...history.state,directory:directoryPath},'');
     const url=address(r);
-    if(!replace&&location.hash!==url)history.pushState({y,depth:(history.state?.depth||0)+1},'',url);
+    if(!replace&&location.hash!==url)pushEntry({y},url);
     else history.replaceState({y,depth:history.state?.depth||0},'',url);
   }
   activeRecord=null;
@@ -340,19 +369,32 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();$('find').focus();$('find').select();
   }
 });
-$('go-back').onclick=()=>{
-  if(document.body.dataset.overlay==='true')dismissOverlay();
-  else if(history.state?.depth)history.back();
+$('brand').onclick=e=>{
+  if(!state.current||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  go({view:'home'});
 };
+$('go-back').onclick=()=>{if(history.state?.depth)history.back();};
+$('go-forward').onclick=()=>{if((history.state?.depth||0)<lastDepth)history.forward();};
 $('go-up').onclick=()=>{
-  if(navigation.directory&&!directoryWide.matches){if(directory.dir)openDirectory(dirname(directory.dir));}
-  else go(upRoute(state.route));
+  const target=parentTarget();
+  if(target)go(target);
 };
 $('changes-tab').onclick=()=>{
   if(state.current&&state.mode!=='changes')go({view:'changes'});
 };
 $('copy-link').onclick=copyAddress;
-window.addEventListener('popstate',()=>{if(state.latestSha)go(parseRoute(),{pop:true,y:history.state?.y||0});});
+window.addEventListener('popstate',()=>{
+  if(!state.latestSha)return;
+  const target=parseRoute(),entry=history.state;
+  lastDepth=Math.max(lastDepth,entry?.depth||0);
+  // Consecutive folder visits share one URL. Leave the document and its scroll untouched.
+  if(entry?.directory!=null&&address(target)===currentAddress()&&!state.rendering){
+    openDirectory(entry.directory);
+    return;
+  }
+  go(target,{pop:true,y:entry?.y||0});
+});
 
 async function tree(sha) {
   if (state.static) return json('./data/trees/'+sha+'.json');
@@ -413,11 +455,10 @@ function readerLabel(d){
   return d.label;
 }
 function updatePrimary(){
-  const r=state.route,up=upRoute(r),nav=$('primary');
-  $('go-up').title=up.dir?pretty(title(up.dir)):({home:'主题首页',files:'全部文件',routes:'学习路线',tasks:'练习任务'})[up.view];
-  const toggle=$('directory-toggle');
-  toggle.disabled=false;
-  nav.replaceChildren(toggle);
+  const r=state.route,nav=$('primary');
+  $('brand').href=address({view:'home'});
+  $('directory-toggle').disabled=false;
+  nav.replaceChildren();
   const dir=fileDirectory(r);
   const current=r.view==='read'?folderRoute(dir).view:r.view;
   for(const [view,label] of [['home','主题首页'],['routes','学习路线'],['tasks','练习任务'],['recent','最近阅读']]){
@@ -628,6 +669,14 @@ function filterDirectory(){
     empty.textContent=query?'没有匹配的文件或文件夹。':'此目录没有公开文件。';
   }
 }
+function browseDirectory(dir){
+  if(!navigation.directory||directory.dir!==dir){
+    const previous=navigation.directory?directory.dir:null;
+    history.replaceState({...history.state,directory:previous,y:scrollY},'');
+    pushEntry({directory:dir,browsing:true,y:scrollY},location.href);
+  }
+  openDirectory(dir);
+}
 function openDirectory(dir){
   clearTimeout(inputTimer);
   $('find').blur();
@@ -651,11 +700,11 @@ async function renderDirectory(dir){
   directory.page=currentAddress();
   const saved=directory.positions.get(dir);
   filter.value=saved?.filter||'';
-  $('directory-up').disabled=!dir;
-  if(!directoryWide.matches)$('go-up').disabled=!dir;
+  syncTravel();
   const trail=breadcrumbs(dir,true);
-  crumbs.replaceChildren(...trail.childNodes);
-  crumbs.scrollLeft=crumbs.scrollWidth;
+  crumbs.hidden=!dir;
+  crumbs.replaceChildren(...Array.from(trail.children).slice(2));
+  crumbs.scrollTop=crumbs.scrollHeight;
   showLoading(list);
   try{
     if(excluded(dir))throw new Error('该目录未公开。');
@@ -667,7 +716,7 @@ async function renderDirectory(dir){
     for(const entry of entries){
       const path=(dir?dir+'/':'')+entry.name;
       const folder=entry.type==='tree';
-      const row=folder?routeLink(entry.name+'/',{view:'files',dir:path},'file-row folder'):
+      const row=folder?routeLink(entry.name,{view:'files',dir:path},'file-row folder'):
         routeLink(entry.name,{view:'read',file:path,from:'files'},'file-row');
       if(path===selected){
         current=row;
@@ -746,8 +795,8 @@ async function renderReader(parent,serial){
         if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
         e.preventDefault();closeOverlays();rememberPosition();
         state.route.anchor=node.dataset.anchor;
-        if(location.hash!==currentAddress())history.pushState({depth:(history.state?.depth||0)+1},'',currentAddress());
-        $('go-back').disabled=false;
+        if(location.hash!==currentAddress())pushEntry({},currentAddress());
+        syncTravel();
         node.scrollIntoView();
       };
       outline.append(a);
