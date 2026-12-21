@@ -1,0 +1,84 @@
+module JA4;
+
+%%{
+#include "ja4.h"
+#include "ja4h.h"
+#include "ja4s.h"
+#include "ja4ssh.h"
+#include "ja4n.h"
+#include "ja4x.h"
+#include "zeek/file_analysis/analyzer/x509/X509.h"
+#include <string>
+#include <cctype>
+#include <sstream>
+#include <vector>
+#include "zeek/util.h"
+#include "zeek/net_util.h"
+#include "zeek/ZeekString.h"
+#include "zeek/Val.h"
+#include "zeek/ZVal.h"
+#include "zeek/Conn.h"
+#include "zeek/ZeekArgs.h"
+#include "zeek/analyzer/protocol/ssl/SSL.h"
+#include "zeek/OpaqueVal.h"
+
+%%}
+
+
+function calculate_ja4%(connection_val: any, delimiter: string%): any %{
+    zeek::ValPtr signature;
+    zeek::RecordVal* connection = connection_val->AsRecordVal();
+    signature = do_ja4(connection, delimiter);
+    return signature;
+%}
+
+function calculate_ja4s%(connection_val: any, delimiter: string%): any %{
+    zeek::ValPtr signature;
+    zeek::RecordVal* connection = connection_val->AsRecordVal();
+    signature = do_ja4s(connection, delimiter);
+    return signature;
+%}
+
+function calculate_ja4ssh%(connection_val: any%): any %{
+    zeek::ValPtr signature;
+    zeek::RecordVal* connection = connection_val->AsRecordVal();
+    signature = do_ja4ssh(connection);
+    return signature;
+%}
+
+function calculate_ja4h%(connection_val: any, delimiter: string%): any %{
+    zeek::ValPtr signature;
+    zeek::RecordVal* connection = connection_val->AsRecordVal();
+    signature = do_ja4h(connection, delimiter);
+    return signature;
+%}
+
+## Calculates the JA4N fingerprint of one NTP payload (FoxIO License 1.1).
+##
+## payload: the UDP payload.
+## first_packet_ts: the connection's start time; its whole seconds are the
+##                  reference point for the timestamp section.
+##
+## Returns: the fingerprint, or an empty string if the payload is shorter
+##          than an NTP header.
+function calculate_ja4n%(payload: string, first_packet_ts: time%): string %{
+    int64_t now = 0;
+    if ( std::isfinite(first_packet_ts) && std::fabs(first_packet_ts) < 9.0e15 )
+        now = static_cast<int64_t>(std::floor(first_packet_ts));
+
+    auto fp = FINGERPRINT::JA4N::fingerprint(payload->Bytes(), payload->Len(), now);
+    return zeek::make_intrusive<zeek::StringVal>(fp);
+%}
+
+## Calculates the JA4X fingerprint of a certificate (FoxIO License 1.1).
+##
+## cert: the certificate handle from x509_certificate.
+## raw: return the unhashed OID lists ("<issuer>_<subject>_<extensions>")
+##      instead of the fingerprint.
+##
+## Returns: the fingerprint, or an empty string if it cannot be computed.
+function calculate_ja4x%(cert: opaque of x509, raw: bool &default=F%): string %{
+    auto* x509 = dynamic_cast<zeek::file_analysis::detail::X509Val*>(cert);
+    return zeek::make_intrusive<zeek::StringVal>(x509 ? FINGERPRINT::JA4X::compute(x509->GetCertificate(), raw)
+                                                      : std::string());
+%}

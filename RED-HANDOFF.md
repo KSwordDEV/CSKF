@@ -43,13 +43,8 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 
 | 编号 | 专题 | 交付重点 | 目标目录 | 状态 |
 | --- | --- | --- | --- | --- |
-| F1 | Sliver 源码架构拆解 | server/client/implant 结构、mTLS/HTTP/QUIC/DNS/WireGuard 传输、C2 profile、扩展与审计日志 | 知识库/红队与对抗/控制通道与远程任务/Sliver源码架构 | WangWei_CM认领 |
 | F2 | 开源 C2 框架架构对照 | Mythic、Havoc、Empire 等的任务模型、payload 生成、profile 与模块机制对照 | 知识库/红队与对抗/控制通道与远程任务/开源C2框架架构 | WangWei_CM认领 |
-| F3 | C2 流量与协议特征 | Stager、malleable profile、域前置/重定向、TLS 指纹（JA3/JA4）、DNS 隧道与检测 | 知识库/红队与对抗/控制通道与远程任务/C2流量与协议特征 | WangWei_CM认领 |
-| F4 | 内网横向移动机制 | PSExec、WMI、WinRM、DCOM、SMB、RDP、远程服务创建与凭据注入及日志特征 | 知识库/红队与对抗/网络与内网移动/横向移动机制 | WangWei_CM认领 |
-| G1 | Linux 提权全集 | SUID/SGID、capabilities、sudo 配置、定时任务、环境变量、内核漏洞与 GTFOBins 拆解 | 知识库/红队与对抗/Linux与内核攻防/Linux提权 | WangWei_CM认领 |
 | G2 | eBPF 监控与内核可见性 | eBPF 程序类型与 hook 点、以防守侧运行时监控为主，兼析 rootkit 对抗机理 | 知识库/红队与对抗/Linux与内核攻防/eBPF监控与内核可见性 | WangWei_CM认领 |
-| G3 | 内核模块与 LKM rootkit 分析 | 内核模块加载、系统调用表与 kprobe 篡改、隐藏进程/文件机理、检测方法 | 知识库/红队与对抗/Linux与内核攻防/内核模块与rootkit分析 | WangWei_CM认领 |
 | G4 | 容器逃逸机制 | 特权容器、挂载与 cgroup、CAP_SYS_ADMIN、namespace、runc 等运行时漏洞与加固 | 知识库/红队与对抗/容器与云原生/容器逃逸 | 待认领 |
 | G5 | Kubernetes 攻击面 | RBAC、ServiceAccount Token、etcd、kubelet、Admission Controller、NetworkPolicy 与审计 | 知识库/红队与对抗/容器与云原生/Kubernetes攻击面 | 待认领 |
 | H1 | Windows 审计与 Sysmon 事件拆解 | 关键事件 ID 与字段、配置基线、采集链与日志缺失场景 | 知识库/红队与对抗/检测工程与证据/Windows审计与Sysmon | 待认领 |
