@@ -407,6 +407,7 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 - 证据状态分四级：`静态摘录`（仅上游原文或文档）、`文档核对`（对照官方文档或 `--help`）、`靶场实测`（隔离环境运行并保存原始输出）、`来源报告`（第三方报告，未本机复现）。每张命令卡标出所属级别。
 - 命令卡统一字段：适用系统与版本 / 前提（权限、端口、工具版本）/ 占位符约定 / 完整命令 / 预期输出样例 / 失败输出与下一分支 / 对应检测观测（链接到检测映射）/ 来源与许可 / 证据状态。
 - 占位符统一用 `<TARGET_IP>`、`<DOMAIN>`、`<USER>`、`<PASS>`、`<HASH>`、`<TICKET>`、`<DOMAIN_SID>`、`<SHARE>` 等固定写法，禁止写入真实凭据、真实主机或真实用户信息。
+- 不单独编写工具参数速查表或参数全集：每张命令卡只给完整可复制语句，对其实际用到的参数就地简述，其余参数与版本差异以工具 `--help`、man 和官方文档为准。
 
 ### 一、从 IP 到横向渗透的场景入口页
 
@@ -424,6 +425,16 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-ENT-08 | 横向通道选择 | 按协议可达性、凭据类型、工具版本与防病毒状态选择 PSExec/SMBExec/WMI/WinRM/DCOM/SchTasks/RDP | `场景入口/横向通道选择.md` | 候选 |
 | R-ENT-09 | 执行后确认与证据留存 | 如何确认命令真正执行、输出落盘、证书/会话/票据保存与时间记录 | `场景入口/执行确认.md` | 候选 |
 | R-ENT-10 | 失败回退与停止条件 | 失败分支汇总：认证失败、签名阻断、防火墙、EDR 拦截、输出为空；以及授权边界与停止条件 | `场景入口/失败回退与停止.md` | 候选 |
+| R-ENT-11 | Web 站点到利用链入口 | 从指纹与暴露面到漏洞类型分支（信息泄露、认证、注入、反序列化、文件上传），每类的验证目标、命令卡与停止条件 | `场景入口/Web利用链.md` | 候选 |
+| R-ENT-12 | AD 域全链路入口 | 无凭据、低权域账户、机器账户三种起点，对应枚举、提权、横向到域控的分支与所需凭据 | `场景入口/AD全链路.md` | 候选 |
+| R-ENT-13 | 云账号权限提升入口 | 从泄露密钥、实例角色或低权账号出发，按云厂商分支到权限枚举、提权与资源访问 | `场景入口/云提权路径.md` | 候选 |
+| R-ENT-14 | 单机失陷到内网移动入口 | 拿到一台主机 shell 后：本机信息、凭据、网络位置、可达网段，再选横向通道 | `场景入口/单机到内网.md` | 候选 |
+| R-ENT-15 | 后渗透行动入口 | 凭据收集、权限维持、横向推进、数据定位、清理回滚的顺序与最小动作原则 | `场景入口/后渗透行动.md` | 候选 |
+| R-ENT-16 | 样本分析与逆向入口 | 从可疑文件到类型识别、静态特征、动态观察与报告输出 | `场景入口/样本分析.md` | 候选 |
+| R-ENT-17 | 日志与检测证据入口 | 从一条告警或日志出发，定位主机、进程、账户、网络与时间线 | `场景入口/日志分析.md` | 候选 |
+| R-ENT-18 | 移动应用分析入口 | 从 APK/IPA 到静态结构、动态 hook、存储与证书固定 | `场景入口/移动应用分析.md` | 候选 |
+| R-ENT-19 | 供应链与 CI/CD 审计入口 | 从仓库或制品出发，检查工作流权限、依赖来源、密钥暴露与签名 | `场景入口/供应链审计.md` | 候选 |
+| R-ENT-20 | 代理、隧道与出口选择入口 | 按目标网络位置、协议可达性与权限选择 ssh、socat、chisel、ligolo-ng、proxychains | `场景入口/代理与隧道选择.md` | 候选 |
 
 ### 二、命令卡：基础信息收集
 
@@ -975,6 +986,266 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-LAB-06 | 命令卡批量复验 | 对已有命令卡逐张核对：命令可执行性、输出样例、失败分支是否准确 | `work/redteam/复验记录.md` | 候选 |
 | R-LAB-07 | 实测证据发布流程 | 脱敏、保存原始输出摘要、标注环境、回滚确认与命令卡升级为“靶场实测” | `work/redteam/证据发布.md` | 候选 |
 | R-LAB-08 | 失败与误差归档 | 把实测与文档不符之处回写命令卡，并保留旧说法与修订原因 | `work/redteam/误差归档.md` | 候选 |
+
+### 二十三、命令卡：本地免杀与终端规避实战（第五批补缺）
+
+建议目录：`知识库/检测响应/免杀与终端规避/命令卡/` 与 `知识库/Windows/Windows端点攻防/命令卡/免杀/`。机制正文链接已有 AMSI、ETW、用户态钩子、直接系统调用、进程注入、睡眠混淆、PE 加载链等专题；每张卡只写实测可用的完整命令，注明适用的 Windows 与引擎版本，并标出证据状态。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-EVA-01 | 检测基线采集 | 提交样本前记录系统版本、Defender 引擎与签名版本、云保护与篡改保护状态、Sysmon 配置、AMSI/脚本块日志开关 | `免杀命令卡/基线采集.md` | 候选 |
+| R-EVA-02 | 本地扫描与隔离判读 | `MpCmdRun.exe -Scan`、`Start-MpScan`、`Get-MpThreatDetection`、隔离区查看与恢复的完整命令 | `免杀命令卡/本地扫描判读.md` | 候选 |
+| R-EVA-03 | 静态扫描命令 | 用 Defender 自定义扫描、YARA 扫描和 `strings`/`capa` 区分类特征与行为拦截 | `免杀命令卡/静态扫描.md` | 候选 |
+| R-EVA-04 | PowerShell 混淆基础 | 变量与字符串拆分、Base64 编码、`iex` 替代写法，以及 `-EncodedCommand` 的痕迹 | `免杀命令卡/PowerShell混淆.md` | 候选 |
+| R-EVA-05 | 下载与执行链 | `iwr`、`certutil -urlcache`、`bitsadmin /transfer`、`Start-BitsTransfer` 的完整命令与失败输出 | `免杀命令卡/下载执行链.md` | 候选 |
+| R-EVA-06 | AMSI 绕过测试 | AMSI 内存补丁、反射加载与降级做法在 PowerShell 5.1/7 的差异、适用范围与失败回显 | `免杀命令卡/AMSI绕过.md` | 候选 |
+| R-EVA-07 | ETW 绕过测试 | ETW provider 禁用与补丁命令、受影响的遥测类型与版本前提 | `免杀命令卡/ETW绕过.md` | 候选 |
+| R-EVA-08 | 直接系统调用 | SysWhispers 生成与调用流程、与用户态钩子检测的关系、编译与运行前提 | `免杀命令卡/直接系统调用.md` | 候选 |
+| R-EVA-09 | 用户态钩子解除 | 从干净副本重映射 `ntdll` 的命令与步骤、适用版本与副作用 | `免杀命令卡/钩子解除.md` | 候选 |
+| R-EVA-10 | 载荷加密与外壳 | XOR/RC4/AES 包裹与解密桩的完整示例、密钥存放位置与静态特征 | `免杀命令卡/加密载荷外壳.md` | 候选 |
+| R-EVA-11 | 进程镂空与模块镂空 | `CreateProcess` 挂起→映射→恢复流程与模块镂空变体的命令、权限与差异 | `免杀命令卡/进程镂空.md` | 候选 |
+| R-EVA-12 | 睡眠混淆 | 加密休眠、计时器与 Fiber 实现的命令与测试步骤、对应内存观测点 | `免杀命令卡/睡眠混淆.md` | 候选 |
+| R-EVA-13 | PE 混淆与加壳 | 加壳工具、资源节与导入表混淆、时间戳与版本资源修改的命令与结果 | `免杀命令卡/PE混淆.md` | 候选 |
+| R-EVA-14 | 签名与证书滥用 | 合法签名工具滥用、自签与签名校验失败判读、不得伪造他人签名的边界 | `免杀命令卡/签名滥用.md` | 候选 |
+| R-EVA-15 | Lolbins 执行链 | `certutil`/`mshta`/`rundll32`/`regsvr32`/`wmic`/`msbuild`/`installutil` 的完整命令与日志痕迹 | `免杀命令卡/Lolbins执行链.md` | 候选 |
+| R-EVA-16 | 脚本宿主与宏外层 | VBS/JS/HTA/Office 宏的构造与执行前提、`-w hidden` 等常见开关 | `免杀命令卡/脚本宿主与宏.md` | 候选 |
+| R-EVA-17 | .NET 与 C# 加载器 | `Assembly.Load` 加载资源中的程序集、反射与混淆、编译与运行前提 | `免杀命令卡/DotNet加载器.md` | 候选 |
+| R-EVA-18 | 沙箱与调试器检测 | 常见检测项与误判来源、在靶场验证检测结果的方法 | `免杀命令卡/沙箱与调试器检测.md` | 候选 |
+| R-EVA-19 | 反虚拟机与环境指纹 | 虚拟机/云主机特征、时间与时区线索、检测与误判记录 | `免杀命令卡/环境指纹.md` | 候选 |
+| R-EVA-20 | 防御削弱操作 | 查看与变更 Defender 排除项、实时保护、ASR、篡改保护的命令，权限前提与恢复步骤 | `免杀命令卡/防御削弱操作.md` | 候选 |
+| R-EVA-21 | 日志与痕迹清理 | `wevtutil cl`、`Clear-EventLog`、PowerShell 历史、Prefetch/AmCache 清理命令与对应检测事件 | `免杀命令卡/痕迹清理.md` | 候选 |
+| R-EVA-22 | 持久化组合落地 | 启动项、服务、任务、WMI 订阅组合的执行与卸载命令、各位置检测对应 | `免杀命令卡/持久化组合.md` | 候选 |
+| R-EVA-23 | 免杀矩阵测试计划 | 按引擎版本、系统版本、云查杀开关、提交次数组织测试矩阵与记录表 | `免杀命令卡/测试矩阵.md` | 候选 |
+| R-EVA-24 | 测试记录与证据格式 | 样本哈希、引擎响应、事件日志、截图、时间与快照点统一记录 | `免杀命令卡/证据格式.md` | 候选 |
+| R-EVA-25 | 失败判读 | 静态特征命中、行为拦截、云查杀延迟、上传后样本变化等回显与下一步 | `免杀命令卡/失败判读.md` | 候选 |
+| R-EVA-26 | 版本与平台差异 | Windows 10/11、Server、PowerShell 5.1/7、Defender 平台版本的 API 与拦截差异 | `免杀命令卡/版本差异.md` | 候选 |
+| R-EVA-27 | 授权靶场复测 | 在隔离虚拟机快照内执行—验证—回滚全流程，保存原始输出与清理记录 | `免杀命令卡/靶场复测.md` | 候选 |
+| R-EVA-28 | 与检测侧对照 | 把每条规避动作映射到检测观测、Sigma/YARA 规则方向与 BLUE 清单条目 | `免杀命令卡/检测对照.md` | 候选 |
+
+### 二十四、命令卡：后渗透实战
+
+建议目录：`知识库/身份权限/凭据获取与身份攻击/后渗透命令卡/`、`知识库/Windows/Windows端点攻防/后渗透/`、`知识库/Linux/Linux攻击面/后渗透/`，与已有 `R-WIN-*`、`R-CRD-*`、`R-IDN-*` 互相链接，不重复其单条命令。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-POST-01 | 会话接管与环境确认 | `whoami /all`、`ipconfig /all`、`systeminfo`、`hostname`、`query user`、`route print`、`Get-Date` 与时区 | `后渗透命令卡/环境确认.md` | 候选 |
+| R-POST-02 | 主机测绘 | `Get-ComputerInfo`、`Get-NetIPConfiguration`、`Get-NetTCPConnection`、`Get-Process` 与已装软件查询 | `后渗透命令卡/主机测绘.md` | 候选 |
+| R-POST-03 | 补丁、软件与安全配置 | `wmic qfe`、`Get-HotFix`、卸载项、Defender 状态、防火墙配置查询 | `后渗透命令卡/补丁与配置.md` | 候选 |
+| R-POST-04 | 域关系确认 | `whoami /groups`、`nltest /dsgetdc`、`net group "Domain Admins" /domain`、信任查询 | `后渗透命令卡/域关系确认.md` | 候选 |
+| R-POST-05 | 本地凭据收集 | `cmdkey /list`、`vaultcmd`、`sekurlsa::logonpasswords`、SAM/LSA 保存命令与权限前提 | `后渗透命令卡/本地凭据收集.md` | 候选 |
+| R-POST-06 | LSASS 转储变体 | `procdump`、`comsvcs.dll MiniDump`、任务管理器转储的完整命令与检测事件 | `后渗透命令卡/LSASS转储变体.md` | 候选 |
+| R-POST-07 | DPAPI 与浏览器凭据 | `dpapi::` 系列命令、Chrome/Edge 数据目录与解密步骤、失败原因 | `后渗透命令卡/DPAPI与浏览器.md` | 候选 |
+| R-POST-08 | 本地凭据文件 | `unattend.xml`、`web.config`、GPP `cpassword`、`sysprep`、PowerShell 历史与密钥文件位置 | `后渗透命令卡/凭据文件.md` | 候选 |
+| R-POST-09 | 云 CLI 凭据缓存 | `.aws/credentials`、`az account show`、`gcloud auth list`、`kubectl config`、`.docker/config.json` 位置与检查 | `后渗透命令卡/云CLI凭据.md` | 候选 |
+| R-POST-10 | 令牌与会话模拟 | `whoami /priv`、令牌列举与模拟命令、`runas /netonly`、`Invoke-Command -Credential` 前提 | `后渗透命令卡/令牌模拟.md` | 候选 |
+| R-POST-11 | 本机凭据搜索 | `reg query`、PowerShell 递归搜索配置与文本、`findstr /si` 的完整命令与超时控制 | `后渗透命令卡/本机凭据搜索.md` | 候选 |
+| R-POST-12 | 凭据分类与用途 | 明文口令、NTLM 哈希、Kerberos 票据、证书、API Key 各自能走哪些协议与命令卡 | `后渗透命令卡/凭据分类.md` | 候选 |
+| R-POST-13 | 本机数据打包与外传 | 压缩、编码、分块与校验命令；带宽、时间窗与检测对应的说明 | `后渗透命令卡/数据打包外传.md` | 候选 |
+| R-POST-14 | Windows 权限维持 | 注册表 Run、服务、启动项、计划任务、WMI 订阅的创建、检查与卸载命令 | `后渗透命令卡/Windows持久化.md` | 候选 |
+| R-POST-15 | COM 与 DLL 劫持维持 | 可写目录、缺失 DLL 搜索路径与 COM 对象注册命令、触发与清理 | `后渗透命令卡/COM与DLL劫持.md` | 候选 |
+| R-POST-16 | 后门账户与 SSH 公钥 | `net user /add`、特权组添加、隐藏账户线索、`authorized_keys` 写入与清理 | `后渗透命令卡/后门账户.md` | 候选 |
+| R-POST-17 | Linux 权限维持 | cron、systemd unit/timer、`.bashrc`、`ld.so.preload`、SSH 公钥、PAM 修改与卸载命令 | `后渗透命令卡/Linux持久化.md` | 候选 |
+| R-POST-18 | 域权限维持 | 目录 ACL 授予、DCSync 权限、Golden/Silver Ticket 前提、Skeleton Key、Shadow Credentials 链接 | `后渗透命令卡/域权限维持.md` | 候选 |
+| R-POST-19 | 票据与凭据库管理 | `ticketer`、kirbi/ccache 转换、`klist purge`、凭据保管与过期检查 | `后渗透命令卡/票据管理.md` | 候选 |
+| R-POST-20 | 内网侦察与网段判断 | 本机路由与 ARP、可达网段、端口探测、主机发现的命令与低噪声顺序 | `后渗透命令卡/内网侦察.md` | 候选 |
+| R-POST-21 | 横向移动执行记录 | 按 `R-WIN-*` 选择通道后，记录目标、凭据类型、命令、结果与证据的命令序列 | `后渗透命令卡/横向执行记录.md` | 候选 |
+| R-POST-22 | C2 通道与 beacon 测试 | 按网络出口条件选 HTTP/DNS/SMB/TCP 通道的配置与验证步骤，链接 C2 框架专题 | `后渗透命令卡/C2通道测试.md` | 候选 |
+| R-POST-23 | 目标数据定位 | `Get-ChildItem -Recurse`、`findstr`、`grep -r`、`locate`、按扩展名与近期修改筛选 | `后渗透命令卡/数据定位.md` | 候选 |
+| R-POST-24 | 数据打包与归档 | `tar`、`zip`、`7z`、`robocopy`、`split` 的完整命令、校验与传输准备 | `后渗透命令卡/数据打包.md` | 候选 |
+| R-POST-25 | 清理与回滚 | 删除服务、任务、账号、文件、注册表项与日志的顺序，残留检查与验证方法 | `后渗透命令卡/清理回滚.md` | 候选 |
+| R-POST-26 | 会话撤收 | 退出会话、断连、撤销账号、恢复配置、确认无残留进程与监听的步骤 | `后渗透命令卡/会话撤收.md` | 候选 |
+| R-POST-27 | 后渗透报告 | 时间线、操作清单、证据文件、可信度、未复现项与来源标注模板 | `后渗透命令卡/后渗透报告.md` | 候选 |
+| R-POST-28 | 与检测联动 | 每步操作对应的事件 ID、字段、规则方向与 BLUE 检测验证条目 | `后渗透命令卡/检测联动.md` | 候选 |
+
+### 二十五、命令卡：Linux 主机诊断与运维
+
+建议目录：`知识库/Linux/操作命令卡/`，机制正文链接 `知识库/Linux/` 下已有权限、日志、内核与进程能力专题。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-LDIAG-01 | strace 跟踪 | `-p`、`-f`、`-e trace=`、`-o`、`-s`、`-tt` 的完整命令与输出判读 | `Linux命令卡/strace.md` | 候选 |
+| R-LDIAG-02 | ltrace 与动态库调用 | `ltrace -p`、`-e`、`ldd`、`LD_DEBUG` 的用法与限制 | `Linux命令卡/ltrace与动态库.md` | 候选 |
+| R-LDIAG-03 | 打开文件与端口对应 | `lsof -i`、`lsof -p`、`fuser`、`ss -tulpn` 与进程归属排查 | `Linux命令卡/lsof与端口.md` | 候选 |
+| R-LDIAG-04 | 进程与资源查看 | `ps -ef`、`pstree -p`、`top -H`、`/proc/<pid>/*` 文件读取与解释 | `Linux命令卡/进程与资源.md` | 候选 |
+| R-LDIAG-05 | systemd 服务诊断 | `systemctl status`、`journalctl -u`、`systemd-analyze`、unit 文件位置与覆盖配置 | `Linux命令卡/systemd诊断.md` | 候选 |
+| R-LDIAG-06 | 日志与内核消息 | `journalctl --since`、`dmesg -T`、`/var/log/*` 轮转与 rsyslog 过滤 | `Linux命令卡/日志与内核消息.md` | 候选 |
+| R-LDIAG-07 | auditd 规则与查询 | `auditctl -w`、`ausearch -k`、`aureport` 的完整命令与字段解读 | `Linux命令卡/auditd.md` | 候选 |
+| R-LDIAG-08 | 定时任务与计时器 | `crontab -l`、`/etc/cron.*`、`systemctl list-timers`、`atq` 与触发检查 | `Linux命令卡/定时任务.md` | 候选 |
+| R-LDIAG-09 | 文本与 JSON 流水线 | `grep`/`awk`/`sed`/`sort`/`uniq`/`cut`/`jq` 的常用组合与日志统计 | `Linux命令卡/文本与JSON流水线.md` | 候选 |
+| R-LDIAG-10 | 磁盘、挂载与文件系统 | `df -h`、`du`、`findmnt`、`lsblk`、`mount`、只读挂载与 inode 排查 | `Linux命令卡/磁盘与挂载.md` | 候选 |
+| R-LDIAG-11 | 账户、权限与 ACL | `getent passwd`、`getfacl`/`setfacl`、`getcap`/`setcap`、`id`、`umask` 与 sudoers 语法检查 | `Linux命令卡/账户与ACL.md` | 候选 |
+| R-LDIAG-12 | 内核参数与 sysfs | `sysctl -a`、`/proc/sys/*`、`/sys` 相关项查询与持久化位置 | `Linux命令卡/内核参数.md` | 候选 |
+| R-LDIAG-13 | 性能与动态跟踪 | `perf top`、`bpftrace` 单行脚本、`pidstat`、`iostat` 的用途与权限要求 | `Linux命令卡/性能跟踪.md` | 候选 |
+| R-LDIAG-14 | 命名空间与容器进程 | `nsenter`、`lsns`、`unshare`、`ctr`/`crictl` 与宿主机进程对照 | `Linux命令卡/命名空间与容器.md` | 候选 |
+| R-LDIAG-15 | 软件包与文件完整性 | `rpm -V`、`dpkg -V`、`debsums` 与包管理器日志的完整性检查 | `Linux命令卡/包与文件校验.md` | 候选 |
+
+### 二十六、命令卡：云 IaC、权限审计与提权工具
+
+建议目录：`知识库/云与容器/云SaaS红队/命令卡/` 与 `知识库/云与容器/容器与云原生/命令卡/`，与 `R-CLD-01..04`、`R-LNX-03` 互相链接。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-CLD2-01 | Pacu 基础 | 会话初始化、模块搜索与执行、保存与导出结果的完整命令 | `云工具命令卡/Pacu.md` | 候选 |
+| R-CLD2-02 | CloudFox 枚举 | AWS/Azure 可用命令、输出文件、权限分析与使用前提 | `云工具命令卡/CloudFox.md` | 候选 |
+| R-CLD2-03 | aws-enumerator 与 IAM 分析 | 角色/策略/信任枚举命令、`aws iam simulate-principal-policy` 用法 | `云工具命令卡/IAM分析.md` | 候选 |
+| R-CLD2-04 | AWS 持久化与权限提升条件 | IAM 角色信任、用户策略、Lambda 与令牌权限的检查命令与前提 | `云工具命令卡/AWS提权条件.md` | 候选 |
+| R-CLD2-05 | S3 与对象存储探测 | 区域与桶枚举、ACL 与策略检查、签名与访问拒绝判读 | `云工具命令卡/对象存储探测.md` | 候选 |
+| R-CLD2-06 | AzureHound 与 Azure 枚举 | 采集命令、输出与 BloodHound 导入、认证方式 | `云工具命令卡/AzureHound.md` | 候选 |
+| R-CLD2-07 | ROADtools 与 Azure 令牌 | 设备码认证、令牌获取与 Graph 查询命令 | `云工具命令卡/ROADtools.md` | 候选 |
+| R-CLD2-08 | GCP IAM 枚举 | `gcloud` 身份、角色、策略与项目列表查询、权限判断命令 | `云工具命令卡/GCP枚举.md` | 候选 |
+| R-CLD2-09 | Terraform 计划与状态查看 | `terraform show`/`plan`/`output`/`state list` 的只读命令与状态文件敏感字段 | `云工具命令卡/Terraform只读查看.md` | 候选 |
+| R-CLD2-10 | IaC 扫描与配置错误 | tfsec/Checkov/terrascan 的完整命令、规则选择与输出解读 | `云工具命令卡/IaC扫描.md` | 候选 |
+| R-CLD2-11 | Kubernetes 基线检查 | kube-bench、kube-hunter 的运行命令与结果分级 | `K8s命令卡/基线工具.md` | 候选 |
+| R-CLD2-12 | Kubernetes 漏洞与权限扫描 | kubescape、trivy k8s、rbac-police 的完整命令与输出 | `K8s命令卡/安全检查工具.md` | 候选 |
+| R-CLD2-13 | Kubernetes 权限与越权验证 | `kubectl auth can-i --list`、`--as`、TokenRequest 与 ServiceAccount 权限验证 | `K8s命令卡/权限验证.md` | 候选 |
+| R-CLD2-14 | 容器镜像与配置检查 | `docker inspect`、`docker history`、镜像层敏感文件、非 root 与 cap 检查 | `K8s命令卡/镜像检查.md` | 候选 |
+| R-CLD2-15 | 容器逃逸条件验证 | 特权容器、挂载 socket、hostPath、capability 的检查与触发条件（与 `R-LNX-02` 链接） | `K8s命令卡/逃逸条件.md` | 候选 |
+| R-CLD2-16 | 云审计日志查询 | CloudTrail/Activity/Audit 记录的 `aws logs`、`az monitor`、`gcloud logging read` 完整命令 | `云工具命令卡/审计日志查询.md` | 候选 |
+
+### 二十七、命令卡：无线、射频、蓝牙与 RFID
+
+建议目录：`知识库/网络流量/无线与射频安全/命令卡/`（目录新建时补齐 README 与机制条目），仅用于授权频谱与自有设备。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-RF-01 | 无线网卡与监听模式 | `airmon-ng` 启停、`iw dev` 查询、支持监听模式的芯片与驱动说明 | `无线命令卡/无线网卡与监听.md` | 候选 |
+| R-RF-02 | 无线发现与抓包 | `airodump-ng` 参数、信道/频段、BSSID 过滤与输出文件 | `无线命令卡/airodump.md` | 候选 |
+| R-RF-03 | 无线注入与握手捕获 | `aireplay-ng` 的 deauth、ARP 重放、握手捕获与授权边界 | `无线命令卡/aireplay.md` | 候选 |
+| R-RF-04 | WPA/WPA2 离线测试 | `hcxdumptool`/`hcxpcapngtool` 转换与 `hashcat -m 22000` 配合 | `无线命令卡/WPA离线测试.md` | 候选 |
+| R-RF-05 | WPS 与测试流程 | `wash`、`reaver`/`bully` 命令、失败输出与防护建议（WPS 关闭） | `无线命令卡/WPS测试.md` | 候选 |
+| R-RF-06 | Wifite 与自动化流程 | `wifite` 参数、目标选择、输出保存与限制 | `无线命令卡/wifite.md` | 候选 |
+| R-RF-07 | 客户端与解除认证测试 | 客户端列表、探测请求、低噪声解除认证测试与影响范围 | `无线命令卡/客户端测试.md` | 候选 |
+| R-RF-08 | 蓝牙扫描 | `bluetoothctl`、`btmgmt` 的设备扫描、服务枚举与配对记录 | `无线命令卡/蓝牙扫描.md` | 候选 |
+| R-RF-09 | BLE 分析与工具 | `btlejack`、`gatttool` 的扫描、连接与 GATT 读取命令 | `无线命令卡/BLE分析.md` | 候选 |
+| R-RF-10 | Zigbee 与 802.15.4 | `killerbee` 抓包与注入命令、信道与 PAN 设置、适配器要求 | `无线命令卡/Zigbee.md` | 候选 |
+| R-RF-11 | RFID 高频卡 | `proxmark3` HF 读取、扫描与输出解释 | `无线命令卡/RFID高频.md` | 候选 |
+| R-RF-12 | RFID 低频卡 | `proxmark3` LF 读取与 `lf search`、门禁卡测试边界 | `无线命令卡/RFID低频.md` | 候选 |
+| R-RF-13 | NFC 与 MIFARE | `mfoc`/`mfcuk`/`nfcpy` 用法、默认密钥测试与卡片写保护 | `无线命令卡/NFC与MIFARE.md` | 候选 |
+| R-RF-14 | SDR 接收与频谱观察 | `rtl_sdr`、GQRX/GNU Radio 的录制、解调与频率设置 | `无线命令卡/SDR接收.md` | 候选 |
+| R-RF-15 | 车载与 CAN 总线 | `can-utils`（`candump`/`cansniffer`/`cansend`）、`SavvyCAN` 与接口初始化 | `无线命令卡/CAN总线.md` | 候选 |
+| R-RF-16 | 无线检测观测 | 如何用 AP 日志、WIDS/WIPS 与频谱证据说明测试行为 | `无线命令卡/检测观测.md` | 候选 |
+
+### 二十八、命令卡：硬件接口、固件与嵌入式
+
+建议目录：`知识库/二进制/固件与硬件安全/命令卡/`，机制与工具原文链接已有固件分析与 QEMU 正文。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-HW-01 | 固件提取与识别 | `binwalk` 扫描与提取、`file` 确认结构、结果目录组织 | `固件命令卡/binwalk提取.md` | 候选 |
+| R-HW-02 | 无签名固件解析 | `unblob`、`firmware-mod-kit` 的安装与提取命令 | `固件命令卡/固件解析工具.md` | 候选 |
+| R-HW-03 | 文件系统解包 | `unsquashfs`、`sasquatch`、`jefferson`、`ubireader_extract_images`、`7z` 的命令与差异 | `固件命令卡/文件系统解包.md` | 候选 |
+| R-HW-04 | UART 串口连接 | `picocom`、`screen`、`minicom` 参数、波特率猜测与引脚定位 | `固件命令卡/UART连接.md` | 候选 |
+| R-HW-05 | JTAG/SWD 调试 | `openocd` 配置、`st-flash`/`pyocd` 连接、芯片识别与只读转储 | `固件命令卡/JTAG调试.md` | 候选 |
+| R-HW-06 | SPI 与 Flash 提取 | `flashrom` 读取/校验与 CH341A 接线说明、写保护与备份 | `固件命令卡/Flash提取.md` | 候选 |
+| R-HW-07 | 逻辑分析仪 | `sigrok-cli`/PulseView 抓取样例、协议解码与触发配置 | `固件命令卡/逻辑分析仪.md` | 候选 |
+| R-HW-08 | UEFI 与芯片固件检查 | `UEFITool`、`uefi-firmware-parser`、`CHIPSEC` 命令与安全配置核查 | `固件命令卡/UEFI检查.md` | 候选 |
+| R-HW-09 | 固件口令与密钥搜索 | 提取文件系统中的 shadow、配置文件、证书与云凭证线索的搜索命令 | `固件命令卡/凭据搜索.md` | 候选 |
+| R-HW-10 | QEMU 用户态运行 | `qemu-user`/`qemu-arm` 运行 MIPS/ARM 二进制与库依赖路径设置 | `固件命令卡/qemu-user.md` | 候选 |
+| R-HW-11 | 固件仿真环境 | `qemu-system` 与 FirmAE/firmadyne 启动网络仿真、网桥配置与失败判读 | `固件命令卡/固件仿真.md` | 候选 |
+| R-HW-12 | 固件 Web 接口与漏洞测试 | 仿真后探测管理面、HTTP 端点、默认口令与已公开漏洞的核对方式 | `固件命令卡/管理面测试.md` | 候选 |
+| R-HW-13 | 固件签名与更新校验 | 更新包格式、签名验证位置、回滚保护与实际校验命令 | `固件命令卡/签名与更新.md` | 候选 |
+| R-HW-14 | 嵌入式协议 fuzz 基础 | boofuzz/自定义脚本的输入格式、串口/TCP 接入与崩溃记录 | `固件命令卡/嵌入式fuzz.md` | 候选 |
+
+### 二十九、命令卡：OSINT 与公开信息收集
+
+建议目录：`知识库/数字取证/开源信息调查/命令卡/`，与 `R-SCN-10..17` 互相链接，公开来源结果注明时间与可信度。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-OSINT-01 | 域名与注册信息 | `whois`、RDAP、注册商与 NS 查询、隐私代理说明 | `OSINT命令卡/域名注册.md` | 候选 |
+| R-OSINT-02 | DNS 记录全景 | A/AAAA/MX/TXT/NS/CNAME/SOA 查询与解析链核对 | `OSINT命令卡/DNS全景.md` | 候选 |
+| R-OSINT-03 | 证书透明度检索 | crt.sh 查询、SAN 导出、历史证书与子域线索 | `OSINT命令卡/证书透明度.md` | 候选 |
+| R-OSINT-04 | 网页存档历史 | Wayback Machine 查询与差异对比、已删除页面取证 | `OSINT命令卡/网页存档.md` | 候选 |
+| R-OSINT-05 | 搜索引擎高级语法 | Google/Bing dork 组合与 `site:`/`filetype:`/`inurl:` 用法 | `OSINT命令卡/搜索语法.md` | 候选 |
+| R-OSINT-06 | GitHub 代码搜索 | `gh search code`、`gh api search/code` 与仓库线索检索命令 | `OSINT命令卡/GitHub搜索.md` | 候选 |
+| R-OSINT-07 | 网络空间测绘 | FOFA/Shodan/Censys/Quake 查询语法、历史数据与时效标注 | `OSINT命令卡/网络空间测绘.md` | 候选 |
+| R-OSINT-08 | 批量 URL 与站点画像 | urlscan.io API 查询、截图与 DOM 留存 | `OSINT命令卡/urlscan.md` | 候选 |
+| R-OSINT-09 | SpiderFoot 自动化收集 | 模块选择、目标类型、结果导出与误报过滤 | `OSINT命令卡/SpiderFoot.md` | 候选 |
+| R-OSINT-10 | Maltego 与图谱 | 实体与转换、导出图谱、本地运行与数据来源 | `OSINT命令卡/Maltego.md` | 候选 |
+| R-OSINT-11 | recon-ng 工作区 | 模块搜索/加载/运行、API 配置与数据库导出 | `OSINT命令卡/recon-ng.md` | 候选 |
+| R-OSINT-12 | 用户名与账号探测 | `sherlock`、`holehe` 查询与误报判断、仅用于用户名枚举 | `OSINT命令卡/账号探测.md` | 候选 |
+| R-OSINT-13 | 文档元数据提取 | `exiftool` 读取与清理、Office/PDF 属性与作者线索 | `OSINT命令卡/元数据提取.md` | 候选 |
+| R-OSINT-14 | 网站元数据与公开文件 | `metagoofil`、公开文档收集与来源登记 | `OSINT命令卡/公开文件.md` | 候选 |
+| R-OSINT-15 | IP/ASN 与归属 | IP 信息查询、ASN 与路由归属、CDN/托管判断 | `OSINT命令卡/IP与ASN.md` | 候选 |
+| R-OSINT-16 | 泄漏数据与凭据查询 | HIBP 查询范围与授权、泄漏来源引用与脱敏记录 | `OSINT命令卡/泄漏查询.md` | 候选 |
+| R-OSINT-17 | 邮件头与发件域分析 | 原始邮件头字段、SPF/DKIM/DMARC 验证命令与结果解读 | `OSINT命令卡/邮件头分析.md` | 候选 |
+
+### 三十、命令卡：CTF 与二进制利用工具链
+
+建议目录：`知识库/二进制/漏洞利用与开发/CTF命令卡/`，与现有逆向、调试、漏洞利用正文互相链接。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-CTF-01 | pwntools 基础 | `process`/`remote`、`sendlineafter`/`recvuntil`、`ELF`/`ROP`、`p64`/`p32` 完整模板 | `CTF命令卡/pwntools.md` | 候选 |
+| R-CTF-02 | pwndbg 与 gef | 安装加载、常用命令（`checksec`/`vmmap`/`heap`/`got`/`search`）、与 GDB 差异 | `CTF命令卡/pwndbg与gef.md` | 候选 |
+| R-CTF-03 | ROPgadget 与 ropper | 搜索 gadget 命令、过滤条件、输出与地址计算 | `CTF命令卡/ROPgadget.md` | 候选 |
+| R-CTF-04 | one_gadget 与 libc 识别 | `one_gadget` 用法、`libc-database` 与 `libcsearcher` 匹配 libc 版本 | `CTF命令卡/libc匹配.md` | 候选 |
+| R-CTF-05 | seccomp-tools 与沙箱检查 | `seccomp-tools dump`、`checksec`、系统调用白名单判读 | `CTF命令卡/seccomp.md` | 候选 |
+| R-CTF-06 | patchelf 与 pwninit | 修改解释器与 RPATH、合并 libc 与 ld 的命令 | `CTF命令卡/patchelf与pwninit.md` | 候选 |
+| R-CTF-07 | 跨架构运行与调试 | `qemu-user`、`gdb-multiarch`、`set sysroot` 与库路径 | `CTF命令卡/跨架构.md` | 候选 |
+| R-CTF-08 | z3 求解 | 约束建模、BitVec/Int、求解与超时设置示例 | `CTF命令卡/z3.md` | 候选 |
+| R-CTF-09 | angr 基础 | 加载二进制、`explore`/`simulation_manager`、约束与路径爆炸控制 | `CTF命令卡/angr.md` | 候选 |
+| R-CTF-10 | radare2/rizin | `aaa`/`afl`/`pdf`/`iz`/`px` 与脚本模式、与 Ghidra 取舍 | `CTF命令卡/radare2.md` | 候选 |
+| R-CTF-11 | Ghidra 无界面分析 | `analyzeHeadless` 参数、脚本导出与反编译文本 | `CTF命令卡/Ghidra无界面.md` | 候选 |
+| R-CTF-12 | capstone 与 unicorn | 线性反汇编、模拟执行片段、stub 与 hook | `CTF命令卡/capstone与unicorn.md` | 候选 |
+| R-CTF-13 | AFL++ 与 fuzz 驱动 | 编译插桩、初始语料、崩溃分类、持久化运行 | `CTF命令卡/AFL++.md` | 候选 |
+| R-CTF-14 | 堆利用观察 | `vis_heap_chunks`、`bins`、`tcache` 与 pwndbg 命令 | `CTF命令卡/堆观察.md` | 候选 |
+| R-CTF-15 | 常见溢出利用模板 | ret2text/ret2libc/ret2csu/格式化字符串模板与 gdb 验证步骤 | `CTF命令卡/溢出模板.md` | 候选 |
+| R-CTF-16 | 杂项与隐写 | `binwalk`、`steghide`、`zsteg`、`stegsolve`、`outguess`、`exiftool`、`foremost` 的声音/图片隐写命令 | `CTF命令卡/隐写工具.md` | 候选 |
+| R-CTF-17 | 压缩包与口令 | `fcrackzip`、`zip2john`+`john`、伪加密与已知明文攻击 | `CTF命令卡/压缩包口令.md` | 候选 |
+| R-CTF-18 | 编码与分析 | `xxd`、`base64`、`xortool`、`CyberChef`、`ciphey` 的常见流量 | `CTF命令卡/编码分析.md` | 候选 |
+| R-CTF-19 | RSA 与密码学工具 | `RsaCtfTool`、`openssl` 小指数/共模攻击示例、`xortool`、`hashpump` | `CTF命令卡/密码学工具.md` | 候选 |
+| R-CTF-20 | Python 字节码与打包 | `pycdc`/`uncompyle6`、pyinstaller 提取与 `.pyc` 反编译 | `CTF命令卡/pyc反编译.md` | 候选 |
+| R-CTF-21 | Web CTF 基础命令 | PHP 过滤链、Flask session 伪造、`curl` 传参、模板注入探测的组合命令 | `CTF命令卡/WebCTF.md` | 候选 |
+
+### 三十一、命令卡：网络认证、代理与隧道补充工具
+
+建议目录：`知识库/网络流量/命令卡/` 与 `知识库/身份权限/凭据获取与身份攻击/命令卡/`，与 `R-PROTO-19/20`、`R-IDN-*` 互相链接。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-TOOL-01 | Kerbrute 用户名枚举 | `kerbrute userenum`、`passwordspray` 命令、速率控制、输出与锁定风险 | `补充工具/Kerbrute.md` | 候选 |
+| R-TOOL-02 | medusa 口令测试 | SSH/SMB/RDP/FTP/MySQL 的完整命令、并发与锁定参数 | `补充工具/medusa.md` | 候选 |
+| R-TOOL-03 | hydra 其他协议 | SSH/SMB/RDP/FTP/MSSQL 的完整命令与 http-post-form 差异 | `补充工具/hydra.md` | 候选 |
+| R-TOOL-04 | patator 与 crowbar | 参数化请求、成功率过滤与 RDP 测试场景 | `补充工具/patator与crowbar.md` | 候选 |
+| R-TOOL-05 | netcat/ncat 传输与监听 | `-l`、`-e` 支持差异、文件传输、端口测试与 `-v` 输出 | `补充工具/netcat.md` | 候选 |
+| R-TOOL-06 | socat 转发与中继 | TCP/UDP/TLS 转发、pty、文件与端口绑定语法 | `补充工具/socat.md` | 候选 |
+| R-TOOL-07 | Ligolo-ng 隧道 | agent/proxy 启动、添加接口与路由、会话选择完整命令 | `补充工具/ligolo-ng.md` | 候选 |
+| R-TOOL-08 | chisel 隧道 | 服务端与客户端配置、socks 与端口转发、认证参数 | `补充工具/chisel.md` | 候选 |
+| R-TOOL-09 | proxychains 链式代理 | 配置格式、`-f` 指定配置、socks5 与 DNS 解析行为 | `补充工具/proxychains.md` | 候选 |
+| R-TOOL-10 | sshuttle 与 SSH 隧道 | `sshuttle` 子网转发、`ssh -N -L/-R/-D` 与持久会话管理 | `补充工具/sshuttle与SSH隧道.md` | 候选 |
+| R-TOOL-11 | frp 与 gost 内网穿透 | 客户端/服务端配置、端口映射与认证 | `补充工具/frp与gost.md` | 候选 |
+| R-TOOL-12 | DNS 隧道 | `iodine`、`dnscat2` 的服务端/客户端命令、所需权限与检测特征 | `补充工具/DNS隧道.md` | 候选 |
+| R-TOOL-13 | 端口复用与转发 | `sslh`、iptables REDIRECT、`socat` 多路复用与规则清理 | `补充工具/端口复用.md` | 候选 |
+| R-TOOL-14 | SSH 配置核查 | `ssh-audit`、弱算法与密钥类型、配置检查命令与输出解读 | `补充工具/ssh-audit.md` | 候选 |
+| R-TOOL-15 | 代理与出口验证 | 出口 IP、DNS 泄漏、延迟与封禁判断的检查命令 | `补充工具/出口验证.md` | 候选 |
+
+### 三十二、命令卡：Windows 本机工具与 Sysinternals
+
+建议目录：`知识库/Windows/操作命令卡/` 与 `知识库/Windows/Windows端点攻防/命令卡/`，覆盖掌握度不高但日常必用的本机工具。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-WTOOL-01 | Sysinternals 套件获取与校验 | 官方下载、签名验证、单文件运行与版本记录 | `Windows命令卡/Sysinternals获取.md` | 候选 |
+| R-WTOOL-02 | Autoruns 检查 | 命令行导出 `-a`/`-c`、过滤与常见异常项判读 | `Windows命令卡/Autoruns.md` | 候选 |
+| R-WTOOL-03 | Process Explorer 与 Process Monitor | 进程树、签名、句柄与 Procmon 过滤、导出 CSV | `Windows命令卡/ProcExp与Procmon.md` | 候选 |
+| R-WTOOL-04 | TCPView 与网络连接 | 进程-端口对应、快照与 `netstat -ano` 对照 | `Windows命令卡/TCPView.md` | 候选 |
+| R-WTOOL-05 | handle 与 accesschk | 文件占用查询、权限检查与导出结果 | `Windows命令卡/handle与accesschk.md` | 候选 |
+| R-WTOOL-06 | sigcheck 与文件信息 | 签名校验、哈希与版本信息批量导出 | `Windows命令卡/sigcheck.md` | 候选 |
+| R-WTOOL-07 | wmic 常用查询 | 进程、服务、补丁、启动项、已装软件与用户查询命令 | `Windows命令卡/wmic.md` | 候选 |
+| R-WTOOL-08 | net 与 net1 命令 | 用户、组、共享、会话、时间、信任关系命令 | `Windows命令卡/net命令.md` | 候选 |
+| R-WTOOL-09 | sc 与服务管理 | 服务查询、创建、启动、删除与权限前提 | `Windows命令卡/sc命令.md` | 候选 |
+| R-WTOOL-10 | schtasks 本地任务 | 创建、查询、运行、删除与 XML 导出 | `Windows命令卡/schtasks.md` | 候选 |
+| R-WTOOL-11 | reg 命令 | 查询、导出、保存 hive、导入与权限注意 | `Windows命令卡/reg命令.md` | 候选 |
+| R-WTOOL-12 | icacls 与 takeown | 查看、授予、移除权限与所有权变更 | `Windows命令卡/icacls与takeown.md` | 候选 |
+| R-WTOOL-13 | robocopy 与复制 | 镜像同步、排除项、日志与权限保留 | `Windows命令卡/robocopy.md` | 候选 |
+| R-WTOOL-14 | certutil 与 bitsadmin | 下载、哈希校验、证书操作与传输任务 | `Windows命令卡/certutil与bitsadmin.md` | 候选 |
+| R-WTOOL-15 | 事件日志工具 | `wevtutil`、`Get-WinEvent` 过滤表达式、查询保存导出 | `Windows命令卡/事件日志工具.md` | 候选 |
+| R-WTOOL-16 | 审计策略工具 | `auditpol` 查看与设置、高级审计配置与策略导出 | `Windows命令卡/auditpol.md` | 候选 |
+| R-WTOOL-17 | 域查询工具 | `dsquery`、`setspn`、`nltest`、`gpresult`、`klist` 命令与输出 | `Windows命令卡/域查询工具.md` | 候选 |
+| R-WTOOL-18 | 备份与快照 | `wbadmin`、`vssadmin`、`dism`、`esentutl` 查询与导出命令 | `Windows命令卡/备份与快照.md` | 候选 |
+| R-WTOOL-19 | PowerShell 远程与会话 | `wsman`、`Enter-PSSession`、`Invoke-Command`、`New-PSSession` 参数与认证方式 | `Windows命令卡/PowerShell远程.md` | 候选 |
+| R-WTOOL-20 | 运行中进程与文件操作 | `tasklist`/`taskkill`、`where`、`systeminfo`、`ver`、`driverquery`、`whoami /all` | `Windows命令卡/进程与系统信息.md` | 候选 |
 
 ## 社区提案格式
 
