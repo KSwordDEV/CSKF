@@ -9,9 +9,47 @@ import os
 import re
 import shutil
 import subprocess
+from http.client import HTTPException
 from pathlib import Path
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+# Source: KSwordDEV/KSword README.md, Sponsor section.
+SPONSOR_URL = "https://github.com/user-attachments/assets/659eff17-5fd7-46e6-a66b-77ff0099875b"
+SPONSOR_LIMIT = 4 * 1024 * 1024
+
+
+def copy_sponsor(output: Path) -> None:
+    """Keep the upstream link usable even when the optional image is unavailable."""
+    index = output / "index.html"
+    page = index.read_text(encoding="utf-8")
+    if 'data-sponsor=""' not in page:
+        return
+    try:
+        request = Request(SPONSOR_URL, headers={"User-Agent": "CSKF-Pages"})
+        with urlopen(request, timeout=12) as response:
+            data = response.read(SPONSOR_LIMIT + 1)
+        if len(data) > SPONSOR_LIMIT:
+            raise ValueError("捐助图超过 4 MiB")
+        if data.startswith(b"\x89PNG\r\n\x1a\n"):
+            ext = "png"
+        elif data.startswith(b"\xff\xd8\xff"):
+            ext = "jpg"
+        elif data.startswith(b"RIFF") and data[8:12] == b"WEBP":
+            ext = "webp"
+        else:
+            raise ValueError("捐助附件不是支持的图片")
+    except (OSError, HTTPException, ValueError) as exc:
+        print(f"无法下载捐助图，保留 KSword 原链接 ({type(exc).__name__})")
+        return
+    digest = hashlib.sha256(data).hexdigest()
+    filename = f"ksword-sponsor-{digest[:12]}.{ext}"
+    (output / filename).write_bytes(data)
+    page = page.replace('data-sponsor=""', f'data-sponsor="./{filename}"', 1)
+    index.write_text(page, encoding="utf-8")
+    print(f"已下载 KSword 捐助图 {filename} ({len(data)} bytes, sha256={digest})")
 
 
 def git(*args: str, root: Path) -> bytes:
@@ -221,6 +259,8 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
     build(args.root.resolve(), args.output.resolve(), args.ref)
+    if os.getenv("GITHUB_ACTIONS") == "true":
+        copy_sponsor(args.output.resolve())
 
 
 if __name__ == "__main__":

@@ -65,6 +65,16 @@ export function fileDirectory(route){
   if(route.view==='home'||route.view==='files')return route.dir||'';
   return '';
 }
+// The empty string represents the root, which is always visible.
+export function expandTree(paths,dir,fold=null){
+  const opened=new Set(paths);
+  if(fold==='')opened.clear();
+  else if(fold)for(const path of opened){
+    if(path===fold||path.startsWith(fold+'/'))opened.delete(path);
+  }
+  if(!isPrivate(dir))for(let path=dir;path;path=parentOf(path))opened.add(path);
+  return opened;
+}
 export const stem = path => basename(path).replace(/\.(md|markdown)$/i,'');
 export const pretty = name => name.replace(/([a-zA-Z0-9])([\u3400-\u9fff])/g,'$1 $2').replace(/([\u3400-\u9fff])([a-zA-Z0-9])/g,'$1 $2');
 export const articleName = path => pretty(stem(path).replace(/^\d{2}[-_](?=[\p{L}])/u,''));

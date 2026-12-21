@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createGuide, searchGuide, subjectRows, topicExamples, isPrivate, upRoute, fileDirectory, directoryTarget, articleName, readingBody } from '../docs/guide.js';
+import { createGuide, searchGuide, subjectRows, topicExamples, isPrivate, upRoute, fileDirectory, directoryTarget, expandTree, articleName, readingBody } from '../docs/guide.js';
 const g=createGuide({
   '知识库/网络流量/HTTP协议':[['01.md','HTTP 请求基础'],['02.md','HTTP 响应']],
   '知识库/网络流量/DNS解析':[['lookup.md','DNS 查询']],
@@ -22,6 +22,15 @@ assert.equal(g.folders.get('知识库/网络流量').count,3);
 assert.equal(topicExamples(g.folders.get('知识库/网络流量')),'HTTP 协议、DNS 解析');
 assert.equal(subjectRows(g).at(-1)[1][0].name,'未来分类');
 const dir='知识库/云与容器/Kubernetes安全工程',file=dir+'/教程.md';
+const opened=expandTree(['项目文档'],dir);
+assert.deepEqual([...opened].sort(),['项目文档','知识库','知识库/云与容器',dir].sort());
+const siblings=expandTree(opened,'知识库/Linux');
+const folded=expandTree(siblings,'知识库','知识库/云与容器');
+assert.deepEqual([...folded].sort(),['项目文档','知识库','知识库/Linux'].sort());
+assert.ok(siblings.has(dir)); // back/forward snapshots remain intact
+assert.equal(expandTree(folded,'','').size,0);
+assert.equal(expandTree([],'知识库/本地阅读/内部').size,0);
+assert.ok(expandTree(['知识库/Linux2'],'知识库','知识库/Linux').has('知识库/Linux2'));
 const category={view:'home',dir}, raw={view:'files',dir};
 const v='a'.repeat(40), old='b'.repeat(40);
 assert.deepEqual(directoryTarget({...raw,v},v),{page:null,folder:dir});
