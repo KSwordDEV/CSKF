@@ -1,6 +1,6 @@
 import { marked } from './vendor/marked.js';
 
-const REPO = 'WangWei-CM/CyberSecurityKnowledgeFramework';
+const REPO = 'KSwordDEV/CyberSecurityKnowledgeFramework';
 const GH = 'https://github.com/' + REPO;
 const API = 'https://api.github.com/repos/' + REPO;
 const RAW = 'https://raw.githubusercontent.com/' + REPO;

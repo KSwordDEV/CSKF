@@ -1,6 +1,6 @@
 # GitHub Pages 版本浏览
 
-公开页面地址：<https://wangwei-cm.github.io/CyberSecurityKnowledgeFramework/>
+公开页面地址：<https://ksworddev.github.io/CyberSecurityKnowledgeFramework/>
 
 - 按 main 可达提交选择历史版本，所有正文读取都固定在完整 commit SHA。
 - 提交对比以第一父提交为基准；根提交与空版本对比。分类分布和文件状态来自 Git，识别内容完全相同的路径移动；带内容修改的移动可能显示为删除、新增。
