@@ -32,15 +32,15 @@
 
 ## 证据状态
 
-- 静态来源：GitHub 仓库 `OpenSCAP/openscap` 标签 `1.4.6`（提交 `af8cd99abf97f9f2c3b44378e144e88df634f56d`）的 90 个选定文件（根目录、许可与手册 5 个；CLI 与 man 页 9 个；文档抽象与校验 8 个；XCCDF 模型与结果 10 个；XCCDF 会话、策略与修复 9 个；CPE、数据流与 SCE 7 个；OVAL 模型、会话与探针会话 12 个；SEAP 与探针公共框架 10 个；OVAL 结果比较与求值 7 个；典型探针 10 个；远程与容器包装、探针扩展 3 个），共 1,892,165 字节、56,266 行，单文件最大 `src/XCCDF_POLICY/xccdf_policy.c`（94,372 字节），逐文件 SHA-256 见 `上游原文/SHA256SUMS.txt`（清单自身 SHA-256 为 `b09180edcefc0e30c907b35ca139d939ea754a50c2658e8d1474701325fe787d`）。行号均相对 `上游原文/OpenSCAP-1.4.6/` 中的固定提交文件。
+- 静态来源：GitHub 仓库 `OpenSCAP/openscap` 标签 `1.4.6`（提交 `af8cd99abf97f9f2c3b44378e144e88df634f56d`）的 90 个选定文件（根目录、许可与手册 5 个；CLI 与 man 页 9 个；文档抽象与校验 8 个；XCCDF 模型与结果 10 个；XCCDF 会话、策略与修复 9 个；CPE、数据流与 SCE 7 个；OVAL 模型、会话与探针会话 12 个；SEAP 与探针公共框架 10 个；OVAL 结果比较与求值 7 个；典型探针 10 个；远程与容器包装、探针扩展 3 个），共 1,892,165 字节、56,257 行，单文件最大 `src/XCCDF_POLICY/xccdf_policy.c`（94,372 字节），逐文件 SHA-256 见 `上游原文/SHA256SUMS.txt`（清单自身 SHA-256 为 `b09180edcefc0e30c907b35ca139d939ea754a50c2658e8d1474701325fe787d`）。行号均相对 `上游原文/OpenSCAP-1.4.6/` 中的固定提交文件。
 - 源码分析：机制主文（15 个二级章节）、五篇逐段注释（共 139 处上游原文精确节选，代码字符未改动）与检测映射中的调用链、字段、默认值、分支与差异均来自上述文件；所有评估语义、比较与存在性分支、修复与 SCE 结果判定、检测观测点与隔离验证步骤属于静态推演，**未执行验证**。
 - 本机实测：无。未安装或运行 OpenSCAP 及其依赖（libxml2、libxslt、xmlsec、rpm、dpkg、pcre2、libcurl 等），未执行 `oscap` 任何子命令、探针、SCE 脚本、XSLT 转换、修复脚本、远程或容器扫描，未运行任何校验、评估、测试或隔离验证，未访问远端资源 URL 或发出任何下载请求。
 - 已知缺口：仓库其余模块（如 `oscap-im`、`oscap-podman`、`oscap-vm`、`oscap-chroot`、`oscap-run-sce-script`、完整探针集合、`ds_rds_*` 结果数据流实现、XSLT 样式表与 Schema/Schematron 资产、构建与测试配置）、测试/夹具/基准、生成物与二进制未归档或未逐文件核对；静态边界包括 OVAL 变量 5.11 schema 路径、Schematron 非 XCCDF/SDS 分支以输出非空判失败、签名验证只支持 SDS 且不使用外部公钥上下文、策略评估中多个静态可见异常分支、`--local-files` 非 1.3 数据流只告警未清空字段、SDS 远端未下载返回 -2 按成功继续、修复不重启优先与重新检查决定 `FIXED`/`ERROR`、SCE 结果码偏移及 `oscap-docker` 异常处理引用未定义变量等；均未复现运行后果。详见[机制与源码拆解.md](机制与源码拆解.md) 第 15 章、[拆解注释/05-SDS修复与报告包装脚本注释.md](拆解注释/05-SDS修复与报告包装脚本注释.md) 与[来源说明](../../../../参考资料/来源说明/红队与对抗/OpenSCAP合规扫描与基准评估.md)。
 
 ## 来源与许可摘要
 
-- 上游：<https://github.com/OpenSCAP/openscap>，标签 `1.4.6`，提交 `af8cd99abf97f9f2c3b44378e144e88df634f56d`，取得日期 2026-12-21。根目录 `COPYING` 为 GNU Lesser General Public License Version 2.1（26,436 字节，513 行）；仓库另有 `lgpl-2.1.rtf` 许可副本与 `AUTHORS`、`NEWS`、`README.md`，其中 `lgpl-2.1.rtf` 因归档文件数上限未复制，差异已在来源说明登记。所选文件保持原样，未改动任何字符。
-- 归档：`上游原文/OpenSCAP-1.4.6/` 共 90 个文件、1,892,165 字节、56,266 行，单文件最大 `src/XCCDF_POLICY/xccdf_policy.c`（94,372 字节），全部小于 5 MB。全部通过 `git cat-file blob HEAD:<路径>` 从固定提交对象库读取原始字节，未复制工作区副本，未检出 Git 历史。
+- 上游：<https://github.com/OpenSCAP/openscap>，标签 `1.4.6`，提交 `af8cd99abf97f9f2c3b44378e144e88df634f56d`，取得日期 2026-12-21。根目录 `COPYING` 为 GNU Lesser General Public License Version 2.1（26,436 字节，504 行）；仓库另有 `lgpl-2.1.rtf` 许可副本与 `AUTHORS`、`NEWS`、`README.md`，其中 `lgpl-2.1.rtf` 因归档文件数上限未复制，差异已在来源说明登记。所选文件保持原样，未改动任何字符。
+- 归档：`上游原文/OpenSCAP-1.4.6/` 共 90 个文件、1,892,165 字节、56,257 行，单文件最大 `src/XCCDF_POLICY/xccdf_policy.c`（94,372 字节），全部小于 5 MB。全部通过 `git cat-file blob HEAD:<路径>` 从固定提交对象库读取原始字节，未复制工作区副本，未检出 Git 历史。
 - 仅登记未复制：仓库其余源码与子命令（`oscap-im`、`oscap-podman`、`oscap-vm`、`oscap-chroot`、`oscap-run-sce-script` 等）、其余探针、Schema/Schematron/XSLT 资产、`lgpl-2.1.rtf`、`docs/` 其余文档、测试与夹具、生成物与二进制、第三方依赖与远端 SCAP 内容；理由与替代说明见[来源说明](../../../../参考资料/来源说明/红队与对抗/OpenSCAP合规扫描与基准评估.md)。
 - 本专题补写的 11 个 Markdown 文档（专题 README、机制与源码拆解、检测映射、拆解注释索引与 5 篇注释、上游原文 README、来源说明）按项目约定采用 MIT；上游原文保持原样，未改动，其 LGPL-2.1 条款与自写文档许可分别适用。
 - 更完整的发布者、选定/排除范围、校验记录与引用入口见[上游原文/README.md](上游原文/README.md)、[上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt) 与[来源说明](../../../../参考资料/来源说明/红队与对抗/OpenSCAP合规扫描与基准评估.md)。

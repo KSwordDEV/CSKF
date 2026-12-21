@@ -5,7 +5,7 @@
 ## 固定版本与许可
 
 - 上游：<https://github.com/OpenSCAP/openscap>，标签 `1.4.6`，提交 `af8cd99abf97f9f2c3b44378e144e88df634f56d`。`git rev-parse HEAD` 与 `git describe --tags --exact-match HEAD` 均返回该标签与提交。
-- 根目录许可：GNU Lesser General Public License Version 2.1。归档随附 `OpenSCAP-1.4.6/COPYING`（GNU Lesser General Public License, Version 2.1, February 1999，26,436 字节、513 行）；根目录另有 `lgpl-2.1.rtf`（49,793 字节）为同一许可的 RTF 副本，因 90 文件归档上限未复制，已在[来源说明](../../../../../参考资料/来源说明/红队与对抗/OpenSCAP合规扫描与基准评估.md)登记。
+- 根目录许可：GNU Lesser General Public License Version 2.1。归档随附 `OpenSCAP-1.4.6/COPYING`（GNU Lesser General Public License, Version 2.1, February 1999，26,436 字节、504 行）；根目录另有 `lgpl-2.1.rtf`（49,793 字节）为同一许可的 RTF 副本，因 90 文件归档上限未复制，已在[来源说明](../../../../../参考资料/来源说明/红队与对抗/OpenSCAP合规扫描与基准评估.md)登记。
 - 归档同时保留 `OpenSCAP-1.4.6/AUTHORS`（111 行，贡献者名单）、`NEWS`（1,300 行，含 `openscap-1.4.6` 发布条目）、`README.md`（80 行，项目定位与示例命令）与 `docs/manual/manual.adoc`（2,049 行，用户手册），用于核对项目定位、命令语义、校验与远程资源说明。
 - 上游代码、脚本与文档保持原样；本专题补写的机制主文、五篇逐段注释、索引、检测映射、本 README 与来源说明另页保存，不改动上游文件。上游代码的 LGPL-2.1 条款与本库自写 Markdown 的 MIT 约定分别适用，详见[来源说明](../../../../../参考资料/来源说明/红队与对抗/OpenSCAP合规扫描与基准评估.md)。
 
@@ -29,11 +29,11 @@
 
 ## 分组体量
 
-共 11 个分组、90 个文件、1,892,165 字节、56,266 行；单文件最大为 `src/XCCDF_POLICY/xccdf_policy.c`（94,372 字节，2,421 行），全部文件均小于 5 MB。
+共 11 个分组、90 个文件、1,892,165 字节、56,257 行；单文件最大为 `src/XCCDF_POLICY/xccdf_policy.c`（94,372 字节，2,421 行），全部文件均小于 5 MB。
 
 | 分组 | 文件数 | 字节 | 行数 |
 | --- | ---: | ---: | ---: |
-| 根目录、许可与手册 | 5 | 179,195 | 4,053 |
+| 根目录、许可与手册 | 5 | 179,195 | 4,044 |
 | CLI 与 man 页（utils/ 除包装脚本） | 9 | 203,725 | 5,654 |
 | 文档抽象与校验（src/source/） | 8 | 94,825 | 2,554 |
 | XCCDF 模型与结果（src/XCCDF/ 除 xccdf_session.c） | 10 | 293,018 | 8,111 |
@@ -44,7 +44,7 @@
 | OVAL 结果比较与求值（src/OVAL/results/） | 7 | 123,668 | 3,521 |
 | 典型探针（independent、unix、unix/linux） | 10 | 134,070 | 4,729 |
 | 远程与容器包装、探针扩展 | 3 | 46,687 | 1,488 |
-| 合计 | 90 | 1,892,165 | 56,266 |
+| 合计 | 90 | 1,892,165 | 56,257 |
 
 ## 校验文件说明
 
@@ -60,7 +60,7 @@
 ### 根目录、许可与手册（5 个）
 
 - `OpenSCAP-1.4.6/AUTHORS` — 4,183 字节 / 111 行
-- `OpenSCAP-1.4.6/COPYING` — 26,436 字节 / 513 行
+- `OpenSCAP-1.4.6/COPYING` — 26,436 字节 / 504 行
 - `OpenSCAP-1.4.6/NEWS` — 57,498 字节 / 1,300 行
 - `OpenSCAP-1.4.6/README.md` — 3,754 字节 / 80 行
 - `OpenSCAP-1.4.6/docs/manual/manual.adoc` — 87,324 字节 / 2,049 行
