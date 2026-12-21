@@ -13,6 +13,7 @@
 | [CloudTrail 权限异常 Sigma 规则拆解](拆解注释/CloudTrail权限异常Sigma规则拆解.md) | `SigmaHQ/sigma` 中 AssumeRole、跨用户建 Key 与 Glue PassRole 规则逐段注释 |
 | [检测映射](检测映射.md) | CloudTrail 字段、IAM Access Analyzer 校验能力与高危权限变更检测矩阵 |
 | [上游原文清单](上游原文/README.md) | 22 个固定提交归档文件、许可依据与 [SHA256SUMS.txt](上游原文/SHA256SUMS.txt) |
+| [跨系统身份工程案例](../../../../身份权限/凭据获取与身份攻击/企业身份与信任关系/目录信任与身份同步/跨系统身份工程案例/README.md) | 目录同步、联合认证与工作流 OIDC 汇入 AWS 权限求值的跨专题静态推演案例、练习与证据片段 |
 | [来源说明](../../../../参考资料/来源说明/红队与对抗/AWS权限求值.md) | 独立来源登记、许可边界、未执行声明与已知缺口 |
 
 ## 关联库内目录

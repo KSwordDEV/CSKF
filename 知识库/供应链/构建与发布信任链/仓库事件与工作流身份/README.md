@@ -13,6 +13,7 @@
 | [GitHub 官方安全参考文档拆解](拆解注释/GitHub官方安全参考文档拆解.md) | `securely-using-pull_request_target.md`、`oidc.md`（2026 不可变 `sub`）与 `github_token.md` 拆解 |
 | [检测映射](检测映射.md) | GitHub Audit Log 事件、`zizmor` / `actionlint` / `Scorecard` 静态门禁映射 |
 | [上游原文清单](上游原文/README.md) | 18 个固定提交归档文件、许可依据与 [SHA256SUMS.txt](上游原文/SHA256SUMS.txt) |
+| [跨系统身份工程案例](../../../身份权限/凭据获取与身份攻击/企业身份与信任关系/目录信任与身份同步/跨系统身份工程案例/README.md) | 工作流 OIDC 与目录/联合身份、AWS 权限求值汇合的跨专题静态推演案例、练习与证据片段 |
 | [来源说明](../../../参考资料/来源说明/红队与对抗/仓库事件与工作流身份.md) | 独立来源登记、许可边界、未执行声明与已知缺口 |
 
 ## 关联库内目录
