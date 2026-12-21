@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -84,6 +87,107 @@ def tree(root: Path, sha: str):
     return result
 
 
+GUIDE_ROOTS = ("知识库", "学习任务", "项目文档")
+PRIVATE = {"本地阅读", "本地缓存", "work", "inbox", ".git", "indexes"}
+MARKDOWN = (".md", ".markdown")
+
+
+def page_title(prefix: bytes):
+    """Only a title enters the guide. Pure navigation placeholders stay in the file tree."""
+    body = prefix.decode("utf-8-sig", errors="replace").strip()
+    heading = re.match(r"^#\s+([^\r\n]+)", body)
+    label = heading.group(1).strip() if heading else ""
+    rest = body[heading.end():] if heading else body
+    rest = re.sub(r"<!--\s*kb-navigation:start\s*-->.*?(?:<!--\s*kb-navigation:end\s*-->|\Z)", "", rest, flags=re.S)
+    if not rest.strip():
+        return None
+    return re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", label).replace("`", "")[:150]
+
+
+def read_titles(root: Path, oids):
+    titles = {}
+    if not oids:
+        return titles
+    # Reuse one Git process and bound memory even for large archived Markdown files.
+    with subprocess.Popen(["git", "-C", str(root), "cat-file", "--batch"],
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
+        for oid in sorted(oids):
+            proc.stdin.write((oid + "\n").encode("ascii"))
+            proc.stdin.flush()
+            _, kind, size = proc.stdout.readline().split()
+            if kind != b"blob":
+                raise ValueError("正文不是 Git blob")
+            size = int(size)
+            prefix = proc.stdout.read(min(size, 16384))
+            remaining = size - len(prefix)
+            while remaining:
+                chunk = proc.stdout.read(min(remaining, 65536))
+                if not chunk:
+                    raise EOFError("正文读取中断")
+                remaining -= len(chunk)
+            if proc.stdout.read(1) != b"\n":
+                raise ValueError("正文长度异常")
+            titles[oid] = page_title(prefix)
+        proc.stdin.close()
+        if proc.wait():
+            raise RuntimeError("无法读取导航标题")
+    return titles
+
+
+def guides(root: Path, data: Path, commits, trees):
+    """One compact, version-specific catalog per distinct set of public content trees."""
+    sources = {}
+    needed = set()
+    visited = set()
+
+    def scan(oid):
+        if oid in visited:
+            return
+        visited.add(oid)
+        for e in trees[oid]:
+            if e["name"] in PRIVATE:
+                continue
+            if e["type"] == "tree":
+                scan(e["sha"])
+            elif e["name"].lower().endswith(MARKDOWN):
+                needed.add(e["sha"])
+
+    for c in commits:
+        roots = [(e["name"], e["sha"]) for e in trees[c["tree"]]
+                 if e["type"] == "tree" and e["name"] in GUIDE_ROOTS]
+        for _, oid in roots:
+            scan(oid)
+        key = hashlib.sha256(json.dumps(roots).encode()).hexdigest()[:32]
+        sources[key] = roots
+        c["guide"] = key
+
+    titles = read_titles(root, needed)
+    for key, roots in sources.items():
+        pages = {}
+
+        def walk(path, oid):
+            items = []
+            for e in trees[oid]:
+                name = e["name"]
+                if name in PRIVATE:
+                    continue
+                if e["type"] == "tree":
+                    walk(path + "/" + name, e["sha"])
+                elif name.lower().endswith(MARKDOWN):
+                    label = titles[e["sha"]]
+                    if label is not None:
+                        items.append([name, "" if Path(name).stem == label else label])
+            if items:
+                pages[path] = items
+
+        for name, oid in roots:
+            walk(name, oid)
+        path = data / "guides" / (key + ".json")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(pages, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"生成 {len(sources)} 份去重导航，读取 {len(titles)} 个不同的 Markdown 文件。")
+
+
 def build(root: Path, output: Path, ref: str) -> None:
     if output == root or output in root.parents:
         raise ValueError("输出目录不能覆盖仓库")
@@ -93,17 +197,18 @@ def build(root: Path, output: Path, ref: str) -> None:
     (output / ".nojekyll").touch()
     commits = history(root, ref)
     data = output / "data"
-    write_json(data / "commits.json", {"commits": commits})
-    seen = set()
+    seen = {}
     stack = [commit["tree"] for commit in commits]
     while stack:
         oid = stack.pop()
         if oid in seen:
             continue
-        seen.add(oid)
         entries = tree(root, oid)
+        seen[oid] = entries
         write_json(data / "trees" / (oid + ".json"), entries)
         stack.extend(e["sha"] for e in entries if e["type"] == "tree")
+    guides(root, data, commits, seen)
+    write_json(data / "commits.json", {"commits": commits, "repository": os.getenv("GITHUB_REPOSITORY")})
     for commit in commits:
         write_json(data / "changes" / (commit["sha"] + ".json"), {"files": changed(root, commit), "partial": False})
     print(f"生成 {len(commits)} 个提交、{len(seen)} 个去重目录树；仅元数据，不复制历史正文。")

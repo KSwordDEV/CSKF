@@ -1,9 +1,10 @@
 """版本元数据构建回归；独立临时仓库，不读取或执行知识库材料。"""
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from build_pages import changed, git, history, tree
+from build_pages import build, changed, git, history, tree
 
 
 class PagesHistoryTest(unittest.TestCase):
@@ -51,6 +52,42 @@ class PagesHistoryTest(unittest.TestCase):
         self.assertIsNone(entries["image.bin"]["add"])
         self.assertTrue(all(f["status"] == "A" for f in changed(self.root, commits[1])))
         self.assertIn("中文.md", [e["name"] for e in tree(self.root, commits[0]["tree"])])
+
+    def test_public_navigation(self):
+        (self.root / "docs").mkdir()
+        (self.root / "docs" / "index.html").write_text("<title>Navigation</title>")
+        topic = self.root / "知识库" / "网络流量" / "HTTP"
+        topic.mkdir(parents=True)
+        (topic / "README.md").write_text("# HTTP\n\n<!-- kb-navigation:start -->\n- [A](A.md)\n<!-- kb-navigation:end -->")
+        (topic / "placeholder.md").write_text("# Empty\n")
+        (topic / "A.md").write_text("# 请求头\n\n正文标记")
+        (topic / "B.md").write_text("无标题的文章")
+        (topic / "C.md").symlink_to("A.md")
+        (topic / "本地阅读").mkdir()
+        (topic / "本地阅读" / "hidden.md").write_text("# 不公开\n\n正文")
+        self.commit("original")
+        (topic / "A.md").write_text("# 响应头\n\n修改文章")
+        (self.root / "学习任务").mkdir()
+        (self.root / "学习任务" / "任务.md").write_text("# 练习\n\n示例")
+        self.commit("update")
+        (self.root / "docs" / "index.html").write_text("<title>Updated</title>")
+        self.commit("UI only")
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "out"
+            build(self.root, out, "HEAD")
+            data = out / "data"
+            commits = json.loads((data / "commits.json").read_text())["commits"]
+            keys = [c["guide"] for c in commits]
+            self.assertEqual(keys[0], keys[1])
+            self.assertNotEqual(keys[0], keys[2])
+            guides = [(data / "guides" / (k + ".json")).read_text() for k in keys]
+            current, _, original = map(json.loads, guides)
+            self.assertEqual(current["知识库/网络流量/HTTP"], [["A.md", "响应头"], ["B.md", ""]])
+            self.assertEqual(original["知识库/网络流量/HTTP"][0], ["A.md", "请求头"])
+            self.assertIn("学习任务", current)
+            self.assertNotIn("学习任务", original)
+            self.assertNotIn("正文标记", "".join(guides))
+            self.assertNotIn("本地阅读", "".join(guides))
 
     def test_merge_relative_to_first_parent(self):
         (self.root / "base.md").write_text("base")
