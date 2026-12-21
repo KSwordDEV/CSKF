@@ -2,6 +2,7 @@
 
 <!-- kb-navigation:start -->
 
+- [Python异步Web安全工程/](Python异步Web安全工程/README.md) — FastAPI跨域、响应模型与代理部署，aiohttp流读取、目录和取消边界；完整官方文档4篇。
 - [Django入门参考/](Django入门参考/README.md)
 - [Django安全工程/](Django安全工程/README.md) — Django 6.0的CSRF、嵌入策略、中间件与上线检查。
 - [Express安全部署/](Express安全部署/README.md) — 输入与重定向边界、响应头、会话与Cookie、依赖维护；官方完整文章1篇。
