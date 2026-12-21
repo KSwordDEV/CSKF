@@ -1,6 +1,6 @@
 # `ipcRenderer` 绑定、方法解包与结构化克隆：逐段注释
 
-对应原文：`上游原文/electron/shell/renderer/api/electron_api_ipc_renderer.cc`（原路径 `shell/renderer/api/electron_api_ipc_renderer.cc`）与 `上游原文/electron/lib/renderer/api/ipc-renderer.ts`（原路径 `lib/renderer/api/ipc-renderer.ts`）。上游 `electron/electron`，标签 `v45.8.2`，提交 `829b69e8cb3579771a0412e5ba35f46aabc55de8`，MIT；C++ 文件头 `Copyright (c) 2013 GitHub, Inc.`。代码块保留原文，`//` 后中文为本库补写注释；行号指上游原文行号，节选中 `...` 表示省略的源码。
+对应原文：`上游原文/electron/shell/renderer/api/electron_api_ipc_renderer.cc`（原路径 `shell/renderer/api/electron_api_ipc_renderer.cc`）、`上游原文/electron/lib/renderer/api/ipc-renderer.ts`（原路径 `lib/renderer/api/ipc-renderer.ts`）与 `上游原文/electron/shell/common/api/api.mojom`（原路径 `shell/common/api/api.mojom`）。上游 `electron/electron`，标签 `v45.8.2`，提交 `829b69e8cb3579771a0412e5ba35f46aabc55de8`，MIT；C++ 文件头 `Copyright (c) 2013 GitHub, Inc.`。代码块保留原文，`//` 后中文为本库补写注释；行号指上游原文行号，节选中 `...` 表示省略的源码。
 
 与主进程侧类似，本版的 `ipcRenderer` 也不再是 JS 类：`lib/renderer/api/ipc-renderer.ts` 只剩一行取值，真正的对象由 C++ 绑定 `electron_renderer_ipc` 构造，`send`/`sendSync`/`invoke` 等函数直接挂在原型上并与 Mojo 远程接口通信。缓存旧版 `lib/renderer/api/ipc-renderer.ts` 里 `class IpcRenderer extends EventEmitter` 的源码来对照参数处理，会与 `v45.8.2` 不符。
 
@@ -162,6 +162,8 @@ class IPCBase : public gin::Wrappable<T> {
   mojo::AssociatedRemote<electron::mojom::ElectronApiIPC> electron_ipc_remote_;   // 与 RenderFrame/Worker 关联的 Mojo 远程
 };
 ```
+
+`electron_ipc_remote_` 的类型 `electron::mojom::ElectronApiIPC` 定义在 `shell/common/api/api.mojom` L100-L128：`Message`、`Invoke`、`ReceivePostMessage`、`[Sync] MessageSync`、`MessageHost` 五个方法，`internal` 均为 `bool`，`arguments`/`result` 均为 `SerializedValue`。同一文件 L35-L40 定义 `SerializedValue { mojo_base.mojom.BigBuffer buffer; uint64 size; }`，注释明确它装的是 `electron::SerializeV8Value()` 的输出，`buffer` 可能大于实际写入的 `size` 字节；L47-L51 的接口注释解释了为什么用关联接口（associated interface）：消息与回复按帧与导航顺序排列。`ReceivePostMessage` 走的是 `blink.mojom.TransferableMessage`，因此端口转移由 Blink 的消息结构承载，而其它四个方法共用 `SerializedValue`。
 
 注意 `SerializeV8Value` 失败时，`SendMessage`/`Invoke`/`SendSync` 等各自直接 `return`，但抛错的是 `SerializeV8Value` 内部（注释“SerializeV8Value sets an exception”）。也就是说，向 `ipcRenderer.send` 传入函数、Symbol、被代理的 `contextBridge` 对象等不可克隆值时，调用点同步抛出序列化错误，主进程不会收到该消息。
 

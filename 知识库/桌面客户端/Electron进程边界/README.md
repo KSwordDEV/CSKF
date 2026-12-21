@@ -39,7 +39,7 @@
 
 | 来源 | 固定版本 | 许可 | 库内位置 |
 | --- | --- | --- | --- |
-| [electron/electron](https://github.com/electron/electron) | 标签 `v45.8.2`，提交 `829b69e8cb3579771a0412e5ba35f46aabc55de8` | MIT（`LICENSE` 随附） | [上游原文/electron](上游原文/electron/LICENSE) 下 21 个文档与源码文件 |
+| [electron/electron](https://github.com/electron/electron) | 标签 `v45.8.2`，提交 `829b69e8cb3579771a0412e5ba35f46aabc55de8` | MIT（`LICENSE` 随附） | [上游原文/electron](上游原文/electron/LICENSE) 下 25 个文档与源码文件 |
 | [electron/electron 文档页面快照](https://www.electronjs.org/docs/latest/tutorial/security) | 2026-12-20 页面快照，无固定提交 | MIT | [Electron 安全指南](../../参考资料/引用原文/Electron安全指南/原文正文.md)、[Electron 上下文隔离](../../参考资料/引用原文/Electron上下文隔离/可读原文.md) |
 | 本库补写的机制文、注释与检测映射 | 本项目 | MIT | 本目录各 Markdown 文件 |
 
