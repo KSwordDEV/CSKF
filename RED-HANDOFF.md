@@ -45,7 +45,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | --- | --- | --- | --- | --- |
 | A1 | AMSI 架构与绕过机制 | amsi.dll 接口与提供程序、AMSI 触发点（PowerShell、VBScript、.NET、COM）、内存补丁与降级路径；微软文档与公开实现源码拆解 | 知识库/红队与对抗/终端检测机制深挖/AMSI架构与绕过 | WangWei_CM认领 |
 | A2 | ETW 架构与遥测绕过 | Provider/会话/消费者模型、EtwEventWrite 调用链、TI Provider 与 .NET ETW、常见篡改路径与补盲方向 | 知识库/红队与对抗/终端检测机制深挖/ETW架构与绕过 | WangWei_CM认领 |
-| A3 | 用户态钩子与解除 | ntdll inline hook、IAT/EAT 钩子、钩子类型判定、恢复与重映射、检测钩子的方法 | 知识库/红队与对抗/终端检测机制深挖/用户态钩子与解除 | WangWei_CM认领 |
 | A5 | 调用栈欺骗 | 栈回溯原理、栈帧伪造、线程栈欺骗实现拆解、参数欺骗与检测点 | 知识库/红队与对抗/终端检测机制深挖/调用栈欺骗 | WangWei_CM认领 |
 | A6 | 进程注入全家族源码拆解 | CreateRemoteThread、APC、Early Bird、线程劫持、反射加载、sRDI、手动映射、Module Stomping、Process Hollowing、Doppelgänging、Herpaderping、CLR 注入、BOF | 知识库/红队与对抗/内存与执行环境/进程注入家族 | WangWei_CM认领 |
 | A7 | 睡眠混淆与内存加密 | 计时器与 APC 机制、Ekko/Foliage/DeathSleep 等公开实现的加密-休眠-恢复流程，以及内存扫描盲区 | 知识库/红队与对抗/终端检测机制深挖/睡眠混淆与内存加密 | WangWei_CM认领 |
