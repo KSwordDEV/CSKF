@@ -1,6 +1,6 @@
 # 来源说明：Windows 启动链全景
 
-本页记录专题 [Windows启动链全景](../../../红队与对抗/持久化与启动链/Windows启动链全景/README.md) 的上游来源、归档范围、许可、校验结果与使用边界。取得日期：2026-12-21。
+本页记录专题 [Windows启动链全景](../../../检测响应/持久化与启动链/Windows启动链全景/README.md) 的上游来源、归档范围、许可、校验结果与使用边界。取得日期：2026-12-21。
 
 ## 1. 已归档来源
 
@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | Microsoft（win32 文档仓库） | <https://github.com/MicrosoftDocs/win32>，提交 `bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583`（`git log -1`：2026-11-11 13:59:14 -0800，"Update cng-mldsa-examples.md to remove prerelease note (#2241)"） | 文档内容 CC BY 4.0（`LICENSE` 文件首行 "Attribution 4.0 International"）；仓库代码为 MIT（`LICENSE-CODE`，本次未归档）；随附 `ThirdPartyNotices` 原样保留 | `desktop-src/` 下 49 篇 Markdown 文档，分属 7 个目录：SecAuthN 10、Services 10、TaskSchd 12、WmiSdk 8、com 7、SetupApi 1、Dlls 1；另归档 `LICENSE`、`ThirdPartyNotices` 与上游自带 `SHA256SUMS.txt` |
 
-归档位置：知识库下的专题目录 `知识库/红队与对抗/持久化与启动链/Windows启动链全景/上游原文/`，详见 [上游原文/README.md](../../../红队与对抗/持久化与启动链/Windows启动链全景/上游原文/README.md)。
+归档位置：知识库下的专题目录 `知识库/检测响应/持久化与启动链/Windows启动链全景/上游原文/`，详见 [上游原文/README.md](../../../检测响应/持久化与启动链/Windows启动链全景/上游原文/README.md)。
 
 ### 选取与排除
 
@@ -35,12 +35,12 @@
 - **RunOnce Registry Key**：`HKLM\...\RunOnce` 仅在重启后 Administrators 组成员登录时执行；`Run`/`RunOnce` 的值语法与 `!`、`*` 前缀见已归档的 `SetupApi/run-and-runonce-registry-keys.md`（本专题正文已引用）。
 - **UEFI Secure Boot**：是 UEFI 协议，不是 Windows 8 的功能（`Dlls/secure-boot-and-appinit-dlls.md` 第 25 行）；启用 Secure Boot 时 AppInit_DLLs 在 Windows 8 起被禁用（第 11、19 行）。
 - **Task Scheduler schema 子页**：`taskschedulerschema-*` 页面为 XML 元素定义（如 `BootTrigger`、`LogonTrigger`、`EventTrigger` 元素），是 `boottrigger.md:58`、`logontrigger.md:57`、`eventtrigger.md:58` 的外链目标；本专题只引用已归档正文。
-- **MITRE ATT&CK**：同层笔记 [注册表Run键与启动目录-T1547.001.md](../../../红队与对抗/持久化与启动链/注册表Run键与启动目录-T1547.001.md)、[Winlogon与ActiveSetup-T1547.004-014.md](../../../红队与对抗/持久化与启动链/Winlogon与ActiveSetup-T1547.004-014.md)、[Windows计划任务与系统服务-T1053.005-T1543.003.md](../../../红队与对抗/持久化与启动链/Windows计划任务与系统服务-T1053.005-T1543.003.md)、[WMI事件订阅与COM劫持-T1546.003-015.md](../../../红队与对抗/持久化与启动链/WMI事件订阅与COM劫持-T1546.003-015.md) 分别对应这些技术编号。
-- **Sysmon / 安全审计事件**：Sysmon 事件 1（进程创建）、7（镜像加载）、11（文件创建）、12/13/14（注册表）与安全日志 4656/4657/4663/4688 属常见观测点；本库仅在 [检测映射.md](../../../红队与对抗/持久化与启动链/Windows启动链全景/检测映射.md) 中作为预期推理引用。
+- **MITRE ATT&CK**：同层笔记 [注册表Run键与启动目录-T1547.001.md](../../../检测响应/持久化与启动链/注册表Run键与启动目录-T1547.001.md)、[Winlogon与ActiveSetup-T1547.004-014.md](../../../检测响应/持久化与启动链/Winlogon与ActiveSetup-T1547.004-014.md)、[Windows计划任务与系统服务-T1053.005-T1543.003.md](../../../检测响应/持久化与启动链/Windows计划任务与系统服务-T1053.005-T1543.003.md)、[WMI事件订阅与COM劫持-T1546.003-015.md](../../../检测响应/持久化与启动链/WMI事件订阅与COM劫持-T1546.003-015.md) 分别对应这些技术编号。
+- **Sysmon / 安全审计事件**：Sysmon 事件 1（进程创建）、7（镜像加载）、11（文件创建）、12/13/14（注册表）与安全日志 4656/4657/4663/4688 属常见观测点；本库仅在 [检测映射.md](../../../检测响应/持久化与启动链/Windows启动链全景/检测映射.md) 中作为预期推理引用。
 
 ## 3. 校验清单与核验
 
-- 清单：[上游原文/SHA256SUMS.txt](../../../红队与对抗/持久化与启动链/Windows启动链全景/上游原文/SHA256SUMS.txt)，共 **51 条**（49 篇 `desktop-src` Markdown + `MicrosoftDocs-win32/LICENSE` + `MicrosoftDocs-win32/ThirdPartyNotices`）。
+- 清单：[上游原文/SHA256SUMS.txt](../../../检测响应/持久化与启动链/Windows启动链全景/上游原文/SHA256SUMS.txt)，共 **51 条**（49 篇 `desktop-src` Markdown + `MicrosoftDocs-win32/LICENSE` + `MicrosoftDocs-win32/ThirdPartyNotices`）。
 - 排除：`上游原文/README.md`、`上游原文/SHA256SUMS.txt` 自身，以及上游自带 `MicrosoftDocs-win32/SHA256SUMS.txt`（后者原样保留、另以自身格式列出同一批 51 个文件）。
 - 校验命令（在 `上游原文/` 目录下）：
 

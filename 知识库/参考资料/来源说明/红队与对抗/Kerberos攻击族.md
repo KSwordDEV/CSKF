@@ -1,6 +1,6 @@
 # 来源说明：Kerberos 攻击族
 
-对应专题：[知识库/红队与对抗/凭据获取与身份攻击/Kerberos攻击族/](../../../红队与对抗/凭据获取与身份攻击/Kerberos攻击族/README.md)
+对应专题：[知识库/身份权限/凭据获取与身份攻击/Kerberos攻击族/](../../../身份权限/凭据获取与身份攻击/Kerberos攻击族/README.md)
 取得日期：2026-12-21（来源说明登记日期；上游文件取得日期 2026-12-20，新增补齐文件见「三、取得方式与校验」）
 
 本章说明 D4「Kerberos 攻击族」专题的上游来源、选定范围、许可与校验方式，并登记未归档的参考来源与已知缺口。所有内容来自静态阅读；**未执行**任何攻击命令、工具或测试。
@@ -15,7 +15,7 @@
 | RFC 文本（IETF） | IETF / RFC Editor | 无仓库提交；取自 rfc-editor 官方文本（2026-12-20） | IETF 文档许可：RFC 3961/4120/4121 抬头 `Copyright (C) The Internet Society (2005)`，RFC 4757 抬头 `Copyright (C) The IETF Trust (2006)`；按 IETF Trust 文档条款转载 | `上游原文/rfc/` | `rfc4120.txt`（RFC 4120）、`rfc4121.txt`（RFC 4121）、`rfc3961.txt`（RFC 3961）、`rfc4757.txt`（RFC 4757） |
 | [Rubeus](https://github.com/GhostPack/Rubeus) | GhostPack（Will Schroeder） | `74215f68ea70bd6a66c008da91bf5fe21d20b154`（2025-11-14） | BSD-3-Clause（`LICENSE`，"Copyright (c) 2018, Will Schroeder"） | `上游原文/rubeus/` | `Rubeus/Commands/{Asktgs,Asktgt,Asreproast,Golden,Kerberoast,S4u,Silver}.cs`；`Rubeus/lib/{Ask,Crypto,ForgeTicket,Roast,S4U}.cs`；`Rubeus/lib/krb_structures/{AS_REQ,EncTicketPart,KDC_REQ_BODY,KERB_PA_PAC_REQUEST,PA_ENC_TS_ENC,PA_PAC_OPTIONS,TGS_REQ,Ticket}.cs` 与 `krb_structures/pac/{PACTYPE,SignatureData}.cs`；`LICENSE` |
 
-以上五个来源只保留与专题直接相关的文件；上游仓库在固定提交处未打 tag，采用 commit hash 作为版本标识。逐文件 SHA-256 见专题内 [上游原文/SHA256SUMS.txt](../../../红队与对抗/凭据获取与身份攻击/Kerberos攻击族/上游原文/SHA256SUMS.txt)，许可与选取范围明细见 [上游原文/README.md](../../../红队与对抗/凭据获取与身份攻击/Kerberos攻击族/上游原文/README.md)。
+以上五个来源只保留与专题直接相关的文件；上游仓库在固定提交处未打 tag，采用 commit hash 作为版本标识。逐文件 SHA-256 见专题内 [上游原文/SHA256SUMS.txt](../../../身份权限/凭据获取与身份攻击/Kerberos攻击族/上游原文/SHA256SUMS.txt)，许可与选取范围明细见 [上游原文/README.md](../../../身份权限/凭据获取与身份攻击/Kerberos攻击族/上游原文/README.md)。
 
 ## 二、仅登记来源或库内引用
 
@@ -24,10 +24,10 @@
 | RFC 4556（PKINIT） | PKINIT 协议 | 仅登记，未归档 | 专题内 PKINIT 描述以 Certipy `pkinit.py` 实现为准 |
 | RFC 6806（Kerberos 扩展） | S4U/委派 | 仅登记，未归档 | — |
 | MS-KILE / MS-ADTS / MS-SFU / MS-PAC（微软开放规范） | 协议扩展细节 | 仅登记，未归档 | 以 Rubeus/impacket/Certipy 实现为准 |
-| 库内 Sigma 规则（`检测响应/Sigma规则/跨平台日志检测规则-SigmaHQ/原文/rules/windows/builtin/security/`） | 检测对照 | 已有库内文件 | 见专题 [检测映射.md](../../../红队与对抗/凭据获取与身份攻击/Kerberos攻击族/检测映射.md) |
+| 库内 Sigma 规则（`检测响应/Sigma规则/跨平台日志检测规则-SigmaHQ/原文/rules/windows/builtin/security/`） | 检测对照 | 已有库内文件 | 见专题 [检测映射.md](../../../身份权限/凭据获取与身份攻击/Kerberos攻击族/检测映射.md) |
 | 库内 Windows 事件转发 palantir `Kerberos.xml` | 日志采集对照 | 已有库内文件 | 同上 |
 | 库内 Suricata 官方手册 `Kerberos元数据.md`、Sysmon 配置 `exclude_lsass_kerberos.xml` | 检测对照 | 已有库内文件 | 同上 |
-| 库内专题 `红队与对抗/凭据获取与身份攻击/Kerberoasting与哈希传递-T1558.003-T1550.002.md`、`开源红队工具手册/{Rubeus,impacket,Certipy}` | 交叉参考 | 已有库内文件 | 链接见专题 [README.md](../../../红队与对抗/凭据获取与身份攻击/Kerberos攻击族/README.md) |
+| 库内专题 `红队与对抗/凭据获取与身份攻击/Kerberoasting与哈希传递-T1558.003-T1550.002.md`、`开源红队工具手册/{Rubeus,impacket,Certipy}` | 交叉参考 | 已有库内文件 | 链接见专题 [README.md](../../../身份权限/凭据获取与身份攻击/Kerberos攻击族/README.md) |
 | atomic-red-team T1558.003（`T1558.003.md`/`.yaml`） | 原子测试对照 | **2026-12-20 补齐归档** | 属于「三、取得方式与校验」中的补齐项 |
 
 ## 三、取得方式与校验
@@ -52,6 +52,6 @@
 4. **未实机验证**：4768/4769 字段值（如 `TicketOptions` 位、`Status` 码）、PAC 校验加固、Banning RC4 的行为均依据源码与公开资料，无可复现实验记录。
 5. **Certipy 只归档 forge/kerberos/pkinit 三个模块**，ADCS 模板枚举与 ESC 系列未纳入本专题（属 ADCS 专题）。
 6. **impacket 未归档 `examples/` 中其余 Kerberos 相关脚本**（如 `goldenPac.py`、`raiseChild.py`），仅覆盖专题直接引用者。
-7. **AES-only 环境的检测规则缺口**：库内 Sigma 仅有 RC4 版 Kerberoasting 规则，AES 版判据在 [检测映射.md](../../../红队与对抗/凭据获取与身份攻击/Kerberos攻击族/检测映射.md) 中仅给出方向，未落地为规则文件。
+7. **AES-only 环境的检测规则缺口**：库内 Sigma 仅有 RC4 版 Kerberoasting 规则，AES 版判据在 [检测映射.md](../../../身份权限/凭据获取与身份攻击/Kerberos攻击族/检测映射.md) 中仅给出方向，未落地为规则文件。
 8. **未覆盖 DCSync 的完整检测链**（4662 复制权限 GUID 的完整枚举），只列了方向与库内既有规则。
 9. **未做规则回放验证**：Sigma/YARA/Suricata 方向未对样本或日志回放测试，仅做了字段与源码的静态比对。

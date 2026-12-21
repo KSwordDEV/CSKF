@@ -1,16 +1,16 @@
 # DPAPI 与浏览器凭据加密：上游来源、许可与校验
 
-本说明对应专题 [DPAPI与浏览器凭据](../../../../知识库/红队与对抗/凭据获取与身份攻击/DPAPI与浏览器凭据/README.md)，记录该专题归档的上游来源、固定提交、许可依据、选定与排除范围，以及校验清单。取得日期均为 2026-12-20。
+本说明对应专题 [DPAPI与浏览器凭据](../../../身份权限/凭据获取与身份攻击/DPAPI与浏览器凭据/README.md)，记录该专题归档的上游来源、固定提交、许可依据、选定与排除范围，以及校验清单。取得日期均为 2026-12-20。
 
 ## 一、已归档并复制选定文件的来源
 
 | 上游 | 发布者 | 固定提交 | 许可 | 归档目录 | 选定范围 |
 | --- | --- | --- | --- | --- | --- |
-| <https://github.com/chromium/chromium> | The Chromium Authors | `e90d7c0d8bdb18644ca2f503fc8f09901d54034d` | BSD 3-Clause，`LICENSE` 原文已保留（首行 `Copyright 2015 The Chromium Authors`） | [上游原文/chromium-os_crypt](../../../../知识库/红队与对抗/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文/chromium-os_crypt/) | `components/os_crypt/README.md`、`async/README.md`、`async/common/encryptor.{cc,h}`、`async/browser/` 下 `dpapi_key_provider.{cc,h}`、`freedesktop_secret_key_provider.{cc,h}`、`secret_portal_key_provider.cc`、`key_provider.h`、`os_crypt_async.{cc,h}`、`os_crypt_win.{cc,h}`，以及 `chrome/browser/os_crypt/app_bound_encryption_provider_win.{cc,h}` 与仓库根 `LICENSE`（共 17 个文件）；未保存仓库其余内容 |
-| <https://github.com/torvalds/linux> | Linux 内核社区 | `1e61db4fe7c354e8414e0ea90424301678ab0d41` | GPL-2.0 WITH Linux-syscall-note，`COPYING` 原文已保留 | [上游原文/linux-keys](../../../../知识库/红队与对抗/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文/linux-keys/) | `Documentation/security/keys/core.rst`、`security/keys/` 下 `keyctl.c`、`keyring.c`、`process_keys.c`、`encrypted-keys/encrypted.c`，以及仓库根 `COPYING`（共 6 个文件）；未保存内核其余部分 |
-| <https://github.com/MicrosoftDocs/sdk-api> | Microsoft | `656e9656bfaef34dd29cd7ee9e1146aec17e924c` | 文档 CC BY 4.0，`LICENSE`（文档）与 `LICENSE-CODE`（MIT）原文已保留 | [上游原文/MicrosoftDocs-sdk-api-dpapi](../../../../知识库/红队与对抗/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文/MicrosoftDocs-sdk-api-dpapi/) | `sdk-api-src/content/dpapi/` 下 `nf-dpapi-cryptprotectdata.md`、`nf-dpapi-cryptunprotectdata.md`、`nf-dpapi-cryptprotectmemory.md`、`nf-dpapi-cryptunprotectmemory.md`、`ns-dpapi-crypt_integer_blob.md`、`ns-dpapi-cryptprotect_promptstruct.md`，加 `LICENSE`、`LICENSE-CODE`（共 8 个文件） |
-| <https://github.com/MicrosoftDocs/win32> | Microsoft | `bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583` | 文档 CC BY 4.0，`LICENSE` 与 `LICENSE-CODE` 原文已保留 | [上游原文/MicrosoftDocs-win32-cng-dpapi](../../../../知识库/红队与对抗/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文/MicrosoftDocs-win32-cng-dpapi/) | `desktop-src/SecCNG/` 下 `cng-dpapi.md`、`cng-dpapi-backup-keys-on-ad-domain-controllers.md`、`protected-data-format.md`、`protection-descriptors.md`、`protection-providers.md`，加 `LICENSE`、`LICENSE-CODE`（共 7 个文件；该目录名大小写敏感，写成小写 `seccng` 会 404） |
-| <https://github.com/GhostPack/SharpDPAPI> | GhostPack（主作者 @harmj0y；本项目源自 @gentilkiwi 的 Mimikatz，SharpChrome 部分改编自 @djhohnstein 的实现） | `4428263fe85bb1fde1640b6208d11dff6db4fb55` | BSD 3-Clause，`LICENSE` 原文已保留（首行 `SharpDPAPI is provided under the 3-clause BSD license below.`） | [上游原文/SharpDPAPI](../../../../知识库/红队与对抗/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文/SharpDPAPI/) | `README.md`、`LICENSE`、`lib/Dpapi.cs`、`lib/Crypto.cs`、`lib/Backup.cs`、`Commands/{Masterkeys,Credentials,Backupkey}.cs`，以及 `SharpChrome/lib/Chrome.cs`、`SharpChrome/Commands/{Logins,Cookies,Statekeys}.cs`（共 12 个文件）；未保存 csproj/sln、`SQLite/csharp-sqlite-src/` 与编译产物 |
+| <https://github.com/chromium/chromium> | The Chromium Authors | `e90d7c0d8bdb18644ca2f503fc8f09901d54034d` | BSD 3-Clause，`LICENSE` 原文已保留（首行 `Copyright 2015 The Chromium Authors`） | [上游原文/chromium-os_crypt](../../../身份权限/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文/chromium-os_crypt/) | `components/os_crypt/README.md`、`async/README.md`、`async/common/encryptor.{cc,h}`、`async/browser/` 下 `dpapi_key_provider.{cc,h}`、`freedesktop_secret_key_provider.{cc,h}`、`secret_portal_key_provider.cc`、`key_provider.h`、`os_crypt_async.{cc,h}`、`os_crypt_win.{cc,h}`，以及 `chrome/browser/os_crypt/app_bound_encryption_provider_win.{cc,h}` 与仓库根 `LICENSE`（共 17 个文件）；未保存仓库其余内容 |
+| <https://github.com/torvalds/linux> | Linux 内核社区 | `1e61db4fe7c354e8414e0ea90424301678ab0d41` | GPL-2.0 WITH Linux-syscall-note，`COPYING` 原文已保留 | [上游原文/linux-keys](../../../身份权限/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文/linux-keys/) | `Documentation/security/keys/core.rst`、`security/keys/` 下 `keyctl.c`、`keyring.c`、`process_keys.c`、`encrypted-keys/encrypted.c`，以及仓库根 `COPYING`（共 6 个文件）；未保存内核其余部分 |
+| <https://github.com/MicrosoftDocs/sdk-api> | Microsoft | `656e9656bfaef34dd29cd7ee9e1146aec17e924c` | 文档 CC BY 4.0，`LICENSE`（文档）与 `LICENSE-CODE`（MIT）原文已保留 | [上游原文/MicrosoftDocs-sdk-api-dpapi](../../../身份权限/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文/MicrosoftDocs-sdk-api-dpapi/) | `sdk-api-src/content/dpapi/` 下 `nf-dpapi-cryptprotectdata.md`、`nf-dpapi-cryptunprotectdata.md`、`nf-dpapi-cryptprotectmemory.md`、`nf-dpapi-cryptunprotectmemory.md`、`ns-dpapi-crypt_integer_blob.md`、`ns-dpapi-cryptprotect_promptstruct.md`，加 `LICENSE`、`LICENSE-CODE`（共 8 个文件） |
+| <https://github.com/MicrosoftDocs/win32> | Microsoft | `bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583` | 文档 CC BY 4.0，`LICENSE` 与 `LICENSE-CODE` 原文已保留 | [上游原文/MicrosoftDocs-win32-cng-dpapi](../../../身份权限/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文/MicrosoftDocs-win32-cng-dpapi/) | `desktop-src/SecCNG/` 下 `cng-dpapi.md`、`cng-dpapi-backup-keys-on-ad-domain-controllers.md`、`protected-data-format.md`、`protection-descriptors.md`、`protection-providers.md`，加 `LICENSE`、`LICENSE-CODE`（共 7 个文件；该目录名大小写敏感，写成小写 `seccng` 会 404） |
+| <https://github.com/GhostPack/SharpDPAPI> | GhostPack（主作者 @harmj0y；本项目源自 @gentilkiwi 的 Mimikatz，SharpChrome 部分改编自 @djhohnstein 的实现） | `4428263fe85bb1fde1640b6208d11dff6db4fb55` | BSD 3-Clause，`LICENSE` 原文已保留（首行 `SharpDPAPI is provided under the 3-clause BSD license below.`） | [上游原文/SharpDPAPI](../../../身份权限/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文/SharpDPAPI/) | `README.md`、`LICENSE`、`lib/Dpapi.cs`、`lib/Crypto.cs`、`lib/Backup.cs`、`Commands/{Masterkeys,Credentials,Backupkey}.cs`，以及 `SharpChrome/lib/Chrome.cs`、`SharpChrome/Commands/{Logins,Cookies,Statekeys}.cs`（共 12 个文件）；未保存 csproj/sln、`SQLite/csharp-sqlite-src/` 与编译产物 |
 
 说明：
 
@@ -27,7 +27,7 @@
 | --- | --- | --- | --- |
 | <https://learn.microsoft.com/windows/win32/api/dpapi/>（Learn 网页版） | 无 Git 提交，页面随发布滚动更新 | 内容与已归档的 `MicrosoftDocs/sdk-api` 同源，重复 | 正文以归档的 Markdown 为准；网页地址在两处 README 中登记 |
 | <https://source.chromium.org/chromium/chromium/src/+/main:components/os_crypt/>（源码浏览界面） | 随主线滚动 | 只读界面，无稳定提交可固定 | 以固定提交的原始文件为准 |
-| <https://man7.org/linux/man-pages/man2/keyctl.2.html>、`man7.org` 的 `add_key(2)`、`request_key(2)` | man-pages 项目版本号未固定 | 页面未附可核对的许可声明版本，且语义已由归档的 `core.rst` 覆盖 | 仅在 [机制与源码拆解.md](../../../../知识库/红队与对抗/凭据获取与身份攻击/DPAPI与浏览器凭据/机制与源码拆解.md) 与拆解注释中按系统调用语义描述，不复制正文 |
+| <https://man7.org/linux/man-pages/man2/keyctl.2.html>、`man7.org` 的 `add_key(2)`、`request_key(2)` | man-pages 项目版本号未固定 | 页面未附可核对的许可声明版本，且语义已由归档的 `core.rst` 覆盖 | 仅在 [机制与源码拆解.md](../../../身份权限/凭据获取与身份攻击/DPAPI与浏览器凭据/机制与源码拆解.md) 与拆解注释中按系统调用语义描述，不复制正文 |
 | `elixir.bootlin.com` 的 Linux 源码浏览器 | 滚动 | 只读界面 | 以固定提交的原始文件为准 |
 
 ## 三、取得方式与固定提交的确认
@@ -41,11 +41,11 @@
 
 ## 四、校验清单
 
-- 清单文件：[上游原文/SHA256SUMS.txt](../../../../知识库/红队与对抗/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文/SHA256SUMS.txt)，50 条，路径相对 `上游原文/` 目录，按 `LC_ALL=C` 排序。
+- 清单文件：[上游原文/SHA256SUMS.txt](../../../身份权限/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文/SHA256SUMS.txt)，50 条，路径相对 `上游原文/` 目录，按 `LC_ALL=C` 排序。
 - 校验方式（在 `上游原文/` 目录执行）：
 
 ```bash
-cd 知识库/红队与对抗/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文
+cd 知识库/身份权限/凭据获取与身份攻击/DPAPI与浏览器凭据/上游原文
 sha256sum -c SHA256SUMS.txt
 ```
 

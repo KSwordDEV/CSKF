@@ -1,14 +1,14 @@
 # Evilginx 3.0、MITRE ATT&CK 与 Azure Sentinel AiTM 检测规则
 
-本说明对应专题 [反向代理钓鱼与 AiTM](../../../../知识库/红队与对抗/初始访问与多阶段利用/反向代理钓鱼与AiTM/README.md)，记录该专题归档的上游来源、固定提交、许可依据、选取与排除范围、取得方式与校验，以及已知缺口。取得日期均为 2026-12-20。
+本说明对应专题 [反向代理钓鱼与 AiTM](../../../安全开发/公开漏洞分析/初始访问与多阶段利用/反向代理钓鱼与AiTM/README.md)，记录该专题归档的上游来源、固定提交、许可依据、选取与排除范围、取得方式与校验，以及已知缺口。取得日期均为 2026-12-20。
 
 ## 一、已归档并复制选定文件的来源
 
 | 上游 | 发布者 | 固定提交 | 许可 | 归档目录 | 选定范围 |
 | --- | --- | --- | --- | --- | --- |
-| <https://github.com/kgretzky/evilginx2> | Kuba Gretzky（@kgretzky） | `4c0988a1d9db4d172a185e979a38bfd0efdb5830` | BSD-3 风格许可，`LICENSE` 原文已保留；第三条含 “Google Inc.” 字样，照录 | [上游原文/evilginx2](../../../../知识库/红队与对抗/初始访问与多阶段利用/反向代理钓鱼与AiTM/上游原文/evilginx2/) | `LICENSE`、`README.md`、`main.go`、`core/phishlet.go`、`core/http_proxy.go`、`core/session.go`、`phishlets/example.yaml` |
-| <https://github.com/mitre-attack/attack-stix-data> | The MITRE Corporation | `a8db2f52eb933c9c99060c123e088b3326d3a607`（提交日期 2026-11-05） | MITRE ATT&CK 使用许可，`LICENSE.txt` 原文已保留 | [上游原文/attack-stix-data](../../../../知识库/红队与对抗/初始访问与多阶段利用/反向代理钓鱼与AiTM/上游原文/attack-stix-data/) | `LICENSE.txt`、`README.md`、`enterprise-attack-aitm-excerpt.json`（过滤摘录，非完整 STIX bundle） |
-| <https://github.com/Azure/Azure-Sentinel> | Microsoft Corporation | `718b23c60cbe96675d1d7fb5272dc51f36c06474` | MIT License，`LICENSE` 原文已保留 | [上游原文/azure-sentinel](../../../../知识库/红队与对抗/初始访问与多阶段利用/反向代理钓鱼与AiTM/上游原文/azure-sentinel/) | `LICENSE`、`README.md` 与 4 个 AiTM/钓鱼相关规则 YAML（见专题 [上游原文/README.md](../../../../知识库/红队与对抗/初始访问与多阶段利用/反向代理钓鱼与AiTM/上游原文/README.md)） |
+| <https://github.com/kgretzky/evilginx2> | Kuba Gretzky（@kgretzky） | `4c0988a1d9db4d172a185e979a38bfd0efdb5830` | BSD-3 风格许可，`LICENSE` 原文已保留；第三条含 “Google Inc.” 字样，照录 | [上游原文/evilginx2](../../../安全开发/公开漏洞分析/初始访问与多阶段利用/反向代理钓鱼与AiTM/上游原文/evilginx2/) | `LICENSE`、`README.md`、`main.go`、`core/phishlet.go`、`core/http_proxy.go`、`core/session.go`、`phishlets/example.yaml` |
+| <https://github.com/mitre-attack/attack-stix-data> | The MITRE Corporation | `a8db2f52eb933c9c99060c123e088b3326d3a607`（提交日期 2026-11-05） | MITRE ATT&CK 使用许可，`LICENSE.txt` 原文已保留 | [上游原文/attack-stix-data](../../../安全开发/公开漏洞分析/初始访问与多阶段利用/反向代理钓鱼与AiTM/上游原文/attack-stix-data/) | `LICENSE.txt`、`README.md`、`enterprise-attack-aitm-excerpt.json`（过滤摘录，非完整 STIX bundle） |
+| <https://github.com/Azure/Azure-Sentinel> | Microsoft Corporation | `718b23c60cbe96675d1d7fb5272dc51f36c06474` | MIT License，`LICENSE` 原文已保留 | [上游原文/azure-sentinel](../../../安全开发/公开漏洞分析/初始访问与多阶段利用/反向代理钓鱼与AiTM/上游原文/azure-sentinel/) | `LICENSE`、`README.md` 与 4 个 AiTM/钓鱼相关规则 YAML（见专题 [上游原文/README.md](../../../安全开发/公开漏洞分析/初始访问与多阶段利用/反向代理钓鱼与AiTM/上游原文/README.md)） |
 
 说明：
 

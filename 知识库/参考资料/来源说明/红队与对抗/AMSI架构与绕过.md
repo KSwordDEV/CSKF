@@ -1,23 +1,23 @@
 # AMSI 架构与绕过专题的上游来源记录
 
-本说明对应专题 [AMSI架构与绕过](../../../../知识库/红队与对抗/终端检测机制深挖/AMSI架构与绕过/README.md)，记录该专题归档的上游来源、许可依据、未复制全文的来源及已知缺口。取得日期均为 2026-12-21（临时材料此前已下载）。
+本说明对应专题 [AMSI架构与绕过](../../../检测响应/终端检测机制深挖/AMSI架构与绕过/README.md)，记录该专题归档的上游来源、许可依据、未复制全文的来源及已知缺口。取得日期均为 2026-12-21（临时材料此前已下载）。
 
 ## 一、已归档并复制全文/选定文件的来源
 
 | 上游 | 发布者 | 固定提交 | 许可 | 归档目录 | 选定范围 |
 | --- | --- | --- | --- | --- | --- |
-| <https://github.com/MicrosoftDocs/sdk-api> | MicrosoftDocs | `656e9656bfaef34dd29cd7ee9e1146aec17e924c` | 文档 CC BY 4.0（`LICENSE`），代码样本 MIT（`LICENSE-CODE`），两份原文已保留 | [上游原文/sdk-api](../../../../知识库/红队与对抗/终端检测机制深挖/AMSI架构与绕过/上游原文/sdk-api/) | `LICENSE`、`LICENSE-CODE`，`sdk-api-src/content/amsi/` 全部 25 个 Markdown（8 个函数页、接口与方法页、`AMSI_RESULT`/`AMSI_ATTRIBUTE` 枚举页、`index.md`） |
-| <https://github.com/PowerShell/PowerShell> | PowerShell 团队 | `6460b241f9291c850a0df92000b3544191739748` | MIT（`LICENSE.txt`） | [上游原文/PowerShell](../../../../知识库/红队与对抗/终端检测机制深挖/AMSI架构与绕过/上游原文/PowerShell/) | `LICENSE.txt`、`src/System.Management.Automation/security/SecuritySupport.cs`、`.../engine/runtime/CompiledScriptBlock.cs`、`.../utils/tracing/PSEtwLog.cs`、`.../PSEtwLogProvider.cs`、`test/powershell/Modules/Microsoft.PowerShell.Security/AmsiInterface.Tests.ps1`（保持原相对路径） |
-| <https://github.com/microsoft/Windows-classic-samples> | Microsoft | `434f6002bdf9cf9829406c3ff2b33387982d6168` | MIT（`LICENSE`） | [上游原文/Windows-classic-samples](../../../../知识库/红队与对抗/终端检测机制深挖/AMSI架构与绕过/上游原文/Windows-classic-samples/) | `LICENSE`，`Samples/AmsiProvider/` 全部 5 个文件，`Samples/AmsiStream/` 全部 4 个文件 |
-| <https://github.com/rasta-mouse/AmsiScanBufferBypass> | RastaMouse（Daniel Duggan） | `90ac15b72430a9d3920a1e535aa216da7c8f147c` | GPL-3.0-only（`LICENSE` 为 GPLv3 全文，35,149 字节） | [上游原文/AmsiScanBufferBypass](../../../../知识库/红队与对抗/终端检测机制深挖/AMSI架构与绕过/上游原文/AmsiScanBufferBypass/) | `AmsiBypass.cs`、`LICENSE`、`README.md` |
-| <https://github.com/cobbr/SharpSploit> | Ryan Cobb（cobbr） | `c16931ddb8cd2335e0bd26feb9aaa35f449d48db` | BSD-3-Clause（`LICENSE`，Copyright 2018 Ryan Cobb） | [上游原文/SharpSploit](../../../../知识库/红队与对抗/终端检测机制深挖/AMSI架构与绕过/上游原文/SharpSploit/) | `Amsi.cs`、`LICENSE` |
+| <https://github.com/MicrosoftDocs/sdk-api> | MicrosoftDocs | `656e9656bfaef34dd29cd7ee9e1146aec17e924c` | 文档 CC BY 4.0（`LICENSE`），代码样本 MIT（`LICENSE-CODE`），两份原文已保留 | [上游原文/sdk-api](../../../检测响应/终端检测机制深挖/AMSI架构与绕过/上游原文/sdk-api/) | `LICENSE`、`LICENSE-CODE`，`sdk-api-src/content/amsi/` 全部 25 个 Markdown（8 个函数页、接口与方法页、`AMSI_RESULT`/`AMSI_ATTRIBUTE` 枚举页、`index.md`） |
+| <https://github.com/PowerShell/PowerShell> | PowerShell 团队 | `6460b241f9291c850a0df92000b3544191739748` | MIT（`LICENSE.txt`） | [上游原文/PowerShell](../../../检测响应/终端检测机制深挖/AMSI架构与绕过/上游原文/PowerShell/) | `LICENSE.txt`、`src/System.Management.Automation/security/SecuritySupport.cs`、`.../engine/runtime/CompiledScriptBlock.cs`、`.../utils/tracing/PSEtwLog.cs`、`.../PSEtwLogProvider.cs`、`test/powershell/Modules/Microsoft.PowerShell.Security/AmsiInterface.Tests.ps1`（保持原相对路径） |
+| <https://github.com/microsoft/Windows-classic-samples> | Microsoft | `434f6002bdf9cf9829406c3ff2b33387982d6168` | MIT（`LICENSE`） | [上游原文/Windows-classic-samples](../../../检测响应/终端检测机制深挖/AMSI架构与绕过/上游原文/Windows-classic-samples/) | `LICENSE`，`Samples/AmsiProvider/` 全部 5 个文件，`Samples/AmsiStream/` 全部 4 个文件 |
+| <https://github.com/rasta-mouse/AmsiScanBufferBypass> | RastaMouse（Daniel Duggan） | `90ac15b72430a9d3920a1e535aa216da7c8f147c` | GPL-3.0-only（`LICENSE` 为 GPLv3 全文，35,149 字节） | [上游原文/AmsiScanBufferBypass](../../../检测响应/终端检测机制深挖/AMSI架构与绕过/上游原文/AmsiScanBufferBypass/) | `AmsiBypass.cs`、`LICENSE`、`README.md` |
+| <https://github.com/cobbr/SharpSploit> | Ryan Cobb（cobbr） | `c16931ddb8cd2335e0bd26feb9aaa35f449d48db` | BSD-3-Clause（`LICENSE`，Copyright 2018 Ryan Cobb） | [上游原文/SharpSploit](../../../检测响应/终端检测机制深挖/AMSI架构与绕过/上游原文/SharpSploit/) | `Amsi.cs`、`LICENSE` |
 
 说明：
 
 - `sdk-api` 的双许可是仓库既有结构：文档文本按 CC BY 4.0，代码样本按 MIT；两份许可原文均按原样保存，引用须署名并附许可链接。
 - `AmsiScanBufferBypass` 为 GPL-3.0-only，本库原样保留 GPLv3 全文，不与其他许可代码合并，不构成再授权。`SharpSploit/Amsi.cs` 头部注释标明作者 Ryan Cobb、补丁思路 Credit Adam Chester（@_xpn_）与 Daniel Duggan（@RastaMouse），按 BSD-3-Clause 保留版权与许可声明；本库未修改两份源码。
 - 两个补丁实现是公开的防御研究配套代码，归档目的仅是对照官方接口语义说明“返回值被改写为何等于未检出”，不作运行。
-- 库内 [终端检测机制官方文档](../../../../知识库/红队与对抗/终端检测机制官方文档/README.md) 已归档 `MicrosoftDocs/win32` 的 `desktop-src/AMSI` 与 `desktop-src/ETW`（同一提交 `bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583`，CC BY 4.0，2026-12-20 取得），其校验清单为 `MicrosoftDocs-win32/SHA256SUMS.txt`；本专题**不重复复制**，正文以相对链接引用该目录。两者内容不同：`win32` 门户页是概览与索引，`sdk-api` 页是逐符号的参数、返回值与备注。
+- 库内 [终端检测机制官方文档](../../../检测响应/终端检测机制官方文档/README.md) 已归档 `MicrosoftDocs/win32` 的 `desktop-src/AMSI` 与 `desktop-src/ETW`（同一提交 `bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583`，CC BY 4.0，2026-12-20 取得），其校验清单为 `MicrosoftDocs-win32/SHA256SUMS.txt`；本专题**不重复复制**，正文以相对链接引用该目录。两者内容不同：`win32` 门户页是概览与索引，`sdk-api` 页是逐符号的参数、返回值与备注。
 
 ## 二、仅登记来源、未复制全文的仓库
 

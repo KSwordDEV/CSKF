@@ -1,12 +1,12 @@
 # 来源说明：Sliver 源码架构拆解
 
-对应专题：[Sliver 源码架构拆解](../../../../知识库/红队与对抗/控制通道与远程任务/Sliver源码架构/README.md)（目录 `知识库/红队与对抗/控制通道与远程任务/Sliver源码架构/`）。上游 [BishopFox/sliver](https://github.com/BishopFox/sliver)，固定提交 `42770b9b4fd47f2ad988cbcab95b3d3b4eb2b819`，取得日期 2026-12-20；本说明编写日期 2026-12-21。所谓“取得日期”是执行归档克隆与复制的日期，“编写日期”是撰写本说明的日期。
+对应专题：[Sliver 源码架构拆解](../../../网络流量/控制通道与远程任务/Sliver源码架构/README.md)（目录 `知识库/网络流量/控制通道与远程任务/Sliver源码架构/`）。上游 [BishopFox/sliver](https://github.com/BishopFox/sliver)，固定提交 `42770b9b4fd47f2ad988cbcab95b3d3b4eb2b819`，取得日期 2026-12-20；本说明编写日期 2026-12-21。所谓“取得日期”是执行归档克隆与复制的日期，“编写日期”是撰写本说明的日期。
 
 ## 一、已归档并复制选定文件的来源
 
 | 上游 | 发布者 | 固定提交 | 许可 | 归档目录 | 选定范围 |
 | --- | --- | --- | --- | --- | --- |
-| https://github.com/BishopFox/sliver | BishopFox | `42770b9b4fd47f2ad988cbcab95b3d3b4eb2b819`（未取标签；sparse/blob-none 克隆后 FETCH_HEAD 与 shallow 均为该提交） | GPL-3.0（SPDX：`GPL-3.0-or-later`） | `知识库/红队与对抗/控制通道与远程任务/Sliver源码架构/上游原文/sliver/`（63 文件，1,469,645 字节），SHA-256 清单在该目录上一级 `SHA256SUMS.txt` | 服务端入口与核心：`server/main.go`、`server/core/{core,connnection,sessions,jobs,events}.go`、`server/handlers/{handlers,sessions,beacons}.go`、`server/rpc/{rpc,rpc-sessions,rpc-beacons,rpc-tasks,rpc-generate,rpc-c2profile,rpc-extensions,rpc-stager,rpc-wasm}.go`、`server/generate/{binaries,implants,profiles,srdi}.go`、`server/log/{log,audit}.go`、`server/encoders/shellcode/shellcode.go`；客户端：`client/main.go`、`client/console/{console,connection}.go`、`client/transport/mtls.go`、`client/command/generate/{generate,profiles}.go`、`client/command/sessions/{interactive,sessions}.go`、`client/command/extensions/extensions.go`；植入体：`implant/sliver/main.go`、`implant/sliver/runner/runner.go`、`implant/sliver/taskrunner/task.go`、`implant/sliver/handlers/*.go`、`implant/sliver/transports/{transports,session,beacon,connection}.go`、`implant/sliver/transports/{mtls/mtls,httpclient/httpclient,httpclient/gohttp,dnsclient/dnsclient,wireguard/wireguard,pivotclients/namedpipe}.go`、`implant/sliver/extension/{extension,wasm,wasm_generic}.go`；protobuf：`protobuf/sliverpb/sliver.pb.go`、`protobuf/rpcpb/services.proto`、`protobuf/rpcpb/services_grpc.pb.go`；以及 `LICENSE`、`README.md`、`go.mod`、`util/assets/garble.go` |
+| https://github.com/BishopFox/sliver | BishopFox | `42770b9b4fd47f2ad988cbcab95b3d3b4eb2b819`（未取标签；sparse/blob-none 克隆后 FETCH_HEAD 与 shallow 均为该提交） | GPL-3.0（SPDX：`GPL-3.0-or-later`） | `知识库/网络流量/控制通道与远程任务/Sliver源码架构/上游原文/sliver/`（63 文件，1,469,645 字节），SHA-256 清单在该目录上一级 `SHA256SUMS.txt` | 服务端入口与核心：`server/main.go`、`server/core/{core,connnection,sessions,jobs,events}.go`、`server/handlers/{handlers,sessions,beacons}.go`、`server/rpc/{rpc,rpc-sessions,rpc-beacons,rpc-tasks,rpc-generate,rpc-c2profile,rpc-extensions,rpc-stager,rpc-wasm}.go`、`server/generate/{binaries,implants,profiles,srdi}.go`、`server/log/{log,audit}.go`、`server/encoders/shellcode/shellcode.go`；客户端：`client/main.go`、`client/console/{console,connection}.go`、`client/transport/mtls.go`、`client/command/generate/{generate,profiles}.go`、`client/command/sessions/{interactive,sessions}.go`、`client/command/extensions/extensions.go`；植入体：`implant/sliver/main.go`、`implant/sliver/runner/runner.go`、`implant/sliver/taskrunner/task.go`、`implant/sliver/handlers/*.go`、`implant/sliver/transports/{transports,session,beacon,connection}.go`、`implant/sliver/transports/{mtls/mtls,httpclient/httpclient,httpclient/gohttp,dnsclient/dnsclient,wireguard/wireguard,pivotclients/namedpipe}.go`、`implant/sliver/extension/{extension,wasm,wasm_generic}.go`；protobuf：`protobuf/sliverpb/sliver.pb.go`、`protobuf/rpcpb/services.proto`、`protobuf/rpcpb/services_grpc.pb.go`；以及 `LICENSE`、`README.md`、`go.mod`、`util/assets/garble.go` |
 
 ### 许可依据
 
@@ -19,7 +19,7 @@
 
 | 来源 | 说明 |
 | --- | --- |
-| 同提交的 Sliver 文档与 `server/c2/` 等文件 | 已归档在 `知识库/红队与对抗/控制通道与远程任务/Sliver/`（81 个文件，commit 同上，含 `LICENSE`、`docs/sliver-docs/pages/docs/md/` 45 篇、`tutorials/md/` 7 篇、`protobuf/sliverpb/sliver.proto`、`protobuf/commonpb/common.proto`、`protobuf/dnspb/dns.proto`、`server/c2/*.go`、`server/configs/*.go`、`server/transport/mtls.go`、`server/encoders/encoders.go`、`client/assets/c2profiles.go`、`client/constants/constants.go` 等）。本专题不重复复制，正文中以 `../Sliver/...` 相对链接引用。 |
+| 同提交的 Sliver 文档与 `server/c2/` 等文件 | 已归档在 `知识库/网络流量/控制通道与远程任务/Sliver/`（81 个文件，commit 同上，含 `LICENSE`、`docs/sliver-docs/pages/docs/md/` 45 篇、`tutorials/md/` 7 篇、`protobuf/sliverpb/sliver.proto`、`protobuf/commonpb/common.proto`、`protobuf/dnspb/dns.proto`、`server/c2/*.go`、`server/configs/*.go`、`server/transport/mtls.go`、`server/encoders/encoders.go`、`client/assets/c2profiles.go`、`client/constants/constants.go` 等）。本专题不重复复制，正文中以 `../Sliver/...` 相对链接引用。 |
 | 上游 `vendor/` 目录 | 未复制；仅用于确认仓库中 `quic` 字符串只出现在第三方依赖内，不构成 Sliver 的 QUIC 传输实现。 |
 | 上游其它源码（未选入的 `server/`、`client/`、`implant/` 其余文件） | 与专题主题（服务端入口、任务模型、传输、生成、扩展、审计）关系较远，未复制；如需查阅可在固定提交下按路径取得。 |
 
@@ -45,4 +45,4 @@
 3. **行号时效**：正文与注释的行号仅对该固定提交成立，上游后续提交可能移动行号。
 4. **未执行带来的不确定项**：HTTP 编码器随机化、profile 头概率发送、DNS/WireGuard 的实际包形态等只有源码依据，没有抓包样例。
 5. **未取标签**：上游该提交未对应发布标签，归档只记 commit；如后续确认对应版本号应补记为“待核实”。
-6. **父级 README 未修改**：按任务边界，未改动 `知识库/红队与对抗/控制通道与远程任务/README.md` 与 `RED-HANDOFF.md`，本专题的入口链接尚未加入父级 README（待后续统一登记）。
+6. **父级 README 未修改**：按任务边界，未改动 `知识库/网络流量/控制通道与远程任务/README.md` 与 `RED-HANDOFF.md`，本专题的入口链接尚未加入父级 README（待后续统一登记）。
