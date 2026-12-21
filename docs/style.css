@@ -21,6 +21,7 @@
   --card-border: #dce2ea;
   --card-shadow: 0 2px 4px #16273e08, 0 5px 14px #16273e06;
   --files-width: 218px;
+  --directory-width: clamp(270px, 22vw, 328px);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   line-height: 1.55;
 }
@@ -74,17 +75,48 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 .global-search kbd { position: absolute; right: 9px; top: 6px; line-height: 18px; padding: 0 5px; color: var(--muted); font-size: 12px; border: 1px solid var(--border); pointer-events: none; }
 #find:focus + kbd, #find:not(:placeholder-shown) + kbd { display: none; }
 .shell { min-height: calc(100vh - var(--toolbar-height)); }
-body[data-history-open=false] .history-panel,
 body[data-files-open=false] .file-navigator { display: none; }
-.history-panel, .file-navigator {
+.drawer, .file-navigator {
   background: var(--panel); border-right: 1px solid var(--border);
   position: sticky; top: var(--toolbar-height); align-self: start;
   min-width: 0; max-height: calc(100vh - var(--toolbar-height)); max-height: calc(100dvh - var(--toolbar-height));
   overflow: auto; overscroll-behavior: contain;
 }
-.history-panel {
-  position: fixed; top: var(--toolbar-height); z-index: 15; right: 0; bottom: 0; width: min(360px,92vw);
-  border: 0; border-left: 1px solid var(--border); padding: 8px 0;
+.drawer {
+  position: fixed; top: var(--toolbar-height); z-index: 15; bottom: 0; width: min(360px,92vw);
+  border: 0; padding: 8px 0; box-shadow: 0 8px 24px #0002;
+}
+#history-panel { right: 0; border-left: 1px solid var(--border); }
+#directory-panel {
+  left: 0; border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden;
+}
+body[data-directory-docked=true] #directory-panel { width: var(--directory-width); z-index: 10; box-shadow: none; }
+body[data-directory-docked=true] .shell { padding-left: var(--directory-width); }
+.directory-path { display: flex; gap: 10px; align-items: center; padding: 2px 10px 9px; }
+.directory-path button { white-space: nowrap; }
+.directory-path button:disabled { color: var(--muted); opacity: .6; cursor: default; }
+#directory-crumbs { flex-wrap: nowrap; white-space: nowrap; overflow: auto; scrollbar-width: thin; }
+#directory-crumbs > * { flex: none; }
+#directory-crumbs a:last-child { color: var(--text); font-weight: 550; }
+#directory-panel > :not(#directory-list) { flex: none; }
+#directory-list { overflow: auto; overscroll-behavior: contain; min-height: 0; flex: 1; }
+#directory-list .file-row { font-size: 14px; padding: 8px 12px; overflow-wrap: anywhere; }
+#directory-list .file-row.folder { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#directory-list .file-row.folder::after { content: '›'; color: var(--muted); }
+#directory-list .file-row[aria-current] { background: var(--accentbg); color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
+#directory-panel .plain, #history-panel .plain { min-height: 28px; }
+@media (max-width: 799px) {
+  #directory-panel .plain, #history-panel .plain { min-height: 34px; }
+  #directory-list .file-row { padding-block: 11px; }
+}
+@media (min-width: 1200px) and (max-width: 1359px) {
+  body[data-directory-docked=true] .topic-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 1200px) and (max-width: 1549px) {
+  body[data-directory-docked=true] .topic-card { min-height: 102px; padding: 14px; }
+  body[data-directory-docked=true] .topic-card strong { font-size: 18px; }
+  body[data-directory-docked=true] .guide { padding-inline: 22px; }
+  body[data-directory-docked=true] .topic-grid { gap: 12px; }
 }
 .section-label { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; padding: 0 10px 8px; }
 .search, .files-toolbar input {
@@ -242,7 +274,8 @@ body[data-overlay=true] #nav-backdrop { display: block; position: fixed; inset: 
   .chart-row { grid-template-columns: minmax(65px,100px) minmax(0,1fr) 34px; }
 }
 @media print {
-  .toolbar,.history-panel,.file-navigator,#nav-backdrop,.version-meta button { display: none !important; }
+  .toolbar,.drawer,.file-navigator,#nav-backdrop,.version-meta button { display: none !important; }
+  body[data-directory-docked=true] .shell { padding-left: 0; }
   .shell,.reader-layout,.change-layout { display: block; }
 }
 
@@ -303,9 +336,10 @@ body[data-view=home] { background: var(--canvas); }
 .guide { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 36px) 24px; overflow-wrap: anywhere; }
 .guide-tabs, .guide-foot, .filters { display: flex; flex-wrap: wrap; align-items: center; }
 .guide-tabs { flex: 0 0 100%; height: var(--tabs-height); gap: clamp(16px, 3vw, 34px); flex-wrap: nowrap; }
-.guide-tabs a { display: flex; align-items: center; height: 100%; font-size: 15px; font-weight: 500; color: var(--text); border-bottom: 2px solid transparent; }
-.guide-tabs a:hover, .guide-tabs a[aria-current] { color: var(--accent); text-decoration: none; }
-.guide-tabs a[aria-current] { border-color: currentColor; font-weight: 650; }
+.guide-tabs :is(a,button) { display: flex; align-items: center; height: 100%; font-size: 15px; font-weight: 500; color: var(--text); border-bottom: 2px solid transparent; }
+.guide-tabs a:hover, .guide-tabs a[aria-current], .guide-tabs button[aria-expanded=true] { color: var(--accent); text-decoration: none; }
+.guide-tabs a[aria-current], .guide-tabs button[aria-expanded=true] { border-color: currentColor; font-weight: 650; }
+button#directory-toggle { padding: 0; box-shadow: none; height: 100%; }
 .guide-foot { margin-top: 18px; padding: 12px 0; gap: 10px 22px; border-top: 1px solid var(--border); font-size: 13px; }
 .guide-foot a { color: var(--muted); }
 .guide-foot a:hover { color: var(--accent); }
@@ -318,9 +352,7 @@ body[data-view=home] { background: var(--canvas); }
 .path-bar .breadcrumbs { flex: 1; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: thin; }
 .path-bar .breadcrumbs > * { flex: none; }
 .doc-actions { flex: none; white-space: nowrap; }
-.files-page > .search { margin: 12px 0 4px; width: 100%; max-width: 430px; font-size: 15px; }
 .file-row.folder { font-weight: 550; }
-.directory-list { padding-top: 4px; }
 .breadcrumbs { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 7px; font-size: 13px; min-width: 0; color: var(--muted); }
 .breadcrumbs a { overflow-wrap: anywhere; min-width: 0; }
 .breadcrumbs .sep { color: var(--muted); }
@@ -345,7 +377,6 @@ body[data-view=home] { background: var(--canvas); }
 .continue-reading .recent-link { border: 0; font-size: 14px; }
 .continue-reading .recent-link > * { display: inline; }
 .continue-reading .recent-link small { margin-left: 8px; }
-.file-row { font-size: 14px; padding: 7px 0; }
 .file-row:not(.folder) { color: var(--text); }
 .recovery { display: inline-block; margin: 0 12px; }
 #past-version { display: flex; align-items: center; gap: 10px; padding: 6px 12px; font-size: 12px; background: var(--accentbg); }
@@ -370,17 +401,16 @@ body[data-view=home] { background: var(--canvas); }
   .global-search { margin: 0 3px; }
   .global-search kbd, #version-short, .tool-link { display: none; }
   .mobile-tool { display: inline; }
-  #find, #history-filter, .files-toolbar input { font-size: 16px; }
+  #find, #history-filter, #directory-filter, .files-toolbar input { font-size: 16px; }
   #find { padding: 0 7px; }
   #find::placeholder { font-size: 13px; }
   .guide { padding: 0 14px 18px; }
   .guide-tabs { gap: 0; justify-content: space-between; }
-  .guide-tabs a { font-size: 14px; }
+  .guide-tabs :is(a,button) { font-size: 14px; }
   .subject-group h2 { margin-top: 17px; }
   .route-list { grid-template-columns: minmax(0,1fr); }
   .doc-actions { gap: 10px; font-size: 12px; }
   .reader-layout .path-bar { padding-inline: 10px; }
-  .files-page > .search { font-size: 16px; }
   #go-back, #go-up { font-size: 13px; }
   .global-search { max-width: none; }
 }
@@ -397,6 +427,6 @@ body[data-view=home] { background: var(--canvas); }
   .toolbar { gap: 0 3px; padding: 0 6px; }
   .toolbar button { padding: 0 3px; }
   .guide { padding-inline: 11px; }
-  .guide-tabs a { font-size: 13px; }
-  #go-up, #go-back, .toolbar button { font-size: 12px; }
+  .guide-tabs :is(a,button) { font-size: 13px; }
+  #go-up, #go-back, .toolbar > button { font-size: 12px; }
 }

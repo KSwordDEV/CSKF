@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createGuide, searchGuide, subjectRows, topicExamples, isPrivate, upRoute, fileDirectory, articleName, readingBody } from '../docs/guide.js';
+import { createGuide, searchGuide, subjectRows, topicExamples, isPrivate, upRoute, fileDirectory, directoryTarget, articleName, readingBody } from '../docs/guide.js';
 const g=createGuide({
   '知识库/网络流量/HTTP协议':[['01.md','HTTP 请求基础'],['02.md','HTTP 响应']],
   '知识库/网络流量/DNS解析':[['lookup.md','DNS 查询']],
@@ -23,6 +23,12 @@ assert.equal(topicExamples(g.folders.get('知识库/网络流量')),'HTTP 协议
 assert.equal(subjectRows(g).at(-1)[1][0].name,'未来分类');
 const dir='知识库/云与容器/Kubernetes安全工程',file=dir+'/教程.md';
 const category={view:'home',dir}, raw={view:'files',dir};
+const v='a'.repeat(40), old='b'.repeat(40);
+assert.deepEqual(directoryTarget({...raw,v},v),{page:null,folder:dir});
+assert.deepEqual(directoryTarget({view:'files',v},v),{page:null,folder:''});
+assert.deepEqual(directoryTarget({...raw,v},v,true),{page:{view:'home',v},folder:dir});
+assert.deepEqual(directoryTarget({...raw,v},old),{page:{view:'home',v},folder:dir});
+assert.deepEqual(directoryTarget(category,v),{page:category,folder:null});
 assert.deepEqual(upRoute({view:'read',file}),category);
 assert.deepEqual(upRoute(category),{view:'home',dir:'知识库/云与容器'});
 assert.deepEqual(upRoute(upRoute(category)),{view:'home'});
