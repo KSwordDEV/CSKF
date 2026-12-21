@@ -441,11 +441,7 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-REC-01 | DNS 与子域枚举 | `dig`/`nslookup`、区域传送检查、常见记录类型，输出样例与失败输出 | `信息收集/DNS与子域.md` | 候选 |
-| R-REC-05 | SMB 共享与版本 | `smbclient`、`netexec smb`、匿名/来宾/认证枚举，签名要求与版本线索 | `信息收集/SMB枚举.md` | 候选 |
-| R-REC-06 | LDAP 与目录查询 | `ldapsearch` 匿名/绑定、base/scope/filter 写法、分页与属性选择 | `信息收集/LDAP查询.md` | 候选 |
 | R-REC-07 | WinRM、WMI、RDP 可达性 | 5985/5986/135/3389 探测命令、返回差异、凭据需求 | `信息收集/远程管理端口.md` | 候选 |
-| R-REC-08 | SNMP 与 NTP 信息 | `snmpwalk` 常用 OID、NTP 查询与时间偏差检查 | `信息收集/SNMP与时间.md` | 候选 |
 | R-REC-09 | 邻接主机与网段推断 | 路由、ARP、邻接发现命令与适用权限，避免大范围扫描 | `信息收集/邻接主机.md` | 候选 |
 | R-REC-10 | Windows 主机基础信息 | 系统版本、补丁、账户、组、服务、共享、会话的本机查询命令 | `信息收集/Windows本机查询.md` | 候选 |
 | R-REC-11 | Linux 主机基础信息 | 系统、内核、账户、sudo 权限、服务、网络、挂载的本机查询命令 | `信息收集/Linux本机查询.md` | 候选 |
@@ -508,23 +504,14 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
 | R-SCN-01 | 扫描范围与授权边界 | 目标清单、时间窗、速率上限、禁止网段、结果保存模板 | `扫描/范围与授权.md` | 候选 |
-| R-SCN-02 | nmap 主机发现 | `-sn`、ARP/Ping/ICMP 方式、不同网络位置的结果差异 | `扫描/nmap主机发现.md` | 候选 |
-| R-SCN-05 | nmap NSE 脚本 | 分类选择、`--script-args`、safe/default/vuln 差别、脚本输出解读 | `扫描/nmap脚本.md` | 候选 |
-| R-SCN-06 | nmap 操作系统与路由 | `-O`、`--osscan-guess`、traceroute、TTL 推断与不确定项 | `扫描/nmap系统识别.md` | 候选 |
-| R-SCN-07 | nmap 性能与输出 | `-T` 模板、`--min-rate`/`--max-retries`、`-oX/-oN/-oG` 及转换 | `扫描/nmap性能与输出.md` | 候选 |
 | R-SCN-08 | masscan 快速端口 | 速率参数、网卡与路由、与 nmap 结果交叉验证 | `扫描/masscan.md` | 候选 |
 | R-SCN-09 | rustscan 与 naabu | 快速发现、管道调用 nmap、输出格式与速率控制 | `扫描/rustscan与naabu.md` | 候选 |
-| R-SCN-10 | dnsrecon 记录与区域传送 | 记录类型、`-t` 模式、区域传送失败输出与判断 | `扫描/dnsrecon.md` | 候选 |
-| R-SCN-11 | dnsenum 与 fierce | 字典枚举、子域暴力、MX/NS 收集与分辨率校验 | `扫描/dnsenum与fierce.md` | 候选 |
 | R-SCN-12 | subfinder 子域枚举 | 数据源、`-all`、`-silent`、去重与结果处理 | `扫描/subfinder.md` | 候选 |
 | R-SCN-13 | amass 子域枚举 | enum/passive/active、配置与超时、与其他工具输出的差异 | `扫描/amass.md` | 候选 |
 | R-SCN-14 | 资产发现辅助 | assetfinder、findomain、dnsx 的组合用法与 DNS 校验 | `扫描/资产发现组合.md` | 候选 |
 | R-SCN-15 | httpx 批量探测 | 状态码、标题、技术栈、TLS、`-mc`/`-fc`、并发与输出 | `扫描/httpx.md` | 候选 |
 | R-SCN-16 | theHarvester 信息收集 | 来源模块、域名/邮箱收集、结果可信度与限速 | `扫描/theHarvester.md` | 候选 |
 | R-SCN-17 | 公开资产数据查询 | Shodan/Censys 查询语法、CLI 用法、历史数据与时效标注 | `扫描/公开资产数据.md` | 候选 |
-| R-SCN-18 | SMB 共享批量枚举 | smbmap/enum4linux、匿名与认证、权限列表解读 | `扫描/SMB共享枚举.md` | 候选 |
-| R-SCN-19 | SNMP 批量枚举 | onesixtyone 社区名猜测、snmpwalk OID 定位与 MIB 缺失问题 | `扫描/SNMP枚举.md` | 候选 |
-| R-SCN-20 | NetBIOS 与 RPC 枚举 | nbtscan、rpcclient 命令、空会话与权限前提 | `扫描/NetBIOS与RPC.md` | 候选 |
 | R-SCN-21 | 漏洞检索与版本匹配 | searchsploit、公开公告查询、版本到 CVE 的核对与“未验证不称可利用” | `扫描/漏洞检索.md` | 候选 |
 | R-SCN-22 | 扫描结果合并与去重 | 端口/服务/主机表合并规则、时间戳、来源工具列 | `扫描/结果合并.md` | 候选 |
 | R-SCN-23 | 扫描结果误报判读 | 过滤/拦截返回码、CDN/负载均衡、蜜罐线索、二次确认方法 | `扫描/结果判读.md` | 候选 |
@@ -700,13 +687,10 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-IDN-01 | LDAP 目录查询 | `ldapsearch` 绑定方式、base/scope/filter、属性与分页、匿名与签名差异 | `身份命令卡/LDAP查询.md` | 候选 |
-| R-IDN-02 | 域控与 DNS 发现 | SRV 记录、`_ldap._tcp`、域控定位命令与失败输出 | `身份命令卡/域控发现.md` | 候选 |
 | R-IDN-03 | Kerberos 基础票据操作 | `kinit`/`klist`/`kdestroy`、ccache 位置、时钟偏差错误与排查 | `身份命令卡/Kerberos基础.md` | 候选 |
 | R-IDN-04 | 票据申请与转换 | `impacket-getTGT`/`getST`、kirbi 与 ccache 互转、`-dc-ip` 与 hash 参数 | `身份命令卡/票据申请与转换.md` | 候选 |
 | R-IDN-05 | Kerberoasting 与 AS-REP | 所需权限、输出格式、`hashcat -m 13100/18200` 对应与失败输出 | `身份命令卡/Kerberoast与ASREP.md` | 候选 |
 | R-IDN-06 | 委派配置查询 | 非约束/约束/基于资源的委派查询命令与属性字段 | `身份命令卡/委派查询.md` | 候选 |
-| R-IDN-07 | NTLM 中继条件检查 | 签名/EPA/协议可达性检查、responder 监听前提与日志 | `身份命令卡/NTLM中继条件.md` | 候选 |
 | R-IDN-08 | Responder 监听与输出 | 接口选择、分析模式、NTLMv2 输出格式与 hashcat 模式 | `身份命令卡/Responder.md` | 候选 |
 | R-IDN-09 | ntlmrelayx 用法 | 目标列表、SMB/LDAP/HTTP 中继、SOCKS 与 socks 模式、失败原因 | `身份命令卡/ntlmrelayx.md` | 候选 |
 | R-IDN-10 | ADCS 枚举与利用 | `certipy find`/`req`/`auth`、ESC 模板条件、证书转换与 LDAP Shell | `身份命令卡/certipy.md` | 候选 |
