@@ -304,6 +304,121 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 - **集群工作负载获得过大的云权限：** Pod身份、服务账户、云端角色、资源策略和数据面审计。
 - **修复已部署但旧行为仍存在：** 回移补丁、配置漂移、旧实例、路由、缓存、兼容分支及回归覆盖。
 
+## 前线红队研究方向（扩展）
+
+本节于 2026-12-21 补充，供前线红队、渗透测试与安全研究者批量选题、查找和收集资料，共 7 组、62 个细方向。各项初始状态均为“候选／待查重”，尚未逐项核对已有材料，不表示已认领、已收录或已验证；本次只补规划，不创建目录，未联网检索资料。与上节按架构和防守视角的扩展方向互补，本节按进攻链、操作面与实证方法选题；同一正文只保存一份，已有材料用相对链接引用。
+
+### Active Directory 与域内攻击面
+
+建议目录：`知识库/身份权限/凭据获取与身份攻击/ActiveDirectory攻击面/`。已有 D1、D4、D5、D6 专题保留，本组补域枚举、ACL、GPO、信任、终端管理与混合身份等未覆盖部分。
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| 域枚举与攻击路径 | 用户、组、计算机、信任、ACL、会话、共享与 SPN 分别从哪里枚举；BloodHound/SharpHound 采集哪些协议与权限，哪些数据靠 LDAP、SMB、WMI 或 NetSession 获得？ | `域枚举与攻击路径/` |
+| ACL 与权限继承 | ACE 类型、继承、对象类型、GenericAll/WriteDACL/WriteOwner/ForceChangePassword/AddMember 等如何组合成路径；审计与复核要哪些事件？ | `ACL与权限继承/` |
+| 组策略与 SYSVOL | GPO 链接、安全过滤、SYSVOL 脚本与文件、组策略首选项、本地管理员、登录脚本、计划任务如何读写；GPO 写入权限与复制关系？ | `组策略与SYSVOL/` |
+| 域信任与林间关系 | 单向/双向信任、SID 过滤、SID 历史、林信任、外部信任、选择性认证、信任密钥与跨域票据如何影响边界？ | `域信任与林间关系/` |
+| SCCM、MECM 与终端管理 | 站点服务器、管理点、分发点、PXE、网络访问账户、客户端策略、脚本与应用分发、凭据与日志在哪里？ | `SCCM与终端管理/` |
+| Exchange 与协作服务 | Exchange 角色、EWS/OWA、Autodiscover、代理地址、邮箱权限、委派、邮箱搜索、提权与持久化材料。 | `Exchange与协作服务/` |
+| ADFS、Entra Connect 与混合身份 | ADFS 签名/加密证书、令牌签名、DKM、同步账户、Seamless SSO、密码哈希同步、直通认证与连接器；混合身份的信任边界。 | `ADFS与混合身份/` |
+| DCSync、DCShadow 与目录复制 | Replicating Directory Changes 权限、DRSUAPI、DCShadow 注册与复制、目录复制日志、检测与误报。 | `DCSync与目录复制/` |
+| 机器账户、RBCD 与 Shadow Credentials | ms-DS-MachineAccountQuota、机器账户创建、RBCD 写入、msDS-KeyCredentialLink、证书映射与 Kerberos 交互。 | `机器账户与RBCD/` |
+| AD 审计与检测 | 4662、4624、4768、4769、5136、5137、5141、目录服务访问、复制监控、LDAP 查询、GPO 变更与 SYSVOL 监控。 | `AD审计与检测/` |
+
+### Windows 端点提权与对抗
+
+建议目录：`知识库/Windows/Windows端点攻防/`。与已完成的 AMSI、ETW、用户态钩子、直接系统调用、进程注入、睡眠混淆、PE 加载链、托管代码执行等专题互相链接，不重复其正文。
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| UAC 绕过与提权机制 | auto-elevating COM/EXE、fodhelper、computerdefaults、sdclt、silentcleanup、CMSTPLUA、ICMLuaUtil、UIAccess、完整性级别与白名单；失败条件与日志。 | `UAC绕过机制/` |
+| 令牌、特权与访问控制 | 令牌类型、完整性级别、SeDebugPrivilege/SeTakeOwnership/SeBackup/SeRestore/SeImpersonate/SeAssignPrimaryToken、ACL、继承与所有权。 | `令牌与特权/` |
+| COM、RPC 与 ALPC | COM 激活、AppID、DCOM 配置、RPC 接口、ALPC 端口、命名管道、身份验证、模拟与安全描述符。 | `COM_RPC与ALPC/` |
+| AppLocker、WDAC 与代码完整性 | AppLocker 规则、WDAC 策略、CI 策略、Smart App Control、CIG、签名、白名单绕过与版本差异。 | `AppLocker与WDAC/` |
+| Windows Defender 与安全中心 | 实时保护、排除项、篡改保护、受控文件夹访问、ASR、云保护、扫描接口、更新机制、配置与日志。 | `Defender与安全中心/` |
+| Credential Guard、VBS、HVCI 与 TPM | 虚拟化安全、HVCI、Credential Guard、VBS、TPM、BitLocker、Secure Boot 的启用条件、影响与已知绕过/配置差异。 | `CredentialGuard与VBS/` |
+| Windows Hello、FIDO2 与 passkeys | 生物识别、TPM 绑定、PIN、WebAuthn、凭据提供程序、密钥存储、设备注册与企业策略。 | `WindowsHello与FIDO/` |
+| 事件日志与注册表取证 | EVTX、Security/System/Application、Windows 事件转发、注册表 hive、事务日志、LastWriteTime、AmCache、Prefetch、ShimCache、USN。 | `事件日志与注册表取证/` |
+| DLL 搜索顺序与侧加载 | DLL search order、KnownDLLs、App Paths、PATH、manifest、签名、安装目录权限、搜索路径劫持与版本差异。 | `DLL搜索顺序与侧加载/` |
+| Windows 更新、MSI 与安装器 | MSI、MSP、Windows Update、WSUS、Intune、软件分发、更新器、服务账户、临时目录、回滚与权限。 | `更新与安装器攻击面/` |
+
+### macOS 攻击面
+
+建议目录：`知识库/移动安全/macOS攻击面/` 或 `知识库/Windows/macOS攻击面/` 视既有学科归属选择；先查现有目录再归位。
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| TCC 与隐私权限 | TCC 数据库、服务、应用授权、用户同意、Full Disk Access、屏幕录制、辅助功能、TCC.db 保护、TCC 绕过与版本差异。 | `TCC与隐私权限/` |
+| Entitlements、沙箱与签名 | entitlements、hardened runtime、notarization、Gatekeeper、quarantine、代码签名、Team ID、公证、沙箱容器、临时例外。 | `Entitlements与沙箱/` |
+| SIP、SSV 与系统卷 | SIP、Signed System Volume、受保护路径、快照、恢复模式、配置变更与失败条件。 | `SIP与系统卷/` |
+| XPC、Mach 端口与进程间通信 | XPC 服务、Mach 端口、audit token、代码签名校验、进程权限、launchd 服务、授权。 | `XPC与Mach端口/` |
+| Keychain 与本地凭据 | Keychain、iCloud Keychain、访问控制、ACL、钥匙串项、应用沙箱、导出、密码与令牌存储。 | `Keychain与本地凭据/` |
+| Endpoint Security 与系统扩展 | ES framework、endpoint security 客户端、系统扩展、kext、DriverKit、授权、防护与日志。 | `EndpointSecurity与扩展/` |
+| Apple Silicon 与 Rosetta | ARM64e、PAC、指针认证、Rosetta 2、通用二进制、安全启动、Local Policy、恢复模式、启动链。 | `AppleSilicon与启动链/` |
+| MDM、配置描述文件与设备管理 | MDM 注册、配置描述文件、PPPC、隐私偏好、软件更新、远程锁定、丢失模式、企业应用与证书。 | `MDM与设备管理/` |
+
+### Linux 主机与内核攻击面
+
+建议目录：`知识库/Linux/Linux攻击面/`。与 G1 提权、G2 eBPF、G3 LKM rootkit、B2 Linux 进程注入互相链接，不重复其机制正文。
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| 内核利用与缓解 | SMEP/SMAP、KASLR、KPTI、CFI、stack protector、slab 随机化、ret2dir、modprobe_path、userfaultfd、io_uring、nftables、netfilter 与内核漏洞。 | `内核利用与缓解/` |
+| 命名空间、cgroup 与隔离 | user/mount/pid/network 命名空间、cgroup v1/v2、rootless、seccomp、LSM、capability、设备节点、proc/sysfs 暴露面。 | `命名空间与cgroup隔离/` |
+| systemd、服务与定时任务 | unit 文件、drop-in、timer、socket activation、generator、tmpfiles、sysusers、path、service 类型、环境变量与日志。 | `systemd与服务/` |
+| PAM、认证与授权 | PAM 配置、模块、su/sudo、polkit、D-Bus 服务、SSH 认证、authorized_keys、SSH 代理、证书、Kerberos、LDAP/SSSD。 | `PAM与认证授权/` |
+| 包管理与软件安装 | apt/dpkg、rpm/dnf、pacman、snap/flatpak、AppImage、仓库签名、安装后脚本、供应商仓库、自动更新、包缓存与日志。 | `包管理与供应链/` |
+| Linux 网络与防火墙 | netfilter/nftables、iptables、eBPF/XDP、tc、网络命名空间、veth、桥接、路由、DNS、DHCP、容器网络与日志。 | `Linux网络与防火墙/` |
+| 引导、固件与 initramfs | GRUB、systemd-boot、Secure Boot、initramfs、内核命令行、模块加载、TPM、测量启动、恢复与救援。 | `引导与initramfs/` |
+| 桌面与显示服务 | X11、Wayland、Xauthority、D-Bus session、剪贴板、输入法、桌面环境、自动启动、屏幕锁定与本地 IPC。 | `桌面与显示服务/` |
+| 容器运行时与内核接口 | runc、containerd、CRI-O、Podman、namespace、cgroup、seccomp、AppArmor/SELinux、挂载、设备、/proc 与 /sys。 | `容器运行时与内核接口/` |
+
+### 云与 SaaS 红队
+
+建议目录：`知识库/云与容器/云SaaS红队/`。与现有 AWS/Azure/GCP 目录、D7 云身份与 OAuth 滥用、C4 云持久化互相链接。
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| 云资产枚举与元数据 | 账号/租户/订阅/项目、公网 IP、DNS、证书、存储桶、函数、队列、托管身份、元数据服务、区域与版本。 | `云资产枚举与元数据/` |
+| IAM 权限提升路径 | AWS IAM 策略求值、角色链、PassRole、STS、跨账号；Azure RBAC/Entra 角色、托管身份；GCP IAM 继承、服务账号、Workload Identity 与提权路径。 | `IAM权限提升路径/` |
+| 云凭据与令牌窃取 | 实例元数据 IMDS、容器凭据、CI/CD 环境变量、配置文件、CLI 凭证、服务账号密钥、OAuth 令牌、SSO 会话、日志与缓存。 | `云凭据与令牌窃取/` |
+| 云持久化 | IAM 用户/密钥、角色信任、Lambda/函数、EventBridge/定时任务、虚拟机启动脚本、容器镜像、OAuth 应用、服务主体、托管身份与日志隐藏。 | `云持久化/` |
+| 云日志与审计对抗 | CloudTrail/GuardDuty/Security Hub、Azure Monitor/Defender、GCP Audit Logs、日志转发、S3 日志桶、删除/停止日志、跨区域与保留策略。 | `云日志与审计对抗/` |
+| Serverless 与托管服务 | Lambda/Function/Cloud Functions、API Gateway、事件源、执行角色、环境变量、层、临时存储、冷启动、日志与回滚。 | `Serverless与托管服务/` |
+| SaaS 与企业云 | Microsoft 365/Exchange Online/SharePoint/Teams、Google Workspace、Okta/Entra ID、Salesforce、Slack、GitHub/GitLab 的集成与 OAuth 应用。 | `SaaS与企业云/` |
+| 云原生 C2 与隐蔽通道 | 云存储、消息队列、DNS、Lambda、API 网关、GitHub、SaaS API 作为 C2；限制、日志与检测。 | `云原生C2与隐蔽通道/` |
+| 多云与混合身份 | 跨云信任、Entra Connect、ADFS、工作负载身份、联邦、OIDC、SAML、跨账号角色链与混合边界。 | `多云与混合身份/` |
+
+### 容器与 Kubernetes 攻防深化
+
+建议目录：`知识库/云与容器/容器与云原生/Kubernetes攻击面/` 与 `容器逃逸/` 已有 G4、G5 规划；本组补镜像、运行时、K8s 提权/持久化与节点侧材料，避免重复 G4、G5 的整体机制文章。
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| 镜像与仓库 | Dockerfile/构建层、基础镜像、镜像仓库认证、标签/摘要、签名、拉取策略、恶意镜像、镜像扫描与供应链。 | `镜像与仓库/` |
+| 运行时与 shim | runc/crun、containerd、CRI-O、shim、容器进程、namespace、cgroup、seccomp、AppArmor/SELinux、特权与 capability。 | `运行时与shim/` |
+| Kubernetes 权限提升 | RBAC、RoleBinding、ClusterRole、聚合角色、ServiceAccount、TokenRequest、Projected Token、impersonate、escalate、bind、create pods/exec。 | `Kubernetes权限提升/` |
+| Kubernetes 持久化 | DaemonSet、CronJob、Deployment、Admission Webhook、MutatingWebhook、ServiceAccount、Secret、ConfigMap、etcd、kubelet 与 static pod。 | `Kubernetes持久化/` |
+| 节点与 kubelet | kubelet API、10250/10255、证书、节点权限、static pods、容器运行时 socket、主机挂载与节点逃逸。 | `节点与kubelet/` |
+| etcd、控制面与网络 | etcd 备份/证书、API server、aggregator、CNI、NetworkPolicy、Ingress、Service Mesh、DNS 与 eBPF。 | `etcd与控制面/` |
+| 容器逃逸与宿主访问 | 特权容器、挂载 docker.sock/containerd.sock、hostPath、hostPID/hostNetwork、CAP_SYS_ADMIN、cgroup release_agent、/proc/sysrq 与设备。 | `容器逃逸与宿主访问/` |
+| Serverless 容器与沙箱 | Kata Containers、gVisor、Firecracker、MicroVM、函数计算、容器实例、隔离边界与逃逸面。 | `Serverless容器与沙箱/` |
+
+### 网络基础设施与路由协议
+
+建议目录：`知识库/网络流量/网络基础设施攻击面/` 或 `知识库/网络流量/网络与内网移动/` 下新建；按协议与设备分层。
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| 二层攻击 | ARP、VLAN、STP、MAC 泛洪、DHCP、Rogue DHCP、802.1X、LLDP、CDP、端口安全与交换机配置。 | `二层攻击/` |
+| 路由协议 | BGP、OSPF、IS-IS、RIP、EIGRP、路由注入、认证、前缀劫持、路由泄露、流量工程与控制面安全。 | `路由协议/` |
+| 隧道与 VPN | IPsec、WireGuard、OpenVPN、SSL VPN、GRE、VXLAN、隧道协议、证书与认证、配置错误与客户端。 | `隧道与VPN/` |
+| 网络设备与管理面 | Cisco/Juniper/Fortinet/Palo Alto 等设备 Web/SSH/SNMP、默认凭据、固件、管理接口、AAA 与日志。 | `网络设备与管理面/` |
+| 代理、NAT 与负载均衡 | HTTP 代理、SOCKS、反向代理、NAT、负载均衡、X-Forwarded-For、健康检查、粘性会话与缓存。 | `代理与负载均衡/` |
+| IPv6 与 DNS | IPv6 邻居发现、RA、DHCPv6、IPv6 隧道、双栈、DNS 解析、DNSSEC、DoH/DoT、DNS 缓存与投毒。 | `IPv6与DNS/` |
+| BGP、流量劫持与中间人 | 前缀劫持、流量重定向、TLS 拦截、证书透明、RPKI、路由监听与 ISP 内部路径。 | `BGP与流量劫持/` |
+| 网络设备漏洞与固件 | 路由器、防火墙、负载均衡、IDS 的公开漏洞、固件提取、更新机制与默认配置。 | `网络设备漏洞与固件/` |
+
 ## 社区提案格式
 
 提案用 Markdown 说明以下内容，相关资料用相对链接关联：
