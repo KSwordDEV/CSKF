@@ -3,8 +3,37 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from build_pages import build, changed, git, history, tree
+from build_pages import SPONSOR_LIMIT, SPONSOR_URL, build, changed, copy_sponsor, git, history, tree
+
+
+class SponsorTest(unittest.TestCase):
+    @patch("build_pages.urlopen")
+    def test_download_and_fallback(self, urlopen):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            index = output / "index.html"
+            original = '<a href="https://github.com/KSwordDEV/KSword#-sponsor" data-sponsor="">捐助</a>'
+            index.write_text(original, encoding="utf-8")
+            response = urlopen.return_value.__enter__.return_value
+            for invalid in (b"<html>not found", b"\xff\xd8\xff" + bytes(SPONSOR_LIMIT)):
+                response.read.return_value = invalid
+                copy_sponsor(output)
+                self.assertEqual(index.read_text(encoding="utf-8"), original)
+            urlopen.side_effect = TimeoutError()
+            copy_sponsor(output)
+            self.assertEqual(index.read_text(encoding="utf-8"), original)
+            self.assertEqual(list(output.iterdir()), [index])
+            urlopen.side_effect = None
+            image = b"\x89PNG\r\n\x1a\n" + bytes(80)
+            response.read.return_value = image
+            copy_sponsor(output)
+            response.read.assert_called_with(SPONSOR_LIMIT + 1)
+            self.assertEqual(urlopen.call_args.args[0].full_url, SPONSOR_URL)
+            saved, = output.glob("ksword-sponsor-*.png")
+            self.assertEqual(saved.read_bytes(), image)
+            self.assertIn(f'data-sponsor="./{saved.name}"', index.read_text(encoding="utf-8"))
 
 
 class PagesHistoryTest(unittest.TestCase):
