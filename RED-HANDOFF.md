@@ -44,7 +44,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | 编号 | 专题 | 交付重点 | 目标目录 | 状态 |
 | --- | --- | --- | --- | --- |
 | F2 | 开源 C2 框架架构对照 | Mythic、Havoc、Empire 等的任务模型、payload 生成、profile 与模块机制对照 | 知识库/红队与对抗/控制通道与远程任务/开源C2框架架构 | WangWei_CM认领 |
-| G2 | eBPF 监控与内核可见性 | eBPF 程序类型与 hook 点、以防守侧运行时监控为主，兼析 rootkit 对抗机理 | 知识库/红队与对抗/Linux与内核攻防/eBPF监控与内核可见性 | WangWei_CM认领 |
 | G4 | 容器逃逸机制 | 特权容器、挂载与 cgroup、CAP_SYS_ADMIN、namespace、runc 等运行时漏洞与加固 | 知识库/红队与对抗/容器与云原生/容器逃逸 | 待认领 |
 | G5 | Kubernetes 攻击面 | RBAC、ServiceAccount Token、etcd、kubelet、Admission Controller、NetworkPolicy 与审计 | 知识库/红队与对抗/容器与云原生/Kubernetes攻击面 | 待认领 |
 | H1 | Windows 审计与 Sysmon 事件拆解 | 关键事件 ID 与字段、配置基线、采集链与日志缺失场景 | 知识库/红队与对抗/检测工程与证据/Windows审计与Sysmon | 待认领 |
