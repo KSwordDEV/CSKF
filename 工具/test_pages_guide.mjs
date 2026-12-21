@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createGuide, searchGuide, subjectRows, quickLinks, isPrivate } from '../docs/guide.js';
+import { createGuide, searchGuide, subjectRows, topicExamples, isPrivate, upRoute, fileDirectory, articleName, readingBody } from '../docs/guide.js';
 const g=createGuide({
   '知识库/网络流量/HTTP协议':[['01.md','HTTP 请求基础'],['02.md','HTTP 响应']],
   '知识库/网络流量/DNS解析':[['lookup.md','DNS 查询']],
@@ -19,6 +19,26 @@ assert.ok(isPrivate('知识库/..'));
 assert.equal(g.tasks.length,1);
 assert.equal(g.routes[0].name,'安全学习路线.md');
 assert.equal(g.folders.get('知识库/网络流量').count,3);
-assert.equal(quickLinks(g.folders.get('知识库/网络流量'))[0].name,'HTTP协议');
+assert.equal(topicExamples(g.folders.get('知识库/网络流量')),'HTTP 协议、DNS 解析');
 assert.equal(subjectRows(g).at(-1)[1][0].name,'未来分类');
+const dir='知识库/云与容器/Kubernetes安全工程',file=dir+'/教程.md';
+const category={view:'home',dir}, raw={view:'files',dir};
+assert.deepEqual(upRoute({view:'read',file}),category);
+assert.deepEqual(upRoute(category),{view:'home',dir:'知识库/云与容器'});
+assert.deepEqual(upRoute(upRoute(category)),{view:'home'});
+assert.deepEqual(upRoute({view:'read',from:'files',file}),raw);
+assert.deepEqual(upRoute(raw),{view:'files',dir:'知识库/云与容器'});
+assert.deepEqual(upRoute({view:'read',file:'学习任务/学习路线/起步.md'}),{view:'routes'});
+assert.deepEqual(upRoute({view:'read',file:'学习任务/练习.md'}),{view:'tasks'});
+assert.deepEqual(upRoute({view:'search',dir:'知识库/云与容器'}),{view:'home'});
+assert.equal(fileDirectory(category),dir);
+assert.equal(fileDirectory({view:'read',file}),dir);
+assert.equal(fileDirectory({view:'routes'}),'学习任务/学习路线');
+assert.equal(fileDirectory({view:'tasks'}),'学习任务');
+assert.equal(articleName('10-HTTP请求方法.md'),'HTTP 请求方法');
+const metadata='---\ntitle: HTTP request methods\nslug: Web/HTTP\n---\n';
+assert.equal(readingBody(metadata+'## Methods'),'## Methods');
+assert.equal(readingBody(metadata.replaceAll('\n','\r\n')+'## Methods'),'## Methods');
+assert.equal(readingBody('示例\n'+metadata),'示例\n'+metadata);
+assert.equal(readingBody('---\n正文\n---\n'),'---\n正文\n---\n');
 console.log('Guide navigation & search passed');

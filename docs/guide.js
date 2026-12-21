@@ -34,8 +34,36 @@ export const routeName = name => ({
 })[name] || name;
 export const basename = path => path.split('/').pop();
 export const parentOf = path => path.split('/').slice(0,-1).join('/');
+export function folderRoute(dir){
+  if(!dir||dir==='知识库')return {view:'home'};
+  if(dir==='学习任务/学习路线')return {view:'routes'};
+  if(dir==='学习任务')return {view:'tasks'};
+  if(/^(知识库|学习任务|项目文档)(\/|$)/.test(dir))return {view:'home',dir};
+  return {view:'files',dir};
+}
+export function upRoute(route){
+  if(route.view==='read'){
+    const dir=parentOf(route.file||'README.md');
+    return route.from==='files'?{view:'files',dir}:folderRoute(dir);
+  }
+  if(!route.dir||!['files','home'].includes(route.view))return {view:'home'};
+  const dir=parentOf(route.dir);
+  return route.view==='files'?{view:'files',dir}:folderRoute(dir);
+}
+export function fileDirectory(route){
+  if(route.view==='read')return parentOf(route.file||'README.md');
+  if(route.view==='routes')return '学习任务/学习路线';
+  if(route.view==='tasks')return '学习任务';
+  if(route.view==='home'||route.view==='files')return route.dir||'';
+  return '';
+}
 export const stem = path => basename(path).replace(/\.(md|markdown)$/i,'');
 export const pretty = name => name.replace(/([a-zA-Z0-9])([\u3400-\u9fff])/g,'$1 $2').replace(/([\u3400-\u9fff])([a-zA-Z0-9])/g,'$1 $2');
+export const articleName = path => pretty(stem(path).replace(/^\d{2}[-_](?=[\p{L}])/u,''));
+// Only the reading view skips the opening metadata. Keep the original for comparisons.
+export function readingBody(source){
+  return source.replace(/^\uFEFF?---[ \t]*\r?\ntitle:[ \t][\s\S]*?\n---[ \t]*(?:\r?\n|$)/,'');
+}
 export const collate = new Intl.Collator('zh-CN',{numeric:true,sensitivity:'base'}).compare;
 export const isPrivate = path => path.split('/').some(s=>['本地阅读','本地缓存','work','inbox','.git','indexes','.','..'].includes(s));
 const normalize = s => s.normalize('NFKC').toLowerCase().replace(/\s/g,'');
@@ -49,7 +77,7 @@ export function createGuide(data) {
     for(const [name,heading] of items){
       if(name.includes('/')||isPrivate(name))continue;
       const path=dir+'/'+name, index=readme(name);
-      const label=heading || (index?basename(dir):stem(name));
+      const label=heading || (index?pretty(basename(dir)):articleName(name));
       const doc={path,dir,name,label,index,term:normalize(label),terms:normalize(path+' '+label)};
       paths.set(path,doc);
       docs.push(doc);
@@ -118,9 +146,17 @@ export function subjectRows(guide){
   return groups;
 }
 
-export function quickLinks(folder){
+export function topicExamples(folder){
   const desired=shortcuts[folder.name]||[];
   const picked=desired.map(s=>folder.children.find(f=>f.name===s)).filter(Boolean);
   const rest=folder.children.filter(f=>!picked.includes(f)&&!['基础与实践','学习参考','上游原文','原始资料'].includes(f.name));
-  return [...picked,...rest,...folder.children.filter(f=>!picked.includes(f)&&!rest.includes(f))].slice(0,3);
+  const names=[];
+  for(const child of [...picked,...rest]){
+    const label=pretty(child.name);
+    // Keep the examples on a single short line without cutting a word in half.
+    if([...names,label].join('、').replace(/[^\x00-\x7f]/g,'xx').length>19)continue;
+    names.push(label);
+    if(names.length===2)break;
+  }
+  return names.join('、');
 }
