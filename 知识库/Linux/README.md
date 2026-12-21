@@ -10,6 +10,7 @@
 - [学习参考/](学习参考/README.md)
 - [安全基线/](安全基线/README.md)
 - [审计日志/](审计日志/README.md)
+- [操作命令卡/](操作命令卡/README.md)
 - [文件权限/](文件权限/README.md)
 - [权限边界/](权限边界/README.md)
 - [资源与cgroup/](资源与cgroup/README.md)

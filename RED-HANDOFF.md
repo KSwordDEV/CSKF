@@ -919,28 +919,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-POST-27 | 后渗透报告 | 时间线、操作清单、证据文件、可信度、未复现项与来源标注模板 | `后渗透命令卡/后渗透报告.md` | 候选 |
 | R-POST-28 | 与检测联动 | 每步操作对应的事件 ID、字段、规则方向与 BLUE 检测验证条目 | `后渗透命令卡/检测联动.md` | 候选 |
 
-### 二十五、命令卡：Linux 主机诊断与运维
-
-建议目录：`知识库/Linux/操作命令卡/`，机制正文链接 `知识库/Linux/` 下已有权限、日志、内核与进程能力专题。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-LDIAG-01 | strace 跟踪 | `-p`、`-f`、`-e trace=`、`-o`、`-s`、`-tt` 的完整命令与输出判读 | `Linux命令卡/strace.md` | 候选 |
-| R-LDIAG-02 | ltrace 与动态库调用 | `ltrace -p`、`-e`、`ldd`、`LD_DEBUG` 的用法与限制 | `Linux命令卡/ltrace与动态库.md` | 候选 |
-| R-LDIAG-03 | 打开文件与端口对应 | `lsof -i`、`lsof -p`、`fuser`、`ss -tulpn` 与进程归属排查 | `Linux命令卡/lsof与端口.md` | 候选 |
-| R-LDIAG-04 | 进程与资源查看 | `ps -ef`、`pstree -p`、`top -H`、`/proc/<pid>/*` 文件读取与解释 | `Linux命令卡/进程与资源.md` | 候选 |
-| R-LDIAG-05 | systemd 服务诊断 | `systemctl status`、`journalctl -u`、`systemd-analyze`、unit 文件位置与覆盖配置 | `Linux命令卡/systemd诊断.md` | 候选 |
-| R-LDIAG-06 | 日志与内核消息 | `journalctl --since`、`dmesg -T`、`/var/log/*` 轮转与 rsyslog 过滤 | `Linux命令卡/日志与内核消息.md` | 候选 |
-| R-LDIAG-07 | auditd 规则与查询 | `auditctl -w`、`ausearch -k`、`aureport` 的完整命令与字段解读 | `Linux命令卡/auditd.md` | 候选 |
-| R-LDIAG-08 | 定时任务与计时器 | `crontab -l`、`/etc/cron.*`、`systemctl list-timers`、`atq` 与触发检查 | `Linux命令卡/定时任务.md` | 候选 |
-| R-LDIAG-09 | 文本与 JSON 流水线 | `grep`/`awk`/`sed`/`sort`/`uniq`/`cut`/`jq` 的常用组合与日志统计 | `Linux命令卡/文本与JSON流水线.md` | 候选 |
-| R-LDIAG-10 | 磁盘、挂载与文件系统 | `df -h`、`du`、`findmnt`、`lsblk`、`mount`、只读挂载与 inode 排查 | `Linux命令卡/磁盘与挂载.md` | 候选 |
-| R-LDIAG-11 | 账户、权限与 ACL | `getent passwd`、`getfacl`/`setfacl`、`getcap`/`setcap`、`id`、`umask` 与 sudoers 语法检查 | `Linux命令卡/账户与ACL.md` | 候选 |
-| R-LDIAG-12 | 内核参数与 sysfs | `sysctl -a`、`/proc/sys/*`、`/sys` 相关项查询与持久化位置 | `Linux命令卡/内核参数.md` | 候选 |
-| R-LDIAG-13 | 性能与动态跟踪 | `perf top`、`bpftrace` 单行脚本、`pidstat`、`iostat` 的用途与权限要求 | `Linux命令卡/性能跟踪.md` | 候选 |
-| R-LDIAG-14 | 命名空间与容器进程 | `nsenter`、`lsns`、`unshare`、`ctr`/`crictl` 与宿主机进程对照 | `Linux命令卡/命名空间与容器.md` | 候选 |
-| R-LDIAG-15 | 软件包与文件完整性 | `rpm -V`、`dpkg -V`、`debsums` 与包管理器日志的完整性检查 | `Linux命令卡/包与文件校验.md` | 候选 |
-
 ### 二十六、命令卡：云 IaC、权限审计与提权工具
 
 建议目录：`知识库/云与容器/云SaaS红队/命令卡/` 与 `知识库/云与容器/容器与云原生/命令卡/`，与 `R-CLD-01..04`、`R-LNX-03` 互相链接。
