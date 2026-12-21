@@ -24,6 +24,38 @@ const markdownRe = /\.(md|markdown)$/i;
 const textRe = /(?:\.(?:md|markdown|txt|csv|tsv|json|jsonl|yaml|yml|toml|ini|cfg|conf|xml|html?|css|js|mjs|ts|tsx|jsx|py|rb|go|rs|c|cc|cpp|h|hpp|java|cs|sh|bash|ps1|bat|cmd|sql|log|rst|tex|lua|pl|php|vue|yara|yar|rules|zeek|rego|tf|dockerfile|svg)|(?:^|\/)(?:README|LICENSE|Makefile|Dockerfile|SHA256SUMS|\.gitignore|\.gitattributes))$/i;
 const excluded = p => p.split('/').some(x => ['本地阅读','本地缓存','work','inbox','.git','indexes'].includes(x));
 const state = { commits: [], map: new Map(), static: false, page: 1, more: true, filter: '', current: null, mode: 'read', file: 'README.md', directory: '', changes: null, changeFile: null, changeFilter: '', changeStatus: '', category: '', onlyChanges: true, serial: 0, viewSerial: 0, historyCap: 60 };
+const historyWide = matchMedia('(min-width: 1200px)');
+const filesWide = matchMedia('(min-width: 800px)');
+const navigation = { history:historyWide.matches, files:filesWide.matches };
+function syncNavigation(){
+  document.body.dataset.historyOpen=String(navigation.history);
+  document.body.dataset.filesOpen=String(navigation.files);
+  document.body.dataset.overlay=String((navigation.history&&!historyWide.matches)||(navigation.files&&!filesWide.matches));
+  $('history-toggle').setAttribute('aria-expanded',String(navigation.history));
+  $('files-toggle').setAttribute('aria-expanded',String(navigation.files));
+  $('files-toggle').textContent=state.mode==='read'?'目录':'文件';
+}
+function setNavigation(which,open){
+  navigation[which]=open;
+  if(open){
+    if(which==='history'&&!filesWide.matches)navigation.files=false;
+    if(which==='files'&&!historyWide.matches)navigation.history=false;
+  }
+  syncNavigation();
+}
+function closeOverlays(){
+  if(!historyWide.matches)navigation.history=false;
+  if(!filesWide.matches)navigation.files=false;
+  syncNavigation();
+}
+$('history-toggle').onclick=()=>setNavigation('history',!navigation.history);
+$('files-toggle').onclick=()=>setNavigation('files',!navigation.files);
+$('nav-backdrop').onclick=closeOverlays;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOverlays();});
+historyWide.addEventListener('change',e=>setNavigation('history',e.matches));
+filesWide.addEventListener('change',e=>setNavigation('files',e.matches));
+syncNavigation();
+
 const requests = new Map();
 async function json(url) {
   if (requests.has(url)) return requests.get(url);
@@ -48,11 +80,11 @@ async function readHistory() {
 function renderHistory() {
   const q = state.filter.toLowerCase().trim();
   const items = state.commits.filter(c => [c.sha,c.message,c.author].join(' ').toLowerCase().includes(q));
-  $('history-count').textContent = state.static || !state.more ? state.commits.length + ' 次' : state.commits.length + '+ 次';
+  $('history-count').textContent = state.static || !state.more ? state.commits.length + ' 次提交' : state.commits.length + '+ 次提交';
   const list = $('history');
   list.replaceChildren();
   for (const c of items.slice(0,state.historyCap)) {
-    const b = button('', 'commit'+(state.current?.sha===c.sha?' active':''), () => selectCommit(c.sha));
+    const b = button('', 'commit'+(state.current?.sha===c.sha?' active':''), () => { if(!historyWide.matches)setNavigation('history',false);selectCommit(c.sha); });
     b.setAttribute('aria-current',state.current?.sha===c.sha?'true':'false');
     const line = el('div','date'); line.append(el('code','',short(c.sha)),el('span','',date(c.date)),el('span','',c.author));
     b.append(el('strong','',c.message.split('\n')[0]),line); list.append(b);
@@ -60,7 +92,8 @@ function renderHistory() {
   if (!items.length) list.append(el('p','muted','没有匹配的已加载提交'));
   $('more-history').classList.toggle('hidden', items.length<=state.historyCap && (state.static||!state.more));
   $('more-history').textContent = items.length>state.historyCap?'显示更多提交':'继续读取历史';
-  $('history-note').textContent = state.static ? '包含 main 可达的提交' : '在线模式 · 搜索范围为已加载历史';
+  $('history-note').classList.toggle('hidden',state.static);
+  $('history-note').textContent = state.static ? '' : '搜索范围：已加载提交';
 }
 async function getCommit(sha) {
   if (state.map.has(sha)) return state.map.get(sha);
@@ -91,7 +124,7 @@ async function selectCommit(sha,{mode=state.mode,file='README.md',change=null}={
     $('latest').classList.toggle('hidden',c.sha!==state.latestSha);renderHistory();renderTabs();updateHash();await renderWorkspace();
   } catch(e){if(serial===state.serial)showError($('workspace'),e,()=>selectCommit(sha,{mode,file,change}));}
 }
-function renderTabs(){ $('read-tab').setAttribute('aria-selected',String(state.mode==='read'));$('changes-tab').setAttribute('aria-selected',String(state.mode==='changes')); }
+function renderTabs(){ $('read-tab').setAttribute('aria-pressed',String(state.mode==='read'));$('changes-tab').setAttribute('aria-pressed',String(state.mode==='changes'));syncNavigation(); }
 function switchMode(mode){if(!state.current)return;state.mode=mode;renderTabs();updateHash();renderWorkspace();}
 async function renderWorkspace(){
   const serial=++state.viewSerial, parent=$('workspace');showLoading(parent);
@@ -119,7 +152,8 @@ function pathButtons(folder, action){
   return n;
 }
 async function renderReader(parent,serial){
-  const commit=state.current,layout=el('div','reader-layout'),treePanel=el('section','panel'),docPanel=el('section','panel');
+  const commit=state.current,layout=el('div','reader-layout'),treePanel=el('section','panel file-navigator'),docPanel=el('section','panel');
+  treePanel.id='file-navigator';treePanel.setAttribute('aria-label','文件目录');
   const header=el('div','panel-head');header.append(el('h2','','文件目录'));const treeBody=el('div','tree-list');treePanel.append(header,treeBody);
   layout.append(treePanel,docPanel);parent.replaceChildren(layout);
   let treeSerial=0,docSerial=0;
@@ -131,7 +165,7 @@ async function renderReader(parent,serial){
       if(!entries.length)treeBody.append(el('p','muted','此目录无可浏览文件'));
       for(const entry of entries){
         const p=(folder?folder+'/':'')+entry.name;
-        const b=button('','tree-item'+(p===state.file?' active':''),()=>entry.type==='tree'?showDir(p):open(p));
+        const b=button('','tree-item'+(p===state.file?' active':''),()=>{if(entry.type==='tree')showDir(p);else{if(!filesWide.matches)setNavigation('files',false);open(p);}});
         b.append(el('span','tree-icon',entry.type==='tree'?'▰':'▤'),el('span','',entry.name));treeBody.append(b);
       }
     }catch(e){if(serial===state.viewSerial&&local===treeSerial)showError(treeBody,e,()=>showDir(folder));}
@@ -147,7 +181,7 @@ async function renderReader(parent,serial){
       const entry=entries.find(e=>e.name===title(path));
       if(entry?.type==='tree'){const nested=await dirEntries(commit,path);if(nested.some(e=>e.name==='README.md'&&e.type==='blob'))return open(path+'/README.md',anchor);showDir(path);if(serial===state.viewSerial&&local===docSerial)docPanel.replaceChildren(el('div','empty','已打开目录，请选择文件。'));return;}
       if(!entry||entry.type!=='blob')throw new Error('此文件在该版本不存在');
-      const docHeader=el('div','doc-header');docHeader.append(el('span','',path),link('GitHub 原文件 ↗',gitUrl(commit.sha,path)));
+      const docHeader=el('div','doc-header');docHeader.append(el('span','',path),link('原文件 ↗',gitUrl(commit.sha,path)));
       const article=el('article','article');
       if(imageRe.test(path)){const img=el('img');img.src=rawUrl(commit.sha,path);img.alt=title(path);article.append(img);}
       else if (textRe.test(path)){
@@ -243,32 +277,39 @@ async function renderChanges(parent,serial){
   const note=el('div','compare-note','对比基准：'+short(parentSha)+' → '+short(commit.sha)+(commit.parents.length>1?' · 合并提交相对第一父提交':'')+' · '+files.length.toLocaleString()+' 个变更文件'+(data.partial?'（在线 API 达到 3,000 文件上限，结果可能不完整）':''));
   if(parentSha)note.append(document.createTextNode(' · '),link('父提交 ↗',GH+'/commit/'+parentSha));
   const metrics=el('div','metrics');
-  for(const [key,label,cls] of [['A','新增','add'],['M','修改','mod'],['D','删除','del'],['R','移动 / 重命名','rename']]){
-    const card=button('','metric '+cls,()=>{state.changeStatus=state.changeStatus===key?'':key;renderFiles();});card.append(el('span','',label),el('strong','',counts[key].toLocaleString()));metrics.append(card);
+  for(const [key,label,cls] of [['A','新增','add'],['M','修改','mod'],['D','删除','del'],['R','移动','rename']]){
+    const card=button('','metric '+cls,()=>{state.changeStatus=state.changeStatus===key?'':key;renderFiles();setNavigation('files',true);});card.dataset.status=key;card.append(el('span','',label),el('strong','',counts[key].toLocaleString()));metrics.append(card);
   }
   parent.append(note,metrics);
-  const chartPanel=el('section','panel'),chartHeader=el('div','panel-head'),chart=el('div','chart');chartHeader.append(el('h2','','变更分布（文件数）'),button('清除分类筛选','text-button',()=>{state.category='';renderFiles();}));chartPanel.append(chartHeader,chart);
+  const chartPanel=el('details','distribution'),chartHeader=el('div','panel-head'),chart=el('div','chart'),chartSummary=el('summary','','目录分布');chartHeader.append(button('清除目录筛选','text-button',()=>{state.category='';renderFiles();}));chartPanel.append(chartSummary,chartHeader,chart);
   const totals=[...groups.entries()].map(([name,counts])=>({name,counts,total:Object.values(counts).reduce((a,b)=>a+b,0)})).sort((a,b)=>b.total-a.total);
   const max=Math.max(1,...totals.map(g=>g.total));
-  for(const g of totals){const b=button('','chart-row',()=>{state.category=state.category===g.name?'':g.name;renderFiles();});const bar=el('div','bar');for(const key of ['A','M','D','R'])if(g.counts[key]){const part=el('span',key);part.style.width=(g.counts[key]/max*100)+'%';part.title=key+' '+g.counts[key];bar.append(part);}b.append(el('span','chart-label',g.name),bar,el('span','',g.total.toLocaleString()));chart.append(b);}
+  for(const g of totals){const b=button('','chart-row',()=>{state.category=state.category===g.name?'':g.name;renderFiles();setNavigation('files',true);});const bar=el('div','bar');for(const key of ['A','M','D','R'])if(g.counts[key]){const part=el('span',key);part.style.width=(g.counts[key]/max*100)+'%';part.title=key+' '+g.counts[key];bar.append(part);}b.dataset.category=g.name;b.append(el('span','chart-label',g.name),bar,el('span','',g.total.toLocaleString()));chart.append(b);}
   if(!files.length)chart.append(el('span','muted','此提交没有文件内容变化'));
   parent.append(chartPanel);
-  const layout=el('div','change-layout'),listPanel=el('section','panel'),detail=el('section','panel'),listHeader=el('div','panel-head'),filterBar=el('div','files-toolbar'),list=el('div','changes-list');
+  const layout=el('div','change-layout'),listPanel=el('section','panel file-navigator'),detail=el('section','panel diff-panel'),listHeader=el('div','panel-head'),filterBar=el('div','files-toolbar'),list=el('div','changes-list');
+  listPanel.id='file-navigator';listPanel.setAttribute('aria-label','变更文件');
   const input=el('input');input.type='search';input.placeholder='筛选路径或文件名';input.value=state.changeFilter;input.setAttribute('aria-label','筛选变更文件');input.oninput=()=>{state.changeFilter=input.value;renderFiles();};
   const chips=el('div','chips');filterBar.append(input,chips);listPanel.append(listHeader,filterBar,list);layout.append(listPanel,detail);parent.append(layout);
   let fileSerial=0;
   function renderFiles(){
     const q=state.changeFilter.toLowerCase();
     const filtered=files.filter(f=>(!state.changeStatus||state.changeStatus===f.status)&&(!state.category||state.category===category(f.path))&&[f.path,f.old].join(' ').toLowerCase().includes(q));
-    listHeader.replaceChildren(el('h3','',filtered.length+' 个文件'),el('span','muted',state.category||'所有目录'));
+    listHeader.replaceChildren(el('h3','',filtered.length+' 个文件'));
+    if(state.category)listHeader.append(el('span','muted',state.category));
+    chartSummary.textContent=state.category?'目录：'+state.category:'目录分布';
+    for(const item of metrics.children)item.setAttribute('aria-pressed',String(item.dataset.status===state.changeStatus));
+    for(const item of chart.querySelectorAll('.chart-row'))item.setAttribute('aria-pressed',String(item.dataset.category===state.category));
     chips.replaceChildren();
     for(const [key,label] of [['','全部'],['A','新增'],['M','修改'],['D','删除'],['R','移动']])chips.append(button(label,'chip'+(state.changeStatus===key?' active':''),()=>{state.changeStatus=key;renderFiles();}));
     list.replaceChildren();
     const limit=300;
     const appendItems=(begin,end)=>{
       for(const f of filtered.slice(begin,end)){
-        const b=button('','change-file'+(state.changeFile?.path===f.path?' active':''),()=>openFile(f));
-        const text=el('div','file-text');text.append(el('strong','',title(f.path)),el('small','',f.old?f.old+' → '+f.path:f.path));
+        const b=button('','change-file'+(state.changeFile?.path===f.path?' active':''),()=>{if(!filesWide.matches)setNavigation('files',false);openFile(f);});
+        const text=el('div','file-text');text.append(el('strong','',title(f.path)));
+        const directory=f.path.includes('/')?f.path.slice(0,f.path.lastIndexOf('/')):'';
+        if(f.old||directory)text.append(el('small','',f.old?f.old+' → '+f.path:directory));
         const delta=el('span','delta');if(f.add!=null)delta.append(el('span','plus','+'+f.add));if(f.del!=null)delta.append(document.createTextNode(' '),el('span','minus','−'+f.del));
         b.append(el('span','status '+f.status,f.status),text,delta);list.append(b);
       }
@@ -305,7 +346,7 @@ async function renderChanges(parent,serial){
             if(group.same&&state.onlyChanges){skip+=group.a.length;continue;}flush();
             const row=el('div','pair');
             for(const [blocks,sha,path,cls] of [[group.a,parentSha,oldPath,'changed-old'],[group.b,commit.sha,newPath,'changed-new']]){
-              const cell=el('div',group.same?'':blocks.length?cls:'');const doc=el('div','article');
+              const cell=el('div',group.same?'':blocks.length?cls:'');if(!blocks.length)cell.dataset.empty='';if(group.same)row.dataset.same='';const doc=el('div','article');
               if(blocks.length){if(isMarkdown)doc.append(renderMarkdown(blocks.join(''),sha,path,(p,anchor)=>{window.open(gitUrl(sha,p)+(anchor?'#'+anchor:''),'_blank','noopener');}));else doc.append(el('pre','text-block',blocks.join('')));}
               cell.append(doc);row.append(cell);
             }content.append(row);
@@ -340,11 +381,11 @@ $('read-tab').onclick=()=>switchMode('read');$('changes-tab').onclick=()=>switch
 window.addEventListener('hashchange',()=>{const h=hashState();selectCommit(h.get('v')||state.latestSha,{mode:h.get('view')==='changes'?'changes':'read',file:h.get('file')||'README.md',change:h.get('change')});});
 async function boot(){
   try{
-    try{const index=await json('./data/commits.json');if(!Array.isArray(index.commits)||!index.commits.length)throw new Error('索引为空');addCommits(index.commits);state.static=true;state.more=false;$('data-mode').textContent='静态历史索引';}
-    catch{await readHistory();$('data-mode').textContent='GitHub 在线历史';}
+    try{const index=await json('./data/commits.json');if(!Array.isArray(index.commits)||!index.commits.length)throw new Error('索引为空');addCommits(index.commits);state.static=true;state.more=false;}
+    catch{await readHistory();}
     if(!state.commits.length)throw new Error('仓库没有提交');
     state.latestSha=state.commits[0].sha;renderHistory();
     const h=hashState();await selectCommit(h.get('v')||state.commits[0].sha,{mode:h.get('view')==='changes'?'changes':'read',file:h.get('file')||'README.md',change:h.get('change')});
-  }catch(e){showError($('workspace'),e,()=>location.reload());$('data-mode').textContent='连接失败';}
+  }catch(e){showError($('workspace'),e,()=>location.reload());}
 }
 boot();
