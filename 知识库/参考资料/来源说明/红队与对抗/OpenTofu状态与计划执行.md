@@ -1,0 +1,56 @@
+# OpenTofu v1.13.12（固定提交归档）
+
+本说明对应专题 [状态与计划执行：OpenTofu v1.13.12 的配置加载、依赖锁定、计划、状态后端与加密](../../../云与容器/IaC与配置生命周期/OpenTofu状态与计划执行/README.md)，记录该专题归档的上游来源、许可依据、未复制全文的来源、校验结果、未执行声明与已知缺口。取得日期为 2026-12-21。
+
+## 一、已归档并复制选定文件的来源
+
+| 上游 | 发布者 | 固定提交/版本 | 许可 | 归档目录 | 选定范围 |
+| --- | --- | --- | --- | --- | --- |
+| <https://github.com/opentofu/opentofu>（标签 `v1.13.12`） | OpenTofu 项目及贡献者（根目录 `LICENSE` 随附） | 标签 `v1.13.12`，提交 `a8c66aa9a311848e96a078ef0f6b7d65df149a0e` | MPL-2.0；根目录 `LICENSE`、`README.md`、`CHANGELOG.md` 与所选源文件/文档版权头原文保留，未改动 | [上游原文/OpenTofu-v1.13.12](../../../云与容器/IaC与配置生命周期/OpenTofu状态与计划执行/上游原文/README.md)（说明见上游原文 README） | 共 90 个内容文件、1,735,541 字节、43,995 行：根目录 3 个/37,421 字节；`docs/` 4 个/65,580 字节；`rfc/` 1 个/9,481 字节；`website/docs/language/` 10 个/190,666 字节；`website/docs/cli/` 4 个/47,469 字节；`website/docs/internals/` 2 个/66,282 字节；`internal/configs/` 8 个/148,007 字节；`internal/depsfile/` 2 个/39,401 字节；`internal/getproviders/` 1 个/26,293 字节；`internal/providercache/` 1 个/33,406 字节；`internal/command/` 10 个/244,710 字节；`internal/backend/local/` 4 个/63,413 字节；`internal/backend/remote-state/s3/` 3 个/66,875 字节；`internal/states/` 2 个/44,386 字节；`internal/states/statefile/` 2 个/42,233 字节；`internal/states/statemgr/` 2 个/25,387 字节；`internal/states/remote/` 1 个/10,061 字节；`internal/plans/` 3 个/46,705 字节；`internal/plans/planfile/` 3 个/54,214 字节；`internal/plans/internal/planproto/` 1 个/18,071 字节；`internal/encryption/` 4 个/24,327 字节；`internal/encryption/config/` 1 个/4,483 字节；`internal/encryption/method/aesgcm/` 1 个/3,416 字节；`internal/encryption/keyprovider/pbkdf2/` 2 个/13,381 字节；`internal/encryption/keyprovider/static/` 1 个/1,758 字节；`internal/tofu/` 12 个/388,237 字节；`internal/refactoring/` 2 个/19,878 字节。逐文件路径、字节与行数见 [上游原文/README.md](../../../云与容器/IaC与配置生命周期/OpenTofu状态与计划执行/上游原文/README.md) |
+
+说明：
+
+- 选取原则：只取与“配置加载 → 依赖锁定 → 图与计划 → 保存计划 → 状态读写 → 后端与锁 → 加密 → 应用/导入/重构/销毁”主链直接相关的 Go 源文件、protobuf 定义、随仓库设计/参考文档（架构、计划行为、销毁行为、状态加密、S3 条件写锁 RFC、状态/锁定/后端/依赖锁/导入/重构/资源行为/Provisioner/变量/CLI/JSON 格式/机器可读 UI 文档）与根目录许可/说明文件。未复制整仓，未检出 Git 历史，未归档测试、生成代码、`go.mod`/依赖树、其它后端、注册表/镜像客户端、外部密钥提供者、CLI 视图/参数、模块安装器、未选文档与 Provider 插件。
+- 原文按仓库相对路径原样存放于 `上游原文/OpenTofu-v1.13.12/`，字节未做任何修改；本库补写的机制主文、五篇逐段注释、索引、检测映射、上游原文 README 与来源说明全部另页写在专题目录或来源说明目录中，不改动上游文件。
+- 版本选择理由：`v1.13.12` 是本次取得时的固定发布标签。该版本所在的 v1.13 系列包含状态加密与加密配置文档、S3 条件写锁 RFC（`rfc/20250211-s3-locking-with-conditional-writes.md`）、计划行为与销毁行为设计说明等与专题直接相关的内容；`CHANGELOG.md` 记录 v1.13.12 的安全修复条目（公告编号 GHSA-6v8p-grxf-g7q5，并列出 CVE-2026-88922、CVE-2026-19585、CVE-2026-97053），记录 v1.13.11 移除 WinRM provisioner 支持并修复 ssh 连接器 `bastion_host_key` 相关问题、v1.13.9 修复 local 后端首次 `apply` 崩溃时的状态持久化问题，并标明 v1.13 系列支持截止日期为 2027-08-01。固定该提交后，专题中所有行号与机制描述均以其为准；GitHub Release 页面背景信息未另行归档，版本事实以标签、提交与仓库内文档为准。
+- 引用入口：[专题 README](../../../云与容器/IaC与配置生命周期/OpenTofu状态与计划执行/README.md)、[机制与源码拆解](../../../云与容器/IaC与配置生命周期/OpenTofu状态与计划执行/机制与源码拆解.md)、[检测映射](../../../云与容器/IaC与配置生命周期/OpenTofu状态与计划执行/检测映射.md)、[拆解注释索引](../../../云与容器/IaC与配置生命周期/OpenTofu状态与计划执行/拆解注释/README.md)、[上游原文 README](../../../云与容器/IaC与配置生命周期/OpenTofu状态与计划执行/上游原文/README.md) 与 [SHA256SUMS.txt](../../../云与容器/IaC与配置生命周期/OpenTofu状态与计划执行/上游原文/SHA256SUMS.txt)。
+
+## 二、仅登记来源、未复制全文的来源
+
+| 上游/内容 | 固定版本 | 未复制原因 | 库内处理 |
+| --- | --- | --- | --- |
+| OpenTofu 其余后端与远程状态客户端（GCS、Azure、HTTP、PostgreSQL、Consul 等）与 `internal/states/statemgr/migrate.go` 的完整实现 | 标签 `v1.13.12` 中未选部分 | 专题聚焦 local 与 S3 两种可观测性最完整的后端、通用本地状态管理器与远端状态委托；其它后端体量大且锁/状态布局差异显著 | 只按已归档 `remote.State`、`meta_backend.go`、`meta_backend_migrate.go` 与命令入口的调用点描述接口、迁移流程可见分支与诊断；其它后端的锁能力、状态布局、错误语义与迁移交互不推断，列为缺口 |
+| Provider 注册表/镜像协议实现（`internal/getproviders` 其余文件）、`internal/providercache` 的包下载/解压/链接实现、`internal/registry` | 标签 `v1.13.12` 中未选部分 | 专题聚焦 Provider 需求、锁文件模型、哈希格式与安装器校验/回写；下载传输与认证逻辑非主线 | 只按已归档 `hash.go`、`installer.go`、`init.go`、`providers_lock.go` 说明哈希方案、安装模式、认证/签名判定与错误文本；网络协议、重试、缓存清理细节列为缺口 |
+| 外部密钥提供者（AWS KMS、GCP KMS、Azure Key Vault、OpenBao 等）、`internal/encryption/base.go`、`internal/encryption/registry`、`internal/encryption/method/unencrypted` 实现 | 标签 `v1.13.12` 中未选部分 | 专题只归档 AES-GCM 方法、PBKDF2 与 static 提供者、加密配置结构与命令层装配；外层封装与外部 KMS 集成代码量大且依赖外部服务 | 只写已归档配置模型、接口、AES-GCM/PBKDF2/static 可见行为与错误文本；状态加密外层标记字段名/封包格式、密钥轮换/撤销、外部 KMS 认证与权限行为列为缺口，不从文档反推未读源码 |
+| CLI 视图、参数定义与其余子命令（含 `workspace` 子命令、`init`/`force-unlock` 完整参数）、`internal/initwd`、`internal/getmodules` | 标签 `v1.13.12` 中未选部分 | 专题围绕命令入口与后端/计划/状态机制，CLI 展示与模块安装实现体量大 | 仅引用已归档 `workspace_command.go`、`init.go`、`unlock.go`、`providers_lock.go` 等文件中的校验与流程，以及已归档官网 CLI 页面；其它子命令输出、退出码、模块下载/缓存行为与符号链接/权限细节列为缺口 |
+| `internal/tofu` 其余图节点、`evaluate.go`、`context.go` 完整实现与 `internal/meta` 等辅助包 | 标签 `v1.13.12` 中未选部分 | 专题聚焦计划/应用图构建器、刷新/计划/应用/销毁节点与导入/搬移主链 | 只按已归档节点、图构建器与注释 02/05 的调用点说明流程；未归档节点的求值细节、Provider 配置节点、输出/变量求值、检查对象完整实现不推断 |
+| `internal/plans/planfile/wrapped.go`（云端包装计划）与 `planfile` 其余辅助实现；`internal/command/meta_backend.go` 中未逐行注释的分支 | 标签 `v1.13.12` 中未选/未逐行读取部分 | 专题聚焦本地保存计划的 ZIP/protobuf 格式与后端正向/迁移主分支 | 仅按已归档调用点与已读行段描述；云端包装计划格式、部分后端状态迁移分支与交互细节列为缺口，未读行段不给出确定行为与行号 |
+| 官网其余文档（工作区参考、日志参考、`init`/`force-unlock` 子命令参考等）、其它 RFC、站点与 `site/`、第三方 Provider 插件与 SDK（AWS SDK、go-plugin、crypto 库等） | 未归档或未固定 | 非固定提交内选定核心文件，或属运行时/第三方依赖 | 只引用已归档 `docs/`、`website/docs/` 文档中与主链相关的页面；未归档文档语义、CLI 精确提示、Provider 插件内部行为与第三方库版本不推断，未构建依赖树 |
+| 检测规则与规范（Sigma、YARA、Suricata、云查询语言等） | 无（未取得、未固定） | 检测规则不属于本专题固定归档的源码仓库；任务约束下只归档选定上游原文，不保存规则文件 | 仅在 [检测映射](../../../云与容器/IaC与配置生命周期/OpenTofu状态与计划执行/检测映射.md) 第 6、7 节以“方向/草稿/隔离验证设计”列出观测字段与查询思路，未写成可部署规则，未验证 |
+
+## 三、取得方式与校验
+
+- 来源固定为 GitHub 仓库 `opentofu/opentofu` 标签 `v1.13.12` 的提交 `a8c66aa9a311848e96a078ef0f6b7d65df149a0e`。取得方式为稀疏浅克隆（`--depth 1 --branch v1.13.12 --filter=blob:none --sparse`，按需检出 `internal/command`、`internal/tofu`、`internal/configs`、`internal/backend`、`internal/states`、`internal/plans`、`internal/encryption`、`internal/depsfile`、`internal/getproviders`、`internal/providercache`、`internal/initwd`、`internal/refactoring`、`internal/addrs`、`internal/dag`、`internal/checks`、`internal/providers`、`internal/resources`、`internal/instances`、`internal/tfdiags`、`internal/moduletest`、`internal/getmodules`、`internal/plugin`、`internal/registry`、`cmd`、`version`、`docs`、`rfc`、`website/docs` 等路径），仅取固定提交文件，未检出历史与其它分支；取得日期 2026-12-21。未使用标签压缩包归档，因为本次需要按路径选取子集；逐文件从固定提交工作树复制并校验。
+- 归档目录 `上游原文/` 下的 `SHA256SUMS.txt` 列出 90 个内容文件的 SHA-256，路径相对 `上游原文/`（形如 `OpenTofu-v1.13.12/internal/tofu/context_plan.go`），两空格分隔、UTF-8 无 BOM、LF 换行；不包含 `上游原文/README.md` 与校验文件自身。`SHA256SUMS.txt` 本身 10,751 字节，SHA-256 为 `b46279b8e8fc65052b7bae3f07564d240d860c357b067d0b7db439d653058486`。
+- 生成后用 Python `hashlib.sha256` 重新计算并逐项比较，90 个文件全部一致，0 个不匹配；复制前后逐字节比对一致。复验方法：在 `上游原文/` 目录下执行 `sha256sum -c SHA256SUMS.txt`（按相对 `上游原文/` 解析路径），或使用 Python 读取 `SHA256SUMS.txt` 逐行计算比对；也可在 PowerShell 中逐行解析后以 `Get-FileHash -Algorithm SHA256` 比较。
+- 体量：共 90 个内容文件、43,995 行、1,735,541 字节；单文件最大 `internal/tofu/node_resource_abstract_instance.go`（143,260 字节、3,473 行），全部小于 5 MB。27 个分组文件数/字节/行数见 [上游原文/README.md](../../../云与容器/IaC与配置生命周期/OpenTofu状态与计划执行/上游原文/README.md) 的分组体量表与逐文件清单。
+- 本专题共有 11 个自写 Markdown 文件（专题 README、机制主文、五篇逐段注释、注释索引、检测映射、上游原文 README、本来源说明）；发布前自检脚本检查了 UTF-8 无 BOM、LF、禁用标记与残留抽取标记为 0、代码围栏成对、机制主文汉字数与二级章节数、本地相对链接解析与存在性、SHA-256 逐项复算与归档集合一致，结果随任务交付报告返回。临时目录为 `sub_opentofu/`（含克隆、草稿、归档/构建/自检脚本与校验结果，不纳入知识库），正文不在该路径建立链接。
+
+## 四、未执行声明
+
+本专题全部内容为静态阅读、源码文本分析、随仓库设计/参考文档核对、Python 文本抽取/哈希与自检校验。没有安装、编译或启动 OpenTofu、Terraform、Go 工具链、Provider、local/S3/DynamoDB 或其它后端、加密工具（含外部 KMS/OpenBao）、CLI 或任何容器；没有执行 `tofu init`、`plan`、`apply`、`providers lock`、`state mv`、`force-unlock`、`import`、`destroy`、`workspace` 或任何脚本；没有运行检测规则、云审计/对象存储查询或 [检测映射](../../../云与容器/IaC与配置生命周期/OpenTofu状态与计划执行/检测映射.md) 第 7 节的隔离验证步骤。检测映射中的观测字段、行为链、规则方向与查询草稿是依据固定源码与归档文档推理的设计，不是实测结果；全部运行时行为、加密往返、锁冲突、计划应用拒绝、Provider 不一致处理与状态/计划文件格式行为均未验证。
+
+## 五、已知缺口
+
+- **未归档代码造成的缺口**：OpenTofu 其余后端与状态迁移实现、Provider 注册表/镜像协议、`providercache` 下载/解压/链接实现、外部密钥提供者（AWS KMS/GCP KMS/Azure Key Vault/OpenBao 等）、`internal/encryption/base.go`（状态/计划外层封装、加密标记字段、状态机迁移处理）、`internal/encryption/registry`、`unencrypted` 方法实现、CLI 视图/参数/其余子命令、`internal/initwd`/`internal/getmodules`、`internal/tofu` 其余图节点/`evaluate.go`/`context.go` 完整实现、`internal/plans/planfile/wrapped.go` 与云端计划、`internal/states/statemgr/migrate.go`、测试、生成代码与 `go.mod`/依赖树均未归档。主文与注释只在已归档调用点与已读行段上描述其可见行为，不给出内部实现与行号；因此外部密钥提供者行为、真实 KMS/对象存储/数据库交互、CLI 精确输出与退出码、云端计划格式、未归档后端的锁能力、模块安装细节、完整图节点调度与未读 Provider 插件行为均未逐项核对。
+- **源码与文档/注释差异及静态边界（专题保留差异并以源码为准）**：
+  - PBKDF2 的官网加密文档给出参考值（口令至少 16 字符、迭代至少 600000、密钥长度 32、盐长度 32、哈希 sha512），但源码 `pbkdf2/config.go` 使用的 `MinimumPassphraseLength`/`MinimumIterations` 常量定义不在已读行段内，代码仅显示 `Build` 对这些下界的检查逻辑；具体数值需直接查阅常量定义，不能把文档值当成已核对源码常量。
+  - S3 锁文件后缀常量 `lockFileSuffix` 的具体字符串未在已读行段中，`Get`/`Put` 的摘要存储细节（`getMD5`/`putMD5` 实现）也未逐行读取；专题只描述 `lockFilePath()`、`Get` 的摘要比对/重试、`Put` 的失败诊断与锁的对象/条件写行为，不对摘要具体存放位置与后缀字符串作超出源码的断言。
+  - `internal/plans/plan.go` L41 的上游遗留标记注释说明销毁操作仍依赖 `DestroyMode` 与 `UIMode` 的耦合；`planfile.proto` 注释要求 `ui_mode` 只供 UI、不得影响应用逻辑，而 `context_apply.go` L234 仍按 `plan.UIMode == DestroyMode` 选择 `walkDestroy`。这是源码当前实现与协议注释的设计张力，专题保留双方证据，不推断未来版本行为；含该遗留标记的行未节选。
+  - `internal/encryption/plan.go` L65-70 的 `DecryptPlan` 错误分支在明文长度不足 2 字节时仍使用 `string(data[:2])` 构造错误文本，按 Go 切片语义会触发越界 panic；这是静态阅读发现的异常路径，未在运行环境复现。`node_resource_abstract_instance.go` 中 `planDestroy` 缺 Provider 时 panic、刷新/计划遇到 Provider 返回 `NilVal` 时 panic 亦为源码可见的边界，不代表已在运行时观察。
+  - 上游 `docs/destroying.md` 等文档含 HTML 注释类遗留标记行，未作为代码块节选；`docs/` 与 `website/docs/` 提供的销毁顺序、加密迁移与用户可见默认值仅用于解释意图，与源码冲突时以固定提交源码为准。
+  - 多个上游 Go 文件含遗留标记注释与含上下文占位调用的行（例如 `configs/config.go`、`config_build.go`、`module.go`、`named_values.go`、`providercache/installer.go`、`tofu/context_plan.go`、`node_resource_abstract_instance.go`、`node_resource_plan_instance.go`、`upgrade_resource_state.go`、`context_apply.go`、`statemgr/filesystem.go`、`local/backend_local.go`、`local/backend_apply.go`、`s3/backend_state.go`、`meta_backend.go`、`meta_backend_migrate.go`、`state_mv.go`、`unlock.go`、`plans/plan.go`、`encryption/encryption.go`、`state.go`、`plan.go` 等），注释通过拆段或跳过这些行避免禁用标记，代码字符未改动；完整上下文需直接查阅原文。
+  - `meta_backend.go` 的 `backendFromConfig`/`backend_c_r_S`/`backend_C_r_s`/`backend_C_r_S_changed`、`meta_backend_migrate.go` 的 `_s_s`/`_S_s`/`_S_S` 迁移确认、`node_resource_abstract_instance.go` 的 `ApplyResourceChange` 调用与结果清洗、`context_apply.go` 的 `applyGraph`/`ApplyGraphForUI`、`removed` 的完整执行分支、`s3/client.go` 的 `get`/`Put`/`Delete` 细节等行段未被逐行注释或以代码块覆盖；主文仅按已读调用点描述，检测映射中的字段与行为链不能外推到这些未读实现。
+- **运行时行为全部未实测**：配置加载与子模块限制、Provider 安装/GPG 校验/跨平台锁、图调度与传递约简、刷新/漂移/导入/生成配置、销毁计划前的隐藏刷新、Provider 返回不合规对象的诊断、保存计划的读取/加密/跨版本与跨工作区拒绝、状态 v4 读写与加密往返、本地备份/序列号/文件锁与 `errored.tfstate`、S3 条件写锁与 DynamoDB 锁冲突/回滚/解锁、后端迁移与状态搬移、`force-unlock`、`state mv` 依赖清理、AES-GCM/PBKDF2 密钥派生与轮换、`TF_ENCRYPTION` 覆盖、apply 变量冲突、重新计划一致性检查、taint/CBD 恢复、provisioner 失败策略、`removed`/`moved` 执行与遗忘实例提示均未在运行环境验证。
+- **检测映射未验证**：[检测映射](../../../云与容器/IaC与配置生命周期/OpenTofu状态与计划执行/检测映射.md) 中的机器可读 UI 事件字段、计划 JSON 字段、状态/锁解析方向、云审计/对象存储查询方向、R1～R9 规则思路与隔离验证设计均未执行；未部署任何 Sigma/YARA/Suricata 或云平台规则。审计日志、对象存储数据事件、DynamoDB 日志、CI 日志与文件完整性监控是否开启及保留期均取决于部署环境，本专题不作断言；误报与覆盖范围需在目标环境测试后评估。
+- **元数据与部署细节**：状态、保存计划、配置快照与日志可能包含敏感信息（资源属性、变量、后端配置等），加密只保护静态状态/计划且不防重放，拥有运行时密钥或权限的主体可读取明文；文件权限 0644/0600/0666/0755 受 umask 与文件系统影响；`.terraform/terraform.tfstate` 中后端配置可能含秘密；锁信息中的 `Who` 是进程/主机标识而非强身份；`TF_LOG`/日志文档未归档、环境变量不落盘；S3 桶策略/版本/加密/ACL/标签、DynamoDB 表权限、KMS 权限与外部密钥提供者配置均未核对。检测与部署假设需按实际环境调整。
