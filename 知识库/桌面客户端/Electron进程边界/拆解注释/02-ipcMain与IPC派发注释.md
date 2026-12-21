@@ -3,11 +3,15 @@
 对应原文：
 - `上游原文/electron/lib/browser/api/ipc-main.ts`（原路径 `lib/browser/api/ipc-main.ts`）
 - `上游原文/electron/lib/browser/ipc-main-impl.ts`（原路径 `lib/browser/ipc-main-impl.ts`）
+- `上游原文/electron/lib/browser/ipc-dispatch.ts`（原路径 `lib/browser/ipc-dispatch.ts`）
+- `上游原文/electron/lib/browser/ipc-main-internal.ts`（原路径 `lib/browser/ipc-main-internal.ts`）
+- `上游原文/electron/lib/common/ipc-messages.ts`（原路径 `lib/common/ipc-messages.ts`）
+- `上游原文/electron/shell/common/api/api.mojom`（原路径 `shell/common/api/api.mojom`）
 - `上游原文/electron/shell/browser/api/electron_api_ipc_dispatch.cc`（原路径 `shell/browser/api/electron_api_ipc_dispatch.cc`）
 
 上游 `electron/electron`，标签 `v45.8.2`，提交 `829b69e8cb3579771a0412e5ba35f46aabc55de8`，MIT。TS 文件为 Electron 项目原创；C++ 文件头署名 `Copyright (c) 2026 Anthropic, PBC.`，同按 MIT 许可。代码块保留原文，`//` 后中文为本库补写注释；行号指上游原文行号，节选中 `...` 表示省略的源码。
 
-本版的一个关键事实：在较早的 Electron 中，渲染进程发来的 IPC 会先变成主进程 JS 里的 `ipc` 事件，由 `lib/browser/rpc-server.ts` 等脚本用 JavaScript 逐层 `emit` 转发；而在 `v45.8.2` 中，派发已经下沉到 C++ 的 `electron_api_ipc_dispatch.cc`，由一个绑定对象在启动时接收 `ipcMain`/`ipcMainInternal`/`%Promise%` 三个 JS 引用，之后直接在 C++ 里查注册表、调用 JS 函数、组装回复。JS 层只剩 `IpcMainImpl` 这个轻量注册表。看旧文章或旧版源码里的 `rpc-server.ts` 调用链，不能直接套用到本提交。
+本版的一个关键事实：在较早的 Electron 中，渲染进程发来的 IPC 会先变成主进程 JS 里的 `ipc` 事件，由 `lib/browser/rpc-server.ts` 等脚本用 JavaScript 逐层 `emit` 转发；而在 `v45.8.2` 中，派发已经下沉到 C++ 的 `electron_api_ipc_dispatch.cc`，由绑定对象在启动时接收 `ipcMain` 与 `ipcMainInternal` 两个 JS `IpcMainImpl` 实例（`%Promise%` 构造器由 C++ 在自己的 `Setup` 里取得，见第 2 节），之后直接在 C++ 里查注册表、调用 JS 函数、组装回复。JS 层只剩 `IpcMainImpl` 这个轻量注册表加几行引导脚本。看旧文章或旧版源码里的 `rpc-server.ts` 调用链，不能直接套用到本提交。
 
 ## 1. JS 侧：`ipcMain` 只是单例 + 一张 `Map`（`ipc-main.ts` L1-5，`ipc-main-impl.ts` L1-35）
 
@@ -58,6 +62,85 @@ export class IpcMainImpl extends EventEmitter implements Electron.IpcMain {
 
 要点：`handle` 的校验发生在 JS 层，C++ 派发时只检查 `_invokeHandlers` 是不是 `Map`、取出的值是不是 `Function`（第 6 节），不会再次验证注册参数。`_invokeHandlers` 没有用真正的私有字段 `#`，所以 C++ 可以通过属性名读取。
 
+### 1.1 引导脚本：把两个 `IpcMainImpl` 实例交给 C++（`ipc-dispatch.ts` L1-7，`ipc-main-internal.ts` L1-3）
+
+```ts
+// lib/browser/ipc-dispatch.ts L1-7（全文）
+import { ipcMainInternal } from '@electron/internal/browser/ipc-main-internal';
+
+import { ipcMain } from 'electron/main';
+
+// IPC from renderers and service workers is delivered to its listeners by
+// api::ipc_dispatch; it only needs these JS-side objects.
+process._linkedBinding('electron_browser_ipc_dispatch').setup({ ipcMain, ipcMainInternal });
+// 取链接进二进制的内部绑定，把公开 ipcMain 与内部 ipcMainInternal 交给 C++ 的 Setup
+```
+
+```ts
+// lib/browser/ipc-main-internal.ts L1-3（全文）
+import { IpcMainImpl } from '@electron/internal/browser/ipc-main-impl';
+
+export const ipcMainInternal = new IpcMainImpl() as ElectronInternal.IpcMainInternal;
+// 另一份独立实例：只用于 internal 消息，应用代码无法通过 require('electron').ipcMain 拿到它
+```
+
+```ts
+// lib/common/ipc-messages.ts L1-14（全文）
+export const enum IPC_MESSAGES {
+  BROWSER_PRELOAD_ERROR = 'BROWSER_PRELOAD_ERROR',
+  BROWSER_GET_PROCESS_MEMORY_INFO = 'BROWSER_GET_PROCESS_MEMORY_INFO',
+
+  GUEST_VIEW_INTERNAL_DISPATCH_EVENT = 'GUEST_VIEW_INTERNAL_DISPATCH_EVENT',
+
+  GUEST_VIEW_MANAGER_CREATE_AND_ATTACH_GUEST = 'GUEST_VIEW_MANAGER_CREATE_AND_ATTACH_GUEST',
+  GUEST_VIEW_MANAGER_DETACH_GUEST = 'GUEST_VIEW_MANAGER_DETACH_GUEST',
+  GUEST_VIEW_MANAGER_CALL = 'GUEST_VIEW_MANAGER_CALL',
+  GUEST_VIEW_MANAGER_PROPERTY_GET = 'GUEST_VIEW_MANAGER_PROPERTY_GET',
+  GUEST_VIEW_MANAGER_PROPERTY_SET = 'GUEST_VIEW_MANAGER_PROPERTY_SET',
+
+  IMPORT_SHARED_TEXTURE_RELEASE_RENDERER_TO_MAIN = 'IMPORT_SHARED_TEXTURE_RELEASE_RENDERER_TO_MAIN'
+}
+```
+
+`IPC_MESSAGES` 是 `const enum`，只在编译期内联为字符串字面量；其中 `BROWSER_PRELOAD_ERROR`、`BROWSER_GET_PROCESS_MEMORY_INFO` 与 `preload_environment.cc` 中硬编码的通道名一致（见 `05-沙箱预加载与模块白名单注释.md`）。`ipc-dispatch.ts` 自身只做注入，不注册任何通道监听器；`ipcMainInternal` 在 JS 侧由谁监听、错误如何汇总到主进程控制台，仍取决于未归档的其它主进程脚本。
+
+C++ 侧接收这些 Mojo 调用的接口定义在 [`shell/common/api/api.mojom`](../上游原文/electron/shell/common/api/api.mojom) L100-L128（中文注释为补写）：
+
+```mojom
+// api.mojom L100-128（原文；中文为补写注释）
+interface ElectronApiIPC {
+  // Emits an event on |channel| from the ipcMain JavaScript object in the main
+  // process.
+  Message(
+      bool internal,
+      string channel,
+      SerializedValue arguments);   // 单向消息（send/sendSync 的传输）；internal 决定只投给 ipcMainInternal 还是公开派发
+
+  // Emits an event on |channel| from the ipcMain JavaScript object in the main
+  // process, and returns the response.
+  Invoke(
+      bool internal,
+      string channel,
+      SerializedValue arguments) => (SerializedValue result);   // invoke：单次回复，result 内部是 {result}/{error} 序列化对象
+
+  ReceivePostMessage(string channel, blink.mojom.TransferableMessage message);   // postMessage：可携带转移的端口
+
+  // Emits an event on |channel| from the ipcMain JavaScript object in the main
+  // process, and waits synchronously for a response.
+  [Sync]
+  MessageSync(
+    bool internal,
+    string channel,
+    SerializedValue arguments) => (SerializedValue result);   // 同步阻塞：渲染线程等待主进程写入 returnValue
+
+  MessageHost(
+      string channel,
+      SerializedValue arguments);   // sendToHost：发往 <webview> 宿主
+}
+```
+
+接口注释仍使用“from the ipcMain JavaScript object”的旧说法，实际浏览器侧实现已把这些调用转给 `ipc_dispatch` 的 C++ 函数（第 8～12 节）。四个 `internal` 布尔参数对应 `IpcMainEvent`/`SendMessage` 等调用中的 `internal` 实参，决定消息只投递给 `ipcMainInternal` 还是走公开派发面。
+
 ## 2. C++ 侧注册表：`Registry` 与一次性注入（`electron_api_ipc_dispatch.cc` L34-45、L880-909）
 
 ```cpp
@@ -65,7 +148,7 @@ export class IpcMainImpl extends EventEmitter implements Electron.IpcMain {
 // The JS objects dispatch needs, handed over once by
 // lib/browser/ipc-dispatch.ts.
 struct Registry {
-  v8::Global<v8::Object> ipc_main;             // ipcMain 对象（Set 的 C++ 包装）
+  v8::Global<v8::Object> ipc_main;             // ipcMain 对象
   v8::Global<v8::Object> ipc_main_internal;    // ipcMainInternal：仅 Electron 内部通道使用
   v8::Global<v8::Value> promise_constructor;   // %Promise% 构造器，用于判断“原生 Promise”
 };
@@ -104,7 +187,7 @@ void Initialize(v8::Local<v8::Object> exports, v8::Local<v8::Value> unused,
 }
 ```
 
-说明：`Setup` 由 `lib/browser/ipc-dispatch.ts` 调用（该文件未在本次 21 个选取文件中，见 `机制与源码拆解.md` 的说明）。`IsReady()`（L570-573）只检查 `ipc_main` 与 `ipc_main_internal` 是否非空，不检查 `promise_constructor`。
+说明：`Setup` 由 `lib/browser/ipc-dispatch.ts` L7 以 `{ ipcMain, ipcMainInternal }` 两个属性调用（见第 1.1 节）。`Registry` 注释说三个对象都由该脚本交出，但从上面代码可见 `promise_constructor` 并不在 options 里，而是 `Setup` 新建 `Promise::Resolver` 后从 `promise.constructor` 取得（L887-L895），这样渲染端无法向主进程注入伪造的 `%Promise%`。`IsReady()`（L570-573）只检查 `ipc_main` 与 `ipc_main_internal` 是否非空，不检查 `promise_constructor`。
 
 ## 3. 参数展开：`BuildArgv`（L121-142）
 
