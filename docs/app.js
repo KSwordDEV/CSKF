@@ -1,6 +1,6 @@
 import { marked } from './vendor/marked.js';
 
-import { createGuide, searchGuide, subjectRows, topicExamples, routeName, parentOf, folderRoute, upRoute, fileDirectory, pretty, stem, articleName, readingBody, isPrivate } from './guide.js?v=3';
+import { createGuide, searchGuide, subjectRows, topicExamples, routeName, parentOf, folderRoute, upRoute, fileDirectory, directoryTarget, pretty, stem, articleName, readingBody, isPrivate } from './guide.js?v=4';
 
 let REPO, GH, API, RAW;
 function repository(name){
@@ -32,35 +32,56 @@ const state={commits:[],map:new Map(),static:false,page:1,more:true,filter:'',cu
   mode:'home',route:{view:'home'},file:'',changes:null,changeFile:null,changeFilter:'',
   changeStatus:'',category:'',onlyChanges:true,viewSerial:0,historyCap:60};
 const filesWide=matchMedia('(min-width: 800px)');
-const navigation={history:false,files:filesWide.matches};
-const guideModes=['home','routes','tasks','recent','search','files'];
-const views=[...guideModes,'read','changes'];
+const directoryWide=matchMedia('(min-width: 1200px)');
+const navigation={history:false,directory:directoryWide.matches,files:filesWide.matches&&!directoryWide.matches,changes:filesWide.matches};
+const views=['home','routes','tasks','recent','search','files','read','changes'];
 const recentKey='cskf.reading.v1';
 let activeRecord=null, inputTimer, scrollTimer;
 const dirname=parentOf;
 const excluded=isPrivate;
+const directory={dir:'',sha:'',serial:0,positions:new Map()};
 
 function syncNavigation(){
   const hasPanel=['read','changes'].includes(state.mode)&&!!$('file-navigator')?.childElementCount;
-  const visible=hasPanel && navigation.files;
-  document.body.dataset.historyOpen=String(navigation.history);
+  const visible=hasPanel && (state.mode==='changes'?navigation.changes:navigation.files);
+  const docked=directoryWide.matches&&navigation.directory;
+  const overlay=navigation.history||(navigation.directory&&!docked)||(visible&&!filesWide.matches);
   document.body.dataset.filesOpen=String(visible);
-  document.body.dataset.overlay=String(navigation.history||(visible&&!filesWide.matches));
-  $('history-toggle').setAttribute('aria-expanded',String(navigation.history));
+  document.body.dataset.directoryDocked=String(docked);
+  document.body.dataset.overlay=String(overlay);
+  $('go-back').disabled=!overlay&&!history.state?.depth;
+  $('go-up').disabled=navigation.directory&&!docked?!directory.dir:state.mode==='home'&&!state.route.dir;
+  for(const kind of ['history','directory']){
+    $(kind+'-panel').hidden=!navigation[kind];
+    $(kind+'-toggle').setAttribute('aria-expanded',String(navigation[kind]));
+  }
+  $('main').inert=navigation.history||(navigation.directory&&!docked);
+  $('directory-panel').inert=navigation.history;
   $('files-toggle').hidden=!hasPanel;
   $('files-toggle').setAttribute('aria-expanded',String(visible));
   $('files-toggle').title=state.mode==='changes'?'变更文件列表':'章节与同目录文章';
+  $('files-toggle').textContent=state.mode==='changes'?'变更文件':'章节';
 }
 function setNavigation(which,open){
-  navigation[which]=open;
-  if(open&&which==='history'&&!filesWide.matches)navigation.files=false;
-  if(open&&which==='files')navigation.history=false;
+  if(open){
+    if(which!=='history')navigation.history=false;
+    if(which!=='directory'&&!directoryWide.matches)navigation.directory=false;
+    if(which!=='files'&&!filesWide.matches)navigation.files=navigation.changes=false;
+  }
+  if(which==='files'&&state.mode==='changes')navigation.changes=open;
+  else navigation[which]=open;
   syncNavigation();
 }
 function closeOverlays(){
   navigation.history=false;
-  if(!filesWide.matches)navigation.files=false;
+  if(!directoryWide.matches)navigation.directory=false;
+  if(!filesWide.matches)navigation.files=navigation.changes=false;
   syncNavigation();
+}
+function dismissOverlay(){
+  const kind=navigation.history?'history':navigation.directory&&!directoryWide.matches?'directory':'files';
+  closeOverlays();
+  $(kind+'-toggle').focus({preventScroll:true});
 }
 $('history-toggle').onclick=()=>{
   setNavigation('history',!navigation.history);
@@ -69,10 +90,30 @@ $('history-toggle').onclick=()=>{
     if(filesWide.matches)$('history-filter').focus({preventScroll:true});
   }
 };
-$('close-history').onclick=()=>{closeOverlays();$('history-toggle').focus();};
-$('files-toggle').onclick=()=>setNavigation('files',!navigation.files);
-$('nav-backdrop').onclick=closeOverlays;
-filesWide.addEventListener('change',e=>setNavigation('files',e.matches));
+$('close-history').onclick=dismissOverlay;
+$('files-toggle').onclick=()=>setNavigation('files',document.body.dataset.filesOpen!=='true');
+$('nav-backdrop').onclick=dismissOverlay;
+$('directory-toggle').onclick=()=>{
+  if(navigation.directory)setNavigation('directory',false);
+  else openDirectory(directory.sha===state.current.sha&&directory.page===currentAddress()?directory.dir:fileDirectory(state.route));
+};
+$('close-directory').onclick=()=>{
+  setNavigation('directory',false);
+  $('directory-toggle').focus({preventScroll:true});
+};
+$('directory-up').onclick=()=>openDirectory(dirname(directory.dir));
+$('directory-filter').oninput=filterDirectory;
+filesWide.addEventListener('change',e=>{
+  navigation.files=e.matches&&!directoryWide.matches;
+  navigation.changes=e.matches;
+  syncNavigation();
+});
+directoryWide.addEventListener('change',e=>{
+  navigation.directory=e.matches;
+  navigation.files=!e.matches&&filesWide.matches;
+  syncNavigation();
+  if(e.matches&&state.current)renderDirectory(fileDirectory(state.route));
+});
 syncNavigation();
 
 const requests = new Map();
@@ -147,6 +188,7 @@ function updateHash(){
   if(state.mode!=='changes'||!state.changeFile)return;
   state.route.change=state.changeFile.path;
   updatePrimary();
+  if(navigation.directory)renderDirectory(fileDirectory(state.route));
   if(location.hash!==currentAddress())history.replaceState(history.state,'',currentAddress());
 }
 function records(){
@@ -182,7 +224,7 @@ function selectVersion(sha){
   const r={...state.route,v:sha};
   delete r.change;
   if(r.view==='recent')r.view='home';
-  go(r);
+  go(r,{keepDirectory:navigation.directory?directory.dir:null});
 }
 function updateToolbar(keepInput){
   const c=state.current, latest=c.sha===state.latestSha, diff=state.mode==='changes';
@@ -204,13 +246,19 @@ function updateToolbar(keepInput){
   if(!keepInput)$('find').value=state.mode==='search'?state.route.q||'':'';
   syncNavigation();
 }
-async function go(target,{replace=false,pop=false,y=0,initial=false,keepInput=false}={}){
-  const r={...target,v:target.v||state.current?.sha||state.latestSha};
+async function go(target,{replace=false,pop=false,y=0,initial=false,keepInput=false,keepDirectory=null}={}){
+  const request={...target,v:target.v||state.current?.sha||state.latestSha};
+  const {page:r,folder}=directoryTarget(request,state.current?.sha,initial||pop||replace);
+  if(!r)return openDirectory(folder);
+  const restore=pop||initial?history.state?.directory:null;
+  if(folder!==null)history.replaceState(history.state,'',address(r));
   clearTimeout(inputTimer);clearTimeout(scrollTimer);
   if(!initial&&!pop)rememberPosition();
   if(pop)saveRecord();
   if(!keepInput)$('find').blur();
   if(!pop&&!initial){
+    const directoryPath=navigation.directory&&r.from==='files'?directory.dir:null;
+    history.replaceState({...history.state,directory:directoryPath},'');
     const url=address(r);
     if(!replace&&location.hash!==url)history.pushState({y,depth:(history.state?.depth||0)+1},'',url);
     else history.replaceState({y,depth:history.state?.depth||0},'',url);
@@ -235,9 +283,10 @@ async function go(target,{replace=false,pop=false,y=0,initial=false,keepInput=fa
     updateToolbar(keepInput);
     document.title='知识库';
     if(r.view!=='search'||!state.guide)showLoading(box);
+    if(folder!==null||restore!=null)openDirectory(folder??restore);
+    else if(navigation.directory)renderDirectory(keepDirectory??fileDirectory(r));
     if(r.view==='read')await renderReader(box,serial);
     else if(r.view==='changes')await renderChanges(box,serial);
-    else if(r.view==='files')await renderFilesPage(box,r.dir||'',serial);
     else await renderGuide(box,serial);
     if(serial!==state.viewSerial)return;
     const trail=box.querySelector('.path-bar .breadcrumbs');
@@ -281,7 +330,8 @@ $('find').onfocus=closeOverlays;
 document.addEventListener('keydown',e=>{
   if(e.isComposing)return;
   if(e.key==='Escape'){
-    if(document.body.dataset.overlay==='true'){closeOverlays();return;}
+    if(document.body.dataset.overlay==='true'){e.preventDefault();dismissOverlay();return;}
+    if(navigation.directory&&$('directory-panel').contains(e.target)){$('close-directory').click();return;}
     if(state.mode==='search')leaveSearch();
     else $('find').blur();
   }
@@ -290,8 +340,14 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();$('find').focus();$('find').select();
   }
 });
-$('go-back').onclick=()=>{if(history.state?.depth)history.back();};
-$('go-up').onclick=()=>go(upRoute(state.route));
+$('go-back').onclick=()=>{
+  if(document.body.dataset.overlay==='true')dismissOverlay();
+  else if(history.state?.depth)history.back();
+};
+$('go-up').onclick=()=>{
+  if(navigation.directory&&!directoryWide.matches){if(directory.dir)openDirectory(dirname(directory.dir));}
+  else go(upRoute(state.route));
+};
 $('changes-tab').onclick=()=>{
   if(state.current&&state.mode!=='changes')go({view:'changes'});
 };
@@ -358,17 +414,15 @@ function readerLabel(d){
 }
 function updatePrimary(){
   const r=state.route,up=upRoute(r),nav=$('primary');
-  $('go-back').disabled=!history.state?.depth;
-  $('go-up').disabled=r.view==='home'&&!r.dir;
   $('go-up').title=up.dir?pretty(title(up.dir)):({home:'主题首页',files:'全部文件',routes:'学习路线',tasks:'练习任务'})[up.view];
-  nav.replaceChildren();
+  const toggle=$('directory-toggle');
+  toggle.disabled=false;
+  nav.replaceChildren(toggle);
   const dir=fileDirectory(r);
-  const current=r.view==='read'?(r.from==='files'?'files':folderRoute(dir).view):r.view;
-  for(const [view,label] of [['home','主题首页'],['routes','学习路线'],['tasks','练习任务'],['recent','最近阅读'],['files','文件目录']]){
-    const target=view==='files'?{view,dir}:{view};
-    const a=routeLink(label,target);
+  const current=r.view==='read'?folderRoute(dir).view:r.view;
+  for(const [view,label] of [['home','主题首页'],['routes','学习路线'],['tasks','练习任务'],['recent','最近阅读']]){
+    const a=routeLink(label,{view});
     if(view===current)a.setAttribute('aria-current','page');
-    if(view==='files')a.title=target.dir?'查看目录 '+target.dir:'查看全部文件';
     nav.append(a);
   }
 }
@@ -561,38 +615,78 @@ async function renderGuide(parent,serial){
   box.append(footer());parent.replaceChildren(box);
   document.title=(r.q||title(r.dir||'')||({routes:'学习路线',tasks:'练习任务',recent:'最近阅读'})[r.view]||'主题导航')+' · 知识库';
 }
-async function renderFilesPage(parent,dir,serial){
-  const box=el('div','guide files-page');
-  box.append(pathBar(dir));
-  parent.replaceChildren(box);
-  const list=el('div','directory-list');
-  box.append(list);showLoading(list);
-  const entries=await dirEntries(state.current,dir);
-  if(serial!==state.viewSerial)return;
-  document.title=(title(dir)||'全部文件')+' · 文件目录';
-  list.replaceChildren();
-  if(entries.length>8){
-    const filter=el('input','search');
-    filter.type='search';filter.placeholder='筛选当前目录';filter.setAttribute('aria-label',filter.placeholder);
-    filter.value=history.state?.fileQuery||'';
-    filter.oninput=()=>{
-      const query=filter.value.trim().toLowerCase();
-      history.replaceState({...history.state,fileQuery:filter.value},'');
-      for(const row of list.children)row.hidden=!row.textContent.toLowerCase().includes(query);
-      empty.hidden=!!list.querySelector('a:not([hidden])');
-    };
-    const empty=el('p','empty','当前目录没有匹配的文件或文件夹。');
-    empty.hidden=true;
-    box.insertBefore(filter,list);box.append(empty);
+function filterDirectory(){
+  const list=$('directory-list'),query=$('directory-filter').value.trim().toLowerCase();
+  let shown=0;
+  for(const row of list.querySelectorAll('.file-row')){
+    row.hidden=!row.textContent.toLowerCase().includes(query);
+    if(!row.hidden)shown++;
   }
-  for(const e of entries){
-    const p=(dir?dir+'/':'')+e.name;
-    const row=e.type==='tree'?routeLink(e.name+'/',{view:'files',dir:p},'file-row folder'):routeLink(e.name,{view:'read',file:p,from:'files'},'file-row');
-    list.append(row);
+  const empty=list.querySelector('.empty');
+  if(empty){
+    empty.hidden=shown>0;
+    empty.textContent=query?'没有匹配的文件或文件夹。':'此目录没有公开文件。';
   }
-  if(!entries.length)list.append(el('p','empty','此目录没有公开文件。'));
-  if(history.state?.fileQuery)box.querySelector('input')?.oninput();
-  box.append(footer());
+}
+function openDirectory(dir){
+  clearTimeout(inputTimer);
+  $('find').blur();
+  setNavigation('directory',true);
+  renderDirectory(dir);
+  if(!directoryWide.matches)$('close-directory').focus({preventScroll:true});
+}
+function rememberFolder(){
+  if(!directory.sha)return;
+  directory.positions.set(directory.dir,{filter:$('directory-filter').value,top:$('directory-list').scrollTop});
+}
+async function renderDirectory(dir){
+  const commit=state.current;
+  if(!commit||!navigation.directory)return;
+  const serial=++directory.serial;
+  const list=$('directory-list'),filter=$('directory-filter'),crumbs=$('directory-crumbs');
+  if(directory.sha!==commit.sha)directory.positions.clear();
+  else rememberFolder();
+  directory.sha=commit.sha;
+  directory.dir=dir;
+  directory.page=currentAddress();
+  const saved=directory.positions.get(dir);
+  filter.value=saved?.filter||'';
+  $('directory-up').disabled=!dir;
+  if(!directoryWide.matches)$('go-up').disabled=!dir;
+  const trail=breadcrumbs(dir,true);
+  crumbs.replaceChildren(...trail.childNodes);
+  crumbs.scrollLeft=crumbs.scrollWidth;
+  showLoading(list);
+  try{
+    if(excluded(dir))throw new Error('该目录未公开。');
+    const entries=await dirEntries(commit,dir);
+    if(serial!==directory.serial||commit.sha!==state.current?.sha)return;
+    const fragment=document.createDocumentFragment();
+    const selected=state.mode==='read'?state.file:state.mode==='changes'?state.changeFile?.path:'';
+    let current;
+    for(const entry of entries){
+      const path=(dir?dir+'/':'')+entry.name;
+      const folder=entry.type==='tree';
+      const row=folder?routeLink(entry.name+'/',{view:'files',dir:path},'file-row folder'):
+        routeLink(entry.name,{view:'read',file:path,from:'files'},'file-row');
+      if(path===selected){
+        current=row;
+        row.setAttribute('aria-current','page');
+        if(!entry.name.toLowerCase().includes(filter.value.trim().toLowerCase()))filter.value='';
+      }
+      fragment.append(row);
+    }
+    fragment.append(el('p','empty'));
+    list.replaceChildren(fragment);
+    filterDirectory();
+    list.scrollTop=saved?.top||0;
+    if(current){
+      const row=current.getBoundingClientRect(),panel=list.getBoundingClientRect();
+      if(row.top<panel.top||row.bottom>panel.bottom)list.scrollTop+=row.top-panel.top-list.clientHeight/3;
+    }
+  }catch(e){
+    if(serial===directory.serial)showError(list,e,()=>renderDirectory(dir));
+  }
 }
 
 async function renderReader(parent,serial){

@@ -51,6 +51,12 @@ export function upRoute(route){
   const dir=parentOf(route.dir);
   return route.view==='files'?{view:'files',dir}:folderRoute(dir);
 }
+// Old file URLs still open a drawer. In-page folder clicks keep the current document.
+export function directoryTarget(route,currentSha,restoring=false){
+  if(route.view!=='files')return {page:route,folder:null};
+  const page=restoring||currentSha!==route.v?{view:'home',v:route.v}:null;
+  return {page,folder:route.dir||''};
+}
 export function fileDirectory(route){
   if(route.view==='changes'&&route.change)return parentOf(route.change);
   if(route.view==='read')return parentOf(route.file||'README.md');
