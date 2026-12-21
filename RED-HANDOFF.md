@@ -44,9 +44,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | 编号 | 专题 | 交付重点 | 目标目录 | 状态 |
 | --- | --- | --- | --- | --- |
 | F2 | 开源 C2 框架架构对照 | Mythic、Havoc、Empire 等的任务模型、payload 生成、profile 与模块机制对照 | 知识库/网络流量/控制通道与远程任务/开源C2框架架构 | WangWei_CM认领 |
-| G4 | 容器逃逸机制 | 特权容器、挂载与 cgroup、CAP_SYS_ADMIN、namespace、runc 等运行时漏洞与加固 | 知识库/云与容器/容器与云原生/容器逃逸 | 待认领 |
-| G5 | Kubernetes 攻击面 | RBAC、ServiceAccount Token、etcd、kubelet、Admission Controller、NetworkPolicy 与审计 | 知识库/云与容器/容器与云原生/Kubernetes攻击面 | 待认领 |
-| H1 | Windows 审计与 Sysmon 事件拆解 | 关键事件 ID 与字段、配置基线、采集链与日志缺失场景 | 知识库/检测响应/检测工程与证据/Windows审计与Sysmon | 待认领 |
 | H2 | Sigma 与 YARA 规则拆解 | 规则语法、字段修饰符、转换与误报治理，结合库内规则库写中文注释 | 知识库/检测响应/检测工程与证据/Sigma与YARA规则拆解 | 待认领 |
 | H3 | 网络检测与协议日志 | Suricata 规则与 Zeek 日志字段、协议解析、常见攻击流量特征与规避面 | 知识库/检测响应/检测工程与证据/网络检测与协议日志 | 待认领 |
 | H4 | 遥测覆盖对比与盲区分析 | 用户态钩子、内核回调、ETW-TI、驱动各自可见范围对照，给出覆盖矩阵与验证方法 | 知识库/检测响应/检测工程与证据/遥测覆盖与盲区 | 待认领 |
