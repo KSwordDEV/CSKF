@@ -42,6 +42,7 @@ export function folderRoute(dir){
   return {view:'files',dir};
 }
 export function upRoute(route){
+  if(route.view==='changes'&&route.change)return {view:'files',dir:parentOf(route.change)};
   if(route.view==='read'){
     const dir=parentOf(route.file||'README.md');
     return route.from==='files'?{view:'files',dir}:folderRoute(dir);
@@ -51,6 +52,7 @@ export function upRoute(route){
   return route.view==='files'?{view:'files',dir}:folderRoute(dir);
 }
 export function fileDirectory(route){
+  if(route.view==='changes'&&route.change)return parentOf(route.change);
   if(route.view==='read')return parentOf(route.file||'README.md');
   if(route.view==='routes')return '学习任务/学习路线';
   if(route.view==='tasks')return '学习任务';

@@ -32,6 +32,8 @@ assert.deepEqual(upRoute({view:'read',file:'学习任务/学习路线/起步.md'
 assert.deepEqual(upRoute({view:'read',file:'学习任务/练习.md'}),{view:'tasks'});
 assert.deepEqual(upRoute({view:'search',dir:'知识库/云与容器'}),{view:'home'});
 assert.equal(fileDirectory(category),dir);
+assert.equal(fileDirectory({view:'changes',change:file}),dir);
+assert.deepEqual(upRoute({view:'changes',change:file}),raw);
 assert.equal(fileDirectory({view:'read',file}),dir);
 assert.equal(fileDirectory({view:'routes'}),'学习任务/学习路线');
 assert.equal(fileDirectory({view:'tasks'}),'学习任务');
