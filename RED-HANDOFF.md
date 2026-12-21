@@ -425,7 +425,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-ENT-08 | 横向通道选择 | 按协议可达性、凭据类型、工具版本与防病毒状态选择 PSExec/SMBExec/WMI/WinRM/DCOM/SchTasks/RDP | `场景入口/横向通道选择.md` | 候选 |
 | R-ENT-09 | 执行后确认与证据留存 | 如何确认命令真正执行、输出落盘、证书/会话/票据保存与时间记录 | `场景入口/执行确认.md` | 候选 |
 | R-ENT-10 | 失败回退与停止条件 | 失败分支汇总：认证失败、签名阻断、防火墙、EDR 拦截、输出为空；以及授权边界与停止条件 | `场景入口/失败回退与停止.md` | 候选 |
-| R-ENT-11 | Web 站点到利用链入口 | 从指纹与暴露面到漏洞类型分支（信息泄露、认证、注入、反序列化、文件上传），每类的验证目标、命令卡与停止条件 | `场景入口/Web利用链.md` | 候选 |
 | R-ENT-12 | AD 域全链路入口 | 无凭据、低权域账户、机器账户三种起点，对应枚举、提权、横向到域控的分支与所需凭据 | `场景入口/AD全链路.md` | 候选 |
 | R-ENT-13 | 云账号权限提升入口 | 从泄露密钥、实例角色或低权账号出发，按云厂商分支到权限枚举、提权与资源访问 | `场景入口/云提权路径.md` | 候选 |
 | R-ENT-14 | 单机失陷到内网移动入口 | 拿到一台主机 shell 后：本机信息、凭据、网络位置、可达网段，再选横向通道 | `场景入口/单机到内网.md` | 候选 |
@@ -443,9 +442,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
 | R-REC-01 | DNS 与子域枚举 | `dig`/`nslookup`、区域传送检查、常见记录类型，输出样例与失败输出 | `信息收集/DNS与子域.md` | 候选 |
-| R-REC-02 | 证书透明与 TLS 证书 | `curl`/`openssl s_client` 读取证书、SAN、有效期、签发者；适用条件与版本差异 | `信息收集/TLS证书.md` | 候选 |
-| R-REC-03 | 端口与服务识别 | `nmap` 常用参数组合、NSE 脚本选择、速率与授权边界、结果解读 | `信息收集/端口与服务.md` | 候选 |
-| R-REC-04 | Web 指纹与目录 | `curl -I`、常见指纹头、目录枚举命令卡、误报与 WAF 识别 | `信息收集/Web指纹.md` | 候选 |
 | R-REC-05 | SMB 共享与版本 | `smbclient`、`netexec smb`、匿名/来宾/认证枚举，签名要求与版本线索 | `信息收集/SMB枚举.md` | 候选 |
 | R-REC-06 | LDAP 与目录查询 | `ldapsearch` 匿名/绑定、base/scope/filter 写法、分页与属性选择 | `信息收集/LDAP查询.md` | 候选 |
 | R-REC-07 | WinRM、WMI、RDP 可达性 | 5985/5986/135/3389 探测命令、返回差异、凭据需求 | `信息收集/远程管理端口.md` | 候选 |
@@ -463,44 +459,28 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-WEB-01 | curl 基础请求 | GET/POST、`-i`/`-v`/`-sS`/`-L`、超时与重试、编码输出 | `Web命令卡/curl基础.md` | 候选 |
-| R-WEB-02 | curl 认证与 Cookie | `-u`、`-b`/`-c`、Bearer 头、会话复用、401/403 判别 | `Web命令卡/curl认证与Cookie.md` | 候选 |
-| R-WEB-03 | curl 数据提交 | `--data`/`--data-urlencode`、`-F` 文件上传、`--json` 与 Content-Type 差异 | `Web命令卡/curl数据提交.md` | 候选 |
 | R-WEB-04 | curl 代理、DNS 与 TLS 选项 | `--proxy`、`--resolve`、`-k` 的前提、`--http1.1`、限速与超时 | `Web命令卡/curl代理与TLS.md` | 候选 |
 | R-WEB-05 | 原始 HTTP 报文发送 | `--raw`/`--path-as-is`、自定义头、HTTP/1.0 与分块请求、重复头 | `Web命令卡/原始HTTP报文.md` | 候选 |
 | R-WEB-06 | wget/httpie 替代写法 | 递归、限速、保存响应、与 curl 的行为差异 | `Web命令卡/下载与替代工具.md` | 候选 |
-| R-WEB-07 | ffuf 目录枚举 | `-u`/`-w`、状态码/长度/字数过滤、并发与速率、自动校准 | `Web命令卡/ffuf目录枚举.md` | 候选 |
 | R-WEB-08 | ffuf 虚拟主机与参数枚举 | Host 头枚举、`-X` 方法、POST JSON 枚举、结果排序 | `Web命令卡/ffuf主机与参数.md` | 候选 |
-| R-WEB-09 | gobuster 模式 | `dir`/`vhost`/`dns`，扩展名、排除码、输出文件 | `Web命令卡/gobuster.md` | 候选 |
 | R-WEB-10 | feroxbuster 递归扫描 | 递归深度、过滤、限速、状态码黑名单、自动保存 | `Web命令卡/feroxbuster.md` | 候选 |
-| R-WEB-11 | dirsearch 与 dirb | 常用参数、线程、字典、默认响应判别与误报 | `Web命令卡/dirsearch与dirb.md` | 候选 |
 | R-WEB-12 | Web 字典选择 | SecLists 分类、raft 文件、语言/框架专用路径、字典裁剪 | `Web命令卡/字典选择.md` | 候选 |
-| R-WEB-13 | whatweb 站点指纹 | 激进级别、插件选择、JSON 输出、常见误报 | `Web命令卡/whatweb.md` | 候选 |
-| R-WEB-14 | 手工站点指纹 | 响应头、Cookie、HTML 特征、JS 文件名、错误页与默认页判别 | `Web命令卡/手工指纹.md` | 候选 |
 | R-WEB-15 | WAF 识别 | wafw00f 用法、响应特征、与拦截率配合的判断限制 | `Web命令卡/WAF识别.md` | 候选 |
-| R-WEB-16 | nuclei 基础扫描 | 模板类别与标签、severity 过滤、速率、无回显模板的局限 | `Web命令卡/nuclei基础.md` | 候选 |
 | R-WEB-17 | nuclei 自定义模板 | 请求/匹配器/提取器结构、DSL、误报与版本写法 | `Web命令卡/nuclei模板.md` | 候选 |
-| R-WEB-18 | nikto 扫描与解读 | 常用参数、Tuning、结果条目含义、误报与代理配置 | `Web命令卡/nikto.md` | 候选 |
 | R-WEB-19 | CMS 指纹与专用工具 | droopescan/joomscan/cmsmap 用法与适用 CMS | `Web命令卡/CMS扫描.md` | 候选 |
 | R-WEB-20 | wpscan 枚举 | `--enumerate` 用户/插件/主题、API token、漏洞查询与版本对照 | `Web命令卡/wpscan.md` | 候选 |
 | R-WEB-21 | API 端点发现 | kiterunner/ffuf 的 API 词表、版本前缀、JSON 响应判别 | `Web命令卡/API端点发现.md` | 候选 |
 | R-WEB-22 | 隐藏参数枚举 | Arjun 用法、GET/POST/JSON 参数出处与绕过提示 | `Web命令卡/参数枚举.md` | 候选 |
-| R-WEB-23 | HTTP 方法枚举 | OPTIONS/TRACE/PUT/DELETE，方法白名单判断与权限验证 | `Web命令卡/HTTP方法枚举.md` | 候选 |
-| R-WEB-24 | 敏感文件与备份发现 | `.git`、`.env`、备份后缀、`swagger.json`、目录列表、`.DS_Store` | `Web命令卡/敏感文件发现.md` | 候选 |
-| R-WEB-25 | sqlmap 基础注入检测 | `-u`、`--data`、Cookie、注入点标记 `*`、检测阶段解释 | `Web命令卡/sqlmap基础.md` | 候选 |
 | R-WEB-26 | sqlmap 请求定制 | `-r` 文件、`--level`/`--risk`、`--headers`、`--random-agent`、`--delay`/`--threads` | `Web命令卡/sqlmap请求定制.md` | 候选 |
-| R-WEB-27 | sqlmap 数据枚举 | `--dbs`/`--tables`/`--columns`/`--dump`、`--exclude-sysdbs`、分页与导出 | `Web命令卡/sqlmap枚举.md` | 候选 |
 | R-WEB-28 | sqlmap 文件与命令能力 | `--is-dba`、`--file-read`/`--file-write`、`--os-shell` 的前提与证据 | `Web命令卡/sqlmap文件与命令.md` | 候选 |
 | R-WEB-29 | sqlmap 选项与 WAF 场景 | tamper 脚本常见选择、`--technique`、`--flush-session`、失败输出解读 | `Web命令卡/sqlmap选项.md` | 候选 |
 | R-WEB-30 | NoSQL 注入测试 | MongoDB 操作符 `$ne`/`$gt`/`$regex`、JSON 类型差异、curl/mongosh 验证 | `Web命令卡/NoSQL注入.md` | 候选 |
 | R-WEB-31 | XSS 自动探测 | dalfox 参数、输出回归、DOM 型与反射型区分、请求头注入 | `Web命令卡/XSS探测.md` | 候选 |
 | R-WEB-32 | XSS 上下文手工验证 | HTML/属性/脚本/URL/CSS 上下文 payload 与编码差异 | `Web命令卡/XSS上下文.md` | 候选 |
 | R-WEB-33 | SSTI 探测 | 各模板引擎探测表达式、算术回显判断、sstimap 用法 | `Web命令卡/SSTI探测.md` | 候选 |
-| R-WEB-34 | 命令注入探测 | 分隔符、时间盲注判据、commix 用法与回显差异 | `Web命令卡/命令注入.md` | 候选 |
 | R-WEB-35 | 本地与远程文件包含 | wrapper 用法、路径遍历、日志投毒前提、回显与盲读判别 | `Web命令卡/文件包含.md` | 候选 |
 | R-WEB-36 | SSRF 探测 | 内网地址、云元数据、`file://`、`gopher://`、DNS 回连与过滤绕过说明 | `Web命令卡/SSRF探测.md` | 候选 |
 | R-WEB-37 | XXE 探测 | 外部实体 payload、盲 XXE 带外验证、DTD 结构、解析器差异 | `Web命令卡/XXE探测.md` | 候选 |
-| R-WEB-38 | 文件上传测试 | multipart 形式、扩展名/MIME/内容检测绕过、上传路径与命名 | `Web命令卡/文件上传.md` | 候选 |
 | R-WEB-39 | Java 反序列化探测 | ysoserial payload 生成命令、类路径/依赖前提、带外探测方式 | `Web命令卡/Java反序列化.md` | 候选 |
 | R-WEB-40 | .NET 反序列化探测 | ysoserial.net 格式与参数、ViewState/Json.NET 等场景线索 | `Web命令卡/DotNet反序列化.md` | 候选 |
 | R-WEB-41 | PHP 反序列化与 phar | phpggc 用法、POP 链前提、phar 扩展触发条件 | `Web命令卡/PHP反序列化.md` | 候选 |
@@ -512,19 +492,14 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-WEB-47 | WebSocket 测试 | websocat 连接、Origin/认证头、消息格式、授权与越权验证 | `Web命令卡/WebSocket测试.md` | 候选 |
 | R-WEB-48 | HTTP 请求走私探测 | CL/TE 组合、前后端解析差异、无危害探测方法与局限 | `Web命令卡/请求走私.md` | 候选 |
 | R-WEB-49 | Host 与转发头测试 | Host/X-Forwarded-Host/Forwarded 在不同组件的作用、密码重置链接场景 | `Web命令卡/主机与转发头.md` | 候选 |
-| R-WEB-50 | 缓存相关测试 | X-Cache/缓存键、Vary、未认证缓存、缓存欺骗路径、边界条件 | `Web命令卡/缓存测试.md` | 候选 |
-| R-WEB-51 | CORS 测试 | Origin 回显、ACAO/ACAC 组合、带凭据请求、null 源 | `Web命令卡/CORS测试.md` | 候选 |
 | R-WEB-52 | CRLF 注入与响应拆分 | 编码、不同中间件处理、回显判据 | `Web命令卡/CRLF注入.md` | 候选 |
-| R-WEB-53 | 开放重定向探测 | 参数与路径形式、跳转链、白名单绕过、仅回显判断 | `Web命令卡/开放重定向.md` | 候选 |
 | R-WEB-54 | 路径规范化与绕过 | `--path-as-is`、编码变体、分号/重复斜杠、不同服务器归一化顺序 | `Web命令卡/路径规范化.md` | 候选 |
 | R-WEB-55 | 常见中间件版本线索 | Tomcat/Spring/Struts/WebLogic/Shiro/Log4j/Jenkins 的响应线索与版本核对入口 | `Web命令卡/中间件版本线索.md` | 候选 |
 | R-WEB-56 | Web 管理后台访问线索 | 默认路径、默认账户、登录限速、只读探测方法与授权边界 | `Web命令卡/管理后台线索.md` | 候选 |
-| R-WEB-57 | 登录口口令测试 | hydra http-post-form 语法、失败字符串判断、限速、锁定风险 | `Web命令卡/登录口测试.md` | 候选 |
 | R-WEB-58 | ZAP 与 Burp 命令行/自动化 | ZAP baseline/full scan、认证上下文、Burp 代理配合 curl、报告导出 | `Web命令卡/代理工具自动化.md` | 候选 |
 | R-WEB-59 | 反向与绑定 shell 对照 | bash/nc/python/perl/php/powershell 的写法、编码、回连地址占位符与监听方式 | `Web命令卡/反弹Shell对照.md` | 候选 |
 | R-WEB-60 | TTY 升级与执行确认 | pty、stty、socat、rlwrap；`id`/`whoami`/`hostname` 验证执行结果 | `Web命令卡/TTY与执行确认.md` | 候选 |
 | R-WEB-61 | 下载与文件传输 | curl/wget/certutil/bitsadmin 的受控下载、校验、路径与失败输出 | `Web命令卡/文件传输.md` | 候选 |
-| R-WEB-62 | Web 命令卡实测清单 | 在授权靶场逐个核对命令、预期输出、失败分支与证据状态升级流程 | `Web命令卡/实测清单.md` | 候选 |
 
 ### 四、命令卡：扫描工具与结果判读
 
@@ -534,8 +509,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | --- | --- | --- | --- | --- |
 | R-SCN-01 | 扫描范围与授权边界 | 目标清单、时间窗、速率上限、禁止网段、结果保存模板 | `扫描/范围与授权.md` | 候选 |
 | R-SCN-02 | nmap 主机发现 | `-sn`、ARP/Ping/ICMP 方式、不同网络位置的结果差异 | `扫描/nmap主机发现.md` | 候选 |
-| R-SCN-03 | nmap 端口扫描方式 | `-sS`/`-sT`/`-sU`、端口范围、`-Pn`、权限前提与耗时 | `扫描/nmap端口扫描.md` | 候选 |
-| R-SCN-04 | nmap 服务与版本探测 | `-sV`、强度/超时、`--version-all`、结果置信度与误报 | `扫描/nmap服务探测.md` | 候选 |
 | R-SCN-05 | nmap NSE 脚本 | 分类选择、`--script-args`、safe/default/vuln 差别、脚本输出解读 | `扫描/nmap脚本.md` | 候选 |
 | R-SCN-06 | nmap 操作系统与路由 | `-O`、`--osscan-guess`、traceroute、TTL 推断与不确定项 | `扫描/nmap系统识别.md` | 候选 |
 | R-SCN-07 | nmap 性能与输出 | `-T` 模板、`--min-rate`/`--max-retries`、`-oX/-oN/-oG` 及转换 | `扫描/nmap性能与输出.md` | 候选 |
