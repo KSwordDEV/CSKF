@@ -1,6 +1,6 @@
 import { marked } from './vendor/marked.js';
 
-import { createGuide, searchGuide, subjectRows, quickLinks, routeName, parentOf, pretty, stem, isPrivate } from './guide.js?v=1';
+import { createGuide, searchGuide, subjectRows, topicExamples, routeName, parentOf, folderRoute, upRoute, fileDirectory, pretty, stem, articleName, readingBody, isPrivate } from './guide.js?v=2';
 
 let REPO, GH, API, RAW;
 function repository(name){
@@ -36,7 +36,7 @@ const navigation={history:false,files:filesWide.matches};
 const guideModes=['home','routes','tasks','recent','search','files'];
 const views=[...guideModes,'read','changes'];
 const recentKey='cskf.reading.v1';
-let previousPage=null, beforeSearch=null, activeRecord=null, inputTimer, scrollTimer;
+let activeRecord=null, inputTimer, scrollTimer;
 const dirname=parentOf;
 const excluded=isPrivate;
 
@@ -49,7 +49,7 @@ function syncNavigation(){
   $('history-toggle').setAttribute('aria-expanded',String(navigation.history));
   $('files-toggle').hidden=!hasPanel;
   $('files-toggle').setAttribute('aria-expanded',String(visible));
-  $('files-toggle').textContent=state.mode==='changes'?'文件':'目录';
+  $('files-toggle').textContent=state.mode==='changes'?'清单':'章节';
 }
 function setNavigation(which,open){
   navigation[which]=open;
@@ -123,14 +123,14 @@ function parseRoute(){
   const h=new URLSearchParams(location.hash.slice(1));
   const view=views.includes(h.get('view'))?h.get('view'):(h.has('file')?'read':'home');
   const r={view,v:h.get('v')||state.latestSha};
-  for(const key of ['file','dir','q','anchor','change']){
+  for(const key of ['file','dir','q','anchor','change','from']){
     if(h.get(key))r[key]=h.get(key);
   }
   return r;
 }
 function address(route){
   const params=new URLSearchParams({v:route.v||state.current?.sha||state.latestSha,view:route.view});
-  for(const key of ['file','dir','q','anchor','change'])if(route[key])params.set(key,route[key]);
+  for(const key of ['file','dir','q','anchor','change','from'])if(route[key])params.set(key,route[key]);
   return '#'+params.toString();
 }
 function currentAddress(){return address(state.route);}
@@ -143,13 +143,6 @@ function routeLink(label,route,cls='',options={}){
   return a;
 }
 function docLink(text,path,cls=''){return routeLink(text,{view:'read',file:path},cls);}
-function folderRoute(dir){
-  if(dir==='学习任务/学习路线')return {view:'routes'};
-  if(dir==='学习任务')return {view:'tasks'};
-  if(dir==='知识库')return {view:'home'};
-  if(dir.startsWith('知识库/')||dir.startsWith('学习任务/')||dir==='项目文档'||dir.startsWith('项目文档/'))return {view:'home',dir};
-  return {view:'files',dir};
-}
 function updateHash(){
   if(state.mode!=='changes'||!state.changeFile)return;
   state.route.change=state.changeFile.path;
@@ -192,6 +185,7 @@ function selectVersion(sha){
 }
 function updateToolbar(keepInput){
   const c=state.current, latest=c.sha===state.latestSha, diff=state.mode==='changes';
+  document.body.dataset.view=state.mode;
   $('sha').textContent=short(c.sha);
   $('version-short').textContent=latest?'最新':short(c.sha);
   $('history-toggle').title=short(c.sha)+' · '+c.message.split('\n')[0];
@@ -200,9 +194,8 @@ function updateToolbar(keepInput){
   $('commit-link').href=GH+'/commit/'+c.sha;
   $('latest').classList.toggle('hidden',!latest);
   document.querySelector('.version-head').hidden=!diff;
-  $('changes-tab').textContent=diff?'返回':'变更';
   $('changes-tab').setAttribute('aria-pressed',String(diff));
-  $('home-link').href=address({view:'home'});
+  updatePrimary();
   $('past-version').hidden=latest||diff;
   if(!latest&&!diff)$('past-version').replaceChildren(
     link(short(c.sha),GH+'/commit/'+c.sha),el('span','',c.message.split('\n')[0]),
@@ -216,12 +209,10 @@ async function go(target,{replace=false,pop=false,y=0,initial=false,keepInput=fa
   if(!initial&&!pop)rememberPosition();
   if(pop)saveRecord();
   if(!keepInput)$('find').blur();
-  if(r.view==='changes'&&state.mode!=='changes')previousPage={route:{...state.route},y:scrollY};
-  if(!pop&&r.view==='search'&&state.mode!=='search')beforeSearch={route:{...state.route},y:scrollY};
   if(!pop&&!initial){
     const url=address(r);
-    if(!replace&&location.hash!==url)history.pushState({y},'',url);
-    else history.replaceState({y},'',url);
+    if(!replace&&location.hash!==url)history.pushState({y,depth:(history.state?.depth||0)+1},'',url);
+    else history.replaceState({y,depth:history.state?.depth||0},'',url);
   }
   activeRecord=null;
   closeOverlays();
@@ -248,6 +239,8 @@ async function go(target,{replace=false,pop=false,y=0,initial=false,keepInput=fa
     else if(r.view==='files')await renderFilesPage(box,r.dir||'',serial);
     else await renderGuide(box,serial);
     if(serial!==state.viewSerial)return;
+    const trail=box.querySelector('.path-bar .breadcrumbs');
+    if(trail)trail.scrollLeft=trail.scrollWidth;
     if(y>0)window.scrollTo(0,y);
     else if(r.anchor&&r.view==='read'){
       const node=[...box.querySelectorAll('article [data-anchor]')].find(n=>n.dataset.anchor===decodeSafe(r.anchor));
@@ -273,9 +266,8 @@ function startSearch(){
   go({view:'search',q,dir:same?state.route.dir:''},{replace:same,keepInput:true});
 }
 function leaveSearch(){
-  const back=beforeSearch||{route:{view:'home'},y:0};
-  if(back.route.v && back.route.v!==state.current.sha)go({view:'home'},{replace:true});
-  else go(back.route,{replace:true,y:back.y});
+  if(history.state?.depth)history.back();
+  else go({view:'home'},{replace:true});
 }
 $('find').oninput=e=>{
   clearTimeout(inputTimer);
@@ -297,15 +289,10 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();$('find').focus();$('find').select();
   }
 });
-$('home-link').onclick=e=>{
-  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();if(state.latestSha)go({view:'home'});
-};
+$('go-back').onclick=()=>{if(history.state?.depth)history.back();};
+$('go-up').onclick=()=>go(upRoute(state.route));
 $('changes-tab').onclick=()=>{
-  if(!state.current)return;
-  if(state.mode!=='changes')go({view:'changes'});
-  else if(previousPage)go({...previousPage.route,v:state.current.sha},{y:previousPage.route.v===state.current.sha?previousPage.y:0});
-  else go({view:'home'});
+  if(state.current&&state.mode!=='changes')go({view:'changes'});
 };
 $('copy-link').onclick=copyAddress;
 window.addEventListener('popstate',()=>{if(state.latestSha)go(parseRoute(),{pop:true,y:history.state?.y||0});});
@@ -356,29 +343,39 @@ function breadcrumbs(dir,raw=false){
   }
   return nav;
 }
+function pathBar(dir){
+  const r=state.route,bar=el('div','path-bar');
+  const trail=breadcrumbs(dir,r.view==='files'||r.from==='files');
+  if(r.file==='README.md')trail.append(el('span','sep','/'),el('span','','项目说明'));
+  bar.append(trail);
+  return bar;
+}
 function readerLabel(d){
   if(!d.index)return d.label;
   if(/^README$/i.test(d.label)||d.label==='目录')return pretty(title(d.dir))+'导读';
   return d.label;
 }
-function singleOrFolder(folder){
-  if(!folder.children.length&&folder.pages.length===1)return {view:'read',file:folder.pages[0].path};
-  return folderRoute(folder.dir);
-}
-function introTabs(){
-  const nav=el('nav','guide-tabs');nav.setAttribute('aria-label','查找资料');
-  for(const [view,label] of [['home','按主题'],['routes','学习路线'],['tasks','练习任务'],['recent','最近阅读']]){
-    const a=routeLink(label,{view});
-    if(state.mode===view)a.setAttribute('aria-current','page');
+function updatePrimary(){
+  const r=state.route,up=upRoute(r),nav=$('primary');
+  $('go-back').disabled=!history.state?.depth;
+  $('go-up').disabled=r.view==='home'&&!r.dir;
+  $('go-up').title=up.dir?pretty(title(up.dir)):({home:'主题首页',files:'全部文件',routes:'学习路线',tasks:'练习任务'})[up.view];
+  nav.replaceChildren();
+  const dir=fileDirectory(r);
+  const current=r.view==='read'?(r.from==='files'?'files':folderRoute(dir).view):r.view;
+  for(const [view,label] of [['home','主题首页'],['routes','学习路线'],['tasks','练习任务'],['recent','最近阅读'],['files','文件目录']]){
+    const target=view==='files'?{view,dir}:{view};
+    const a=routeLink(label,target);
+    if(view===current)a.setAttribute('aria-current','page');
+    if(view==='files')a.title=target.dir?'查看目录 '+target.dir:'查看全部文件';
     nav.append(a);
   }
-  return nav;
 }
 function footer(){
   const foot=el('nav','guide-foot');foot.setAttribute('aria-label','项目');
   const win=el('a','mobile-tool','Winbindex');win.href='./winbindex/';
-  foot.append(win,docLink('项目说明 · README','README.md'),routeLink('项目文档',folderRoute('项目文档')),
-    routeLink('全部文件',{view:'files'}),link('GitHub ↗',GH));
+  if(state.mode!=='home'||state.route.dir)foot.append(win);
+  foot.append(docLink('项目说明 · README','README.md'),routeLink('项目文档',folderRoute('项目文档')),link('GitHub ↗',GH));
   return foot;
 }
 function resumeLink(record,showVersion=false){
@@ -388,6 +385,33 @@ function resumeLink(record,showVersion=false){
   else if(record.v!==state.latestSha)a.append(el('small','',short(record.v)));
   return a;
 }
+function winbindexCard(){
+  const a=el('a','topic-card winbindex-card');
+  a.href='./winbindex/';
+  a.append(el('strong','','Winbindex'),el('span','topic-meta','按版本查找和下载 Windows 二进制文件'));
+  const arrow=el('span','topic-arrow','→');
+  arrow.setAttribute('aria-hidden','true');
+  a.append(arrow);
+  return a;
+}
+function topicGrid(folders,withExamples=false){
+  const grid=el('div','topic-grid');
+  for(const folder of folders){
+    const card=routeLink('',folderRoute(folder.dir),'topic-card');
+    const name=pretty(folder.name);
+    const meta=el('span','topic-meta',folder.count+' 篇');
+    const examples=withExamples?topicExamples(folder):'';
+    if(examples)meta.append(el('span','topic-examples',examples));
+    const arrow=el('span','topic-arrow','→');
+    arrow.setAttribute('aria-hidden','true');
+    card.setAttribute('aria-label',name);
+    card.append(el('strong','',name),meta,arrow);
+    grid.append(card);
+    if(withExamples&&folder.name==='Windows')grid.append(winbindexCard());
+  }
+  if(withExamples&&!grid.querySelector('.winbindex-card'))grid.append(winbindexCard());
+  return grid;
+}
 function homePanel(box,guide){
   const latestRead=records().find(r=>r.v===state.current.sha||state.current.sha===state.latestSha);
   if(latestRead){
@@ -395,23 +419,8 @@ function homePanel(box,guide){
     resume.append(el('span','muted','继续阅读'),resumeLink(latestRead));
     box.append(resume);
   }
-  const grid=el('div','subjects');
-  for(const [label,folders] of subjectRows(guide)){
-    const section=el('section','subject-group');
-    section.append(el('h2','',label));
-    for(const folder of folders){
-      const row=el('div','subject-row');
-      const primary=routeLink(pretty(folder.name),singleOrFolder(folder),'subject-title');
-      const subs=el('div','quick-links');
-      for(const child of quickLinks(folder)){
-        const a=routeLink(pretty(child.name),singleOrFolder(child));
-        a.title=child.name;subs.append(a);
-      }
-      row.append(primary,subs);section.append(row);
-    }
-    grid.append(section);
-  }
-  if(grid.children.length)box.append(grid);
+  const folders=subjectRows(guide).flatMap(([,rows])=>rows);
+  if(folders.length)box.append(topicGrid(folders,true));
   else box.append(el('p','empty','这个版本没有可用的主题目录。'));
 }
 function resultRow(d,context=true){
@@ -440,9 +449,9 @@ function pagesList(items,context=true){
 }
 function renderFolder(box,guide,dir){
   const folder=guide.folders.get(dir);
-  box.append(breadcrumbs(dirname(dir)));
+  box.append(pathBar(dir));
   const head=el('div','page-line');
-  head.append(el('h1','',pretty(title(dir))),routeLink('浏览文件',{view:'files',dir},'plain'));
+  head.append(el('h1','',pretty(title(dir))));
   box.append(head);
   if(!folder){
     box.append(el('p','empty','这个版本中没有该主题的公开文章。'));
@@ -450,19 +459,13 @@ function renderFolder(box,guide,dir){
   }
   const overview=folder.pages.find(d=>d.index);
   if(overview){
-    const intro=docLink('阅读导读',overview.path,'overview');
+    const intro=docLink('阅读概览',overview.path,'overview');
     if(overview.label!==title(dir))intro.append(el('span','',overview.label));
     box.append(intro);
   }
-  if(folder.children.length){
-    const grid=el('div','subtopics');
-    for(const sub of folder.children){
-      const a=routeLink('',singleOrFolder(sub),'subtopic');
-      a.append(el('span','',pretty(sub.name)),el('small','',sub.count+' 篇'));
-      grid.append(a);
-    }
-    box.append(grid);
-  }
+  const grid=topicGrid(folder.children);
+  if(dir==='知识库/Windows'||dir==='知识库/二进制')grid.prepend(winbindexCard());
+  if(grid.children.length)box.append(grid);
   const articles=folder.pages.filter(d=>!d.index);
   if(articles.length)box.append(pagesList(articles,false));
 }
@@ -519,10 +522,12 @@ function searchPanel(box,guide,r){
   const selected=groups.has(r.dir)?r.dir:'';
   const filtered=selected?hits.filter(d=>d.dir===selected||d.dir.startsWith(selected+'/')):hits;
   const head=el('div','page-line');
-  head.append(el('h1','',filtered.length+' 篇匹配'),button('退出搜索','plain',leaveSearch));
+  head.append(el('h1','',filtered.length+' 篇匹配'));
   box.append(head);
+  const showTool=/^(winbindex|windows|windows\s*二进制(文件)?(下载)?|二进制文件下载|dll|exe|sys)$/i.test(r.q||'');
+  if(showTool)box.append(winbindexCard());
   if(!hits.length){
-    box.append(el('p','empty','没有匹配的主题、标题或文件名。试试更短的关键词。'));
+    if(!showTool)box.append(el('p','empty','没有匹配的主题、标题或文件名。试试更短的关键词。'));
     return;
   }
   const filters=el('nav','filters');filters.setAttribute('aria-label','筛选搜索结果');
@@ -539,7 +544,7 @@ function searchPanel(box,guide,r){
 async function renderGuide(parent,serial){
   const r=state.route,box=el('div','guide');
   if(r.view==='recent'){
-    box.append(introTabs());recentPanel(box);
+    recentPanel(box);
   }else{
     const guide=await guideFor(state.current);
     if(serial!==state.viewSerial)return;
@@ -547,7 +552,6 @@ async function renderGuide(parent,serial){
     if(r.view==='search')searchPanel(box,guide,r);
     else if(r.dir)renderFolder(box,guide,r.dir);
     else{
-      box.append(introTabs());
       if(r.view==='routes')routePanel(box,guide);
       else if(r.view==='tasks')taskPanel(box,guide);
       else homePanel(box,guide);
@@ -557,33 +561,47 @@ async function renderGuide(parent,serial){
   document.title=(r.q||title(r.dir||'')||({routes:'学习路线',tasks:'练习任务',recent:'最近阅读'})[r.view]||'主题导航')+' · 知识库';
 }
 async function renderFilesPage(parent,dir,serial){
+  const box=el('div','guide files-page');
+  box.append(pathBar(dir));
+  parent.replaceChildren(box);
+  const list=el('div','directory-list');
+  box.append(list);showLoading(list);
   const entries=await dirEntries(state.current,dir);
   if(serial!==state.viewSerial)return;
-  const box=el('div','guide files-page');
-  box.append(breadcrumbs(dir,true));
-  if(dir)box.append(routeLink('上一级',{view:'files',dir:dirname(dir)},'file-row'));
+  document.title=(title(dir)||'全部文件')+' · 文件目录';
+  list.replaceChildren();
+  if(entries.length>8){
+    const filter=el('input','search');
+    filter.type='search';filter.placeholder='筛选当前目录';filter.setAttribute('aria-label',filter.placeholder);
+    filter.oninput=()=>{
+      const query=filter.value.trim().toLowerCase();
+      for(const row of list.children)row.hidden=!row.textContent.toLowerCase().includes(query);
+    };
+    box.insertBefore(filter,list);
+  }
   for(const e of entries){
     const p=(dir?dir+'/':'')+e.name;
-    const row=e.type==='tree'?routeLink(e.name+'/',{view:'files',dir:p},'file-row folder'):docLink(e.name,p,'file-row');
-    box.append(row);
+    const row=e.type==='tree'?routeLink(e.name+'/',{view:'files',dir:p},'file-row folder'):routeLink(e.name,{view:'read',file:p,from:'files'},'file-row');
+    list.append(row);
   }
-  box.append(footer());parent.replaceChildren(box);
+  if(!entries.length)list.append(el('p','empty','此目录没有公开文件。'));
+  box.append(footer());
 }
 
 async function renderReader(parent,serial){
-  const c=state.current,path=state.file,dir=dirname(path),anchor=state.route.anchor;
+  const c=state.current,path=state.file,dir=dirname(path),from=state.route.from;
   if(excluded(path))throw new Error('该路径未公开。');
   let entries;
-  try{entries=await dirEntries(c,dir);}
+  // A catalog hit already contains the public siblings, even for deep folders.
+  const catalog=state.guide?.sha===c.sha?state.guide:null;
+  if(catalog?.paths.has(path)){
+    entries=catalog.folders.get(dir).pages.map(d=>({name:d.name,type:'blob',label:readerLabel(d)}));
+  }else try{entries=await dirEntries(c,dir);}
   catch(e){if(e.message!=='该目录在此版本不存在')throw e;entries=[];}
   if(serial!==state.viewSerial)return;
   const entry=entries.find(e=>e.name===title(path));
   if(entry?.type==='tree'){
-    const items=await dirEntries(c,path);
-    if(serial!==state.viewSerial)return;
-    const route=items.some(e=>e.name==='README.md'&&e.type==='blob')?
-      {view:'read',file:path+'/README.md',anchor}:{view:'files',dir:path};
-    return go(route,{replace:true});
+    return go(state.route.from==='files'?{view:'files',dir:path}:folderRoute(path),{replace:true});
   }
   if(!entry||entry.type!=='blob'){
     const empty=el('div','guide');
@@ -593,25 +611,21 @@ async function renderReader(parent,serial){
   }
   const layout=el('div','reader-layout'),side=el('aside','panel file-navigator'),doc=el('section','panel');
   side.id='file-navigator';side.setAttribute('aria-label','阅读目录');
-  const bar=el('div','doc-header');
-  const trail=breadcrumbs(dir);
-  if(path==='README.md')trail.append(el('span','sep','/'),el('span','','项目说明'));
-  else if(!dir)trail.append(el('span','sep','/'),routeLink('全部文件',{view:'files'}));
+  const bar=pathBar(dir);
   const tools=el('div','doc-actions');
   tools.append(button('复制链接','plain',copyAddress),link('原文件 ↗',gitUrl(c.sha,path)));
-  bar.append(trail,tools);
   const article=el('article','article');
   if(imageRe.test(path)){
     const img=el('img');img.src=rawUrl(c.sha,path);img.alt=title(path);article.append(img);
   }else if(textRe.test(path)){
     const txt=await fetchText(c.sha,path);
     if(serial!==state.viewSerial)return;
-    if(markdownRe.test(path))article.append(renderMarkdown(txt,c.sha,path,(file,section)=>go({view:'read',file,anchor:section})));
+    if(markdownRe.test(path))article.append(renderMarkdown(readingBody(txt),c.sha,path,(file,section)=>go({view:'read',file,from,anchor:section})));
     else article.append(el('h1','',title(path)),el('pre','',txt));
   }else article.append(el('p','muted','此格式不支持预览。'),link('在 GitHub 查看原文件 ↗',gitUrl(c.sha,path)));
   if(serial!==state.viewSerial)return;
   const heading=article.querySelector('h1');
-  const label=heading?.textContent?.trim()||stem(path);
+  const label=heading?.textContent?.trim()||entry.label||articleName(path);
   if(!heading&&markdownRe.test(path))article.prepend(el('h1','',label));
   document.title=label+' · 知识库';
   const headings=[...article.querySelectorAll('h2,h3')].filter(h=>h.textContent.trim());
@@ -626,12 +640,13 @@ async function renderReader(parent,serial){
     const outline=el('nav','outline');outline.setAttribute('aria-label','本文目录');
     outline.append(el('h2','side-heading','本文目录'));
     for(const node of headings){
-      const a=routeLink(node.textContent,{view:'read',file:path,anchor:node.dataset.anchor},'tree-item '+node.localName);
+      const a=routeLink(node.textContent,{view:'read',file:path,from,anchor:node.dataset.anchor},'tree-item '+node.localName);
       a.onclick=e=>{
         if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
         e.preventDefault();closeOverlays();rememberPosition();
         state.route.anchor=node.dataset.anchor;
-        if(location.hash!==currentAddress())history.pushState({},'',currentAddress());
+        if(location.hash!==currentAddress())history.pushState({depth:(history.state?.depth||0)+1},'',currentAddress());
+        $('go-back').disabled=false;
         node.scrollIntoView();
       };
       outline.append(a);
@@ -643,24 +658,24 @@ async function renderReader(parent,serial){
     (e.name===title(path)||!/^README\.md$/i.test(e.name)||state.guide?.sha!==c.sha||state.guide.paths.has(dir+'/'+e.name)));
   const position=siblings.findIndex(e=>e.name===title(path));
   const toPath=e=>(dir?dir+'/':'')+e.name;
-  const itemLabel=e=>/^README\.md$/i.test(e.name)?(dir?'目录导读':'项目说明'):stem(e.name);
+  const itemLabel=e=>/^README\.md$/i.test(e.name)?(dir?'目录导读':'项目说明'):e.label||articleName(e.name);
   if(dir&&siblings.length>1){
     other.append(el('h2','side-heading','同目录文章'));
     for(const e of siblings){
-      const a=docLink(itemLabel(e),toPath(e),'tree-item');
+      const a=routeLink(itemLabel(e),{view:'read',file:toPath(e),from},'tree-item');
       if(e.name===title(path)){a.classList.add('active');a.setAttribute('aria-current','page');}
       other.append(a);
     }
   }
-  other.append(routeLink('查看目录文件',{view:'files',dir},'tree-item all-files'));
   side.append(other);
+  bar.append(tools);
   doc.append(bar,article);
   if(dir&&position>=0&&siblings.length>1){
     const next=el('nav','neighbors');next.setAttribute('aria-label','相邻文章');
     for(const [offset,text] of [[-1,'上一篇'],[1,'下一篇']]){
       const e=siblings[position+offset];
       if(!e){next.append(el('span'));continue;}
-      const a=docLink('',toPath(e));a.append(el('small','',text),el('span','',itemLabel(e)));next.append(a);
+      const a=routeLink('',{view:'read',file:toPath(e),from});a.append(el('small','',text),el('span','',itemLabel(e)));next.append(a);
     }
     doc.append(next);
   }
