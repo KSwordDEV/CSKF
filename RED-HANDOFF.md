@@ -43,7 +43,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 
 | 编号 | 专题 | 交付重点 | 目标目录 | 状态 |
 | --- | --- | --- | --- | --- |
-| A2 | ETW 架构与遥测绕过 | Provider/会话/消费者模型、EtwEventWrite 调用链、TI Provider 与 .NET ETW、常见篡改路径与补盲方向 | 知识库/红队与对抗/终端检测机制深挖/ETW架构与绕过 | WangWei_CM认领 |
 | A5 | 调用栈欺骗 | 栈回溯原理、栈帧伪造、线程栈欺骗实现拆解、参数欺骗与检测点 | 知识库/红队与对抗/终端检测机制深挖/调用栈欺骗 | WangWei_CM认领 |
 | A6 | 进程注入全家族源码拆解 | CreateRemoteThread、APC、Early Bird、线程劫持、反射加载、sRDI、手动映射、Module Stomping、Process Hollowing、Doppelgänging、Herpaderping、CLR 注入、BOF | 知识库/红队与对抗/内存与执行环境/进程注入家族 | WangWei_CM认领 |
 | A7 | 睡眠混淆与内存加密 | 计时器与 APC 机制、Ekko/Foliage/DeathSleep 等公开实现的加密-休眠-恢复流程，以及内存扫描盲区 | 知识库/红队与对抗/终端检测机制深挖/睡眠混淆与内存加密 | WangWei_CM认领 |
