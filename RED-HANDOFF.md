@@ -44,7 +44,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | 编号 | 专题 | 交付重点 | 目标目录 | 状态 |
 | --- | --- | --- | --- | --- |
 | A5 | 调用栈欺骗 | 栈回溯原理、栈帧伪造、线程栈欺骗实现拆解、参数欺骗与检测点 | 知识库/红队与对抗/终端检测机制深挖/调用栈欺骗 | WangWei_CM认领 |
-| A6 | 进程注入全家族源码拆解 | CreateRemoteThread、APC、Early Bird、线程劫持、反射加载、sRDI、手动映射、Module Stomping、Process Hollowing、Doppelgänging、Herpaderping、CLR 注入、BOF | 知识库/红队与对抗/内存与执行环境/进程注入家族 | WangWei_CM认领 |
 | A7 | 睡眠混淆与内存加密 | 计时器与 APC 机制、Ekko/Foliage/DeathSleep 等公开实现的加密-休眠-恢复流程，以及内存扫描盲区 | 知识库/红队与对抗/终端检测机制深挖/睡眠混淆与内存加密 | WangWei_CM认领 |
 | C1 | Windows 启动链全景 | UEFI/Bootmgr、Winlogon、Explorer、Run 键、启动目录、服务、驱动、计划任务、COM、WMI、Active Setup 的触发顺序与可见性对照 | 知识库/红队与对抗/持久化与启动链/Windows启动链全景 | WangWei_CM认领 |
 | C2 | Linux 持久化全景 | systemd unit/timer/generator、cron/anacron、init.d、rc.local、ld.so.preload、PAM、SSH、dbus、套接字激活、包管理钩子 | 知识库/红队与对抗/持久化与启动链/Linux持久化全景 | WangWei_CM认领 |
