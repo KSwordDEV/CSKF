@@ -453,7 +453,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-WEB-45 | SAML 响应检查 | 解码、签名位置、断言字段、重放与时间窗判断（仅静态与授权测试） | `Web命令卡/SAML检查.md` | 候选 |
 | R-WEB-46 | GraphQL 探测 | introspection、字段枚举、别名批量、clairoyance 字典生成、graphql-cop 检查项 | `Web命令卡/GraphQL探测.md` | 候选 |
 | R-WEB-47 | WebSocket 测试 | websocat 连接、Origin/认证头、消息格式、授权与越权验证 | `Web命令卡/WebSocket测试.md` | 候选 |
-| R-WEB-48 | HTTP 请求走私探测 | CL/TE 组合、前后端解析差异、无危害探测方法与局限 | `Web命令卡/请求走私.md` | 候选 |
 | R-WEB-49 | Host 与转发头测试 | Host/X-Forwarded-Host/Forwarded 在不同组件的作用、密码重置链接场景 | `Web命令卡/主机与转发头.md` | 候选 |
 | R-WEB-52 | CRLF 注入与响应拆分 | 编码、不同中间件处理、回显判据 | `Web命令卡/CRLF注入.md` | 候选 |
 | R-WEB-54 | 路径规范化与绕过 | `--path-as-is`、编码变体、分号/重复斜杠、不同服务器归一化顺序 | `Web命令卡/路径规范化.md` | 候选 |

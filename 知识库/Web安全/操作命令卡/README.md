@@ -1,10 +1,10 @@
 # Web 操作命令卡
 
-本目录把 [RED-HANDOFF](../../../RED-HANDOFF.md) 第三、四批的 Web 命令卡任务（R-WEB-*）落成可复制语句，按「请求 → 响应判断 → 失败分支 → 证据保存」组织。每张卡引用 `知识库/Web安全/` 下的机制正文，命令里的占位符统一为 `<TARGET_IP>`、`<TARGET_PORT>`、`<USER>`、`<PASS>`、`<URL>`、`<WORDLIST>`、`<COOKIE>`，不写真实目标或真实凭据。
+本目录把 [RED-HANDOFF](../../../RED-HANDOFF.md) 第三、四批的 Web 命令卡任务（R-WEB-*）落成可复制语句，按「请求 → 响应判断 → 失败分支 → 证据保存」组织。每张卡引用 `知识库/Web安全/` 下的机制正文，命令里的占位符统一为 `<TARGET_IP>`、`<TARGET_PORT>`、`<HOST>`、`<USER>`、`<PASS>`、`<URL>`、`<WORDLIST>`、`<COOKIE>`、`<TICKET>`，不写真实目标或真实凭据。
 
 ## 证据状态与靶场说明
 
-- 本目录现有命令卡均为 `靶场实测`：在 Kali GNU/Linux Rolling 2026.3（WSL2，python3 3.14.8、Flask 3.1.3）的本地授权靶场上运行并保存原始输出。靶场只监听 `127.0.0.1:8080`，代码在仓库忽略目录 `work/redteam/lab-20261221/`，不提交。原始输出保存在同一目录的 `raw/run1.txt`–`raw/run7.txt`。
+- 本目录现有命令卡均为 `靶场实测`：除 R-WEB-48 在 WSL Ubuntu 24.04.4 + Python 3.12.3 + Node.js 18.19.1 + h11 0.16.0+dev 的本地前后端代理靶场上运行外，其余在 Kali GNU/Linux Rolling 2026.3（WSL2，python3 3.14.8、Flask 3.1.3）的本地授权靶场上运行并保存原始输出。靶场只监听 `127.0.0.1:8080`，代码在仓库忽略目录 `work/redteam/lab-20261221/`，不提交。原始输出保存在同一目录的 `raw/run1.txt`–`raw/run7.txt`。
 - 靶场路由与服务设计：`/`（带 `Server: nginx/1.24.0` 伪造头与 `X-Powered-By: Flask`、`X-Lab-Version: 1.2`）、`/admin`（Basic，`admin:lab-pass`，失败 401）、`/login`（表单或 JSON 登录）、`/upload`（multipart 上传）、`/search?q=`（SQLite 字符串拼接 LIKE，可 UNION）、`/api/user/<id>`、`/cors`（回显 Origin 且 `Access-Control-Allow-Credentials: true`）、`/redirect?url=`（302）、`/.env`、`/backup.zip`、`/debug/exec?cmd=`（`/bin/sh -c`）、`/headers`（`X-Cache: HIT`、`Cache-Control: public, max-age=60`）。
 - 实测工具版本：curl 8.22.0、nmap 7.991、ffuf 2.3.0、gobuster（`dir` 子命令可用，无 `version` 子命令）、dirsearch 0.4.4、whatweb 0.6.4、nikto 2.6.1、nuclei v3.11.1、sqlmap 1.10.10#stable、hydra 9.7、openssl 3.6.5。
 - 靶场命令与通用目标命令的唯一差别是主机和端口：把 `127.0.0.1:8080` 换成 `<TARGET_IP>:<TARGET_PORT>` 即可；预期输出里的主机名、长度、时间戳会随目标变化。
@@ -42,6 +42,7 @@
 | R-WEB-53 | [开放重定向.md](开放重定向.md) | 302 Location 与跳转链判断 |
 | R-WEB-57 | [登录口测试.md](登录口测试.md) | hydra `http-post-form`、失败字符串、401 提示 |
 | R-WEB-62 | [实测清单.md](实测清单.md) | 本批实测命令与未实测项清单 |
+| R-WEB-48 | [请求走私.md](请求走私.md) | CL.TE/TE.CL 探测、判读、失败分支 |
 | R-ENT-11 | [场景入口/Web利用链.md](场景入口/Web利用链.md) | 从指纹到漏洞类型分支的入口页 |
 
 ## 链接与来源
