@@ -396,6 +396,148 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | BGP、流量劫持与中间人 | 前缀劫持、流量重定向、TLS 拦截、证书透明、RPKI、路由监听与 ISP 内部路径。 | `BGP与流量劫持/` |
 | 网络设备漏洞与固件 | 路由器、防火墙、负载均衡、IDS 的公开漏洞、固件提取、更新机制与默认配置。 | `网络设备漏洞与固件/` |
 
+## 激进红队深化研究方向（扩展二）
+
+本节于 2026-12-22 补充，来自对现有目录、既有扩展方向与第三批命令卡的只读盘点：现有材料偏“机制阅读/防守检测/单条命令”，对激进红队的行动工程、初始访问、C2 基础设施、域内横向深化、免杀进阶、macOS/OT/新兴攻击面与对抗评估仍缺可落实的待办。共 7 组、61 个细方向，另于 2026-12-22 联网补充“2025–2026 演化与新增攻击面”组 12 项（合计 8 组、73 项）；各项初始状态均为“候选／待查重”，尚未逐项核对已有材料，不表示已认领、已收录或已验证；本次只补规划，不创建目录，未执行任何载荷或针对真实目标的操作。与既有扩展一、前线红队方向及 R-EVA/R-POST/R-WIN/R-IDN/R-RF/R-HW 等命令卡互相链接，同一正文只保存一份。
+
+### 红队行动工程、授权范围与 OPSEC
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| 作战规则与授权记录 | 授权范围、时间窗、允许与禁止动作、联系人、停止条件、数据处理、证据脱敏与留存；形成可核对的 ROE 模板与检查表。 | `作战规则与授权/` |
+| 目标画像与假设 | 业务、资产、身份、网络边界、高价值目标、可达路径与成功判据；把假设与后续证据分开记录。 | `目标画像与假设/` |
+| 基础设施分离与生命周期 | 独立域名、证书、VPS/云账号、邮件域、CDN、跳板与测试环境的隔离、复用限制、注销与销毁流程。 | `基础设施生命周期/` |
+| 流量与设施指纹 | JA3/JA4/JARM、TLS/HTTP 头顺序、默认证书、扫描器特征、ASN/PTR/域名年龄、CDN 与域前置；收集公开指纹与识别方法。 | `流量与设施指纹/` |
+| 行动噪声与日志意识 | 身份、端点、网络、云审计各会产生哪些日志；每个动作对应哪些遥测、如何降低噪声、如何验证告警。 | `行动噪声与日志/` |
+| 归因对抗与 OPSEC 复盘 | 公开归因依据、工具元数据、代码签名/调试路径/时间线泄露、默认配置与失败案例；只做授权环境与静态核对。 | `归因对抗与OPSEC/` |
+| 工具链与可复现构建 | 自研/第三方 loader、C2 插件、BOF、脚本的版本、依赖、许可、签名与供应链自检；固定版本与可复现构建。 | `工具链与构建/` |
+| 报告、紫队与证据 | ATT&CK 映射、攻击路径图、证据链、风险评级、修复建议、与蓝队联调和复测记录模板。 | `报告与紫队/` |
+
+### 初始访问与投递
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| 邮件认证与投递链路 | SPF/DKIM/DMARC/ARC/BIMI、网关与租户配置、原始邮件头、信封发件人与显示名差异；授权靶场与检测观测。 | `邮件认证与投递/` |
+| AiTM 与会话令牌 | 反向代理钓鱼、条件访问、设备信任、会话 Cookie/令牌窃取后的重用条件、日志与检测。 | `AiTM与会话令牌/` |
+| OAuth、设备码与同意钓鱼 | 应用注册、scope 与管理员同意、设备码流程、令牌持久化、租户策略与审计日志。 | `OAuth与同意钓鱼/` |
+| 文件与容器格式投递 | LNK/ISO/IMG/VHD/CHM/HTA/WSF/OneNote/Office 宏/XLL、MOTW、HTML smuggling 的触发条件与版本差异。 | `文件容器投递/` |
+| 脚本宿主与安装器 | PowerShell/CMD/mshta/msbuild/ClickOnce/MSI/MSIX/更新器/软件分发渠道的执行前提与痕迹。 | `脚本宿主与安装器/` |
+| 边界设备与公开漏洞链 | VPN、防火墙、邮件网关、Exchange、SharePoint、Confluence 等入口的版本识别、公开 n-day 前置条件与补丁核对（授权资产）。 | `边界设备与公开漏洞/` |
+| 物理媒介与近场 | USB/BadUSB、无线/蓝牙/NFC、门禁与证件；仅限授权物理评估，记录范围、影响与恢复。 | `物理与近场入口/` |
+| 第三方与供应链入口 | 托管服务商、外包账号、CI/CD、包仓库、GitHub App/OIDC、SaaS 集成与共享链接。 | `第三方与供应链入口/` |
+
+### C2 框架与隐蔽基础设施
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| C2 框架架构对照 | Sliver、Mythic、Havoc、Caldera、公开 Cobalt Strike/Brute Ratel 资料：teamserver、listener、implant、session、插件与日志差异。 | `C2框架架构/` |
+| Redirector 与流量分导 | nginx/iptables/socat、云函数/CDN/负载均衡；筛选规则、证书、日志、故障排查与停止条件。 | `Redirector与分导/` |
+| Profile 与协议伪装 | Malleable C2/Beacon 配置、URI/Host/UA/TLS/jitter/sleep/killdate；公开 profile 的差异与检测特征。 | `Profile与协议伪装/` |
+| 通信通道与协议 | HTTP/HTTPS/HTTP2/WebSocket、DNS/DoH/DoT、ICMP、SMB/NamedPipe、TCP、QUIC、云 API 与 SaaS C2 的可用条件。 | `C2通信通道/` |
+| P2P、链式与出口验证 | 出站策略、代理、DNS/ICMP 可达性、分阶段回连、多级跳板与失败分支。 | `P2P与出口验证/` |
+| 域前置、CDN 与云 C2 | SNI/Host、证书、CDN/云函数/云存储/协作平台作为通道的限制、日志、成本与检测。 | `云与CDN_C2/` |
+| 隧道与代理链 | ligolo-ng、chisel、frp、ssf、socat、SSH 隧道、Cloudflare Tunnel、SOCKS 与多级 pivot。 | `隧道与代理链/` |
+| C2 主机侧 OPSEC | 进程、内存、服务、文件、注册表与网络连接痕迹；与 EDR/AMSI/ETW 遥测的对应关系。 | `C2主机侧OPSEC/` |
+| C2 检测与撤离 | Suricata/Zeek/DNS/代理/EDR 的观测、beacon 特征、kill switch、监听关闭、资源清理与销毁。 | `C2检测与撤离/` |
+
+### 内网横向与身份链深化
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| Kerberos 攻击族 | AS-REP/Kerberoast、无约束/约束委派、RBCD、S4U2Self/U2U、跨域/信任、Golden/Silver/Diamond/Sapphire 票据的前提与日志。 | `Kerberos攻击族深化/` |
+| ADCS ESC 与证书链 | ESC1–ESC15 及后续变体、模板权限、CA 配置、主体映射、注册服务、补救与检测。 | `ADCS_ESC/` |
+| ACL 与 BloodHound 路径 | ACE 权限与继承、GenericAll/WriteDACL/WriteOwner/ForceChangePassword/AddMember/WriteKeyCredentialLink 的组合与复核。 | `ACL与攻击路径/` |
+| 域信任与林边界 | 单向/双向信任、SID 过滤、SID History、外部/林信任、选择性认证、信任密钥与跨域票据。 | `域信任与林边界/` |
+| GPO、SYSVOL 与 GPP | GPO 写入/链接/安全过滤、SYSVOL 脚本、GPP cpassword、本地管理员策略与变更日志。 | `GPO与SYSVOL/` |
+| SCCM/MECM 与终端管理 | 站点/管理点/分发点、网络访问账户、PXE、客户端推送、策略、服务账号与接管前提。 | `SCCM与终端管理/` |
+| Exchange、ADFS 与 Entra Connect | 邮箱委派/EWS、ADFS 签名/加密证书与 DKM、同步账户、直通认证与混合身份信任链。 | `Exchange与混合身份/` |
+| NTLM 中继与强制认证 | SMB/LDAP(S)/HTTP/ADCS 目标、签名/EPA、PetitPotam/PrinterBug/DFSCoerce 类触发链、日志与修复。 | `NTLM中继与强制认证/` |
+| 数据服务与远程执行横向 | MSSQL（xp_cmdshell、linked server、模拟）、WinRM/WMI/DCOM/SMB/RDP Restricted Admin/SCCM 的通道差异与日志。 | `数据服务横向/` |
+| 跨环境横向与 pivot | Linux/SSH、K8s/容器、云跨账号/SaaS 令牌、网络设备/VPN、多级代理与 DNS/路由边界。 | `跨环境横向/` |
+
+### 免杀与终端对抗深化
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| 系统调用与钩子对抗 | 直接/间接 syscall、SysWhispers 变体、unhooking/remap、Halo's Gate/RecycledGate 与系统版本差异。 | `系统调用与钩子/` |
+| 调用栈与线程上下文 | stack spoofing、callstack/返回地址、Fiber/线程池、APC/early bird 与等待链的观测点。 | `调用栈与线程上下文/` |
+| AMSI、ETW 与脚本日志深化 | AMSI provider/内存补丁、ETW provider/TI、PowerShell 脚本块日志/CLM、.NET 事件与遥测缺口。 | `AMSI_ETW深化/` |
+| 高级进程注入 | APC、线程池、回调、NtCreateThreadEx、进程/模块镂空、Process Ghosting/Herpaderping/Doppelganging。 | `高级进程注入/` |
+| BOF、反射加载与 .NET | CS BOF/COFF loader、反射 DLL/sRDI、Assembly.Load/CLR Profiling/AppDomain/JIT hook。 | `BOF与托管代码/` |
+| Shellcode 与语言加载器 | Go/Rust/Nim/Zig/C++ loader、Donut/sRDI/PE→shellcode、分阶段加载、编码与体积特征。 | `Shellcode加载器/` |
+| PE、签名与信任 | 加壳、导入表/资源/时间戳、合法签名滥用、自签/吊销、LOLBAS、DLL 侧加载与路径差异。 | `PE与签名信任/` |
+| 内存与睡眠混淆 | 加密休眠、SleepMask、堆/栈加密、内存隐藏与扫描观测点。 | `内存与睡眠混淆/` |
+| 端点产品对抗 | Defender/ASR/云保护/提交频率、EDR 用户态/内核态 hook、驱动回调、BYOVD 与内核边界。 | `端点产品对抗/` |
+| 检测矩阵与评估 | 引擎/系统/架构/版本矩阵、快照隔离、样本哈希、误报/漏报/云查杀延迟与规则映射。 | `免杀评估矩阵/` |
+
+### 特定环境与新兴攻击面
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| macOS 攻击面 | TCC、SIP/SSV、Keychain、XPC/Mach、launchd、Endpoint Security、Apple Silicon、MDM 与配置描述文件。 | `macOS攻击面/` |
+| 移动端高级 | Android/iOS 加固与脱壳、Frida/Objection、证书固定、Keystore/Keychain、深链、MDM、MASVS/MASTG。 | `移动端高级/` |
+| 浏览器扩展与桌面客户端 | Manifest V3、native messaging、content script 隔离、Electron/Tauri IPC、更新器与代码签名。 | `扩展与桌面客户端/` |
+| OT/ICS 与工控 | Modbus/TCP、S7comm、DNP3、IEC 104、EtherNet/IP、BACnet、OPC UA、PLC/HMI/EWS、IEC 62443 与安全区划。 | `OT与ICS/` |
+| 硬件、固件与嵌入式 | UEFI/Secure Boot、TPM、JTAG/SWD、SPI/UART、固件提取/仿真、签名/回滚、侧信道/故障注入与 OTA。 | `硬件与固件/` |
+| 无线、射频与车联网 | WPA3/SAE、802.1X/EAP、WIDS/WIPS、BLE 配对、Zigbee、RFID/NFC、SDR、CAN/UDS/OTA/GNSS。 | `无线与车联网/` |
+| 云与 SaaS 深化 | IMDS/SSRF、对象存储、Lambda/Serverless、跨账号角色、Entra/Okta/M365/Google Workspace、OAuth 应用、CSPM/CIEM 绕过。 | `云与SaaS深化/` |
+| 供应链与 CI/CD | 依赖混淆/typosquatting、缓存投毒、自托管 Runner、GitHub Actions/OIDC、制品签名、SLSA 与包注册表。 | `供应链与CI_CD/` |
+| AI/LLM/Agent | 直接/间接提示注入、RAG 投毒/多租户、MCP/工具调用越权、Agent 记忆、模型权重供应链、越狱评测与治理。 | `AI与Agent攻击面/` |
+| 数据外传与物理社工 | DNS/ICMP/HTTPS/云存储/协作平台外传、分块/加密/隐写、DLP 绕过；物理入侵、门禁/证件、USB、钓鱼演练与深伪社工。 | `数据外传与社工/` |
+
+### 漏洞武器化与对抗评估
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| 补丁 diff 与 n-day | 公告、补丁、根因、触发条件、版本/配置组合、PoC 复现规范与回移差异。 | `补丁diff与n-day/` |
+| 漏洞链与利用原语 | 信息泄露、绕过、提权、横向组合；前置条件、可达性、失败点与检测关联。 | `漏洞链与利用原语/` |
+| 目标类别 | 浏览器/V8/JIT、内核/驱动、网络/安全设备、云控制面、容器运行时、虚拟化/固件的利用研究。 | `目标类别利用/` |
+| 武器化与投递格式 | shellcode/加载器/文档/服务化投递；与免杀测试矩阵、检测观测和授权边界联动。 | `武器化与投递/` |
+| ATT&CK、Atomic 与 Caldera 对齐 | 技术映射、测试定义、检测观测、结果证据、误报与覆盖缺口。 | `ATT&CK对齐/` |
+| 紫队与对抗评估 | adversary emulation plan、检测覆盖率、MTTD/MTTR、行动复盘与再测。 | `紫队与对抗评估/` |
+
+### 2025–2026 演化与新增攻击面（联网补充）
+
+下表为 2026-12-22 联网调研后的增量方向，来源线索见“外部红队知识体系对照”；仅补规划，未收录原文、未验证、未执行。已并入上方研究方向与下方命令卡的行不再重复。
+
+| 细方向 | 具体研究问题与值得收集的材料 | 建议子目录 |
+| --- | --- | --- |
+| ClickFix、FileFix、ConsentFix 类交互诱导 | 剪贴板/运行框/资源管理器/OAuth 本地回调等“让用户自己操作”的流程；Windows/macOS/Linux 差异、多语言与品牌伪装、检测与用户教育。 | `交互诱导钓鱼/` |
+| 协作平台、日历、PDF 与二维码投递 | Teams/Slack 私信、外部租户、Outlook/Google 日历邀请、PDF 内链、二维码海报等绕过邮件网关的载体与日志。 | `协作平台与多载体投递/` |
+| 浏览器扩展与会话层攻击 | Manifest V3、商店更新供应链、native messaging、会话 Cookie/令牌窃取、恶意扩展权限与检测。 | `浏览器与会话攻击/` |
+| 防御工具反用与 EDR 削弱 | EDR Freeze、BYOI（滥用 EDR 自身安装器/更新窗口）、安装器与驱动服务滥用、进程挂起而非终止、审计与恢复条件。 | `EDR削弱与防御工具反用/` |
+| 内核回调、调用栈与硬件断点 | 内核回调脱钩与 PatchGuard、硬件断点 hook、Exception handler、间接 syscall + stack spoof、CET/Shadow Stack 兼容性与版本差异。 | `内核与调用栈对抗/` |
+| 现代 C2 生态与 Profile 演进 | Cobalt Strike 4.12（UDC2、drip loading、Sleepmask 入口）、Brute Ratel、Merlin HTTP/2/HTTP/3/QUIC、Mythic v4、Covenant/Pupy 的公开资料与差异。 | `现代C2生态/` |
+| 云原生与 SaaS C2 及审计 | Serverless、API Gateway、CDN/Worker、SaaS API（Slack/Notion/Teams/Dropbox/GitHub）作通道；限速、权限最小化、云端日志与配额。 | `云原生与SaaS_C2/` |
+| ADCS ESC9–16 与 CA 持久化 | ESC9–16、Certifried、KB5014754、PKINIT UnPAC、DPERSIST/PERSIST、NTAuth 伪造、吊销盲区与修复/检测。 | `ADCS扩展与CA持久化/` |
+| Kerberos 与域新机制 | Diamond/Sapphire、U2U、Bronze Bit、dMSA 黄金攻击、SID History、Kerberos relay、MDI SAM-R 强认证利用、SMB 客户端反射（CVE-2025-33073 等公开案例）。 | `Kerberos与域新机制/` |
+| 混合身份与令牌型凭据 | ADFS DKM/Golden SAML、AZUREADSSOACC、MSOL DCSync、Syncjacking、PRT、refresh token、device code、MFA fatigue、Cookie 重放。 | `混合身份与令牌/` |
+| 容器/K8s 与云跨账号横向 | SA token、exec/port-forward、kubelet、CDK/badPods、云身份联动、AssumeRole 链、托管身份、B2B 来宾。 | `容器与云横向/` |
+| OWASP LLM Top 10 2025 与 Agent 红队 | Prompt Injection、Sensitive Information Disclosure、Supply Chain、Data/Model Poisoning、Improper Output Handling、Excessive Agency、System Prompt Leakage、Vector/Embedding Weaknesses、Misinformation、Unbounded Consumption；MCP/工具越权与记忆污染。 | `LLM与Agent红队/` |
+
+## 外部红队知识体系对照（联网调研）
+
+本节于 2026-12-22 联网核对公开红队/安全测试框架，仅用于查漏和选题，不复制框架正文；各项目的许可与引用要求按原项目执行。调研时 [MITRE ATT&CK Enterprise](https://attack.mitre.org/) 当前矩阵为 15 个战术：Reconnaissance、Resource Development、Initial Access、Execution、Persistence、Privilege Escalation、Stealth（TA0005，原 Defense Evasion 位置）、Defense Impairment（TA0112）、Credential Access、Discovery、Lateral Movement、Collection、Command and Control、Exfiltration、Impact。**因此本库“免杀与终端规避”应同时映射 Stealth 与 Defense Impairment，不再只按旧 Defense Evasion 单列**；后续交付的命令卡/机制文应在文末回填对应的 ATT&CK technique/sub-technique ID。另有公开研究指出 ATT&CK v19/v20 系列已拆分 Defense Evasion、撤销 T1562 并改用 T1685–T1690，新增 T1684（社会工程）、T1682/T1683（AI）、T1669（Wi-Fi）、T1671（云应用集成）、T1098.005（设备注册）、T1556.006–.009、T1547.010/.013/.015、T1546.017/.018、T1176.002、T1653 等；仓库与 Atomic 快照仍用旧编号，**需单独建“旧编号→新编号”映射表并核对 `https://attack.mitre.org/resources/updates/` 当前版本**，不凭记忆改旧条目。
+
+| 框架/体系 | 公开入口 | 核心分域/用法 | 对本库红队待办的落点 |
+| --- | --- | --- | --- |
+| MITRE ATT&CK Enterprise | https://attack.mitre.org/ | 当前 15 战术（含 Stealth、Defense Impairment）；技术/子技术/检测/缓解；v19/v20 有改号与新子技术 | 为 R-IA、R-C2、R-LAT、R-EVA2、R-POST、R-PERS、R-PE 等逐条回填 technique ID；补 Defense Impairment 专门条目；补旧/新编号映射表 |
+| ATT&CK Cloud/Mobile/ICS 矩阵 | https://attack.mitre.org/matrices/ | 云（IaaS/PaaS/SaaS）、移动、工控的分域技术 | 支撑 R-CLD3、R-MOB、R-OT、R-AI2 的选题与检测映射 |
+| Lockheed Martin Cyber Kill Chain | https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html | 侦察→武器化→投递→利用→安装→C2→目标行动 7 阶段 | 与攻击链阶段对照，避免只盯单点利用 |
+| Unified Kill Chain | https://www.unifiedkillchain.com/ | 结合 Kill Chain 与 ATT&CK，按 Getting In / Hacking Through / Taking It Out 组织 | 补行动前、基础设施、目标达成与撤收阶段；对应扩展二“行动工程” |
+| PTES | http://www.pentest-standard.org/ | 前期交互、情报收集、威胁建模、漏洞分析、利用、后渗透、报告 | 补授权/威胁建模/报告，不只做命令卡 |
+| NIST SP 800-115 | https://csrc.nist.gov/pubs/sp/800/115/final | 规划、发现、攻击、报告 four phases；证据与文档 | 补齐评估方法、证据留存与授权边界 |
+| TIBER-EU | https://tiber-eu.fr/ | 情报驱动的红队测试；蓝队、情报提供方、红队提供方、白队、TIBER 团队 | 补威胁情报驱动、白队/控制团队与演练治理（红队自身流程） |
+| CBEST | https://www.bankofengland.co.uk/financial-stability/operational-resilience-of-the-financial-sector/cbest | 英国央行情报驱动渗透测试框架 | 补金融关键基础设施场景与运营韧性 |
+| OWASP WSTG / ASVS / API Security Top 10 / MASVS-MASTG / LLM Top 10 2025 | https://owasp.org/ | Web、应用、API、移动、LLM 的测试与验收项；LLM 2025 含 Prompt Injection、Sensitive Information Disclosure、Supply Chain、Data/Model Poisoning、Improper Output Handling、Excessive Agency、System Prompt Leakage、Vector/Embedding Weaknesses、Misinformation、Unbounded Consumption | 补 Web/API 覆盖检查表；新增 AI/LLM/Agent 红队卡 R-AI2 |
+| Atomic Red Team / MITRE CALDERA / MITRE Engenuity | https://github.com/redcanaryco/atomic-red-team · https://caldera.mitre.org/ | 可复现测试定义、自动化 adversary emulation、ATT&CK 评测 | 命令卡与检测映射联动；补 ATT&CK 对齐与紫队复测 |
+| LOLBAS / GTFOBins | https://lolbas-project.github.io/ · https://gtfobins.github.io/ | Windows/Linux 合法二进制/脚本滥用与提权执行 | 补跨平台执行链、检测与版本差异（R-EVA2、R-LAT） |
+| HackTricks / PayloadsAllTheThings | https://book.hacktricks.wiki/ · https://github.com/swisskyrepo/PayloadsAllTheThings | 技巧索引与载荷/绕过样例；只作选题和来源线索 | 不整库搬入；按许可核对、去重后再入库 |
+| Red Team Development and Operations（Joe Vest） | https://www.redteam-guide.com/ | 红队全流程：发起、规划、执行、报告；授权、OPSEC、团队协作 | 补红队工程、报告与授权（R-INFRA、扩展二行动工程） |
+| NICE Framework / CSEC2017 / CISSP CBK | https://www.nist.gov/itl/applied-cybersecurity/nice · https://csrc.nist.gov/ | 岗位角色、知识域与能力分类 | 用于给学习路线与能力矩阵定边界，不新增通用教材 |
+
+**外部调研查漏要点（已落到新增条目）**：ATT&CK 已拆分 Stealth/Defense Impairment；2025–2026 初始访问的交互诱导（ClickFix/FileFix/ConsentFix）、协作平台与二维码载体、EDR 削弱（BYOI/EDR Freeze/内核回调脱钩）、现代 C2（Cobalt Strike 4.12 UDC2/drip loading、Brute Ratel、Merlin HTTP/3、Mythic v4、Covenant/Pupy）、ADCS ESC9–16、Diamond/Sapphire/Bronze Bit、dMSA、Kerberos relay、混合身份（ADFS Golden SAML/MSOL DCSync/Syncjacking）、令牌型凭据（PRT/refresh token/device code）与 K8s/云跨账号横向，均已在下表和命令卡中单列；正式收录外部正文前按各自许可与来源说明归档。
+
 ## 红队方法论与标准框架待办（外部调研补充）
 
 本节于 2026-12-22 依据联网调研补充，填补方法/标准/行动筹划层空白；目录统一在 `知识库/红队与对抗/方法论/` 下，正式收录外部正文前核对原许可与来源说明。测试类任务仅在本地隔离环境或明确授权的书面范围内进行。
@@ -802,6 +944,257 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-CTF-19 | RSA 与密码学工具 | `RsaCtfTool`、`openssl` 小指数/共模攻击示例、`xortool`、`hashpump` | `CTF命令卡/密码学工具.md` | 候选 |
 | R-CTF-20 | Python 字节码与打包 | `pycdc`/`uncompyle6`、pyinstaller 提取与 `.pyc` 反编译 | `CTF命令卡/pyc反编译.md` | 候选 |
 | R-CTF-21 | Web CTF 基础命令 | PHP 过滤链、Flask session 伪造、`curl` 传参、模板注入探测的组合命令 | `CTF命令卡/WebCTF.md` | 候选 |
+
+### 三十一、命令卡：初始访问、邮件与钓鱼投递
+
+建议目录：`知识库/安全开发/公开漏洞分析/初始访问与多阶段利用/命令卡/` 与 `知识库/检测响应/免杀与终端规避/命令卡/投递/`。仅限授权靶场与自有域名/邮箱；不采集真实凭据、不向未授权目标发送邮件或链接。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-IA-01 | 邮件认证记录查询 | `dig`/`host` 查询 SPF/DKIM/DMARC 记录、原始邮件头字段、对齐与失败原因判读 | `初始访问命令卡/邮件认证检查.md` | 候选 |
+| R-IA-02 | 钓鱼演练环境与隔离 | 测试域名/证书、邮件域与落地页分离、日志、数据隔离与清理（不含真实凭据） | `初始访问命令卡/演练环境.md` | 候选 |
+| R-IA-03 | AiTM/反向代理演练 | Evilginx/Modlishka 类工具在本地靶场的部署前提、配置、证书、日志、会话数据隔离与销毁 | `初始访问命令卡/AiTM演练.md` | 候选 |
+| R-IA-04 | OAuth 同意与设备码钓鱼核对 | 应用注册、scope、管理员同意、租户策略、设备码流程查询与审计日志 | `初始访问命令卡/OAuth同意钓鱼.md` | 候选 |
+| R-IA-05 | 文件容器投递检查 | LNK/ISO/IMG/VHD/CHM/HTA/WSF/OneNote 的构造、MOTW 标记、执行条件与静态检查 | `初始访问命令卡/文件容器投递.md` | 候选 |
+| R-IA-06 | HTML smuggling 与下载链 | base64/blob/JS 下载、浏览器行为、下载来源与代理/网关日志判读 | `初始访问命令卡/HTML-smuggling.md` | 候选 |
+| R-IA-07 | Office/脚本宿主/安装器执行链 | 宏、OneNote、WSH、ClickOnce、MSI/MSP/APPX、脚本/安装器静态特征、执行前提与日志痕迹 | `初始访问命令卡/脚本宿主与安装器.md` | 候选 |
+| R-IA-08 | 边界设备与公开漏洞核对 | VPN/防火墙/Exchange/SharePoint/Confluence 版本识别、公开 n-day 条件与补丁核对（授权资产） | `初始访问命令卡/边界设备核对.md` | 候选 |
+| R-IA-09 | USB 与物理媒介演练 | BadUSB/只读镜像、自动运行策略、EDR 与策略观测、清理与恢复 | `初始访问命令卡/USB与物理媒介.md` | 候选 |
+| R-IA-10 | 第三方与供应链入口核对 | 外包/供应商 VPN、CI/CD、包仓库、OAuth 应用、GitHub App 权限清单与证据 | `初始访问命令卡/第三方入口.md` | 候选 |
+| R-IA-11 | ClickFix/FileFix 类交互诱导演示 | 伪造验证页→剪贴板/运行框/资源管理器路径的本地靶场复现、生成脚本静态检查、日志与用户端起止点；不向真实用户投递 | `初始访问命令卡/ClickFix类交互诱导.md` | 候选 |
+| R-IA-12 | ConsentFix 与 OAuth 本地回调验证 | 本地模拟授权码回调/localhost URL 窃取、租户策略、token 交换与审计日志（授权租户或本地 mock） | `初始访问命令卡/ConsentFix.md` | 候选 |
+| R-IA-13 | 协作平台与日历/PDF/二维码载体核对 | Teams/Slack 外部租户、日历邀请、PDF 内链、二维码指向与管控/日志 | `初始访问命令卡/协作平台载体.md` | 候选 |
+| R-IA-14 | 浏览器扩展与会话层核对 | Manifest V3 权限、native messaging、商店更新供应链、Cookie/会话访问边界与检测 | `初始访问命令卡/浏览器扩展与会话.md` | 候选 |
+| R-IA-15 | 邮箱规则与 OAuth 应用持久化 | 转发规则、收件规则、隐藏收件箱规则、OAuth 应用/scope、审计日志与清除 | `初始访问命令卡/邮箱规则与OAuth持久化.md` | 候选 |
+| R-IA-16 | 邮件认证对齐与内部域名伪造分析 | SPF include/多重 SPF、DKIM 对齐、DMARC `p=none`、第三方网关未入 SPF、原始头判读（仅授权域名/本地 MTA 实验） | `初始访问命令卡/邮件认证绕过分析.md` | 候选 |
+| R-IA-17 | SMTP smuggling 与可信 SaaS 发信滥用 | DATA 定界/端点解析差异、可信 SaaS 中继发信案例、回退通道与网关检测（本地实验） | `初始访问命令卡/SMTP-smuggling与SaaS发信.md` | 候选 |
+| R-IA-18 | 设备码/OAuth 新变体与 PRT | Broker client ID、设备码→Authentication Broker→设备注册 PRT、T1556.006/.007、T1098.005 与 Entra 审计字段 | `初始访问命令卡/设备码与PRT.md` | 候选 |
+| R-IA-19 | 邮件网关绕过载体矩阵 | HTML/SVG/PDF/QR、加密压缩包、Unicode 多形、.ics/日历邀请与网关日志对照 | `初始访问命令卡/网关绕过载体.md` | 候选 |
+| R-IA-20 | 外部服务与身份入口 | VPN/Citrix/RMM 凭据、InfoStealer 日志重放、无 MFA 云服务、T1133/T1199 的授权核对与检测 | `初始访问命令卡/外部服务入口.md` | 候选 |
+
+### 三十二、命令卡：C2 框架、重定向与隧道
+
+建议目录：`知识库/网络流量/控制通道与远程任务/命令卡/`，与 `R-POST-22`、Sliver/Caldera 专题及 Suricata/Zeek 检测材料互相链接。仅限本地隔离网络或明确授权环境，不部署到公网。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-C2-01 | Sliver 服务端与监听器 | teamserver、listener、implant 生成、协议选择、会话管理与日志（本地隔离） | `C2命令卡/Sliver.md` | 候选 |
+| R-C2-02 | Mythic 部署与操作 | 容器部署、callback、payload 生成、任务记录与清理 | `C2命令卡/Mythic.md` | 候选 |
+| R-C2-03 | Havoc/Caldera 配置对照 | profile、listener、agent 配置与差异；Caldera 能力与操作记录 | `C2命令卡/Havoc与Caldera.md` | 候选 |
+| R-C2-04 | Nginx/iptables 重定向器 | 反向代理、端口转发、过滤规则、证书、日志与停止条件 | `C2命令卡/重定向器.md` | 候选 |
+| R-C2-05 | socat/chisel/frp 隧道 | 正向/反向/SOCKS、连接保持、认证、端口与失败判读 | `C2命令卡/隧道工具.md` | 候选 |
+| R-C2-06 | ligolo-ng 多层代理 | tun 接口、agent/proxy、路由、多级 pivot 与清理 | `C2命令卡/ligolo-ng.md` | 候选 |
+| R-C2-07 | SSH 隧道组合 | `-L`/`-R`/`-D`、ProxyJump、autossh、authorized_keys 限制与日志 | `C2命令卡/SSH隧道.md` | 候选 |
+| R-C2-08 | Profile 与协议伪装核对 | Cobalt Strike 公开 profile/Mythic/Sliver 配置：URI、Host、UA、jitter、sleep、TLS 差异 | `C2命令卡/Profile伪装.md` | 候选 |
+| R-C2-09 | DNS/DoH 通道 | dnscat2/iodine/Sliver DNS listener 配置、解析日志、限制与检测 | `C2命令卡/DNS通道.md` | 候选 |
+| R-C2-10 | 云与 SaaS C2 核对 | S3/GitHub/Slack/Dropbox/Notion API 轮询方式的权限、日志、限制与清理 | `C2命令卡/云SaaS_C2.md` | 候选 |
+| R-C2-11 | 域前置与 CDN 配置检查 | CDN/SNI/Host、证书、源站隐藏、日志与失败条件 | `C2命令卡/域前置与CDN.md` | 候选 |
+| R-C2-12 | 指纹与网络侧观测 | JA3/JA4/JARM、Zeek/Suricata/代理日志查询、beacon 特征与误报 | `C2命令卡/指纹与观测.md` | 候选 |
+| R-C2-13 | C2 主机侧痕迹检查 | 进程、服务、文件、注册表、网络连接与日志项的枚举与清理 | `C2命令卡/主机侧痕迹.md` | 候选 |
+| R-C2-14 | C2 演练收尾与销毁 | kill switch、监听关闭、域名/云资源/证书清理、证据归档与残留验证 | `C2命令卡/收尾与销毁.md` | 候选 |
+| R-C2-15 | Cobalt Strike 公开文档与 Beacon 对照 | 官方公开使用手册/博客中的 Beacon 命令、BOF、日志、killdate 与许可边界（不提供盗版或破解） | `C2命令卡/CobaltStrike公开资料.md` | 候选 |
+| R-C2-16 | Cobalt Strike Malleable Profile 全字段 | `reference.profile`、stage/process-inject/http-stager/dns-beacon/ssl 等字段注解、prep 校验与检测特征 | `C2命令卡/Malleable全字段.md` | 候选 |
+| R-C2-17 | Cobalt Strike Arsenal Kit 对照 | UDRL、Sleep Mask、Mutator、4.12 UDC2/drip loading 的公开说明与版本差异 | `C2命令卡/ArsenalKit.md` | 候选 |
+| R-C2-18 | Brute Ratel 公开资料对照 | 官网/release notes 中的版本、DoH/external C2、许可边界与检测资料（仅静态） | `C2命令卡/BruteRatel公开资料.md` | 候选 |
+| R-C2-19 | Covenant/Merlin/Pupy 静态拆解 | Grunt 通道、Merlin HTTP/2/HTTP/3-QUIC/JWE/OPAQUE、Pupy 通信模块的源码阅读与差异 | `C2命令卡/其他框架静态拆解.md` | 候选 |
+| R-C2-20 | P2P 与内部代理链对照 | CS SMB/TCP、Havoc pivot、Mythic P2P、Merlin P2P 的拓扑、权限与审计留痕 | `C2命令卡/P2P与代理链.md` | 候选 |
+| R-C2-21 | 云函数与 Serverless C2 观测 | API Gateway/Function URL/Lambda/Worker/CDN 轮询的权限、限速、日志与配额（授权云账号） | `C2命令卡/云函数C2.md` | 候选 |
+| R-C2-22 | 隧道协议补全 | ICMP/NamedPipe/DoT/WebSocket/QUIC 隧道的本地配置、限制与网络观测 | `C2命令卡/隧道协议补全.md` | 候选 |
+| R-C2-23 | 指纹与 Profile 预检 | JARM、JA4S/JA4X、TLS 证书/SNI、CDN 校验、sleep/jitter 分布统计与 preflight 核对 | `C2命令卡/指纹与Profile预检.md` | 候选 |
+
+### 三十三、命令卡：内网横向与域渗透深化
+
+建议目录：`知识库/网络流量/网络与内网移动/横向移动机制/命令卡/` 与 `知识库/身份权限/凭据获取与身份攻击/命令卡/`，与 `R-WIN-*`、`R-IDN-*`、`R-POST-*` 互相链接，不重复既有单条命令。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-LAT-01 | NTLM 中继验证 | Responder/ntlmrelayx 在隔离靶场的配置、SMB/LDAP/HTTP/ADCS 目标、签名与 EPA 前提 | `横向命令卡/NTLM中继.md` | 候选 |
+| R-LAT-02 | 强制认证与触发链 | PetitPotam/PrinterBug/DFSCoerce 类工具的本地靶场验证、触发条件、失败输出与日志 | `横向命令卡/强制认证.md` | 候选 |
+| R-LAT-03 | Kerberos 委派与票据 | unconstrained/constrained/RBCD 查询与测试、S4U2Self/U2U、票据转换与时间偏差 | `横向命令卡/Kerberos委派.md` | 候选 |
+| R-LAT-04 | ADCS ESC 验证 | certipy find/ESC 模板与 CA 配置核对、证书申请、利用前提与修复/检测 | `横向命令卡/ADCS_ESC.md` | 候选 |
+| R-LAT-05 | ACL 与 BloodHound 路径 | SharpHound/BloodHound 采集、查询、路径确认与权限验证 | `横向命令卡/ACL与BloodHound.md` | 候选 |
+| R-LAT-06 | GPO/SYSVOL 权限核对 | GPO 链接/安全过滤、SYSVOL 文件、GPP cpassword 搜索与写入测试（授权靶场） | `横向命令卡/GPO与SYSVOL.md` | 候选 |
+| R-LAT-07 | SCCM/MECM 枚举与接管条件 | 站点/管理点/分发点/NAA/客户端策略查询、权限与日志 | `横向命令卡/SCCM.md` | 候选 |
+| R-LAT-08 | Exchange/ADFS/Entra Connect 核对 | 邮箱委派与 EWS 搜索、ADFS 证书/DKM、同步账户与混合信任检查 | `横向命令卡/Exchange与混合身份.md` | 候选 |
+| R-LAT-09 | MSSQL 横向 | 连接、`xp_cmdshell` 前提、linked server、模拟与日志 | `横向命令卡/MSSQL.md` | 候选 |
+| R-LAT-10 | WinRM/RDP/计划任务/共享 | WinRM 会话、RDP Restricted Admin、SMB 共享与远程计划任务的命令与检测差异 | `横向命令卡/远程执行通道.md` | 候选 |
+| R-LAT-11 | 会话、令牌与凭据重用 | token 列举/模拟、`runas /netonly`、RDP 会话、Pass-the-Hash/Ticket/Key 的条件与输出 | `横向命令卡/会话与凭据重用.md` | 候选 |
+| R-LAT-12 | Linux/SSH 与容器横向 | SSH key/agent forward、sudo、容器 socket、K8s SA token 与节点访问 | `横向命令卡/Linux与容器横向.md` | 候选 |
+| R-LAT-13 | 云跨账号与 SaaS 横向 | AssumeRole/跨账号信任、OAuth token、SaaS 共享/API、IMDS 的查询与证据 | `横向命令卡/云与SaaS横向.md` | 候选 |
+| R-LAT-14 | 多级 pivot 与出口验证 | ligolo/chisel/SSH/ProxyChains 组合、路由/DNS/出站策略、退出与清理 | `横向命令卡/多级pivot.md` | 候选 |
+| R-LAT-15 | Diamond/Sapphire 与 U2U/Bronze Bit | TGT PAC 改写、S4U2Self+U2U、CVE-2020-17049 的前提、票据请求与 4768/4769 检测 | `横向命令卡/Diamond与Sapphire.md` | 候选 |
+| R-LAT-16 | 跨域/信任与 SID 历史 | 信任密钥、SID Filtering、SID History、选择性认证、外部/林信任与跨域票据 | `横向命令卡/跨域信任.md` | 候选 |
+| R-LAT-17 | Kerberos relay 与 DHCPv6 | krbrelayx、ShadowCoerce、mitm6/DHCPv6 的配置、目标条件与日志 | `横向命令卡/Kerberos中继.md` | 候选 |
+| R-LAT-18 | 强制认证工具族 | Coercer、PetitPotam、DFSCoerce、PrinterBug、MS-EVEN、CheeseOunce 的靶场核对与检测 | `横向命令卡/强制认证工具族.md` | 候选 |
+| R-LAT-19 | ADCS ESC9–16 与 CA 持久化 | ESC9–16、Certifried、KB5014754、PKINIT UnPAC、DPERSIST/PERSIST、NTAuth 伪造与吊销盲区 | `横向命令卡/ADCS扩展与CA持久化.md` | 候选 |
+| R-LAT-20 | DCShadow 与目录复制滥用 | DCShadow 注册/复制、DRSUAPI 权限、目录复制日志与检测 | `横向命令卡/DCShadow.md` | 候选 |
+| R-LAT-21 | 混合身份链 | ADFS DKM/Golden SAML、AZUREADSSOACC、MSOL DCSync、Syncjacking 等公开案例的静态核对 | `横向命令卡/混合身份链.md` | 候选 |
+| R-LAT-22 | 令牌型凭据与会话窃取 | PRT、refresh token、device code、AiTM、MFA fatigue、Cookie 重放的条件与日志 | `横向命令卡/令牌与会话.md` | 候选 |
+| R-LAT-23 | DPAPI 域备份密钥与密钥材料 | 域备份密钥、DPAPI_SYSTEM、keytab/AES Key/Pass-the-Key、gMSA/LAPS/自动登录 | `横向命令卡/密钥材料.md` | 候选 |
+| R-LAT-24 | Linux→AD 横向 | ccache/keytab、SSSD、SSH agent 转发、sudo 凭据与跨平台认证 | `横向命令卡/Linux到AD.md` | 候选 |
+| R-LAT-25 | macOS 横向与 Keychain/MDM | Keychain 查询、MDM/配置描述文件、SSH/共享与跨平台会话复用（授权设备） | `横向命令卡/macOS横向.md` | 候选 |
+| R-LAT-26 | Kubernetes 横向 | SA token、exec/port-forward、kubelet、CDK/badPods 与云身份联动 | `横向命令卡/Kubernetes横向.md` | 候选 |
+| R-LAT-27 | VPN/ZTNA 与网络设备会话复用 | 会话令牌、配置导出、管理面复用条件与清理（衔接 R-NET-01..03） | `横向命令卡/VPN与设备会话.md` | 候选 |
+
+### 三十四、命令卡：免杀与终端规避进阶
+
+建议目录：`知识库/检测响应/免杀与终端规避/命令卡/进阶/`，与 `R-EVA-01..28` 互补；所有测试仅在隔离虚拟机快照内进行，记录引擎版本、快照点与回滚。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-EVA2-01 | 直接/间接系统调用进阶 | SysWhispers3/RecycledGate/Halo's Gate、调用号解析、编译与系统版本差异 | `免杀命令卡/进阶/系统调用进阶.md` | 候选 |
+| R-EVA2-02 | 调用栈伪造 | stack spoofing、返回地址/线程上下文、兼容性测试与观测点 | `免杀命令卡/进阶/调用栈伪造.md` | 候选 |
+| R-EVA2-03 | AMSI/ETW 深化 | AMSI provider 与初始化、内存补丁、ETW TI、事件缺失观测与版本差异 | `免杀命令卡/进阶/AMSI与ETW深化.md` | 候选 |
+| R-EVA2-04 | 高级进程注入 | APC、线程池、回调、NtCreateThreadEx、early bird 的完整步骤与权限前提 | `免杀命令卡/进阶/高级注入.md` | 候选 |
+| R-EVA2-05 | 进程幽灵化与映像语义 | Process Ghosting/Herpaderping/Doppelganging 的文件/映像前提、检测与清理 | `免杀命令卡/进阶/进程幽灵化.md` | 候选 |
+| R-EVA2-06 | BOF/COFF 与反射加载 | BOF/COFF loader、反射 DLL/sRDI、内存权限与失败判读 | `免杀命令卡/进阶/BOF与反射加载.md` | 候选 |
+| R-EVA2-07 | .NET/CLR 加载器 | Assembly.Load、CLR Profiling、AppDomain、JIT hook 与混淆加载 | `免杀命令卡/进阶/DotNet_CLR加载.md` | 候选 |
+| R-EVA2-08 | Go/Rust/Nim/Zig 加载器 | 编译参数、静态链接、体积/导入表特征、shellcode 加载与版本记录 | `免杀命令卡/进阶/多语言加载器.md` | 候选 |
+| R-EVA2-09 | 睡眠混淆与内存加密 | Ekko/Foliage/SleepMask、计时器/Fiber 实现、内存扫描观测 | `免杀命令卡/进阶/睡眠混淆进阶.md` | 候选 |
+| R-EVA2-10 | BYOVD 与内核回调 | 公开易受攻击驱动清单核对、加载前提、回调/进程保护、风险与清理 | `免杀命令卡/进阶/BYOVD.md` | 候选 |
+| R-EVA2-11 | 多引擎测试矩阵 | Defender/第三方引擎/云查杀、提交次数、系统版本矩阵与记录表 | `免杀命令卡/进阶/多引擎矩阵.md` | 候选 |
+| R-EVA2-12 | 检测对照与证据 | 每项技术映射 Sysmon/ETW/AMSI/EDR 事件、规则方向与误报 | `免杀命令卡/进阶/检测映射.md` | 候选 |
+| R-EVA2-13 | EDR Freeze 与 BYOI | EDR 进程挂起/安装器更新窗口/EDR 自身组件滥用的公开案例、恢复条件与检测（仅授权隔离靶场） | `免杀命令卡/进阶/EDR-FREEZE与BYOI.md` | 候选 |
+| R-EVA2-14 | 内核回调脱钩与 PatchGuard 边界 | 回调数组/内核驱动的静态机制研究、PatchGuard/稳定性风险、蓝屏与恢复、检测缺口 | `免杀命令卡/进阶/内核回调脱钩.md` | 候选 |
+| R-EVA2-15 | 硬件断点 hook 与异常处理 | 调试寄存器/VEH/异常分发在公开框架中的用法、兼容性与痕迹 | `免杀命令卡/进阶/硬件断点hook.md` | 候选 |
+| R-EVA2-16 | Shadow Stack/CET 兼容性 | CET/硬件强制栈保护与 indirect syscall、stack spoof 的冲突与适用版本 | `免杀命令卡/进阶/CET兼容性.md` | 候选 |
+| R-EVA2-17 | ETW 过滤与补丁变体 | `EtwEventWrite`/`NtTraceEvent`/`EtwEventWriteFull` 路径的公开机制、遥测缺失与自监控检测 | `免杀命令卡/进阶/ETW补丁变体.md` | 候选 |
+| R-EVA2-18 | 注入与执行新家族 | PoolParty（线程池/ALPC）、ThreadlessInject、Module Stomping/Phantom DLL、KernelCallbackTable、PowerShell Runspace 的前提与检测 | `免杀命令卡/进阶/执行新家族.md` | 候选 |
+| R-EVA2-19 | 多语言 loader 与 COR_PROFILER | Rust/Nim/Zig/Go loader 静态特征、VoidLink（Zig/ELF-BOF/eBPF）、AppDomainManager/COR_PROFILER、PyInstaller/Node SEA | `免杀命令卡/进阶/多语言loader与COR_PROFILER.md` | 候选 |
+| R-EVA2-20 | EDR 杀手生态 | EDRKillShifter、Terminator、EDRSilencer（WFP 断连）、EDR-Freeze、Qilin/HeartCrypt 公开样本与 T1685/T1687 遥测 | `免杀命令卡/进阶/EDR杀手生态.md` | 候选 |
+| R-EVA2-21 | 驱动信任与 LOLDrivers | 驱动时间戳翻转、WDAC TBS 哈希、过期/泄露证书、CVE-2025-59033 与驱动加载日志 | `免杀命令卡/进阶/驱动信任缺口.md` | 候选 |
+| R-EVA2-22 | 内核级隐身 | FudModule、DKOM、回调/微过滤滥用与盲区、PatchGuard 与稳定性/恢复边界（仅授权隔离环境） | `免杀命令卡/进阶/内核隐身.md` | 候选 |
+| R-EVA2-23 | 产品版本矩阵 | MDE/WdFilter/ELAM/ASR、CrowdStrike、SentinelOne、Cortex、Sophos、Elastic 的版本与遥测差异（承接 R-EVA-23..26） | `免杀命令卡/进阶/产品版本矩阵.md` | 候选 |
+| R-EVA2-24 | 静态免杀补遗 | 签名类型学、加壳/VMProtect/LLVM 混淆、PE 元数据、过期证书与签名校验失败判读 | `免杀命令卡/进阶/静态免杀补遗.md` | 候选 |
+| R-EVA2-25 | 跨平台规避与云日志对抗 | Linux ebpfkit/TripleCross/auditd 削弱/memfd；macOS TCC/quarantine/adhoc/dylib hijack/ES/BTM；云日志关闭与 K8s 隐藏 | `免杀命令卡/进阶/跨平台规避.md` | 候选 |
+
+### 三十五、命令卡：macOS 攻击面
+
+建议目录：`知识库/移动安全/macOS/命令卡/`（目录新建时补 README 与来源说明），仅限自有设备或明确授权的 macOS 靶机。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-MAC-01 | 系统与安全状态采集 | `sw_vers`、`uname -m`、系统完整性、FileVault、安全启动、Rosetta 与用户组 | `macOS命令卡/系统信息.md` | 候选 |
+| R-MAC-02 | TCC 与隐私权限查询 | TCC 数据库位置、权限记录查询、Full Disk Access/屏幕录制/自动化与重置 | `macOS命令卡/TCC.md` | 候选 |
+| R-MAC-03 | Keychain 与凭据检查 | `security` 查询、钥匙串项、应用 ACL、iCloud Keychain 边界与清理 | `macOS命令卡/Keychain.md` | 候选 |
+| R-MAC-04 | launchd 持久化 | LaunchAgents/Daemons、登录项、配置描述文件的加载/卸载、日志与残留 | `macOS命令卡/launchd.md` | 候选 |
+| R-MAC-05 | XPC、Mach 与进程通信 | launchctl、服务枚举、XPC 客户端/服务与代码签名检查 | `macOS命令卡/XPC.md` | 候选 |
+| R-MAC-06 | SIP/SSV 与恢复模式 | `csrutil` 状态、签名系统卷、受保护路径、恢复模式限制 | `macOS命令卡/SIP与SSV.md` | 候选 |
+| R-MAC-07 | 端点安全与日志 | Endpoint Security、系统扩展、统一日志、审计与检测观测 | `macOS命令卡/端点观测.md` | 候选 |
+| R-MAC-08 | MDM 与配置描述文件 | `profiles` 查询、MDM 注册、描述文件、企业应用与证书 | `macOS命令卡/MDM与配置.md` | 候选 |
+
+### 三十六、命令卡：OT/ICS 与工控协议
+
+建议目录：`知识库/网络流量/IoT与OT安全/工控协议命令卡/` 与 `知识库/网络流量/工控安全/`（新建时补 README），仅限授权实验台/仿真环境，默认只读，先评估停机与工艺影响；禁止直接对生产系统操作。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-OT-01 | Modbus/TCP 读取与抓包 | 单元 ID、功能码、寄存器读取、Wireshark/Modbus 工具与只读边界 | `工控命令卡/Modbus.md` | 候选 |
+| R-OT-02 | S7comm/S7comm-plus 识别 | 协议指纹、PLC 型号/机架槽识别、只读查询与授权范围 | `工控命令卡/S7comm.md` | 候选 |
+| R-OT-03 | DNP3 基础 | 链路/应用层、功能码、Outstation/主站识别、抓包工具 | `工控命令卡/DNP3.md` | 候选 |
+| R-OT-04 | IEC 60870-5-104 | 2404 端口、ASDU/类型标识、主站/从站识别与只读请求 | `工控命令卡/IEC104.md` | 候选 |
+| R-OT-05 | OPC UA 端点与认证 | 端点发现、安全策略与证书、匿名/认证、订阅与审计 | `工控命令卡/OPCUA.md` | 候选 |
+| R-OT-06 | EtherNet/IP 与 CIP | 设备发现、CIP 对象、EDS 文件与扫描输出 | `工控命令卡/EtherNetIP.md` | 候选 |
+| R-OT-07 | BACnet 设备与对象 | Who-Is/I-Am、设备/对象枚举与服务 | `工控命令卡/BACnet.md` | 候选 |
+| R-OT-08 | PLC/HMI/EWS 管理面核对 | Web/SSH 管理面、固件版本、默认配置与授权检查（禁用破坏性操作） | `工控命令卡/PLC管理面.md` | 候选 |
+| R-OT-09 | 工控网络测绘与分区 | nmap/被动抓包、资产清单、IEC 62443 区域/管道映射 | `工控命令卡/测绘与分区.md` | 候选 |
+| R-OT-10 | 工控协议 fuzz 实验台 | 输入格式、仿真台、崩溃/断连判定、恢复与影响评估 | `工控命令卡/协议fuzz.md` | 候选 |
+| R-OT-11 | OT 日志与检测观测 | 工控 IDS/Zeek/Suricata 规则、异常行为、可用性风险 | `工控命令卡/OT检测.md` | 候选 |
+| R-OT-12 | 安全边界与回滚 | 授权确认、工艺影响、停机风险、快照/恢复与禁做清单 | `工控命令卡/安全边界.md` | 候选 |
+
+### 三十七、命令卡：红队基础设施与行动安全
+
+建议目录：`知识库/红队与对抗/基础设施命令卡/`（或随 `work/redteam/` 的授权演练记录存放），与 `R-LAB-*`、`R-POST-25/26/27` 互相链接；不含真实凭据、真实受害者数据或未授权目标。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-INFRA-01 | 授权与 ROE 核对表 | 目标/范围/时间窗/禁止动作/联系人/停止条件/数据保留与销毁 | `基础设施命令卡/ROE核对.md` | 候选 |
+| R-INFRA-02 | 红队网络与资产隔离 | 独立云账号/域名/证书/邮箱/跳板、标签、配额与网络分段 | `基础设施命令卡/资产隔离.md` | 候选 |
+| R-INFRA-03 | 域名、证书与信誉核对 | whois/dig/证书透明度/黑名单/域名年龄查询与记录 | `基础设施命令卡/域名证书核对.md` | 候选 |
+| R-INFRA-04 | 重定向器与 CDN 基线 | 反代/防火墙/日志、默认页面、证书与头信息检查 | `基础设施命令卡/重定向基线.md` | 候选 |
+| R-INFRA-05 | 工具与载荷供应链自检 | 哈希/签名/许可证/依赖后门扫描、固定版本与离线仓库 | `基础设施命令卡/工具自检.md` | 候选 |
+| R-INFRA-06 | 行动日志与证据保管 | 时间线、命令记录、原始输出、哈希、脱敏与交接格式 | `基础设施命令卡/行动日志.md` | 候选 |
+| R-INFRA-07 | 清理、撤收与残留验证 | 域名/证书/云资源/监听/账号/文件/注册表清理与复核 | `基础设施命令卡/清理撤收.md` | 候选 |
+| R-INFRA-08 | 报告与紫队复测 | ATT&CK 映射、攻击路径图、风险评级、修复建议与复测用例 | `基础设施命令卡/报告与复测.md` | 候选 |
+
+### 三十八、命令卡：Linux 主机与容器攻击面
+
+建议目录：`知识库/Linux/Linux攻击面/命令卡/` 与 `知识库/Linux/操作命令卡/`，与 `R-LNX-01..03`、`R-POST-17`、`R-LAT-12/24` 互相链接；仅在自有或明确授权的 Linux 靶机/容器中执行。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-LNX2-01 | 本地枚举与版本采集 | 发行版/内核/架构、用户组、`sudo -l`、SUID/SGID/capabilities、cron/systemd/timer、进程与网络 | `Linux命令卡/本地枚举.md` | 候选 |
+| R-LNX2-02 | sudo、pkexec 与 polkit | sudo 规则与版本、配置错误、pkexec/polkit 授权链、日志与失败判读 | `Linux命令卡/sudo与polkit.md` | 候选 |
+| R-LNX2-03 | SUID/SGID 与 capabilities | 查找命令、`getcap`/`capsh`、GTFOBins 对照、利用前提与清理 | `Linux命令卡/SUID与capabilities.md` | 候选 |
+| R-LNX2-04 | 内核与配置提权核对 | 内核版本/编译配置、公开 CVE 版本条件、命名空间/overlayfs/io_uring 等入口 | `Linux命令卡/内核提权核对.md` | 候选 |
+| R-LNX2-05 | 凭据与密钥材料 | SSH key/agent/known_hosts、ccache/keytab、环境变量、云与容器配置、历史记录搜索 | `Linux命令卡/凭据材料.md` | 候选 |
+| R-LNX2-06 | Linux 持久化 | systemd unit/timer/path、cron、`ld.so.preload`、PAM、SSH、内核模块与卸载清理 | `Linux命令卡/持久化.md` | 候选 |
+| R-LNX2-07 | 容器逃逸条件 | docker/containerd socket、特权/capability、host mount、namespace、/proc/sysrq、内核条件 | `Linux命令卡/容器逃逸.md` | 候选 |
+| R-LNX2-08 | 内核观测与检测 | auditd、journald、eBPF/bpftrace、BPF LSM、文件完整性、日志清理的检测观测 | `Linux命令卡/内核观测.md` | 候选 |
+| R-LNX2-09 | Linux 横向与编排工具 | SSH/agent forward、Ansible/Salt、共享密钥、K8s node 与云主机元数据 | `Linux命令卡/横向.md` | 候选 |
+| R-LNX2-10 | 日志痕迹与清理验证 | auth.log/journald/audit/wtmp/btmp/历史记录，清理后的残留核对与授权边界 | `Linux命令卡/痕迹与清理.md` | 候选 |
+
+### 三十九、命令卡：云与 SaaS 横向深化
+
+建议目录：`知识库/云与容器/云SaaS红队/命令卡/`，与 `R-CLD-01..04`、`R-CLD2-*`、`R-LAT-13/26` 互相链接；仅在授权云账号、测试租户或本地模拟环境中操作。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-CLD3-01 | 元数据与临时凭证验证 | IMDSv1/v2、GCP metadata、Azure IMDS、ECS task metadata、SSRF 场景与限制 | `云SaaS命令卡/元数据.md` | 候选 |
+| R-CLD3-02 | 对象存储公开面与签名 URL | S3/Blob/GCS 的 ACL/策略、版本与日志、签名 URL 泄露与清理 | `云SaaS命令卡/对象存储公开面.md` | 候选 |
+| R-CLD3-03 | 跨账号角色与信任链 | AssumeRole、信任策略条件键、Organizations、Azure 托管身份、GCP 跨项目服务账号 | `云SaaS命令卡/跨账号链.md` | 候选 |
+| R-CLD3-04 | 身份提供方与 OAuth 应用 | Entra ID/Okta/Google Workspace 应用注册、scope、redirect URI、同意权限、服务主体 | `云SaaS命令卡/身份提供方.md` | 候选 |
+| R-CLD3-05 | M365/Workspace 共享与邮箱规则 | 共享链接/匿名链接、委托、转发/收件规则、审计日志与撤权 | `云SaaS命令卡/共享与邮箱规则.md` | 候选 |
+| R-CLD3-06 | GitHub/GitLab OIDC 与 Actions 信任 | OIDC subject 条件、Workflow 权限、secrets、环境审批、Runner 与制品 | `云SaaS命令卡/CI_OIDC.md` | 候选 |
+| R-CLD3-07 | K8s 服务账号与云身份 | IRSA/Workload Identity、SA token audience、Projected token、RBAC 与云角色联动 | `云SaaS命令卡/K8s云身份.md` | 候选 |
+| R-CLD3-08 | 云原生持久化 | IAM 用户/密钥/角色信任、函数、EventBridge/定时、OAuth 应用、服务主体与清理 | `云SaaS命令卡/云持久化.md` | 候选 |
+| R-CLD3-09 | 云审计与日志盲区 | CloudTrail/Config/GuardDuty、Azure Activity/Monitor、GCP Audit、保留/跨区域/删除 | `云SaaS命令卡/云审计日志.md` | 候选 |
+| R-CLD3-10 | 云资源清理与撤收 | 密钥/角色/策略/函数/规则/应用/OAuth 授权清理与残留复核 | `云SaaS命令卡/云清理撤收.md` | 候选 |
+
+### 四十、命令卡：AI/LLM/Agent 红队
+
+建议目录：`知识库/AI应用/操作命令卡/红队/`，与现有 `知识库/AI应用/操作命令卡/` 的检查卡、LLM Guard/RAG/MCP 专题互相链接；仅用本地模型、本地 RAG/MCP 靶场或授权 API，不向第三方发送敏感数据。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-AI2-01 | 直接与间接提示注入 | 直接输入、文档/邮件/网页/RAG/工具返回注入；上下文边界、失败回显与检测日志 | `AI红队命令卡/提示注入.md` | 候选 |
+| R-AI2-02 | RAG 与向量库投毒 | 文档投毒、元数据过滤、多租户检索隔离、嵌入/向量弱点与引用伪造 | `AI红队命令卡/RAG与向量库.md` | 候选 |
+| R-AI2-03 | MCP 与工具调用越权 | 工具描述投毒/影子工具、参数注入、权限范围、工具返回信任与审计 | `AI红队命令卡/MCP工具调用.md` | 候选 |
+| R-AI2-04 | Agent 记忆与跨会话状态 | 长期记忆污染、会话隔离、状态恢复与清理验证 | `AI红队命令卡/Agent记忆.md` | 候选 |
+| R-AI2-05 | 过度代理与动作边界 | 文件/浏览器/代码/邮件/支付动作的审批、沙箱、最小权限与日志 | `AI红队命令卡/过度代理.md` | 候选 |
+| R-AI2-06 | 系统提示与敏感信息泄露 | System Prompt Leakage、输出处理、Prompt 缓存/日志与数据通道 | `AI红队命令卡/系统提示泄露.md` | 候选 |
+| R-AI2-07 | 模型与数据供应链 | 权重/LoRA/数据集/模型仓库/API 代理的来源、签名、许可、后门与投毒 | `AI红队命令卡/模型供应链.md` | 候选 |
+| R-AI2-08 | OWASP LLM Top 10 评测 | 2025 检查表映射、回归用例、日志与防护对照、评测记录格式 | `AI红队命令卡/LLM评测映射.md` | 候选 |
+
+### 四十一、命令卡：持久化深化
+
+建议目录：`知识库/检测响应/持久化与启动链/命令卡/` 与 `知识库/身份权限/凭据获取与身份攻击/命令卡/持久化/`，与 `R-POST-14..18`、`R-EVA-22` 及持久化机制正文互相链接；仅在授权靶机的快照内执行并记录卸载/回滚。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-PERS-01 | Windows 冷门启动点 | Print Monitor/Processor、IFEO/SilentProcessExit、Accessibility、AppInit/AppCertDLLs、PowerShell Profile、Time Providers、SSP/Auth Package | `持久化命令卡/Windows冷门启动点.md` | 候选 |
+| R-PERS-02 | Windows 认证与扩展持久化 | Password Filter/Network Provider、Hybrid Identity、COR_PROFILER、Office T1137.001–.006、浏览器/IDE 扩展 | `持久化命令卡/Windows认证与扩展.md` | 候选 |
+| R-PERS-03 | Windows 服务组件与安装器 | IIS 模块、SQL 存储过程、Exchange Transport Agent、MSI 修复、BITS、任务 SD 隐藏的创建/核对/清理 | `持久化命令卡/Windows服务组件.md` | 候选 |
+| R-PERS-04 | Linux 持久化补缺 | udev、Python startup、APT/DNF 钩子、motd、X11、initramfs、git hooks、cgroup release_agent | `持久化命令卡/Linux补缺.md` | 候选 |
+| R-PERS-05 | macOS 持久化补缺 | LaunchAgents/Daemons、SMAppService/BTM、配置描述文件/MDM、Authorization Plugins、Periodic/emond、Folder Actions | `持久化命令卡/macOS补缺.md` | 候选 |
+| R-PERS-06 | 云与 SaaS 持久化 | Entra 应用凭据/FIC/授权同意/CA 策略/PIM eligible/Agent ID；AWS 角色信任/GetFederationToken/Lambda/EventBridge/SSM；GCP SA key/WIF；邮箱规则/委派 | `持久化命令卡/云与SaaS持久化.md` | 候选 |
+| R-PERS-07 | 容器与 CI/CD 身份持久化 | K8s webhook/static pod/RBAC 聚合、vSphere VIB、GitHub App/Deploy key/OIDC subject、Job 与 Runner | `持久化命令卡/容器与CI持久化.md` | 候选 |
+| R-PERS-08 | 持久化检测映射与回滚 | 每项对应注册表/文件/服务/事件/云审计观测点、卸载步骤、残留验证与失败分支 | `持久化命令卡/检测映射与回滚.md` | 候选 |
+
+### 四十二、命令卡：提权深化
+
+建议目录：`知识库/身份权限/凭据获取与身份攻击/命令卡/提权/` 与 `知识库/云与容器/云SaaS红队/命令卡/提权/`，与已交付的 `R-CRD-*`、`R-WIN-*`、`R-LAT-*` 互相链接，不重复已有单条命令。
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-PE-01 | Windows 令牌与 Potato 家族 | SeImpersonate 版本矩阵：JuicyPotato/PrintSpoofer/GodPotato/RoguePotato/EfsPotato/SweetPotato 的前提、补丁与失败输出 | `提权命令卡/Potato家族.md` | 候选 |
+| R-PE-02 | Windows 特权与备份语义 | SeBackup/SeRestore/SeTakeOwnership/SeManageVolume/SeDebug 的权限、复制与读取路径、检测 | `提权命令卡/特权与备份.md` | 候选 |
+| R-PE-03 | Windows 服务/路径/ACL 与 UAC | 弱服务/注册表 ACL、未加引号路径、AlwaysInstallElevated、DLL 劫持、UAC COM 清单与 AppDomainManager | `提权命令卡/服务与ACL.md` | 候选 |
+| R-PE-04 | Windows 漏洞与中继提权 | PrintNightmare、HiveNightmare、PetitPotam、KrbRelayUp 的版本/补丁前提、公开复现与检测（授权靶场） | `提权命令卡/漏洞与中继提权.md` | 候选 |
+| R-PE-05 | Linux 提权新链与内核 CVE | CVE-2025-6018/6019、CVE-2023-4911、Dirty Pipe、CVE-2024-1086、overlayfs、sudo CVE-2025-32462/63、Docker/privileged | `提权命令卡/Linux新链.md` | 候选 |
+| R-PE-06 | 云 IAM 提权 | AWS PassRole/CreatePolicyVersion/UpdateAssumeRolePolicy/GetFederationToken；Entra 管理员→应用凭据→租户；Azure RBAC/托管身份；GCP serviceAccountTokenCreator/actAs/setIamPolicy；NHI/GenAI 角色 | `提权命令卡/云IAM提权.md` | 候选 |
+| R-PE-07 | 容器/Kubernetes 提权 | RBAC escalate/bind/impersonate、nodes/proxy、kubelet 10250、etcd、特权容器与宿主挂载 | `提权命令卡/K8s提权.md` | 候选 |
+| R-PE-08 | 提权证据、检测与修复映射 | 事件 ID/日志、文件/注册表痕迹、失败原因、修复与回滚验证、与检测规则对照 | `提权命令卡/检测与修复映射.md` | 候选 |
 
 ## 社区提案格式
 
