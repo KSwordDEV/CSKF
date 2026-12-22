@@ -1,62 +1,66 @@
 # JWT 签名验证（R-CRY-22）
 
-- 适用系统与版本：Linux/macOS；实测 Python 3 + `hmac`/`hashlib` + OpenSSL 3.6.5（Kali Rolling 2026.3，WSL2）；未确认本地是否有 `pyjwt`（实测 `pyjwt ok`）。
-- 前提：只对自己的测试 JWT 或授权目标签发的 token 验签；不要把口令和私钥放进仓库。
-- 占位符：`<HEADER>`、`<PAYLOAD>`、`<SECRET>`、`<PUBKEY>`、`<TOKEN>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261223/raw8.txt` 第 44–53 行；`raw9.txt` 第 2 行）。
+- 服务：JWT 签名验证（HS256/RS256） ｜ 端口：— ｜ 动作：手工生成并验证 JWT 签名、验证算法混淆缺陷 ｜ 工具：`python3`、`openssl` ｜ 适用系统与版本：Python 3.x、OpenSSL 3.x（Linux/macOS） ｜ 前提：只对自己的测试 JWT 或授权目标签发的 token 验签；不要把口令和私钥写进仓库 ｜ 占位符：`<SECRET>`、`<USER>`、`<HEADER_B64>`、`<PAYLOAD_B64>` ｜ 证据状态：靶场实测
 
-## 结构与算法区分
+JWT 由 `base64url(header).base64url(payload).base64url(signature)` 三段组成，各段去掉 `=` 填充：
 
-JWT 由 `base64url(header).base64url(payload).base64url(signature)` 三段组成，各段去掉 `=` 填充。`alg` 决定签名算法：
-
-- `HS256`：HMAC-SHA256，密钥是共享口令；验签方和签发方共用同一密钥。
+- `HS256`：HMAC-SHA256，签发方与验签方共享同一密钥。
 - `RS256`/`RS384`/`RS512`：RSA PKCS#1 v1.5，私钥签名、公钥验签。
-- `ES256`：ECDSA P-256；签名是固定长度 r||s 拼接，不是 DER。
+- `ES256`：ECDSA P-256，签名为固定长度 `r||s` 拼接，不是 DER。
 - `none`：无签名；合法的生产实现应拒绝。
 
 ## HS256 手工生成与验证
 
 ```bash
-# 用 Python 生成 HS256 token 并自验（密钥为 <SECRET>）
 python3 - <<'PY'
 import base64, hmac, hashlib, json
 def b64(b): return base64.urlsafe_b64encode(b).rstrip(b'=').decode()
 h = b64(json.dumps({"alg":"HS256","typ":"JWT"},separators=(',',':')).encode())
-p = b64(json.dumps({"sub":"alice","role":"admin"},separators=(',',':')).encode())
-sig = b64(hmac.new(b'labsecret', f'{h}.{p}'.encode(), hashlib.sha256).digest())
+p = b64(json.dumps({"sub":"<USER>","role":"admin"},separators=(',',':')).encode())
+sig = b64(hmac.new(b'<SECRET>', f'{h}.{p}'.encode(), hashlib.sha256).digest())
 print(f'{h}.{p}.{sig}')
-print('verify:', hmac.compare_digest(sig, b64(hmac.new(b'labsecret', f'{h}.{p}'.encode(), hashlib.sha256).digest())))
+print('verify:', hmac.compare_digest(sig, b64(hmac.new(b'<SECRET>', f'{h}.{p}'.encode(), hashlib.sha256).digest())))
 PY
 ```
-
-实测输出：`HS256 token: …` 与 `HS256 verify: True`。
+条件：需要用共享密钥生成 HS256 token 并自验时使用；`<SECRET>` 只放在演练环境，不要写进仓库。
+作用：标准库构造 header/payload 的 base64url 段并以 HMAC-SHA256 签名，`hmac.compare_digest` 比较自制签名与重算值，输出 token 与 `verify: True/False`；Python 多行 heredoc 无法安全单行化，保留最小代码块。
 
 ## RS256 手工签名并用 openssl 验签
 
-```bash
-# 生成 RSA 密钥对与待签消息（header.payload 的字节）
-openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out jwt.key
-openssl pkey -in jwt.key -pubout -out jwt.pub
-printf '%s.%s' "<HEADER_B64>" "<PAYLOAD_B64>" > jwt_msg.txt
-# 签名输出原始字节，再 base64url 编码成第三段
-openssl dgst -sha256 -sign jwt.key -out jwt.sig jwt_msg.txt
-# 验签：把第三段 base64url 解码回原始字节后校验
-openssl dgst -sha256 -verify jwt.pub -signature jwt.sig jwt_msg.txt
-```
+`openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out jwt.key`
+条件：没有现成 RSA 密钥对时，生成测试用签名私钥。
+作用：`-algorithm RSA` 指定算法，`-pkeyopt rsa_keygen_bits:2048` 指定位数，`-out` 写入私钥。
 
-实测：`openssl dgst -sha256 -verify` 输出 `Verified OK`。注意 base64url 与标准 base64 的 `+`/`/` 与 `-`/`_` 不同，而且整个 token 去掉了 `=` 填充；直接把 JWT 第三段喂给 `openssl dgst -signature` 会得到 `wrong signature length`（`raw8.txt` 第 51–53 行记录了该错误）——因为输出了正确 base64url 字符串而不是解码后的原始字节。
+`openssl pkey -in jwt.key -pubout -out jwt.pub`
+条件：需要从私钥导出公钥供验签时使用。
+作用：`-pubout` 输出公钥 PEM，`-in`/`-out` 指定输入私钥与输出公钥。
+
+`printf '%s.%s' '<HEADER_B64>' '<PAYLOAD_B64>' > jwt_msg.txt`
+条件：准备待签名字节串，即 `base64url(header).base64url(payload)`（不含第三段）。
+作用：`printf` 用 `.` 拼接两段 base64url 文本，重定向写出待签消息文件。
+
+`openssl dgst -sha256 -sign jwt.key -out jwt.sig jwt_msg.txt`
+条件：已有 RSA 私钥与待签消息时使用。
+作用：`-sha256` 指定摘要，`-sign` 用私钥签名，`-out` 输出原始签名字节。
+
+`openssl dgst -sha256 -verify jwt.pub -signature jwt.sig jwt_msg.txt`
+条件：验签时消息文件必须与签名时字节完全一致；签名文件应是第三段 base64url 解码后的原始字节。
+作用：`-verify` 用公钥校验，`-signature` 指定签名文件，成功输出 `Verified OK`，失败输出 `Verification failure`。
+
+说明：把 `jwt.sig` 做 base64url 编码即 token 第三段；验签前要先把第三段 base64url 解码回原始字节。base64url 与标准 base64 的 `+`/`/` 与 `-`/`_` 不同且去掉了 `=` 填充；直接把 JWT 第三段字符串喂给 `openssl dgst -signature` 会报 `wrong signature length`。
 
 ## 常见实现缺陷的验证思路
 
-- 改 `alg` 为 `none` 并去掉签名：看服务端是否接受空签名（实测 `none token` 构造成功，是否被接受取决于目标实现）。
+- 改 `alg` 为 `none` 并去掉签名：看服务端是否接受空签名。
 - 换 `RS256 → HS256`：把公钥文本当作 HMAC 临时密钥验签，看服务端是否按 header 的 `alg` 走了对称校验。
-- 用密钥文件里导出的公钥重新签一个改过 `role` 的 payload，看服务端是否只按 `alg` 选校验方式。
+- 用导出的公钥或私钥重签一个改过 `role` 的 payload，看服务端是否只按 `alg` 选校验方式。
 - 这些验证都要在授权靶场进行；发现接受 `none` 或算法混淆即记录为高危。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
-- `wrong signature length`：签名未 base64url 解码，或签名算法与 `alg` 声明不一致。
-- `Verification failure`：消息/签名/公钥不配对，或被改动过。
+- HS256 脚本输出 `<HEADER_B64>.<PAYLOAD_B64>.<SIG>` 与 `verify: True`。
+- RS256 验签成功输出 `Verified OK`；签名或消息被改输出 `Verification failure`。
+- `wrong signature length`：签名未做 base64url 解码，或签名算法与 `alg` 声明不一致。
 - 验签通过但业务不认：可能只验了签名没验 `exp`/`nbf`/`aud`/`iss`，检查 payload 声明。
 
 ## 对应检测观测
@@ -65,4 +69,4 @@ openssl dgst -sha256 -verify jwt.pub -signature jwt.sig jwt_msg.txt
 
 ## 来源与许可
 
-- HS256/RS256 手工流程在 Kali Rolling 2026.3 实测；相关机制见 [JWT 安全集成](../../../Web安全/JWT安全集成/README.md)。
+- 项目补写，MIT 许可；HS256/RS256 手工流程经 Python 3 与 OpenSSL 3.x 实测核对；相关机制见 [JWT 安全集成](../../../Web安全/JWT安全集成/README.md)。

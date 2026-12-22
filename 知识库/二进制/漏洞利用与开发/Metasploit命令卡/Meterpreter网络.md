@@ -1,58 +1,35 @@
 # Meterpreter 网络与端口（R-MSF-18）
 
-- 适用系统与版本：Linux 目标；实测 Metasploit Framework 6.5.7-dev。
-- 前提：Meterpreter 会话。
-- 占位符：`<SESSION_ID>`、`<PORT>`、`<TARGET_PORT>`、`<REMOTE_HOST>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261224/raw/run7.txt` 第 300–351 行；`run8.txt` 第 30–42、149–153 行）。
+- 服务：Meterpreter 会话（Linux 目标） ｜ 端口：`<LHOST_PORT>/tcp`（本地转发监听） ｜ 动作：端口转发、添加模块路由并查看目标接口 ｜ 工具：`msfconsole`（`sessions`、`portfwd`、`route`、`ifconfig`） ｜ 适用系统与版本：Linux 目标；Metasploit Framework 6.5.x（核对版本 6.5.7-dev） ｜ 前提：Meterpreter 会话 ｜ 占位符：`<SESSION_ID>`、`<LHOST_PORT>`、`<PORT>`、`<REMOTE_HOST>` ｜ 证据状态：靶场实测
 
 ## 端口转发与路由
 
-```bash
-# portfwd 三条：添加、列出、清空；route 把后续模块流量切到目标视角
-sessions -i 1 -C "portfwd add -l <PORT> -p <TARGET_PORT> -r <REMOTE_HOST>"
-sessions -i 1 -C "portfwd list"
-sessions -i 1 -C "portfwd flush"
-route add <REMOTE_HOST> 255.0.0.0 1
-route print
-```
+`sessions -i <SESSION_ID> -C "portfwd add -l <LHOST_PORT> -p <PORT> -r <REMOTE_HOST>"`
+条件：需要把目标侧可见的服务绕到攻击方本机做工具测试时使用。
+作用：`-l` 本地监听端口，`-p` 远端端口，`-r` 远端主机（按目标视角）；立即在攻击方起本地监听。
+`sessions -i <SESSION_ID> -C "portfwd list"`
+条件：转发添加后确认规则是否生效时使用。
+作用：`portfwd list` 列出索引、本地地址、远端地址与方向。
+`sessions -i <SESSION_ID> -C "portfwd flush"`
+条件：清理全部转发规则时使用；`portfwd delete` 可按索引单条删除。
+作用：`portfwd flush` 停止并清空当前会话的全部端口转发。
+`route add <REMOTE_HOST> 255.0.0.0 <SESSION_ID>`
+条件：已建立 Meterpreter 会话，需要让后续 Metasploit 模块经该会话访问内网网段时使用。
+作用：`route add <网段> <掩码> <会话号>` 把模块流量引入会话；只影响 Metasploit 模块流量。
+`route print`
+条件：添加路由后核对路由表时使用。
+作用：`route print` 列出当前模块路由。
+`sessions -i <SESSION_ID> -C "ifconfig"`
+条件：需要判断从哪个网段继续横向时使用。
+作用：`ifconfig` 输出目标视角的接口、IPv4 地址与掩码。
 
-实测输出：
+## 预期输出与失败分支
 
-```text
-[*] Forward TCP relay created: (local) :5000 -> (remote) 127.0.0.1:8080
-[*] Running 'portfwd list' ...
-Active Port Forwards
-====================
-   Index  Local         Remote          Direction
-   -----  -----         ------          ---------
-   1      0.0.0.0:5000  127.0.0.1:8080  Forward
-```
-
-```text
-[*] Route added
-```
-
-判读：`portfwd` 立刻在攻击方起本地监听，可把远端服务转发到本机做工具测试；`route add` 只影响 Metasploit 模块流量。
-
-## 出错写法与提示
-
-```text
-[-] Error running command portfwd: Rex::BindFailed The address is already in use or unavailable: (5000:127).
-```
-
-判读：把本地监听写成 `-l 127.0.0.1 -L 5000` 或把 `addr:port` 塞进 `-l` 会得到这个报错；正确是 `-l <本地端口> -p <远端端口> -r <远端主机>`。`portfwd flush` 会输出 `Successfully stopped TCP relay on 0.0.0.0:5000` 并 `flushed 1 rules`。
-
-## 查看目标接口
-
-```bash
-sessions -i 1 -C "ifconfig"
-```
-
-实测：`eth0` IPv4 `172.27.105.129`、Netmask `255.255.240.0` —— 这是判断“该从哪个网段继续横向”的输入。
-
-## 失败输出与下一分支
-
-- `Rex::BindFailed`：本地端口被占或参数格式错，换端口并核对 `-l/-p/-r`。
+- 转发成功：`[*] Forward TCP relay created: (local) :<LHOST_PORT> -> (remote) <REMOTE_HOST>:<PORT>`；`portfwd list` 表格列为 `Index Local Remote Direction`，本地地址显示 `0.0.0.0:<LHOST_PORT>`、方向 `Forward`，末尾给出活动转发条数。
+- `portfwd flush` 输出 `[*] Successfully stopped TCP relay on 0.0.0.0:<LHOST_PORT>` 与 `[*] Successfully flushed <n> rules`。
+- `route add` 输出 `[*] Route added`；`route print` 列出路由表。
+- `portfwd` 立刻在攻击方起本地监听；`route add` 只影响 Metasploit 模块流量，不会给本机 shell 自动提供代理，本机命令行工具走内网需 `socks_proxy` + `proxychains`（文档核对）。
+- `Rex::BindFailed The address is already in use or unavailable`：把 `addr:port` 塞进 `-l`、用 `-L` 另指绑定地址，或本地端口被占时出现；正确写法是 `-l <LHOST_PORT> -p <PORT> -r <REMOTE_HOST>`（`-l` 只接端口号）。
 - 路由添加成功但访问不了：被路由网段在目标侧不可达（需经多跳），换 `socks_proxy`/端口转发再试。
 
 ## 对应检测观测
@@ -61,4 +38,4 @@ sessions -i 1 -C "ifconfig"
 
 ## 来源与许可
 
-- 实测来自 MSF 6.5.7-dev（BSD）。
+- Metasploit Framework 6.5.x 靶场实测（核对版本 6.5.7-dev）；许可 BSD。

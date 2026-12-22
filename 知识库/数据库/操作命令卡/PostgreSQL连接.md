@@ -1,64 +1,64 @@
 # PostgreSQL 连接与角色（R-DB-05）
 
-- 适用系统与版本：Linux；实测 PostgreSQL 18.6（Debian 18.6-3，客户端 `psql` 18.6，Kali GNU/Linux Rolling 2026.3，WSL2）。
-- 前提：可达的 PG 端口（本靶场 `127.0.0.1:15432`，用户态实例，`pg_hba.conf` 为 `host all all 127.0.0.1/32 trust`）。
-- 占位符：`<HOST>`、`<PORT>`、`<USER>`、`<PASSWORD>`、`<DB>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261227/raw/run1.txt` 第 96–150 行）。
+- 服务：PostgreSQL ｜ 端口：5432/tcp（自定义 `<PORT>`） ｜ 动作：连接、口令传递方式、角色与库枚举 ｜ 工具：`psql` ｜ 适用系统与版本：PostgreSQL 18.x（客户端 `psql` 18.x） ｜ 前提：目标端口可达；有账号口令，或目标 `pg_hba.conf` 未强制口令（如 `trust`） ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<USER>`、`<PASS>`、`<DB>` ｜ 证据状态：靶场实测
 
 ## 连接方式
 
-```bash
-# 口令用环境变量 PGPASSWORD 传（不暴露在 ps 里）；-c 执行单条 SQL
-PGPASSWORD='<PASSWORD>' psql -h <HOST> -p <PORT> -U <USER> -d <DB> -c 'SELECT version(), current_user, inet_server_port();'
-# 连接串形式（URI）
-psql 'postgresql://<USER>:<PASSWORD>@<HOST>:<PORT>/<DB>' -c 'SELECT 1;'
-# 客户端/服务端版本
-psql --version
-```
+`PGPASSWORD='<PASS>' psql -h <TARGET_IP> -p <PORT> -U <USER> -d <DB> -c 'SELECT version(), current_user, inet_server_port();'`
+条件：已有账号口令，想避免口令出现在命令行参数里时使用。
+作用：`PGPASSWORD` 环境变量传口令（不出现在 `ps` 里）；`-c` 执行单条 SQL 后退出，`version()`、`current_user`、`inet_server_port()` 给出服务端版本、当前角色与实际监听端口。
+`psql 'postgresql://<USER>:<PASS>@<TARGET_IP>:<PORT>/<DB>' -c 'SELECT 1;'`
+条件：想用连接串（URI）形式一次给出全部连接参数时使用。
+作用：`postgresql://用户:口令@主机:端口/库名` 为 libpq URI 格式，`-c 'SELECT 1;'` 仅验证连通。
+`psql --version`
+条件：确认本地客户端版本时使用。
+作用：打印 `psql (PostgreSQL) <版本>` 后退出。
 
-实测（`run1.txt:96-115`）：`psql (PostgreSQL) 18.6 (Debian 18.6-3)`；连 `postgres` 用户返回 `PostgreSQL 18.6 ... postgres | 15432`；连 `app` 返回 `app | appdb`。
-
-> 注意：本靶场 `pg_hba.conf` 为 `trust`，**错误口令也能连上**（`run1.txt:116-123`：`PGPASSWORD=wrong psql ... -U postgres` 返回 `1`，rc=0）。生产环境应核查 `pg_hba.conf` 是否误配 `trust`；用 `scram-sha-256` 才是口令校验。判读时不能只凭「能连上」就认定口令正确。
+判读：`pg_hba.conf` 配置为 `host all all <网段> trust` 时，**错误口令也能连上**（认证被跳过，`rc=0`）；生产环境应核查 `pg_hba.conf` 是否误配 `trust`，用 `scram-sha-256` 才是口令校验；判读时不能只凭「能连上」就认定口令正确。
 
 ## 角色与库枚举
 
-```bash
-# \du 角色属性、\l 库列表与 ACL、\dn 模式
-psql -h <HOST> -p <PORT> -U postgres -d postgres -c '\du'
-psql -h <HOST> -p <PORT> -U postgres -d postgres -c '\l'
-psql -h <HOST> -p <PORT> -U postgres -d postgres -c '\dn'
-# SQL 版本：pg_roles 比 \du 信息更细（rolsuper/rolcreaterole/rolcreatedb/rolcanlogin）
-psql -h <HOST> -p <PORT> -U postgres -d postgres -c 'SELECT rolname,rolsuper,rolcreaterole,rolcreatedb,rolcanlogin FROM pg_roles ORDER BY 1;'
-```
+`psql -h <TARGET_IP> -p <PORT> -U postgres -d postgres -c '\du'`
+条件：以超级用户或可读角色目录的账号连接，查看角色属性。
+作用：`\du` 元命令列出角色名、属性（Superuser、Create role、Create DB、Replication、Bypass RLS）与成员关系。
+`psql -h <TARGET_IP> -p <PORT> -U postgres -d postgres -c '\l'`
+条件：需要列出库及其 ACL 时使用。
+作用：`\l` 列出库名、属主、编码与访问权限（ACL 中 `c`=CONNECT、`T`=TEMPORARY、`C`=CREATE）。
+`psql -h <TARGET_IP> -p <PORT> -U postgres -d postgres -c '\dn'`
+条件：需要查看 schema 及属主时使用。
+作用：`\dn` 列出 schema 名与属主（如 `public` 属 `pg_database_owner`）。
+`psql -h <TARGET_IP> -p <PORT> -U postgres -d postgres -c 'SELECT rolname,rolsuper,rolcreaterole,rolcreatedb,rolcanlogin FROM pg_roles ORDER BY 1;'`
+条件：`\du` 信息不够细或需要程序化判断时使用。
+作用：查 `pg_roles` 系统视图，直接给出 `rolsuper`/`rolcreaterole`/`rolcreatedb`/`rolcanlogin` 等布尔属性。
 
-实测（`run1.txt:124-150`、195-228`）：`\du` 显示 `postgres` 为 `Superuser, Create role, Create DB, Replication, Bypass RLS`，`app` 无属性；`\l` 列出 4 个库，`appdb` 的 ACL 是 `=Tc/postgres, postgres=CTc/postgres, app=c/postgres`（`c`=CONNECT）；`\dn` 显示 `public` 属 `pg_database_owner`；`pg_roles` 共 18 行，其中内置 `pg_*` 角色（`pg_read_all_data`、`pg_write_all_data`、`pg_execute_server_program` 等）已存在，可用于判断「能否借角色提权」。
+判读：`pg_roles` 中还包含内置 `pg_*` 角色（`pg_read_all_data`、`pg_write_all_data`、`pg_execute_server_program`、`pg_read_server_files` 等），可用于判断「能否借角色成员关系提权」。
 
 ## 连接失败与认证方式
 
-```bash
-# 强制指定认证方式或查 hba 是否需要
-PGPASSWORD='<PASSWORD>' psql -h <HOST> -p <PORT> -U <USER> -d <DB> -c 'SELECT current_user;'
-# 服务端配置文件位置（需 superuser 或本地可读）
-psql -h <HOST> -p <PORT> -U postgres -d postgres -c "SELECT name, setting FROM pg_settings WHERE name IN ('hba_file','config_file','data_directory','ssl','password_encryption');"
-```
+`PGPASSWORD='<PASS>' psql -h <TARGET_IP> -p <PORT> -U <USER> -d <DB> -c 'SELECT current_user;'`
+条件：验证指定口令能否通过认证、区分口令错误与 `pg_hba.conf` 放行时使用。
+作用：显式给口令建立连接并返回当前角色；`trust` 下错误口令也会成功，`scram-sha-256` 下错误口令会报 FATAL。
+`psql -h <TARGET_IP> -p <PORT> -U postgres -d postgres -c "SELECT name, setting FROM pg_settings WHERE name IN ('hba_file','config_file','data_directory','ssl','password_encryption');"`
+条件：需要超级用户或本地可读权限，定位服务端配置与认证加密方式时使用。
+作用：`pg_settings` 给出 `pg_hba.conf` 路径、主配置文件、数据目录、`ssl` 开关与 `password_encryption` 算法（如 `scram-sha-256`）。
 
-实测（`run2.txt:193-232`）：`password_encryption=scram-sha-256`；`pg_authid` 里 `app` 的 `rolpassword` 以 `SCRAM-SHA-256$` 开头（`postgres` 无口令记录，因为 trust）。判读：`rolpassword` 前缀可判断哈希算法；`SCRAM-SHA-256` 只能离线暴力，不能直接当哈希传递。
+判读：`pg_authid.rolpassword` 的前缀可判断哈希算法，`SCRAM-SHA-256$` 只能离线暴力、不能直接做哈希传递；`trust` 认证的用户在 `pg_authid` 中可能没有口令记录。
 
 ## 失败输出与下一分支
 
-- `FATAL: password authentication failed for user "..."` → 口令错误或 `pg_hba.conf` 要求口令而你用了 trust 路径（看 `hba_file`）。
-- `FATAL: no pg_hba.conf entry for host "...", user "...", database "...", no encryption` → 来源段/用户/库不在 `pg_hba` 规则内。
-- `FATAL: role "..." does not exist` → 用户名写错或该角色只存在于另一个实例（注意系统自带 5432 实例与本靶场 15432 是两个集群）。
+- `FATAL: password authentication failed for user "..."` → 口令错误；若确认口令正确，检查 `pg_hba.conf` 是否把该来源匹配到了 `trust` 以外的规则（看 `hba_file`）。
+- `FATAL: no pg_hba.conf entry for host "...", user "...", database "...", no encryption` → 来源网段、用户或库不在 `pg_hba` 规则内。
+- `FATAL: role "..." does not exist` → 用户名写错，或该角色只存在于同一主机的另一个实例（注意系统默认 5432 集群与自定义端口的另一集群是两套数据）。
 - `psql: error: connection to server at ... failed: Connection refused` → 端口未监听或 `listen_addresses` 不是该地址。
 - `FATAL: database "..." does not exist` → 库名错；用 `\l` 看真实库名。
 
 ## 对应检测观测
 
-- PG 的 `log_connections` 默认关闭；若开启（`log_connections=on`），`pg.log` 会出现 `connection authorized: user=... database=...`。
+- PostgreSQL 的 `log_connections` 默认关闭；若开启（`log_connections=on`），日志会出现 `connection authorized: user=... database=...`。
 - `trust` 配置本身是高危基线问题：检查 `pg_hba.conf` 每行的方法字段，`trust` 应仅限本地。
-- 系统上通常同时跑着 5432 的默认集群（本机由 `postgres` 用户运行，见 `run3.txt:114-130`），排查时别把靶场实例与系统实例混在一起。
+- 同一主机上可能存在默认 5432 集群与自定义端口的另一实例，排查时不要混在一起。
 
 ## 来源与许可
 
-- 命令来自 PostgreSQL 18.6 实测与官方文档；PostgreSQL 为 PostgreSQL License（BSD 系）。
-- 原始输出在 `work/redteam/lab-20261227/raw/run1.txt`、`raw/run2.txt`、`raw/run3.txt`（本地）。机制原文见 [PostgreSQL/](../PostgreSQL/README.md)。
+- 命令来自 PostgreSQL 18.x 实测与官方文档；PostgreSQL 为 PostgreSQL License（BSD 系）。
+- 机制原文见 [PostgreSQL/](../PostgreSQL/README.md)。

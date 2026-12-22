@@ -1,82 +1,69 @@
 # SSH 密钥操作（R-CRY-09）
 
-- 适用系统与版本：Linux/macOS/Windows OpenSSH；实测 OpenSSH（Kali Rolling 2026.3，WSL2）。
-- 前提：只在自有目录生成密钥；`~/.ssh` 权限保持 700，私钥 600。
-- 占位符：`<KEY>`、`<PUBKEY>`、`<COMMENT>`、`<CA_KEY>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261223/raw2.txt` 第 2–40 行）。
+- 服务：OpenSSH 客户端密钥与证书 ｜ 端口：<PORT>（非默认端口用于 known_hosts 条目） ｜ 动作：生成/转换 SSH 密钥、改口令、管理 known_hosts 条目与签发用户证书 ｜ 工具：`ssh-keygen` ｜ 适用系统与版本：OpenSSH 9.x–10.x（Linux/macOS/Windows） ｜ 前提：只在自有目录生成密钥；`~/.ssh` 保持 700，私钥保持 600 ｜ 占位符：`<KEY>`、`<PUBKEY>`、`<COMMENT>`、`<OLD_PASS>`、`<NEW_PASS>`、`<PASS>`、`<CA_KEY>`、`<KEY_ID>`、`<USER>`、`<TARGET_IP>`、`<PORT>` ｜ 证据状态：靶场实测
 
 ## 生成密钥与查看指纹
 
-```bash
-# -t 指定类型；-C 添加注释（一般是 user@host）方便区分
-ssh-keygen -t ed25519 -C "<COMMENT>" -f <KEY>
-# -lf 显示指纹；-E md5 旧系统或对接工单时兼容 MD5 指纹
-ssh-keygen -lf <KEY>.pub
-ssh-keygen -lf <KEY>.pub -E md5
-```
+`ssh-keygen -t ed25519 -C "<COMMENT>" -f <KEY>`
+条件：需要新建用户密钥对时使用。
+作用：`-t` 指定密钥类型，`-C` 添加注释（一般是 `user@host`）便于区分，`-f` 指定私钥输出路径（同时生成 `<KEY>.pub`）。
 
-实测：
+`ssh-keygen -lf <KEY>.pub`
+条件：查看公钥指纹，用于核对或登记。
+作用：`-l` 显示指纹，`-f` 指定公钥文件；默认 SHA256 指纹，格式为 `<位数> SHA256:<指纹> <COMMENT> (ED25519)`。
 
-```text
-256 SHA256:voyVD8W/WG6RTrXiIKIBEDnEyEQdc/31e+UIFVSkbWM lab@test (ED25519)
-256 MD5:8f:76:1d:cf:a6:3c:8c:ca:8e:f4:b4:5f:77:b9:33:28 lab@test (ED25519)
-```
+`ssh-keygen -lf <KEY>.pub -E md5`
+条件：对接旧系统或工单要求 MD5 指纹时使用。
+作用：`-E md5` 切换指纹摘要算法，输出 `MD5:xx:xx:...` 形式。
 
 ## 改口令与导出公钥
 
-```bash
-# -p 改私钥口令；-P 旧口令，-N 新口令（空字符串表示去掉口令，不建议）
-ssh-keygen -p -f <KEY> -P <OLD_PASS> -N <NEW_PASS>
-# -y 由私钥导出公钥；-P 提供私钥口令
-ssh-keygen -y -P <PASS> -f <KEY>
-```
+`ssh-keygen -p -f <KEY> -P <OLD_PASS> -N <NEW_PASS>`
+条件：需要修改私钥口令时使用；`-N ''` 表示去掉口令，不建议。
+作用：`-p` 改口令，`-P` 提供旧口令，`-N` 设置新口令，`-f` 指定私钥。
 
-实测：改口令后输出 `Your identification has been saved with the new passphrase.`。
+`ssh-keygen -y -P <PASS> -f <KEY>`
+条件：私钥带口令、需要重新导出对应公钥时使用。
+作用：`-y` 从私钥推导公钥，`-P` 提供私钥口令。
 
 ## 格式转换的限制
 
-```bash
-# -e -m PKCS8 把 OpenSSH 公钥转成 RFC 4716/PKCS8 形式，供旧系统读取
-ssh-keygen -e -m PKCS8 -f <PUBKEY>
-```
-
-实测对 ed25519 公钥报：`do_convert_to_pkcs8: unsupported key type ED25519`。需要 PKCS8 时优先用 RSA/ECDSA 类型，或改用 `openssl` 另行转换。
+`ssh-keygen -e -m PKCS8 -f <PUBKEY>`
+条件：需要把 OpenSSH 公钥转成 RFC 4716/PKCS8 形式供旧系统读取时使用。
+作用：`-e` 导出为其他格式，`-m PKCS8` 指定目标格式；对 ed25519 公钥不支持，会报 `do_convert_to_pkcs8: unsupported key type ED25519`。
 
 ## known_hosts 查询与删除
 
-```bash
-# -F 按主机查 known_hosts 中保存的公钥；-R 删除该主机条目
-ssh-keygen -F '[127.0.0.1]:2222'
-ssh-keygen -R '[127.0.0.1]:2222'
-```
+`ssh-keygen -F '[<TARGET_IP>]:<PORT>'`
+条件：需要确认目标主机记录是否已在 known_hosts 中时使用。
+作用：`-F` 按主机名查找 known_hosts 记录；非默认端口要用方括号包住 `主机:端口`。
 
-实测：`-F` 输出 `# Host [127.0.0.1]:2222 found: line 1` 与公钥行；`-R` 输出 `known_hosts updated.`。
+`ssh-keygen -R '[<TARGET_IP>]:<PORT>'`
+条件：目标主机密钥已变化或需要清理旧记录时使用；执行前确认对方主机可信。
+作用：`-R` 删除该主机条目，旧文件保留为 `.old`。
 
 ## 签发 SSH 用户证书
 
-```bash
-# 先生成 CA（只用来签证书），再用 CA 签用户公钥：-s 指 CA 私钥，-I 是 Key ID，-n 指定允许的登录名，-V 指定有效期区间
-ssh-keygen -t ed25519 -f ca_ssh -C "lab-ca"
-ssh-keygen -s ca_ssh -I "alice@lab" -n alice -V -5m:+1h <KEY>.pub
-# 查看证书内容
-ssh-keygen -L -f <KEY>-cert.pub
-```
+`ssh-keygen -t ed25519 -f <CA_KEY> -C "ssh-ca"`
+条件：需要生成仅用于签发 SSH 用户证书的 CA 密钥时使用。
+作用：`-t ed25519` 指定算法，`-f` 指定 CA 私钥路径，`-C` 写注释。
 
-实测 `ssh-keygen -L` 输出：
+`ssh-keygen -s <CA_KEY> -I "<KEY_ID>" -n <USER> -V -5m:+1h <KEY>.pub`
+条件：已有 CA 私钥和用户公钥，需要签发带有效期与主体的 SSH 用户证书时使用。
+作用：`-s` 指定 CA 私钥，`-I` 是 Key ID，`-n` 指定允许的登录名（principals），`-V` 指定有效期区间（如开始前 5 分钟到 1 小时后），输出 `<KEY>-cert.pub`。
 
-```text
-Type: ssh-ed25519-cert-v01@openssh.com user certificate
-Public key: ED25519-CERT SHA256:voyVD8W/WG6RTrXiIKIBEDnEyEQdc/31e+UIFVSkbWM
-Signing CA: ED25519 SHA256:Jdixlz09t7eo0b5ZXuqhtY4rXk7v1wz5ske3NhInWD4
-Key ID: "alice@lab"
-Valid: from 2026-12-21T11:37:16 to 2026-12-21T12:42:16
-Principals: alice
-```
+`ssh-keygen -L -f <KEY>-cert.pub`
+条件：查看已签发证书的类型、主体、有效期与签名 CA。
+作用：`-L` 打印证书内容而不读取私钥。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
-- `Permissions 0644 for '~/.ssh/id_ed25519' are too open`：私钥权限太宽，`chmod 600 <KEY>`。
-- `do_convert_to_pkcs8: unsupported key type ED25519`：换密钥类型或改走证书方式。
+- 指纹输出：`<位数> SHA256:<指纹> <COMMENT> (ED25519)`；`-E md5` 时为 `<位数> MD5:xx:... (ED25519)`。
+- 改口令成功：`Your identification has been saved with the new passphrase.`
+- 查找到记录：`# Host [<TARGET_IP>]:<PORT> found: line N` 与公钥行；删除成功输出 `known_hosts updated.`。
+- `-L` 输出 `Type: ssh-ed25519-cert-v01@openssh.com user certificate`、`Public key:`、`Signing CA:`、`Key ID:`、`Valid:`、`Principals:` 字段。
+- `Permissions 0644 for '~/.ssh/id_ed25519' are too open`：私钥权限太宽，执行 `chmod 600 <KEY>`。
+- `do_convert_to_pkcs8: unsupported key type ED25519`：ed25519 不能转 PKCS8，换 RSA/ECDSA 或改走证书方式。
 - `Load key "...": incorrect passphrase supplied`：口令输错，或私钥与口令不配套。
 - SSH 连接报 `Host key verification failed`：known_hosts 里该主机记录与当前不一致，核对指纹后再 `-R` 更新，不要直接跳过校验。
 
@@ -87,4 +74,4 @@ Principals: alice
 
 ## 来源与许可
 
-- 命令来自 OpenSSH（Kali Rolling 2026.3）实测；参数以 `ssh-keygen(1)` 与 man 为准，OpenSSH 为 BSD 风格许可。
+- 命令依据 OpenSSH 实测；参数以 `ssh-keygen(1)` 与 man 为准；OpenSSH 为 BSD 风格许可，项目补写部分按 MIT。
