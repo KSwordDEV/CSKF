@@ -1,6 +1,6 @@
 # Linux 攻击面命令卡
 
-本目录按 RED-HANDOFF 第十节拆分出的 R-LNX-01..03 场景卡：一张卡对应一个服务的一个动作，卡内并列针对同一场景的命令单元。卡片统一使用 `<TARGET_IP>`、`<PORT>`、`<USER>` 等占位符，不写真实目标、凭据与运行记录；命令依据隔离靶场实测整理，具体选项以各工具 `--help`/man 为准。
+本目录收录 RED-HANDOFF 第十节（R-LNX-01..03）与第三十八节（R-LNX2-01..10）拆出的场景卡：一张卡对应一个服务或对象的一个动作，卡内并列针对同一场景的命令单元。卡片统一使用 `<TARGET_IP>`、`<PORT>`、`<USER>`、`<PATH>` 等占位符，不写真实目标、凭据与运行记录；命令依据隔离靶场实测整理，具体选项以各工具 `--help`/man 为准。
 
 ## 索引
 
@@ -16,6 +16,16 @@
 | R-LNX-03 | [Kubernetes kubeconfig与API枚举.md](Kubernetes kubeconfig与API枚举.md) | Kubernetes：检查 kubeconfig 与 API 资源 | 靶场实测 |
 | R-LNX-03 | [Kubernetes RBAC权限自检.md](Kubernetes RBAC权限自检.md) | Kubernetes：用 auth can-i 检查授权 | 靶场实测 |
 | R-LNX-03 | [etcd mTLS访问与键枚举.md](etcd mTLS访问与键枚举.md) | etcd：mTLS 健康检查与键枚举 | 靶场实测 |
+| R-LNX2-01 | [本地枚举.md](本地枚举.md) | Linux 主机：发行版/内核/账户/提权面/计划任务/网络基线 | 靶场实测 |
+| R-LNX2-02 | [sudo与polkit.md](sudo与polkit.md) | sudo / polkit：规则、版本、口令失败分支、pkexec 授权链 | 靶场实测 |
+| R-LNX2-03 | [SUID与capabilities.md](SUID与capabilities.md) | Linux 权限：SUID/SGID、文件能力、能力位图与进程状态 | 靶场实测 |
+| R-LNX2-04 | [内核提权核对.md](内核提权核对.md) | Linux 内核：版本/编译配置/sysctl/命名空间/overlayfs/CVE 条件 | 靶场实测 |
+| R-LNX2-05 | [凭据材料.md](凭据材料.md) | Linux 本机凭据：SSH 密钥/agent、Kerberos、环境变量、历史与云配置 | 靶场实测 |
+| R-LNX2-06 | [持久化.md](持久化.md) | Linux 持久化：cron、systemd unit/timer、ld.so.preload、PAM、SSH、模块加载 | 靶场实测 |
+| R-LNX2-07 | [容器逃逸.md](容器逃逸.md) | Docker/containerd：socket 权限、特权/能力、挂载、命名空间与 cgroup | 靶场实测 |
+| R-LNX2-08 | [内核观测.md](内核观测.md) | Linux 观测：auditd/journald、tracefs kprobe、eBPF、AppArmor、完整性 | 靶场实测 |
+| R-LNX2-09 | [横向.md](横向.md) | SSH/编排/K8s 节点：版本、密钥登录与 agent、工具存在性、元数据路由 | 靶场实测 |
+| R-LNX2-10 | [痕迹与清理.md](痕迹与清理.md) | Linux 日志：auth.log/journald/wtmp/btmp/历史与清理残留 | 靶场实测 |
 
 ## 判读要点
 

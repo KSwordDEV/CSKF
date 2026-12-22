@@ -1056,23 +1056,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-OT-11 | OT 日志与检测观测 | 工控 IDS/Zeek/Suricata 规则、异常行为、可用性风险 | `工控命令卡/OT检测.md` | 候选 |
 | R-OT-12 | 安全边界与回滚 | 授权确认、工艺影响、停机风险、快照/恢复与禁做清单 | `工控命令卡/安全边界.md` | 候选 |
 
-### 三十八、命令卡：Linux 主机与容器攻击面
-
-建议目录：`知识库/Linux/Linux攻击面/命令卡/` 与 `知识库/Linux/操作命令卡/`，与 `R-LNX-01..03`、`R-POST-17`、`R-LAT-12/24` 互相链接；仅在自有或明确授权的 Linux 靶机/容器中执行。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-LNX2-01 | 本地枚举与版本采集 | 发行版/内核/架构、用户组、`sudo -l`、SUID/SGID/capabilities、cron/systemd/timer、进程与网络 | `Linux命令卡/本地枚举.md` | 候选 |
-| R-LNX2-02 | sudo、pkexec 与 polkit | sudo 规则与版本、配置错误、pkexec/polkit 授权链、日志与失败判读 | `Linux命令卡/sudo与polkit.md` | 候选 |
-| R-LNX2-03 | SUID/SGID 与 capabilities | 查找命令、`getcap`/`capsh`、GTFOBins 对照、利用前提与清理 | `Linux命令卡/SUID与capabilities.md` | 候选 |
-| R-LNX2-04 | 内核与配置提权核对 | 内核版本/编译配置、公开 CVE 版本条件、命名空间/overlayfs/io_uring 等入口 | `Linux命令卡/内核提权核对.md` | 候选 |
-| R-LNX2-05 | 凭据与密钥材料 | SSH key/agent/known_hosts、ccache/keytab、环境变量、云与容器配置、历史记录搜索 | `Linux命令卡/凭据材料.md` | 候选 |
-| R-LNX2-06 | Linux 持久化 | systemd unit/timer/path、cron、`ld.so.preload`、PAM、SSH、内核模块与卸载清理 | `Linux命令卡/持久化.md` | 候选 |
-| R-LNX2-07 | 容器逃逸条件 | docker/containerd socket、特权/capability、host mount、namespace、/proc/sysrq、内核条件 | `Linux命令卡/容器逃逸.md` | 候选 |
-| R-LNX2-08 | 内核观测与检测 | auditd、journald、eBPF/bpftrace、BPF LSM、文件完整性、日志清理的检测观测 | `Linux命令卡/内核观测.md` | 候选 |
-| R-LNX2-09 | Linux 横向与编排工具 | SSH/agent forward、Ansible/Salt、共享密钥、K8s node 与云主机元数据 | `Linux命令卡/横向.md` | 候选 |
-| R-LNX2-10 | 日志痕迹与清理验证 | auth.log/journald/audit/wtmp/btmp/历史记录，清理后的残留核对与授权边界 | `Linux命令卡/痕迹与清理.md` | 候选 |
-
 ### 三十九、命令卡：云与 SaaS 横向深化
 
 建议目录：`知识库/云与容器/云SaaS红队/命令卡/`，与 `R-CLD-01..04`、`R-CLD2-*`、`R-LAT-13/26` 互相链接；仅在授权云账号、测试租户或本地模拟环境中操作。
