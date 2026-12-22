@@ -605,26 +605,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-AI-07 | 输出验证与回归 | 合成用例、确定性校验、结果对比与失败样例保存 | `AI命令卡/输出验证.md` | 候选 |
 | R-AI-08 | 敏感数据与外发 | 日志脱敏、上下文数据流、外部工具与网络策略 | `AI命令卡/数据流检查.md` | 候选 |
 
-### 十九、工具版本与参数陷阱
-
-建议目录：`知识库/网络流量/网络与内网移动/横向移动机制/命令卡/工具差异/`。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-TRAP-01 | impacket 版本与脚本名 | 旧 `psexec.py` 到 `impacket-psexec` 的入口差异、参数变化与固定版本 | `工具差异/impacket.md` | 候选 |
-| R-TRAP-02 | netexec 与 crackmapexec | 命令名、参数前缀与模块差异，避免混用旧语法 | `工具差异/netexec.md` | 候选 |
-| R-TRAP-03 | mimikatz/Rubeus/Certipy 版本 | 版本命令与参数差异，注明最低版本与输出变化 | `工具差异/凭据工具.md` | 候选 |
-| R-TRAP-04 | BloodHound CE 与旧版 | 采集器与导入器版本匹配、旧数据格式问题 | `工具差异/BloodHound.md` | 候选 |
-| R-TRAP-05 | PowerShell 5.1 与 7 | 引号、转义、编码、`-EncodedCommand`、参数传递差异 | `工具差异/PowerShell.md` | 候选 |
-| R-TRAP-06 | cmd 与 bash 转义差异 | 路径、引号、管道、环境变量在不同 shell 中的写法 | `工具差异/Shell转义.md` | 候选 |
-| R-TRAP-07 | nmap/curl/ssh 常见参数陷阱 | 默认速率、超时、证书校验、代理环境变量对结果的影响 | `工具差异/探测工具.md` | 候选 |
-| R-TRAP-08 | sqlmap 版本与参数变化 | 请求文件/选项重命名、Python 版本要求、不同版本输出差异 | `工具差异/sqlmap.md` | 候选 |
-| R-TRAP-09 | nuclei 模板语法版本 | 模板 schema 版本、DSL 函数变化、默认模板仓库更新 | `工具差异/nuclei.md` | 候选 |
-| R-TRAP-10 | hashcat/John 模式与格式 | 不同模式的哈希格式、GPU 驱动问题、规则文件差异 | `工具差异/密码工具.md` | 候选 |
-| R-TRAP-11 | tcpdump/tshark 捕获权限 | 非 root 抓包权限、BPF 语法差异、Wireshark 版本过滤器 | `工具差异/抓包工具.md` | 候选 |
-| R-TRAP-12 | Volatility 2 与 3 | 插件命名、profile 机制变化、命令参数差异 | `工具差异/Volatility.md` | 候选 |
-| R-TRAP-13 | Frida 与 objection 版本 | 脚本 API、注入方式、Android/iOS 版本兼容性 | `工具差异/移动工具.md` | 候选 |
-
 ### 二十、结果判据：观测到下一步
 
 建议目录：`知识库/网络流量/网络与内网移动/横向移动机制/命令卡/判据/`。
