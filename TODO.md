@@ -5,7 +5,7 @@ Repo=https://github.com/KSwordDEV/CSKF.git (旧WangWei-CM/CyberSecurityKnowledge
 #0 Read
 AGENTS.md·项目文档/{建设目标,写作规范,数据契约,新增资料,版本管理}.md·RED-HANDOFF.md·BLUE-HANDOFF.md
 + 样例 知识库/检测响应/终端检测机制深挖/直接与间接系统调用/ (README.md·机制与源码拆解.md·拆解注释/·检测映射.md·上游原文/·来源说明) → 仿结构&文风
-+ 命令卡实测样例 知识库/Web安全/操作命令卡/README.md & 实测清单.md
++ 场景卡样例(新格式) 知识库/Linux/Linux攻击面/命令卡/SSH主机密钥采集.md; 旧 知识库/Web安全/操作命令卡/ 仅兼容保留
 
 #0.1 现状(迁移完·2026-12-21)
 - 专题已按主题分散: 检测响应|Linux|身份权限|云与容器|二进制|网络流量|安全开发|参考资料|Web安全|Windows|数据库|数字取证|桌面客户端|AI应用
@@ -17,7 +17,7 @@ AGENTS.md·项目文档/{建设目标,写作规范,数据契约,新增资料,版
 
 #0.2 先问环境(实战优先)
 开工前问用户: ①Kali VM/WSL/Linux? 能起靶场或容器(Docker/Flask/授权沙箱)? ②Windows/Defender? ③云/K8s授权沙箱?
-- 有Kali/WSL可运行→优先认领需命令实战项: RED: R-WEB-*·R-SCN-*·R-REC-*·R-ENT-*·R-LAB-*·R-LDIAG-*·R-CLD2-* 命令卡; BLUE: B-LAB-*·B-CHK-* 检查卡。127.0.0.1隔离靶场实测: 存命令原文·退出码·原始输出·时间·环境快照·清理记录; 证据状态→「靶场实测」; 靶场源码&原始输出→work/redteam/lab-<日期>/ 或 work/blueteam/(.gitignore忽略·不提交)
+- 有Kali/WSL可运行→优先认领需命令实战项: RED: R-WEB-*·R-SCN-*·R-REC-*·R-ENT-*·R-LAB-*·R-LDIAG-*·R-CLD2-* 命令卡; BLUE: B-LAB-*·B-CHK-* 检查卡。127.0.0.1隔离靶场实测: 原始输出·退出码·时间·环境快照·清理记录只留 work/，不写入正式命令卡（卡头只写证据状态标签）; 证据状态→「靶场实测」; 靶场源码&原始输出→work/redteam/lab-<日期>/ 或 work/blueteam/(.gitignore忽略·不提交)
 - 无可运行环境→静态命令卡或机制专题(默认静态·证据标「静态摘录」或「文档核对」)
 - 未授权环境不执行; 需真实目标/外部靶场→不接
 
@@ -39,7 +39,7 @@ GitHub|GitLab·官方文档&仓库·RFC|规范·厂商文档·安全会议·看�
 - 机制与源码拆解.md: ≥6000汉字; 原理·关键代码&数据结构·版本/平台差异·前提·失败条件·常见误解; 关键代码→中文逐段注释+原文件路径&行号
 - 拆解注释/: 3–5篇逐段注释; 每篇 原文件+commit+行范围; README对应表
 - 检测映射.md: 观测点&字段·判据·Sigma/YARA/Suricata方向·盲区&规避面·验证方法·链库内检测目录
-- 命令卡(若认领R-*/B-*): 统一字段 适用系统&版本/前提(权限·端口·工具版本)/占位符约定/完整命令/预期输出样例/失败输出&下一分支/对应检测观测/来源&许可/证据状态; 占位符 <TARGET_IP> <DOMAIN> <USER> <PASS> <HASH> <TICKET> <DOMAIN_SID> <SHARE>; 禁真实凭据; 无工具参数全集
+- 命令卡(R-*·按 项目文档/数据契约.md「命令卡（场景卡）」): 一卡=一个服务×一个动作、卡内并列多工具; 卡头 服务/端口/动作/工具/适用系统与版本/前提/占位符约定/预期输出与失败分支/对应检测观测/来源&许可/证据状态; 每条命令三行 命令→条件→作用; 占位符 <TARGET_IP> <DOMAIN> <USER> <PASS> <HASH> <TICKET> <DOMAIN_SID> <SHARE>; 禁真实凭据与运行记录; 无工具参数全集; 检查卡(B-*)按 BLUE-HANDOFF 规则
 - 上游原文/: 固定commit 源码/配置/文档 + LICENSE; README.md(URL·commit·许可SPDX·取得日期·选取范围); SHA256SUMS.txt 复验全一致
 - 来源说明: 知识库/参考资料/来源说明/红队与对抗/<专题>.md(或对应学科目录): 已归档/仅登记表·校验·未执行声明·缺口
 - work/<批次>/<任务ID>/handoff.md: 清单·文件数·字节·许可·SHA&链接自检·缺口; tmp完删
