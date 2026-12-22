@@ -1,0 +1,60 @@
+# Nginx 请求解析与访问控制（Nginx 1.30.9，固定提交归档）
+
+本说明对应专题 [Nginx 请求解析与访问控制](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/README.md)，记录该专题归档的上游来源、许可依据、未复制全文的来源、取得与校验方式、未执行声明与已知缺口。取得日期为 2026-12-22。全部记录依据静态阅读与本地文件哈希校验，未安装、未编译、未启动、未执行、未实测 Nginx、构建依赖、配置检查、请求处理、代理、日志、HTTP/2 或 HTTP/3 测试、检测查询或本地服务。
+
+## 一、已归档并复制选定文件的来源
+
+| 上游 | 发布者 | 固定提交/版本 | 许可 | 归档目录 | 选定范围 |
+| --- | --- | --- | --- | --- | --- |
+| <https://github.com/nginx/nginx>（标签 `release-1.30.9`） | Nginx 项目及贡献者（`Copyright (C) 2002-2021 Igor Sysoev`、`Copyright (C) 2011-2026 Nginx, Inc.`） | 标签 `release-1.30.9`。附注标签对象 `2c6218d881659ebe84bcdcfe3cab197ae50a4381`（类型 `tag`，标签者 Sergey Kandaurov，标签消息 `release-1.30.9 tag`）解引用到提交 `21dca23bb2faa1addffc4ba9b8fa0ff0e41f0a25`，提交日期 2026-12-03（提交作者 Roman Arutyunyan，提交主题 `nginx-1.30.9-RELEASE`，树对象 `196b98a102b6bca424c94e040e05b32c46eab7cb`） | 2-clause BSD-like；根目录 `LICENSE`（1,319 字节、24 行，含 Igor Sysoev 与 Nginx, Inc. 版权声明、两条款再分发条件与免责声明）原文保留；`README.md` 第 14 行称其为 simplified 2-clause BSD-like license；所选源文件、配置、文档与变更记录未改动任何字符 | [上游原文/nginx-1.30.9](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/上游原文/README.md)（说明页；文件位于专题 `上游原文/nginx-1.30.9/`，说明见上游原文 README） | 共 90 个内容文件、3,462,072 字节、125,333 行：根文件与发布文档 7 个（933,355 字节、32,980 行）；配置样例 5 个（6,014 字节、200 行）；`src/core/` 18 个（184,813 字节、8,004 行）；`src/http/` 23 个（1,035,325 字节、37,181 行）；`src/http/modules/` 25 个（938,486 字节、33,663 行）；`src/http/v2/` 与 `src/http/v3/` 12 个（364,079 字节、13,305 行）。逐文件路径、字节、行数与 SHA-256 见 [上游原文/README.md](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/上游原文/README.md) 与 [SHA256SUMS.txt](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/上游原文/SHA256SUMS.txt) |
+
+说明：
+
+- 选取原则：只取与 HTTP 请求行/请求头/请求体解析、URI 规范化与 `unsafe_uri` 校验、location 匹配优先级与 `internal`、rewrite/return 与脚本执行、allow/deny 与 auth_basic/auth_request/satisfy、realip 与 X-Forwarded-For/PROXY protocol、proxy 与 upstream 响应处理、`X-Accel-Redirect`、错误页/header filter/`server_tokens`、日志转义与字符串编码、HTTP/2 与 HTTP/3 头部边界、1.30.x 变更记录直接相关的源文件、头文件、默认配置样例、发布文档与许可。固定提交共有 523 个路径，未复制整仓、未检出 Git 历史与其它分支、未归档平台适配、构建脚本、事件循环、四层/邮件代理、未选 HTTP 模块、未选 HTTP/2/3 辅助文件、CI 配置与二进制资源。
+- 原文按仓库相对路径原样存放于专题 `上游原文/nginx-1.30.9/`，字节未做任何修改；所有文件通过固定提交的 `git cat-file blob HEAD:<路径>` 直接读取对象库写入，避免工作区换行转换；归档前后逐文件哈希与源克隆对象库一致，全部 90 个文件为 LF、无 CR 且以 LF 结尾，全部小于 5 MB。单文件最大为 `docs/xml/nginx/changes.xml`（905,685 字节、32,360 行）。本库补写的机制主文、五篇逐段注释、拆解注释索引、检测映射、上游原文 README 与本来源说明全部另页写在知识库专题目录与来源说明目录中，不改动上游文件。
+- 版本选择理由：`release-1.30.9` 是固定归档的发布标签，其 `docs/xml/nginx/changes.xml` 顶部条目记录多项安全修复，包括丢弃请求体时创建子请求的释放后使用（CVE-2026-137663）、开启 `underscores_in_headers` 向 FastCGI/SCGI/uwsgi 后端代理时的缓冲区溢出（CVE-2026-141132）、`root`/`alias` 变量含 NUL 时通过 `$document_root` 泄露未初始化内存（CVE-2026-141133）、HTTP/3 与 OCSP stapling/`ssl_ocsp` 的释放后使用（CVE-2026-141135）、mp4 模块缓冲区溢出（CVE-2026-141138）以及 TLSv1.3 带未完成写操作进入 keepalive 的段错误（CVE-2026-141128）；归档同时保留 1.30.8 等历史条目用于静态对照。取得克隆时 `git -C <克隆目录> rev-parse HEAD` 与 `git -C <克隆目录> rev-parse "release-1.30.9^{}"` 均为提交 `21dca23bb2faa1addffc4ba9b8fa0ff0e41f0a25`；固定该提交后，专题中所有行号与机制描述均以其为准。需注意 `2c6218d881659ebe84bcdcfe3cab197ae50a4381` 是标签对象，不是提交。
+- 许可注意：根目录 `LICENSE` 为 2-clause BSD-like 许可正文，已随 90 文件归档；本专题仅引用许可文本、`README.md` 与源码头部版权说明，未对许可文本作法律解释。本库自写 Markdown 按项目约定采用 MIT；归档文件、逐行节选与中文注释的再分发应自行核实上游版权与许可声明保留义务。
+- 引用入口：[专题 README](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/README.md)、[机制与源码拆解](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/机制与源码拆解.md)、[检测映射](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/检测映射.md)、[拆解注释索引](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/拆解注释/README.md)、[上游原文 README](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/上游原文/README.md) 与 [SHA256SUMS.txt](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/上游原文/SHA256SUMS.txt)。
+
+## 二、仅登记来源、未复制全文的来源
+
+| 上游/内容 | 固定版本 | 未复制原因 | 库内处理 |
+| --- | --- | --- | --- |
+| 仓库固定提交中未选的 433 个路径：`src/os/` 107 个、`auto/` 65 个、`src/event/` 62 个、未选 `src/core/` 58 个、未选 `src/http/modules/` 41 个、`src/stream/` 32 个、`src/mail/` 19 个、未选 `src/http/v2/` 与 `src/http/v3/` 8 个、未选 `src/http/` 核心 3 个、`src/misc/` 2 个、`.github/` 11 个、`contrib/` 与 `misc/` 11 个、未选 `docs/` 6 个、未选 `conf/` 文件 4 个、根目录 `.gitignore`/`CODE_OF_CONDUCT.md`/`CONTRIBUTING.md`/`SUPPORT.md` 4 个 | 标签 `release-1.30.9` 固定提交的未选部分 | 本次为静态机制拆解，90 文件为归档上限；主线聚焦请求解析、访问控制、重写、代理、错误/日志与协议边界；平台适配、构建脚本、事件循环、四层/邮件代理、未选 HTTP 模块、CI/社区文档、编码表与二进制/图片资源对主链路非必需 | 主文与注释只在已归档调用点或仓库文档处描述静态可见行为；未归档的平台差异、模块实现、CI 流程、编码表内容与构建脚本效果未核对；固定提交 523 个路径的完整计数与选取清单见 [上游原文/README.md](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/上游原文/README.md) |
+| 构建与运行工具链：C 编译器、GNU make、autoconf/configure 相关脚本（`auto/` 未归档）、测试与打包工具 | 未归档、未安装 | 属于构建环境与仓库内未选脚本，不在本专题归档范围；本专题不编译不启动 | 只阅读已归档源码中的条件编译宏与调用点；未执行 `configure`、`make`、`nginx -t` 或任何打包命令，二进制行为、编译开关组合与工具版本未核对 |
+| 第三方依赖库：PCRE/PCRE2、zlib、OpenSSL（含 QUIC/TLS 相关实现）、libxml2/libxslt、文件系统与操作系统内核 | 未归档、未安装；版本约束不在已归档构建脚本中逐项核对 | 属第三方模块或系统环境，不在上游仓库固定提交的对象树内；本专题不下载依赖、不编译 | 主文与注释只按调用点、参数与返回类型描述交互；正则执行、压缩/缓冲、TLS 早数据、QUIC 迁移、XML/XSLT 与内核 socket 行为未逐行核对；未取得第三方许可文本 |
+| Sigma/YARA/Suricata 检测规则、SIEM 查询语言与告警阈值 | 无（未取得、未固定） | 检测规则不属于本专题固定归档的源码仓库；任务约束下只归档选定上游原文，不保存规则文件 | 仅在[检测映射](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/检测映射.md) 第 6 节以“查询与验证方向草稿”列出文字方向，明确不是可部署规则、未执行验证 |
+| 真实部署配置、`auth_basic_user_file`、证书/私钥、上游后端、真实客户端流量与宿主机日志 | 未取得、未固定 | 不属于固定源码提交；本专题不接触真实配置与用户数据、不启动服务、不发送请求 | 只在默认值、配置样例、调用点与检测映射中描述；实际部署生效值、日志落盘结果、上游解释差异与运行态表现未核对 |
+
+说明：未选路径按类别登记计数，不在本说明中展开全部 433 个路径；其路径全集可由固定提交 `git ls-tree -r --name-only HEAD` 对照 [上游原文/README.md](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/上游原文/README.md) 中的 90 个已选路径得到。未复制、未下载、未执行任何未选内容。
+
+## 三、取得方式与校验
+
+- 来源固定为 GitHub 仓库 `nginx/nginx` 标签 `release-1.30.9` 的提交 `21dca23bb2faa1addffc4ba9b8fa0ff0e41f0a25`。取得方式为在仓库外工作目录先执行 `git ls-remote --tags` 核对 `refs/tags/release-1.30.9` 与解引用项，再执行 `git clone --branch release-1.30.9 --depth 1` 浅克隆并核对标签对象与提交，仅取固定提交文件，未检出历史与其它分支；取得日期 2026-12-22。`git rev-parse HEAD` 与 `git rev-parse "release-1.30.9^{}"` 已核对为该提交，`git cat-file -t release-1.30.9` 返回 `tag`，标签对象 `2c6218d881659ebe84bcdcfe3cab197ae50a4381` 解引用为同一提交。未使用标签压缩包归档，因为需要按路径精选 90 个文件并逐文件核对哈希；选定文件全部经 `git cat-file blob HEAD:<路径>` 从对象库读取原始字节，不经工作区换行转换。
+- 归档目录 `上游原文/` 下的 `SHA256SUMS.txt` 列出 90 个内容文件的 SHA-256，路径相对 `上游原文/`（形如 `nginx-1.30.9/src/http/ngx_http_parse.c`），每行以两空格分隔 hash 与路径、64 位小写十六进制、按路径排序，UTF-8 无 BOM、LF 换行；不包含 `上游原文/README.md` 与校验文件自身。`SHA256SUMS.txt` 共 90 行、9,886 字节，其自身 SHA-256 为 `6f2e4b80fe82fb7abdbb5b940d2ae34122ff6d430b545a40e5b6c5f692fc0670`，首行为 `08845fe39e06b51dad7685c28140ab49577a86e947523e16b536a46caf89ad5c  nginx-1.30.9/LICENSE`，末行为 `81c395ccdd2f236a4744d7de6569fff2fd2892c31853324a94d4f034df4c57c8  nginx-1.30.9/src/http/v3/ngx_http_v3_table.c`。
+- 生成后用 Python `hashlib.sha256` 重新计算并逐项比较，90 个文件全部一致，0 个不匹配；归档文件与源克隆固定提交对象逐字节一致；全部 90 个文件为 LF、无 CR、以 LF 结尾，全部小于 5 MB。复验方法：在 `上游原文/` 目录下执行 `sha256sum -c SHA256SUMS.txt`（按相对 `上游原文/` 解析路径），或使用 Python 读取 `SHA256SUMS.txt` 逐行计算比对；校验清单自身时单独计算 `SHA256SUMS.txt` 的 SHA-256 并对照上文数值。
+- 体量：共 90 个内容文件、3,462,072 字节、125,333 行；单文件最大 `docs/xml/nginx/changes.xml`（905,685 字节、32,360 行），全部小于 5 MB。分组为根文件与发布文档 7 个 / 933,355 字节 / 32,980 行；配置样例 5 个 / 6,014 字节 / 200 行；`src/core/` 18 个 / 184,813 字节 / 8,004 行；`src/http/` 23 个 / 1,035,325 字节 / 37,181 行；`src/http/modules/` 25 个 / 938,486 字节 / 33,663 行；`src/http/v2/` 与 `src/http/v3/` 12 个 / 364,079 字节 / 13,305 行。逐文件明细见 [上游原文/README.md](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/上游原文/README.md)。
+- 本专题共有 11 个自写 Markdown 文件（专题 README、机制与源码拆解、五篇逐段注释、拆解注释索引、检测映射、上游原文 README、本来源说明）。发布前自检脚本检查了 UTF-8 无 BOM、LF、末尾换行、禁用字面量、隐形字符、代码围栏配对、机制主文汉字数与二级章节数、五篇注释节选数（各篇 15～28 处）与逐行原文比对、检测映射二级章节数（7）与 C1～C9 行为链、剥离代码块后的本地相对链接解析与存在性、以及 `SHA256SUMS.txt` 与归档文件集合逐项复算，结果全部通过。临时克隆、草稿与构建/自检脚本保存在仓库外的会话工作目录（`sub_nginx/` 与工作区 `nginx_` 前缀临时脚本），不在知识库正文中建立链接。
+
+## 四、未执行声明
+
+- 未安装、未编译、未启动、未执行 C 编译器、make、Nginx、PCRE/PCRE2、zlib、OpenSSL、libxml2/libxslt 或任何构建依赖、测试套件、配置检查、诊断脚本、检测查询与本地服务；未运行 `configure`、`make`、`nginx -t` 或任何 Nginx 二进制。
+- 未实际解析、匹配、重写、鉴权或代理任何请求，未运行任何 HTTP/1.x 请求行/头/块体解析、URI 规范化、location 匹配、internal/rewrite、access/auth_basic/auth_request/satisfy、realip/XFF、proxy/upstream、X-Accel-Redirect、错误页、日志转义、HTTP/2 或 HTTP/3 测试；未复现 1.30.9 的任何修复行为或任何漏洞。
+- 未执行 [检测映射](../../../Web安全/代理与请求解析/Nginx请求解析与访问控制/检测映射.md) 中的任何查询方向、隔离验证设计或行为链观测；这些内容仅为静态设计草稿。
+- 所有“默认值”“拒绝路径”“调用顺序”“缓冲区边界”结论均来自固定提交源码、配置样例、文档与 `docs/xml/nginx/changes.xml` 的静态阅读；运行时行为、第三方依赖内部实现、操作系统差异与真实部署配置影响未实测。
+
+## 五、已知缺口
+
+- **未归档文件造成的缺口**：固定提交 523 个路径中未选的 433 个路径（`src/os/` 107 个、`auto/` 65 个、`src/event/` 62 个、未选 `src/core/` 58 个、未选 `src/http/modules/` 41 个、`src/stream/` 32 个、`src/mail/` 19 个、未选 `src/http/v2/` 与 `v3/` 8 个、未选 `src/http/` 核心 3 个、`src/misc/` 2 个、`.github/` 11 个、`contrib/` 与 `misc/` 11 个、未选 `docs/` 6 个、未选 `conf/` 4 个、根目录点文件与社区文档 4 个）未复制、未逐文件核对。由于 `src/core/ngx_conf_file.c`、`src/core/ngx_file.c` 等配置解析与文件抽象文件未纳入归档，`include` 展开、指令继承与合并、变量求值的完整实现细节只能依据调用点与配置样例描述；`src/event/` 未归档使连接超时、事件调度、读写关闭时序只能按被调用点推断；未选 HTTP 模块（缓存、gzip、SSI、DAV、mp4、upstream 策略等）与 `proxy`/`fastcgi`/`uwsgi`/`scgi`/`grpc` 的私有实现未被完整覆盖。
+- **依赖源码缺口**：PCRE/PCRE2、zlib、OpenSSL、libxml2/libxslt 与操作系统网络栈未下载、未读取源码、未核对版本与许可文本；正则匹配、TLS/QUIC 行为、HTTP/3 底层迁移与帧处理、压缩/临时文件行为只能按 Nginx 侧调用点标注，第三方实现的差异、错误码与性能特征未知。
+- **源码层面的静态边界与差异（专题保留差异并以源码为准）**：
+  - `ngx_http_auth_basic_set_realm`（`src/http/modules/ngx_http_auth_basic_module.c:319-349`）直接将 `realm` 拼入 `Basic realm="..."` 响应头，源码未对该值做引号/控制字符转义；若 realm 来自动态复杂值，配置方需自行约束内容。`ngx_http_auth_basic_user`（`src/http/ngx_http_core_module.c:2008-2076`）要求 Basic 头中用户名非空且含冒号，空密码仍可进入密码比较流程，实际结果取决于密码文件中的哈希。
+  - `ngx_http_parse_header_line` 在 `ignore_invalid_headers on` 时对 `invalid_header` 头仅记录日志后跳过；`underscores_in_headers off` 时含下划线头名会被标记 `invalid_header` 而非立即 400。该分支意味着客户端与后端看到的头集合可能不同；1.30.9 变更记录明确列出 `underscores_in_headers` 开启时向 FastCGI/SCGI/uwsgi 后端代理特制请求可能导致的缓冲区溢出修复（CVE-2026-141132），本专题未复现其触发条件。
+  - `ngx_http_parse_unsafe_uri`（`src/http/ngx_http_parse.c:1880-1998`）只拒绝空 URI、以 `?` 开头、以 `..` 开头或包含 `/../` 的路径，并在百分号解码后复查 NUL 与 `/../`；它不是完整规范化器，也不检查 `alias` 目录逃逸、符号链接或后端路径语义。`X-Accel-Redirect` 经该校验后强制非 HEAD 为 GET 并进入内部重定向（`src/http/ngx_http_upstream.c:3075-3137`），信任边界仍在可信后端与 `proxy_ignore_headers` 配置。
+  - `ngx_http_special_response.c` 中 `send_error_page`（`src/http/ngx_http_special_response.c:596-676`）对非 `/`、非 `@` 开头的错误页目标设置 `Location`，若 `overwrite` 不是 301/302/303/307/308 则强制把状态改为 302；`msie_refresh` 开启时 `send_refresh`（同文件 796-865）把状态改为 200 并用 `NGX_ESCAPE_REFRESH` 转义目标；因此错误日志中的 `err_status`、访问日志 `$status`、客户端实际状态与响应体可能不一致。`494`、`497`、`495`、`496` 及请求头过大等映射为对外 400 的显示逻辑也属于此类差异。
+  - `ngx_http_log_escape`（`src/http/modules/ngx_http_log_module.c:1076-1132`）默认只保留部分可打印 ASCII，把控制字符、引号、反斜杠、`0x7F` 与 0x80-0xFF 写成 `\xHH`；`escape=json` 用 `ngx_escape_json` 转义反斜杠、双引号与 0x00-0x1F；`escape=none` 原样复制。`ngx_escape_html`（`src/core/ngx_string.c:1833-1901`）只转义 `<`、`>`、`&`、`"`，不转义单引号；自动目录列表对 URI/文件名做 HTML 转义并对链接用 `NGX_ESCAPE_URI_COMPONENT`，但其他上下文（HTML 属性、JS、CSS、日志消费者）仍需单独编码。
+  - `$proxy_add_x_forwarded_for`（`src/http/modules/ngx_http_proxy_module.c:2757-2800`）仅将客户端已有全部 XFF 头值与当前 `addr_text` 以 `, ` 拼接，不校验、不解析、不清理；`proxy_set_header` 与默认头按名合并，`Host` 是否显式设置由 `host_set` 标记（同文件 4150-4231）；`proxy_pass_request_headers` 为默认开启，未覆盖的客户端头会透传。`realip` 只有在直连地址或递归后的当前地址命中 `set_real_ip_from` CIDR 时才改写连接地址，并在请求池清理时恢复（`src/http/modules/ngx_http_realip_module.c:228-295`），`real_ip_recursive` 默认关闭；未配置白名单时 XFF 可信性完全由部署决定。
+  - HTTP/2 与 HTTP/3 的头部上限复用 `large_client_header_buffers` 与 `max_headers`：HTTP/2 单字段长度在 `ngx_http_v2_state_field_len`（`src/http/ngx_http_v2.c:1480-1545`）与累计头部在 `process_header`（同文件 1709-1776）分别触发 `ENHANCE_YOUR_CALM`，HTTP/3 在 `ngx_http_v3_parse.c:600-637` 与 `ngx_http_v3_request.c:613-700` 触发 `EXCESSIVE_LOAD` 或 494；HTTP/2/3 的实际运行表现、HPACK/QPACK 状态与并发流限制受未归档辅助文件、TLS/QUIC 栈影响，未实测。`ngx_http_v3_parse.c:619` 的长度检查先于分配，Huffman 长度另有 `NGX_MAX_INT_T_VALUE / 8` 防溢出检查（同段 625-634），但底层内存分配失败与流控行为未核对。
+  - `docs/xml/nginx/changes.xml` 顶部 1.30.9 条目列出 CVE-2026-137663、CVE-2026-141128、CVE-2026-141132、CVE-2026-141133、CVE-2026-141135、CVE-2026-141138；1.30.8 条目还列有 CVE-2026-132779 等。专题仅依据该文件与当前提交源码做静态说明，未获取旧版本源码、未做 diff、未验证修复前后行为；变更记录中关于旧版本的条目未逐条全部梳理。
+- **运行态与部署缺口**：未运行 `nginx -t`/`nginx -T`，实际配置经过 `include`、继承、条件编译与动态模块加载后的生效值未验证；不同平台（Linux/BSD/Win32）在路径分隔符、IPv4-mapped IPv6、文件打开、事件循环、TLS/QUIC 与进程模型上的差异未逐项核对；未取得真实业务流量、上游实现、访问/错误日志样本或监控指标，因此所有观测判据、阈值与查询方向均未实测，不能替代实际环境验证。
+- **许可与来源边界**：未复制第三方依赖的许可文本；2-clause BSD-like 许可正文与 `README.md` 表述仅按归档原文引用，未作法律解释；自写文档按项目约定采用 MIT，与上游源码混排引用时的许可合规解释需以实际发布方式复核；来源说明中的“仅登记未复制”按类别计数，未展开未选 433 个路径的逐项清单。
