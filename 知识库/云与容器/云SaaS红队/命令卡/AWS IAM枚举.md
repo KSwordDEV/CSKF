@@ -1,41 +1,24 @@
 # AWS IAM 用户、角色与策略枚举（R-CLD-01）
 
-- 服务：AWS IAM
-- 端口：443/tcp
-- 动作：枚举账号内 IAM 用户、角色、附加策略与访问密钥元数据
-- 工具：`aws`（AWS CLI v2）
-- 适用系统与版本：AWS CLI 2.x；靶场实测 aws-cli 2.36.17
-- 前提：当前身份具备 `iam:List*` 类只读权限（或至少部分 List 权限）
-- 占位符：`<USER_NAME>`、`<REGION>`
-- 证据状态：靶场实测
+- 服务：AWS IAM ｜ 端口：443/tcp ｜ 动作：枚举账号内 IAM 用户、角色、附加策略与访问密钥元数据 ｜ 工具：`aws`（AWS CLI v2） ｜ 适用系统与版本：AWS CLI 2.x（核对 2.36.17） ｜ 前提：当前身份具备 `iam:List*` 类只读权限（或至少部分 List 权限） ｜ 占位符：`<USER_NAME>` ｜ 证据状态：靶场实测
 
 ## 用户与角色
 
-```bash
-aws iam list-users --output table
-```
+`aws iam list-users --output table`
 条件：需要快速概览账号内 IAM 用户、创建时间与 ARN 时使用。
-作用：--output table 以表格输出 Arn、CreateDate、Path、UserId、UserName。
-
-```bash
-aws iam list-roles --query 'Roles[].[RoleName,Arn]' --output table
-```
+作用：`--output table` 以表格输出 Arn、CreateDate、Path、UserId、UserName。
+`aws iam list-roles --query 'Roles[].[RoleName,Arn]' --output table`
 条件：枚举角色名与 ARN、寻找可假设或可关联实例配置的角色时使用。
-作用：--query 用 JMESPath 从 Roles 中投影 RoleName 与 Arn，--output table 表格显示。
+作用：`--query` 用 JMESPath 从 `Roles` 中投影 `RoleName` 与 `Arn`，`--output table` 以表格显示。
 
 ## 策略与访问密钥元数据
 
-```bash
-aws iam list-attached-user-policies --user-name <USER_NAME> --query 'AttachedPolicies[].PolicyArn' --output json
-```
+`aws iam list-attached-user-policies --user-name <USER_NAME> --query 'AttachedPolicies[].PolicyArn' --output json`
 条件：确认指定用户附加了哪些托管策略（可继续追查策略 JSON）时使用。
-作用：--user-name 指定用户，--query 过滤只输出 PolicyArn 列表。
-
-```bash
-aws iam list-access-keys --user-name <USER_NAME> --query 'AccessKeyMetadata[].AccessKeyId' --output json
-```
+作用：`--user-name` 指定用户，`--query` 过滤只输出 `PolicyArn` 列表。
+`aws iam list-access-keys --user-name <USER_NAME> --query 'AccessKeyMetadata[].AccessKeyId' --output json`
 条件：确认用户是否有长期访问密钥、密钥状态与轮换情况时使用。
-作用：list-access-keys 列出密钥元数据（不返回 Secret），--query 只取 AccessKeyId。
+作用：`list-access-keys` 列出密钥元数据（不返回 Secret），`--query` 只取 `AccessKeyId`。
 
 ## 预期输出与失败分支
 

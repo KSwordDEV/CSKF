@@ -1,47 +1,27 @@
 # DNS 动态更新检查（R-NET-03）
 
-- 服务：DNS 服务器（动态更新）
-- 端口：53/udp、53/tcp（或自定义 `<PORT>`）
-- 动作：检查 nsupdate 是否允许无密钥/TSIG 更新并验证更新结果
-- 工具：`nsupdate`、`tsig-keygen`、`dig`
-- 适用系统与版本：BIND 9.20.x；靶场实测 9.20.31
-- 前提：仅在自有测试区上验证动态更新；未授权区禁止写入
-- 占位符：`<DNS_SERVER>`、`<PORT>`、`<DOMAIN>`、`<NEW_HOST>`、`<NEW_IP>`、`<TSIG_NAME>`、`<TSIG_SECRET>`、`<UPDATE_FILE>`
-- 证据状态：靶场实测
+- 服务：DNS 服务器（动态更新） ｜ 端口：53/udp、53/tcp（或自定义 `<PORT>`） ｜ 动作：检查 nsupdate 是否允许无密钥/TSIG 更新并验证更新结果 ｜ 工具：`nsupdate`、`tsig-keygen`、`dig` ｜ 适用系统与版本：BIND 9.20.x（核对 9.20.31） ｜ 前提：仅在自有测试区上验证动态更新；未授权区禁止写入 ｜ 占位符：`<DNS_SERVER>`、`<PORT>`、`<DOMAIN>`、`<NEW_HOST>`、`<NEW_IP>`、`<TSIG_NAME>`、`<TSIG_SECRET>`、`<UPDATE_FILE>` ｜ 证据状态：靶场实测
 
 ## 生成 TSIG 与更新文件
 
-```bash
-tsig-keygen -a hmac-sha256 <TSIG_NAME>
-```
+`tsig-keygen -a hmac-sha256 <TSIG_NAME>`
 条件：需要在服务端配置动态更新密钥时使用；生成结果包含 key 名、algorithm 与 secret。
-作用：-a 指定 HMAC 算法，参数为密钥名称。
-
-```bash
-printf 'server <DNS_SERVER> <PORT>\nupdate add <NEW_HOST>.<DOMAIN> 300 A <NEW_IP>\nsend\n' > <UPDATE_FILE>
-```
+作用：`-a` 指定 HMAC 算法，参数为密钥名称。
+`printf 'server <DNS_SERVER> <PORT>\nupdate add <NEW_HOST>.<DOMAIN> 300 A <NEW_IP>\nsend\n' > <UPDATE_FILE>`
 条件：准备 nsupdate 输入文件，向指定服务器添加一条 A 记录时使用。
 作用：`server` 指定目标与端口，`update add` 指定记录名/TTL/类型/值，`send` 提交事务。
 
 ## 执行更新
 
-```bash
-nsupdate -y hmac-sha256:<TSIG_NAME>:<TSIG_SECRET> < <UPDATE_FILE>
-```
+`nsupdate -y hmac-sha256:<TSIG_NAME>:<TSIG_SECRET> < <UPDATE_FILE>`
 条件：服务端已配置 TSIG 密钥且允许更新该区时使用。
-作用：-y 指定 `算法:密钥名:密钥`，标准输入从 <UPDATE_FILE> 读取 server/update/send 指令。
-
-```bash
-nsupdate < <UPDATE_FILE>
-```
+作用：`-y` 指定 `算法:密钥名:密钥`，标准输入从 `<UPDATE_FILE>` 读取 server/update/send 指令。
+`nsupdate < <UPDATE_FILE>`
 条件：验证未签名动态更新是否被拒绝时使用；不要对生产区执行。
-作用：不带 -y，仅发送未签名更新请求。
-
-```bash
-dig @<DNS_SERVER> -p <PORT> <NEW_HOST>.<DOMAIN> A +short
-```
+作用：不带 `-y`，仅发送未签名更新请求。
+`dig @<DNS_SERVER> -p <PORT> <NEW_HOST>.<DOMAIN> A +short`
 条件：更新前后确认记录值是否变化时使用。
-作用：@ 指定 DNS 服务器，-p 端口，+short 只输出地址。
+作用：`@` 指定 DNS 服务器，`-p` 端口，`+short` 只输出地址。
 
 ## 预期输出与失败分支
 

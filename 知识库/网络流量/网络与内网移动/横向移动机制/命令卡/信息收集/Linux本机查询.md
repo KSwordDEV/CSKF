@@ -1,83 +1,81 @@
 # Linux 主机基础信息查询（R-REC-11）
 
-- 适用系统与版本：Kali GNU/Linux Rolling 2026.3（WSL2，内核 `6.18.33.2-microsoft-standard-WSL2`，x86_64），非 root 用户 `WangWei-CM`（uid 1000，属 `sudo` 组）。
-- 前提：本机普通用户权限；`sudo` 需口令时只记录不尝试提权。
-- 占位符：无（本机执行）。
-- 证据状态：靶场实测（`work/redteam/lab-20261232/raw/run_l1.txt` 第 2–150 行，`raw/run_l3.txt` 全 47 行）。
+- 服务：本机 Linux 主机（本地枚举） ｜ 端口：— ｜ 动作：采集系统、账户与权限、服务进程、挂载、网络与监听信息 ｜ 工具：`uname`、`cat`、`who`、`date`、`id`、`grep`、`sudo`、`systemctl`、`ps`、`findmnt`、`df`、`ip`、`ss` ｜ 适用系统与版本：Linux（Kali GNU/Linux Rolling 2026.x，内核 6.x，systemd 环境） ｜ 前提：本机普通用户权限；`sudo` 需口令时只记录，不尝试提权 ｜ 占位符：无（本机执行） ｜ 证据状态：靶场实测
 
 ## 系统、内核与启动时间
 
-```bash
-uname -a
-cat /etc/os-release
-# 部分精简环境没有 last，用 who -b 看启动时间
-who -b
-```
-```bash
-date -u +%Y-%m-%dT%H:%M:%SZ   # 统一用 UTC 记录时间
-date +%Z%z
-```
-
-实测（`run_l1.txt` 第 2–15 行，`run_l3.txt` 第 45 行，`run_l4.txt` 第 21–23 行）：
-
-- `Linux WangWeiCM-Workspace 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux`。
-- `PRETTY_NAME="Kali GNU/Linux Rolling"`、`VERSION_ID="2026.3"`、`VERSION_CODENAME=kali-rolling`。
-- `who -b`：`system boot 2026-12-21 09:43`；`last` 命令在本机 **未安装**（`last missing`）。
-- 时间：`date -u` 输出 `2026-12-22T02:55:09Z`，本地时区 `AST-0400`（大西洋时间 UTC-4），与宿主 Windows 时区一致。
+`uname -a`
+条件：开始枚举前确认内核版本与架构时使用。
+作用：输出内核版本、构建信息、架构（x86_64/aarch64）。
+`cat /etc/os-release`
+条件：需要识别发行版与版本号时使用。
+作用：输出 `PRETTY_NAME`、`VERSION_ID`、`VERSION_CODENAME` 等字段。
+`who -b`
+条件：需要最近启动时间、且精简环境没有 `last` 时使用。
+作用：读取 utmp 给出 system boot 时间；容器或部分虚拟环境下可能为空。
+`date -u +%Y-%m-%dT%H:%M:%SZ`
+条件：统一用 UTC 记录时间、便于与日志对齐时使用。
+作用：`-u` 输出 UTC，`+` 后为 ISO 8601 格式串。
+`date +%Z%z`
+条件：需要记录本地时区名称与偏移时使用。
+作用：输出如 `UTC+0000` 的时区缩写与偏移。
 
 ## 账户、组与权限
 
-```bash
-id
-who
-grep -E ':(0|1000):' /etc/passwd
-grep -E '^(sudo|adm|docker|root)' /etc/group | head -5
-sudo -n -l 2>&1 | head -5
-```
-
-实测（`run_l1.txt` 第 16–28 行，`run_l3.txt` 第 13–17 行）：
-
-- `uid=1000(WangWei-CM) gid=1000(WangWei-CM) groups=1000(WangWei-CM),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users)`。
-- `/etc/passwd` 里看到 `root:x:0:0:root:/root:/bin/bash`、`WangWei-CM:x:1000:1000::/home/WangWei-CM:/bin/bash`；`sudo` 组只有 `WangWei-CM`，`docker` 组为空。
-- `sudo -n -l` 输出 `sudo: a password is required`（`run_l1.txt` 第 27 行）——`sudo` 可用但需要口令，`-n` 只是探测，不做提权尝试。
-- Docker socket 存在但当前用户不在 `docker` 组：`docker ps` 报 `permission denied ... /var/run/docker.sock`（`run_l3.txt` 第 14–17 行）。
+`id`
+条件：确认当前 uid/gid 与附加组时使用。
+作用：输出 `uid=... gid=... groups=...`，附加组里出现 `sudo`、`docker`、`adm` 等决定后续可读范围。
+`who`
+条件：查看当前登录会话与来源终端时使用。
+作用：列出已登录用户、终端与登录时间。
+`grep -E ':(0|1000):' /etc/passwd`
+条件：快速定位 root 与首个普通用户账号时使用。
+作用：匹配 uid 或 gid 为 0/1000 的行，查看家目录与登录 shell。
+`grep -E '^(sudo|adm|docker|root)' /etc/group | head -5`
+条件：查看关键组及成员时使用。
+作用：按行首匹配组名，`head -5` 限制输出；`docker` 组为空说明当前用户无 Docker socket 访问权。
+`sudo -n -l 2>&1 | head -5`
+条件：探测当前用户是否可免密 sudo 时使用（仅探测，不做提权）。
+作用：`-n` 非交互，需口令时输出 `sudo: a password is required`；`-l` 列出可执行命令；`2>&1` 合并 stderr。
 
 ## 服务、进程与挂载
 
-```bash
-systemctl list-units --type=service --state=running --no-pager | head -15
-ps -eo pid,user,comm --sort=pid | head -30
-findmnt -rno TARGET,SOURCE,FSTYPE | head -20
-df -h / /tmp
-```
-
-实测（`run_l1.txt` 第 30–118 行）：
-
-- 运行中的 systemd 服务包括 `cron.service`、`dbus.service`、`getty@tty1.service`、`lightdm.service`、`polkit.service`、`postgresql@18-artex.service`、`postgresql@18-main.service`、`rsyslog.service`、`systemd-journald.service`、`systemd-logind.service`、`systemd-udevd.service`、`udisks2.service`、`user@1000.service`。
-- `ps` 显示 PID 1 `systemd`、`cron`、`dbus-daemon`、`rsyslogd`，以及 `samba-dcerpcd`/`rpcd_classic`/`rpcd_winreg` 等 samba 辅助进程。
-- 挂载：根文件系统 `/dev/sdd ext4`（1007G，用 61G，剩 896G）；`/proc` proc、`/sys/fs/cgroup` cgroup2、`/dev/shm` tmpfs 等；WSL 环境另有 `/init` rootfs、`/proc/sys/fs/binfmt_misc`。
+`systemctl list-units --type=service --state=running --no-pager | head -15`
+条件：systemd 环境下查看运行中的服务单元时使用。
+作用：`--type=service`、`--state=running` 过滤，`--no-pager` 不分页。
+`ps -eo pid,user,comm --sort=pid | head -30`
+条件：需要按 PID 顺序看进程与所属用户时使用。
+作用：`-eo` 自定义列，`--sort=pid` 排序；`comm` 只显示进程名。
+`findmnt -rno TARGET,SOURCE,FSTYPE | head -20`
+条件：需要列出挂载点、来源设备与文件系统类型时使用。
+作用：`-r` raw 输出、`-n` 去表头、`-o` 选列。
+`df -h / /tmp`
+条件：确认根与临时目录剩余空间（判断能否落地文件）时使用。
+作用：`-h` 人类可读容量。
 
 ## 网络与监听
 
-```bash
-ip -br addr
-ip route
-cat /etc/resolv.conf
-ss -tuln | head -20
-```
+`ip -br addr`
+条件：快速查看接口与地址时使用。
+作用：`-br` 简要输出，一接口一行，含 `UP`/`UNKNOWN` 状态与 IPv4/IPv6。
+`ip route`
+条件：查看默认网关与直连网段时使用。
+作用：输出 `default via ... dev ...` 与 `scope link` 路由。
+`cat /etc/resolv.conf`
+条件：确认 DNS 服务器与搜索域时使用。
+作用：查看 `nameserver`、`search` 行；部分虚拟化环境由宿主自动生成。
+`ss -tuln | head -20`
+条件：列出 TCP/UDP 监听端口时使用。
+作用：`-t` TCP、`-u` UDP、`-l` 监听、`-n` 不解析服务名；`UNCONN` 为 UDP 监听。
 
-实测（`run_l1.txt` 第 78–93 行）：
+判读：运行中的 systemd 单元、`ps` 进程、`findmnt` 挂载与 `df` 用量共同构成主机基线；容器/WSL 等虚拟化环境常出现额外挂载（如 `/init`、`binfmt_misc`），按环境识别，不要当成业务挂载。`ss -tuln` 中只列出少量服务属正常，异常监听才是重点。Docker socket 存在但当前用户不在 `docker` 组时，`docker ps` 报 `permission denied ... /var/run/docker.sock`，应记录为权限前提。
 
-- `lo` `127.0.0.1/8`，`eth0 172.27.105.129/20`（IPv6 `fe80::.../64`）；默认路由 `via 172.27.96.1 dev eth0`。
-- `resolv.conf` 由 WSL 生成：`nameserver 172.27.96.1`。
-- `ss -tuln`：`127.0.0.1:5432` 与 `0.0.0.0:55432` 两个 PostgreSQL 监听、`127.0.0.1:323` chrony（`UNCONN`），没有多余服务。
-
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `sudo -n -l` → `a password is required`：没有免密 sudo；记录为「属于 sudo 组但需口令」，不要贸然尝试口令。
-- `/proc/<pid>/environ` 被 `Permission denied`（`run_l3.txt` 第 21 行）：读取其他用户的进程环境变量需要相应权限（root 或同 uid）。
+- `/proc/<PID>/environ` 被 `Permission denied`：读取其他用户的进程环境变量需要相应权限（root 或同 uid）。
 - `last` 未安装：用 `who -b` 或 `journalctl --list-boots` 替代；WSL 里 `utmp/wtmp` 信息通常也不完整。
-- `systemctl` 在容器中常报 `not booted with systemd`：那说明不是 systemd 环境，换 `ps`/`service`/`/proc` 视角。
+- `systemctl` 在容器中常报 `not booted with systemd`：说明不是 systemd 环境，换 `ps`/`service`/`/proc` 视角。
 
 ## 对应检测观测
 
@@ -87,5 +85,4 @@ ss -tuln | head -20
 
 ## 来源与许可
 
-- Kali Rolling 2026.3 内置工具实测；原始输出在 `work/redteam/lab-20261232/raw/run_l1.txt`、`run_l3.txt`（本地，被 `.gitignore` 忽略）。
-- 项目自行补写，许可 MIT。
+- Kali Rolling 2026.x 内置工具实测；项目自行补写，许可 MIT。

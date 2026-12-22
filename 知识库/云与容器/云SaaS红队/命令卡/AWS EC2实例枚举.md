@@ -1,27 +1,15 @@
 # AWS EC2 实例枚举（R-CLD-01）
 
-- 服务：AWS EC2
-- 端口：443/tcp
-- 动作：枚举实例 ID、私网 IP、状态与关联的实例配置文件
-- 工具：`aws`（AWS CLI v2）
-- 适用系统与版本：AWS CLI 2.x；靶场实测 aws-cli 2.36.17
-- 前提：当前身份具备 `ec2:DescribeInstances` 权限
-- 占位符：`<REGION>`
-- 证据状态：靶场实测
+- 服务：AWS EC2 ｜ 端口：443/tcp ｜ 动作：枚举实例 ID、私网 IP、状态与关联的实例配置文件 ｜ 工具：`aws`（AWS CLI v2） ｜ 适用系统与版本：AWS CLI 2.x（核对 2.36.17） ｜ 前提：当前身份具备 `ec2:DescribeInstances` 权限 ｜ 占位符：`<REGION>` ｜ 证据状态：靶场实测
 
 ## 实例清单
 
-```bash
-aws ec2 describe-instances --region <REGION> --query 'Reservations[].Instances[].[InstanceId,PrivateIpAddress,State.Name,IamInstanceProfile.Arn]' --output table
-```
+`aws ec2 describe-instances --region <REGION> --query 'Reservations[].Instances[].[InstanceId,PrivateIpAddress,State.Name,IamInstanceProfile.Arn]' --output table`
 条件：需要快速列出区域内容器/主机资产及其实例角色以判断横向路径时使用。
-作用：--region 指定查询区域，--query 用 JMESPath 投影 `Reservations[].Instances[]` 的五个字段，注意实例配置文件字段是 `IamInstanceProfile.Arn`，--output table 表格显示。
-
-```bash
-aws ec2 describe-instances --region <REGION> --filters 'Name=instance-state-name,Values=running' --query 'Reservations[].Instances[].InstanceId' --output json
-```
+作用：`--region` 指定查询区域，`--query` 用 JMESPath 投影 `Reservations[].Instances[]` 的四个字段，其中实例配置文件字段为 `IamInstanceProfile.Arn`，`--output table` 以表格显示。
+`aws ec2 describe-instances --region <REGION> --filters 'Name=instance-state-name,Values=running' --query 'Reservations[].Instances[].InstanceId' --output json`
 条件：只想看运行中实例的 ID 列表时使用。
-作用：--filters 按 `instance-state-name=running` 过滤，--query 投影 InstanceId，--output json 输出 JSON 数组。
+作用：`--filters` 按 `instance-state-name=running` 过滤，`--query` 投影 `InstanceId`，`--output json` 输出 JSON 数组。
 
 ## 预期输出与失败分支
 

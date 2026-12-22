@@ -1,48 +1,41 @@
 # LDAP 查询（R-REC-06 / R-IDN-01）
 
-- 适用系统与版本：实测 ldapsearch/ldapwhoami（ldap-utils 2.6.14）、OpenLDAP slapd 实测绑定（Kali Rolling 2026.3，WSL2）。
-- 前提：389/LDAPS 端口可达；匿名可读性取决于目录 ACL。本卡在本地授权靶场做，不对真实目录做。
-- 占位符：`<LDAP_IP>`、`<BASE_DN>`、`<BIND_DN>`、`<PASSWORD>`、`<FILTER>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261222/raw/run2.txt`）。
-
-靶场：slapd 监听 `127.0.0.1:389`，后缀 `dc=lab,dc=local`，管理员 `cn=admin,dc=lab,dc=local`，两人 `uid=alice` / `uid=bob` 位于 `ou=people,dc=lab,dc=local`，组 `cn=admins` 的 `member` 指向 alice。
+- 服务：LDAP 目录（OpenLDAP 及 AD 兼容目录） ｜ 端口：389/tcp（LDAPS 636/tcp） ｜ 动作：查询根 DSE、匿名可读性、绑定查询条目与组成员 ｜ 工具：`ldapsearch`、`ldapwhoami`（ldap-utils） ｜ 适用系统与版本：ldap-utils 2.6.x、OpenLDAP slapd 2.6.x（Kali Rolling 验证） ｜ 前提：389/LDAPS 端口可达；匿名可读性取决于目录 ACL；仅在授权目录上做 ｜ 占位符：`<TARGET_IP>`、`<BASE_DN>`、`<BIND_DN>`、`<PASS>`、`<USER>`、`<GROUP>`、`<FILTER>` ｜ 证据状态：靶场实测
 
 ## 关键参数
 
-`ldapsearch` 的四个位置参数是查询形状：`-x` 简单认证，`-H` 服务器 URI，`-D` 绑定 DN，`-w` 密码（交互时用 `-W` 免去明文）；`-b` 是搜索起点 base，`-s` 是范围（`base`/`one`/`sub`），最后的过滤器和要取回的属性列表按位置排在末尾。
+`ldapsearch` 的四个位置参数是查询形状：`-x` 简单认证，`-H` 服务器 URI，`-D` 绑定 DN，`-w` 口令（交互时用 `-W` 免去明文）；`-b` 是搜索起点 base，`-s` 是范围（`base`/`one`/`sub`），最后的过滤器和要取回的属性列表按位置排在末尾。示例里的 `(uid=<USER>)`、`(cn=<GROUP>)`、`(objectClass=*)` 都可替换为任意 `<FILTER>`。
 
-```bash
-# 根 DSE：-b "" -s base 只读目录服务器本身的命名上下文与协议版本
-ldapsearch -x -H ldap://<LDAP_IP>:389 -b "" -s base "(objectClass=*)" namingContexts supportedLDAPVersion
-# 匿名查询：不提供 -D/-w，观察返回条数判断匿名是否可读
-ldapsearch -x -H ldap://<LDAP_IP>:389 -b <BASE_DN> -s base "(objectClass=*)" namingContexts
-ldapsearch -x -H ldap://<LDAP_IP>:389 -b <BASE_DN> "(uid=alice)" dn
-```
+`ldapsearch -x -H ldap://<TARGET_IP>:389 -b "" -s base "(objectClass=*)" namingContexts supportedLDAPVersion`
+条件：目录允许匿名读取根 DSE 时使用，确认命名上下文与协议版本。
+作用：`-x` 简单认证（不带 `-D/-w` 即匿名），`-H` 服务器 URI，`-b ""` 根为空，`-s base` 只读根对象，末尾为过滤器与要取回的属性。
+`ldapsearch -x -H ldap://<TARGET_IP>:389 -b <BASE_DN> -s base "(objectClass=*)" namingContexts`
+条件：不提供 `-D/-w` 观察匿名是否可读、取回该后缀的命名上下文时使用。
+作用：`-b <BASE_DN>` 指定搜索起点，`-s base` 只看起点对象本身。
+`ldapsearch -x -H ldap://<TARGET_IP>:389 -b <BASE_DN> "(uid=<USER>)" dn`
+条件：匿名子树查询，验证某用户条目是否存在时使用。
+作用：省略 `-s` 时默认 `sub` 范围，过滤器 `(uid=<USER>)` 只返回匹配条目的 `dn`。
 
-实测判读（`run2.txt` 第 2–5、56–78 行）：
-
-- 匿名 base 查询返回 `result: 0 Success` 与 `namingContexts: dc=lab,dc=local`、`supportedLDAPVersion: 3`。
-- 匿名 subtree 查询也返回 `result: 0 Success`，但 `numEntries` 为空——结果码 0 只表示请求被处理，不代表有数据。要看返回的 `dn:` 条目数量。
-- `-s one` 只返回直属子项：`dn: ou=people,dc=lab,dc=local`，不会递归进 `ou=people`。
+判读：匿名 base 查询返回 `result: 0 Success` 与 `namingContexts: <BASE_DN>`、`supportedLDAPVersion: 3`；匿名 subtree 查询也可能返回 `result: 0 Success` 但没有任何 `dn:` 条目——结果码 0 只表示请求被处理，不代表有数据，要看返回的条目数量；`-s one` 只返回直属子项（如 `dn: ou=people,<BASE_DN>`），不递归进下一层。
 
 ## 认证绑定与过滤器
 
-```bash
-# 绑定管理员 DN 后按过滤器查人：-w 明文口令；交互式改为 -W 回车输入
-ldapsearch -x -H ldap://<LDAP_IP>:389 -D "<BIND_DN>" -w <PASSWORD> -b <BASE_DN> -s sub "(uid=alice)" uid cn mail
-# 列出全部用户：用 objectClass 过滤后只取 uid
-ldapsearch -x -H ldap://<LDAP_IP>:389 -D "<BIND_DN>" -w <PASSWORD> -b ou=people,<BASE_DN> "(objectClass=inetOrgPerson)" uid mail
-# 查组成员：过滤 cn=admins，取 member 属性
-ldapsearch -x -H ldap://<LDAP_IP>:389 -D "<BIND_DN>" -w <PASSWORD> -b ou=people,<BASE_DN> "(cn=admins)" member
-# 确认绑定身份
-ldapwhoami -x -H ldap://<LDAP_IP>:389 -D "<BIND_DN>" -w <PASSWORD>
-```
+`ldapsearch -x -H ldap://<TARGET_IP>:389 -D "<BIND_DN>" -w <PASS> -b <BASE_DN> -s sub "(uid=<USER>)" uid cn mail`
+条件：拿到绑定 DN 与口令（授权账户）后按过滤器查人时使用；`-w` 明文口令，交互式改 `-W` 回车输入。
+作用：`-D` 绑定 DN、`-w` 口令、`-b` 搜索起点、`-s sub` 全子树，末尾 `uid cn mail` 限定返回属性。
+`ldapsearch -x -H ldap://<TARGET_IP>:389 -D "<BIND_DN>" -w <PASS> -b ou=people,<BASE_DN> "(objectClass=inetOrgPerson)" uid mail`
+条件：列出人员分支下全部用户条目时使用。
+作用：用 `objectClass=inetOrgPerson` 过滤人员对象，只取 `uid` 与 `mail`。
+`ldapsearch -x -H ldap://<TARGET_IP>:389 -D "<BIND_DN>" -w <PASS> -b ou=people,<BASE_DN> "(cn=<GROUP>)" member`
+条件：需要查组成员关系时使用。
+作用：过滤 `(cn=<GROUP>)` 并只取 `member` 属性，得到组成员的 DN 或用户名。
+`ldapwhoami -x -H ldap://<TARGET_IP>:389 -D "<BIND_DN>" -w <PASS>`
+条件：确认当前绑定身份是否有效时使用。
+作用：绑定成功输出 `dn:<BIND_DN>`；失败时错误写在 stderr。
 
-实测输出（`run2.txt` 第 7–53、74 行）：`uid: alice`、`cn: Alice Lab`、`mail:` 一行含 `@lab.invalid`；全量用户返回 alice 与 bob 两条；`(cn=admins)` 返回 `member: uid=alice,ou=people,dc=lab,dc=local`；`ldapwhoami` 输出 `dn:cn=admin,dc=lab,dc=local`。
+判读：人员条目返回 `uid:`、`cn:`、`mail:` 等属性；`(cn=<GROUP>)` 返回 `member: uid=<USER>,ou=people,<BASE_DN>` 形式的成员列表；`ldapwhoami` 输出 `dn:<BIND_DN>`。绑定失败形如 `ldap_bind: Invalid credentials (49)`，样例核对要看退出码或完整输出，不要把 grep 后为空当成绑定成功。
 
-绑定失败（`run2.txt` 第 54–55 行）在 grep 过滤后为空：错误写在 stderr，形如 `ldap_bind: Invalid credentials (49)`。样例核对时应看退出码或完整输出，不要把「过滤后为空」当成绑定成功。
-
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `Invalid credentials (49)`：口令错误或 DN 写错，先核对 DN 的逗号顺序和 OU 名。
 - `Insufficient access (50)` / 匿名结果 0 条：换已知账户绑定后再查。
@@ -58,5 +51,4 @@ ldapwhoami -x -H ldap://<LDAP_IP>:389 -D "<BIND_DN>" -w <PASSWORD>
 
 ## 来源与许可
 
-- ldap-utils 2.6.14（ldapsearch/ldapwhoami）与 OpenLDAP slapd 实测；工具许可按各自上游仓库。
-- 靶场脚本与输出在 `work/redteam/lab-20261222/`（本地，被 `.gitignore` 忽略）。
+- ldap-utils 2.6.x（ldapsearch/ldapwhoami）与 OpenLDAP slapd 实测；工具许可按各自上游仓库；项目补写部分许可 MIT。

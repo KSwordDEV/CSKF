@@ -1,92 +1,84 @@
 # SMB 共享与版本枚举（R-REC-05）
 
-- 适用系统与版本：实测 smbclient 4.25.1-Debian、smbmap v1.10.7、rpcclient（Samba 4.25.1）、nxc、enum4linux 0.9.1、nbtscan、nmblookup（Kali Rolling 2026.3，WSL2）。
-- 前提：445/139 可达；匿名或来宾访问需要服务端允许；认证枚举需要有效凭据或空会话。
-- 占位符：`<TARGET_IP>`、`<USER>`、`<PASSWORD>`、`<SHARE>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261222/raw/run2.txt`；count 行号见下）。
-
-靶场：Samba 监听 `127.0.0.1:445`，workgroup `LAB`，netbios 名 `LABSMB`，`map to guest = Bad User`，共享 `public`（来宾可读）、`finance`（仅 alice 可读）、`IPC$`，`disable netbios = yes`。
+- 服务：SMB/CIFS（Samba、Windows 文件共享） ｜ 端口：445/tcp、139/tcp（NetBIOS） ｜ 动作：列共享与版本线索、批量枚举权限、空会话与 RPC 信息 ｜ 工具：`smbclient`、`smbmap`、`rpcclient`、`nxc`、`enum4linux`、`nbtscan`、`nmblookup` ｜ 适用系统与版本：Samba 4.25.x 客户端/服务端、smbmap 1.10.x、nxc 1.5.x、enum4linux 0.9.x（Kali Rolling 验证） ｜ 前提：445/139 可达；匿名或来宾访问需要服务端允许；认证枚举需要有效凭据或空会话 ｜ 占位符：`<TARGET_IP>`、`<USER>`、`<PASS>`、`<SHARE>` ｜ 证据状态：靶场实测
 
 ## 列共享与版本线索
 
-```bash
-# -L 列共享，-N 匿名；协议协商信息也会打印在头部
-smbclient -L //<TARGET_IP> -N
-# 匿名/来宾读取共享目录
-smbclient //<TARGET_IP>/public -N -c 'ls'
-# 带凭据读取受限共享：-U 用户%口令，或用 -U 用户 交互输入
-smbclient //<TARGET_IP>/finance -U '<USER>%<PASSWORD>' -c 'ls'
-```
+`smbclient -L //<TARGET_IP> -N`
+条件：服务端允许匿名/来宾会话时列出共享与协议协商信息。
+作用：`-L` 列共享，`-N` 不提示口令（空会话）；输出头部会带协议协商信息。
+`smbclient //<TARGET_IP>/<SHARE> -N -c 'ls'`
+条件：匿名/来宾对某共享有读权限时，读取该共享根目录列表。
+作用：`-N` 空会话，`-c 'ls'` 执行单条命令并退出；列出的文件名与大小可用于后续判断。
+`smbclient //<TARGET_IP>/<SHARE> -U '<USER>%<PASS>' -c 'ls'`
+条件：需要凭据访问受限共享时使用；`-U 用户%口令`，或只写 `-U 用户` 交互输入口令。
+作用：认证后以同一 `ls` 列出目录内容。
 
-实测输出（`run2.txt` 第 79–109 行）：
-
-- `-L` 打印 `Sharename public/finance/IPC$`，随后因 SMB1 已禁用报 `smbXcli_negprot_smb1_done: No compatible protocol selected by server.` 和 `Unable to connect with SMB1 -- no workgroup available`。这两行不是共享枚举失败，是 SMB1 协议协商回退的提示。
-- `public` 列出 `readme.txt 14`，`finance` 列出 `q4.txt 18`。
-- 错误口令：`session setup failed: NT_STATUS_LOGON_FAILURE`；不存在的共享：`tree connect failed: NT_STATUS_BAD_NETWORK_NAME`。两个错误码分别对应认证失败和共享不存在，不要混为一谈。
+判读：`-L` 先打印 `Sharename` 表；若 SMB1 已禁用会随后报 `smbXcli_negprot_smb1_done: No compatible protocol selected by server.` 与 `Unable to connect with SMB1 -- no workgroup available`，这两行不是共享枚举失败，是 SMB1 协议协商回退提示。错误口令报 `session setup failed: NT_STATUS_LOGON_FAILURE`；不存在的共享报 `tree connect failed: NT_STATUS_BAD_NETWORK_NAME`，两个错误码分别对应认证失败与共享不存在，不要混为一谈。
 
 ## 批量权限枚举
 
-```bash
-# 匿名：只看权限列
-smbmap -H <TARGET_IP>
-# 认证（-u 用户 -p 口令）：逐共享列 READ ONLY / WRITE ONLY / READ, WRITE / NO ACCESS
-smbmap -H <TARGET_IP> -u <USER> -p <PASSWORD>
-# 递归列出指定共享内的文件：-r 目录，-s 共享名（-R 不是 smbmap 参数）
-smbmap -H <TARGET_IP> -u <USER> -p <PASSWORD> -s public -r .
-```
-
-实测（`run2.txt` 第 111–150 行）：匿名显示 `public READ ONLY`、`finance NO ACCESS`、`IPC$ NO ACCESS`；认证后 `finance READ ONLY`。`-R public` 会被 argparse 拒绝（`unrecognized arguments: -R public`），参数是 `-r` 与 `-s`。
+`smbmap -H <TARGET_IP>`
+条件：匿名枚举各共享权限时使用。
+作用：`-H` 指定目标，只看每个共享的权限列。
+`smbmap -H <TARGET_IP> -u <USER> -p <PASS>`
+条件：有凭据时按该账户逐共享看权限。
+作用：`-u`/`-p` 指定账号口令，结果逐共享显示 `READ ONLY` / `WRITE ONLY` / `READ, WRITE` / `NO ACCESS`。
+`smbmap -H <TARGET_IP> -u <USER> -p <PASS> -s <SHARE> -r .`
+条件：需要递归列出指定共享内文件时使用。
+作用：`-s` 指定共享名，`-r` 指定递归目录（`.` 为共享根）；`-R` 不是 smbmap 参数（会被 argparse 拒绝为 `unrecognized arguments`）。
 
 ## 空会话与 RPC 枚举
 
-```bash
-# 服务端基本信息（平台、OS 版本）
-rpcclient -U '<USER>%<PASSWORD>' <TARGET_IP> -c 'srvinfo'
-# 枚举域用户：用户名与 RID
-rpcclient -U '<USER>%<PASSWORD>' <TARGET_IP> -c 'enumdomusers'
-# 共享路径（含服务端本地路径）
-rpcclient -U '<USER>%<PASSWORD>' <TARGET_IP> -c 'netshareenum'
-# 服务端特权列表
-rpcclient -U '<USER>%<PASSWORD>' <TARGET_IP> -c 'enumprivs'
-```
+`rpcclient -U '<USER>%<PASS>' <TARGET_IP> -c 'srvinfo'`
+条件：有空会话或有效凭据时读取服务端基本信息。
+作用：`-c` 执行单条 RPC 命令；`srvinfo` 返回 NetBIOS 名、平台标识与 OS 版本。
+`rpcclient -U '<USER>%<PASS>' <TARGET_IP> -c 'enumdomusers'`
+条件：需要枚举域/本机用户与 RID 时使用。
+作用：输出 `user:[...] rid:[0x...]` 形式的用户与 RID。
+`rpcclient -U '<USER>%<PASS>' <TARGET_IP> -c 'netshareenum'`
+条件：需要获取共享及其服务端路径时使用。
+作用：列出共享名与说明/路径；Samba 在 Unix 上默认以 `C:\...` 形式格式化路径。
+`rpcclient -U '<USER>%<PASS>' <TARGET_IP> -c 'enumprivs'`
+条件：需要查看服务端对当前会话暴露的特权列表时使用。
+作用：列出特权名；工具兼容层下为模拟特权，不代表可被利用。
 
-实测（`run2.txt` 第 164–198 行）：
-
-- `srvinfo`：`LABSMB Wk Sv PrQ Unx NT SNT Lab SMB Server`，`platform_id 500`，`os version 6.1`。NT 风格 srvinfo 是 Samba 的已知特征，不是 Windows 主机。
-- `enumdomusers`：`user:[alice] rid:[0x3e8]`、`user:[bob] rid:[0x3e9]`。
-- `netshareenum` 同时泄露服务端路径 `C:\tmp\lab2\smb\public` 与 `C:\tmp\lab2\smb\finance`（Samba 在 Unix 上默认这样格式化路径）。
-- `enumprivs` 列出 9 个特权（SeBackupPrivilege、SeRestorePrivilege 等），这是工具兼容层的模拟特权，不代表能利用。
+判读：`srvinfo` 的 `platform_id`、`os version` 以及输出中的 `Unx` 等字样可用于判断服务端实现（Samba 常表现为 NT 风格 + `Unx`），不要直接当成 Windows 主机。
 
 ## 识别工具
 
-```bash
-# nxc 登录并显示 SMB 版本/签名/空会话状态
-nxc smb <TARGET_IP> -u <USER> -p <PASSWORD>
-# 枚举用户
-nxc smb <TARGET_IP> -u <USER> -p <PASSWORD> --users
-# enum4linux 只跑用户和共享
-enum4linux -U -S <TARGET_IP>
-```
+`nxc smb <TARGET_IP> -u <USER> -p <PASS>`
+条件：需要用 netexec 登录一次并观察 SMB 版本/签名/空会话状态时使用。
+作用：`-u`/`-p` 指定凭据；描述行给出系统、名称、签名与 `SMBv1`/`Null Auth` 状态，随后认证行给出 `[+]/[-]` 结果。
+`nxc smb <TARGET_IP> -u <USER> -p <PASS> --users`
+条件：需要经 SMB 枚举用户及最近改密时间时使用。
+作用：`--users` 走 SAMR 枚举用户。
+`enum4linux -U -S <TARGET_IP>`
+条件：需要另一工具交叉验证用户与共享时使用。
+作用：`-U` 只枚举用户，`-S` 只枚举共享。
+`nbtscan <TARGET_IP>`
+条件：需要按 NetBIOS 名称发现主机时使用。
+作用：向目标发 NetBIOS 名称查询；服务端禁用 NetBIOS 时无输出。
+`nmblookup -A <TARGET_IP>`
+条件：需要查询某 IP 对应的 NetBIOS 名称时使用。
+作用：`-A` 按地址查名称表；同样依赖服务端启用 NetBIOS。
 
-实测（`run2.txt` 第 200–219 行）：nxc 行 `[*] Unix - Samba (name:LABSMB) (domain:localdomain) (signing:True) (SMBv1:None) (Null Auth:True)`，随后 `[+] localdomain\<USER>:<PASSWORD>`；`--users` 给出 alice/bob 最近改密时间。`nbtscan 127.0.0.1` 与 `nmblookup -A 127.0.0.1` 无输出，因为靶场 `disable netbios = yes`；看到空结果先确认服务端是否禁用了 NetBIOS，再判断主机不在线。
+判读：`Null Auth:True` 表示空会话被接受，`signing:True` 表示签名要求开启（影响 NTLM 中继）；这两项决定后续走 [NTLM中继条件](../../../../../身份权限/凭据获取与身份攻击/命令卡/身份命令卡/NTLM中继条件.md) 还是口令攻击。`nbtscan`/`nmblookup` 无输出时先确认服务端是否禁用了 NetBIOS（如 `disable netbios = yes`），再判断主机不在线。
 
-判读：`Null Auth:True` 表示空会话被接受，`signing:True` 表示签名要求开启（影响 NTLM 中继）；这两项决定后续走 [NTLM中继条件](../../../../../身份权限/凭据获取与身份攻击/命令卡/身份命令卡/NTLM中继条件.md) 还是口令攻击。
-
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `NT_STATUS_LOGON_FAILURE`：口令或用户名错误；口令来自收集时先核对大小写与域前缀。
 - `NT_STATUS_BAD_NETWORK_NAME`：共享名不存在或权限拒绝（部分服务端把拒绝伪装成不存在）；对照 `-L` 的列表。
-- `NT_STATUS_IO_TIMEOUT` 伴随 RPC 枚举超时：靶场曾因 `ncalrpc dir` 权限问题出现，检查 Samba 的 ncalrpc 目录。
-- 只有匿名访问且无读权限：转 RPC 的空会话枚举（`enumdomusers`）；仍无结果则不在此赛道，转其他协议。
+- `NT_STATUS_IO_TIMEOUT` 伴随 RPC 枚举超时：检查 Samba 的 ncalrpc 目录权限等本机配置问题。
+- 只有匿名访问且无读权限：转 RPC 的空会话枚举（`enumdomusers`）；仍无结果则转其他协议。
 - 拿到用户列表：转 [口令攻击与凭据复用](../../../../../身份权限/凭据获取与身份攻击/README.md) 和 [NetBIOS与RPC](../../../../../Web安全/扫描与结果判读/NetBIOS与RPC.md)。
 
 ## 对应检测观测
 
 - 445 上 `IPC$` 的 `srvs`/`SAMR` 管道大量调用（enumdomusers 类）。
 - SMB1 协商失败记录（Samba/Windows 日志）与随后成功的 SMB2 会话，常见于老工具。
-- `NXC`/`smbmap` 默认 User-Agent 与固定工作流（先 `-L` 再逐共享 `ls`）。
+- `nxc`/`smbmap` 默认 User-Agent 与固定工作流（先 `-L` 再逐共享 `ls`）。
 
 ## 来源与许可
 
-- smbclient、rpcclient、smbmap、nxc、enum4linux、nbtscan、nmblookup 均在 Kali Rolling 2026.3 实测；工具许可按各自上游仓库。
-- 靶场脚本与输出在 `work/redteam/lab-20261222/`（本地，被 `.gitignore` 忽略）。
+- smbclient、rpcclient、smbmap、nxc、enum4linux、nbtscan、nmblookup 均在 Kali Rolling 2026.x 实测；工具许可按各自上游仓库；项目补写部分许可 MIT。

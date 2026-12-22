@@ -1,47 +1,27 @@
 # GCP 访问令牌与配置检查（R-CLD-03）
 
-- 服务：gcloud / GCP 配置
-- 端口：443/tcp（或本地模拟端点）
-- 动作：查看 gcloud 账户状态、以文件令牌调用 API、设置当前项目并核对配置
-- 工具：`gcloud`
-- 适用系统与版本：Google Cloud SDK 500+；靶场实测 596.0.1
-- 前提：本地有 gcloud 配置；持有可用访问令牌或用户凭据；仅访问授权项目
-- 占位符：`<TOKEN_FILE>`、`<PROJECT_ID>`、`<API_ENDPOINT>`、`<CONFIG_NAME>`
-- 证据状态：靶场实测
+- 服务：gcloud / GCP 配置 ｜ 端口：443/tcp（或本地模拟端点） ｜ 动作：查看 gcloud 账户状态、以文件令牌调用 API、设置当前项目并核对配置 ｜ 工具：`gcloud` ｜ 适用系统与版本：Google Cloud SDK 500+（核对 596.0.1） ｜ 前提：本地有 gcloud 配置；持有可用访问令牌或用户凭据；仅访问授权项目 ｜ 占位符：`<TOKEN_FILE>`、`<PROJECT_ID>`、`<API_ENDPOINT>`、`<CONFIG_NAME>` ｜ 证据状态：靶场实测
 
 ## 账户与令牌
 
-```bash
-gcloud auth list
-```
+`gcloud auth list`
 条件：确认当前配置下是否有已认证账号时使用。
-作用：auth list 列出 credentialed accounts 与当前激活账号。
-
-```bash
-gcloud --access-token-file=<TOKEN_FILE> auth print-access-token
-```
+作用：`auth list` 列出 credentialed accounts 与当前激活账号。
+`gcloud --access-token-file=<TOKEN_FILE> auth print-access-token`
 条件：已从其他渠道获得访问令牌并写入文件时，用于核对令牌是否可被 gcloud 使用。
-作用：--access-token-file 指定令牌文件，print-access-token 打印当前访问令牌；该方式不会生成 credentialed account。
+作用：`--access-token-file` 指定令牌文件，`print-access-token` 打印当前访问令牌；该方式不会生成 credentialed account。
 
 ## 项目与配置
 
-```bash
-gcloud config set project <PROJECT_ID>
-```
+`gcloud config set project <PROJECT_ID>`
 条件：需要把当前配置的默认项目指向目标项目时使用。
-作用：config set 修改当前配置的 `core/project` 属性。
-
-```bash
-gcloud config list
-```
+作用：`config set` 修改当前配置的 `core/project` 属性。
+`gcloud config list`
 条件：核对当前配置的 project 与禁用遥测等设置时使用。
 作用：打印当前生效的 configuration 与属性列表。
-
-```bash
-gcloud --configuration=<CONFIG_NAME> config set api_endpoint_overrides/storage <API_ENDPOINT>
-```
+`gcloud --configuration=<CONFIG_NAME> config set api_endpoint_overrides/storage <API_ENDPOINT>`
 条件：连接自有模拟/私有 Storage 端点时使用；公有 GCP 不需要覆盖端点。
-作用：--configuration 指定独立配置避免污染默认配置，api_endpoint_overrides/storage 覆盖 Storage API 基础地址。
+作用：`--configuration` 指定独立配置避免污染默认配置，`api_endpoint_overrides/storage` 覆盖 Storage API 基础地址。
 
 ## 预期输出与失败分支
 

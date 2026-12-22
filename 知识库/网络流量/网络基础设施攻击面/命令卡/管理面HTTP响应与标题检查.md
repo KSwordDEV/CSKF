@@ -1,39 +1,21 @@
 # 管理面 HTTP 响应与标题检查（R-NET-01）
 
-- 服务：设备 Web 管理面（HTTP/HTTPS）
-- 端口：80/443/tcp 或设备自定义端口
-- 动作：读取响应头、页面标题与服务识别结果
-- 工具：`curl`、`nmap`
-- 适用系统与版本：curl 8.x、Nmap 7.9x；靶场实测 curl 8.22.0、nmap 7.991
-- 前提：目标 Web 管理端口可达；仅做只读请求
-- 占位符：`<TARGET_IP>`、`<PORT>`
-- 证据状态：靶场实测
+- 服务：设备 Web 管理面（HTTP/HTTPS） ｜ 端口：80/443/tcp 或设备自定义端口 ｜ 动作：读取响应头、页面标题与服务识别结果 ｜ 工具：`curl`、`nmap` ｜ 适用系统与版本：curl 8.x、Nmap 7.9x（核对 curl 8.22.0、nmap 7.991） ｜ 前提：目标 Web 管理端口可达；仅做只读请求 ｜ 占位符：`<TARGET_IP>`、`<PORT>` ｜ 证据状态：靶场实测
 
 ## 响应头与页面线索
 
-```bash
-curl -sI http://<TARGET_IP>:<PORT>/
-```
+`curl -sI http://<TARGET_IP>:<PORT>/`
 条件：只需要查看状态码、Server、Content-Type 等响应头时使用。
-作用：-s 静默，-I 发送 HEAD 请求只取响应头。
-
-```bash
-curl -s http://<TARGET_IP>:<PORT>/ | head -c 220
-```
+作用：`-s` 静默，`-I` 发送 HEAD 请求只取响应头。
+`curl -s http://<TARGET_IP>:<PORT>/ | head -c 220`
 条件：需要确认页面是否为登录页/默认页时使用。
-作用：-s 静默，`| head -c 220` 只取正文前 220 字节。
-
-```bash
-curl -s http://<TARGET_IP>:<PORT>/ | grep -o '<title>[^<]*</title>'
-```
+作用：`-s` 静默，`| head -c 220` 只取正文前 220 字节。
+`curl -s http://<TARGET_IP>:<PORT>/ | grep -o '<title>[^<]*</title>'`
 条件：快速提取页面标题时使用。
-作用：-o 只输出匹配片段，正则在 `<title>` 与 `</title>` 之间取值。
-
-```bash
-nmap -sT -sV -Pn -p <PORT> <TARGET_IP>
-```
+作用：`-o` 只输出匹配片段，正则在 `<title>` 与 `</title>` 之间取值。
+`nmap -sT -sV -Pn -p <PORT> <TARGET_IP>`
 条件：需要结合 banner/探测脚本确认 HTTP 服务与版本时使用。
-作用：-sT TCP 连接扫描，-sV 版本探测，-Pn 跳过主机发现，-p 指定端口。
+作用：`-sT` TCP 连接扫描，`-sV` 版本探测，`-Pn` 跳过主机发现，`-p` 指定端口。
 
 ## 预期输出与失败分支
 

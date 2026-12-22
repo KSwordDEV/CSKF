@@ -1,47 +1,47 @@
 # BloodHound CE 与旧版采集器（R-TRAP-04）
 
-- 适用系统与版本：Kali Rolling 2026.3 WSL2；`bloodhound.py` 1.9.0（LEGACY 版）、`bloodhound-ce-python` 1.9.1、`sharphound` 2.17.1、`neo4j` 4.4.26（Kali 包）、`azurehound` 3.1.2。
-- 前提：需要域用户凭据或匿名 LDAP；采集器输出需导入对应版 BloodHound（CE 与 Legacy 数据结构不兼容）。
-- 占位符：`<DOMAIN>`、`<USER>`、`<PASSWORD>`、`<TARGET_IP>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261236/raw/run2.txt` 第 144–167 行；`run6.txt` 第 43–115 行）。
+- 服务：AD 攻击路径采集（BloodHound CE / Legacy 采集器、SharpHound） ｜ 端口：389/tcp、636/tcp（LDAP/LDAPS）、445/tcp（SMB/会话枚举）、7687/tcp（Neo4j，可选） ｜ 动作：区分两套采集器、采集域对象与 ACL 数据 ｜ 工具：`bloodhound-python`、`bloodhound-ce-python`、`SharpHound.exe`、`dpkg` ｜ 适用系统与版本：bloodhound.py 1.9.x（LEGACY）、bloodhound-ce-python 1.9.x、SharpHound 2.17.x、Neo4j 4.4.x、AzureHound 3.1.x（Kali Rolling 验证） ｜ 前提：需要域用户凭据或匿名 LDAP；采集器输出需导入对应版 BloodHound（CE 与 Legacy 数据结构不兼容） ｜ 占位符：`<DOMAIN>`、`<USER>`、`<PASS>`、`<TARGET_IP>`、`<OUT_ZIP>` ｜ 证据状态：靶场实测
 
 ## 两套采集器的区分
 
-```bash
-# 两个 Python 采集器并列安装，帮助里的描述不同
-bloodhound-python --help | head -3      # Python based ingestor for BloodHound LEGACY
-bloodhound-ce-python --help | head -3   # Python based ingestor for BloodHound Community Edition
-# 版本
-bloodhound-python --version 2>&1 | head -3
-bloodhound-ce-python --version 2>&1 | head -3
-# 包与 Windows 采集器
-dpkg -l | grep -i -E 'bloodhound|sharphound'
-ls /usr/share/sharphound
-```
+`bloodhound-python --help | head -3`
+条件：需要确认安装的是 Legacy 还是 CE 的 Python 采集器时使用。
+作用：取帮助开头几行，Legacy 版首段为 `Python based ingestor for BloodHound LEGACY`。
+`bloodhound-ce-python --help | head -3`
+条件：需要确认 CE 版 Python 采集器的入口名时使用。
+作用：CE 版首段为 `Python based ingestor for BloodHound Community Edition`。
+`bloodhound-python --version 2>&1 | head -3`
+条件：需要核对 Legacy 版版本号时使用。
+作用：`--version` 写 stderr 时被 `2>&1` 合并；该版本不实现 `--version` 时只打印 usage，忽略即可。
+`bloodhound-ce-python --version 2>&1 | head -3`
+条件：需要核对 CE 版采集器版本号时使用。
+作用：同上，输出 CE 版版本。
+`dpkg -l | grep -i -E 'bloodhound|sharphound'`
+条件：需要查看 Kali 包中安装的全部相关组件与版本时使用。
+作用：`grep -iE` 忽略大小写匹配包名，包含 `bloodhound`、`bloodhound-ce-python`、`bloodhound.py`、`sharphound`、`neo4j`、`azurehound` 等。
+`ls /usr/share/sharphound`
+条件：需要确认 Windows 采集器文件是否随包提供时使用。
+作用：常见内容为 `SharpHound.exe`、`SharpHound.exe.config`、`SharpHound.pdb`、`SharpHound.ps1`。
 
-实测（`run2.txt:144-167`，`run6.txt:43-115`）：
-
-- `bloodhound-python --help` 第一段输出 `Python based ingestor for BloodHound LEGACY`；`bloodhound-ce-python --help` 输出 `Python based ingestor for BloodHound Community Edition`（`run6.txt:44-104`）。
-- 两者参数集合一致：`-c/--collectionmethod`、`-d/--domain`、`-u/--username`、`-p/--password`、`--hashes`、`-k`、`--auth-method {auto,ntlm,kerberos}`、`-ns/--nameserver`、`-dc`、`-gc`、`--zip`、`--use-ldaps`、`-op PREFIX_NAME`。
-- Kali 包版本：`bloodhound 9.8.0~rc3-0kali1`、`bloodhound-ce-python 1.9.1-0kali1`、`bloodhound.py 1.9.0-0kali1`、`sharphound 2.17.1-0kali1`、`neo4j 5.2.0+really4.4.26-0kali1`、`azurehound 3.1.2-0kali1`（`run2.txt:157-167`）。
-- `/usr/share/sharphound` 内容：`SharpHound.exe`、`SharpHound.exe.config`、`SharpHound.pdb`、`SharpHound.ps1`（`run6.txt:111-115`）。
+判读：两个 Python 采集器并列安装时帮助描述不同、参数集合一致：`-c/--collectionmethod`、`-d/--domain`、`-u/--username`、`-p/--password`、`--hashes`、`-k`、`--auth-method {auto,ntlm,kerberos}`、`-ns/--nameserver`、`-dc`、`-gc`、`--zip`、`--use-ldaps`、`-op PREFIX_NAME`。
 
 ## 采集命令
 
-```bash
-# CE 采集器：输出 zip 与 CE 导入器匹配
-bloodhound-ce-python -d <DOMAIN> -u <USER> -p '<PASSWORD>' -ns <TARGET_IP> -c All --zip
-# Legacy 采集器（旧版 BloodHound 4.x 数据格式）
-bloodhound-python -d <DOMAIN> -u <USER> -p '<PASSWORD>' -ns <TARGET_IP> -c All --zip
-# Windows 目标内存采集：SharpHound
-.\SharpHound.exe -c All --zipfilename lab_ce.zip
-```
+`bloodhound-ce-python -d <DOMAIN> -u <USER> -p '<PASS>' -ns <TARGET_IP> -c All --zip`
+条件：使用 CE 版采集器且输出要导入 CE 版 BloodHound 时使用。
+作用：`-d` 目标域，`-u`/`-p` 凭据，`-ns` 指定 DNS（指向域控），`-c All` 收集全部项，`--zip` 打包输出供 CE 导入。
+`bloodhound-python -d <DOMAIN> -u <USER> -p '<PASS>' -ns <TARGET_IP> -c All --zip`
+条件：需要旧版 BloodHound 4.x（Legacy）数据格式时使用。
+作用：参数同 CE 版，产物格式为 Legacy。
+`.\SharpHound.exe -c All --zipfilename <OUT_ZIP>`
+条件：在 Windows 目标上做内存/磁盘采集、需要指定输出包名时使用。
+作用：`-c All` 收集全部项，`--zipfilename` 指定输出 zip 文件名。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - 导入 CE 时报 JSON schema 不匹配/缺少 `meta` 字段：用了 `bloodhound-python`（LEGACY）的产物，改用 `bloodhound-ce-python`。
-- `bloodhound-python --version` 无输出并打印 usage（`run6.txt:43-46`）：该版本不实现 `--version`，忽略即可。
-- 本机 `bloodhound-ce` 图形客户端不存在（`command -v bloodhound-ce` → MISSING，`run2.txt:158`），采集器只出数据，导入需单独部署 CE 服务。
+- `bloodhound-python --version` 无输出并打印 usage：该版本不实现 `--version`，忽略即可。
+- 只装采集器没有 `bloodhound-ce` 图形客户端（`command -v bloodhound-ce` 无输出）：采集器只出数据，导入需单独部署 CE 服务。
 - `-c All` 含 `LoggedOn` 之外的收集项；若 LDAP 超时先换 `-c DCOnly` 缩小范围。
 
 ## 对应检测观测
@@ -51,4 +51,4 @@ bloodhound-python -d <DOMAIN> -u <USER> -p '<PASSWORD>' -ns <TARGET_IP> -c All -
 
 ## 来源与许可
 
-- 项目自行补写（MIT）。依据本机帮助与 dpkg 版本；原始输出 `work/redteam/lab-20261236/raw/run2.txt`、`run6.txt`。
+- 项目自行补写（MIT）。依据工具帮助与包版本；工具许可按各自上游仓库。

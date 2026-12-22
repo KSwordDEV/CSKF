@@ -1,30 +1,33 @@
 # nuclei 模板语法版本（R-TRAP-09）
 
-- 适用系统与版本：Kali Rolling 2026.3 WSL2；nuclei v3.11.1，模板目录 `~/.local/nuclei-templates`（14036 个 yaml）。
-- 前提：模板仓或本地模板文件；校验时加 `-disable-update-check` 避免访问 GitHub API 限流。
-- 占位符：`<TEMPLATE.yaml>`、`<URL>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261236/raw/run1.txt` 第 256–288 行；`run3.txt` 第 45–87 行；`run4.txt` 第 28–51 行；`run5.txt` 第 1–42 行）。
+- 服务：nuclei 模板引擎与模板仓 ｜ 端口：—（按模板目标提供 HTTP 等协议） ｜ 动作：核对版本与模板仓状态、校验模板语法与 DSL 差异 ｜ 工具：`nuclei`、`find`、`ls` ｜ 适用系统与版本：nuclei v3.11.x（Kali Rolling 验证） ｜ 前提：模板仓或本地模板文件；校验时加 `-disable-update-check` 避免访问 GitHub API 限流 ｜ 占位符：`<TEMPLATE.yaml>` ｜ 证据状态：靶场实测
 
 ## 版本与模板仓状态
 
-```bash
-nuclei -version                      # Nuclei Engine Version: v3.11.1
-find ~/.local/nuclei-templates -name '*.yaml' | wc -l    # 14036
-ls ~/.local/nuclei-templates         # cloud code dast dns file headless helpers http javascript network profiles ssl ...
-nuclei -validate -disable-update-check -t <TEMPLATE.yaml>
-```
-
-实测（`run1.txt:256-288`，`run5.txt:16-42`）：版本 `v3.11.1`，配置目录 `~/.config/nuclei`，模板目录 `~/.local/nuclei-templates`，包含 14036 个 yaml；目录下有 `TEMPLATE-CREATION-GUIDE.md`、`TEMPLATE-REVIEW-GUIDE.md`、`cves.json`。
+`nuclei -version`
+条件：开始前确认引擎版本时使用。
+作用：输出 `Nuclei Engine Version: v3.11.x`。
+`find ~/.local/nuclei-templates -name '*.yaml' | wc -l`
+条件：确认本地模板数量时使用。
+作用：统计模板目录下 yaml 文件数；目录下有 `TEMPLATE-CREATION-GUIDE.md`、`TEMPLATE-REVIEW-GUIDE.md`、`cves.json`。
+`ls ~/.local/nuclei-templates`
+条件：查看模板仓库包含的协议/场景分类目录时使用。
+作用：列出 `cloud`、`code`、`dast`、`dns`、`file`、`headless`、`helpers`、`http`、`javascript`、`network`、`profiles`、`ssl` 等目录；配置目录在 `~/.config/nuclei`。
+`nuclei -validate -disable-update-check -t <TEMPLATE.yaml>`
+条件：校验单个自定义模板的语法与必填字段时使用。
+作用：`-validate` 只校验不扫描，`-disable-update-check` 跳过联网更新模板仓，`-t` 指定模板路径；通过时输出 `[INF] All templates validated successfully`、`rc=0`。
 
 ## 最小合法模板与校验
 
+以下 YAML 模板为 v3 语法示例（`http:` 块），无法单行化，保留最小代码块：
+
 ```yaml
-id: lab-hello
+id: hello-check
 info:
-  name: Lab Hello Check
-  author: lab
+  name: Hello Check
+  author: example
   severity: info
-  tags: lab,test
+  tags: test
 http:
   - method: GET
     path:
@@ -45,21 +48,18 @@ http:
         regex:
           - "<title>([^<]+)</title>"
 ```
+条件：编写或校验自定义模板时参考的最小结构；保存为 `<TEMPLATE.yaml>` 后用 `nuclei -validate -disable-update-check -t <TEMPLATE.yaml>` 校验。
+作用：`id` 全局唯一且小写；`info.name/author/severity` 必填；`matchers` 组合状态码与关键字，`extractors` 提取标题。
 
-实测校验结果（`run4.txt:28-47`，`run5.txt:1-15`）：
-
-- 合法模板：`[INF] All templates validated successfully`，rc=0（`run4.txt:35-37`）。
-- 缺 `author`：`Error occurred loading template ... cause="no template author field provided"`，rc=1（`run4.txt:45-47`）。
-- DSL 引用不存在的函数：`could not compile DSL expression "unknown_function(status_code) && true": Undefined function unknown_function`，rc=1（`run5.txt:9-11`）。
-- 常用 DSL 函数 `contains(body, 'hello') && status_code == 200 && len(body) > 0` 在 v3.11.1 中仍有效（`run5.txt:14-15`）。
+判读：合法模板输出 `[INF] All templates validated successfully`、`rc=0`；缺 `author` 报 `Error occurred loading template ... cause="no template author field provided"`、`rc=1`；DSL 引用不存在的函数报 `could not compile DSL expression "unknown_function(status_code) && true": Undefined function unknown_function`、`rc=1`；常用 DSL 函数 `contains(body, 'hello') && status_code == 200 && len(body) > 0` 在 v3.11.x 中仍有效。
 
 ## 模板语法版本差异要点
 
-- 校验入口从旧版的 `-validate` 保持不变，但默认会尝试联网更新模板仓：GitHub API 未认证时限流返回 403 → 警告 `failed to update nuclei templates: ... 403 API rate limit exceeded`，退出码仍是 0（`run3.txt:55-56`）——容易误判为「校验通过」，校验时应加 `-disable-update-check`。
-- v3 模板支持 `javascript:`、`code:`、`headless:`、`network:` 等新协议块（`run3.txt:84-87`，样例 `javascript/default-logins/ssh-default-logins.yaml`），旧版 v2 模板的 `requests:` 字段已统一为 `http:`。
-- `id` 必须全局唯一且为小写字母数字连字符；`info.name/author/severity` 都是必填（校验报错如上）。
+- 校验入口 `-validate` 保持不变，但默认会尝试联网更新模板仓：GitHub API 未认证限流返回 403 → 警告 `failed to update nuclei templates: ... 403 API rate limit exceeded`，退出码仍是 0——容易误判为「校验通过」，校验时应加 `-disable-update-check`。
+- v3 模板支持 `javascript:`、`code:`、`headless:`、`network:` 等新协议块（样例 `javascript/default-logins/ssh-default-logins.yaml`）；旧版 v2 模板的 `requests:` 字段已统一为 `http:`。
+- `id` 必须全局唯一且为小写字母数字连字符；`info.name/author/severity` 都是必填。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - 退出码 0 但没看到 `All templates validated successfully`：被模板更新失败/进程抢先退出干扰，加 `-disable-update-check` 重跑并检查 stderr。
 - `could not compile DSL expression ... Undefined function`：DSL 函数名拼错或版本不支持，对照 `TEMPLATE-CREATION-GUIDE.md` 或该版本内置函数表。
@@ -73,4 +73,4 @@ http:
 
 ## 来源与许可
 
-- 项目自行补写（MIT）。依据本机 nuclei v3.11.1 实测；原始输出 `work/redteam/lab-20261236/raw/run1.txt`、`run3.txt`、`run4.txt`、`run5.txt`。
+- 项目自行补写（MIT）。依据 nuclei v3.11.x 实测；工具许可按上游仓库（nuclei 为 MIT）。
