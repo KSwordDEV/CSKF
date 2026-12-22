@@ -614,36 +614,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-IDN-23 | 本地认证与 PAM 检查 | `/etc/pam.d`、SSSD、`pam_tally2`/`faillock`、SSH 认证方式检查 | `身份命令卡/Linux认证配置.md` | 候选 |
 | R-IDN-24 | 身份日志与事件读取 | 4624/4625/4768/4769/4776/5136 的事件读取与关联字段 | `身份命令卡/身份日志读取.md` | 候选 |
 
-### 十四、命令卡：取证与应急响应
-
-建议目录：`知识库/数字取证/操作命令卡/` 与 `知识库/检测响应/事件响应/命令卡/`，机制链接已有内存取证、Windows 痕迹和日志工程正文。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-DFIR-01 | 采集原则与优先级 | 易失性顺序、时间同步、哈希校验、只读挂载与证据链 | `取证命令卡/采集原则.md` | 候选 |
-| R-DFIR-02 | Windows 内存镜像 | 工具命令、输出文件、校验与采集前提（DumpIt/WinPmem 等） | `取证命令卡/Windows内存镜像.md` | 候选 |
-| R-DFIR-03 | Linux 内存与进程 | `/proc`、LiME/AVML 采集、进程与网络状态快照 | `取证命令卡/Linux内存采集.md` | 候选 |
-| R-DFIR-04 | 磁盘镜像 | `dd`/`dc3dd`/FTK Imager 命令行、哈希与块大小参数 | `取证命令卡/磁盘镜像.md` | 候选 |
-| R-DFIR-05 | 镜像挂载与只读 | 挂载只读、loop 设备、分区偏移、`mmls`/`fls` | `取证命令卡/镜像挂载.md` | 候选 |
-| R-DFIR-06 | Volatility 3 基础 | 镜像识别、`windows.pslist`/`pstree`/`netscan`/`cmdline` 插件 | `取证命令卡/Volatility基础.md` | 候选 |
-| R-DFIR-07 | Volatility 恶意线索 | 注入、可疑进程、`handles`、`malfind`、注册表与哈希插件 | `取证命令卡/Volatility恶意线索.md` | 候选 |
-| R-DFIR-08 | 日志导出与解析 | Event Log 导出、`wevtutil`/`Get-WinEvent` 过滤与时间范围 | `取证命令卡/Windows日志导出.md` | 候选 |
-| R-DFIR-09 | 事件日志解析 | `evtx_dump`/plaso/`python-evtx`、筛选事件 ID 与字段导出 | `取证命令卡/事件日志解析.md` | 候选 |
-| R-DFIR-10 | 执行痕迹 | Prefetch、AmCache、ShimCache、UserAssist、RecentDocs 位置与解析 | `取证命令卡/执行痕迹.md` | 候选 |
-| R-DFIR-11 | 文件系统时间线 | `fls`/`mactime`/`fsstat`、时间戳含义与时区 | `取证命令卡/文件系统时间线.md` | 候选 |
-| R-DFIR-12 | 注册表取证 | hive 导出、`regripper`/`hivex`、用户 hive 与关键键值 | `取证命令卡/注册表取证.md` | 候选 |
-| R-DFIR-13 | 浏览器与即时通信痕迹 | Chromium/Firefox 数据库、下载、历史与扩展记录 | `取证命令卡/浏览器痕迹.md` | 候选 |
-| R-DFIR-14 | 文件恢复与雕刻 | `foremost`/`scalpel`、文件签名、删除文件恢复限制 | `取证命令卡/文件恢复.md` | 候选 |
-| R-DFIR-15 | 包与归档检查 | 压缩包、Office 文档、PDF 的元数据与隐藏内容检查 | `取证命令卡/文档检查.md` | 候选 |
-| R-DFIR-16 | 网络证据留存 | 连接表、DNS 缓存、netstat/ss、Zeek/Suricata 日志对应 | `取证命令卡/网络证据.md` | 候选 |
-| R-DFIR-17 | Linux 持久化排查 | systemd/cron/ssh key/ld.so.preload/内核模块/用户自启 | `取证命令卡/Linux持久化排查.md` | 候选 |
-| R-DFIR-18 | 云日志调查起点 | CloudTrail/Activity/Audit 查询条件、身份与资源字段 | `取证命令卡/云日志调查.md` | 候选 |
-| R-DFIR-19 | 时间线合并 | 多来源日志时间归一、时区与时钟偏差处理 | `取证命令卡/时间线合并.md` | 候选 |
-| R-DFIR-20 | 证据哈希与链 | SHA-256 清单、副本与原件区分、记录格式 | `取证命令卡/证据哈希.md` | 候选 |
-| R-DFIR-21 | 现场隔离与封存 | 隔离主机/网络、账户禁用、内存优先采集的说明与边界 | `取证命令卡/现场隔离.md` | 候选 |
-| R-DFIR-22 | 应急排查清单 | 可疑进程、服务、网络连接、账户、计划任务、WebShell 检查 | `取证命令卡/应急排查清单.md` | 候选 |
-| R-DFIR-23 | 分析报告与证据状态 | 结论、证据、可信度、未复现项与来源标注模板 | `取证命令卡/报告模板.md` | 候选 |
-
 ### 十五、命令卡：二进制与逆向分析
 
 建议目录：`知识库/二进制/操作命令卡/`，机制与工具原文链接现有 PE 加载链、调试与漏洞利用正文。
