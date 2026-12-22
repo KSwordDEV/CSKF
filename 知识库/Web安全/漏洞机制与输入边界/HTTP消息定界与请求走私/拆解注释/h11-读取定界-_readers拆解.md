@@ -110,7 +110,7 @@ class ChunkedReader:
 
 要点：
 
-- chunk-size 用 `int(..., base=16)` 解析；`chunk_header_re` 来自 `_abnf.py` 的 `chunk_header`，只接受合法十六进制和可选的 chunk-ext。
+- chunk-size 用 `int(..., base=16)` 解析；`chunk_header_re` 来自 `_abnf.py` 的 `chunk_header`，只接受合法十六进制和可选的 chunk-ext。它不额外限制前导零。
 - 注释明确写了“丢弃 chunk extensions”；扩展内容不会进入事件，也不会参与后续校验。对需要审计扩展的场景，这是一个盲区。
 - chunk 数据后要求精确的 `\r\n`；不匹配就报 `malformed chunk footer`。它分片比对，允许一次只收到部分 CRLF。
 - 0 号 chunk 后切到 trailer 模式，按行读取并 `_decode_header_lines`；trailer 头部会作为 `EndOfMessage.headers` 返回。
