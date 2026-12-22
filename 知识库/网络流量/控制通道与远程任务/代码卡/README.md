@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：以下 108 张卡在交接表中均为「待认领」，本页统一标为「待交付」，尚无已交付卡文件。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 5 张（R-C2X-01–05，表中路径为相对链接、状态为「已交付」），其余 103 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -23,8 +23,8 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-01 | HTTP beacon 轮询（WinHTTP）<br>`beacon/HTTP轮询WinHTTP.md` | 用 WinHTTP GET 拉取任务、POST 回传结果并按 interval±jitter 休眠重连的 HTTP beacon 骨架 | D03、D04 | 待交付 |
-| R-C2X-02 | HTTPS beacon 与会话封装（WinINet）<br>`beacon/HTTPS会话WinINet.md` | 用 WinINet 建立 HTTPS 会话、发送请求并读取响应，说明默认证书校验与靶场关闭校验条件 | D03 | 待交付 |
+| R-C2X-01 | HTTP beacon 轮询（WinHTTP）<br>[beacon/HTTP轮询WinHTTP.md](beacon/HTTP轮询WinHTTP.md) | 用 WinHTTP GET 拉取任务、POST 回传结果并按 interval±jitter 休眠重连的 HTTP beacon 骨架 | D03、D04 | 已交付 |
+| R-C2X-02 | HTTPS beacon 与会话封装（WinINet）<br>[beacon/HTTPS会话WinINet.md](beacon/HTTPS会话WinINet.md) | 用 WinINet 建立 HTTPS 会话、发送请求并读取响应，说明默认证书校验与靶场关闭校验条件 | D03 | 已交付 |
 
 ## `sliver/`（R-C2X-03–04、75–80）
 
@@ -34,8 +34,8 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-03 | Sliver HTTP C2 会话与信封编解码<br>`sliver/HTTP会话与信封.md` | 对照 Sliver http.go/envelope_reader/encoders 说明 HTTP 会话的信封读取、解密解压、protobuf 解包与响应写入 | D05 | 待交付 |
-| R-C2X-04 | Sliver DNS C2 标签编码与分片<br>`sliver/DNS标签编码与分片.md` | 对照 Sliver dns.go 说明任务/结果按 DNS 标签切分、FQDN 构造与按 seq 重组 | D05 | 待交付 |
+| R-C2X-03 | Sliver HTTP C2 会话与信封编解码<br>[sliver/HTTP会话与信封.md](sliver/HTTP会话与信封.md) | 对照 Sliver http.go/envelope_reader/encoders 说明 HTTP 会话的信封读取、解密解压、protobuf 解包与响应写入 | D05 | 已交付 |
+| R-C2X-04 | Sliver DNS C2 标签编码与分片<br>[sliver/DNS标签编码与分片.md](sliver/DNS标签编码与分片.md) | 对照 Sliver dns.go 说明任务/结果按 DNS 标签切分、FQDN 构造与按 seq 重组 | D05 | 已交付 |
 | R-C2X-75 | Sliver mTLS C2 会话与证书<br>`sliver/mTLS会话与证书.md` | 对照 Sliver mtls.go 说明 TLS1.3 双向证书、MUX/1 前缀、yamux 多流与 74 字节签名信封读写 | D05 | 待交付 |
 | R-C2X-76 | Sliver WireGuard C2 通道<br>`sliver/WireGuard通道.md` | 对照 Sliver wireguard.go 说明 NetTUN 设备、密钥交换监听与隧道内 yamux 信封收发 | D05 | 待交付 |
 | R-C2X-77 | Sliver TCP stager 会话<br>`sliver/TCP分阶段载荷投递.md` | 对照 Sliver tcp-stager.go 说明监听 accept 后写出 stage2 shellcode 并关闭的 TCP stager 流程 | D05 | 待交付 |
@@ -51,7 +51,7 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-05 | Caldera HTTP/DNS 接触点服务<br>`caldera/HTTP接触点服务.md` | 对照 Caldera contact_http.py 与 contact_dns.py 说明 beacon 匹配 ability、指令下发与 run_contact 轮询 | D06 | 待交付 |
+| R-C2X-05 | Caldera HTTP/DNS 接触点服务<br>[caldera/HTTP接触点服务.md](caldera/HTTP接触点服务.md) | 对照 Caldera contact_http.py 与 contact_dns.py 说明 beacon 匹配 ability、指令下发与 run_contact 轮询 | D06 | 已交付 |
 | R-C2X-81 | Caldera contact_tcp 接触点<br>`caldera/TCP接触点.md` | 对照 Caldera contact_tcp.py 说明 TCP 行 JSON 握手、20 秒探活与指令/结果收发循环 | D06 | 待交付 |
 | R-C2X-82 | Caldera contact_udp 接触点<br>`caldera/UDP接触点.md` | 对照 Caldera contact_udp.py 说明 UDP 数据报携带 JSON beacon、beacon 标签匹配与可选 roger 回执 | D06 | 待交付 |
 | R-C2X-83 | Caldera contact_websocket 接触点<br>`caldera/WebSocket接触点.md` | 对照 Caldera contact_websocket.py 说明 WebSocket 服务启动、路径前缀匹配 handler 与最小客户端示例 | D06 | 待交付 |
