@@ -12,6 +12,7 @@
 - [SSRF与出口控制/](SSRF与出口控制/README.md)
 - [XML与XXE防护/](XML与XXE防护/README.md)
 - [XSS与输出编码/](XSS与输出编码/README.md)
+- [WebSocket连接与消息/](WebSocket连接与消息/README.md)
 - [代理与请求解析/](代理与请求解析/README.md)
 - [代码审计/](代码审计/README.md)
 - [原型污染/](原型污染/README.md)
