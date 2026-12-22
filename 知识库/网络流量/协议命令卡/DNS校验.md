@@ -1,43 +1,43 @@
 # DNS 区传送与 DNSSEC 校验（R-PROTO-16）
 
-- 适用系统与版本：Linux；实测 dig 9.20.31-1-Debian（Kali GNU/Linux Rolling 2026.3，WSL2）。
-- 前提：可访问的目标 DNS 服务器；AXFR 需要服务端 `allow-transfer` 放通。
-- 占位符：`<SERVER>`、`<DOMAIN>`、`<NS>`、`<KEYFILE>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261226/raw/run5.txt` 第 286–330 行）。
+- 服务：DNS 区传送（AXFR）与 DNSSEC ｜ 端口：53/tcp、53/udp ｜ 动作：尝试整区传送并核对区签名状态 ｜ 工具：`dig`、`grep`、`diff` ｜ 适用系统与版本：Linux，dig 9.20.x（BIND 9.20） ｜ 前提：可访问的目标 DNS 服务器；AXFR 需服务端 `allow-transfer` 放通 ｜ 占位符：`<SERVER>`、`<DOMAIN>`、`<NS>`、`<NAME>`、`<AXFR_BEFORE>`、`<AXFR_AFTER>` ｜ 证据状态：靶场实测
 
 ## 区传送（AXFR）
 
-```bash
-# 直接对指定服务器要整区；成功时一次拿到 SOA 起、SOA 止的全部 RR
-dig @<SERVER> <DOMAIN> AXFR
-# 只看传送记录，去掉计时/统计噪声
-dig @<SERVER> <DOMAIN> AXFR +noall +answer +authority
-# 用 TCP 显式（AXFR 本来就是 TCP）
-dig +tcp @<SERVER> <DOMAIN> AXFR
-# 对多个 NS 验证哪个允许传送
-for ns in $(dig @<SERVER> <DOMAIN> NS +short); do echo "== $ns"; dig @$ns <DOMAIN> AXFR +short | head -5; done
-```
+`dig @<SERVER> <DOMAIN> AXFR`
+条件：向目标服务器请求整区传送时使用；需要 53/TCP 可达。
+作用：直接对指定服务器要整区，成功时一次拿到 SOA 起、SOA 止的全部 RR，并在末尾打印 `XFR size: N records`。
+`dig @<SERVER> <DOMAIN> AXFR +noall +answer +authority`
+条件：只关心记录内容、不需要计时与统计段时使用。
+作用：`+noall` 关闭全部输出，再只打开 `+answer`/`+authority`，去掉提示与统计噪声。
+`dig +tcp @<SERVER> <DOMAIN> AXFR`
+条件：需要显式走 TCP 时使用。
+作用：`+tcp` 强制 TCP 传输（AXFR 本身即 TCP）。
+`for ns in $(dig @<SERVER> <DOMAIN> NS +short); do echo "== $ns"; dig @$ns <DOMAIN> AXFR +short | head -5; done`
+条件：目标有多个 NS，需要逐个确认哪台允许传送时使用。
+作用：先用 `NS +short` 取 NS 列表，循环对每台执行 `dig AXFR +short`，`head -5` 只看前几条。
 
-实测（`run5.txt:286-305`）：`AXFR size: 11 records`，首行为 `lab.local. 300 IN SOA ns1.lab.local. admin.lab.local. 2026122101 3600 600 86400 300`，其后为 `A`（ns1/www/api/mail/sip/ftp 等）、`MX`、`TXT`（`"v=lab6-test"`）、`NS`、`SRV`。
-
-判读：AXFR 成功 = 服务器对本次源 IP 开放传送，属于配置问题（暴露内网结构）；若返回 `Transfer failed.` 或 `communications error`，可能被 `allow-transfer` 拒绝或中途断开。
+判读：AXFR 成功表示服务器对本次源 IP 开放传送，属于配置问题（暴露内网结构）；记录通常以 SOA 开头，其后可见 `A`、`MX`、`TXT`、`NS`、`SRV` 等类型。若返回 `Transfer failed.` 或 `communications error`，可能被 `allow-transfer` 拒绝或中途断开。
 
 ## DNSSEC：DO 位与 RRSIG
 
-```bash
-# 带 DO 位查询，响应会附加 RRSIG/NSEC 等记录（若区已签名）
-dig @<SERVER> <DOMAIN> +dnssec
-# 只看 flags 与 answer 段是否有 RRSIG
-dig @<SERVER> <DOMAIN> +dnssec +noall +answer
-# 查 DNSKEY（区密钥）
-dig @<SERVER> <DOMAIN> DNSKEY +short
-# 查 DS（从父区到子区的信任锚）
-dig @<SERVER> <DOMAIN> DS +short
-# 沿链验证：+dnssec +trace 从根逐步校验
-dig @127.0.0.1 <DOMAIN> +dnssec +trace
-```
+`dig @<SERVER> <DOMAIN> +dnssec`
+条件：查询并观察区是否带 DNSSEC 签名时使用。
+作用：`+dnssec` 在查询中置 DO 位，响应会附加 RRSIG/NSEC 等记录（若区已签名）。
+`dig @<SERVER> <DOMAIN> +dnssec +noall +answer`
+条件：只看 flags 与 answer 段是否有 RRSIG 时使用。
+作用：`+noall +answer` 只保留答案段，配合 `+dnssec` 直接看有无 RRSIG。
+`dig @<SERVER> <DOMAIN> DNSKEY +short`
+条件：需要区签名密钥记录时使用。
+作用：查询 DNSKEY（区密钥）。
+`dig @<SERVER> <DOMAIN> DS +short`
+条件：需要父区到子区的信任锚时使用。
+作用：查询 DS 记录。
+`dig @<SERVER> <DOMAIN> +dnssec +trace`
+条件：需要从根开始逐级验证时使用；会向外网根/顶级域发起查询。
+作用：`+trace` 从根 NS 开始迭代追踪，`+dnssec` 使每级响应携带签名记录。
 
-实测（`run5.txt:307-330`）：`+dnssec` 只显示 `flags: qr aa rd; EDNS: version: 0, flags: do`，没有 RRSIG/DNSKEY，说明**该区未签名**（仅客户端设置了 DO 位）。`+trace` 时若查询外网名会从根 NS 开始迭代（本机可达外网，`run5.txt:332-359` 显示回根 NS 的查询与 RRSIG/NSEC 记录）。
+判读：`+dnssec` 只显示 `flags: qr aa rd; EDNS: version: 0, flags: do` 而没有 RRSIG/DNSKEY，说明该区未签名（仅客户端设置了 DO 位）。`+trace` 查询外网名时会从根 NS 开始迭代，应能看到根区的 RRSIG/NSEC 记录。
 
 判读要点：
 
@@ -47,18 +47,19 @@ dig @127.0.0.1 <DOMAIN> +dnssec +trace
 
 ## 文件校验与脚本化
 
-```bash
-# 导出 AXFR 结果到文件，然后用 diff 对比两次快照找出变更记录
-dig @<SERVER> <DOMAIN> AXFR > axfr.before
-# 对比（忽略 SOA 序号行）
-diff <(grep -v ' SOA ' axfr.before | sort) <(grep -v ' SOA ' axfr.after | sort)
-# 检查某域名在区里是否有对应的 A / AAAA
-grep -E '<NAME>\.' axfr.before
-```
+`dig @<SERVER> <DOMAIN> AXFR > <AXFR_BEFORE>`
+条件：需要留存区快照用于前后对比时使用。
+作用：把 AXFR 全量结果重定向到文件；变更后再导出一份到 `<AXFR_AFTER>`。
+`diff <(grep -v ' SOA ' <AXFR_BEFORE> | sort) <(grep -v ' SOA ' <AXFR_AFTER> | sort)`
+条件：已有前后两份快照时使用。
+作用：`grep -v ' SOA '` 去掉 SOA 序号行（避免序列号变化干扰），`sort` 对齐后由 `diff` 比较出新增与消失的记录。
+`grep -E '<NAME>\.' <AXFR_BEFORE>`
+条件：确认某域名在区里是否有对应记录时使用。
+作用：按名字前缀检索快照，可看到其 `A` / `AAAA` 行。
 
 ## 失败输出与下一分支
 
-- `Transfer failed.` → 服务器拒绝 AXFR（`allow-transfer` 限制）；确认目标 IP 是否在白名单，或用 `dig @<NS>` 对每个 NS 重试。
+- `Transfer failed.` → 服务器拒绝 AXFR（`allow-transfer` 限制）；确认源 IP 是否在白名单，或用 `dig @<NS>` 对每个 NS 重试。
 - `communications error to ... timed out` → 服务器监听了但防火墙/中间设备阻断 53/TCP；AXFR 必须 TCP。
 - `status: NXDOMAIN`（对 zone 顶点）→ 查的域名不是该服务器托管区，检查 `@<SERVER>` 与域名后缀。
 - 无 RRSIG → 未签名或服务器未带 `do` 回包；确认 dig 加了 `+dnssec` 且服务端启用了 dnssec。
@@ -70,5 +71,4 @@ grep -E '<NAME>\.' axfr.before
 
 ## 来源与许可
 
-- 命令来自 dig 9.20.31 实测与 `man dig`、`man named`；BIND 为 ISC 许可。
-- 靶场区文件与原始输出在 `work/redteam/lab-20261226/`（本地）。
+- 命令来自 dig 9.20.x 实测与 `man dig`、`man named`；BIND 为 ISC 许可；卡片为项目补写，MIT 许可。

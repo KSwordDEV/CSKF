@@ -1,44 +1,50 @@
 # httpx 批量探测（R-SCN-15）
 
-- 适用系统与版本：Kali Linux；ProjectDiscovery `httpx-toolkit` v1.9.0（`run8.txt:84-90`）——注意与 Python 包 `httpx` 0.28.1 同名冲突。
-- 前提：授权目标；`-tech-detect` 会被伪造响应头影响，需要回到响应头核对。
-- 占位符：`<TARGET_URL>`、`<URL_LIST>`、`<OUT>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261233/`，`run5.txt`、`run6.txt`、`run8.txt`）。
+- 服务：HTTP/HTTPS Web 探测（状态码、标题、Server 头、技术栈） ｜ 端口：80/tcp、443/tcp 及 `<TARGET_URL>` 中指定的自定义 Web 端口 ｜ 动作：批量探测 URL 存活、状态码、标题、Server 头与技术栈，并按状态码过滤 ｜ 工具：`httpx-toolkit`、`curl` ｜ 适用系统与版本：ProjectDiscovery `httpx-toolkit` v1.9.x（Kali Rolling；注意与 Python 包 `httpx` 0.x 同名冲突） ｜ 前提：授权目标；`-tech-detect` 可被伪造响应头影响，需回到原始响应头核对 ｜ 占位符：`<TARGET_URL>`、`<URL_LIST>` ｜ 证据状态：靶场实测
 
 ## 调用与 JSON 输出
 
-```bash
-# 基本探测：状态码、标题、技术栈
-httpx-toolkit -u <TARGET_URL> -status-code -title -tech-detect -silent
-# JSON 输出（含 timestamp、webserver、tech、content_length）
-httpx-toolkit -u <TARGET_URL> -status-code -title -tech-detect -json -silent
-# 只看响应头里的 Server
-httpx-toolkit -u <TARGET_URL> -status-code -server -silent
-```
-
-实测（`run5.txt:1-6`）：基本输出 `http://127.0.0.1:8080 [200] [Lab App] [Flask:3.1.9,Nginx:1.24.0,Python:3.14.8]`；JSON 含 `"webserver":"Werkzeug/3.1.9 Python/3.14.8 nginx/1.24.0"`、`"tech":["Flask:3.1.9","Nginx:1.24.0","Python:3.14.8"]`、`"status_code":200`、`"content_length":171`、`"time":"4.355899ms"`、`"timestamp":"2026-12-21T23:21:50.399334004-04:00"`；`-server` 把两个 `Server` 值都列出来。
+`httpx-toolkit -u <TARGET_URL> -status-code -title -tech-detect -silent`
+条件：对单个 URL 快速确认存活、状态码、页面标题与技术栈时使用。
+作用：-u 指定单个 URL；-status-code 输出状态码、-title 输出页面标题、-tech-detect 根据响应头/正文指纹给出技术栈；-silent 只输出结果行。
+`httpx-toolkit -u <TARGET_URL> -status-code -title -tech-detect -json -silent`
+条件：需要结构化结果（后续用 jq/脚本解析）时使用。
+作用：-json 输出单行 JSON，含 `timestamp`、`url`、`status_code`、`title`、`webserver`、`tech`、`content_length`、`time` 等字段。
+`httpx-toolkit -u <TARGET_URL> -status-code -server -silent`
+条件：怀疑 `-tech-detect` 被伪造 Server 头误导，需要看工具解析出的 Server 值时使用。
+作用：-server 输出响应头中的 Server 值；目标返回多行 `Server` 时都会列出，据此与 `curl -D -` 的原始头核对。
 
 ## 批量列表、过滤与并发
 
-```bash
-# 从 URL 列表批量探测
-httpx-toolkit -l <URL_LIST> -status-code -title -silent
-# 只保留 200；过滤掉 404；限制并发到 1 便于抓包
-httpx-toolkit -l <URL_LIST> -mc 200 -silent
-httpx-toolkit -l <URL_LIST> -fc 404 -silent
-httpx-toolkit -l <URL_LIST> -status-code -threads 1 -silent
-```
-
-实测（`run5.txt:7-23`）：列表 `/, /admin, /nope, /.env` 的探测结果分别为 `200 Lab App`、`401`（无标题）、`404 404 Not Found`、`200`；`-mc 200` 只输出 `.env` 与 `/`；`-fc 404` 过滤掉 `/nope` 后输出 3 条；`-threads 1` 串行结果稳定；https 打到明文端口（`https://127.0.0.1:8080`）无输出（`run5.txt:18`）。
+`httpx-toolkit -l <URL_LIST> -status-code -title -silent`
+条件：已有一行一个 URL 的清单（如目录扫描或子域校验产物）需要批量探测时使用。
+作用：-l 读 URL 列表，输出每条的 `URL [状态码] [标题]`。
+`httpx-toolkit -l <URL_LIST> -mc 200 -silent`
+条件：只关心 200 响应（排除 401/403/404/5xx）时使用。
+作用：-mc 指定匹配的状态码列表，仅输出 200 的条目。
+`httpx-toolkit -l <URL_LIST> -fc 404 -silent`
+条件：需要保留除 404 外的全部结果（如 200、301、401、403）时使用。
+作用：-fc 指定过滤掉的状态码，`-fc 404` 不输出 404 条目。
+`httpx-toolkit -l <URL_LIST> -status-code -threads 1 -silent`
+条件：需要串行请求便于抓包对照或降低对目标的并发压力时使用。
+作用：-threads 1 将并发降为 1；请求仍逐条发出，结果顺序稳定。
 
 ## 技术栈误报与正确解读
 
-实测（`run6.txt:76-77`、`run5.txt:2`）：靶场响应同时带 `Server: Werkzeug/3.1.9 Python/3.14.8` 与伪造 `Server: nginx/1.24.0`，`-tech-detect` 因此同时给出 `Nginx:1.24.0` 与 `Flask:3.1.9`，会把伪造值当真实版本。正确做法是用 `curl -sS -D - -o /dev/null <URL>` 看原始响应头（`run6.txt:58-75`），或加 `-server` 并核对两行 `Server`（详见 [中间件版本线索.md](../操作命令卡/中间件版本线索.md)）。
+`curl -sS -D - -o /dev/null <TARGET_URL>`
+条件：需要核对 httpx `-tech-detect`/`-server` 结果是否被伪造头带偏时使用；也可用于确认状态行与响应头顺序。
+作用：-s 静默、-S 失败仍显示错误、-D - 把响应头打到 stdout、-o /dev/null 丢弃正文；可看到全部 `Server` 行与 `X-Powered-By` 等头。
 
-## 失败输出与下一分支
+- Web 响应可同时携带真实 `Server`（如 `Werkzeug/<版本> Python/<版本>`）与伪造的 `Server: nginx/<版本>`；`-tech-detect` 会把两行都当指纹，输出同时含 `Nginx` 与 `Flask`，把伪造值当真实版本。
+- 正确做法：以 `curl` 得到的原始响应头（多行 `Server`、`X-Powered-By` 等）为准，或加 `-server` 核对；结论以原始响应头为准（详见 [中间件版本线索.md](../操作命令卡/中间件版本线索.md)）。
 
-- 命令报 `No such option ...` 或行为像 Python HTTP 客户端 → 你调用的是 `/usr/bin/httpx`（Python httpx 0.28.1，`run8.txt:84-90`），改用 `httpx-toolkit`。
-- 输出为空 → 区分协议错误（https 打到 http 端口，`run5.txt:18`）、目标不可达、被过滤；先用 curl 复核一个 URL。
+## 预期输出与失败分支
+
+- 基本输出格式：`<TARGET_URL> [200] [标题] [Flask:x.y.z,Nginx:x.y.z,Python:x.y.z]`；无标题时只有 `[状态码]`，如 `[401]`。
+- JSON 含 `"webserver":"..."`、`"tech":[...]`、`"status_code":200`、`"content_length":<字节数>`、`"time":"<耗时>"`、`"timestamp":"<带时区的 ISO8601 时间>"`；`-server` 在响应中有多个 `Server` 头时会列出多个值。
+- 列表探测中 200/401/404 等各按实际返回；`-mc 200` 只留下 200 的条目，`-fc 404` 去掉 404 后其余保留；`-threads 1` 串行结果稳定。https 打到明文 HTTP 端口通常无输出（协议不匹配），不代表端口关闭。
+- 命令报 `No such option ...` 或行为像 Python HTTP 客户端 → 调用的是 `/usr/bin/httpx`（Python httpx 0.x），改用 `httpx-toolkit`。
+- 输出为空 → 区分协议错误（https 打到 http 端口）、目标不可达、被过滤；先用 `curl` 复核一个 URL。
 - 批量结果中状态码异常一致 → 检查是否被 WAF/CDN 统一拦截（见 [结果判读.md](结果判读.md)）。
 
 ## 对应检测观测
@@ -48,4 +54,4 @@ httpx-toolkit -l <URL_LIST> -status-code -threads 1 -silent
 
 ## 来源与许可
 
-- httpx-toolkit v1.9.0（ProjectDiscovery，MIT）；项目自行补写，许可 MIT。原始输出：`work/redteam/lab-20261233/run5.txt`、`run6.txt`、`run8.txt`。
+- httpx-toolkit v1.9.x（ProjectDiscovery，MIT），Kali Rolling 靶场实测；项目自行补写，MIT 许可。

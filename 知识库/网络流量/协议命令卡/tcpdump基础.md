@@ -1,86 +1,52 @@
 # tcpdump 抓包基础（R-PROTO-01）
 
-- 适用系统与版本：Linux；实测 tcpdump 4.99.6（libpcap 1.11.0，Kali GNU/Linux Rolling 2026.3，WSL2 内核 6.18.33.2-microsoft-standard-WSL2）。
-- 前提：抓包需要对网卡有 `CAP_NET_RAW` 权限；通常以 `sudo` 运行，或给二进制加 `setcap cap_net_raw,cap_net_admin+eip`。本机实测普通用户直接对回环抓包会被拒（见下）。
-- 占位符：`<IFACE>`、`<OUT.pcap>`、`<COUNT>`、`<FILTER>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261226/raw/run2.txt` 第 1–15 行、第 53–56 行；`raw/run7.txt` 第 6–31 行）。
+- 服务：tcpdump 抓包 ｜ 端口：— ｜ 动作：列出接口、写 pcap、读 pcap 与计数排错 ｜ 工具：`tcpdump`、`capinfos` ｜ 适用系统与版本：Linux，tcpdump 4.99.x（libpcap 1.10+） ｜ 前提：抓包需 `CAP_NET_RAW`（root 或 setcap），读 pcap 只需读权限 ｜ 占位符：`<IFACE>`、`<PCAP>`、`<OUT.pcap>`、`<COUNT>`、`<FILTER>`、`<PORT>` ｜ 证据状态：靶场实测
 
 ## 列出接口并确认权限
 
-```bash
-# -D 列出可抓包接口；-i any 是伪接口，在回环场景下与 -i lo 抓到的内容相同
-tcpdump -D
-# 普通用户直接在回环抓包会被拒（本机实测）
-tcpdump -i lo -c 1 2>&1 | head -2
-# 以 root 抓 5 个包并实时打印（-nn 不解析主机名与端口名，-c 限定包数）
-sudo tcpdump -i lo -nn -c 5 'tcp port 18080'
-```
-
-实测普通用户报错：
-
-```text
-tcpdump: lo: You don't have permission to perform this capture on that device (Attempt to create packet socket failed - CAP_NET_RAW may be required)
-```
-
-判读：该报错是权限问题而非接口不存在；给二进制加 capability 或换 root 即可。
+`tcpdump -D`
+条件：开始抓包前确认可用的抓包接口时使用。
+作用：`-D` 列出可抓包接口；`-i any` 是伪接口，回环场景下与 `-i lo` 抓到的内容相同。
+`tcpdump -i <IFACE> -c 1 2>&1 | head -2`
+条件：用普通用户确认当前权限是否足够时使用。
+作用：`-i` 指定接口，`-c 1` 只抓 1 个包，`2>&1` 合并报错；输出 `You don't have permission to perform this capture on that device ... CAP_NET_RAW may be required` 说明是权限问题而非接口不存在，需换 root 或给二进制加 capability。
+`sudo tcpdump -i <IFACE> -nn -c <COUNT> 'tcp port <PORT>'`
+条件：具备 root/sudo 时实时抓取若干包并打印时使用。
+作用：`-nn` 不解析主机名与端口名，`-c` 限定包数，末尾 BPF 只保留指定 TCP 端口流量；Ctrl-C 结束。
 
 ## 写 pcap 文件
 
-```bash
-# -s 0 抓完整包（不截断）；-U 每个包立即写入内核缓冲，便于边抓边读；-w 写 pcap
-# 后台运行并记录 PID，流量结束后用 -INT 优雅停止，才会把缓冲区刷盘
-sudo tcpdump -i lo -s 0 -U -w /tmp/lab6/pcap/all.pcap 'tcp or udp or icmp' &
-# 抓取结束
-sudo kill -INT %1
-```
+`sudo tcpdump -i <IFACE> -s 0 -U -w <OUT.pcap> 'tcp or udp or icmp' &`
+条件：需要完整留存流量、后台持续抓包时使用。
+作用：`-s 0` 抓完整包不截断，`-U` 逐包写入内核缓冲便于边抓边读，`-w` 写 pcap 文件，`&` 放后台运行。
+`sudo kill -INT %1`
+条件：抓包结束或达到目标后，在同一 shell 对后台任务发送信号。
+作用：`-INT` 发送 SIGINT 让 tcpdump 优雅退出并刷新缓冲区；直接强制杀死可能丢失缓冲数据。
 
-实测：本批靶场在回环上跑完 HTTP/HTTPS/WebSocket/DNS/SMB/SSH 流量后抓得 252 个包，用 `capinfos` 复核（`raw/run2.txt:59-77`）：
-
-```text
-Number of packets:   252
-File size:           49 kB
-Capture duration:    5.989815 seconds
-Earliest packet time: 2026-12-21 13:57:14.920418
-Latest packet time:   2026-12-21 13:57:20.910233
-```
+判读：抓包后用 `capinfos <OUT.pcap>` 复核包数、文件大小、起止时间与时长；多接口合并或边抓边写时 `Strict time order` 可能为 False，不表示文件损坏。
 
 ## 读 pcap 并限定显示内容
 
-```bash
-# -r 读文件；-nn 保留数字；-c 10 只看前 10 个包
-tcpdump -nn -r /tmp/lab6/pcap/all.pcap -c 10
-# -q 精简输出（只看首尾摘要行）
-tcpdump -nn -q -r /tmp/lab6/pcap/all.pcap -c 5
-# -tttt 打印完整日期时间，便于和日志对齐
-tcpdump -tttt -nn -r /tmp/lab6/pcap/all.pcap -c 3
-```
+`tcpdump -nn -r <PCAP> -c 10`
+条件：需要读 pcap 并只看前若干个包时使用。
+作用：`-r` 读文件，`-nn` 保留数字地址与端口，`-c 10` 只显示前 10 个包。
+`tcpdump -nn -q -r <PCAP> -c 5`
+条件：只需要精简的首尾摘要行时使用。
+作用：`-q` 精简输出，其余同上。
+`tcpdump -tttt -nn -r <PCAP> -c 3`
+条件：需要完整日期时间、便于与日志对齐时使用。
+作用：`-tttt` 在每行前打印完整日期时间。
 
-实测头部（`raw/run2.txt:2-7`）：
-
-```text
-reading from file /tmp/lab6/pcap/all.pcap, link-type EN10MB (Ethernet), snapshot length 262144
-13:57:14.920418 IP 127.0.0.1.56202 > 127.0.0.1.18080: Flags [S], seq 2741362721, win 65495, options [mss 65495,sackOK,TS val 2394068888 ecr 0,nop,wscale 10], length 0
-13:57:14.920476 IP 127.0.0.1.18080 > 127.0.0.1.56202: Flags [S.], seq 2501513353, ack 2741362722, win 65483, options [mss 65495,sackOK,TS val 527557248 ecr 2394068888,nop,wscale 10], length 0
-```
-
-判读：`Flags [S]` 是 SYN、`[S.]` 是 SYN-ACK、`[.]` 是 ACK、`[P.]` 带数据、`[F.]` 结束；`length 0` 的握手包没有载荷。
+判读：首行形如 `reading from file <PCAP>, link-type EN10MB (Ethernet), snapshot length ...`；`Flags [S]` 是 SYN、`[S.]` 是 SYN-ACK、`[.]` 是 ACK、`[P.]` 带数据、`[F.]` 结束；`length 0` 的握手包没有载荷。
 
 ## 计数与常见误用
 
-```bash
-# 用 wc -l 统计过滤后的包数（不打印内容）
-tcpdump -nn -r /tmp/lab6/pcap/all.pcap 'portrange 18080-18443' 2>/dev/null | wc -l
-```
-
-实测输出 `110`（`raw/run2.txt:31-32`）。写错过滤表达式时，tcpdump 会给出解析错误但仍可能以 0 退出，不能只看退出码：
-
-```bash
-tcpdump -nn -r /tmp/lab6/pcap/all.pcap 'tcp port' 2>&1 | tail -2
-```
-
-```text
-tcpdump: can't parse filter expression: syntax error
-```
+`tcpdump -nn -r <PCAP> '<FILTER>' 2>/dev/null | wc -l`
+条件：只需要过滤后的包数、不打印内容时使用。
+作用：`2>/dev/null` 丢弃 stderr 提示，`wc -l` 统计匹配行数即包数。
+`tcpdump -nn -r <PCAP> 'tcp port' 2>&1 | tail -2`
+条件：怀疑过滤表达式写错、需要看解析报错时使用。
+作用：故意给出不完整表达式，`2>&1` 合并 stderr 后用 `tail -2` 查看末尾；输出 `tcpdump: can't parse filter expression: syntax error`。写错表达式时 tcpdump 仍可能以 0 退出，不能只看退出码。
 
 ## 失败输出与下一分支
 
@@ -96,5 +62,5 @@ tcpdump: can't parse filter expression: syntax error
 
 ## 来源与许可
 
-- 命令来自 tcpdump 4.99.6 实测与 `man tcpdump`；libpcap/tcpdump 为 BSD 许可。
-- 靶场配置与原始输出在 `work/redteam/lab-20261226/`（本地，被 `.gitignore` 忽略）；机制参考 [tcpdump与过滤表达式](../tcpdump与过滤表达式/README.md)。
+- 命令来自 tcpdump 4.99.x 实测与 `man tcpdump`；libpcap/tcpdump 为 BSD 许可；卡片为项目补写，MIT 许可。
+- 机制参考 [tcpdump与过滤表达式](../tcpdump与过滤表达式/README.md)。

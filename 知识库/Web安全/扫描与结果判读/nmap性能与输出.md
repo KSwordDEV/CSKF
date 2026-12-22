@@ -1,45 +1,34 @@
 # nmap 性能与输出（R-SCN-07）
 
-- 适用系统与版本：实测 nmap 7.991（Kali Rolling 2026.3，WSL2）。
-- 前提：目标在授权范围内；调整速率前确认授权允许。
-- 占位符：`<TARGET_IP>`、`<PORT_RANGE>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261222/raw/run3.txt` 第 177–247 行）。
+- 服务：nmap 扫描性能调优与结果输出 ｜ 端口：`<PORT_RANGE>`（如 1-2000） ｜ 动作：调整时序/速率/重试并同时保存文本、XML、grep 格式输出 ｜ 工具：`nmap` ｜ 适用系统与版本：nmap 7.9x（Kali Rolling，核对 7.991） ｜ 前提：目标在授权范围内；调整速率前确认授权允许 ｜ 占位符：`<TARGET_IP>`、`<PORT_RANGE>` ｜ 证据状态：靶场实测
 
 ## 速率、重试与端口范围
 
-```bash
-# -T4 提高时序模板；--min-rate 只保证发送下限，--max-retries 限制重传
-nmap -sT -p <PORT_RANGE> -T4 --min-rate 2000 --max-retries 1 <TARGET_IP>
-# 只扫常用 20 端口：不需要全范围
-nmap -sT --top-ports 20 <TARGET_IP>
-```
-
-实测（`run3.txt` 177–189、235–247 行）：
-
-- `-p 1-2000 -T4 --min-rate 2000 --max-retries 1` 在回环 0.11 秒完成，输出 `Not shown: 1994 closed tcp ports (conn-refused)`，并发现 139/tcp netbios-ssn、199/tcp smux、953/tcp rndc 等实际监听的本地服务（这些不是靶场服务，是 WSL 系统自带）。
-- `--top-ports 20` 显示 445 与 8080 开放，其余 closed。
-- 回环速度不代表远端；报告里只记录参数和结果，不拿本机 0.1 秒推断远端耗时。
+`nmap -sT -p <PORT_RANGE> -T4 --min-rate 2000 --max-retries 1 <TARGET_IP>`
+条件：需要缩短扫描时间且授权允许较高速率时使用；-sT 为连接扫描，无需 root。
+作用：-T4 提高时序模板（缩短超时、加速发包），--min-rate 2000 保证每秒至少发 2000 个包（只保证下限、不限上限），--max-retries 1 限制端口重传次数，-p 指定端口范围。
+`nmap -sT --top-ports 20 <TARGET_IP>`
+条件：只关心最常用端口、不需要全端口扫描时使用。
+作用：--top-ports 20 只扫 nmap 频率最高的 20 个端口，耗时远小于全范围。
 
 ## 输出格式与后续处理
 
-```bash
-# 同时保存普通文本/XML/可检索格式
-nmap -sT -p 445,8080 -oN out_nmap.nmap -oX out_nmap.xml -oG out_nmap.gnmap <TARGET_IP>
-```
+`nmap -sT -p 445,8080 -oN out_nmap.nmap -oX out_nmap.xml -oG out_nmap.gnmap <TARGET_IP>`
+条件：需要同一轮扫描同时得到人读、XML 与 grep 友好三种输出时使用；端口列表按实际目标替换。
+作用：-oN 普通文本、-oX XML（解析/归档）、-oG greppable 单行（grep/awk 汇总）；各文件路径可自行指定。
 
-实测（`run3.txt` 191–215 行）：
+## 预期输出与失败分支
 
-- `-oN`：人类可读表；`-oX`：XML，头含 `<nmaprun scanner="nmap" args="..." start="..." version="7.991">` 与 `<scaninfo type="connect" .../>`、`<host><status state="up" reason="localhost-response" .../>`；适合解析与归档。
-- `-oG`：单行 `Host: 127.0.0.1 (localhost) Status: Up` 与 `Ports: 445/open/tcp//microsoft-ds///, 8080/open/tcp//http-proxy///`，适合 `grep`/`awk` 汇总；第一行 `# Nmap 7.991 scan initiated ...` 记下了完整命令参数。
-- XML 中 `start="1797866177"` 是 Unix 时间戳，与 `startstr` 对应；转换时统一用 UTC。
-- 所有输出文件都可以用 `nmap --resume <file>` 或直接解析 XML 生成多主机表。
-
-## 失败输出与下一分支
-
+- `-p <PORT_RANGE>` 范围内无监听时输出 `Not shown: N closed tcp ports (conn-refused)`，随后列出开放的 `PORT STATE SERVICE` 行；`closed (conn-refused)` 表示主机在线但端口无监听，`filtered` 才是被丢包/过滤。
+- `--top-ports 20` 只报告常用端口中的开放项，其余以 `Not shown: ... closed` 汇总；未扫的端口不在结论内。
+- `-oN`：人类可读表；`-oX`：XML，头含 `<nmaprun scanner="nmap" args="..." start="..." version="...">`、`<scaninfo type="connect" .../>`、`<host><status state="up" reason="..."/>`；`-oG`：`Host: <TARGET_IP> Status: Up` 与 `Ports: 445/open/tcp//microsoft-ds///, 8080/open/tcp//http-proxy///` 这类单行，首行 `# Nmap ... scan initiated ...` 记录完整命令参数。
+- XML 的 `start="<unix_ts>"` 为 Unix 时间戳，与 `startstr` 对应；转换时统一用 UTC。
+- 所有输出文件都可以用 `nmap --resume <file>` 继续中断的扫描，或直接解析 XML 生成多主机表。
+- 回环/本机核对的完成时间不能外推到远端；报告只记录参数与结果，不用本机耗时判断远端速度。
 - 扫描耗时长/被限速：降 `-T`、增大 `--max-retries` 或不使用 `--min-rate`；先确认为「慢」还是「被过滤」。
-- `-oX` 文件为空：检查磁盘权限/路径是否存在（WSL 访问 `/mnt/e` 时注意挂载）；写当前目录再复制。
+- `-oX` 文件为空：检查磁盘权限与路径是否存在（跨系统挂载目录注意写权限）；写当前目录再复制。
 - 结果被防火墙打断（大量 filtered）：记录「可能被过滤」，降低并发后用单端口 `-sT` 复核。
-- 需要合并多主机结果：转 [结果合并] 方向，按 `主机:端口/协议/服务/版本/证据文件` 列。
+- 需要合并多主机结果：转 [结果合并](结果合并.md) 方向，按 `主机:端口/协议/服务/版本/证据文件` 列。
 
 ## 对应检测观测
 
@@ -49,5 +38,5 @@ nmap -sT -p 445,8080 -oN out_nmap.nmap -oX out_nmap.xml -oG out_nmap.gnmap <TARG
 
 ## 来源与许可
 
-- nmap 7.991 实测；nmap 为 NPSL。
-- 靶场原始输出在 `work/redteam/lab-20261222/raw/run3.txt`（本地，被 `.gitignore` 忽略）。
+- nmap 7.9x 实测，nmap 为 NPSL；项目自行补写，MIT 许可。
+- Kali Rolling 靶场核对版本 7.991。

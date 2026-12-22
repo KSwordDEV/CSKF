@@ -1,96 +1,53 @@
 # Suricata EVE 日志分析（R-PROTO-13）
 
-- 适用系统与版本：Linux；实测 Suricata 8.0.8 `eve.json`（Kali GNU/Linux Rolling 2026.3，WSL2）。
-- 前提：一次 Suricata 运行产生的 `-l` 输出目录（`eve.json`、`fast.log`、`stats.log`）。`eve.json` 是 **NDJSON**（每行一个 JSON 对象），不是数组。
-- 占位符：`<OUTDIR>`、`<EVENT>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261226/raw/run4.txt` 第 12–98 行、第 99–149 行）。
+- 服务：Suricata 日志（EVE JSON） ｜ 端口：— ｜ 动作：统计事件类型、提取 alert/http/dns 字段、读取 fast.log 与 stats.log ｜ 工具：`python3`、`grep`、`cat` ｜ 适用系统与版本：Linux，Suricata 7.x–8.x（eve.json NDJSON） ｜ 前提：一次 Suricata 运行产生的 `-l` 输出目录（`eve.json`、`fast.log`、`stats.log`）；`eve.json` 是 NDJSON（每行一个 JSON 对象），不是数组 ｜ 占位符：`<OUTDIR>`、`<EVENT>` ｜ 证据状态：靶场实测
 
 ## 事件类型与计数
 
-```bash
-# 统计事件类型分布：eve.json 每行一个 JSON，用 python -c 逐行解析最稳
-python3 -c "
-import json,collections,sys
-c=collections.Counter()
-for l in open('<OUTDIR>/eve.json'):
-    c[json.loads(l)['event_type']]+=1
-print(c.most_common())
-"
-# 快速只看某一类事件（字段固定在第一层，可用 grep 粗筛）
-grep '"event_type":"alert"' <OUTDIR>/eve.json | head -3
-```
+`python3 -c "import json,collections; c=collections.Counter(json.loads(l)['event_type'] for l in open('<OUTDIR>/eve.json')); print(c.most_common())"`
+条件：需要统计 eve.json 中各事件类型的数量时使用。
+作用：逐行 `json.loads` 取 `event_type` 计数，`most_common()` 按数量降序输出。
+`grep '"event_type":"<EVENT>"' <OUTDIR>/eve.json | head -3`
+条件：只需要粗略看某类事件的原始行时使用。
+作用：字段固定在第一层，可直接字符串匹配；`head -3` 只看前 3 条（事件类型如 `alert`、`http`、`dns`）。
 
-实测本批 pcap 的事件计数（`run4.txt:18-29`）：
-
-```text
-alert: 22    anomaly: 3    dns: 14    fileinfo: 6    flow: 20
-http: 6      smb: 26       ssh: 2     stats: 1        tls: 2      websocket: 4
-```
-
-判读：alert 22 来自 DNS 7 + HTTP `/api` 1 + `/admin` 1 + SSH 13；TLS SNI 那条规则未触发，因为 curl 直连 IP 没发 SNI。
+判读：常见 `event_type` 有 `alert`、`anomaly`、`dns`、`fileinfo`、`flow`、`http`、`smb`、`ssh`、`stats`、`tls`、`websocket`；各类型计数应与 `stats.log` 的 `detect.alert`、`app_layer.flow.*` 对得上。TLS SNI 规则未触发时先确认客户端是否真的发送了 SNI（直连 IP 不发 SNI）。
 
 ## 提取告警字段
 
-```bash
-python3 - <<'EOF'
-import json
-for l in open('<OUTDIR>/eve.json'):
-    e = json.loads(l)
-    if e['event_type'] == 'alert':
-        a = e['alert']
-        print(e['timestamp'], a.get('signature_id'), a.get('signature'),
-              e.get('src_ip'), e.get('dest_ip'), e.get('dest_port'))
-EOF
-```
+`python3 -c "import json; [print(e['timestamp'], e['alert'].get('signature_id'), e['alert'].get('signature'), e.get('src_ip'), e.get('dest_ip'), e.get('dest_port')) for e in map(json.loads, open('<OUTDIR>/eve.json')) if e['event_type']=='alert']"`
+条件：需要列出告警的时间、sid、标题与五元组时使用。
+作用：筛 `event_type=='alert'`，从 `alert` 对象取 `signature_id`/`signature`，`src_ip`/`dest_ip`/`dest_port` 在最外层，用 `.get()` 容忍缺省字段。
 
-实测告警样例（`run4.txt:30-52`）字段结构：`event_type`、`alert.signature`、`alert.signature_id`、`alert.category`、`alert.severity`、`alert.action`；`src_ip`/`dest_ip`/`src_port`/`dest_port` 在最外层。
+判读：告警字段结构为 `event_type`、`alert.signature`、`alert.signature_id`、`alert.category`、`alert.severity`、`alert.action`；`src_ip`/`dest_ip`/`src_port`/`dest_port` 在最外层。
 
 ## 各协议事件的关键字段
 
-```bash
-# http 事件：host、uri、method、status、user_agent
-python3 -c "
-import json
-for l in open('<OUTDIR>/eve.json'):
-    e=json.loads(l)
-    if e['event_type']=='http':
-        h=e['http']; print(e['src_ip'],h['hostname'],h['url'],h['http_method'],h['status'])
-"
-# dns 事件：rrname、rrtype、rcode
-python3 -c "
-import json
-for l in open('<OUTDIR>/eve.json'):
-    e=json.loads(l)
-    if e['event_type']=='dns': d=e['dns']; print(d['type'],d['rrname'],d.get('rcode',''))
-"
-```
+`python3 -c "import json; [print(e['src_ip'], e['http']['hostname'], e['http']['url'], e['http']['http_method'], e['http']['status']) for e in map(json.loads, open('<OUTDIR>/eve.json')) if e['event_type']=='http']"`
+条件：提取 HTTP 事件关键字段时使用。
+作用：筛 `event_type=='http'`，从 `http` 对象取 `hostname`、`url`、`http_method`、`status`。
+`python3 -c "import json; [print(d['type'], d['rrname'], d.get('rcode','')) for d in (e['dns'] for e in map(json.loads, open('<OUTDIR>/eve.json')) if e['event_type']=='dns')]"`
+条件：提取 DNS 事件关键字段时使用。
+作用：筛 `event_type=='dns'`，从 `dns` 对象取 `type`、`rrname`、`rcode`（`rcode` 仅应答才有，用 `.get()`）。
 
-实测字段：HTTP（`run4.txt:53-59`）含 `http.hostname`、`http.url`、`http.http_method`、`http.http_user_agent`、`http.status`、`http.protocol`；DNS（`60-66`）含 `dns.type`、`dns.id`、`dns.rrname`、`dns.rrtype`、`dns.rcode`、`dns.answers`；TLS（`67-69`）含 `tls.sni`、`tls.issuerdn`、`tls.ja3`；flow（`70-75`）含 `flow.src_ip`、`flow.dest_ip`、`flow.pkts_toserver`、`flow.bytes_toserver`、`flow.age`。
+判读：HTTP 事件含 `http.hostname`、`http.url`、`http.http_method`、`http.http_user_agent`、`http.status`、`http.protocol`；DNS 事件含 `dns.type`、`dns.id`、`dns.rrname`、`dns.rrtype`、`dns.rcode`、`dns.answers`；TLS 事件含 `tls.sni`、`tls.issuerdn`、`tls.ja3`；flow 事件含 `flow.src_ip`、`flow.dest_ip`、`flow.pkts_toserver`、`flow.bytes_toserver`、`flow.age`。
 
 ## fast.log 与 stats.log
 
-```bash
-# fast.log 一行一条告警，格式：[**] [sid:rev:分类] 标题 [**] [Priority] [**] {TCP} src:port -> dst:port
-cat <OUTDIR>/fast.log
-# stats.log 是 key=value 的统计快照，用 grep 取关键计数
-grep -E '^(decoder\.pkts|tcp\.sessions|flow\.total|detect\.alert|app_layer\.flow)' <OUTDIR>/stats.log
-```
+`cat <OUTDIR>/fast.log`
+条件：需要快速浏览告警摘要时使用。
+作用：fast.log 一行一条告警，格式为 `[**] [sid:rev:分类] 标题 [**] [Priority] [**] {TCP} src:port -> dst:port`。
+`grep -E '^(decoder\.pkts|tcp\.sessions|flow\.total|detect\.alert|app_layer\.flow)' <OUTDIR>/stats.log`
+条件：需要从统计快照中取关键计数时使用。
+作用：stats.log 是 `key=value` 形式的统计快照，`grep -E` 只保留包解码、TCP 会话、流总数、告警数与应用层协议计数行。
 
-实测 `stats.log` 关键值（`run4.txt:99-149`）：`decoder.pkts 252`、`tcp.syn 14`、`flow.total 20`、`tcp.sessions 14`、`detect.alert 22`、`app_layer.flow.http 6`、`tls 2`、`ssh 1`、`smb 3`、`websocket 1`、`dns_udp 6`、`dns_tcp 1`。
+判读：`detect.alert` 为匹配告警数，`app_layer.flow.*` 为各协议流数（如 `http`、`tls`、`ssh`、`smb`、`websocket`、`dns_udp`/`dns_tcp`）。
 
 ## Python 单行过滤（不用 jq）
 
-```bash
-# 列出所有 dest_port 非 80/443 的 alert，按告警标题去重
-python3 -c "
-import json,collections
-c=collections.Counter()
-for l in open('<OUTDIR>/eve.json'):
-    e=json.loads(l)
-    if e['event_type']=='alert': c[e['alert']['signature']]+=1
-print(c)
-"
-```
+`python3 -c "import json,collections; c=collections.Counter(e['alert']['signature'] for e in map(json.loads, open('<OUTDIR>/eve.json')) if e['event_type']=='alert'); print(c)"`
+条件：环境没有 jq、需要按告警标题去重计数时使用。
+作用：用 `collections.Counter` 按 `alert.signature` 聚合，输出每条规则标题的命中次数。
 
 ## 失败输出与下一分支
 
@@ -101,10 +58,9 @@ print(c)
 
 ## 对应检测观测
 
-- 把 `alert.signature_id` 与本地规则 sid 对照（本靶场 1000001–1000005 见 `work/redteam/lab-20261226/local.rules`），可做命中回查。
+- 把 `alert.signature_id` 与本地规则 sid 对照（自定义规则常用 1000000–1999999 范围），可做命中回查。
 - `flow.pkts_toserver >> flow.pkts_toclient` 且字节数不对称为典型单向/失联连接，常与端口探测或已失效隧道相关。
 
 ## 来源与许可
 
-- 命令来自 Suricata 8.0.8 实测与 EVE JSON 文档；Suricata 为 GPL-2.0。
-- 原始输出在 `work/redteam/lab-20261226/raw/run4.txt`（本地）。
+- 命令来自 Suricata 8.x 实测与 EVE JSON 文档；Suricata 为 GPL-2.0；卡片为项目补写，MIT 许可。
