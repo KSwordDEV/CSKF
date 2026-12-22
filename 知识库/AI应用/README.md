@@ -6,5 +6,6 @@
 - [RAG检索与隔离/](RAG检索与隔离/README.md)
 - [基础与实践/](基础与实践/README.md)
 - [审计日志/](审计日志/README.md)
+- [操作命令卡/](操作命令卡/README.md)
 
 <!-- kb-navigation:end -->
