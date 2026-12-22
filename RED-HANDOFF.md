@@ -919,28 +919,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-CTF-20 | Python 字节码与打包 | `pycdc`/`uncompyle6`、pyinstaller 提取与 `.pyc` 反编译 | `CTF命令卡/pyc反编译.md` | 候选 |
 | R-CTF-21 | Web CTF 基础命令 | PHP 过滤链、Flask session 伪造、`curl` 传参、模板注入探测的组合命令 | `CTF命令卡/WebCTF.md` | 候选 |
 
-### 三十一、命令卡：网络认证、代理与隧道补充工具
-
-建议目录：`知识库/网络流量/命令卡/` 与 `知识库/身份权限/凭据获取与身份攻击/命令卡/`，与 [协议命令卡/端口连通性.md](知识库/网络流量/协议命令卡/端口连通性.md)、[协议命令卡/隧道与转发.md](知识库/网络流量/协议命令卡/隧道与转发.md)、`R-IDN-*` 互相链接。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-TOOL-01 | Kerbrute 用户名枚举 | `kerbrute userenum`、`passwordspray` 命令、速率控制、输出与锁定风险 | `补充工具/Kerbrute.md` | 候选 |
-| R-TOOL-02 | medusa 口令测试 | SSH/SMB/RDP/FTP/MySQL 的完整命令、并发与锁定参数 | `补充工具/medusa.md` | 候选 |
-| R-TOOL-03 | hydra 其他协议 | SSH/SMB/RDP/FTP/MSSQL 的完整命令与 http-post-form 差异 | `补充工具/hydra.md` | 候选 |
-| R-TOOL-04 | patator 与 crowbar | 参数化请求、成功率过滤与 RDP 测试场景 | `补充工具/patator与crowbar.md` | 候选 |
-| R-TOOL-05 | netcat/ncat 传输与监听 | `-l`、`-e` 支持差异、文件传输、端口测试与 `-v` 输出 | `补充工具/netcat.md` | 候选 |
-| R-TOOL-06 | socat 转发与中继 | TCP/UDP/TLS 转发、pty、文件与端口绑定语法 | `补充工具/socat.md` | 候选 |
-| R-TOOL-07 | Ligolo-ng 隧道 | agent/proxy 启动、添加接口与路由、会话选择完整命令 | `补充工具/ligolo-ng.md` | 候选 |
-| R-TOOL-08 | chisel 隧道 | 服务端与客户端配置、socks 与端口转发、认证参数 | `补充工具/chisel.md` | 候选 |
-| R-TOOL-09 | proxychains 链式代理 | 配置格式、`-f` 指定配置、socks5 与 DNS 解析行为 | `补充工具/proxychains.md` | 候选 |
-| R-TOOL-10 | sshuttle 与 SSH 隧道 | `sshuttle` 子网转发、`ssh -N -L/-R/-D` 与持久会话管理 | `补充工具/sshuttle与SSH隧道.md` | 候选 |
-| R-TOOL-11 | frp 与 gost 内网穿透 | 客户端/服务端配置、端口映射与认证 | `补充工具/frp与gost.md` | 候选 |
-| R-TOOL-12 | DNS 隧道 | `iodine`、`dnscat2` 的服务端/客户端命令、所需权限与检测特征 | `补充工具/DNS隧道.md` | 候选 |
-| R-TOOL-13 | 端口复用与转发 | `sslh`、iptables REDIRECT、`socat` 多路复用与规则清理 | `补充工具/端口复用.md` | 候选 |
-| R-TOOL-14 | SSH 配置核查 | `ssh-audit`、弱算法与密钥类型、配置检查命令与输出解读 | `补充工具/ssh-audit.md` | 候选 |
-| R-TOOL-15 | 代理与出口验证 | 出口 IP、DNS 泄漏、延迟与封禁判断的检查命令 | `补充工具/出口验证.md` | 候选 |
-
 ### 三十二、命令卡：Windows 本机工具与 Sysinternals
 
 建议目录：`知识库/Windows/操作命令卡/` 与 `知识库/Windows/Windows端点攻防/命令卡/`，覆盖掌握度不高但日常必用的本机工具。
