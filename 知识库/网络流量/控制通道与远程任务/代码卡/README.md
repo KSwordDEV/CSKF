@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 5 张（R-C2X-01–05，表中路径为相对链接、状态为「已交付」），其余 103 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 10 张（R-C2X-01–10，表中路径为相对链接、状态为「已交付」），其余 98 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -11,7 +11,7 @@
 - [项目文档/代码卡组装/公共约定.md](../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02）：占位符、配置注入、日志与错误码；本页各卡以此为公共前提。
 - [协议与帧格式约定.md](协议与帧格式约定.md)（R-C2X-D03）：自研客户端与服务端共用的任务信封与帧格式。
 - [server/API契约.md](server/API契约.md)（R-C2X-D04）：自研服务端的 `/register`、`/poll`、`/result` 等接口字段与响应。
-- 框架对照文档：D05 `sliver/源码对照与部署.md`、D06 `caldera/部署与contact对照.md`（规划路径，按交接表交付）。
+- 配套文档：框架对照 [Sliver 源码对照与部署](sliver/源码对照与部署.md)（D05）、[Caldera/Stockpile 部署与 contact 对照](caldera/部署与contact对照.md)（D06）；组装配方 [最小 HTTP(S) C2 套件](../../../../项目文档/代码卡组装/最小HTTP-C2套件.md)（D08）、[Sliver 与 Caldera 本地套件](../../../../项目文档/代码卡组装/Sliver与Caldera本地套件.md)（D09）。
 
 表中「依赖」列只列除公共约定 D02 以外的额外前置文档或前置卡；仅需 D02 的写「无」。`D03`/`D04` 分别指上列协议契约与 API 契约，`D05`/`D06` 指 Sliver/Caldera 对照文档。
 
@@ -69,11 +69,11 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-06 | TCP 反向 shell 与监听骨架（WinSock2）<br>`channel/TCP反向Shell.md` | 用 WinSock2 connect 与三管道 CreateProcess 实现 TCP 反向 shell 的输入输出转发骨架 | 无 | 待交付 |
-| R-C2X-07 | 命名管道 P2P 通信<br>`channel/命名管道P2P.md` | 用 CreateNamedPipe/ConnectNamedPipe 与 CreateFile 客户端实现命名管道双向通信 | 无 | 待交付 |
-| R-C2X-08 | WebSocket C2 收发<br>`channel/WebSocketC2.md` | 用 WinHTTP WebSocket 完成升级、帧收发、心跳与断线重连的 C2 通道 | D03 | 待交付 |
-| R-C2X-09 | 云 SaaS API 轮询通道<br>`channel/云SaaS轮询.md` | 轮询 GitHub Gist/Issues、Slack、S3、Notion 的 JSON 任务并回传结果，用 ETag 条件请求和抖动降特征 | 无 | 待交付 |
-| R-C2X-10 | 云函数/Serverless C2 端点<br>`channel/云函数C2.md` | 用 Lambda Function URL/API Gateway 或 Worker 提供 GET /poll 取任务与 POST /result 回传的轮询端点 | 无 | 待交付 |
+| R-C2X-06 | TCP 反向 shell 与监听骨架（WinSock2）<br>[channel/TCP反向Shell.md](channel/TCP反向Shell.md) | 用 WinSock2 connect 与三管道 CreateProcess 实现 TCP 反向 shell 的输入输出转发骨架 | 无 | 已交付 |
+| R-C2X-07 | 命名管道 P2P 通信<br>[channel/命名管道P2P.md](channel/命名管道P2P.md) | 用 CreateNamedPipe/ConnectNamedPipe 与 CreateFile 客户端实现命名管道双向通信 | 无 | 已交付 |
+| R-C2X-08 | WebSocket C2 收发<br>[channel/WebSocketC2.md](channel/WebSocketC2.md) | 用 WinHTTP WebSocket 完成升级、帧收发、心跳与断线重连的 C2 通道 | D03 | 已交付 |
+| R-C2X-09 | 云 SaaS API 轮询通道<br>[channel/云SaaS轮询.md](channel/云SaaS轮询.md) | 轮询 GitHub Gist/Issues、Slack、S3、Notion 的 JSON 任务并回传结果，用 ETag 条件请求和抖动降特征 | 无 | 已交付 |
+| R-C2X-10 | 云函数/Serverless C2 端点<br>[channel/云函数C2.md](channel/云函数C2.md) | 用 Lambda Function URL/API Gateway 或 Worker 提供 GET /poll 取任务与 POST /result 回传的轮询端点 | 无 | 已交付 |
 | R-C2X-12 | DNS 与 DoH 隧道客户端骨架<br>`channel/DNS与DoH隧道.md` | 用 DnsQuery_A 查询子域 TXT/A 或用 WinHTTP 发 application/dns-message 的 DoH 隧道客户端，处理分片与超时重传 | 无 | 待交付 |
 
 ## `redirector/`（R-C2X-11）
