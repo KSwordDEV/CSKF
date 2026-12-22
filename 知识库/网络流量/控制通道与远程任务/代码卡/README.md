@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 10 张（R-C2X-01–10，表中路径为相对链接、状态为「已交付」），其余 98 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 13 张（R-C2X-01–13，表中路径为相对链接、状态为「已交付」），其余 95 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -74,7 +74,7 @@
 | R-C2X-08 | WebSocket C2 收发<br>[channel/WebSocketC2.md](channel/WebSocketC2.md) | 用 WinHTTP WebSocket 完成升级、帧收发、心跳与断线重连的 C2 通道 | D03 | 已交付 |
 | R-C2X-09 | 云 SaaS API 轮询通道<br>[channel/云SaaS轮询.md](channel/云SaaS轮询.md) | 轮询 GitHub Gist/Issues、Slack、S3、Notion 的 JSON 任务并回传结果，用 ETag 条件请求和抖动降特征 | 无 | 已交付 |
 | R-C2X-10 | 云函数/Serverless C2 端点<br>[channel/云函数C2.md](channel/云函数C2.md) | 用 Lambda Function URL/API Gateway 或 Worker 提供 GET /poll 取任务与 POST /result 回传的轮询端点 | 无 | 已交付 |
-| R-C2X-12 | DNS 与 DoH 隧道客户端骨架<br>`channel/DNS与DoH隧道.md` | 用 DnsQuery_A 查询子域 TXT/A 或用 WinHTTP 发 application/dns-message 的 DoH 隧道客户端，处理分片与超时重传 | 无 | 待交付 |
+| R-C2X-12 | DNS 与 DoH 隧道客户端骨架<br>[channel/DNS与DoH隧道.md](channel/DNS与DoH隧道.md) | 用 DnsQuery_A 查询子域 TXT/A 或用 WinHTTP 发 application/dns-message 的 DoH 隧道客户端，处理分片与超时重传 | 无 | 已交付 |
 
 ## `redirector/`（R-C2X-11）
 
@@ -84,7 +84,7 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-11 | 重定向器过滤与转发（nginx/iptables）<br>`redirector/nginx与iptables规则.md` | 用 nginx UA/SNI 匹配反向代理与 iptables DNAT/限速做 C2 过滤转发，未命中回退诱饵站 | 无 | 待交付 |
+| R-C2X-11 | 重定向器过滤与转发（nginx/iptables）<br>[redirector/nginx与iptables规则.md](redirector/nginx与iptables规则.md) | 用 nginx UA/SNI 匹配反向代理与 iptables DNAT/限速做 C2 过滤转发，未命中回退诱饵站 | 无 | 已交付 |
 
 ## `profile/`（R-C2X-13、89–91）
 
@@ -94,7 +94,7 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-13 | Malleable C2 Profile http-get/http-post<br>`profile/MalleableHTTP块.md` | 给出 Cobalt Strike Malleable C2 的 http-get/http-post、sleep/jitter/useragent 配置块并用 c2lint 校验 | 无 | 待交付 |
+| R-C2X-13 | Malleable C2 Profile http-get/http-post<br>[profile/MalleableHTTP块.md](profile/MalleableHTTP块.md) | 给出 Cobalt Strike Malleable C2 的 http-get/http-post、sleep/jitter/useragent 配置块并用 c2lint 校验 | 无 | 已交付 |
 | R-C2X-89 | Stockpile ability YAML 与 payload 配置<br>`profile/Ability与payload配置.md` | 给出 Stockpile/Caldera ability YAML 的必填键、platforms 下 command/cleanup 块、变量替换与最小示例 | D06 | 待交付 |
 | R-C2X-90 | Cobalt Strike Malleable C2 的注入与后渗透块<br>`profile/Malleable注入与后渗透块.md` | 给出 Malleable C2 的 stage、process-inject、post-ex 与 http-stager 配置骨架和 c2lint 校验 | 无 | 待交付 |
 | R-C2X-91 | Cobalt Strike Malleable C2 的传输块<br>`profile/Malleable传输块.md` | 给出 Malleable C2 的 dns-beacon、smb-beacon、TCP/SSH 监听与 http-config 传输块骨架及校验 | 无 | 待交付 |
