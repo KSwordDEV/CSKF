@@ -614,37 +614,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-IDN-23 | 本地认证与 PAM 检查 | `/etc/pam.d`、SSSD、`pam_tally2`/`faillock`、SSH 认证方式检查 | `身份命令卡/Linux认证配置.md` | 候选 |
 | R-IDN-24 | 身份日志与事件读取 | 4624/4625/4768/4769/4776/5136 的事件读取与关联字段 | `身份命令卡/身份日志读取.md` | 候选 |
 
-### 十三、命令卡：数据库与消息中间件
-
-建议目录：`知识库/数据库/操作命令卡/`，机制与配置原文链接 `知识库/数据库/` 下各子目录。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-DB-01 | MySQL 连接与信息 | `mysql -h/-u/-p`、`status`、`version()`、当前用户与权限 | `数据库命令卡/MySQL连接.md` | 候选 |
-| R-DB-02 | MySQL 库表枚举 | `show databases`/`tables`/`columns`、`information_schema` 查询 | `数据库命令卡/MySQL枚举.md` | 候选 |
-| R-DB-03 | MySQL 文件与提权条件 | `secure_file_priv`、`load_file`/`into outfile`、UDF 前提 | `数据库命令卡/MySQL文件与提权.md` | 候选 |
-| R-DB-04 | MySQL 导出与备份 | `mysqldump` 参数、导出范围、`--all-databases` 风险与授权 | `数据库命令卡/MySQL导出.md` | 候选 |
-| R-DB-05 | PostgreSQL 连接与角色 | `psql` 连接串、`\du`/`\l`/`\dn`、`current_user` 与权限 | `数据库命令卡/PostgreSQL连接.md` | 候选 |
-| R-DB-06 | PostgreSQL 枚举与文件 | `information_schema`、`\d`、`COPY` 与 `pg_read_file` 权限前提 | `数据库命令卡/PostgreSQL枚举.md` | 候选 |
-| R-DB-07 | PostgreSQL 提权条件 | 角色属性、扩展安装、`SECURITY DEFINER` 函数与版本 | `数据库命令卡/PostgreSQL提权.md` | 候选 |
-| R-DB-08 | PostgreSQL 备份导出 | `pg_dump`/`pg_dumpall`、连接参数与权限 | `数据库命令卡/PostgreSQL导出.md` | 候选 |
-| R-DB-09 | Redis 连接与探查 | `redis-cli -h -p -a`、`INFO`/`CONFIG GET`、未授权判断 | `数据库命令卡/Redis探查.md` | 候选 |
-| R-DB-10 | Redis 键与危险命令 | `KEYS`/`SCAN`、`EVAL`/`MODULE LOAD`、`CONFIG SET dir/dbfilename` 前提 | `数据库命令卡/Redis危险命令.md` | 候选 |
-| R-DB-11 | Redis 认证与版本差异 | `requirepass`、ACL、版本支持的命令与 `--user` | `数据库命令卡/Redis认证.md` | 候选 |
-| R-DB-12 | MongoDB 连接与查询 | `mongosh` URI、认证库、`show dbs`/`db.getCollectionNames()` | `数据库命令卡/MongoDB连接.md` | 候选 |
-| R-DB-13 | MongoDB 未授权与注入 | 查询操作符、`$where` 限制、NoSQL 注入验证与只读原则 | `数据库命令卡/MongoDB查询.md` | 候选 |
-| R-DB-14 | SQLite 本地分析 | `sqlite3` `.tables`/`.schema`、文件位置与 WAL 文件 | `数据库命令卡/SQLite.md` | 候选 |
-| R-DB-15 | MSSQL 连接与枚举 | impacket `mssqlclient`、`sqlcmd`、数据库与权限查询 | `数据库命令卡/MSSQL连接.md` | 候选 |
-| R-DB-16 | MSSQL 命令执行条件 | `xp_cmdshell` 开关、`sp_configure`、impacket 命令与痕迹 | `数据库命令卡/MSSQL命令执行.md` | 候选 |
-| R-DB-17 | MSSQL 文件与链接服务器 | `OPENROWSET`、链接服务器配置查询 | `数据库命令卡/MSSQL文件与链接.md` | 候选 |
-| R-DB-18 | Kafka 基础操作 | `kafka-topics.sh`/`kafka-console-consumer.sh`、bootstrap 参数与认证配置 | `数据库命令卡/Kafka操作.md` | 候选 |
-| R-DB-19 | Kafka 配置与消费组 | topic 列表、消费组偏移、ACL 与安全检查命令 | `数据库命令卡/Kafka配置检查.md` | 候选 |
-| R-DB-20 | Elasticsearch/OpenSearch 检查 | `_cat/indices`、节点信息、认证与未授权判断 | `数据库命令卡/Elasticsearch检查.md` | 候选 |
-| R-DB-21 | 数据库服务端口与指纹 | 端口探测、banner 与版本识别、默认端口与常见代理 | `数据库命令卡/数据库指纹.md` | 候选 |
-| R-DB-22 | 数据库连接与凭据位置 | 应用配置、环境变量、连接串、Docker/K8s Secret 中的凭据线索 | `数据库命令卡/凭据位置.md` | 候选 |
-| R-DB-23 | 数据库备份与导出文件 | 备份文件特征、在线导出与离线读取的差异 | `数据库命令卡/备份文件.md` | 候选 |
-| R-DB-24 | 数据库日志与审计 | 慢日志、错误日志、审计插件、会话与登录记录位置 | `数据库命令卡/日志与审计.md` | 候选 |
-
 ### 十四、命令卡：取证与应急响应
 
 建议目录：`知识库/数字取证/操作命令卡/` 与 `知识库/检测响应/事件响应/命令卡/`，机制链接已有内存取证、Windows 痕迹和日志工程正文。
