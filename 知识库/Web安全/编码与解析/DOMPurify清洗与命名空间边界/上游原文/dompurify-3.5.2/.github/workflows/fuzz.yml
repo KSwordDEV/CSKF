@@ -1,0 +1,56 @@
+name: Fuzz
+
+# Nightly long run. Pull requests and pushes get a short run from the
+# Build & Test workflow.
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22.x, 24.x, 26.x]
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build
+        run: npm run build
+
+      # Several short rounds instead of one long one: every round draws a
+      # fresh seed, and the harness holds on to each jsdom window until the
+      # process exits, so a single long round runs out of memory.
+      - name: Run fuzzing
+        env:
+          FUZZ_RUNS: 300
+        run: |
+          for round in 1 2 3 4 5 6 7 8; do
+            echo "::group::Round $round"
+            npm run test:fuzz
+            echo "::endgroup::"
+          done

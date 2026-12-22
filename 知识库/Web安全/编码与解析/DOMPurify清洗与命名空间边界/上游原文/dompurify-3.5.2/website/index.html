@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOMPurify Demo</title>
+  <script src="https://cdn.jsdelivr.net/gh/cure53/DOMPurify@main/dist/purify.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f6f6;
+      --panel: #ffffff;
+      --panel-2: #eeeeee;
+      --text: #1a1a1a;
+      --muted: #626262;
+      --border: #d8d8d8;
+      --accent: #2f2f2f;
+      --accent-ink: #ffffff;
+      --code: #111111;
+      --ok: #1a7f37;
+      --hit: #c2410c;
+      --shadow: 0 12px 40px rgba(0, 0, 0, .08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f0f;
+        --panel: #171717;
+        --panel-2: #111111;
+        --text: #eeeeee;
+        --muted: #a8a8a8;
+        --border: #303030;
+        --accent: #e2e2e2;
+        --accent-ink: #101010;
+        --code: #f0f0f0;
+        --ok: #3fb950;
+        --hit: #f0883e;
+        --shadow: 0 12px 40px rgba(0, 0, 0, .28);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration-color: var(--muted);
+      text-underline-offset: 2px;
+    }
+
+    .shell {
+      width: 80%;
+      margin: 0 auto;
+      padding: 32px 0;
+    }
+
+    header {
+      display: grid;
+      gap: 18px;
+      padding: 28px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--panel), transparent 4%);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    h1 {
+      margin: 0;
+      letter-spacing: -.02em;
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1.08;
+    }
+
+    .intro {
+      max-width: 820px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .badges img {
+      display: block;
+      max-width: 100%;
+      height: 20px;
+    }
+
+    .toolbar,
+    .status-grid,
+    .workspace,
+    .preview-card {
+      margin-top: 18px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--panel);
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    label,
+    .label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    select,
+    button,
+    textarea {
+      font: inherit;
+    }
+
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel-2);
+      color: var(--text);
+    }
+
+    select {
+      min-height: 40px;
+      padding: 0 12px;
+    }
+
+    button {
+      min-height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 14px;
+      background: var(--panel-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 800;
+    }
+
+    button:hover,
+    select:hover {
+      border-color: var(--muted);
+    }
+
+    button.primary:active {
+      transform: translateY(1px);
+    }
+
+    button.primary.done {
+      border-color: var(--ok);
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: progress;
+    }
+
+    .runline {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      margin: 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dot {
+      flex: none;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .ok .dot { background: var(--ok); }
+    .hit .dot { background: var(--hit); }
+    .hit strong { color: var(--hit); }
+
+    .ping .dot {
+      animation: ping .6s ease-out;
+    }
+
+    .flash {
+      animation: flash .7s ease-out;
+    }
+
+    @keyframes ping {
+      from { box-shadow: 0 0 0 0 var(--ok); transform: scale(1.5); }
+      to { box-shadow: 0 0 0 10px transparent; transform: scale(1); }
+    }
+
+    @keyframes flash {
+      from { box-shadow: 0 0 0 3px var(--ok); }
+      to { box-shadow: 0 0 0 3px transparent; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flash, .ping .dot { animation: none; }
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 4px;
+    }
+
+    .checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--panel);
+      overflow: clip;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--panel-2), transparent 20%);
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: .02em;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    textarea {
+      display: block;
+      min-height: 310px;
+      padding: 14px;
+      border: 0;
+      border-radius: 0;
+      resize: vertical;
+      color: var(--code);
+      font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      tab-size: 2;
+    }
+
+    #clean {
+      background: color-mix(in srgb, var(--panel-2), transparent 14%);
+    }
+
+    .preview-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--panel);
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      min-height: 240px;
+      border: 0;
+      background: white;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 2fr;
+      gap: 18px;
+    }
+
+    .stat {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--panel);
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 26px;
+      letter-spacing: -.04em;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    #removedLog .el { color: var(--hit); }
+
+    pre {
+      max-height: 180px;
+      overflow: auto;
+      margin: 8px 0 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--panel-2);
+      color: var(--code);
+      font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .note {
+      margin: 12px 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 1180px) {
+      .toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 920px) {
+      .workspace,
+      .status-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        font-size: 14px;
+      }
+
+      .shell {
+        width: calc(100% - 24px);
+        padding: 12px 0 18px;
+      }
+
+      header,
+      .toolbar,
+      .stat {
+        border-radius: 12px;
+      }
+
+      header {
+        padding: 18px;
+        gap: 12px;
+      }
+
+      .intro {
+        font-size: 15px;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .checks {
+        gap: 10px;
+      }
+
+      .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .meta {
+        white-space: normal;
+      }
+
+      textarea {
+        min-height: 210px;
+        font-size: 12px;
+      }
+
+      iframe {
+        min-height: 210px;
+      }
+
+      .badges img {
+        height: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="eyebrow">
+        <span class="pill" id="versionPill">loading…</span>
+        <span>always the latest code from <a href="https://github.com/cure53/DOMPurify">main</a></span>
+      </div>
+      <h1>DOMPurify Demo</h1>
+      <p class="intro">
+        This is the demo for DOMPurify, a DOM-only, super-fast, uber-tolerant XSS sanitizer for HTML, MathML and SVG.
+        The box on the left comes filled with our own test vectors, but feel free to paste whatever you like.
+        Hit Sanitize and see what comes out on the right, what got thrown away and how long it took.
+      </p>
+      <p class="intro">
+        The preview further down renders the result for real and does not block dialogs. If an alert pops, you found a bypass.
+        In that case, please <a href="https://github.com/cure53/DOMPurify/security/policy">tell us about it</a>.
+      </p>
+      <div class="badges" aria-label="Project badges">
+        <a href="https://www.npmjs.com/package/dompurify"><img src="https://img.shields.io/npm/v/dompurify.svg" alt="npm"></a>
+        <a href="https://github.com/cure53/DOMPurify/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0%20OR%20Apache--2.0-blue.svg" alt="License"></a>
+        <a href="https://www.bestpractices.dev/projects/12162"><img src="https://www.bestpractices.dev/projects/12162/badge" alt="OpenSSF Best Practices"></a>
+        <a href="https://scorecard.dev/viewer/?uri=github.com/cure53/DOMPurify"><img src="https://api.scorecard.dev/projects/github.com/cure53/DOMPurify/badge" alt="OpenSSF Scorecard"></a>
+        <a href="https://www.npmjs.com/package/dompurify"><img src="https://img.shields.io/npm/dm/dompurify.svg" alt="Downloads"></a>
+        <a href="https://github.com/cure53/DOMPurify/network/dependents"><img src="https://badgen.net/github/dependents-repo/cure53/dompurify?color=green&amp;label=dependents" alt="dependents"></a>
+        <img src="https://img.shields.io/bundlejs/size/dompurify?color=%233C1&amp;label=gzip" alt="npm package minimized gzipped size (select exports)">
+        <a href="https://github.com/cure53/DOMPurify/actions/workflows/build-and-test.yml"><img src="https://github.com/cure53/DOMPurify/actions/workflows/build-and-test.yml/badge.svg?branch=main" alt="Build &amp; Test"></a>
+        <a href="https://badge.socket.dev/npm/package/dompurify/latest"><img src="https://badge.socket.dev/npm/package/dompurify/latest" alt="Socket Badge"></a>
+        <a href="https://cloudback.it"><img src="https://app.cloudback.it/badge/cure53/DOMPurify" alt="Cloudback"></a>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Sanitizer controls">
+      <div class="field">
+        <label for="example">Example</label>
+        <select id="example">
+          <option value="fixtures" selected>Our test vectors</option>
+          <option value="basic">img onerror</option>
+          <option value="svg">SVG onload</option>
+          <option value="mathml">MathML</option>
+          <option value="domclobbering">DOM clobbering</option>
+          <option value="richtext">Harmless markup</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="preset">Config</label>
+        <select id="preset">
+          <option value="default">Default, no config</option>
+          <option value="html">HTML only</option>
+          <option value="strict">Only b, i, em, strong, a</option>
+          <option value="templates">SAFE_FOR_TEMPLATES</option>
+          <option value="trusted">RETURN_TRUSTED_TYPE</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="label">Options</span>
+        <div class="checks">
+          <label><input id="auto" type="checkbox" checked> Run as I type</label>
+          <label title="Passes the clean markup through jQuery's .html() first"><input id="jquerySink" type="checkbox"> Through jQuery</label>
+          <label title="Renders the preview in a sandboxed frame, nothing can run"><input id="safePreview" type="checkbox"> Sandboxed preview</label>
+        </div>
+      </div>
+
+      <button class="primary" id="sanitizeBtn" type="button" title="Ctrl+Enter works too">Sanitize</button>
+
+      <p class="runline" id="runline"><span class="dot"></span><span id="runText">Nothing sanitized yet.</span></p>
+    </section>
+
+    <section class="workspace" aria-label="Sanitizer workbench">
+      <article class="card">
+        <div class="card-header">
+          <h2>Dirty HTML</h2>
+          <span class="meta" id="dirtyMeta">0 chars</span>
+        </div>
+        <textarea id="dirty" spellcheck="false" placeholder="Paste your markup here, Ctrl+Enter sanitizes"></textarea>
+      </article>
+
+      <article class="card" id="cleanCard">
+        <div class="card-header">
+          <h2>Clean HTML</h2>
+          <span class="meta" id="cleanMeta">0 chars</span>
+        </div>
+        <textarea id="clean" spellcheck="false" readonly placeholder="The sanitized markup shows up here"></textarea>
+      </article>
+    </section>
+
+    <section class="preview-card" id="previewCard" aria-label="Rendered result">
+      <div class="card-header">
+        <h2>Rendered result</h2>
+        <span class="meta" id="previewMode">Dialogs can pop here</span>
+      </div>
+      <iframe id="preview" src="about:blank" title="Rendered result"></iframe>
+      <p class="note">
+        The clean markup gets written into this frame as it is. Nothing is blocked, so a popping alert means something made it past the sanitizer.
+        Tick "Sandboxed preview" if you just want to look at the result in peace.
+      </p>
+    </section>
+
+    <section class="status-grid" id="stats" aria-label="Numbers">
+      <div class="stat">
+        <span class="label">Took</span>
+        <strong id="timing">-</strong>
+        <span class="sub" id="timingSub">&nbsp;</span>
+      </div>
+      <div class="stat" id="removedStat">
+        <span class="label">Removed</span>
+        <strong id="removedCount">-</strong>
+        <span class="sub" id="removedSub">&nbsp;</span>
+      </div>
+      <div class="stat">
+        <span class="label">Config used</span>
+        <pre id="activeConfig">{}</pre>
+      </div>
+    </section>
+
+    <section class="status-grid" aria-label="Details">
+      <div class="stat" style="grid-column: 1 / -1;">
+        <span class="label">What got removed</span>
+        <pre id="removedLog">Nothing sanitized yet.</pre>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      The list above is DOMPurify.removed. It is nice for debugging and curiosity, but please don't use it for anything security-relevant.
+    </p>
+  </main>
+
+  <script>
+    const examples = {
+      basic: '<img src=x onerror=alert(1)>\n<p>Hello <strong>DOMPurify</strong></p>',
+      svg: '<svg><g/onload=alert(1)//<p>\n<svg><a xlink:href="javascript:alert(2)"><circle r="40"></circle></a></svg>',
+      mathml: '<math><mi//xlink:href="data:x,<script>alert(4)<\/script>">MathML</mi></math>',
+      domclobbering: '<form id="attributes"><input name="__proto__"></form><a id="constructor">link</a>',
+      richtext: '<article><h2>Hello</h2><p>This is <em>harmless</em> rich text with <a href="https://github.com/cure53/DOMPurify">a link</a>.</p></article>'
+    };
+
+    const byId = (id) => document.getElementById(id);
+    const dirty = byId('dirty');
+    const clean = byId('clean');
+    const button = byId('sanitizeBtn');
+    const runline = byId('runline');
+    const fmt = (n) => n.toLocaleString('en-US');
+    let runs = 0;
+    let doneTimer;
+
+    function getConfig() {
+      const selected = byId('preset').value;
+      if (selected === 'html') return { USE_PROFILES: { html: true } };
+      if (selected === 'strict') return { ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'a'], ALLOWED_ATTR: ['href', 'title'] };
+      if (selected === 'templates') return { SAFE_FOR_TEMPLATES: true };
+      if (selected === 'trusted') return { RETURN_TRUSTED_TYPE: true };
+      return {};
+    }
+
+    function describeRemoved(item) {
+      if (item.element) {
+        const name = item.element.nodeName.toLowerCase();
+        return item.element.nodeType === 1 ? '<' + name + '>' : name;
+      }
+      if (item.attribute) {
+        const owner = item.from && item.from.nodeName ? item.from.nodeName.toLowerCase() : 'unknown';
+        return owner + '[@' + item.attribute.name + '="' + item.attribute.value + '"]';
+      }
+      return JSON.stringify(item);
+    }
+
+    // Removed items are attacker markup, so text nodes only
+    function showRemoved(removed) {
+      const log = byId('removedLog');
+      log.textContent = removed.length ? '' : 'Nothing, the input was clean already.';
+      removed.forEach((item) => {
+        const line = document.createElement('span');
+        line.className = item.element ? 'el' : 'attr';
+        line.textContent = describeRemoved(item) + '\n';
+        log.appendChild(line);
+      });
+    }
+
+    // A fresh frame per run, a once sandboxed one cannot be written to again
+    function updatePreview(html) {
+      const safe = byId('safePreview').checked;
+      const frame = document.createElement('iframe');
+      frame.id = 'preview';
+      frame.title = 'Rendered result';
+
+      if (safe) {
+        frame.setAttribute('sandbox', '');
+        frame.srcdoc = html;
+        byId('preview').replaceWith(frame);
+        byId('previewMode').textContent = 'Sandboxed, nothing can run';
+        return;
+      }
+
+      byId('preview').replaceWith(frame);
+      byId('previewMode').textContent = 'Dialogs can pop here';
+      const doc = frame.contentDocument;
+      doc.open();
+      doc.write(html);
+      doc.close();
+    }
+
+    // Restarts a CSS animation
+    function replay(el, name) {
+      el.classList.remove(name);
+      void el.offsetWidth;
+      el.classList.add(name);
+    }
+
+    // Visible feedback for a click, even if the output did not change
+    function celebrate() {
+      [byId('cleanCard'), byId('previewCard'), byId('stats')].forEach((el) => replay(el, 'flash'));
+      replay(runline, 'ping');
+      button.textContent = 'Sanitized ✓';
+      button.classList.add('done');
+      clearTimeout(doneTimer);
+      doneTimer = setTimeout(() => {
+        button.textContent = 'Sanitize';
+        button.classList.remove('done');
+      }, 900);
+    }
+
+    function sanitize(clicked) {
+      const config = getConfig();
+      let result;
+      const started = performance.now();
+      try {
+        result = DOMPurify.sanitize(dirty.value, config);
+      } catch (error) {
+        console.error(error);
+        runline.className = 'runline hit';
+        byId('runText').textContent = 'DOMPurify threw: ' + error.message;
+        return;
+      }
+      const elapsed = performance.now() - started;
+      const html = result && result.toString ? result.toString() : String(result);
+      const removed = DOMPurify.removed;
+      const elements = removed.filter((item) => item.element).length;
+
+      if (byId('jquerySink').checked && window.jQuery) {
+        const tmp = document.implementation.createHTMLDocument('jquery-sink');
+        jQuery(tmp.body).html(html);
+        clean.value = jQuery(tmp.body).html();
+      } else {
+        clean.value = html;
+      }
+
+      const before = dirty.value.length;
+      const after = clean.value.length;
+      const diff = before ? Math.round((after - before) / before * 100) : 0;
+      const hit = removed.length > 0;
+      runs++;
+
+      byId('timing').textContent = elapsed.toFixed(2) + 'ms';
+      byId('timingSub').textContent = 'run ' + runs + ', ' + new Date().toLocaleTimeString('en-GB');
+      byId('removedCount').textContent = fmt(removed.length);
+      byId('removedSub').textContent = hit
+        ? fmt(elements) + ' nodes, ' + fmt(removed.length - elements) + ' attributes'
+        : 'nothing to complain about';
+      byId('removedStat').className = hit ? 'stat hit' : 'stat';
+      byId('activeConfig').textContent = JSON.stringify(config, null, 2);
+      byId('dirtyMeta').textContent = fmt(before) + ' chars';
+      byId('cleanMeta').textContent = fmt(after) + ' chars' + (diff ? ' (' + (diff > 0 ? '+' : '') + diff + '%)' : '');
+      showRemoved(removed);
+
+      runline.className = hit ? 'runline hit' : 'runline ok';
+      byId('runText').textContent = 'Run ' + runs + ': ' + fmt(before) + ' chars in, ' + fmt(after) + ' out, '
+        + (hit ? fmt(removed.length) + (removed.length === 1 ? ' thing' : ' things') + ' removed' : 'nothing removed') + ', took ' + elapsed.toFixed(2) + 'ms.';
+
+      updatePreview(clean.value);
+      if (clicked) celebrate();
+    }
+
+    async function loadFixtures() {
+      dirty.value = '<!-- Loading our test vectors… -->\n';
+      byId('runText').textContent = 'Fetching the test vectors…';
+      button.disabled = true;
+      try {
+        const { default: data } = await import('https://cdn.jsdelivr.net/gh/cure53/DOMPurify@main/test/fixtures/expect.mjs');
+        dirty.value = '<!-- DOMPurify test vectors, ' + data.length + ' of them -->\n\n' + data.map((entry) => entry.payload).join('\n\n');
+      } catch (error) {
+        console.error(error);
+        dirty.value = '<!-- Could not load the test vectors, sorry. Paste your own markup instead. -->';
+      }
+      button.disabled = false;
+      sanitize(true);
+    }
+
+    byId('versionPill').textContent = 'DOMPurify ' + (DOMPurify.version || 'main');
+    button.addEventListener('click', () => sanitize(true));
+    dirty.addEventListener('input', () => {
+      byId('dirtyMeta').textContent = fmt(dirty.value.length) + ' chars';
+      if (byId('auto').checked) sanitize(false);
+    });
+    dirty.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        sanitize(true);
+      }
+    });
+    ['preset', 'jquerySink', 'safePreview'].forEach((id) => {
+      byId(id).addEventListener('change', () => sanitize(true));
+    });
+    byId('example').addEventListener('change', (event) => {
+      if (event.target.value === 'fixtures') return loadFixtures();
+      dirty.value = examples[event.target.value];
+      sanitize(true);
+    });
+
+    loadFixtures();
+  </script>
+</body>
+</html>

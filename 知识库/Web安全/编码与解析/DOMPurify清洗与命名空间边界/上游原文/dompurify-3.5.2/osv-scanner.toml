@@ -1,0 +1,42 @@
+# OSV-Scanner configuration for DOMPurify
+#
+# Scope: suppresses advisories present in package-lock that come from
+# development / test / CI tooling, not the shipped DOMPurify runtime artifact.
+# DOMPurify declares no runtime dependencies at all, so nothing suppressed
+# here can reach a consumer of the published package.
+#
+# ignoreUntil is set to a one-year horizon so suppressions get re-evaluated
+# annually instead of indefinitely. When updating, check whether the
+# underlying dev dep has been replaced or upgraded out of the vulnerable
+# range; if so, drop the entry instead of extending it.
+#
+# 2026-06: all prior IgnoredVulns dropped after the dev-tooling upgrades.
+#   - braces / micromatch / picomatch / semver: the xo 0.54 bundled set,
+#     cleared by upgrading xo to 0.60 (now 3.0.3 / 4.0.8 / 2.3.2+4.0.4 / >=7.5.2).
+#   - GHSA-f886-m6hf-6m8v, GHSA-jxxr-4gwj-5jf2 (brace-expansion): tree resolves
+#     to 1.1.15 / 2.1.1 / 5.0.6, all outside the vulnerable ranges.
+#   - GHSA-7mvr-c777-76hp (Playwright): fixed in 1.55.1; root tree is on 1.61.0.
+#     The legacy-browser harness pins 1.30-1.50.1 on purpose and keeps its own
+#     suppression at test/legacy-playwright/osv-scanner.toml.
+#
+# 2026-10: the two 2026-07 stopgaps (GHSA-3jxr-9vmj-r5cp brace-expansion,
+#   GHSA-52cp-r559-cp3m js-yaml) dropped: the lockfile refresh landed and the
+#   tree now resolves to brace-expansion 1.1.21 / 2.1.7 / 5.0.12 and js-yaml
+#   4.3.2, all past the published fixes (1.1.16 / 2.1.2 / 5.0.7 and 4.3.0).
+#
+# 2026-11: GHSA-3g3m-2fjr-6pw4 (glob) and GHSA-g3hv-75wg-m249 (minimatch)
+#   fixed via scoped npm overrides: rimraf 6, nyc and babel-plugin-istanbul
+#   now resolve glob 14.0.3 / minimatch 11.0.3, typescript-estree minimatch
+#   11.0.3. flat-cache's glob 7.2.3 is outside the glob range (>= 9.0.0).
+#
+# 2026-11: the last three entries dropped. GHSA-mh99-v99m-4gvg
+#   (brace-expansion) now lists backports (fixed in 1.1.17 / 2.1.3 / 3.0.3 /
+#   5.0.8), so the 1.1.22 and 5.0.13 copies are outside it.
+#   GHSA-g3hv-75wg-m249 (minimatch) now covers only >= 7.0.0, < 11.0.1, so
+#   the 3.1.5 and 11.0.9 copies are outside it. GHSA-vfj7-8cjw-p6xm (braces)
+#   was withdrawn on 2026-10-23.
+#
+# 2026-12: GHSA-c6wh-w8c3-cv3g (glob <= 14.0.5) fixed without a suppression.
+#   eslint 8 pulled glob 7.2.3 via file-entry-cache 6 -> flat-cache 3 ->
+#   rimraf 3; an override moves eslint to file-entry-cache 8 (flat-cache 4,
+#   no rimraf/glob). The only glob left in the tree is 14.0.7.
