@@ -22,6 +22,7 @@
 | 容器与云原生 | 容器与云工作负载持久化、云身份与 OAuth 滥用 | [持久化与后门](../云与容器/容器与云原生/持久化与后门/README.md)、[云身份与OAuth滥用](../云与容器/容器与云原生/云身份与OAuth滥用/README.md) |
 | 网络与内网移动 | 横向移动机制、NTLM 与认证中继、局域网名称解析欺骗 | [横向移动机制](../网络流量/网络与内网移动/横向移动机制/README.md)、[README](../网络流量/网络与内网移动/README.md) |
 | Linux 与内核攻防 | Linux 提权、进程注入与内存执行、eBPF 监控、内核模块与 rootkit 分析 | [Linux 提权](../Linux/Linux与内核攻防/Linux提权/README.md)、[Linux 进程注入与内存执行](../Linux/Linux与内核攻防/Linux进程注入与内存执行/README.md)、[eBPF 监控与内核可见性](../Linux/Linux与内核攻防/eBPF监控与内核可见性/README.md)、[内核模块与 rootkit 分析](../Linux/Linux与内核攻防/内核模块与rootkit分析/README.md) |
+| 红队基础设施与行动安全 | 授权与 ROE 核对、资产隔离、域名证书核对、重定向器基线、工具供应链自检、行动日志、清理撤收、报告与复测 | [基础设施命令卡](基础设施命令卡/README.md) |
 
 ## 来源、许可与证据状态
 
