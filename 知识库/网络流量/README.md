@@ -13,6 +13,7 @@
 - [学习参考/](学习参考/README.md)
 - [流量取证/](流量取证/README.md)
 - [离线流量分析/](离线流量分析/README.md)
+- [网络基础设施攻击面/](网络基础设施攻击面/README.md)
 - [网络检测工程/](网络检测工程/README.md)
 
 <!-- kb-navigation:end -->

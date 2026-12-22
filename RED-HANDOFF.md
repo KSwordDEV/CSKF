@@ -677,23 +677,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-WIN-24 | Exchange 与协作服务命令 | 邮箱权限、搜索与委派的只读/变更命令 | `Windows横向/Exchange命令.md` | 候选 |
 | R-WIN-25 | SCCM 枚举命令 | 站点服务器、管理点与分发点线索查询命令 | `Windows横向/SCCM命令.md` | 候选 |
 
-### 十、命令卡：Linux、云、容器与网络设备横向
-
-建议目录：`知识库/Linux/Linux攻击面/命令卡/`、`知识库/云与容器/云SaaS红队/命令卡/`、`知识库/网络流量/网络基础设施攻击面/命令卡/`。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-LNX-01 | SSH 横向与密钥复用 | `ssh` 常用参数、`authorized_keys`、`ssh-agent` 转发与失败输出 | `Linux命令卡/SSH横向.md` | 候选 |
-| R-LNX-02 | 容器与宿主机接口 | `docker.sock`、`containerd.sock`、特权容器检查命令与前提 | `Linux命令卡/容器运行时.md` | 候选 |
-| R-LNX-03 | Kubernetes 凭证与枚举 | ServiceAccount token、`kubectl auth can-i`、kubelet/etcd 访问命令 | `Linux命令卡/Kubernetes枚举.md` | 候选 |
-| R-CLD-01 | AWS 身份与资源枚举 | `aws sts get-caller-identity`、策略模拟、角色切换命令与失败输出 | `云命令卡/AWS枚举.md` | 候选 |
-| R-CLD-02 | 云元数据与临时凭证 | IMDSv1/v2 命令、容器凭证、环境变量检查与限制 | `云命令卡/云元数据.md` | 候选 |
-| R-CLD-03 | Azure/GCP 枚举命令 | `az`/`gcloud` 身份、资源与权限查询命令卡 | `云命令卡/Azure与GCP枚举.md` | 候选 |
-| R-CLD-04 | 对象存储与分发操作 | S3/Blob/GCS 列表与权限检查命令、签名与访问拒绝判据 | `云命令卡/对象存储.md` | 候选 |
-| R-NET-01 | 网络设备与管理面 | 交换机/路由器/防火墙只读检查命令、默认端口与失败输出 | `网络设备命令卡/管理面检查.md` | 候选 |
-| R-NET-02 | 代理、VPN 与隧道检查 | 代理配置、VPN 客户端配置与连通性检查命令 | `网络设备命令卡/代理与VPN.md` | 候选 |
-| R-NET-03 | DNS 与 IPv6 检查 | DNS 解析路径、DNSSEC、IPv6 邻居与路由检查命令 | `网络设备命令卡/DNS与IPv6.md` | 候选 |
-
 ### 十一、命令卡：身份、目录与协议认证
 
 建议目录：`知识库/身份权限/凭据获取与身份攻击/命令卡/` 与 `知识库/身份权限/授权策略/命令卡/`，机制正文链接已有 Kerberos、NTLM、ADCS、LDAP、SAML/OAuth 专题。
