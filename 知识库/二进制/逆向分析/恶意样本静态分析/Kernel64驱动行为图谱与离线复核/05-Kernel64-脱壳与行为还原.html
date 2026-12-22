@@ -1,0 +1,1056 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kernel64 驱动脱壳与行为还原 · 1.0.2.4</title><style>:root{color-scheme:light;--ink:#192f39;--teal:#006660;--muted:#4d626b;--line:#d6e2e2;--faint:#edf5f3;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:32px}body{margin:0;background:#f4f7f6;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.87;letter-spacing:.008em}a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#994000}a:focus-visible,summary:focus-visible{outline:3px solid #e2ae62;outline-offset:3px}
+.wrap{max-width:1390px;margin:auto;display:grid;grid-template-columns:261px minmax(0,1fr);gap:40px;padding:34px 34px 100px}nav{position:sticky;top:26px;overflow-y:auto;max-height:calc(100vh - 60px);align-self:start;padding:8px 0}.home{display:block;color:#16353e;font-size:23px;font-weight:750;text-decoration:none;letter-spacing:-.02em}.sub{font-size:12px;font-weight:550;letter-spacing:.1em;color:var(--teal);margin-bottom:22px}nav ol{padding:0;list-style:none;margin:13px 0 18px}nav li a{display:flex;align-items:baseline;gap:12px;color:#304b53;border-left:2px solid var(--line);text-decoration:none;line-height:1.5;font-size:14px;padding:10px 6px 10px 12px}nav li a b{font:12px var(--mono);color:#53787b}nav li a:hover,nav li a[aria-current]{border-color:var(--teal);background:#e1edeb;color:#004640}.tools{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+main{min-width:0;background:white;border:1px solid #dbe3e2;padding:0 clamp(26px,4.3vw,70px) 50px;border-radius:14px;box-shadow:0 10px 40px #19393505;overflow-wrap:anywhere}header{border-radius:13px 13px 0 0;margin:0 clamp(-70px,-4.3vw,-26px) 36px;padding:42px clamp(26px,4.3vw,70px) 34px;background:#102e38;color:#f5fbfb;border-top:5px solid #18aa98}.eyebrow{font:600 12px var(--mono);letter-spacing:.12em;color:#96d6cb}h1{font-size:clamp(26px,3vw,42px);line-height:1.32;letter-spacing:-.032em;margin:22px 0 12px}header p{margin:0;color:#c6dfdf;font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px;border-top:1px solid #31525d;padding-top:21px}.stats b{display:block;font:600 clamp(23px,2.5vw,32px) var(--mono);color:#fff;margin-bottom:5px}.stats span{display:block;font-size:13px;color:#b9d9db;line-height:1.55}
+h2{font-size:clamp(21px,2vw,28px);line-height:1.45;color:#163741;border-top:1px solid var(--line);margin:48px 0 24px;padding-top:33px;letter-spacing:-.015em}h2 span{color:var(--teal);font-family:var(--mono);font-size:.83em;margin-right:15px}h3{font-size:19px;line-height:1.5;margin:34px 0 14px;color:#005950}p,ul,ol{margin:16px 0}strong{color:#113c44}li{margin-bottom:7px}article{min-width:0}article>p:first-child{font-size:17px}blockquote{background:#fff6e9;border-left:4px solid #bf8145;margin:22px 0;padding:14px 21px;color:#694418;font-size:15px}blockquote p{margin:0}
+code{font: .91em/1.58 var(--mono);background:#eaf3f2;color:#084e50;border-radius:4px;padding:.13em .28em;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#142f3c;border:1px solid #243d47;padding:20px 23px;margin:20px 0 26px;border-radius:9px;tab-size:4}pre code{font-size:14px;color:#e1f3ee;background:none;padding:0;line-height:1.88;letter-spacing:0}.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:20px 0 24px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;font-variant-numeric:tabular-nums}td,th{vertical-align:top;padding:11px 13px;text-align:left;border-bottom:1px solid var(--line)}th{background:#e4f0ee;font-size:13px;color:#17434c}tr:last-child td{border:0}tr:nth-child(even) td{background:#f7fafa}tbody tr:hover td{background:#eff7f6}td code{background:none;padding:0;font-size:13px}th[align=right],td[align=right]{text-align:right}td:first-child{font-weight:540}td{word-break:normal;overflow-wrap:anywhere}.tablebox:first-of-type table{table-layout:fixed}.tablebox:first-of-type th:first-child{width:28%}.tablebox:first-of-type th:nth-child(2){width:16%}.tablebox:first-of-type th:nth-child(3){width:16%}
+.flow{display:grid;gap:9px;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 24px;padding:0;list-style:none}.flow li{padding:15px 12px;border-top:3px solid #168478;background:var(--faint);margin:0;font-size:14px;color:#264858;line-height:1.55}.flow small{display:block;font:600 12px var(--mono);color:#06645d;margin-bottom:10px}.flow strong{display:block;margin-bottom:5px}.flow li:nth-child(n+3){background:#eef1fa;border-color:#627fab}.flow li:nth-child(n+3) small{color:#435f86}footer{border-top:1px solid var(--line);margin-top:42px;padding-top:24px;font-size:14px;color:var(--muted)}
+@media(max-width:1100px){.wrap{grid-template-columns:220px minmax(0,1fr);gap:22px;padding:16px}td,th{padding:9px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.wrap{display:block;padding:0}nav{position:static;width:100%;max-height:none;padding:18px 5vw}.sub{margin:0}nav ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav li{margin:0}nav li a{font-size:13px;padding:6px;gap:5px}.home{font-size:19px}main,header{border-radius:0}main{border:0;padding:0 5vw 40px}header{margin:0 -5vw 25px;padding:28px 5vw}table{min-width:590px}.stats{gap:12px}.stats span{font-size:12px}pre code{font-size:13px}pre{padding:15px}.tools{padding-top:9px}}
+@media(max-width:420px){.flow{grid-template-columns:1fr}.stats b{font-size:20px}nav li a{font-size:12px}body{font-size:15px}}
+@media print{@page{margin:16mm}body{background:white;color:black;font-size:10.5pt}.wrap{display:block;padding:0}main{padding:0;border:0;box-shadow:none}header{margin:0 0 20px;padding:14px 0;background:white;color:#163741}header p,.eyebrow,.stats b,.stats span{color:#143e47}nav,footer{display:none}h2,h3{break-after:avoid}h2{margin-top:26px;padding-top:15px}pre,blockquote,.flow,tr{break-inside:avoid}pre,pre code,code{color:#162e39;background:#f3f6f6}pre code{font-size:9pt}.tablebox{overflow:visible}table{font-size:8pt;min-width:0}td,th,td code{font-size:8pt;padding:5px}thead{display:table-header-group}}
+</style></head><body id="top"><div class="wrap"><nav aria-label="报告目录"><a class="home" href="#top">Kernel64</a><div class="sub">本地取证报告　/　1.0.2.4</div><ol><li><a href="#ch01"><b>01</b>证据来源与计量方法</a></li><li><a href="#ch02"><b>02</b>从磁盘映像到第一次交接</a></li><li><a href="#ch03"><b>03</b>快照、差异与函数边界</a></li><li><a href="#ch04"><b>04</b>保护层调用的语义还原</a></li><li><a href="#ch05"><b>05</b>入口、初始化与失败回滚</a></li><li><a href="#ch06"><b>06</b>监控记录和主动操作如何区分</a></li><li><a href="#ch07"><b>07</b>内存扫描器与结果结构</a></li><li><a href="#ch08"><b>08</b>AMD SVM 的运行与退出</a></li><li><a href="#ch09"><b>09</b>跨文件复验 VT 事件通道</a></li><li><a href="#ch10"><b>10</b>风险结论与证据边界</a></li><li><a href="#ch11"><b>11</b>复核索引</a></li></ol><div class="tools"><a href="06-Kernel64-技术报告.md">Markdown</a><a href="07-Kernel64-深度核验.json">核验数据</a><a href="08-Kernel64-区间核验.csv">区间表</a></div></nav><main><header><div class="eyebrow">KERNEL64　/　X64　/　1.0.2.4</div><h1>Kernel64 驱动脱壳与行为还原</h1><p>离线 CPU 仿真 · 局部控制流 · 跨文件事件核验</p><div class="stats"><div><b>2</b><span>从原 SYS 开始的完整外层复验</span></div><div><b>1,183</b><span>有上下文支持的导出位置</span></div><div><b>46</b><span>合成输入的片段测试</span></div></div></header><article><p>外层解包已经复现。两遍独立初始化的仿真都从 SYS 的 <code>0x880C80</code> 转入 <code>0x11A0</code>，还原出的 <code>.text</code> 共 222,636 字节，逐字节一致。后续我把保护区的调用去向、原生函数里的判断条件和两端事件格式分别核了一遍。</p>
+<p><strong>最有力的行为证据是 VT 事件的完整数据流。</strong> 驱动在虚拟机退出处理路径上构造记录，写入一个有覆盖计数的环形缓冲区。EXE 等待命名事件、分批读取并显示。两端独立得到每条 144 字节、共 4,096 槽。用驱动原始写入片段和 EXE 读取片段做了 6 次合成数据往返，连同序号更新及丢失计数，结果全部符合推导。</p>
+<p><strong>还原范围有明确边界。</strong> 1,274 个候选位置中，1,229 个在两套模拟状态下指向相同的已知导出。加入局部控制流和调用者检查后，1,183 个位置、209 个不同符号有第二条证据支持。这个数字衡量导入调用去向，不能当成 VMProtect 字节码的还原率。剩余保护区没有建立全量虚拟指令语义，本文不声称恢复了完整源码。</p>
+<blockquote>
+<p>本文给出离线取证记录、数据流和可核验的行为伪代码。涉及内核注入、规避监控、隐蔽控制和解除系统保护的能力，仅描述证据与影响，不提供可直接复用的实现、驱动控制报文、补丁或可加载镜像。</p>
+</blockquote>
+<h2 id="ch01"><span>01</span>证据来源与计量方法</h2>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th align="right">字节数</th>
+<th>入口 RVA</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kernel64_Fast_1.0.2.4_Release.exe</td>
+<td align="right">8,101,888</td>
+<td><code>0x338C04</code></td>
+<td><code>e2563159832c5e4630506a2b320c97f18ff1229b446270055b93e50d5bdf0357</code></td>
+</tr>
+<tr>
+<td>Kernel64Drv.vmp.sys</td>
+<td align="right">7,561,080</td>
+<td><code>0x880C80</code></td>
+<td><code>10d2df6f076eadb4cf0be95e1ca495b37a4d0960b30867645bc819e01e33f750</code></td>
+</tr>
+</tbody></table></div>
+<p>本轮重新读取两份附件并核对摘要，也核对了首次查阅原文前保存的两份独立分析文件。此前做报告对照时曾看到对方方法页中混排的代码和输出。用户要求停止查阅后，我没有再打开原报告或对方脚本。本轮沿用自己的快照和日志，另做了调用边界试验、局部分支遍历和片段测试。脱壳阶段属于已知部分结论后的独立复验。附件均属 Kernel64，本文不推断另一套 SKT64 的行为。</p>
+<h3>1.1　怎样读下文的结论</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>标记</th>
+<th>证据来源</th>
+<th>可以检验的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>外层实测</td>
+<td>两遍从原 SYS 出发的 CPU 仿真</td>
+<td>哪些区域发生写入，控制权第一次交到哪里</td>
+</tr>
+<tr>
+<td>边界实测</td>
+<td>单独观察保护区片段离开该区时的来宾状态</td>
+<td>在指定初态下，下一个取指地址是否为已知符号</td>
+</tr>
+<tr>
+<td>片段实测</td>
+<td>仅对截取的数据处理指令输入人工数据</td>
+<td>同一记录能否读回，某种比较、分类或计数会给出什么值</td>
+</tr>
+<tr>
+<td>静态还原</td>
+<td>指令、跳转、直接引用、数据结构及调用约定</td>
+<td>哪些条件使程序进入某条路径，结果如何被下游使用</td>
+</tr>
+<tr>
+<td>解释</td>
+<td>对以上证据作行为归纳</td>
+<td>该能力对调查有何意义，哪些事实还需现场记录</td>
+</tr>
+</tbody></table></div>
+<p>地址均为十六进制 RVA，默认指 SYS，用户态地址标有 EXE。区间按左闭右开计数。两文件的首选映像基址相同，都是 <code>0x140000000</code>，因此看到一个虚拟地址时要先指明属于哪个映像。函数名中，系统导出来自符号模型，少数自有名称来自样本字符串，其余为方便阅读而拟定。伪代码保留分支和数据依赖，省略寄存器搬运、编译器清理和与结论无关的参数。</p>
+<h3>1.2　三个容易混淆的完成标准</h3>
+<ol>
+<li><strong>内存脱壳</strong>要求磁盘缺失的内容在内存中出现，有可比较的快照和明确的执行交接点。第 2 至 3 章给出这部分证据。</li>
+<li><strong>虚拟化保护下的语义还原</strong>要求辨别控制转移的结果。本文验证到部分调用的终点、续接位置和原生函数逻辑。若要主张完整去虚拟化，还需要能解释所有剩余虚拟状态的变化、分支条件、读写副作用和不同输入下的等价性。</li>
+<li><strong>AMD SVM</strong> 是样本自身包含的处理器虚拟化功能。能找到 VM 运行循环、退出处理和事件记录，不代表已经解读保护器的虚拟指令集。两者使用不同证据。</li>
+</ol>
+<h2 id="ch02"><span>02</span>从磁盘映像到第一次交接</h2>
+<h3>2.1　为什么磁盘上的主代码读不到</h3>
+<p>原 SYS 的前六个节都有虚拟长度，磁盘原始长度均为零。把各节的文件偏移当作普通代码位置，会反复指向文件开头。相反，外层入口位于有文件数据的 <code>.j(?</code>，该节 RVA 为 <code>0x580000</code>，文件起点为 <code>0x600</code>。入口在文件中的位置可直接复算。</p>
+<pre><code class="language-text">入口文件偏移 = 0x600 + (0x880C80 − 0x580000) = 0x301280
+六节末端     = 0x120000 + 0x45E964            = 0x57E964
+</code></pre>
+<p>随后在仿真日志中，描述映像范围的请求长度也出现 <code>0x57E964</code>。它从映像基址量到第六节末尾，包含头部和节间空隙。下文的 5,747,628 字节是六个 VirtualSize 相加，不含这些空隙。这两个量用途不同。</p>
+<h3>2.2　外层仿真的实验设计</h3>
+<p>运行环境为 macOS，使用 Unicorn 2.1.4 解释 x86-64 指令，Capstone 5.0.6 做静态解码。来宾只看见模拟的地址空间、合成模块目录和符号模型。宿主没有启动 Windows 程序、加载驱动或连接样本服务器。模型记录接口请求并提供受控结果，不执行真实内核服务。</p>
+<p><strong>为什么要做两遍。</strong> 一次快照里某个非零数值可能是文件固有内容，也可能来自模拟器。保留相同输入和导出模型，改变模拟栈、池等地址，再找差异，可以识别随环境移动的字段。两遍使用同一引擎及实现，无法排除共同的建模偏差。</p>
+<p><strong>为什么不能在看到可读代码时就停。</strong> 早期模型已生成最终版本的 <code>.text</code>，但装载还在解析导出。有一轮在 9.91 秒留下缺少 <code>FLTMGR.SYS!FltUnregisterFilter</code> 的诊断。补齐符号模型并从原文件重跑后，两遍各记录 224 个不同的导出查询，错误列表均为空。这个对照解释了为什么初期代码摘要正确，导入数据却还在变化。</p>
+<pre><code class="language-text">以同一份 SYS 和两套地址布局分别开始
+    根据 PE 节表建立来宾内存视图，保留无原始数据的区域
+    记录外层对模拟服务的请求和对模拟导出目录的读取
+    在五个节的起始小窗口记录第一次可见写入
+    如果模型缺项或访问越界，保留失败记录，不能宣告装载完成
+    在首次取指进入原程序范围时停止，记录交接点
+    按每节的虚拟长度保存观测结果，对两遍逐字节比对
+</code></pre>
+<p>写入监测只覆盖前五节各自开头的 <strong>16 字节</strong>。下表给出首次命中窗口的时间，不能据此推算整节写完的时间或完整写入顺序。<code>.0i2</code> 没有同样的首写时间记录。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>观测事件</th>
+<th align="right">第一遍，秒</th>
+<th align="right">第二遍，秒</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首次池请求</td>
+<td align="right">0.09</td>
+<td align="right">0.09</td>
+<td>后续用于解释唯一差异</td>
+</tr>
+<tr>
+<td>请求映像范围的内存描述</td>
+<td align="right">6.07</td>
+<td align="right">6.07</td>
+<td>长度与第六节末端一致</td>
+</tr>
+<tr>
+<td><code>.text</code> 窗口写入</td>
+<td align="right">6.20</td>
+<td align="right">6.20</td>
+<td>原生代码区开始可观测</td>
+</tr>
+<tr>
+<td><code>.rdata</code> 窗口写入</td>
+<td align="right">6.35</td>
+<td align="right">6.35</td>
+<td>只读数据区出现内容</td>
+</tr>
+<tr>
+<td><code>.data</code> 窗口写入</td>
+<td align="right">6.46</td>
+<td align="right">6.46</td>
+<td>全局数据区出现内容</td>
+</tr>
+<tr>
+<td><code>.pdata</code> 窗口写入</td>
+<td align="right">6.47</td>
+<td align="right">6.47</td>
+<td>需另验记录结构</td>
+</tr>
+<tr>
+<td><code>INIT</code> 窗口写入</td>
+<td align="right">6.48</td>
+<td align="right">6.48</td>
+<td>只证明窗口变化</td>
+</tr>
+<tr>
+<td>解锁请求</td>
+<td align="right">20.70</td>
+<td align="right">20.57</td>
+<td>外层开始收尾</td>
+</tr>
+<tr>
+<td>原程序首次取指</td>
+<td align="right">20.77</td>
+<td align="right">20.63</td>
+<td>两遍均停在 <code>0x1400011A0</code></td>
+</tr>
+</tbody></table></div>
+<p>时间取仿真日志，反映分析环境，不是 Windows 实机加载耗时。外层阶段在交接处停止。后文的片段试验另设独立来宾状态，没有让启动流程继续运行。</p>
+<h2 id="ch03"><span>03</span>快照、差异与函数边界</h2>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>节</th>
+<th>起始 RVA</th>
+<th align="right">虚拟长度</th>
+<th align="right">非零字节</th>
+<th align="right">两遍差异字节</th>
+<th>第一遍摘要前 12 位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>.text</td>
+<td><code>0x1000</code></td>
+<td align="right">222,636</td>
+<td align="right">188,107</td>
+<td align="right">0</td>
+<td><code>d3747cd09fb9</code></td>
+</tr>
+<tr>
+<td>.rdata</td>
+<td><code>0x38000</code></td>
+<td align="right">358,316</td>
+<td align="right">207,370</td>
+<td align="right">0</td>
+<td><code>26714e9af728</code></td>
+</tr>
+<tr>
+<td>.data</td>
+<td><code>0x90000</code></td>
+<td align="right">571,020</td>
+<td align="right">7,458</td>
+<td align="right">0</td>
+<td><code>aa58d6dd23dc</code></td>
+</tr>
+<tr>
+<td>.pdata</td>
+<td><code>0x11C000</code></td>
+<td align="right">6,540</td>
+<td align="right">6,512</td>
+<td align="right">0</td>
+<td><code>4a7f17e0fa21</code></td>
+</tr>
+<tr>
+<td>INIT</td>
+<td><code>0x11E000</code></td>
+<td align="right">7,384</td>
+<td align="right">7,169</td>
+<td align="right">0</td>
+<td><code>ac14a1950ccc</code></td>
+</tr>
+<tr>
+<td>.0i2</td>
+<td><code>0x120000</code></td>
+<td align="right">4,581,732</td>
+<td align="right">4,115,580</td>
+<td align="right">1</td>
+<td><code>6ccdd240624f</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.1　只有一个字节变化，为什么仍要保留两份摘要</h3>
+<p>第一遍与第二遍共 5,747,627 个相同字节。差异位于 <code>0x12F291</code>，即 <code>.0i2</code> 内偏移 <code>0xF291</code>。从 <code>0x12F28E</code> 按小端 64 位读取，两遍分别得到 <code>0x41400000</code> 和 <code>0x4B400000</code>，都能和各次模型的首笔池分配对上。先找到原始差异，再基于日志解释字段，最后才在副本上把这一个 8 字节字段置零。</p>
+<pre><code class="language-text">六节按表序直接拼接，均为 SHA-256
+A 原始  9bc6fc7ba3ad27e63d9c687a605ede2b8063a690f32f14ed5317fe0538d97e11
+B 原始  ee0f5a8c890f83e876ad83050c0d128fadd5ff6f024052a8ca5d22baf7aac05e
+A 与 B 归一化后
+        dee6c443374ec11c425a46aabd815136dd8e0b4ba6a1b4dce1cd778b62284da1
+</code></pre>
+<p>这说明两遍在该字段以外完全一致。它不证明这些字节与开发者加壳前的原件相同。<code>.text</code> 按 VirtualSize 计算的熵为 6.351482 bit/byte，末页补零后为 6.307963。<code>.data</code> 的非零比例很低，不能据此把其余空间都认作解包失败。</p>
+<h3>3.2　导入解析改变了 40 个字节</h3>
+<p>把早期快照和最终快照的前五节逐一比较，只有 <code>.rdata</code> 不同。非零字节总数从 207,371 变成 207,370，但逐偏移实际有 <strong>40 个字节改变</strong>，集中在十个 8 字节槽。非零总量相减会丢失“一个非零数换成另一个非零数”的信息。</p>
+<p>在后文的局部控制流内，这十个槽合计有 59 处相对指令指针的引用。其中 53 处是取值，6 处是直接经槽调用，后者均落到 <code>PsLookupProcessByProcessId</code>。另有两处读取同一函数指针。其余九槽对应处理器数量、构建号、进程与线程对象类型等数据。把所有已解析名称按“函数调用”计数会夸大执行证据。</p>
+<h3>3.3　节名不能代替结构校验</h3>
+<p><code>.pdata</code> 的长度恰好能分成 545 个 12 字节三元组。我检查了起始位置小于结束位置、结束位置落在映像内、展开信息地址非零且在映像内这几个基本条件。该节没有一组三元组同时通过。仅凭长度就把它当函数表，后面的遍历会从错误位置开始。</p>
+<p>磁盘 PE 当前异常目录指向 <code>0xCB2AC0</code>，长度 <code>0x1AF4</code>，共 575 条。按区间排序并检查相邻边界后，有 545 条位于 <code>.text</code>，总长 167,379 字节。其余 30 条落在保护相关区域。本文使用这 545 条作为原生区间的遍历起点，另行验证区间外的短转接代码。一个区间可能只对应函数的一部分，叶函数也可能没有记录。</p>
+<h2 id="ch04"><span>04</span>保护层调用的语义还原</h2>
+<h3>4.1　识别问题</h3>
+<p>线性反汇编会把一次调用后面的字节当成下一条指令。若保护层改变了保存的返回位置，就可能在下一条真实指令之前多读一个字节。x86-64 指令长度可变，一次错位足以生成一个假的提前返回、越界跳转，甚至改变后面数条指令的边界。</p>
+<p>我先在 <code>.text</code> 和 <code>INIT</code> 统计相对调用到 <code>.0i2</code> 的位置。线性解码得到 1,254 处。放宽到候选字节位置得到 1,274 处，<code>.text</code> 中有 1,273 处，<code>INIT</code> 中有 1 处。后者包含数据偶合的可能性，不能直接称作 1,274 个实际调用。</p>
+<h3>4.2　只观察边界，不进入系统服务</h3>
+<p>我在新的来宾视图中分别使用 A、B 快照。只有保护区可被取指，原生业务代码和模拟导出都不能继续执行。单个候选使用独立复位的寄存器和模拟栈，给定与来源相符的返回位置。第二组改变了栈地址、通用寄存器初值和标志位。每次最多观察 3,000 条来宾指令，记录离区取指位置、栈变化及可见的续接位置。</p>
+<p><strong>证据条件。</strong> 目标必须精确匹配本次导出查询集合中的地址，两遍还要落到同一个符号。命中只说明片段把取指引到哪里。没有调用那个系统函数，也没有据此推算真实系统中的调用频率。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>第一处观测终点</th>
+<th align="right">A</th>
+<th align="right">B</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>对应同一已知导出</td>
+<td align="right">1,229</td>
+<td align="right">1,229</td>
+<td>两遍符号和栈指针变化一致</td>
+</tr>
+<tr>
+<td>同一 <code>.text</code> 内地址</td>
+<td align="right">30</td>
+<td align="right">30</td>
+<td>首次转移离开保护区，停在原生区边界</td>
+</tr>
+<tr>
+<td>到达指令预算</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td>不能用最后一次取指命名函数</td>
+</tr>
+<tr>
+<td>零地址停止</td>
+<td align="right">6</td>
+<td align="right">4</td>
+<td>受初始状态影响</td>
+</tr>
+<tr>
+<td>未映射读取</td>
+<td align="right">5</td>
+<td align="right">7</td>
+<td>缺相应的来宾数据</td>
+</tr>
+<tr>
+<td>未映射写入</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td>未对宿主写入</td>
+</tr>
+<tr>
+<td>其他未知取指</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td>无对应导出</td>
+</tr>
+<tr>
+<td>合计</td>
+<td align="right">1,274</td>
+<td align="right">1,274</td>
+<td>同一组候选，两组条件</td>
+</tr>
+</tbody></table></div>
+<p>30 个转回原生区的地址彼此不同。其中 13 个在 <code>0xDF14</code> 所属区间，5 个在 <code>0xD8F0</code> 所属区间。这说明保护层与原生区存在多处交接。没有把这 30 处直接认定为 30 个虚拟指令处理例程。每遍另有 15 个候选没有稳定的已知终点。</p>
+<h3>4.3　为什么有的调用后面像一条假跳转</h3>
+<p>把候选的调用操作码位置记为 P，把进入片段时的栈位置记为 S。只在 1,229 个已归属终点中统计。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>终点时栈位置</th>
+<th>栈顶观察</th>
+<th align="right">数量</th>
+<th>局部遍历策略</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S</td>
+<td>P + 6</td>
+<td align="right">593</td>
+<td>从实测的下一位置续接</td>
+</tr>
+<tr>
+<td>S + 8</td>
+<td>P + 5</td>
+<td align="right">580</td>
+<td>从普通调用末尾续接</td>
+</tr>
+<tr>
+<td>S + 8</td>
+<td>其他</td>
+<td align="right">27</td>
+<td>保留终点，不假设就地返回</td>
+</tr>
+<tr>
+<td>S + 16</td>
+<td>其他</td>
+<td align="right">29</td>
+<td>同上</td>
+</tr>
+</tbody></table></div>
+<p>例如诊断函数 <code>0xEC43</code> 处的边界目标是 <code>ZwClose</code>。线性解码把 <code>0xEC48</code> 当成跳转，给出映像外目标。实测的续接点为 <code>0xEC49</code>，恰好也有前一条条件分支直接指向这里。重新对齐后，代码继续读取另一个句柄并判断是否需要关闭。这里有<strong>栈顶、分支汇合点和资源清理语义</strong>三条独立线索。</p>
+<p>另一个例子在框架初始化 <code>0x10CD</code>，目标是 <code>RtlCopyUnicodeString</code>，续接点为 <code>0x10D2</code>。两种长度确实共存。统一多跳一个字节也会破坏正确的路径。</p>
+<h3>4.4　对照实验与证据分层</h3>
+<p>相同的 545 个起点各遍历两遍。每次都跟随区间内可确定的直接分支及条件分支两侧，对普通调用保留返回路径。第一遍使用常规指令末尾。第二遍按实测续接位置处理，对无法提供续接证据的保护区转移停止该条路径。不能解析的间接跳转不补造目标。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th align="right">常规续接</th>
+<th align="right">采用边界观测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>解码起点，含单字节回退</td>
+<td align="right">40,110</td>
+<td align="right">42,058</td>
+</tr>
+<tr>
+<td>解码器只能回退为单字节的位置</td>
+<td align="right">77</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>区间内可走到的已知导出位置</td>
+<td align="right">985</td>
+<td align="right">1,143</td>
+</tr>
+<tr>
+<td>对应的不同导出</td>
+<td align="right">159</td>
+<td align="right">169</td>
+</tr>
+</tbody></table></div>
+<p>两遍共有 953 个相同位置。采用观测值后新增 190 处，同时舍去 32 处。后者有的依赖未经证实的返回假设，不能一概判为假代码。第二遍没有单字节回退也不能证明所有分支都已正确解码。</p>
+<p>区间外另有 43 个命中导出的候选。检查从上述区间发出的直接调用和跳转，发现其中 40 个短转接点有合计 81 处引用。例如 <code>0x10EA</code> 调用区间外 <code>0x31510</code>，后者的边界去向为 <code>WdfVersionBind</code>。因此把 <strong>1,143 + 40 = 1,183</strong> 个位置列为有调用上下文支持。其余 46 个已知终点位置仍保留在候选层。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th align="right">查询名称</th>
+<th align="right">边界命中位置</th>
+<th align="right">不同目标名</th>
+<th align="right">区间内位置</th>
+<th align="right">有引用的区间外位置</th>
+<th align="right">有上下文的不同名称</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ntoskrnl.exe</td>
+<td align="right">199</td>
+<td align="right">1,203</td>
+<td align="right">186</td>
+<td align="right">1,140</td>
+<td align="right">17</td>
+<td align="right">184</td>
+</tr>
+<tr>
+<td>FLTMGR.SYS</td>
+<td align="right">11</td>
+<td align="right">11</td>
+<td align="right">11</td>
+<td align="right">0</td>
+<td align="right">11</td>
+<td align="right">11</td>
+</tr>
+<tr>
+<td>fwpkclnt.sys</td>
+<td align="right">8</td>
+<td align="right">8</td>
+<td align="right">8</td>
+<td align="right">0</td>
+<td align="right">8</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>WDFLDR.SYS</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right">4</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>hal.dll</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>总计</td>
+<td align="right">224</td>
+<td align="right">1,229</td>
+<td align="right">211</td>
+<td align="right">1,143</td>
+<td align="right">40</td>
+<td align="right">209</td>
+</tr>
+</tbody></table></div>
+<p>按符号去重可再做一次守恒检查。209 个名称有局部上下文，2 个只有边界候选，10 个由独立的只读数据槽证明，另 3 个只见查询。最后三项为 <code>IoCreateDevice</code>、<code>IoCreateSymbolicLink</code> 和 <code>MmIsDriverVerifying</code>。四类互斥，合计 224。</p>
+<p><strong>这里的“有上下文”只表示从某个函数区间首地址可以沿局部分支走到该处。</strong> 没有证明全部区间都能由系统入口触发，也没有证明真实输入能满足每个判断。下文用数据生产者和消费者的交叉证明来进一步提高可信度。</p>
+<h2 id="ch05"><span>05</span>入口、初始化与失败回滚</h2>
+<h3>5.1　为什么把 0x11A0 称为交接点</h3>
+<p>外层实测只到 <code>0x11A0</code>。从这里开始按指令静态追踪。入口先保存两个传入参数，调用 <code>INIT + 0</code>，恢复参数后尾跳 <code>0x1070</code>。<code>INIT</code> 开头 97 字节包含检查已有值、缺省时重新生成、保存互补值的逻辑，符合编译器安全 cookie 初始化的形态。这一结论只覆盖开头的短例程。</p>
+<pre><code class="language-text">交接例程(对象, 路径)
+    初始化安全 cookie 及其互补值
+    返回 框架入口(对象, 路径)
+
+框架入口(对象, 路径)
+    若 对象为空
+        返回 受保护初始化(对象, 路径)
+
+    保存对象和路径副本
+    状态 = 框架版本绑定()
+    若 状态为负
+        返回 状态
+
+    状态 = 初始化框架子项()
+    若 状态非负
+        处理后续初始化项()
+        状态 = 受保护初始化(对象, 路径)
+    若 状态为负
+        清理已创建的框架子项()
+        解除框架版本绑定()
+        返回 状态
+
+    依据框架标志选择是否设置清理回调
+    返回 成功
+</code></pre>
+<p><code>0x1093</code> 与 <code>0x1114</code> 都指向 <code>0xD8F0</code>。在非空对象路径中，<code>0x10EA</code> 的版本绑定失败直接返回。<code>0x1107</code> 或 <code>0x111D</code> 处检查失败时才进入 <code>0x1176</code>，调用 <code>0x1000</code> 清理。后者尾跳的短转接点可归到 <code>WdfVersionUnbind</code>。这组不对称分支解释了为什么绑定失败时不会再走同一处解绑。</p>
+<p><strong>证据断点。</strong> <code>0xD8F0</code> 中仍有保护层转移。下文能分别还原设备名、资源、事件和诊断子程序，但没有把它们擅自串成一条必定执行的启动顺序。尤其不能直接把 <code>0x11A0</code>、<code>0x1070</code>、<code>0xD8F0</code> 三个地址都叫作 DriverEntry。</p>
+<h3>5.2　设备名和链接名各自回退</h3>
+<p><code>0xDCA8</code> 开始的两段宽字符复制循环分别引用 <code>0x37070</code> 和 <code>0x370A0</code>，先填入默认设备与链接。只有配置标志有效且路径首字符非零，才尝试打开根键和 <code>Parameters</code>。第一项失败后控制流仍进入第二项的读取逻辑。</p>
+<pre><code class="language-text">选择运行名称()
+    设备 = &quot;\Device\DriverTemplate&quot;
+    链接 = &quot;\DosDevices\DriverTemplateLink&quot;
+    若 配置未启用 或 服务路径为空
+        返回 (设备, 链接)
+
+    参数键 = 从服务键打开子键(&quot;Parameters&quot;)
+    关闭已打开的服务键
+    若 参数键打开失败
+        返回 (设备, 链接)
+
+    候选一 = 查询宽字符串(参数键, &quot;RuntimeDeviceName&quot;, 520)
+    若 查询成功 且 前8个字符精确等于 &quot;\Device\&quot;
+        设备 = 候选一
+    否则恢复默认设备
+
+    候选二 = 查询宽字符串(参数键, &quot;RuntimeSymbolicLinkName&quot;, 520)
+    若 查询成功 且 前12个字符精确等于 &quot;\DosDevices\&quot;
+        链接 = 候选二
+    否则恢复默认链接
+
+    关闭参数键
+    返回 (设备, 链接)
+</code></pre>
+<p>这里的“返回”代表最终得到的两个全局值。<code>0xDE33</code> 与 <code>0xDE9B</code> 调用同一例程 <code>0xF0F8</code>。<code>0xDE4C</code> 和 <code>0xDEB4</code> 对应比较器 <code>0x30354</code>，分别传入 8 和 12。比较器逐个比较 16 位单元，没有看到折叠大小写的过程。若驱动端只有一个配置值有效，另一个会保留默认值。</p>
+<pre><code class="language-text">查询宽字符串(键, 名称, 容量)
+    若 键、名称或目标为空，或容量为零
+        返回 0xC000000D
+    清空目标
+    结果 = 查询值(键, 名称)
+    若 查询失败
+        返回 原状态
+    若 类型不等于 1
+        返回 0xC0000024
+    若 数据字节数小于 2
+        返回 0xC0000033
+    字符数 = 数据字节数整除 2
+    若 字符数大于等于容量
+        返回 0xC0000023
+    复制原始数据，并在字符数对应位置写宽字符终止符
+    返回 成功
+</code></pre>
+<p><strong>片段实测。</strong> 给比较器 6 组人工输入，完整前缀、完全相等和零长度比较通过，短字符串和只改了大小写的输入不通过。测试直接到达比较器的返回指令前，未读取注册表。EXE <code>0xEC780</code> 引用两个配置名，<code>0xECA10</code> 有生成及写回路径，<code>0xEC0D4</code> 引用固定回退链接。现场只按单个动态设备全名检索容易遗漏证据。</p>
+<h3>5.3　把 LoadDiag 的七个值追到源头</h3>
+<p><code>0xE080</code> 的资源初始化有两条失败路径汇入 <code>0xE1B4</code>。两条路径都准备了文件、函数、行号、阶段、状态和原因，最后在 <code>0xE1D2</code> 调用 <code>0xEAAC</code>。字符串中保存了 <code>core\DriverEntry.c</code> 与 <code>DriverInitializeSystemResources</code>。行号来自传参的立即数，只能说明程序打算报告哪个源码位置。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>失败分支</th>
+<th>传入的 Reason</th>
+<th align="right">Line</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>对象指针或其关联字段为空，<code>0xE136</code> / <code>0xE13F</code></td>
+<td>DriverObject or DriverSection is NULL</td>
+<td align="right">115，即 <code>0x73</code></td>
+<td><code>0xC0000141</code></td>
+</tr>
+<tr>
+<td>创建同步事件返回负值，<code>0xE17E</code></td>
+<td>KernelCreateEvent failed</td>
+<td align="right">142，即 <code>0x8E</code></td>
+<td>传递创建例程的失败状态</td>
+</tr>
+</tbody></table></div>
+<p>在 <code>0x1EA5C</code> 处，初始化字符串指向 <code>\BaseNamedObjects\Ke64KernelToUserEvent</code>。<code>0x1EA87</code> 对应 <code>IoCreateSynchronizationEvent</code>。返回对象和输出句柄必须同时有效，失败时该路径把两项清零并返回 <code>0xC0000001</code>。因此行 142 和该状态值组合有明确的代码来源。</p>
+<pre><code class="language-text">记录初始化失败(文件, 函数, 行号, 阶段, 状态, 原因)
+    若 阶段指针为空，阶段 = &quot;UnknownStage&quot;
+    若 原因指针为空，原因 = &quot;UnknownReason&quot;
+    若 配置标志无效 或 服务路径为空，结束
+
+    打开服务键，取得或创建 Parameters 和 LoadDiag
+    关闭中间键
+    若 建键失败，结束
+
+    写字符串 State = &quot;Failed&quot;
+    写字符串 Stage = 阶段
+    写字符串 Reason = 原因
+    转换并写入 File 和 Function
+    写四字节 Line = 行号
+    写四字节 Status = 状态
+    关闭诊断键
+</code></pre>
+<p><code>0xE9A8</code> 处理窄字符串，空输入走空串分支，非空路径依次出现初始化、转为宽字符、写值和释放。<code>0xEC6D</code> 至 <code>0xEE1D</code> 的写入是分开的，未看到“七项全部成功才一次提交”的条件。取证时可能只得到其中几项。EXE <code>0xEC390</code> 拼接对应服务的 <code>Parameters\LoadDiag</code> 路径，加载前还有旧诊断清理分支。现存值不能脱离时间线解释。</p>
+<h2 id="ch06"><span>06</span>监控记录和主动操作如何区分</h2>
+<h3>6.1　文件操作记录</h3>
+<p>在 <code>0xA110</code> 中，驱动从请求上下文取操作号，取得请求进程、线程和文件名信息，再根据操作类别选择格式串。<code>0xA174</code> 的短转接点指向 <code>FltGetRequestorProcessId</code>，<code>0xA180</code> 指向 <code>PsGetThreadId</code>。<code>0xA1FC</code>、<code>0xA20A</code> 与 <code>0xA3CA</code> 分别对应获取、解析、释放文件名信息。它们共同支持“这里正在构造已有操作的记录”。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th align="right">输入操作号</th>
+<th>选择的文本</th>
+<th align="right">记录类别</th>
+<th>额外判断</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0</td>
+<td>File open/create</td>
+<td align="right">6</td>
+<td>加入路径、Disposition 和 Options</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Close operation</td>
+<td align="right">10</td>
+<td>携带 PID、TID 和路径</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>Read operation</td>
+<td align="right">8</td>
+<td>同上</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Write operation</td>
+<td align="right">9</td>
+<td>同上</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>File query info</td>
+<td align="right">7</td>
+<td>带信息类</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>File delete</td>
+<td align="right">11</td>
+<td>信息类为 <code>0x0D</code> 或 <code>0x40</code>，且关联缓冲首字节非零</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td>Directory query</td>
+<td align="right">7</td>
+<td>次操作号为 1</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-text">文件回调中的记录分支(请求)
+    若 全局停止条件成立 或 缺少关联对象，提前结束
+    取得进程号、线程号和操作号
+    处理另一个由配置控制的分支
+    尝试取得并解析名称
+    若 记录启用 且 名称有内容
+        依据操作号及附加条件选择上表的描述文本
+        若 有文本，复制到记录中
+        对经过公共提交点的路径，若类别不为 17，提交记录
+    若 取得了名称对象，释放它
+    返回原处理分支给出的状态
+</code></pre>
+<p><strong>删除日志的含义。</strong> <code>0xA2F6</code> 至 <code>0xA32F</code> 读取信息类和缓冲字段，赋值类别 11，选择 <code>0x329F0</code> 的格式串并格式化。这个分支足以说明驱动能识别删除相关请求。要认定删除由本驱动发起，还需要发起操作的调用链和目标对象。要认定删除真正完成，还需要结果状态。名称中出现 “delete” 不能替代这两项。</p>
+<h3>6.2　进程与注册表记录如何汇合</h3>
+<pre><code class="language-text">进程通知(进程对象, PID, 创建信息)
+    初始化记录并填入进程相关字段
+    若 创建信息非空
+        尝试补齐可用名称
+        文本 = &quot;Process Create&quot; 与 PID
+        子类 = 0
+    否则
+        文本 = &quot;Process Exit&quot; 与 PID
+        子类 = 1
+    把记录交给附加处理例程
+    提交到通用记录路径
+</code></pre>
+<p><code>0x271C7</code> 保存第三参数，<code>0x271FE</code> 测试其是否为空。两支分别引用 <code>0x32A90</code>、<code>0x32AC0</code>，在 <code>0x272ED</code> 汇合。<code>0x272F2</code> 和 <code>0x272FC</code> 依次调用附加处理和 <code>0x20AB8</code>。</p>
+<p><code>0x28750</code> 所属区间里有重命名键、设置信息、删除值、设置值、删除键、查询值、查询键、创建键八类文本引用。其中设置值记录包含类型与长度，创建键记录包含访问权限。<code>0x28ADC</code> 和 <code>0x28C7E</code> 同样指向 <code>0x20AB8</code>，文件路径也在 <code>0xA3BB</code> 调用它。该共同消费者比孤立字符串更能说明这三类行为被统一记录。</p>
+<p>通用记录提交与第 9 章的 VT 写入是两条不同路径。二者都引用同一个事件对象全局值，不能把通用文件或进程日志当成 144 字节的 VT 记录来解读。</p>
+<h2 id="ch07"><span>07</span>内存扫描器与结果结构</h2>
+<h3>7.1　三处调用，共用两条规则</h3>
+<p><code>0x2B983</code>、<code>0x2BA48</code> 与 <code>0x2BB09</code> 均在 <code>0x2B810</code> 所属区间中，三处都调用 <code>0x2DFE4</code>。该函数先检查输出对象、输入地址和两个条件标志，再更新统计。<code>0x2E05E</code> 把规则序号与 2 比较，<code>0x2E068</code> 左移 5 位，得到每项 32 字节。表内四个字段依次可解释为模式、掩码、长度和名称。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>规则名</th>
+<th align="right">数值长度</th>
+<th align="right">掩码可见字符数</th>
+<th>对匹配的影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Generic_Driver_Entry_Type1</td>
+<td align="right">26</td>
+<td align="right">27</td>
+<td>循环按数值长度终止，多出的字符不参加比较</td>
+</tr>
+<tr>
+<td>Mapped_Payload_Self_Locator</td>
+<td align="right">38</td>
+<td align="right">38</td>
+<td>两种长度一致</td>
+</tr>
+</tbody></table></div>
+<p><code>0x2DF70</code> 先检查一个缓存的例程地址。缓存为空时，以 <code>RtlPcToFileHeader</code> 的名称经 <code>MmGetSystemRoutineAddress</code> 查询。成功后经间接调用检查输入地址，非空返回值会让上层跳过该段。这个过滤条件支持“优先检查未被归到常规映像的区域”的解释。如果例程没有解析到，辅助函数也返回零，所以通过这个判断并不能单独证明内存归属。</p>
+<h3>7.2　匹配例程的边界条件</h3>
+<p><code>0x2DE08</code> 先检查输入长度，再把最后合法起点设为输入长度减规则长度。<code>0x2DE84</code> 的无符号比较允许尝试最后一个起点。首字节单独精确比较，后续位置才使用掩码。找到第一处匹配即返回。</p>
+<pre><code class="language-text">首个匹配(输入, 规则)
+    若 输入长度小于规则长度，返回空
+    对每个位置，从零到最后合法起点，包含两端
+        若 首字节不同，继续下一个位置
+        从规则第二个字节起检查需要精确相等的部分
+        若 所有要求都满足，返回当前匹配位置
+    返回空
+
+检查一段(输入, 基准, 条件一, 条件二, 输出)
+    若 缺少输出或输入，结束
+    若 映像归属检查有结果，结束
+    若 任一条件不成立，结束
+    输出.已检查段数 += 1
+    对每条规则
+        命中 = 首个匹配(输入, 规则)
+        若 无命中，继续下一规则
+        若 输出.结果数 已达 10000
+            标记输出已满，结束
+        追加命中位置、按基准换算的位置、原区段长度和属性
+        初始化文本区域，复制命中起点的 64 字节作为样本
+</code></pre>
+<p><code>0x2E090</code> 比较上限 10,000，<code>0x2E0A1</code> 以 <code>0x168</code> 即 360 字节为结果步长。<code>0x2E114</code> 至 <code>0x2E137</code> 的四组 16 字节复制提供了样本长度证据。统计上，一次进入检查逻辑只给“已检查段数”加一，两条规则却可各产生一条结果。重复命中同一条规则时，这段代码只保留它找到的第一处。</p>
+<p><strong>片段实测。</strong> 对原匹配例程给了 9 组普通字母组成的人工输入，覆盖输入过短、同长、最后起点、重复、首字节不同及掩码选择等情形。例如 <code>zzabc</code> 中查找 <code>abc</code> 返回 2，<code>abcabc</code> 返回 0，短于模式时返回空。测试只做字符串比较，没有扫描主机或投放任何内存载荷。真实规则的模式字节不随报告分发。</p>
+<h2 id="ch08"><span>08</span>AMD SVM 的运行与退出</h2>
+<h3>8.1　从真实指令证明执行结构</h3>
+<p>代码对 <code>0x36ED0</code>、<code>0x36F80</code>、<code>0x36FC0</code> 的字符串有引用，涉及 Driver Verifier、AMD SVM、嵌套分页条件和启动失败。<code>0x2D0D6</code> 调入初始化检查。通过状态检查的分支在 <code>0x2E5EC</code> 尾跳至 <code>0x2FB10</code>，随后 <code>0x2FC40</code> 取出处理例程 <code>0x2FCF0</code> 的地址，作为参数交给下一层。该处理例程在 <code>0x2FD86</code> 引用 <code>MySvmSvm</code>，在 <code>0x2FE2A</code> 调用 <code>0x1350</code>。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>可观察到的局部语义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0x1353–0x135D</code></td>
+<td>形成回边落点，连续出现 VMLOAD、VMRUN 与 VMSAVE</td>
+</tr>
+<tr>
+<td><code>0x13B0</code></td>
+<td>调用 <code>0x2E310</code>，周围有通用寄存器和 XMM 状态的保存、恢复</td>
+</tr>
+<tr>
+<td><code>0x2E377</code></td>
+<td>退出分流路径更新一个共享计数</td>
+</tr>
+<tr>
+<td><code>0x2E3A2–0x2E491</code></td>
+<td>多组比较、相减和条件跳转将退出分到不同子例程</td>
+</tr>
+<tr>
+<td><code>0x2E493</code></td>
+<td>未落到特定分支时走单独计数和处理路径</td>
+</tr>
+<tr>
+<td><code>0x2E507</code>、<code>0x2E585</code></td>
+<td>从局部状态中取出决定是否离开循环的字节，并用低字节返回</td>
+</tr>
+<tr>
+<td><code>0x13DA</code>、<code>0x13F4</code>、<code>0x13FD</code></td>
+<td>返回值非零时离开，零时回到 <code>0x1353</code></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-text">运行循环的行为模型
+    重复
+        进入并运行虚拟机，退出时保存来宾状态
+        保存处理退出所需的上下文
+        离开 = 处理本次退出(上下文)
+        恢复现场
+        若 离开为真，转交后续控制路径
+        否则进入下一轮
+
+处理本次退出的行为模型
+    累加退出统计
+    根据退出原因进入对应处理分支
+    部分路径按事件类别形成记录，并把记录交给环形缓冲区
+    其他路径单独更新统计或状态
+    返回局部状态中的退出决定
+</code></pre>
+<p>这段伪代码描述状态机，不包含建立虚拟化环境、修改来宾权限或控制内核的实现。循环中 <code>VMRUN</code> 的存在与 EXE 菜单文字是两条不同证据。反汇编器的指令字典中也有虚拟化助记符，但只有这里同时具备可追踪的调用、连续指令和循环回边。没有据字典里的 Intel 指令名推断另一套实现。</p>
+<h3>8.2　七处事件构造点怎样对应十一类展示</h3>
+<p><code>0x2EAF8</code> 开头先清零 <code>0x90</code> 字节，保存第三参数作为类型，在 <code>0x2EB35</code> 写入记录。<code>0x2EB48</code>、<code>0x2EB52</code> 的目标分别为 <code>PsGetCurrentProcessId</code> 和 <code>PsGetCurrentThreadId</code>。这两个字段来自记录形成时的当前上下文，不能直接当作受害进程的身份。</p>
+<p>在 EXE 端，<code>0x10D450</code> 的格式化路径调用 <code>0x10D010</code>。后者从记录读取类型，减一后做范围判断，再通过 11 项跳转表选择文本。下表中的数字是<strong>这个程序自己的事件类别</strong>，不能直接当作处理器原始退出码。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>SYS 构造调用 → 提交调用</th>
+<th>类型形成方式</th>
+<th>EXE 选中的 VMEXIT 文本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0x2FA13 → 0x2FA50</code></td>
+<td>固定为 1</td>
+<td>CPUID</td>
+</tr>
+<tr>
+<td><code>0x2FABF → 0x2FAE3</code></td>
+<td>布尔值加 2，得到 2 或 3</td>
+<td>RDMSR、WRMSR</td>
+</tr>
+<tr>
+<td><code>0x2F4C4 → 0x2F4E8</code></td>
+<td>固定为 4</td>
+<td>VMMCALL</td>
+</tr>
+<tr>
+<td><code>0x2F40B → 0x2F429</code></td>
+<td>布尔值加 5，得到 5 或 6</td>
+<td>RDTSC、RDTSCP</td>
+</tr>
+<tr>
+<td><code>0x2EF92 → 0x2EFB8</code></td>
+<td>固定为 7，再由附加字段细分</td>
+<td>MOV-CR0、MOV-CR3、MOV-CR4 或 MOV-CRx</td>
+</tr>
+<tr>
+<td><code>0x2E4D5 → 0x2E4DE</code></td>
+<td>固定为 8</td>
+<td>VMRUN</td>
+</tr>
+<tr>
+<td><code>0x2F1F0 → 0x2F204</code></td>
+<td>一支固定为 10，其余按条件在 9 与 11 间选择</td>
+<td>NPF-READ、NPF-WRITE、NPF-EXECUTE</td>
+</tr>
+</tbody></table></div>
+<p><strong>最短的一条完整证据链。</strong> 在退出分流函数中，<code>0x2E4C8</code> 准备类型 8，<code>0x2E4D5</code> 调用构造器，<code>0x2E4DE</code> 随即提交。构造器将该值写入记录，客户端按同一字段读取，跳转表第八项对应 <code>0x10D11C</code>，选择 <code>VMEXIT / VMRUN</code>。这里同时有数值来源、记录字段、消费者和可核对的界面文本。</p>
+<pre><code class="language-text">显示标签(事件)
+    若 类别小于 1 或大于 11，返回 UNKNOWN
+    若 类别为 7
+        辅助值 0、3、4 分别显示 MOV-CR0、MOV-CR3、MOV-CR4
+        其余显示 MOV-CRx
+    否则返回类别表中对应的名称
+</code></pre>
+<p>我单独解释 EXE 分类片段，在字符串构造调用前停止，读取选定的文字地址。人工类型 0 至 12 各测一次，类型 7 另测辅助值 3、4、9，合计 16 组。11 个主类别、两端越界值和控制寄存器子类都与上表对应。没有执行硬件虚拟化指令，也没有启动图形界面。</p>
+<h2 id="ch09"><span>09</span>跨文件复验 VT 事件通道</h2><ol class="flow" aria-label="事件从构造到显示的四个环节"><li><small>SYS · 0x2EAF8</small><strong>构造记录</strong>填入事件类型及当前进程、线程信息</li><li><small>SYS · 0x2FE30</small><strong>写入缓冲区</strong>满时累计丢失，复制完成后发布</li><li><small>EXE · 0x10E2F0</small><strong>分批读取</strong>每批至多 128 条，跟踪丢失数</li><li><small>EXE · 0x10D010</small><strong>生成标签</strong>11 个主类别，另有子类与未知值</li></ol>
+<h3>9.1　生产者和消费者如何对上</h3>
+<p>驱动 <code>0x2FE30</code> 先检查记录开关与共享区状态。EXE <code>0x10CBD0</code> 从用户态保存的区域地址计算事件区位置。两个函数使用相同的相对位移。再核对格式标识、版本、容量、记录步长和计数更新，才能排除只是恰好共享一个对象名的解释。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>证据</th>
+<th>SYS 生产者</th>
+<th>EXE 消费者</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>格式标识与版本</td>
+<td><code>0x2FECB</code> 比较 <code>0x56545247</code> 和版本 1，不匹配则初始化</td>
+<td><code>0x10E37A</code>、<code>0x10E387</code> 比较同一对值，不匹配退出</td>
+</tr>
+<tr>
+<td>计数</td>
+<td>先取写、读计数，必要时更新读计数和丢失数</td>
+<td><code>0x10CC00</code> 取写、读、丢失三个值</td>
+</tr>
+<tr>
+<td>记录大小</td>
+<td>构造器清零 144 字节，存放时按槽号乘 9 再乘 16</td>
+<td><code>0x10CC50</code> 按槽号乘 9、乘 2、再乘 8，执行九次 16 字节复制</td>
+</tr>
+<tr>
+<td>容量</td>
+<td>写读差与 4,096 比较，满时推进读计数</td>
+<td>对落后超过 4,096 条的读位置进行限制</td>
+</tr>
+<tr>
+<td>发布顺序</td>
+<td>复制全部记录，屏障之后才更新写计数</td>
+<td>复制本批结果，交换更新读计数，再提交界面批次</td>
+</tr>
+<tr>
+<td>通知对象</td>
+<td>初始化和写入路径都引用同一事件对象</td>
+<td>创建本地停止事件，优先打开全局通知名，失败再尝试本地名</td>
+</tr>
+</tbody></table></div>
+<p><strong>独立尺寸校验。</strong> 4,096 × 144 = 589,824，即 <code>0x90000</code>。驱动重置分支从头部第八个字节之后清零 <code>0x90010</code> 字节。连同前 8 字节，共 <code>0x90018</code>。减去记录区，正好剩 24 字节的头。写入和读取双方第一槽也都从这段头部之后开始。这个等式提供了独立于跳转表和文案的结构证据。</p>
+<h3>9.2　生产者为何覆盖旧记录</h3>
+<p>设 W 表示下一次写入的累计位置，R 是尚未处理的起点，D 是累计丢失数。以下模型针对普通非负且未发生整数回绕的样例。序号是另外维护的字段。</p>
+<pre><code class="language-text">事件写入的计数模型(新记录)
+    若 记录功能未启用 或 共享区检查未通过，结束
+    若 格式标识或版本不同，初始化记录区和计数
+    若 W − R 大于等于 4096
+        新R = W − 4095
+        D = D + (新R − R)
+        R = 新R
+
+    取新记录的副本
+    序号 = 序号 + 1
+    写入副本的序号字段
+    把副本存入 W 对 4096 取余所选的槽
+    等全部数据写入后发布 W + 1
+    若 存在通知对象，进入后续通知分支
+</code></pre>
+<p><strong>为什么减 4,095。</strong> 在写入前要先留出一个位置。队列恰好有 4,096 条未读记录时，下一条会挤掉最早的一条。如果读者已经落后更多，差值会一次性计入 D。<code>0x30020</code> 的转移首次到达原生区内部，因此这里保留“通知分支”这个名称，不凭邻近对象指针直接给它绑定某个系统 API。</p>
+<h3>9.3　消费者怎样分批和计数</h3>
+<p>EXE <code>0x10DE50</code> 先检查共享区。若停止事件创建失败则报告错误。若全局和本地通知名都打开失败，错误路径会关闭已经创建的停止句柄。等待线程 <code>0x10EF50</code> 等待两个对象，仅在第二个对象被通知时调用 <code>0x10E2F0</code>。停止标志也会终止循环。</p>
+<pre><code class="language-text">消费一次通知()
+    获取当前事件区并尝试读取 W、R、D
+    若 读取失败、正在停止、格式或版本不匹配，结束
+
+    若 D 小于本地上次值
+        将本地基准重置为 D
+    若 D 大于本地上次值
+        累计差额，更新基准，生成丢失提示
+
+    若 W 不大于 R，结束
+    R = 较大值(R, W − 4096)
+    只处理本次快照中的 W
+    当 R 小于 W
+        批末 = 较小值(W, R + 128)
+        当 R 小于批末
+            复制槽 R 对 4096 取余的记录
+            若 复制失败，清理当前批并结束
+            R 增加 1
+            格式化这条记录并加入当前批
+        发布已消费到的位置
+        提交当前批并清理临时存储
+</code></pre>
+<p><code>0x10E48E</code> 使用 <code>0x80</code> 限制单批长度，<code>0x10E5CF</code> 重新取回这次快照的写上限。临时显示对象的步长是 <code>0xC8</code>，也就是 200 字节。它与共享区 144 字节的原始记录处于不同的处理阶段。<code>0x10E50E</code> 的复制失败分支绕过本批读位置发布，清理后退出。</p>
+<h3>9.4　六次跨文件往返，逐字节核验</h3>
+<p><strong>片段实测。</strong> 人工预置头部计数和 144 字节测试记录，执行 SYS <code>[0x2FEF7, 0x3000E)</code> 的普通计数与复制片段，在通知分支之前停止。然后让 EXE <code>0x10CC00</code> 读取计数，让 <code>0x10CC50</code> 读取本次写入的槽。预期记录由输入副本和更新后的四字节序号组成。下面所有行的三个计数和 144 个字节均符合预期。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>写入前 W / R / D</th>
+<th>写入后 W / R / D</th>
+<th align="right">槽</th>
+<th>序号变化</th>
+<th>验证条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 / 0 / 0</td>
+<td>1 / 0 / 0</td>
+<td align="right">0</td>
+<td>0 → 1</td>
+<td>首条</td>
+</tr>
+<tr>
+<td>4095 / 0 / 0</td>
+<td>4096 / 0 / 0</td>
+<td align="right">4095</td>
+<td>4095 → 4096</td>
+<td>写满但未覆盖</td>
+</tr>
+<tr>
+<td>4096 / 0 / 0</td>
+<td>4097 / 1 / 1</td>
+<td align="right">0</td>
+<td>4096 → 4097</td>
+<td>首次覆盖</td>
+</tr>
+<tr>
+<td>5000 / 800 / 12</td>
+<td>5001 / 905 / 117</td>
+<td align="right">904</td>
+<td>7300 → 7301</td>
+<td>合成积压，一次补记 105 条</td>
+</tr>
+<tr>
+<td>8191 / 8100 / 26</td>
+<td>8192 / 8100 / 26</td>
+<td align="right">4095</td>
+<td>12 → 13</td>
+<td>序号与写位置独立</td>
+</tr>
+<tr>
+<td>8192 / 8192 / 0</td>
+<td>8193 / 8192 / 0</td>
+<td align="right">0</td>
+<td>18 → 19</td>
+<td>空队列跨槽边界</td>
+</tr>
+</tbody></table></div>
+<p><strong>另外 9 组首批测试。</strong> 单独解释 EXE 从 <code>0x10E445</code> 开始的边界计算。积压 128 条和 129 条时首批均为 128 条。W 为 4,097 且 R 为 0 时起点改为 1。W 为 5,000 且 R 为 800 时起点改为 904。这个 904 对应读者保留最近 4,096 条，表中生产者的 905 还要再为新记录腾出一个槽。两端相差一有明确原因。</p>
+<p><strong>测试限制。</strong> 往返试验预先设置人工缓冲区，未运行驱动入口、锁获取、硬件虚拟化、系统通知或完整客户端。首批测试在计算批次上限后停止。它们能验证单次状态变化，不能验证多核并发、长时间整数回绕和 Windows 上的调度时序。</p>
+<h2 id="ch10"><span>10</span>风险结论与证据边界</h2>
+<h3>10.1　高风险能力逐项判读</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>主张</th>
+<th>本轮能支持到的层次</th>
+<th>需要单独证明的事实</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文件和进程监控</td>
+<td>文件名解析与释放、进程创建和退出分支、注册表记录和共同提交路径</td>
+<td>某台主机实际记录的对象、时段和数据去向</td>
+</tr>
+<tr>
+<td>内核过滤管理</td>
+<td>有上下文的转接点覆盖 11 个 FLTMGR 与 8 个 WFP 导出，注册、开始过滤、枚举和按 ID 删除有直接引用</td>
+<td>是否真的挂接指定卷、删除指定过滤器或截获流量</td>
+</tr>
+<tr>
+<td>进程干预</td>
+<td>进程控制相关导出有调用路径，EXE 另有内存写入、线程相关调用</td>
+<td>实际目标、授权、执行结果及具体载荷</td>
+</tr>
+<tr>
+<td>写保护变化</td>
+<td>前一轮已按成对变化和周围操作记录 9 个独立代码区间，8 个落入活动异常表覆盖范围</td>
+<td>写入对象、操作目的、是否执行及最终系统状态</td>
+</tr>
+<tr>
+<td>跟踪和回调管理</td>
+<td>看到了跟踪控制、回调注册和注销相关的调用证据</td>
+<td>是否关闭了某种安全监测、移除了特定回调</td>
+</tr>
+<tr>
+<td>AMD SVM</td>
+<td>有运行循环、退出分流、事件构造和读写双方。数据片段已经往返验证</td>
+<td>真实机器是否启用、持续时间和实际捕获事件</td>
+</tr>
+<tr>
+<td>远程符号查询</td>
+<td>EXE 有 WinHTTP 请求构造、发送与响应解析，能识别模块和所需符号信息</td>
+<td>现场是否发送、实际请求内容、是否还有其他用途</td>
+</tr>
+<tr>
+<td>启动链植入与窃密</td>
+<td>这两个附件的已核验路径没有给出相应因果链</td>
+<td>不能把另一套样本的 UEFI 或 MBR 行为移植到本案</td>
+</tr>
+</tbody></table></div>
+<p><strong>判断。</strong> 这两份文件组成高权限系统分析与干预工具。驱动能观察系统活动，也包含改变系统状态的代码。未经授权在生产主机中加载时，具备启动事件调查的充分理由。仅凭附件无法判断一次实际使用的操作者、目的或损害。尤其不能由退出事件中存在进程号推导出针对该进程实施了注入。</p>
+<h3>10.2　EXE 端的交叉证据</h3>
+<ul>
+<li><strong>加载和卸载。</strong> EXE 会先尝试连接设备。需要新加载时可准备驱动服务配置，退出时有卸载成功后尝试删除服务键的分支。现场缺少服务键不能单独排除过去的加载。删除服务键也不能说明驱动文件被一并删除。</li>
+<li><strong>请求分发。</strong> 早期核验中，客户端公共包装有 123 个直接调用点，驱动表中有 11 个业务组。名称、长度检查、请求拒绝路径和两端相同的常量支持配套关系。内容检查本身不能证明调用者身份已绑定。业务组数量、调用点数量、VT 事件类别是三个独立统计量。</li>
+<li><strong>网络。</strong> EXE <code>0x12523F</code> 附近组装符号查询字段，<code>0x12525E</code> 进入发送逻辑。可观察组合为 <code>msdl.saileaxh.com</code>、TCP 80、<code>POST /parse</code>、<code>Kernel64Ark/RemotePdb/1.0</code>。本轮未联网访问该目的地。没有在已还原路径中建立 VT 或通用记录流向此请求体的数据链，不能把符号查询直接定为日志外传。</li>
+<li><strong>调查关联。</strong> 优先比对文件摘要、驱动加载记录、<code>Kernel64Drv</code> 服务与 <code>Parameters</code> 下的诊断信息，再结合命名事件、进程时间线、实际对象变化和网络记录判断功能有没有被使用。事件丢失计数上升说明缓冲区出现积压，单凭这一现象不能判定有人主动清除了日志。</li>
+</ul>
+<h3>10.3　距完整去虚拟化还差哪些证据</h3>
+<p>当前可以为一批受保护调用给出有实测支持的目标和续接点，也能独立阅读大段原生业务逻辑。若把这些成果写成“已完整去虚拟化”，会漏掉以下差距。</p>
+<ul>
+<li><strong>边界之外的语义。</strong> 30 个位置首次进入原生区内部，另有 15 个未归属候选。即使导出终点相同，也未证明到达它之前对所有寄存器、内存和标志位的作用完全相同。</li>
+<li><strong>全局可达性。</strong> 545 个区间是分别遍历的。部分间接转移、运行时分发和保护区内部路径未建立完整调用图。未知路径被保留为未知，没有假设它一定返回。</li>
+<li><strong>完整等价性。</strong> 没有得到所有虚拟指令、虚拟寄存器、条件分支和异常路径的等价中间表示，也没有原始未加壳构建用于逐函数验证。本文的伪代码是可审查的局部语义重建。</li>
+</ul>
+<h2 id="ch11"><span>11</span>复核索引</h2>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>配套文件</th>
+<th>怎样复核</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="07-Kernel64-%E6%B7%B1%E5%BA%A6%E6%A0%B8%E9%AA%8C.json">07 深度核验数据</a></td>
+<td>查看输入与前四份材料的摘要、两遍原始与归一化摘要、边界结果、选定代码区间摘要和 46 组人工数据测试</td>
+</tr>
+<tr>
+<td><a href="08-Kernel64-%E5%8C%BA%E9%97%B4%E6%A0%B8%E9%AA%8C.csv">08 原生区间核验表</a></td>
+<td>按起始 RVA 查找 545 个原生区间。逐行给出长度、SHA-256、两种遍历结果和无法归属导出的边界数</td>
+</tr>
+<tr>
+<td><a href="04-%E8%84%B1%E5%A3%B3%E6%A0%B8%E9%AA%8C%E8%AE%B0%E5%BD%95.json">04 首轮脱壳核验</a></td>
+<td>查看原始节摘要、224 项查询及写保护相关证据摘要</td>
+</tr>
+<tr>
+<td><a href="03-%E8%84%B1%E5%A3%B3%E7%BB%93%E6%9E%9C%E4%B8%8E%E8%A1%8C%E4%B8%BA%E5%AF%B9%E7%85%A7.md">03 先前的报告对照</a></td>
+<td>查阅之前已做的文献比对、不同计量口径及签名结论</td>
+</tr>
+<tr>
+<td><a href="01-%E7%8B%AC%E7%AB%8B%E9%9D%99%E6%80%81%E5%88%86%E6%9E%90.md">01 首次独立分析</a> · <a href="02-%E9%9D%99%E6%80%81%E8%AF%81%E6%8D%AE.json">02 原始证据</a></td>
+<td>区分阅读原报告前已经取得的证据和后续仿真补充的发现</td>
+</tr>
+</tbody></table></div>
+<p><strong>重复性。</strong> 本轮又从两份已留存的快照重复了全部边界观察和片段测试。两组边界原始记录及合成测试结果分别与前次逐字节一致。重复测试没有重新执行外层，完整外层复验仍按前述两遍计。</p>
+<p><strong>复算建议。</strong> 区间表的长度列应合计 167,379，校正后的导出位置列应合计 1,143。不同符号需要跨行去重，不能把每行的不同符号数直接相加。人工测试共 6 组写读往返、9 组首批边界、16 组事件标签、6 组前缀比较与 9 组搜索。附件只保存核验结果、摘要和统计，未附可运行的样本、原始内存快照、可重放的控制数据或对方脚本。</p>
+</article><footer><a href="#top">返回目录</a>　·　Kernel64 Fast 1.0.2.4　·　技术核验版</footer></main></div><script>const topics=[...document.querySelectorAll("h2[id]")],links=[...document.querySelectorAll("nav li a")];function active(){let n=-1;topics.forEach((h,i)=>{if(h.getBoundingClientRect().top<=96)n=i});links.forEach((a,i)=>{if(i===n)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}active();window.addEventListener("scroll",active,{passive:true});</script></body></html>
