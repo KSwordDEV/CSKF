@@ -1,73 +1,61 @@
 # DPAPI 与浏览器凭据（R-CRD-03）
 
-- 适用系统与版本：Windows 10 Pro for Workstations 10.0.19045.7943（管理员高完整性会话）；Microsoft Edge（Login Data 327,680 字节）。
-- 前提：授权范围内、以目标用户会话读取其 `AppData`；DPAPI 解密依赖当前用户登录会话或用户主密钥文件，跨用户需要其密码。测试后删除复制的数据库与解密输出。
-- 占位符：`<USER_PROFILE>`、`<COPY_PATH>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261234/raw/run_w2.txt`、`run_w3.txt`）；浏览器数据库仅复制未解密。
+- 服务：Windows DPAPI 与浏览器凭据存储（Credential Manager、浏览器 `Login Data`） ｜ 端口：— ｜ 动作：枚举 DPAPI 主密钥目录、凭据保管库条目、浏览器登录库，并做 DPAPI 加解密自测 ｜ 工具：`dir`、`vaultcmd`、`cmdkey`、`Copy-Item`、PowerShell `System.Security.Cryptography.ProtectedData` ｜ 适用系统与版本：Windows 10/11；Microsoft Edge 与 Google Chrome 的 `Login Data` ｜ 前提：授权范围内，以目标用户会话读取其 `AppData`；DPAPI 解密依赖当前用户登录会话或用户主密钥文件，跨用户需要其口令 ｜ 占位符：`<COPY_PATH>` ｜ 证据状态：靶场实测
 
-## 看 DPAPI 主密钥与凭据文件位置
+## DPAPI 主密钥与凭据文件位置
 
-```powershell
-dir /a "$env:APPDATA\Microsoft\Protect"
-dir /a "$env:LOCALAPPDATA\Microsoft\Credentials"
-```
-
-实测（`run_w2.txt:256-269`）：`Protect` 下有 `CREDHIST`（24 字节）与 `S-1-5-21-355541836-4150401518-3068619116-500` 子目录（当前管理员 SID）。`Credentials` 下 13 个文件共 23,178 字节，最大一个 11,554 字节、另有一个 2026/12/21 23:43 修改的 4,690 字节文件（`run_w2.txt:271-295`）。
+`dir /a "$env:APPDATA\Microsoft\Protect"`
+条件：以目标用户身份查看 DPAPI 用户主密钥目录与凭据文件位置时使用。
+作用：`/a` 包含隐藏项；列出 `CREDHIST` 与以用户 SID 命名的子目录，每个 SID 子目录对应用户的主密钥集文件，是离线解密 `Credentials` 与浏览器口令的必要材料。
+`dir /a "$env:LOCALAPPDATA\Microsoft\Credentials"`
+条件：枚举当前用户已保存的凭据 blob 文件时使用，与 `Protect` 目录配合看。
+作用：列出按 GUID 存名的凭据文件；文件本身为 DPAPI 密文，需当前用户主密钥解密，大小与数量随保存的凭据条目变化，不具判定意义。
 
 ## 凭据管理器与 cmdkey
 
-```powershell
-vaultcmd /listcreds:"Windows Credentials"
-vaultcmd /listcreds:"Web Credentials"
-cmdkey /list
-```
-
-实测（`run_w2.txt:297-303`）：两条 `vaultcmd` 都返回 `Invalid vault: Element not found.`（本机没有挂载的凭据保管库）。`cmdkey /list` 列出 20 余条：含 `gh:github.com:<USER>`、`git:https://github.com`、`Microsoft_VS_LiveShare/...`、`WindowsLive:...`、`MathWorks_Key...`、`UnityHub/combinedTokens`、`copilot-language-server/oauth-token-key`、`TERMSRV/<RDP_HOST>` 等（`run_w2.txt:305-390`）；条目中的用户名与主机不复制到卡片。
+`vaultcmd /listcreds:"Windows Credentials"`
+条件：当前会话已挂载 Windows 凭据保管库、需列出其中条目时使用。
+作用：列出 Windows 凭据保管库中的目标名、用户名与类型；本机未挂载保管库时返回 `Invalid vault: Element not found.`，不代表没有保存凭据。
+`vaultcmd /listcreds:"Web Credentials"`
+条件：同上，针对 Web 凭据保管库时使用。
+作用：列出 Web 凭据条目；无保管库同样返回 `Invalid vault: Element not found.`，转用 `cmdkey /list` 与 `Credentials` 目录枚举。
+`cmdkey /list`
+条件：`vaultcmd` 报无保管库，或需要快速看当前用户保存了哪些登录目标时使用。
+作用：列出已保存的目标名（如 `TERMSRV/<主机>`、`git:https://...`、`Microsoft_VS_...` 等）、用户与类型；不显示明文口令，口令受 DPAPI 保护，需当前用户会话解出，加密的 blob 不能直接当凭据复用。
 
 ## 浏览器 Login Data
 
-```powershell
-# 先确认路径：Chrome 与 Edge 的 User Data 不同
-dir "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Login Data"
-dir "$env:LOCALAPPDATA\Microsoft\Edge\User Data\Default\Login Data"
-```
-
-实测（`run_w2.txt:397-404`）：本机没有 Chrome 目录；Edge 的 `Login Data` 存在，327,680 字节。`%LOCALAPPDATA%\Microsoft\Edge\User Data\Local State`（加密密钥 v10 所在）本轮未单独验证。
-
-复制到实验室目录并校验（`run_w3.txt:13-15`）：
-
-```powershell
-Copy-Item "$env:LOCALAPPDATA\Microsoft\Edge\User Data\Default\Login Data" <COPY_PATH>
-# 校验是 SQLite 数据库而不是加密容器
-Get-Content <COPY_PATH> -TotalCount 1 -Encoding Byte | ForEach-Object { [char]$_ }
-```
-
-实测：复制后 327,680 字节，SHA-256 `472C6FD3DC463560E31993D0CD77FB2CCA4CD8E7FB882E3B824588FE8812FFE8`，文件头 `SQLite format 3`；说明可直接用 `sqlite3` 只读查询 `logins` 表，但 `password_value` 仍是 DPAPI 密文，需要用户主密钥解密（未在本批解密）。
+`dir "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Login Data"`
+条件：确认 Chrome 的登录数据库是否存在时使用；不同浏览器、不同 Profile 路径不同。
+作用：显示 Chrome `User Data` 下 `Default` Profile 的 `Login Data` 是否存在；目录不存在说明该浏览器未安装或未用此 Profile。
+`dir "$env:LOCALAPPDATA\Microsoft\Edge\User Data\Default\Login Data"`
+条件：确认 Edge 的登录数据库是否存在时使用。
+作用：Chrome 与 Edge 的 `User Data` 目录互不相同；`Login Data` 是 SQLite 数据库，可直接只读查询 `logins` 表，但 `password_value` 仍是 DPAPI 密文，需用户主密钥解密。加密密钥在 `Local State`（v10+），此文件未单独核验。
+`Copy-Item "$env:LOCALAPPDATA\Microsoft\Edge\User Data\Default\Login Data" <COPY_PATH>`
+条件：浏览器正在运行、原库被锁定时，复制到受控路径 `<COPY_PATH>` 再分析。
+作用：得到一份可被 `sqlite3` 打开的数据库副本；测试后删除 `<COPY_PATH>` 与任何解密输出。
+`Get-Content <COPY_PATH> -TotalCount 1 -Encoding Byte | ForEach-Object { [char]$_ }`
+条件：复制后校验文件类型时使用；`-Encoding Byte` 为 Windows PowerShell 5.1 写法，PowerShell 7 改用 `-AsByteStream`。
+作用：读首个字节并转为字符，输出 `SQLite format 3` 说明是可查询的 SQLite 数据库而不是加密容器；之后可用 sqlite3 只读查询 `logins` 表的 `origin_url`、`username_value`、`password_value`。
 
 ## DPAPI 加解密自测
 
-```powershell
-Add-Type -AssemblyName System.Security
-[System.Security.Cryptography.ProtectedData] | Out-Null
-# 当前用户作用域往返：Protect 后 Unprotect 应还原原文
-$b = [Text.Encoding]::UTF8.GetBytes('lab34-dpapi-test')
-$p = [System.Security.Cryptography.ProtectedData]::Protect($b, $null, [System.Security.Cryptography.DataProtectionScope]::CurrentUser)
-[Text.Encoding]::UTF8.GetString([System.Security.Cryptography.ProtectedData]::Unprotect($p, $null, [System.Security.Cryptography.DataProtectionScope]::CurrentUser))
-```
+`Add-Type -AssemblyName System.Security; [System.Security.Cryptography.ProtectedData] | Out-Null; $b = [Text.Encoding]::UTF8.GetBytes('dpapi-selftest'); $p = [System.Security.Cryptography.ProtectedData]::Protect($b, $null, [System.Security.Cryptography.DataProtectionScope]::CurrentUser); [Text.Encoding]::UTF8.GetString([System.Security.Cryptography.ProtectedData]::Unprotect($p, $null, [System.Security.Cryptography.DataProtectionScope]::CurrentUser))`
+条件：验证本机 DPAPI API 可用、当前用户作用域加解密往返时使用；需在待测用户自己的登录会话中执行。
+作用：`ProtectedData.Protect(..., CurrentUser)` 用当前用户主密钥加密，`Unprotect` 还原；输出 `dpapi-selftest` 说明往返成功。`DataProtectionScope::LocalMachine` 也可调用但解密需机器密钥，未做往返验证；真正的离线解密仍需用户口令配合 pypykatz `dpapi` 子命令（见 [LSASS转储.md](LSASS转储.md)）。
 
-实测（`run_w3.txt:17-19`）：密文 246 字节，`Unprotect` 返回原文 `lab34-dpapi-test`，密文保存为 `dpapi_blob.bin`（246 字节）。机器作用域调用返回 230 字节（`run_w3.txt:21-22`），未做解密验证。说明 API 可用、密文可读，真正的离线解密仍需要用户口令（见 pypykatz `dpapi` 子命令，见 [LSASS转储.md](LSASS转储.md) 末尾解析出的 masterkey）。
+## 预期输出与失败分支
 
-## 失败输出与下一分支
-
-- `vaultcmd` 报 `Invalid vault: Element not found.`：不代表没有保存凭据，改用 `cmdkey /list` 与 `Credentials` 目录枚举（本机即如此）。
-- 浏览器目录不存在：先确认用了哪个浏览器、哪个 Profile（`Default`/`Profile 1`），不要直接创建一个空的 `Login Data`。
-- `Unprotect` 报 `CryptographicException`: 用的不是加密时的用户会话；换到该用户登录会话或使用主密钥 + 用户密码离线解（pypykatz dpapi）。
-- 若目标是域用户：需同时评估 DPAPI 域备份密钥（本批无域）。
+- `dir /a "$env:APPDATA\Microsoft\Protect"` 应看到 `CREDHIST` 与 `S-1-5-21-...` 形式的用户 SID 子目录；`Credentials` 下为若干 GUID 命名文件。文件大小、数量与修改时间只是环境信息，不构成证据判定。
+- `vaultcmd` 返回 `Invalid vault: Element not found.`：靠 `cmdkey /list` 与 `Credentials` 目录枚举互补，不能据此说「没有凭据」。
+- 浏览器目录不存在：先确认实际使用的浏览器与 Profile（`Default`、`Profile 1` 等），不要直接创建一个空的 `Login Data`。
+- `Unprotect` 报 `CryptographicException`：调用进程不是加密时的用户会话，换到该用户登录会话，或用主密钥 + 用户口令离线解。
+- 目标为域用户时还要评估 DPAPI 域备份密钥；`Login Data` 的 `password_value` 仍为密文，未解密前不能作为命中凭据。
 
 ## 对应检测观测
 
-- 读取 `AppData\Roaming\Microsoft\Protect`、`AppData\Local\Microsoft\Credentials` 与浏览器 `Login Data`/`Local State`（Sysmon 11 文件读、4656/4663 对象访问）。
-- `cmdkey.exe /list` 进程创建（4688），以及 `CryptUnprotectData` 调用后的解密行为；本机 `Defender` 未观察到告警。
+- 读取 `AppData\Roaming\Microsoft\Protect`、`AppData\Local\Microsoft\Credentials` 与浏览器 `Login Data`/`Local State`（Sysmon 11 文件读，4656/4663 对象访问，需开启相应审核）。
+- `cmdkey.exe /list` 进程创建（4688），以及 `CryptUnprotectData` 调用后的异常解密行为；终端侧 EDR 可能对非浏览器进程读取 `Login Data` 告警。
 
 ## 相关
 
@@ -77,5 +65,5 @@ $p = [System.Security.Cryptography.ProtectedData]::Protect($b, $null, [System.Se
 
 ## 来源与许可
 
-- PowerShell `System.Security.Cryptography.ProtectedData`、`vaultcmd`、`cmdkey`（Windows 自带）；项目自行补写。
-- 原始输出在 `work/redteam/lab-20261234/raw/run_w2.txt`、`run_w3.txt`（本地，被 `.gitignore` 忽略）。
+- PowerShell `System.Security.Cryptography.ProtectedData`、`vaultcmd`、`cmdkey`（Windows 自带）；项目自行补写，MIT 许可。
+- 机制与工具出处见正文链接；卡片只记录命令、判读与边界。

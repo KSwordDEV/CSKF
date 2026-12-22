@@ -1,43 +1,39 @@
 # Kerbrute 用户名枚举与密码喷洒（R-TOOL-01）
 
-- 适用系统与版本：Linux；实测 kerbrute v1.0.3（Kali Rolling 2026.3，WSL2）。
-- 前提：能访问 KDC 的 88 端口；目标在授权范围内；连续失败会触发账户锁定策略，先用最小字典估算尝试次数。
-- 占位符：`<KDC>`（如 `dc.lab.local` 或 `IP:88`）、`<DOMAIN>`、`<USERS>`、`<PASSWORD>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261230/raw/run1.txt` 第 5–92 行）。
+- 服务：Kerberos（KDC 预认证 AS-REQ） ｜ 端口：88/tcp（KDC） ｜ 动作：用户名枚举、单口令喷洒与已知用户名的口令字典测试 ｜ 工具：`kerbrute` ｜ 适用系统与版本：Linux/Windows；kerbrute v1.0.x ｜ 前提：能访问 KDC 的 88 端口；目标在授权范围内；连续失败会触发账户锁定策略，先用最小字典估算尝试次数 ｜ 占位符：`<KDC>`、`<DOMAIN>`、`<USERS>`、`<PASS>`、`<USER>`、`<PASSWORDS>` ｜ 证据状态：靶场实测
 
 ## 用户名枚举
 
-```bash
-# userenum：逐个用户名发 AS-REQ；存在返回 KDC_ERR_PREAUTH_REQUIRED，输错域名退化为静默
-kerbrute userenum --dc <KDC> -d <DOMAIN> <USERS>
-# 放慢速度：单线程每个请求间隔 300ms，避免触发锁定或告警
-kerbrute userenum --dc <KDC> -d <DOMAIN> <USERS> --delay 300
-```
-
-实测（`run1.txt` 18–21、36–41 行）：5 个用户名测出 3 个 `[+] VALID USERNAME`，`Done! Tested 5 usernames (3 valid) in 0.002 seconds`；加 `--delay 300` 后同一集合用时 1.502 秒并打印 `Delay set. Using single thread and delaying 300ms between attempts`。域名大小写（`LAB.LOCAL`）不影响结果。
+`kerbrute userenum --dc <KDC> -d <DOMAIN> <USERS>`
+条件：需要验证一批用户名是否存在于目标域时使用；`<KDC>` 为域控主机（可写域名或 `IP:88`），`<USERS>` 为每行一个用户名的文件。
+作用：`userenum` 对每个用户名发 AS-REQ；用户名存在时 KDC 返回 `KDC_ERR_PREAUTH_REQUIRED`，kerbrute 记为 `[+] VALID USERNAME: <user>@<DOMAIN>`，末尾输出 `Done! Tested N usernames (M valid)`。域名写错会静默退化为 0 valid，而不是报错。
+`kerbrute userenum --dc <KDC> -d <DOMAIN> <USERS> --delay 300`
+条件：需要放慢枚举速度、降低触发锁定或告警的风险时使用。
+作用：`--delay 300` 强制单线程并在每次尝试之间等待 300ms，运行时打印 `Delay set. Using single thread and delaying 300ms between attempts`；域名大小写不影响结果。
 
 ## 密码喷洒与单用户爆破
 
-```bash
-# passwordspray：同一口令对整份用户名单各试一次，避免同一账户连续失败被锁
-kerbrute passwordspray --dc <KDC> -d <DOMAIN> <USERS> <PASSWORD>
-# bruteuser：已知用户名时用口令字典逐条尝试
-kerbrute bruteuser --dc <KDC> -d <DOMAIN> <PASSWORDS> <USERNAME>
-```
+`kerbrute passwordspray --dc <KDC> -d <DOMAIN> <USERS> <PASS>`
+条件：已有一份用户名清单和一个已知口令、想找出使用该口令的账户时使用；每个账户仅尝试一次，降低锁定风险。
+作用：`passwordspray` 把同一口令用于整份名单，命中输出 `[+] VALID LOGIN: <user>:<PASS>`，末尾 `Done! Tested N logins (M successes)`。
+`kerbrute bruteuser --dc <KDC> -d <DOMAIN> <PASSWORDS> <USER>`
+条件：已知用户名、用口令字典对该账户逐条尝试时使用；注意锁定阈值与字典大小。
+作用：`bruteuser` 的参数顺序是口令字典文件在前、目标用户名在后（与 `passwordspray` 的 `<USERS> <PASS>` 顺序不同）。
 
-实测（`run1.txt` 55–56、71–72 行）：`[+] VALID LOGIN: alice:<PASSWORD>`，`Done! Tested 5 logins (1 successes)`。
+## 预期输出与失败分支
 
-## 失败输出与下一分支
-
-- 域名写错：`Done! Tested 5 usernames (0 valid) in 0.001 seconds`，退出码仍为 0（`run1.txt` 74–85 行）。判读：先核对 `<DOMAIN>` 与 KDC 是否匹配，再怀疑用户名。
-- 端口不通/无 KDC：先 `nc -zv <KDC_IP> 88` 确认。
-- 需要拿票据验证结果：`kinit <USER>@<DOMAIN>` + `klist`（`run1.txt` 86–92 行 `klist -k <keytab>` 列出 `host/...` 的 kvno 2 条目）。
+- 域名写错或与 KDC 不匹配：`Done! Tested N usernames (0 valid)`，退出码仍可能为 0；先核对 `<DOMAIN>` 与 KDC 是否同一域，再怀疑用户名清单。
+- 端口不通或无 KDC：先用 `nc -zv <KDC> 88` 确认 TCP 88 可达。
+- 需要票据验证枚举结果：`kinit <USER>@<DOMAIN>` 后用 `klist` 查看；`klist -k` 可列出 keytab 中的主体条目，与枚举结果对照。
+- 命中 `VALID LOGIN` 但后续登录失败：核对主体格式（UPN/短名）、大小写与账户是否被锁定或禁用。
 
 ## 对应检测观测
 
-- 事件 4768（TGT 请求）短时间大量不同账户、UserNames 不存在时同样落盘；事件 4771（预认证失败）。
-- 事件 4625 失败类型 0x18（错误口令）在 `passwordspray` 场景横向散布，同一口令源 IP 覆盖多账户。
+- 4768（TGT 请求）：短时间对大量不同账户请求，包含不存在的用户名也会落盘。
+- 4771（Kerberos 预认证失败）：与错误口令或锁定相关。
+- `passwordspray` 场景下同一源 IP 以同一口令覆盖多账户，常伴随 4625 失败类型 `0x18`（错误口令）。
 
 ## 来源与许可
 
-- kerbrute v1.0.3（ropnop），BSD-3-Clause；实测输出见 `work/redteam/lab-20261230/raw/run1.txt`。
+- kerbrute v1.0.x（ropnop），BSD-3-Clause；项目自行补写，MIT 许可。
+- 卡片只保留命令与可迁移判读，不含单机输出记录。

@@ -1,43 +1,22 @@
 # SSH 主机密钥采集（R-LNX-01）
 
-- 服务：SSH
-- 端口：22/tcp（自定义端口用 `<PORT>`）
-- 动作：采集目标 SSH 主机公钥与版本线索，并管理 known_hosts
-- 工具：`ssh-keyscan`、`ssh-keygen`、`ssh`
-- 适用系统与版本：OpenSSH 客户端与服务端 9.x–10.x；靶场实测 OpenSSH 10.6p1
-- 前提：目标 SSH 端口可达；主机公钥采集不需要认证
-- 占位符：`<TARGET_IP>`、`<PORT>`、`<HOST_KEY_FILE>`
-- 证据状态：靶场实测
+- 服务：SSH ｜ 端口：22/tcp（自定义端口用 `<PORT>`） ｜ 动作：采集目标 SSH 主机公钥与版本线索，并管理 known_hosts ｜ 工具：`ssh-keyscan`、`ssh-keygen`、`ssh` ｜ 适用系统与版本：OpenSSH 客户端与服务端 9.x–10.x（核对版本 10.6p1） ｜ 前提：目标 SSH 端口可达；主机公钥采集不需要认证 ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<HOST_KEY_FILE>` ｜ 证据状态：靶场实测
 
 ## 本机版本与服务端 banner
 
-```bash
-ssh -V
-```
+`ssh -V`
 条件：开始采集前确认本地客户端版本，排查选项差异时使用。
 作用：-V 打印 OpenSSH 客户端版本与 OpenSSL 版本后退出。
-
-```bash
-ssh-keyscan -p <PORT> <TARGET_IP> 2>&1 | tee <HOST_KEY_FILE>
-```
+`ssh-keyscan -p <PORT> <TARGET_IP> 2>&1 | tee <HOST_KEY_FILE>`
 条件：目标 SSH 端口开放且允许匿名收集主机公钥时使用；无需登录凭据。
-作用：-p 指定目标端口，2>&1 把服务端 banner 注释合入输出，tee 同时写入 <HOST_KEY_FILE> 并显示。
-
-```bash
-ssh-keygen -lf <HOST_KEY_FILE>
-```
+作用：-p 指定目标端口，2>&1 把服务端 banner 注释合入输出，tee 同时写入 `<HOST_KEY_FILE>` 并显示。
+`ssh-keygen -lf <HOST_KEY_FILE>`
 条件：已取得主机公钥文件，用于核验公钥长度与指纹。
 作用：-l 显示公钥指纹，-f 指定待查看的公钥文件。
-
-```bash
-ssh-keygen -F '[<TARGET_IP>]:<PORT>' -f <HOST_KEY_FILE>
-```
+`ssh-keygen -F '[<TARGET_IP>]:<PORT>' -f <HOST_KEY_FILE>`
 条件：需要确认目标主机记录是否已在 known_hosts 中时使用。
 作用：-F 按主机名查找记录，非默认端口要用方括号包住主机:端口，-f 指定 known_hosts 文件。
-
-```bash
-ssh-keygen -R '[<TARGET_IP>]:<PORT>' -f <HOST_KEY_FILE>
-```
+`ssh-keygen -R '[<TARGET_IP>]:<PORT>' -f <HOST_KEY_FILE>`
 条件：目标主机密钥已变化或需要清理旧记录时使用；执行前确认对方主机可信。
 作用：-R 从指定文件删除该主机记录，旧文件保留为 `.old`。
 
@@ -56,4 +35,4 @@ ssh-keygen -R '[<TARGET_IP>]:<PORT>' -f <HOST_KEY_FILE>
 
 ## 来源与许可
 
-- 项目自行补写，MIT 许可；命令依据 OpenSSH 10.6p1 靶场实测及 `man ssh`、`man ssh-keyscan`、`man ssh-keygen`。
+- 项目自行补写，MIT 许可；命令依据 OpenSSH 10.6p1 隔离靶场实测及 `man ssh`、`man ssh-keyscan`、`man ssh-keygen`。

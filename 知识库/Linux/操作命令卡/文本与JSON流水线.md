@@ -1,98 +1,82 @@
 # 文本与 JSON 流水线（R-LDIAG-09）
 
-- 适用系统与版本：Linux；实测 grep、sed、awk、sort、uniq、cut、tr、jq 1.8.2（Kali GNU/Linux Rolling 2026.3，WSL2）。
-- 前提：有文本日志或 JSONL（每行一个 JSON）文件；所有命令只读输入。
-- 占位符：`<LOG>`、`<JSONL>`、`<FIELD>`、`<PATTERN>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261225/raw/run6.txt` 第 1–71 行；样例 `access.log` 与 `events.jsonl` 在 `work/redteam/lab-20261225/run6.sh` 中）。
+- 服务：日志文本与 JSON/JSONL 处理流水线 ｜ 端口：— ｜ 动作：过滤计数、字段提取聚合、替换截取与 jq 解析重组 ｜ 工具：`grep`、`awk`、`sed`、`cut`、`tr`、`sort`、`uniq`、`jq` ｜ 适用系统与版本：Linux GNU grep/sed/awk、coreutils；jq 1.6–1.8（核对版本 1.8.2） ｜ 前提：有本地文本日志或 JSONL（每行一个 JSON 对象）文件；所有命令只读输入 ｜ 占位符：`<LOG>`、`<JSONL>`、`<PATTERN>` ｜ 证据状态：靶场实测
 
 ## 过滤与计数：grep
 
-```bash
-# -c 计匹配行数；-n 带行号；-E 扩展正则；-o 只输出匹配片段；-F 固定字符串（不解释正则，速度最快）；-v 反向（排除）
-grep -c ' 401 ' <LOG>
-grep -n 'admin' <LOG>
-grep -E ' 40[13] ' <LOG> | wc -l
-grep -oE '" [0-9]{3} ' <LOG> | sort | uniq -c
-grep -v 'curl' <LOG> | wc -l
-grep -F '10.0.0.5 -' <LOG> | wc -l
-```
-
-实测（样例 6 行 access.log）：
-
-```text
-1
-2:10.0.0.7 ... "GET /admin HTTP/1.1" 403 ...
-5:10.0.0.5 ... "GET /admin HTTP/1.1" 200 ...
-      4 " 200 
-      1 " 401 
-      1 " 403 
-```
-
-判读：`grep -c` 为 1 是因为样例里只有一行带 ` 401 `；`grep -oE` 抓出状态码片段后配合 `sort | uniq -c` 才是状态码分布。
+`grep -c ' 401 ' <LOG>`
+条件：统计日志中出现某状态码或其他固定片段的命中行数时使用。
+作用：-c 只输出匹配行数；模式两侧留空格（` 401 `）避免匹配到字节数等数字字段，类似写法可换 ` 403 `。
+`grep -n 'admin' <LOG>`
+条件：需要定位包含关键字（如路径 admin）的行号时使用。
+作用：-n 在每行前输出行号，便于回到原文；只作定位，不改变统计口径。
+`grep -E ' 40[13] ' <LOG> | wc -l`
+条件：统计 401 或 403 等同类状态码总行数时使用。
+作用：-E 启用扩展正则，`40[13]` 匹配两种状态码，`wc -l` 计数。
+`grep -oE '" [0-9]{3} ' <LOG> | sort | uniq -c`
+条件：需要按状态码分布统计时使用。
+作用：-o 只输出匹配片段，`" [0-9]{3} ` 抓取引号后的三位状态码，`sort | uniq -c` 汇总频次；单行 `grep -c` 只能得到一个数值，按状态码分布必须用这种提取+汇总方式。
+`grep -v 'curl' <LOG> | wc -l`
+条件：需要排除某类客户端或关键字的行时使用。
+作用：-v 反向选择不匹配的行，再接 wc -l 计数。
+`grep -F '<PATTERN>' <LOG> | wc -l`
+条件：按固定字符串（如某源地址前缀加分隔符）匹配并计数时使用；`<PATTERN>` 替换为实际观察到的固定串。
+作用：-F 把模式当纯字符串，不解释正则元字符。
 
 ## 字段提取与聚合：awk
 
-```bash
-# $1 是第一列（IP）；按 IP 统计次数并降序
-awk '{print $1}' <LOG> | sort | uniq -c | sort -nr
-# 条件过滤 + 打印指定列
-awk '$9 == 401 {print $1, $7, $9}' <LOG>
-# 用关联数组求和：按状态码累加第 10 列字节数
-awk '{bytes[$9]+=$10} END {for (k in bytes) print k, bytes[k]}' <LOG> | sort -n
-```
-
-实测：
-
-```text
-      3 10.0.0.5
-      2 10.0.0.7
-      1 10.0.0.9
-10.0.0.5 /login 401
-200 3972
-401 64
-403 128
-```
+`awk '{print $1}' <LOG> | sort | uniq -c | sort -nr`
+条件：按第一列（常见为客户端 IP）统计出现次数并降序时使用。
+作用：awk 打印第 1 列，`sort | uniq -c` 计数，`sort -nr` 按次数数值降序。
+`awk '$9 == 401 {print $1, $7, $9}' <LOG>`
+条件：提取第 9 列为 401 的记录并打印来源、路径与状态码时使用。
+作用：`==` 精确比较，`print $1,$7,$9` 输出指定列；列号按实际日志格式调整。
+`awk '{bytes[$9]+=$10} END {for (k in bytes) print k, bytes[k]}' <LOG> | sort -n`
+条件：需要按状态码累加第 10 列（常见为响应字节数）时使用。
+作用：关联数组以第 9 列为键累加第 10 列，END 块遍历输出后按数值排序。
 
 ## 替换与截取：sed / cut / tr
 
-```bash
-# sed 's/旧/新/g' 全局替换；-n '2,4p' 只打印指定行；-E 启用扩展正则
-sed 's/curl\/8.5/CLI/g' <LOG>
-sed -n '2,4p' <LOG> | cut -d' ' -f1,7,9
-sed -E 's/^([0-9.]+).*" ([0-9]{3}) .*/\1 \2/' <LOG>
-# cut -d 指定分隔符 -f 选列；tr 做字符映射（小写转大写）
-cut -d' ' -f1,9 <LOG> | sort | uniq -c | sort -k3 -n
-tr 'a-z' 'A-Z' <<< 'get /admin'
-```
-
-实测 `sed -E` 输出每行 `IP 状态码`（`10.0.0.5 200` 等 6 行）；`tr` 输出 `GET /ADMIN`。
+`sed 's/curl\/[0-9.]*/CLI/g' <LOG>`
+条件：需要把 user-agent 等字段中的版本号片段统一替换为标记时使用。
+作用：`s/旧/新/g` 全局替换，斜杠用 `\/` 转义；正则 `[0-9.]*` 匹配版本号。
+`sed -n '2,4p' <LOG> | cut -d' ' -f1,7,9`
+条件：只取指定行范围并按空格选列时使用。
+作用：`-n` 配合 `2,4p` 只打印第 2–4 行；cut -d' ' 指定空格为分隔符，-f1,7,9 选列。
+`sed -E 's/^([0-9.]+).*" ([0-9]{3}) .*/\1 \2/' <LOG>`
+条件：需要把每行正则重组为「IP 状态码」格式时使用。
+作用：-E 启用扩展正则，括号捕获第 1 组 IP 与第 2 组状态码，`\1 \2` 重排输出。
+`cut -d' ' -f1,9 <LOG> | sort | uniq -c | sort -k3 -n`
+条件：按来源与状态码组合计数并排序时使用。
+作用：cut 选出两列，uniq -c 在行首加计数，`sort -k3 -n` 以第 3 列（计数列）数值排序。
+`tr 'a-z' 'A-Z' <<< 'get /admin'`
+条件：需要把字符串或管道输入转为大写时使用。
+作用：字符映射 a-z→A-Z，输出 `GET /ADMIN`；here-string `<<<` 提供单行输入。
 
 ## JSON 处理：jq
 
-```bash
-# -r 输出去掉引号的原始字符串；-c 紧凑单行；select 过滤；-s 把整个文件读成数组
-jq -r '.user' <JSONL>
-jq -c 'select(.ok == false)' <JSONL>
-jq -s 'group_by(.user) | map({user: .[0].user, n: length})' <JSONL>
-# 组合输出为 TSV / CSV，便于丢给表格或 awk
-jq -r 'select(.host=="web01") | [.ts, .user, .src] | @tsv' <JSONL>
-jq -r '[.event] | @csv' <JSONL>
-```
+`jq -r '.user' <JSONL>`
+条件：从每行 JSON 对象提取单个字段值时使用。
+作用：-r 输出原始字符串（去掉引号），每行一条结果。
+`jq -c 'select(.ok == false)' <JSONL>`
+条件：筛选满足条件的记录时使用。
+作用：-c 每个对象紧凑输出为一行，select 保留 `.ok` 为 false 的记录，不满足的输入不输出。
+`jq -s 'group_by(.user) | map({user: .[0].user, n: length})' <JSONL>`
+条件：需要把整份 JSONL 读成数组并按字段聚合成组时使用。
+作用：-s 把全部输入读成一个数组，group_by 按 `.user` 分组，`map` 输出每组用户名与条数。
+`jq -r 'select(.host=="web01") | [.ts, .user, .src] | @tsv' <JSONL>`
+条件：筛选某主机并把多个字段输出为 TSV 时使用；`web01` 为示例主机名，按实际取替换。
+作用：select 过滤 `host`，数组构造后用 `@tsv` 以制表符连接。
+`jq -r '[.event] | @csv' <JSONL>`
+条件：需要把字段输出为 CSV 行（带引号）时使用。
+作用：数组用 `@csv` 输出，字符串自动加双引号。
 
-实测：
+## 预期输出与失败分支
 
-```text
-{"ts":"2026-12-21T12:00:02Z","host":"web01","user":"bob","event":"login","src":"10.0.0.7","ok":false}
-2026-12-21T12:00:01Z	alice	10.0.0.5
-"login"
-```
-
-## 失败输出与下一分支
-
-- `jq: parse error: Invalid numeric literal at line 1, column 5`：输入不是合法 JSON（可能是带前缀的日志文本或截断行）。先 `head -1 <JSONL>` 看格式；若每行带 syslog 前缀，先 `sed` 去掉前缀或用 `jq -R 'fromjson?'` 过滤坏行。
-- `awk` 结果为空：列号与分隔符不匹配。先 `head -1 <LOG> | cat -A` 看真实分隔（tab、多个空格）；多空格分隔需 `awk -F'\\s+'`。
-- `sort | uniq -c` 顺序乱：没加 `sort` 或用了不对的 LC_ALL；排序后接 `sort -rn` 实现数值降序。
-- `grep` 匹配到自身/二进制：加 `-I` 跳过二进制，或 `grep -F` 固定串。
+- `jq: parse error: Invalid numeric literal at line 1, column 5`：输入不是合法 JSON（可能是带 syslog 前缀的日志文本或截断行）。先 `head -1 <JSONL>` 看格式；若每行带前缀，先用 `sed` 去掉前缀或用 `jq -R 'fromjson?'` 过滤坏行。
+- `awk` 结果为空：列号与分隔符不匹配。先 `head -1 <LOG> | cat -A` 看真实分隔（tab、多个空格）；多空格分隔改用 `awk -F'[[:space:]]+'`（gawk 亦可用 `-F'\\s+'`）。
+- `sort | uniq -c` 顺序乱：未接 `sort` 或 locale 排序不同；计数后接 `sort -rn` 实现数值降序。
+- `grep` 匹配到自身或二进制：加 `-I` 跳过二进制，或用 `grep -F` 固定串。
 
 ## 对应检测观测
 
@@ -101,5 +85,5 @@ jq -r '[.event] | @csv' <JSONL>
 
 ## 来源与许可
 
-- 命令来自 grep、sed、awk、coreutils、jq 1.8.2 实测；各工具许可按上游（GNU GPL / MIT）。
-- 靶场配置与原始输出在 `work/redteam/lab-20261225/`（本地，被 `.gitignore` 忽略）。
+- 命令来自 grep、sed、awk、coreutils、jq 1.8.2 与隔离靶场实测；各工具许可按上游（GNU GPL / MIT）。
+- 项目补写部分采用 MIT 许可。

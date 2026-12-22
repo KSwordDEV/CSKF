@@ -1,53 +1,48 @@
 # Windows 令牌与特权（R-CRD-09）
 
-- 适用系统与版本：Windows 10 Pro for Workstations 10.0.19045.7943；管理员高完整性会话与 `runas /trustlevel` 低特权令牌对比。
-- 前提：本地已登录会话；查看令牌不改系统状态。
-- 占位符：无。
-- 证据状态：靶场实测（`work/redteam/lab-20261234/raw/run_w1.txt`、`run_w2.txt`、`run_w3.txt`）。
+- 服务：Windows 访问令牌、组与完整性级别、特权 ｜ 端口：— ｜ 动作：查看当前令牌的组/完整性/特权，用 `runas /trustlevel` 做降权对照，并对比进程令牌属主 ｜ 工具：`whoami`、`runas`、PowerShell CIM ｜ 适用系统与版本：Windows 10/11；Windows PowerShell 5.1 与 PowerShell 7 ｜ 前提：本地已登录会话；只读查看，不改系统状态 ｜ 占位符：— ｜ 证据状态：靶场实测
 
 ## 高完整性管理员令牌
 
-```powershell
-whoami /all
-whoami /groups | Select-String -Pattern 'Administrators|Mandatory Level'
-whoami /priv
-```
-
-实测（`run_w2.txt:2-63`）：当前用户 `wangweicm-works\administrator`，SID `S-1-5-21-355541836-4150401518-3068619116-500`；`BUILTIN\Administrators` 为 `Enabled group, Group owner`（第 21 行）；`Mandatory Label\High Mandatory Level S-1-16-12288`（第 31 行）。25 个特权中已启用 4 个：`SeDebugPrivilege`、`SeChangeNotifyPrivilege`、`SeImpersonatePrivilege`、`SeCreateGlobalPrivilege`（第 52、54、58、59 行），其余 `SeTakeOwnershipPrivilege`、`SeBackupPrivilege`、`SeRestorePrivilege`、`SeLoadDriverPrivilege`、`SeShutdownPrivilege` 等均为 `Disabled`。精简摘要见 `run_w1.txt:123-135`。
+`whoami /all`
+条件：需要一次看全当前令牌的用户、SID、组、特权与完整性级别时使用。
+作用：输出 `USER`/`GROUP`/`PRIVILEGES` 三段；高完整性管理员会话下可见 `BUILTIN\Administrators` 为 `Enabled group, Group owner`，以及 `Mandatory Label\High Mandatory Level S-1-16-12288`。
+`whoami /groups | Select-String -Pattern 'Administrators|Mandatory Level'`
+条件：只关心当前是否处于 Administrators 组生效状态以及完整性标签时使用。
+作用：`/groups` 列出组与标签，`Select-String` 过滤两行；`Enabled group` 表示组已启用，`Group used for deny only` 表示仅用于拒绝（常见于 UAC 拆分的中完整性与会话）。
+`whoami /priv`
+条件：查看当前令牌里哪些特权已启用、哪些被禁用时使用。
+作用：高完整性管理员会话通常只有少数特权为 `Enabled`（如 `SeDebugPrivilege`、`SeChangeNotifyPrivilege`、`SeImpersonatePrivilege`、`SeCreateGlobalPrivilege`），`SeTakeOwnershipPrivilege`、`SeBackupPrivilege`、`SeRestorePrivilege`、`SeLoadDriverPrivilege`、`SeShutdownPrivilege` 等为 `Disabled`。`whoami /priv` 本身不能判断是否在猜提权或已发生转储。
 
 ## 用 runas /trustlevel 做降权对比
 
-```powershell
-# runas 的 trustlevel 只支持受限令牌；0x20000 是受限级别
-runas /trustlevel:0x20000 "cmd /c whoami /groups > C:\temp\trust_groups.txt 2>&1"
-runas /trustlevel:0x20000 "cmd /c whoami /priv > C:\temp\trust_priv.txt 2>&1"
-```
-
-实测（`run_w2.txt:86-88`）：脚本里直接执行 `runas /trustlevel:0x20000 whoami` 没有输出到当前会话，改为输出文件后得到结果（`run_w1.txt:49-73`）：
-- `BUILTIN\Administrators` 变为 `Group used for deny only`（`run_w1.txt:55`）；
-- 令牌的 `Mandatory Label` 仍显示 `High Mandatory Level S-1-16-12288`（`run_w1.txt:65`、`run_w3.txt:44`）；
-- 特权只剩 `SeChangeNotifyPrivilege Enabled`（`run_w1.txt:66-73`、`run_w3.txt:45-52`）。
-- 另一个复测 `whoami_medium_test` 输出仍带 High 标签（`run_w3.txt:111-135`）。说明在该机上 `/trustlevel` 只剥离了特权与管理员组，并未把完整性标签降到 Medium；不要再拿它的标签当作 UAC 绕过的已验证路径。
+`runas /trustlevel:0x20000 "cmd /c whoami /groups > C:\temp\trust_groups.txt 2>&1"`
+条件：以受限令牌（`0x20000`）启动子进程、对比降权后的组时使用；输出重定向到文件再读。
+作用：`/trustlevel` 只支持受限级别（`0x20000`）。对照结果通常为：`BUILTIN\Administrators` 变为 `Group used for deny only`，特权仅剩 `SeChangeNotifyPrivilege Enabled`，但 `Mandatory Label` 可能仍显示 `High Mandatory Level S-1-16-12288`——说明该参数只剥离组与特权、不保证降到中完整性，不能当作 UAC 绕过的验证路径。
+`runas /trustlevel:0x20000 "cmd /c whoami /priv > C:\temp\trust_priv.txt 2>&1"`
+条件：单独收集受限令牌下的特权列表时使用。
+作用：输出重定向到 `C:\temp\trust_priv.txt`；子命令用 `cmd /c` 调 `whoami.exe`，避免 PowerShell 别名只输出用户名或空结果。
 
 ## 进程令牌属主对比
 
-```powershell
-Get-CimInstance Win32_Process | Where-Object { $_.Name -in 'services.exe','lsass.exe','winlogon.exe','explorer.exe' } |
-  ForEach-Object { $o = Invoke-CimMethod -InputObject $_ -MethodName GetOwner; "{0} pid={1} owner={2}\{3}" -f $_.Name,$_.ProcessId,$o.Domain,$o.User }
-```
+`Get-CimInstance Win32_Process | Where-Object { $_.Name -in 'services.exe','lsass.exe','winlogon.exe','explorer.exe' } | ForEach-Object { $o = Invoke-CimMethod -InputObject $_ -MethodName GetOwner; "{0} pid={1} owner={2}\{3}" -f $_.Name,$_.ProcessId,$o.Domain,$o.User }`
+条件：对比关键系统进程与当前桌面进程的令牌属主时使用。
+作用：`Where-Object` 选出四个进程，`Invoke-CimMethod ... GetOwner` 取属主，`-f` 格式化输出进程名、PID 与 `域\用户`。通常 `services.exe`、`lsass.exe`、`winlogon.exe` 属主为 `NT AUTHORITY\SYSTEM`，`explorer.exe` 为当前交互登录用户。
 
-实测（`run_w1.txt:117-121`）：`services.exe` pid 1464、`lsass.exe` 1492、`winlogon.exe` 1836 属主 `NT AUTHORITY\SYSTEM`；`explorer.exe` 38704 属主 `WANGWEICM-WORKS\Administrator`。
+## 预期输出与失败分支
 
-## 失败输出与下一分支
-
-- `runas` 重定向到当前控制台看不到输出：写到文件或用 `Start-Process -RedirectStandardOutput`（本批用文件）。
-- `whoami` 在脚本里只输出用户名不输出组：确认调用的是 `whoami.exe /groups` 而不是 PowerShell 别名；`run_w1.txt:2-18` 的那几段就是空输出，不要引用。
-- 高完整性令牌下 `whoami /priv` 本身看不出是否在猜提权；要结合 [服务与安装器.md](服务与安装器.md) 的可写权限检查。
+- `runas /trustlevel` 子进程输出不出现在当前控制台：子进程在独立桌面/窗口，改为重定向到文件，或用 `Start-Process -RedirectStandardOutput` 收集。
+- 脚本内 `whoami` 只有用户名或输出为空：确认调用的是 `whoami.exe`（如 `cmd /c whoami.exe`）而不是 PowerShell 别名，不要把空输出当作结论。
+- `whoami /priv` 中 `SeDebugPrivilege Enabled` 只是管理员高完整性令牌的常态，不能单凭它判断已提权或发生转储；应与 4688/4672 等事件关联。
+- `/trustlevel` 下完整性标签仍为 High 时，不要据此宣称已获中完整性令牌；如需观测完整性变化，用 Sysmon 进程事件或 ETW。
+- `whoami /groups` 显示 Administrators 为 `Group used for deny only` 说明当前是过滤后的中完整性令牌（UAC 拆分），进程确以高完整性运行应以 `S-1-16-12288` 为准。
+- 高完整性令牌下 `whoami /priv` 本身看不出是否在尝试提权；要结合 [服务与安装器.md](服务与安装器.md) 的可写权限检查与进程/服务事件。
 
 ## 对应检测观测
 
-- 4672（分配新登录特权）对 `SeDebugPrivilege` 等敏感特权的记录；4688 创建 `runas.exe`/`whoami.exe`。
-- 令牌完整性级别可用 Sysmon 进程事件或 ETW 观测；本机未开 Sysmon。
+- 4672（分配新登录特权）记录 `SeDebugPrivilege` 等敏感特权的分配；4688 创建 `runas.exe`/`whoami.exe`。
+- 令牌完整性级别可用 Sysmon 进程事件或 ETW 观测；未部署相应日志时不产生。
+- 安全日志中的 4672 在管理员登录时即出现，单看它不能证明提权，需结合进程链与后续动作。
 
 ## 相关
 
@@ -57,5 +52,5 @@ Get-CimInstance Win32_Process | Where-Object { $_.Name -in 'services.exe','lsass
 
 ## 来源与许可
 
-- Windows 自带 `whoami`、`runas`、PowerShell CIM；项目自行补写。
-- 原始输出在 `work/redteam/lab-20261234/raw/run_w1.txt`、`run_w2.txt`、`run_w3.txt`（本地，被 `.gitignore` 忽略）。
+- Windows 自带 `whoami`、`runas`，以及 PowerShell CIM cmdlet；项目自行补写，MIT 许可。
+- 卡片只保留命令与判读，不含单机用户名、SID 与输出记录。

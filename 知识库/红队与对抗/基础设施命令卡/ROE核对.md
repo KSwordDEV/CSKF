@@ -1,13 +1,6 @@
 # 授权与 ROE 核对（R-INFRA-01）
 
-- 服务：演练授权与开工基线
-- 端口：—
-- 动作：核对授权范围、时间窗、禁止动作与数据保留，记录开工前主机与网络基线
-- 工具：`date`、`ip`、`ss`、`sha256sum`、`grep`、`awk`
-- 适用系统与版本：Linux（iproute2、coreutils）；靶场实测 Kali Rolling（内核 6.18）
-- 前提：已取得书面授权与范围清单；核对表只使用占位符，不写入真实凭据或客户数据
-- 占位符：`<AUTHORIZER>`、`<TARGET_CIDR>`、`<DOMAIN>`、`<CONTACT>`、`<OPERATOR>`、`<START_EPOCH>`、`<END_EPOCH>`
-- 证据状态：靶场实测
+- 服务：演练授权与开工基线 ｜ 端口：— ｜ 动作：核对授权范围、时间窗、禁止动作与数据保留，记录开工前主机与网络基线 ｜ 工具：`date`、`ip`、`ss`、`sha256sum`、`grep`、`awk` ｜ 适用系统与版本：Linux（iproute2、coreutils）；Kali Rolling（内核 6.x） ｜ 前提：已取得书面授权与范围清单；核对表只使用占位符，不写入真实凭据或客户数据 ｜ 占位符：`<AUTHORIZER>`、`<TARGET_CIDR>`、`<DOMAIN>`、`<CONTACT>`、`<OPERATOR>`、`<START_EPOCH>`、`<END_EPOCH>` ｜ 证据状态：靶场实测
 
 ## 核对表字段
 
@@ -24,47 +17,33 @@
 
 ## 开工前核对与基线
 
-```bash
-date -u +%FT%TZ
-```
+`date -u +%FT%TZ`
 条件：每次开始和结束操作时记录 UTC 时间，用于证明处于授权时间窗内时使用。
-作用：+%FT%TZ 按 ISO 8601 输出 UTC 时间戳。
+作用：`+%FT%TZ` 按 ISO 8601 输出 UTC 时间戳。
 
-```bash
-ip -br addr && ip route show default
-```
-条件：开工时记录主机地址与默认路由基线，便于撤收时对比时使用。
-作用：-br addr 以简表输出接口地址，route show default 打印默认路由。
+`ip -br addr && ip route show default`
+条件：开工时记录主机地址与默认路由基线、便于撤收时对比时使用。
+作用：`-br addr` 以简表输出接口地址，`route show default` 打印默认路由。
 
-```bash
-cat /etc/hosts && ss -ltn
-```
-条件：记录主机名解析与本地监听端口基线，识别异常残留时使用。
-作用：cat 输出 hosts 条目，ss -ltn 列出 TCP 监听且不做名称解析。
+`cat /etc/hosts && ss -ltn`
+条件：记录主机名解析与本地监听端口基线、识别异常残留时使用。
+作用：`cat` 输出 hosts 条目，`ss -ltn` 列出 TCP 监听且不做名称解析。
 
-```bash
-sha256sum roe.md | tee roe.sha256
-```
-条件：ROE 核对表定稿后固定版本，避免后续被无意修改时使用。
-作用：sha256sum 计算文件哈希，tee 同时写入哈希清单并显示。
+`sha256sum roe.md | tee roe.sha256`
+条件：ROE 核对表定稿后固定版本、避免后续被无意修改时使用。
+作用：`sha256sum` 计算文件哈希，`tee` 同时写入哈希清单并显示。
 
-```bash
-sha256sum -c roe.sha256
-```
+`sha256sum -c roe.sha256`
 条件：开工前复核 ROE 版本与定稿一致时使用。
-作用：-c 按清单逐项校验并输出 OK 或 FAILED。
+作用：`-c` 按清单逐项校验并输出 `OK` 或 `FAILED`。
 
-```bash
-grep -nE '授权方|目标范围|时间窗|允许动作|禁止动作|联系人|停止条件|数据保留' roe.md
-```
+`grep -nE '授权方|目标范围|时间窗|允许动作|禁止动作|联系人|停止条件|数据保留' roe.md`
 条件：检查核对表字段是否有遗漏时使用。
-作用：-n 显示行号，-E 用扩展正则一次匹配多个字段名。
+作用：`-n` 显示行号，`-E` 用扩展正则一次匹配多个字段名。
 
-```bash
-NOW=$(date -u +%s); awk -v n="$NOW" -v s="<START_EPOCH>" -v e="<END_EPOCH>" 'BEGIN{print (n>=s && n<=e)?"in-window":"out-of-window"}'
-```
+`NOW=$(date -u +%s); awk -v n="$NOW" -v s="<START_EPOCH>" -v e="<END_EPOCH>" 'BEGIN{print (n>=s && n<=e)?"in-window":"out-of-window"}'`
 条件：操作前用 UTC 秒数比较当前时间是否在授权时间窗内时使用。
-作用：date +%s 取当前秒级时间，awk 的 -v 传入变量，BEGIN 中比较并输出 in-window 或 out-of-window。
+作用：`date +%s` 取当前秒级时间，`awk` 的 `-v` 传入变量，`BEGIN` 中比较并输出 `in-window` 或 `out-of-window`。
 
 ## 预期输出与失败分支
 

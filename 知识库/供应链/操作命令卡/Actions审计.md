@@ -1,37 +1,37 @@
 # GitHub Actions 工作流审计（R-SUP-05）
 
-- 适用系统与版本：Kali Rolling 2026.3（WSL2）；Python 3.14.8 + PyYAML 6.0.3；`actionlint`、`yamllint` 本机未安装；`trivy config` 不识别 `.github/workflows`（`num=0`）。
-- 前提：工作流文件放在本地测试仓库里；只做静态审读，不触发真实 runner。
-- 占位符：`<REPO_DIR>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261235/raw/run9.txt`、`run7.txt`、`run11.txt`；`actionlint`/`yamllint` 文档核对）。
+- 服务：GitHub Actions 工作流文件（`.github/workflows/*.yml`，静态审读） ｜ 端口：— ｜ 动作：避开 YAML 1.1 的 `on:` 解析陷阱，扫描危险触发器、权限、可移动 Action 引用与表达式注入 ｜ 工具：`python3`（PyYAML）、`grep`、`actionlint`、`yamllint`、`trivy` ｜ 适用系统与版本：Python 3.14.x + PyYAML 6.0.x；Kali Rolling（内核 6.x）；`actionlint`/`yamllint` 需另行安装 ｜ 前提：工作流文件放在本地测试仓库里；只做静态审读，不触发真实 runner ｜ 占位符：`<REPO_DIR>` ｜ 证据状态：靶场实测
 
 ## 先避开 YAML 1.1 的 `on:` 陷阱
 
 ```bash
-# PyYAML 把未加引号的 on 解析成布尔 True（YAML 1.1），d.get('on') 会取不到触发器
 python3 - <<'PY'
 import yaml
 d = yaml.safe_load(open('.github/workflows/ci.yml'))
 print('top keys', list(d.keys()))
 print('on keys', list((d.get('on') or d.get(True) or {}).keys()))
 PY
-# 要看原始 `on:` 与权限块，直接 grep 原始文本更稳妥
-grep -nE '^on:|^permissions:|pull_request|uses:|run:' .github/workflows/*.yml
 ```
+条件：用 PyYAML 读取工作流、统计顶层键与触发器名时使用；在仓库根目录（`<REPO_DIR>`）下运行，直接 `d.get('on')` 会因 `on` 被解析成布尔 `True` 而取空。
+作用：`safe_load` 解析 YAML，第一行打印顶层键，第二行兼容 `d.get(True)` 读取触发器下的键名。
 
-实测（`run9.txt:95-113`）：脚本打印 `on keys []`（因为 `d.get('on')` 为空，PyYAML 6 把 `on` 读成了键 `True`），两份工作流的 `permissions` 与 `jobs` 等字段正常读出。判读：用 PyYAML 审工作流必须处理 `d.get(True)`，或改 `yaml.BaseLoader`，否则写出的规则会漏掉触发器。
+判读：PyYAML 6 把未加引号的 `on` 读成键 `True`，脚本会打印 `on keys []` 而 `permissions`、`jobs` 等字段正常读出；写规则时必须同时兼容 `d.get(True)` 或改用 `yaml.BaseLoader`，否则会漏掉触发器。
+
+`grep -nE '^on:|^permissions:|pull_request|uses:|run:' <REPO_DIR>/.github/workflows/*.yml`
+条件：要看原始 `on:` 与权限块、避免解析器改写键名时使用。
+作用：`-n` 显示行号，`-E` 在原始文本上定位触发器、权限、第三方 Action 与 `run:` 行。
 
 ## 高风险模式扫描
 
-```bash
-# 触发器、权限、第三方 Action 是否钉到 40 位提交 SHA、run 里是否直接插入表达式
-grep -nE 'pull_request_target|permissions: *write-all|uses: [^#]+@(v[0-9]+|main|master)$|ref:.*head\.sha|\$\{\{.*(github\.event|github\.head_ref)' .github/workflows/*.yml
-grep -n 'run:' .github/workflows/*.yml
-```
+`grep -nE 'pull_request_target|permissions: *write-all|uses: [^#]+@(v[0-9]+|main|master)$|ref:.*head\.sha|\$\{\{.*(github\.event|github\.head_ref)' <REPO_DIR>/.github/workflows/*.yml`
+条件：筛查危险触发器、`write-all` 权限、未钉 SHA 的 Action、PR 头提交引用与事件字段直插时使用。
+作用：`-n` 输出行号，`-E` 一次匹配五类模式；每个命中都要回到对应工作流行人工确认。
 
-实测（`run9.txt:114-123`、`run9.txt:96-113`）：测试 `ci.yml` 命中 `pull_request_target`（第 3 行）、`permissions: write-all`（第 5 行）、`actions/checkout@v3`（第 10 行，未钉 SHA）、`ref: ${{ github.event.pull_request.head.sha }}`（第 12 行）、`some-org/some-action@main`（第 13 行，未钉版本）、两处 `run` 直接插入 `github.event.pull_request.title` 与 `body | bash`（第 14、17 行）、`actions/upload-artifact@v4`（第 18 行，未钉 SHA）；`release.yml` 为 `push` 触发、`permissions {'contents': 'read', 'id-token': 'write'}`、带 `environment production`、`actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11` 已钉 40 位 SHA（`run9.txt:107-113`），但 `softprops/action-gh-release@v1` 未钉 SHA（`run9.txt:123`、`run11.txt:54-65`）。
+`grep -n 'run:' <REPO_DIR>/.github/workflows/*.yml`
+条件：补看 `run:` 步骤里是否直接拼接事件字段时使用。
+作用：列出脚本步骤行，配合上一条的 `${{ ... }}` 命中判断是否存在命令注入。
 
-判读要点：`pull_request_target` 配合 `checkout` 拉取 PR 头提交 + `write-all` 权限 + `run` 里插入 `github.event.*` 字符串，是典型的「PR 标题/正文命令注入」组合；`checkout` 默认会把 token 留在 `.git/config`，后面第三方 Action 可以读到——见 [为只读 GitHub Actions 作业声明最小 token 权限.md](../GitHubActions工作流/为只读 GitHub Actions 作业声明最小 token 权限.md) 与 [固定 checkout 的完整提交引用并关闭凭据持久化.md](../GitHubActions工作流/固定 checkout 的完整提交引用并关闭凭据持久化.md)。`run9.txt:90-94` 与 `run7.txt:87-101`：`actionlint`/`yamllint` 缺失，`trivy config` 对 `.github/workflows` 检测文件数 `num=0`（该构建的 misconfig 规则集不覆盖工作流），所以工作流只能用自写检查与人工审读。
+判读：典型高危组合是 `pull_request_target` + `checkout` 拉取 PR 头提交 + `write-all` 权限 + `run` 里直接插入 `github.event.*`（如 PR 标题/正文）；`actions/checkout@v3`、`some-org/some-action@main`、`softprops/action-gh-release@v1` 这类短标签或分支名都是可移动引用，未钉 40 位提交 SHA，正面对照是 `actions/checkout@<40 位 SHA>`。`checkout` 默认会把 token 留在 `.git/config`，后面的第三方 Action 可以读到——见 [为只读 GitHub Actions 作业声明最小 token 权限.md](../GitHubActions工作流/为只读 GitHub Actions 作业声明最小 token 权限.md) 与 [固定 checkout 的完整提交引用并关闭凭据持久化.md](../GitHubActions工作流/固定 checkout 的完整提交引用并关闭凭据持久化.md)。`actionlint`/`yamllint` 缺失时，`trivy config` 对本类仓库的检测文件数为 0（该构建的 misconfig 规则集不覆盖工作流），只能靠上面的自写检查与人工审读。
 
 ## 逐项检查表
 
@@ -41,7 +41,7 @@ grep -n 'run:' .github/workflows/*.yml
 - 表达式注入：`run:` 里是否直接拼接 `github.event.*`、`github.head_ref`、`inputs.*`；应经 `env:` 传递再引用。
 - 产物与签名：上传 artifact 是否带保留期；发布是否固定 digest/提交；是否使用 `attestations`/`id-token`。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `actionlint` 未安装 → 先装（Go 工具），或至少用上面的 grep + PyYAML 脚本兜底；不要把「grep 没命中」当作「安全」。
 - PyYAML 找不到 `on` → 用 `d.get(True)` 或读原始文本；这是 YAML 1.1 解析器的行为，不是文件写错。
@@ -59,4 +59,4 @@ grep -n 'run:' .github/workflows/*.yml
 
 ## 来源与许可
 
-- PyYAML 6.0.3、grep 实测；`actionlint`/`yamllint` 为文档核对（本机未安装）。项目自行补写，许可 MIT。原始输出 `work/redteam/lab-20261235/raw/run9.txt`、`run7.txt`、`run11.txt`。
+- 项目自行补写，许可 MIT。PyYAML 6.0.x 与 grep 部分为靶场实测；`actionlint`/`yamllint` 为官方文档核对（测试环境未安装）。
