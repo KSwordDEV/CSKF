@@ -1,12 +1,13 @@
 # 恶意样本静态分析
 
-本目录收录 18 组 Windows/Linux 恶意与高风险样本的纯静态逆向分析报告、方法论实操指南及离线分析脚本。所有分析均在零执行条件下完成，仓库内仅保存 Markdown 文档、纯 Python 静态分析脚本及小型文本/JSON 分诊结果，不包含任何恶意软件二进制或加密样本归档。
+本目录收录 19 组 Windows/Linux 恶意与高风险样本的纯静态逆向分析报告、方法论实操指南及离线分析脚本。所有分析均在零执行条件下完成，仓库内仅保存 Markdown 文档、纯 Python 静态分析脚本及小型文本/JSON 分诊结果，不包含任何恶意软件二进制或加密样本归档。
 
 ## 样本分析总览
 
 | 专题目录 | 风险定性 | 核心技术与分析要点 | 报告入口 |
 | --- | --- | --- | --- |
 | [健侠全VMP3保护工具箱](健侠全VMP3保护工具箱/README.md) | 灰产/高风险工具（Riskware/PUA） | VMProtect 3.x 加壳虚拟化、Unicorn 离线仿真脱壳、scs.dll 挑战-应答逆向、易语言双层字符串反混淆 | [分析报告](健侠全VMP3保护工具箱/深入静态分析报告.md) / [方法论指南](健侠全VMP3保护工具箱/纯静态逆向分析方法论与实操指南.md) |
+| [SKT64与Kernel64双款VMP3内核驱动分析](SKT64与Kernel64双款VMP3内核驱动分析/README.md) | 极高危（泄露签名 / UEFI Bootkit / VT-x & SVM 虚拟化 / BYOVD） | Unicorn x64 离线 Ring-0 VMP3 脱壳、BOOTKIT.efi 引导链劫持、Intel VT-x `0x1145141919810` 后门与 AMD-V SVM `MySvmSvm` 深度逆向 | [分析报告](SKT64与Kernel64双款VMP3内核驱动分析/深入静态分析报告.md) / [方法论指南](SKT64与Kernel64双款VMP3内核驱动分析/纯静态逆向分析方法论与实操指南.md) |
 | [WinSysCache与SimpleRunPE僵尸网络套件](WinSysCache与SimpleRunPE僵尸网络套件/README.md) | 极高危（僵尸网络/代理变现/远控） | ConfuserEx .NET 字符串解密、SimpleRunPE 内存加载、ProxiesPeer/ScreenConnect、OU=WU438D 伪造根证书与 Defender 排除项 | [分析报告](WinSysCache与SimpleRunPE僵尸网络套件/深入静态分析报告.md) / [方法论指南](WinSysCache与SimpleRunPE僵尸网络套件/纯静态逆向分析方法论与实操指南.md) |
 | [Abantes木马](Abantes木马/README.md) | 高危（木马/信息窃取与破坏） | Abantes v2.0.0.163 静态解包与多载荷提取分析 | [分析报告](Abantes木马/深入静态分析报告.md) / [方法论指南](Abantes木马/纯静态逆向分析方法论与实操指南.md) |
 | [CheeseClient奶酪病毒](CheeseClient奶酪病毒/README.md) | 高危（破坏性木马） | 双层嵌套归档解包、PE 静态特征与恶意行为剖析 | [分析报告](CheeseClient奶酪病毒/深入静态分析报告.md) / [方法论指南](CheeseClient奶酪病毒/纯静态逆向分析方法论与实操指南.md) |
@@ -31,6 +32,7 @@
 - [CheeseClient奶酪病毒/](CheeseClient奶酪病毒/README.md)
 - [ETroJanDW/](ETroJanDW/README.md)
 - [O加密/](O加密/README.md)
+- [SKT64与Kernel64双款VMP3内核驱动分析/](SKT64与Kernel64双款VMP3内核驱动分析/README.md)
 - [WinSysCache与SimpleRunPE僵尸网络套件/](WinSysCache与SimpleRunPE僵尸网络套件/README.md)
 - [Windows-Customization-Tool/](Windows-Customization-Tool/README.md)
 - [instell_s2.0.07三层Shellcode加载器/](instell_s2.0.07三层Shellcode加载器/README.md)
