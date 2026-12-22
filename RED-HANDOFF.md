@@ -919,33 +919,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-CTF-20 | Python 字节码与打包 | `pycdc`/`uncompyle6`、pyinstaller 提取与 `.pyc` 反编译 | `CTF命令卡/pyc反编译.md` | 候选 |
 | R-CTF-21 | Web CTF 基础命令 | PHP 过滤链、Flask session 伪造、`curl` 传参、模板注入探测的组合命令 | `CTF命令卡/WebCTF.md` | 候选 |
 
-### 三十二、命令卡：Windows 本机工具与 Sysinternals
-
-建议目录：`知识库/Windows/操作命令卡/` 与 `知识库/Windows/Windows端点攻防/命令卡/`，覆盖掌握度不高但日常必用的本机工具。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-WTOOL-01 | Sysinternals 套件获取与校验 | 官方下载、签名验证、单文件运行与版本记录 | `Windows命令卡/Sysinternals获取.md` | 候选 |
-| R-WTOOL-02 | Autoruns 检查 | 命令行导出 `-a`/`-c`、过滤与常见异常项判读 | `Windows命令卡/Autoruns.md` | 候选 |
-| R-WTOOL-03 | Process Explorer 与 Process Monitor | 进程树、签名、句柄与 Procmon 过滤、导出 CSV | `Windows命令卡/ProcExp与Procmon.md` | 候选 |
-| R-WTOOL-04 | TCPView 与网络连接 | 进程-端口对应、快照与 `netstat -ano` 对照 | `Windows命令卡/TCPView.md` | 候选 |
-| R-WTOOL-05 | handle 与 accesschk | 文件占用查询、权限检查与导出结果 | `Windows命令卡/handle与accesschk.md` | 候选 |
-| R-WTOOL-06 | sigcheck 与文件信息 | 签名校验、哈希与版本信息批量导出 | `Windows命令卡/sigcheck.md` | 候选 |
-| R-WTOOL-07 | wmic 常用查询 | 进程、服务、补丁、启动项、已装软件与用户查询命令 | `Windows命令卡/wmic.md` | 候选 |
-| R-WTOOL-08 | net 与 net1 命令 | 用户、组、共享、会话、时间、信任关系命令 | `Windows命令卡/net命令.md` | 候选 |
-| R-WTOOL-09 | sc 与服务管理 | 服务查询、创建、启动、删除与权限前提 | `Windows命令卡/sc命令.md` | 候选 |
-| R-WTOOL-10 | schtasks 本地任务 | 创建、查询、运行、删除与 XML 导出 | `Windows命令卡/schtasks.md` | 候选 |
-| R-WTOOL-11 | reg 命令 | 查询、导出、保存 hive、导入与权限注意 | `Windows命令卡/reg命令.md` | 候选 |
-| R-WTOOL-12 | icacls 与 takeown | 查看、授予、移除权限与所有权变更 | `Windows命令卡/icacls与takeown.md` | 候选 |
-| R-WTOOL-13 | robocopy 与复制 | 镜像同步、排除项、日志与权限保留 | `Windows命令卡/robocopy.md` | 候选 |
-| R-WTOOL-14 | certutil 与 bitsadmin | 下载、哈希校验、证书操作与传输任务 | `Windows命令卡/certutil与bitsadmin.md` | 候选 |
-| R-WTOOL-15 | 事件日志工具 | `wevtutil`、`Get-WinEvent` 过滤表达式、查询保存导出 | `Windows命令卡/事件日志工具.md` | 候选 |
-| R-WTOOL-16 | 审计策略工具 | `auditpol` 查看与设置、高级审计配置与策略导出 | `Windows命令卡/auditpol.md` | 候选 |
-| R-WTOOL-17 | 域查询工具 | `dsquery`、`setspn`、`nltest`、`gpresult`、`klist` 命令与输出 | `Windows命令卡/域查询工具.md` | 候选 |
-| R-WTOOL-18 | 备份与快照 | `wbadmin`、`vssadmin`、`dism`、`esentutl` 查询与导出命令 | `Windows命令卡/备份与快照.md` | 候选 |
-| R-WTOOL-19 | PowerShell 远程与会话 | `wsman`、`Enter-PSSession`、`Invoke-Command`、`New-PSSession` 参数与认证方式 | `Windows命令卡/PowerShell远程.md` | 候选 |
-| R-WTOOL-20 | 运行中进程与文件操作 | `tasklist`/`taskkill`、`where`、`systeminfo`、`ver`、`driverquery`、`whoami /all` | `Windows命令卡/进程与系统信息.md` | 候选 |
-
 ## 社区提案格式
 
 提案用 Markdown 说明以下内容，相关资料用相对链接关联：
