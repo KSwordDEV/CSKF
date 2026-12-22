@@ -27,7 +27,7 @@ def main():
             return
         # 精确大小是该提交的固定文件长度，上限不随 HTTP 服务端声明扩大。
         maximum = MODEL_BYTES
-        store.check(maximum * 2 + 1_000_000, rescan=True)
+        store.check(maximum * 2 + 1_000_000)
         data, _ = fetch_bytes(MODEL_URL, maximum=maximum)
         if len(data) != maximum or hashlib.sha256(data).hexdigest() != MODEL_SHA256:
             raise ValueError('模型大小或 SHA-256 不符，未保存')

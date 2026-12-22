@@ -31,7 +31,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 
-# 所有限额都是单次调用限额。输入上限并不代替入库工具对项目 150 GB 的核算。
+# 所有限额都是单次调用限额。
 MAX_INPUT_BYTES = 64 * 1024 * 1024
 MAX_ZIP_BYTES = 64 * 1024 * 1024
 MAX_XML_BYTES = 16 * 1024 * 1024

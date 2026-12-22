@@ -19,7 +19,6 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_FILE_SIZE = 5_000_000
-WRITE_LIMIT = 145_000_000_000  # 总量 150 GB，写入时预留 5 GB 处理空间。
 IMAGE_FORMATS = {'.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.tif', '.tiff', '.bmp'}
 HTML_FORMATS = {'.html', '.htm', '.xhtml'}
 SHELL_FORMATS = {'.sh', '.bash', '.zsh', '.ps1', '.bat', '.cmd'}
@@ -721,11 +720,6 @@ def import_file(root: Path, source: Path, destination: str, *, overwrite=False) 
             return target.relative_to(root).as_posix()
         if not overwrite:
             raise FileExistsError('目标已存在；明确要替换时加 --overwrite')
-    # 只在导入写文件时核算目录总量，搜索和浏览不做昂贵的整库字节统计。
-    used = sum(path.stat().st_size for path in root.rglob('*') if path.is_file() and not path.is_symlink())
-    old_size = target.stat().st_size if target.exists() else 0
-    if used + len(data) - old_size > WRITE_LIMIT:
-        raise ValueError('写入后超过 145 GB 工作线，请先清理可再生暂存')
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open('wb' if overwrite else 'xb') as stream:
         stream.write(data)
