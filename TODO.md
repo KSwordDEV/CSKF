@@ -3,7 +3,7 @@ Repo=https://github.com/KSwordDEV/CSKF.git (旧WangWei-CM/CyberSecurityKnowledge
 基准日=2026-12-21
 
 #0 Read
-AGENTS.md·项目文档/{建设目标,写作规范,数据契约,新增资料,版本管理}.md·RED-HANDOFF.md·BLUE-HANDOFF.md
+AGENTS.md·项目文档/{建设目标,写作规范,数据契约,新增资料,版本管理}.md·RED-HANDOFF.md·RED-C2X-HANDOFF.md·BLUE-HANDOFF.md
 + 样例 知识库/检测响应/终端检测机制深挖/直接与间接系统调用/ (README.md·机制与源码拆解.md·拆解注释/·检测映射.md·上游原文/·来源说明) → 仿结构&文风
 + 场景卡样例(新格式) 知识库/Linux/Linux攻击面/命令卡/SSH主机密钥采集.md; 旧 知识库/Web安全/操作命令卡/ 仅兼容保留
 
@@ -23,6 +23,7 @@ AGENTS.md·项目文档/{建设目标,写作规范,数据契约,新增资料,版
 
 #1 Claim(1次1个·RED优先)
 - 先RED-HANDOFF.md: 专题表/操作层表 状态=候选 或 认领列为空 → 优先认领
+- C2·免杀·白加黑代码卡: 在 RED-C2X-HANDOFF.md 按 R-C2X-xx 认领(一条函数调用链/一个变体=一张代码卡)
 - 仅RED无可认领(全被认领/已完成/需环境无法做)→转BLUE-HANDOFF.md
 - 认领: 状态/认领列→`你的名字认领`; BLUE→「认领情况」列; 立即commit+push main
 - 无main权限: 勿新分支交付→开占位PR(标题`[占位] <任务ID> <名称>`·正文: 任务ID·认领者·计划交付路径·预计环境); 开工前 `gh pr list --state open` 扫同任务占位PR; 已有→放弃/改选
@@ -40,6 +41,7 @@ GitHub|GitLab·官方文档&仓库·RFC|规范·厂商文档·安全会议·看�
 - 拆解注释/: 3–5篇逐段注释; 每篇 原文件+commit+行范围; README对应表
 - 检测映射.md: 观测点&字段·判据·Sigma/YARA/Suricata方向·盲区&规避面·验证方法·链库内检测目录
 - 命令卡(R-*·按 项目文档/数据契约.md「命令卡（场景卡）」): 一卡=一个服务×一个动作、卡内并列多工具; 卡头 服务/端口/动作/工具/适用系统与版本/前提/占位符约定/预期输出与失败分支/对应检测观测/来源&许可/证据状态; 每条命令三行 命令→条件→作用; 占位符 <TARGET_IP> <DOMAIN> <USER> <PASS> <HASH> <TICKET> <DOMAIN_SID> <SHARE>; 禁真实凭据与运行记录; 无工具参数全集; 检查卡(B-*)按 BLUE-HANDOFF 规则
+- 代码卡(按 项目文档/数据契约.md「代码卡」): 需自写/改源码、脚本或配置(含 C2 Profile·nginx·plist·K8s YAML)的写代码卡; 放同主题 代码卡/ 子目录; 卡头一行 ｜ 分隔 语言/运行时·平台与架构·依赖与版本·前提与权限·动作·占位符·证据状态; 代码单元=说明+带语言标注围栏代码块+条件+检测/噪声; 构建或校验一行; 收尾 预期行为与失败分支/对应检测观测/清理与回滚/来源&许可; 不提交编译产物、样本二进制与真实凭据; C2·免杀·白加黑代码卡需求见 RED-C2X-HANDOFF.md
 - 上游原文/: 固定commit 源码/配置/文档 + LICENSE; README.md(URL·commit·许可SPDX·取得日期·选取范围); SHA256SUMS.txt 复验全一致
 - 来源说明: 知识库/参考资料/来源说明/红队与对抗/<专题>.md(或对应学科目录): 已归档/仅登记表·校验·未执行声明·缺口
 - work/<批次>/<任务ID>/handoff.md: 清单·文件数·字节·许可·SHA&链接自检·缺口; tmp完删
