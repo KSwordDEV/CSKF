@@ -589,8 +589,8 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 - 证据状态分四级：`静态摘录`（仅上游原文或文档）、`文档核对`（对照官方文档或 `--help`）、`靶场实测`（隔离环境运行并保存原始输出）、`来源报告`（第三方报告，未本机复现）。在卡头用一个标签标出所属级别，不展开实测叙述。
 - **不写运行记录**：run*.txt 行号、PID、字节数、耗时、主机名、域名、单机实验目录与 `work/` 路径引用不进入正式命令卡；`work/` 被 `.gitignore` 排除，离线分发中是悬空引用。来源只写库内可打开的正文或文末出处。
 - 占位符统一用 `<TARGET_IP>`、`<DOMAIN>`、`<USER>`、`<PASS>`、`<HASH>`、`<TICKET>`、`<DOMAIN_SID>`、`<SHARE>` 等固定写法，禁止写入真实凭据、真实主机或真实用户信息。
-- **按交付形态分卡**：一行现成工具调用写命令卡（场景卡）；需自写或修改源码、脚本或配置（含 C2 Profile、nginx、plist、K8s YAML）的写代码卡，放同主题 `代码卡/`（原目标位置中的 `命令卡/` 换成 `代码卡/`），编号沿用原 `R-*`，卡头、代码单元、构建/校验、收尾与占位符按 [数据契约](项目文档/数据契约.md) 代码卡一节；测试矩阵、证据格式、映射表与流程模板不写卡，归方法论模板或 `work/`。
-- **改为代码卡的条目**：`R-EVA-04/06/07/08/09/10/11/12/16/17`、`R-EVA2-01..10/14/15/17/18/19/22/25`、`R-C2-03/04/08/10/11/16/17/21`、`R-IA-03/06/07/09/11/12/14/17`、`R-CTF-01/08/09/12/13/15`、`R-WEB-17`、`R-MOB-08`、`R-HW-14`、`R-OT-10`、`R-CLD3-06/07`、`R-MAC-04/07/08`、`R-PERS-02/05/06/07`、`R-PE-04/05`、`R-AI2-03`；其中配置/Profile 类（如 `R-C2-03/04/08/11/16`、`R-WEB-17`、`R-IA-03/17`）按代码卡记，语言写配置格式并附校验命令。提示注入载荷、LNK/HTA 等非源码工件不硬套命令卡，形态另定。
+- **按交付形态分卡**：一行现成工具调用写命令卡（场景卡）；需自写或修改源码、脚本或配置（含 C2 Profile、nginx、plist、K8s YAML）的写代码卡，放同主题 `代码卡/`（原目标位置中的 `命令卡/` 换成 `代码卡/`），卡头、代码单元、构建/校验、收尾与占位符按 [数据契约](项目文档/数据契约.md) 代码卡一节；测试矩阵、证据格式、映射表与流程模板不写卡，归方法论模板或 `work/`。C2、免杀与白加黑的代码卡需求已单列到 [RED-C2X-HANDOFF.md](RED-C2X-HANDOFF.md)，按 `R-C2X-xx` 认领，不在本节重复；其余代码卡沿用原 `R-*`。
+- **改为代码卡的条目（不含已移入 R-C2X 的 C2/免杀项）**：`R-IA-03/06/07/09/11/12/14/17`、`R-CTF-01/08/09/12/13/15`、`R-WEB-17`、`R-MOB-08`、`R-HW-14`、`R-OT-10`、`R-CLD3-06/07`、`R-MAC-04/07/08`、`R-PERS-02/05/06/07`、`R-PE-04/05`、`R-AI2-03`；其中配置/Profile 类（如 `R-WEB-17`、`R-IA-03/17`）按代码卡记，语言写配置格式并附校验命令。提示注入载荷、LNK/HTA 等非源码工件不硬套命令卡，形态另定。
 
 ### 二、命令卡：基础信息收集
 
@@ -747,27 +747,17 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 
 ### 二十三、命令卡：本地免杀与终端规避实战（第五批补缺）
 
-建议目录：`知识库/检测响应/免杀与终端规避/命令卡/` 与 `知识库/Windows/Windows端点攻防/命令卡/免杀/`。机制正文链接已有 AMSI、ETW、用户态钩子、直接系统调用、进程注入、睡眠混淆、PE 加载链等专题；每张卡只写实测可用的完整命令，注明适用的 Windows 与引擎版本，并标出证据状态。其中 `R-EVA-04/06/07/08/09/10/11/12/16/17` 按代码卡交付，目标文件放同主题 `代码卡/`（详见接单规则的代码卡条目）。
+建议目录：`知识库/检测响应/免杀与终端规避/命令卡/` 与 `知识库/Windows/Windows端点攻防/命令卡/免杀/`。机制正文链接已有 AMSI、ETW、用户态钩子、直接系统调用、进程注入、睡眠混淆、PE 加载链等专题；每张卡只写实测可用的完整命令，注明适用的 Windows 与引擎版本，并标出证据状态。原按代码卡交付的 `R-EVA-04/06/07/08/09/10/11/12/16/17` 已移入 [RED-C2X-HANDOFF.md](RED-C2X-HANDOFF.md)，本节只保留命令卡与方法/矩阵类条目。
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
 | R-EVA-01 | 检测基线采集 | 提交样本前记录系统版本、Defender 引擎与签名版本、云保护与篡改保护状态、Sysmon 配置、AMSI/脚本块日志开关 | `免杀命令卡/基线采集.md` | 候选 |
 | R-EVA-02 | 本地扫描与隔离判读 | `MpCmdRun.exe -Scan`、`Start-MpScan`、`Get-MpThreatDetection`、隔离区查看与恢复的完整命令 | `免杀命令卡/本地扫描判读.md` | 候选 |
 | R-EVA-03 | 静态扫描命令 | 用 Defender 自定义扫描、YARA 扫描和 `strings`/`capa` 区分类特征与行为拦截 | `免杀命令卡/静态扫描.md` | 候选 |
-| R-EVA-04 | PowerShell 混淆基础 | 变量与字符串拆分、Base64 编码、`iex` 替代写法，以及 `-EncodedCommand` 的痕迹 | `免杀命令卡/PowerShell混淆.md` | 候选 |
 | R-EVA-05 | 下载与执行链 | `iwr`、`certutil -urlcache`、`bitsadmin /transfer`、`Start-BitsTransfer` 的完整命令与失败输出 | `免杀命令卡/下载执行链.md` | 候选 |
-| R-EVA-06 | AMSI 绕过测试 | AMSI 内存补丁、反射加载与降级做法在 PowerShell 5.1/7 的差异、适用范围与失败回显 | `免杀命令卡/AMSI绕过.md` | 候选 |
-| R-EVA-07 | ETW 绕过测试 | ETW provider 禁用与补丁命令、受影响的遥测类型与版本前提 | `免杀命令卡/ETW绕过.md` | 候选 |
-| R-EVA-08 | 直接系统调用 | SysWhispers 生成与调用流程、与用户态钩子检测的关系、编译与运行前提 | `免杀命令卡/直接系统调用.md` | 候选 |
-| R-EVA-09 | 用户态钩子解除 | 从干净副本重映射 `ntdll` 的命令与步骤、适用版本与副作用 | `免杀命令卡/钩子解除.md` | 候选 |
-| R-EVA-10 | 载荷加密与外壳 | XOR/RC4/AES 包裹与解密桩的完整示例、密钥存放位置与静态特征 | `免杀命令卡/加密载荷外壳.md` | 候选 |
-| R-EVA-11 | 进程镂空与模块镂空 | `CreateProcess` 挂起→映射→恢复流程与模块镂空变体的命令、权限与差异 | `免杀命令卡/进程镂空.md` | 候选 |
-| R-EVA-12 | 睡眠混淆 | 加密休眠、计时器与 Fiber 实现的命令与测试步骤、对应内存观测点 | `免杀命令卡/睡眠混淆.md` | 候选 |
 | R-EVA-13 | PE 混淆与加壳 | 加壳工具、资源节与导入表混淆、时间戳与版本资源修改的命令与结果 | `免杀命令卡/PE混淆.md` | 候选 |
 | R-EVA-14 | 签名与证书滥用 | 合法签名工具滥用、自签与签名校验失败判读、不得伪造他人签名的边界 | `免杀命令卡/签名滥用.md` | 候选 |
 | R-EVA-15 | Lolbins 执行链 | `certutil`/`mshta`/`rundll32`/`regsvr32`/`wmic`/`msbuild`/`installutil` 的完整命令与日志痕迹 | `免杀命令卡/Lolbins执行链.md` | 候选 |
-| R-EVA-16 | 脚本宿主与宏外层 | VBS/JS/HTA/Office 宏的构造与执行前提、`-w hidden` 等常见开关 | `免杀命令卡/脚本宿主与宏.md` | 候选 |
-| R-EVA-17 | .NET 与 C# 加载器 | `Assembly.Load` 加载资源中的程序集、反射与混淆、编译与运行前提 | `免杀命令卡/DotNet加载器.md` | 候选 |
 | R-EVA-18 | 沙箱与调试器检测 | 常见检测项与误判来源、在靶场验证检测结果的方法 | `免杀命令卡/沙箱与调试器检测.md` | 候选 |
 | R-EVA-19 | 反虚拟机与环境指纹 | 虚拟机/云主机特征、时间与时区线索、检测与误判记录 | `免杀命令卡/环境指纹.md` | 候选 |
 | R-EVA-20 | 防御削弱操作 | 查看与变更 Defender 排除项、实时保护、ASR、篡改保护的命令，权限前提与恢复步骤 | `免杀命令卡/防御削弱操作.md` | 候选 |
@@ -963,31 +953,23 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 
 ### 三十二、命令卡：C2 框架、重定向与隧道
 
-建议目录：`知识库/网络流量/控制通道与远程任务/命令卡/`，与 `R-POST-22`、Sliver/Caldera 专题及 Suricata/Zeek 检测材料互相链接。仅限本地隔离网络或明确授权环境，不部署到公网。`R-C2-03/04/08/10/11/16/17/21` 按代码卡交付（其中 Profile/重定向配置写配置格式并附校验命令），目标文件放同主题 `代码卡/`。
+建议目录：`知识库/网络流量/控制通道与远程任务/命令卡/`，与 `R-POST-22`、Sliver/Caldera 专题及 Suricata/Zeek 检测材料互相链接。仅限本地隔离网络或明确授权环境，不部署到公网。原按代码卡交付的 `R-C2-03/04/08/10/11/16/17/21` 已移入 [RED-C2X-HANDOFF.md](RED-C2X-HANDOFF.md)，本节只保留命令卡与观测类条目。
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
 | R-C2-01 | Sliver 服务端与监听器 | teamserver、listener、implant 生成、协议选择、会话管理与日志（本地隔离） | `C2命令卡/Sliver.md` | 候选 |
 | R-C2-02 | Mythic 部署与操作 | 容器部署、callback、payload 生成、任务记录与清理 | `C2命令卡/Mythic.md` | 候选 |
-| R-C2-03 | Havoc/Caldera 配置对照 | profile、listener、agent 配置与差异；Caldera 能力与操作记录 | `C2命令卡/Havoc与Caldera.md` | 候选 |
-| R-C2-04 | Nginx/iptables 重定向器 | 反向代理、端口转发、过滤规则、证书、日志与停止条件 | `C2命令卡/重定向器.md` | 候选 |
 | R-C2-05 | socat/chisel/frp 隧道 | 正向/反向/SOCKS、连接保持、认证、端口与失败判读 | `C2命令卡/隧道工具.md` | 候选 |
 | R-C2-06 | ligolo-ng 多层代理 | tun 接口、agent/proxy、路由、多级 pivot 与清理 | `C2命令卡/ligolo-ng.md` | 候选 |
 | R-C2-07 | SSH 隧道组合 | `-L`/`-R`/`-D`、ProxyJump、autossh、authorized_keys 限制与日志 | `C2命令卡/SSH隧道.md` | 候选 |
-| R-C2-08 | Profile 与协议伪装核对 | Cobalt Strike 公开 profile/Mythic/Sliver 配置：URI、Host、UA、jitter、sleep、TLS 差异 | `C2命令卡/Profile伪装.md` | 候选 |
 | R-C2-09 | DNS/DoH 通道 | dnscat2/iodine/Sliver DNS listener 配置、解析日志、限制与检测 | `C2命令卡/DNS通道.md` | 候选 |
-| R-C2-10 | 云与 SaaS C2 核对 | S3/GitHub/Slack/Dropbox/Notion API 轮询方式的权限、日志、限制与清理 | `C2命令卡/云SaaS_C2.md` | 候选 |
-| R-C2-11 | 域前置与 CDN 配置检查 | CDN/SNI/Host、证书、源站隐藏、日志与失败条件 | `C2命令卡/域前置与CDN.md` | 候选 |
 | R-C2-12 | 指纹与网络侧观测 | JA3/JA4/JARM、Zeek/Suricata/代理日志查询、beacon 特征与误报 | `C2命令卡/指纹与观测.md` | 候选 |
 | R-C2-13 | C2 主机侧痕迹检查 | 进程、服务、文件、注册表、网络连接与日志项的枚举与清理 | `C2命令卡/主机侧痕迹.md` | 候选 |
 | R-C2-14 | C2 演练收尾与销毁 | kill switch、监听关闭、域名/云资源/证书清理、证据归档与残留验证 | `C2命令卡/收尾与销毁.md` | 候选 |
 | R-C2-15 | Cobalt Strike 公开文档与 Beacon 对照 | 官方公开使用手册/博客中的 Beacon 命令、BOF、日志、killdate 与许可边界（不提供盗版或破解） | `C2命令卡/CobaltStrike公开资料.md` | 候选 |
-| R-C2-16 | Cobalt Strike Malleable Profile 全字段 | `reference.profile`、stage/process-inject/http-stager/dns-beacon/ssl 等字段注解、prep 校验与检测特征 | `C2命令卡/Malleable全字段.md` | 候选 |
-| R-C2-17 | Cobalt Strike Arsenal Kit 对照 | UDRL、Sleep Mask、Mutator、4.12 UDC2/drip loading 的公开说明与版本差异 | `C2命令卡/ArsenalKit.md` | 候选 |
 | R-C2-18 | Brute Ratel 公开资料对照 | 官网/release notes 中的版本、DoH/external C2、许可边界与检测资料（仅静态） | `C2命令卡/BruteRatel公开资料.md` | 候选 |
 | R-C2-19 | Covenant/Merlin/Pupy 静态拆解 | Grunt 通道、Merlin HTTP/2/HTTP/3-QUIC/JWE/OPAQUE、Pupy 通信模块的源码阅读与差异 | `C2命令卡/其他框架静态拆解.md` | 候选 |
 | R-C2-20 | P2P 与内部代理链对照 | CS SMB/TCP、Havoc pivot、Mythic P2P、Merlin P2P 的拓扑、权限与审计留痕 | `C2命令卡/P2P与代理链.md` | 候选 |
-| R-C2-21 | 云函数与 Serverless C2 观测 | API Gateway/Function URL/Lambda/Worker/CDN 轮询的权限、限速、日志与配额（授权云账号） | `C2命令卡/云函数C2.md` | 候选 |
 | R-C2-22 | 隧道协议补全 | ICMP/NamedPipe/DoT/WebSocket/QUIC 隧道的本地配置、限制与网络观测 | `C2命令卡/隧道协议补全.md` | 候选 |
 | R-C2-23 | 指纹与 Profile 预检 | JARM、JA4S/JA4X、TLS 证书/SNI、CDN 校验、sleep/jitter 分布统计与 preflight 核对 | `C2命令卡/指纹与Profile预检.md` | 候选 |
 
@@ -1027,35 +1009,18 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 
 ### 三十四、命令卡：免杀与终端规避进阶
 
-建议目录：`知识库/检测响应/免杀与终端规避/命令卡/进阶/`，与 `R-EVA-01..28` 互补；所有测试仅在隔离虚拟机快照内进行，记录引擎版本、快照点与回滚。`R-EVA2-01..10/14/15/17/18/19/22/25` 按代码卡交付，目标文件放同主题 `代码卡/`；`R-EVA2-11/12/23` 等矩阵与检测映射写成文档而非卡。
+建议目录：`知识库/检测响应/免杀与终端规避/命令卡/进阶/`，与 `R-EVA-01..28` 互补；所有测试仅在隔离虚拟机快照内进行，记录引擎版本、快照点与回滚。原按代码卡交付的 `R-EVA2-01..10/14/15/17/18/19/22/25` 已移入 [RED-C2X-HANDOFF.md](RED-C2X-HANDOFF.md)；本节保留测试矩阵、检测映射、产品版本与静态机制类文档条目，`R-EVA2-11/12/23` 等写成文档而非卡。
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-EVA2-01 | 直接/间接系统调用进阶 | SysWhispers3/RecycledGate/Halo's Gate、调用号解析、编译与系统版本差异 | `免杀命令卡/进阶/系统调用进阶.md` | 候选 |
-| R-EVA2-02 | 调用栈伪造 | stack spoofing、返回地址/线程上下文、兼容性测试与观测点 | `免杀命令卡/进阶/调用栈伪造.md` | 候选 |
-| R-EVA2-03 | AMSI/ETW 深化 | AMSI provider 与初始化、内存补丁、ETW TI、事件缺失观测与版本差异 | `免杀命令卡/进阶/AMSI与ETW深化.md` | 候选 |
-| R-EVA2-04 | 高级进程注入 | APC、线程池、回调、NtCreateThreadEx、early bird 的完整步骤与权限前提 | `免杀命令卡/进阶/高级注入.md` | 候选 |
-| R-EVA2-05 | 进程幽灵化与映像语义 | Process Ghosting/Herpaderping/Doppelganging 的文件/映像前提、检测与清理 | `免杀命令卡/进阶/进程幽灵化.md` | 候选 |
-| R-EVA2-06 | BOF/COFF 与反射加载 | BOF/COFF loader、反射 DLL/sRDI、内存权限与失败判读 | `免杀命令卡/进阶/BOF与反射加载.md` | 候选 |
-| R-EVA2-07 | .NET/CLR 加载器 | Assembly.Load、CLR Profiling、AppDomain、JIT hook 与混淆加载 | `免杀命令卡/进阶/DotNet_CLR加载.md` | 候选 |
-| R-EVA2-08 | Go/Rust/Nim/Zig 加载器 | 编译参数、静态链接、体积/导入表特征、shellcode 加载与版本记录 | `免杀命令卡/进阶/多语言加载器.md` | 候选 |
-| R-EVA2-09 | 睡眠混淆与内存加密 | Ekko/Foliage/SleepMask、计时器/Fiber 实现、内存扫描观测 | `免杀命令卡/进阶/睡眠混淆进阶.md` | 候选 |
-| R-EVA2-10 | BYOVD 与内核回调 | 公开易受攻击驱动清单核对、加载前提、回调/进程保护、风险与清理 | `免杀命令卡/进阶/BYOVD.md` | 候选 |
 | R-EVA2-11 | 多引擎测试矩阵 | Defender/第三方引擎/云查杀、提交次数、系统版本矩阵与记录表 | `免杀命令卡/进阶/多引擎矩阵.md` | 候选 |
 | R-EVA2-12 | 检测对照与证据 | 每项技术映射 Sysmon/ETW/AMSI/EDR 事件、规则方向与误报 | `免杀命令卡/进阶/检测映射.md` | 候选 |
 | R-EVA2-13 | EDR Freeze 与 BYOI | EDR 进程挂起/安装器更新窗口/EDR 自身组件滥用的公开案例、恢复条件与检测（仅授权隔离靶场） | `免杀命令卡/进阶/EDR-FREEZE与BYOI.md` | 候选 |
-| R-EVA2-14 | 内核回调脱钩与 PatchGuard 边界 | 回调数组/内核驱动的静态机制研究、PatchGuard/稳定性风险、蓝屏与恢复、检测缺口 | `免杀命令卡/进阶/内核回调脱钩.md` | 候选 |
-| R-EVA2-15 | 硬件断点 hook 与异常处理 | 调试寄存器/VEH/异常分发在公开框架中的用法、兼容性与痕迹 | `免杀命令卡/进阶/硬件断点hook.md` | 候选 |
 | R-EVA2-16 | Shadow Stack/CET 兼容性 | CET/硬件强制栈保护与 indirect syscall、stack spoof 的冲突与适用版本 | `免杀命令卡/进阶/CET兼容性.md` | 候选 |
-| R-EVA2-17 | ETW 过滤与补丁变体 | `EtwEventWrite`/`NtTraceEvent`/`EtwEventWriteFull` 路径的公开机制、遥测缺失与自监控检测 | `免杀命令卡/进阶/ETW补丁变体.md` | 候选 |
-| R-EVA2-18 | 注入与执行新家族 | PoolParty（线程池/ALPC）、ThreadlessInject、Module Stomping/Phantom DLL、KernelCallbackTable、PowerShell Runspace 的前提与检测 | `免杀命令卡/进阶/执行新家族.md` | 候选 |
-| R-EVA2-19 | 多语言 loader 与 COR_PROFILER | Rust/Nim/Zig/Go loader 静态特征、VoidLink（Zig/ELF-BOF/eBPF）、AppDomainManager/COR_PROFILER、PyInstaller/Node SEA | `免杀命令卡/进阶/多语言loader与COR_PROFILER.md` | 候选 |
 | R-EVA2-20 | EDR 杀手生态 | EDRKillShifter、Terminator、EDRSilencer（WFP 断连）、EDR-Freeze、Qilin/HeartCrypt 公开样本与 T1685/T1687 遥测 | `免杀命令卡/进阶/EDR杀手生态.md` | 候选 |
 | R-EVA2-21 | 驱动信任与 LOLDrivers | 驱动时间戳翻转、WDAC TBS 哈希、过期/泄露证书、CVE-2025-59033 与驱动加载日志 | `免杀命令卡/进阶/驱动信任缺口.md` | 候选 |
-| R-EVA2-22 | 内核级隐身 | FudModule、DKOM、回调/微过滤滥用与盲区、PatchGuard 与稳定性/恢复边界（仅授权隔离环境） | `免杀命令卡/进阶/内核隐身.md` | 候选 |
 | R-EVA2-23 | 产品版本矩阵 | MDE/WdFilter/ELAM/ASR、CrowdStrike、SentinelOne、Cortex、Sophos、Elastic 的版本与遥测差异（承接 R-EVA-23..26） | `免杀命令卡/进阶/产品版本矩阵.md` | 候选 |
 | R-EVA2-24 | 静态免杀补遗 | 签名类型学、加壳/VMProtect/LLVM 混淆、PE 元数据、过期证书与签名校验失败判读 | `免杀命令卡/进阶/静态免杀补遗.md` | 候选 |
-| R-EVA2-25 | 跨平台规避与云日志对抗 | Linux ebpfkit/TripleCross/auditd 削弱/memfd；macOS TCC/quarantine/adhoc/dylib hijack/ES/BTM；云日志关闭与 K8s 隐藏 | `免杀命令卡/进阶/跨平台规避.md` | 候选 |
 
 ### 三十五、命令卡：macOS 攻击面
 

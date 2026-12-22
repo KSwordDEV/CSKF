@@ -1,6 +1,6 @@
 # C2 与免杀代码卡需求（R-C2X）
 
-本清单把 RED-HANDOFF 中 C2（第三十二节）、本地免杀（第二十三节）、免杀进阶（第三十四节）里需自写源码、脚本或配置的要求，加上新增的白加黑分支，拆成“一条函数调用链 / 一个具体变体 = 一张代码卡”的粒度。卡头、代码单元、构建/校验与收尾字段按 [数据契约](项目文档/数据契约.md) 的「代码卡」一节；原 `R-C2-*`、`R-EVA-*`、`R-EVA2-*` 条目保留作高阶索引，细项由本清单承接。
+本清单承接原 RED-HANDOFF 中 C2（第三十二节）、本地免杀（第二十三节）、免杀进阶（第三十四节）里按代码卡交付的条目，以及新增的白加黑分支，拆成“一条函数调用链 / 一个具体变体 = 一张代码卡”的粒度。卡头、代码单元、构建/校验与收尾字段按 [数据契约](项目文档/数据契约.md) 的「代码卡」一节；原 RED-HANDOFF 中这些行已删除，旧编号中属代码卡的项不再复用，未移出的命令卡与方法/矩阵类条目仍留在原表。
 
 - 编号 `R-C2X-xx` 只用于认领与交接，不写进卡文件名，不建磁盘索引；卡文件按语义命名，放在各节首给出的 `代码卡/` 目录，写完把该行状态改为 `已交付` 并回填实际链接，目录 README 同步列卡名与一句话用途。
 - 每行对应一张卡；「调用链 / 关键 API 与步骤」是源码骨架，写卡须落实成可编译/可运行单元并配注释，只解释实际用到的参数与分支。卡名后括号内是相对节首目录的目标文件。
@@ -90,7 +90,7 @@
 
 以上为样例，格式确认后按同一粒度扩充，覆盖以下分支：
 
-- **C2**：Sliver/Caldera/Stockpile 其余协议与平台（HTTP/2、mTLS、QUIC、WireGuard、DNS、TCP stager）、Mythic/Havoc/Merlin/Pupy 公开源码中的 agent 与通道代码、隧道（ICMP/DoT/QUIC/P2P）、云 SaaS 与云函数更多服务、域前置、Sliver/Caldera 服务端脚本与 profile 的每个配置块。
-- **免杀**：AMSI/ETW 的全部变体，用户态钩子解除、直接/间接系统调用进阶、注入家族补齐（APC/线程池/Callback/Section/Early Bird 的变体）、进程幽灵化 3 种、睡眠混淆实现、BOF/反射加载、CLR/JIT hook、多语言 loader、PE 混淆与加壳、签名滥用、脚本宿主/宏/HTA/VBS/JS、LOLBins、沙箱与环境指纹、持久化组合、BYOVD/EDR Killer/内核回调与硬件断点 hook。
+- **C2**：Sliver/Caldera/Stockpile 其余协议与平台（HTTP/2、mTLS、QUIC、WireGuard、DNS、TCP stager）、Mythic/Havoc/Merlin/Pupy 公开源码中的 agent 与通道代码、隧道（ICMP/DoT/QUIC/P2P）、云 SaaS 与云函数更多服务、域前置与 CDN 配置、Sliver/Caldera 服务端脚本、各框架 profile 的每个配置块、Cobalt Strike Arsenal Kit（UDRL、Sleep Mask、Mutator）
+- **免杀**：AMSI/ETW 的全部变体、PowerShell 混淆与编码执行（变量拆分、Base64、`iex`、`-EncodedCommand`）、用户态钩子解除、直接/间接系统调用进阶、注入家族补齐（APC/线程池/Callback/Section/Early Bird 的变体）、进程幽灵化 3 种、睡眠混淆实现、BOF/反射加载、CLR/JIT hook、多语言 loader、PE 混淆与加壳、签名滥用、脚本宿主/宏/HTA/VBS/JS、LOLBins、沙箱与环境指纹、持久化组合、BYOVD/内核回调/EDR Killer/EDR Freeze/驱动信任与 LOLDrivers/硬件断点 hook、CET 与 Shadow Stack 兼容性、跨平台规避与云日志对抗（Linux eBPF/auditd 削弱、macOS TCC/quarantine/dylib hijack、云日志与 K8s 隐藏）
 - **白加黑**：DLL 侧加载与搜索顺序、COM 劫持、服务/计划任务/启动项、导出转发 DLL 骨架、投递包结构、PE 资源/时间戳、自签与校验判读；补充宿主选择清单与常见侧加载触发点（清单类写成文档，不占代码卡）。
-- 原 RED-HANDOFF `R-C2-*`、`R-EVA-*`、`R-EVA2-*` 中尚属纯命令卡、配置文档或测试矩阵的条目不进本清单（保持原形态）。
+- 原 RED-HANDOFF 三节中尚属纯命令卡、配置文档或测试矩阵的条目仍留在原表，不进本清单。
