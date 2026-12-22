@@ -4,7 +4,7 @@
 - 固定提交：`485eb19ecd469c37e40e3d5ae444415c7c4b2eae`（2026-12-21T09:03:27Z）
 - 行范围：`http.ts:596-630`、`710-770`、`783-799`；`http.c:37-113`
 - 许可：MIT（`上游原文/llhttp/LICENSE`）
-- 说明：以下为归档文件节选，代码保持原样；中文注释为本库补写，行号对应归档文件。llhttp 的状态机由 TypeScript DSL 生成 C，`http.ts` 是更易读的源定义，`http.c` 是 headers complete 之后的运行时决策。
+- 说明：以下为归档文件节选，代码语句保持原样；为排版删除了部分空行和英文注释，中文注释为本库补写，行号对应归档文件。llhttp 的状态机由 TypeScript DSL 生成 C，`http.ts` 是更易读的源定义，`http.c` 是 headers complete 之后的运行时决策。
 
 ## 1. 头部字段名先小写，再分派
 
