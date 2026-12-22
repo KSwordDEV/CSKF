@@ -1,64 +1,94 @@
 # 动态调试 GDB（R-BIN-06）
 
-- 适用系统与版本：Linux；实测 GDB 18.1，Kali GNU/Linux Rolling 2026.3。
-- 前提：样本可执行；调试属于本地隔离实验，不对外网。
-- 占位符：`<ELF>`、`<ARG>`。
-- 证据状态：靶场实测（`work/redteam/lab-20261229/raw/run2.txt` 第 28–92 行）。
+- 服务：本地 ELF 可执行文件（动态调试） ｜ 端口：— ｜ 动作：断点、运行、回溯、查看寄存器与栈内存、监视写入、复现崩溃现场 ｜ 工具：`gdb` ｜ 适用系统与版本：Linux x86-64；GDB 18.x（核对版本 18.1），Kali Rolling（内核 6.x） ｜ 前提：样本可执行；调试属于本地隔离实验，不对外网 ｜ 占位符：`<ELF>`、`<ARG>`、`<OVERFLOW_INPUT>` ｜ 证据状态：靶场实测
 
 ## 断点、运行、回溯
 
-```bash
-gdb -q ./<ELF>
-(gdb) set args <ARG>
-(gdb) break greet          # 按符号名下断点
-(gdb) run
-(gdb) bt                   # 调用栈
-(gdb) info registers       # 寄存器快照
-```
+`gdb -q ./<ELF>`
+条件：开始调试本地样本时使用。
+作用：`-q` 不打印版本横幅，加载样本后进入交互式提示符。
 
-实测（`run2.txt:28-49`）：`break greet` 命中在 `greet (s=0x7fffffffde1e "AAAAAAAABBBBBBBB") at /tmp/lab9/src/vuln.c:7`，`bt` 显示 `#0 greet`、`#1 main`；`rip 0x55555555518b <greet+12>`（PIE 基址 `0x555555554000` 已加载），`rbp 0x7fffffffda20`、`rsp 0x7fffffffd9d0`。判读：`x/8gx $rsp` 和 `0x7fffffffd9d0` 一致，确认栈帧从 `rsp` 到 `rbp` 是 `0x50` 字节（`sub $0x50,%rsp`）。
+`set args <ARG>`
+条件：需要把参数传给被测程序、又不想每次在 `run` 后输入时使用。
+作用：设置下次 `run` 使用的命令行参数。
+
+`break greet`
+条件：程序带符号（未 strip）时按函数名下断点；示例函数名为 `greet`。
+作用：`break` 在指定函数入口设置断点，命中后停下。
+
+`run`
+条件：断点设好后启动被调试程序。
+作用：`run` 运行程序，命中断点或异常时停下。
+
+`bt`
+条件：断点命中后查看调用栈时使用。
+作用：`bt` 反向打印栈帧，从 `#0` 当前函数到 `main` 及更外层。
+
+`info registers`
+条件：需要查看寄存器快照、分析调用约定或崩溃现场时使用。
+作用：输出通用寄存器与 `rip`/`rsp`/`rbp` 等当前值。
+
+判读：`break greet` 命中后显示停在 `greet (s=0x7fff... "<输入>") at <源文件>:<行>`，`bt` 显示 `#0 greet`、`#1 main`；`rip` 形如 `0x5555... <greet+12>`，其中 `<greet+12>` 是相对函数入口的偏移、不随 PIE 基址变化；`rbp`/`rsp` 已知时其差值对应栈帧大小（如函数序言 `sub $0x50,%rsp`，则 `rsp` 到 `rbp` 为 `0x50` 字节）。
 
 ## 看栈与内存
 
-```bash
-(gdb) x/8gx $rsp           # 按 8 字节十六进制看 8 个 qword
-(gdb) x/16bx $rdi          # 按字节看 rdi 指向的参数内容
-(gdb) info frame           # 当前栈帧边界、saved rip/rbp
-```
+`x/8gx $rsp`
+条件：需要按 8 字节查看栈顶内容时使用。
+作用：`x` 查看内存，`/8gx` 表示 8 个 8 字节单位、十六进制显示。
 
-实测（`run2.txt:43-48`）：`x/16bx $rdi` 得到 `0x41`×8 然后 `0x42`×8，和命令行参数 `AAAAAAAABBBBBBBB` 对应；`hello AAAAAAAABBBBBBBB` 正常退出（`exited normally`）。判读：`x/16bx` 的地址从 `rdi` 开始，说明 `strcpy` 调用前参数在 `rdi`。
+`x/16bx $rdi`
+条件：需要按字节查看参数寄存器指向的内容（如 `strcpy` 的源串）时使用。
+作用：`/16bx` 从 `$rdi` 起显示 16 个字节的十六进制值。
+
+`info frame`
+条件：需要确认当前栈帧边界、保存的 `rip`/`rbp` 时使用。
+作用：输出当前栈帧地址、saved rip/rbp 与局部变量位置信息。
+
+判读：`x/16bx $rdi` 读到连续的 `0x41`、`0x42`，与命令行参数（如 `AAAA...BBBB...`）对应，说明 `strcpy` 调用前源串在 `rdi`；程序打印结果后 `exited normally` 说明该输入未触发溢出。
 
 ## 观察点（watch）
 
-```bash
-(gdb) watch buf            # 监视局部数组 buf 的写入
-(gdb) continue
-```
+`watch buf`
+条件：需要监视局部数组 `buf` 何时被写入、定位改缓冲区的指令时使用。
+作用：`watch` 对表达式设写观察点，值变化时停下。
 
-实测（`run2.txt:28-79` 内的 watch 段）：`watch buf` 在 `strcpy` 写入时停下，输出 `Old value` / `New value` 对比，定位哪条指令改了缓冲区。
+`continue`
+条件：观察点设好后继续执行到下一次变化。
+作用：`continue` 恢复运行，命中观察点会打印 `Old value` / `New value` 对比。
+
+判读：`watch buf` 在 `strcpy` 写入时停下，由新旧值可确认是哪条指令改了缓冲区。
 
 ## 崩溃现场
 
-```bash
-(gdb) set args <OVERFLOW_INPUT>
-(gdb) run
-(gdb) info registers rip rsp rbp
-(gdb) x/4gx $rsp
-```
+`set args <OVERFLOW_INPUT>`
+条件：要复现溢出崩溃时，把构造的超长输入设为程序参数。
+作用：设置 `run` 使用的命令行参数。
 
-实测（`run2.txt:80-92`）：40 个 `A` 触发 `SIGSEGV`，`rip 0x55555555518a <main+65>`、`rbp 0x4141414141414141`，`x/4gx $rsp` 显示栈上被 `0x41` 覆盖。判读：`rbp` 全为 `0x41414141...` 说明溢出覆盖到了保存的 `rbp`；`rip` 停在 `ret` 附近则是返回地址被改。
+`run`
+条件：参数已设置后再次启动样本。
+作用：运行程序，触发 `SIGSEGV` 时停下并显示崩溃位置与信号。
+
+`info registers rip rsp rbp`
+条件：崩溃停下后需要记录关键寄存器时使用。
+作用：只打印 `rip`/`rsp`/`rbp` 三个寄存器值，含符号偏移。
+
+`x/4gx $rsp`
+条件：需要查看崩溃时栈顶 4 个 qword 时使用。
+作用：`/4gx` 从 `$rsp` 起按 8 字节十六进制显示 4 项；出现 `0x41` 模式填充说明栈被输入覆盖。
+
+判读：超长输入触发 `SIGSEGV` 后，`rip` 停在 `main+65` 一类位置、`rbp` 为 `0x4141414141414141`、`x/4gx $rsp` 显示栈上被 `0x41` 覆盖。`rbp` 全为 `0x41` 说明溢出覆盖到了保存的 `rbp`；`rip` 停在 `ret` 附近则是返回地址被改。
 
 ## 失败输出与下一分支
 
-- 断点没命中 → 符号被 strip（`nm` 无输出）；改用地址断点 `break *main+0x20` 或靠 `catch exec` / `starti`。
-- PIE 基址每次不同 → 在 GDB 里用符号名断点（GDB 自动加基址），地址要配合 `info proc mappings`。
-- 输入含非可打印字节 → 用 `printf 'A%.0s' {1..40}` 或 Python 生成，避免 shell 吞掉。
+- 断点没命中 → 符号被 strip（`nm` 无输出）；改用地址断点 `break *main+0x20` 或 `catch exec` / `starti`。
+- PIE 基址每次不同 → 用符号名断点（GDB 自动加基址），地址要配合 `info proc mappings`。
+- 输入含非可打印字节 → 用 `printf 'A%.0s' {1..40}` 或 Python 生成，避免 shell 吞掉字节。
 
 ## 对应检测观测
 
-- 调试本身会在 Linux 留 ptrace 痕迹（`TracerPid` 非 0）；在恶意样本里内建反调试会读 `/proc/self/status`。
-- 崩溃时寄存器被模式化字节（`0x41414141`）填满是溢出测试的典型特征，可在 EDR/崩溃转储里当 IOC。
+- 调试本身会在 Linux 留 ptrace 痕迹（`TracerPid` 非 0）；恶意样本里内建的反调试会读 `/proc/self/status`。
+- 崩溃时寄存器被模式化字节（如 `0x41414141`）填满，是溢出测试的典型特征，可在 EDR/崩溃转储分析中作为线索。
 
 ## 来源与许可
 
-- GDB 18.1 实测；项目自行补写，许可 MIT。原始输出 `work/redteam/lab-20261229/raw/run2.txt`（本地）。相关笔记：[二进制/调试](../调试/README.md)。
+- 命令来自 GDB 18.x（核对版本 18.1）实测；项目自行补写，许可 MIT。相关笔记：[二进制/调试](../调试/README.md)。

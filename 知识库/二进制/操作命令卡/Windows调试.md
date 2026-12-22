@@ -1,68 +1,122 @@
 # Windows 调试器（R-BIN-07）
 
-- 适用系统与版本：Windows（x64dbg / WinDbg）；本实验宿主机为 Windows 10 Pro for Workstations 19045，但**本机未安装 x64dbg / WinDbg**，也没有 wine32，无法在本轮跑通。
-- 前提：在隔离虚拟机或专用分析机里调试；调试器不要装在与真实业务同一台机器上。
-- 占位符：`<PE>`、`<MODULE>`。
-- 证据状态：**文档核对**（对照 x64dbg 官方命令文档与 WinDbg 命令参考写成；本机只在 `run2.txt:383-394` 记录了 `wine` 缺 wine32、调用 `hello64.exe` 失败的输出）。
+- 服务：本地 Windows PE（x64dbg/WinDbg 动态调试） ｜ 端口：— ｜ 动作：下断点、运行、查看寄存器/栈/模块与内存、崩溃分析与转储 ｜ 工具：`x64dbg`、`WinDbg`、`wine`（Linux 侧运行 PE 的替代尝试） ｜ 适用系统与版本：Windows 10/11（x64dbg、WinDbg）；Linux 上可用 `wine`（需 wine32 才能运行 32 位及多数 64 位 PE） ｜ 前提：在隔离虚拟机或专用分析机里调试，调试器不装在有真实业务的主机 ｜ 占位符：`<PE>`、`<MODULE>`、`<FUNC>`、`<ADDR>`、`<OUT_DUMP>`、`<SYM_CACHE>` ｜ 证据状态：文档核对
 
 ## x64dbg 常用操作（文档核对）
 
-```text
-# 打开样本后，按 F9 运行到入口；在命令栏输入：
-bp CreateFileW            # 在 API 入口下断点
-bp <MODULE>!<FUNC>        # 模块限定断点
-bpx 401000                # 地址断点
-bl                        # 列出所有断点
-run                       # 继续运行
-rununtil 401500           # 运行到指定地址
-dump rax                  # 查看 rax 指向的内存
-"dump [rax]"              # 内存窗口表达式语法
-r                         # 寄存器
-stack                     # 栈窗口
-```
+`bp CreateFileW`
+条件：打开样本并加载到入口后，要在 API 入口下断点时使用（x64dbg 命令栏输入）。
+作用：`bp` 在指定 API/符号处设断点，命中时停在调用处。
 
-判读要点：x64dbg 的断点区分「API 断点 / 内存断点 / 硬件断点」，对 `VirtualProtect`、`WriteProcessMemory`、`CreateRemoteThread` 下断点是观察注入链的惯用手法；`dump` 前先看寄存器指向是否有效，否则报 `Invalid memory access`。
+`bp <MODULE>!<FUNC>`
+条件：需要限定在某个模块内解析 API/函数时使用。
+作用：`模块!函数` 语法限定断点所属模块，避免命中其他模块的同名导出。
+
+`bpx 401000`
+条件：需要按地址下断点时使用（非 PIE 的固定基址，或已确认的运行时地址）。
+作用：`bpx` 在指定地址设断点。
+
+`bl`
+条件：需要查看已设断点列表时使用。
+作用：`bl` 列出所有断点的编号、地址、状态与所属模块。
+
+`run`
+条件：断点设好后运行程序。
+作用：`run` 开始执行，直到命中断点或异常。
+
+`rununtil 401500`
+条件：想让程序运行到某地址再停下时使用。
+作用：`rununtil` 一次性执行到目标地址，相当于临时断点。
+
+`dump rax`
+条件：需要查看寄存器指向的内存时使用；先确认寄存器值有效。
+作用：`dump` 把表达式作为地址，按十六进制与 ASCII 显示内存。
+
+`dump [rax]`
+条件：内存窗口表达式需要解引用寄存器时使用。
+作用：`[rax]` 表示取 `rax` 所指内存处的值，再交给 `dump` 显示。
+
+`r`
+条件：需要查看或刷新寄存器值时使用。
+作用：`r` 打开/刷新寄存器视图。
+
+`stack`
+条件：需要查看当前栈内容时使用。
+作用：`stack` 显示栈顶及栈帧内容。
+
+判读：x64dbg 的断点区分「API 断点 / 内存断点 / 硬件断点」，对 `VirtualProtect`、`WriteProcessMemory`、`CreateRemoteThread` 下断点是观察注入链的惯用手法；`dump` 前先看寄存器指向是否有效，否则报 `Invalid memory access`。
 
 ## WinDbg 常用命令（文档核对）
 
-```text
-# 打开后（或 attach 后）：
-lm                        # 列出已加载模块与基址
-!lmi <MODULE>             # 模块详细信息
-bp <MODULE>!<FUNC>        # 函数断点
-bp <MODULE>!<FUNC> "dv; g" # 断点命中时执行命令再继续
-g                         # 继续
-k                         # 当前调用栈
-~*k                       # 所有线程的栈
-u $ip L20                 # 反汇编当前指令后 0x20 字节
-dq $rsp L8                # 32 位/64 位按 qword 看栈
-s -a <ADDR> L1000 "token" # 在内存区间搜索 ASCII 字符串
-!analyze -v               # 崩溃分析（minidump 优先）
-.dump /ma <PATH>          # 生成完整内存转储
-```
+`lm`
+条件：附加进程或打开转储后，需要列出已加载模块与基址时使用。
+作用：`lm` 列出模块名、起始/结束地址与符号状态。
 
-判读要点：`!analyze -v` 需要正确的符号路径（`srv*<CACHE>*https://msdl.microsoft.com/download/symbols`）；`lm` 找不到模块说明符号服务器不可达或模块未加载，先看 `!lmi` 的错误码。
+`!lmi <MODULE>`
+条件：需要查看某个模块的详细加载信息时使用。
+作用：`!lmi` 扩展显示模块头、镜像类型、时间戳与符号状态。
 
-## 本机替代与边界（实测记录）
+`bp <MODULE>!<FUNC>`
+条件：需要在指定模块的函数上下断点时使用。
+作用：`模块!函数` 形式定位符号，`bp` 设置断点。
 
-```bash
-# 本机只有一个 64 位 wine，无 wine32，调用 PE 失败
-wine hello64.exe
-```
+`bp <MODULE>!<FUNC> "dv; g"`
+条件：断点命中后要自动执行命令再继续时使用。
+作用：引号内命令串在命中时执行，`dv` 显示局部变量，`g` 恢复运行。
 
-实测（`run2.txt:383-394`）：`wine` 报 `it looks like wine32 is missing`、新建了 `~/.wine`，随后多行 `004c:err:ole:... hr 0x80004002`，**没有产出程序输出**；`hello64.exe` 在 Wine 下未真正运行。判读：没有可用 Windows 调试器时，PE 只能做静态分析（`objdump -p`、`pefile`、`r2`）与 `monodis`（.NET）；不要假装拿到了动态行为。
+`g`
+条件：需要继续运行到下一个断点或异常时使用。
+作用：`g` 恢复目标执行。
+
+`k`
+条件：断点命中或崩溃停下后查看当前线程调用栈。
+作用：`k` 显示当前线程各栈帧、函数与返回地址。
+
+`~*k`
+条件：需要一次查看所有线程的栈时使用。
+作用：`~*` 遍历全部线程，`k` 对每个线程打印调用栈。
+
+`u $ip L20`
+条件：需要反汇编当前指令附近的代码时使用。
+作用：`u` 反汇编，`$ip` 为当前指令指针，`L20` 指定反汇编 0x20 字节。
+
+`dq $rsp L8`
+条件：需要从栈顶按 qword 查看栈内容时使用。
+作用：`dq` 按 8 字节显示数据，`$rsp` 为起点，`L8` 取 8 项。
+
+`s -a <ADDR> L1000 "token"`
+条件：需要在指定内存区间搜索 ASCII 字符串时使用（Unicode 用 `-u`）。
+作用：`s` 搜索内存，`-a` 为 ASCII 模式，`<ADDR>` 起始地址，`L1000` 搜索长度 0x1000，末项为待查串。
+
+`!analyze -v`
+条件：有崩溃/挂起转储（minidump 优先）需要自动分析时使用。
+作用：`!analyze` 扩展做崩溃分析，`-v` 输出详细结果（异常码、调用栈、责任模块）。
+
+`.dump /ma <OUT_DUMP>`
+条件：需要把完整内存转储保存到文件时使用。
+作用：`.dump` 写转储文件，`/ma` 为完整内存加全部内存区合成一个 dump。
+
+判读：`!analyze -v` 需要正确的符号路径（`srv*<SYM_CACHE>*https://msdl.microsoft.com/download/symbols`，`<SYM_CACHE>` 为本地符号缓存目录）；`lm` 看不到模块说明符号服务器不可达或模块未加载，先看 `!lmi` 的错误码。
+
+## 没有 Windows 调试器时的替代与边界
+
+`wine <PE>`
+条件：Linux 上没有 Windows 调试环境、尝试用 Wine 运行 PE 时使用；只有 64 位 Wine 而缺 wine32 时，64 位 PE 也可能失败。
+作用：`wine` 加载 PE 并转译 Win32 调用；缺 wine32 时 stderr 输出 `it looks like wine32 is missing` 并伴随多行 `err:ole:... hr 0x80004002`。
+
+判读：出现上述报错说明 `<PE>` 并未真正运行，**没有产出程序输出**；没有可用 Windows 调试器时，PE 只能做静态分析（`objdump -p`、`pefile`、radare2）与 `monodis`（.NET），不要当作拿到了动态行为。
 
 ## 失败输出与下一分支
 
-- x64dbg 打开提示不是有效 PE → 文件头被破坏或被加壳；先 `diec`/`upx -d`。
-- WinDbg `bp` 报无法解析符号 → 补符号路径或改成「模块基址 + RVA」的硬编码地址断点。
+- x64dbg 打开提示不是有效 PE → 文件头被破坏或被加壳；先用 `diec`/`upx -d` 检查。
+- WinDbg `bp` 报无法解析符号 → 补符号路径，或改成「模块基址 + RVA」的硬编码地址断点。
 - 断点命中但在系统 DLL 里 → 看调用栈是否来自目标模块，或在目标模块的 IAT 处下断点。
 
 ## 对应检测观测
 
-- 在隔离机调试时的 API 断点序列可以整理成「行为清单」，再与 EDR 的 API 监控日志对照（例如 `VirtualProtect` → `CreateRemoteThread`）。
+- 在隔离机调试时的 API 断点序列可以整理成行为清单，再与 EDR 的 API 监控日志对照（例如 `VirtualProtect` → `CreateRemoteThread`）。
 - 相关机制文档：[检测响应/内存与执行环境](../../检测响应/内存与执行环境/README.md)、[检测响应/终端检测机制深挖](../../检测响应/终端检测机制深挖/README.md)。
 
 ## 来源与许可
 
-- x64dbg 官方命令文档（x64dbg 内置帮助与官方手册）、WinDbg 命令参考（Microsoft Learn 的 WinDbg Command Reference）；项目自行补写，许可 MIT。本机 wine 失败输出在 `work/redteam/lab-20261229/raw/run2.txt` 第 383–394 行（本地）。
+- x64dbg 官方命令文档（内置帮助与官方手册）、WinDbg 命令参考（Microsoft Learn 的 WinDbg Command Reference）核对；Wine 失败输出为实测边界；项目自行补写，许可 MIT。

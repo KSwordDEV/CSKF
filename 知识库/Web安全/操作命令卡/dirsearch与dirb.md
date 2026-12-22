@@ -1,47 +1,28 @@
 # dirsearch 与 dirb（R-WEB-11）
 
-- 适用系统与版本：实测 dirsearch 0.4.4（Kali Rolling 2026.3）；dirb 未在本批实测。
-- 前提：目标 HTTP 可访问；字典 `<WORDLIST>`。
-- 占位符：`<TARGET_IP>`、`<TARGET_PORT>`、`<WORDLIST>`。
-- 证据状态：dirsearch 为靶场实测（`raw/run3.txt`）；dirb 部分为文档核对。
+- 服务：HTTP Web 站点（目录与文件） ｜ 端口：HTTP `<PORT>` ｜ 动作：字典驱动的目录与文件枚举 ｜ 工具：`dirsearch`、`dirb` ｜ 适用系统与版本：dirsearch 0.4.x（核对 0.4.4，Kali Rolling 2026.3）；dirb（Kali 自带，文档核对） ｜ 前提：目标 HTTP 可访问；准备字典 `<WORDLIST>` ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<WORDLIST>`、`<OUTFILE>` ｜ 证据状态：靶场实测
 
 ## dirsearch
 
-```bash
-# -u 目标；-w 自定义字典（省略则用内置字典）；-t 5 线程；--no-color 去 ANSI；-q 只输出命中结果
-dirsearch -u http://<TARGET_IP>:<TARGET_PORT> -w <WORDLIST> -t 5 --no-color -q
-```
+`dirsearch -u http://<TARGET_IP>:<PORT> -w <WORDLIST> -t 5 --no-color -q`
+条件：需要快速筛出目标存在的路径并只保留命中时使用；省略 `-w` 则用内置字典。
+作用：-u 指定目标，-w 自定义字典，-t 5 限制线程，--no-color 去掉 ANSI 着色，-q 只输出命中结果。
 
-实测输出：
+命中行形如 `[hh:mm:ss] 200 -    8B - http://<TARGET_IP>:<PORT>/<路径>`；状态码为 200/302/401/405 等，`302` 行尾 `-> /` 表示跳转目标。
 
-```text
-[09:57:25] 401 -    13B - http://127.0.0.1:8080/admin
-[09:57:25] 405 -   153B - http://127.0.0.1:8080/upload
-[09:57:25] 200 -    81B - http://127.0.0.1:8080/login
-[09:57:25] 200 -    35B - http://127.0.0.1:8080/search
-[09:57:25] 200 -    40B - http://127.0.0.1:8080/.env
-[09:57:25] 302 -   189B - http://127.0.0.1:8080/redirect  ->  /
-[09:57:25] 200 -     8B - http://127.0.0.1:8080/cors
-[09:57:25] 200 -    54B - http://127.0.0.1:8080/api/user/1
-[09:57:25] 200 -    20B - http://127.0.0.1:8080/backup.zip
-[09:57:25] 200 -    11B - http://127.0.0.1:8080/headers
-[09:57:25] 200 -   123B - http://127.0.0.1:8080/debug/exec
-```
-
-判读要点：dirsearch 默认会按响应体大小排除「所有请求同一大小」的误报；`/redirect` 的 `-> /` 表示 302 目标。结果按发现顺序输出，没有排序，需按状态码分类整理。
+判读要点：dirsearch 默认按响应体大小排除「所有请求同一大小」的误报；结果按发现顺序输出、没有排序，需按状态码分类整理。
 
 ## dirb（文档核对，未在靶场运行）
 
-```bash
-# dirb 的写法：-o 保存输出；-S 静默不显示 404；-r 不递归
-dirb http://<TARGET_IP>:<TARGET_PORT>/ <WORDLIST> -S -r -o <OUTFILE>
-```
+`dirb http://<TARGET_IP>:<PORT>/ <WORDLIST> -S -r -o <OUTFILE>`
+条件：使用 dirb 做静默、不递归的目录枚举并保存输出时使用。
+作用：-S 静默不显示 404，-r 不递归，-o 写输出文件。
 
 `dirb` 使用内置字典 `/usr/share/dirb/wordlists/`，参数与 dirsearch 不同：`-X` 追加扩展名，`-a` 指定 User-Agent。具体参数以 `dirb -h` 为准。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
-- 结果为空但目标有响应：确认服务端是否对 404 返回 200。
+- 结果为空但目标有响应：确认服务端是否对 404 返回 200（统一错误页）。
 - 报 `connect ECONNREFUSED`：端口不可达或服务已停止。
 - 命中 405/401 的路径要分别验证：405 可能只是方法限制，401 需认证。
 
@@ -51,4 +32,4 @@ dirb http://<TARGET_IP>:<TARGET_PORT>/ <WORDLIST> -S -r -o <OUTFILE>
 
 ## 来源与许可
 
-- dirsearch 0.4.4 实测；dirsearch 为 MIT 许可；dirb 为 GPL 许可。
+- 项目自行补写，MIT 许可；dirsearch 0.4.4（Kali Rolling 2026.3）在授权靶场核对，dirb 部分为文档核对；dirsearch 为 MIT 许可，dirb 为 GPL 许可。

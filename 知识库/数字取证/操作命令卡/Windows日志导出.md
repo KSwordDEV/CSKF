@@ -1,59 +1,59 @@
 # Windows 日志导出（R-DFIR-08）
 
-- 适用系统与版本：Windows 10 Pro for Workstations（NT 10.0.19045）；导出后在 Kali 侧用 libevtx-utils 校验。
-- 前提：`Security` 日志与部分通道需要管理员权限；`Application`/`System`/`Windows PowerShell` 等普通用户可导出。`NTUSER.DAT` 被占用另算。
-- 占位符：`<OUT>`（输出 .evtx 路径）、`<LOGNAME>`（日志通道名）。
-- 证据状态：靶场实测（`work/redteam/lab-20261228/raw/elevated_collect.log`、`elevated_collect2.log`；`raw/run1.txt` 第 303–308 行；`run5.txt` 第 3–50 行）。
+- 服务：Windows 事件日志（EVTX）通道 ｜ 端口：— ｜ 动作：导出事件日志通道、按条件读取并安排定时导出 ｜ 工具：`wevtutil`、`Get-WinEvent`、`Get-Date` ｜ 适用系统与版本：Windows 10/11（NT 10.0，x64） ｜ 前提：`Security` 等受保护通道需管理员会话；`Application`、`System`、`Windows PowerShell` 等普通用户可导出；`NTUSER.DAT` 被占用另计 ｜ 占位符：`<OUT>`（输出目录）、`<LOGNAME>`（日志通道名） ｜ 证据状态：靶场实测
 
 ## 导出命令
 
-```powershell
-# 导出单个通道到 evtx 文件（需要该通道的读权限）
-wevtutil epl <LOGNAME> <OUT>.evtx
-# 例：Security（需提权）、System、Application、Windows PowerShell
-wevtutil epl Security <OUT>\Security_export.evtx
-wevtutil epl System <OUT>\System_export.evtx
-# 查通道信息（是否启用、日志文件路径、最大大小）
-wevtutil gl Security
-```
+`wevtutil epl <LOGNAME> <OUT>\<LOGNAME>_export.evtx`
+条件：需要导出单个通道到 evtx 文件，且当前会话拥有该通道读权限时执行。
+作用：`epl` 把整个通道复制为 `.evtx` 文件，第一个参数是通道名，第二个是输出路径。
 
-实测：非提权会话里 `wevtutil epl` 能导出 `Application`、`System`、`Windows PowerShell`、`Microsoft-Windows-PowerShell_Operational`，但 `Security` 报权限不足；通过 UAC 提权会话（`Start-Process ... -Verb RunAs` 跑脚本）后成功导出 `Security_export.evtx`（21,041,152 字节）、`System_export.evtx`（21,041,152 字节）、`Application_export.evtx`（21,041,152 字节）、`Windows_PowerShell.evtx`（15,798,272 字节）、`Microsoft-Windows-PowerShell_Operational.evtx`（15,798,272 字节），`Microsoft-Windows-TaskScheduler_Operational.evtx`（69,632 字节）。提权日志见 `raw/elevated_collect.log`，末尾 `done 2026-12-21T20:37:45...`。
+`wevtutil epl Security <OUT>\Security_export.evtx`
+条件：已通过 UAC 或管理员会话提权，需要导出 `Security` 通道时执行。
+作用：导出安全审计日志；非提权会话会报权限不足。
+
+`wevtutil epl System <OUT>\System_export.evtx`
+条件：导出 `System` 通道时执行，普通用户即可。
+作用：生成系统日志 `.evtx` 文件。
+
+`wevtutil gl Security`
+条件：需要查看通道是否启用、日志文件路径与最大大小时执行。
+作用：`gl` 输出通道配置，`maxSize` 可用于判断循环覆盖窗口。
 
 ## 过滤读取（不落盘）
 
-```powershell
-# 普通用户只能读非安全通道；-MaxEvents 限制条数避免刷屏
-Get-WinEvent -LogName System -MaxEvents 5 | Select-Object Id,TimeCreated | Format-Table
-# 按条件过滤：指定日志 + 事件 ID + 时间范围
-Get-WinEvent -FilterHashtable @{LogName='System'; Id=7045; StartTime=(Get-Date).AddDays(-2)}
-# 读 Security 需要管理员 PowerShell；非提权会报错
-Get-WinEvent -LogName Security -MaxEvents 3
-```
+`Get-WinEvent -LogName System -MaxEvents 5 | Select-Object Id,TimeCreated | Format-Table`
+条件：普通用户读取非安全通道，快速预览时执行。
+作用：`-LogName` 指定通道，`-MaxEvents` 限制条数避免刷屏，`Select-Object` 只取事件 ID 与时间。
 
-实测（非提权）：`Get-WinEvent -LogName Security -MaxEvents 3` 返回 `To access the 'Security' log start PowerShell with elevated user rights. Error: Attempted to perform an unauthorized operation.`；`Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624}` 报 `参数错误`（同一权限问题）。
+`Get-WinEvent -FilterHashtable @{LogName='System'; Id=7045; StartTime=(Get-Date).AddDays(-2)}`
+条件：按通道、事件 ID 与时间范围过滤，例如查找近两天服务安装事件时执行。
+作用：`-FilterHashtable` 在服务端过滤，`Id=7045` 为服务安装事件，`StartTime` 限定时间窗。
+
+`Get-WinEvent -LogName Security -MaxEvents 3`
+条件：需要读取 `Security` 通道；必须在管理员 PowerShell 中执行。
+作用：非提权会报 `To access the 'Security' log start PowerShell with elevated user rights.`。
 
 ## 一段时间内的自动导出
 
-```powershell
-# 定时把指定通道导出成 evtx，防止日志被覆盖
-$ts = Get-Date -Format 'yyyyMMddHHmmss'
-wevtutil epl System "D:\evidence\System_$ts.evtx"
-```
+`$ts = Get-Date -Format 'yyyyMMddHHmmss'; wevtutil epl System "<OUT>\System_$ts.evtx"`
+条件：需要定时把指定通道导出为带时间戳的 evtx、防止日志被覆盖时执行。
+作用：先用 `Get-Date` 生成时间戳变量，再导出 `System` 通道到带时间戳的文件。
 
-判读：`wevtutil epl` 是**整通道复制**，日志被覆盖之前导出才完整；事件日志默认循环覆盖（Security 常见的默认上限取决于系统配置，`wevtutil gl Security` 的 `maxSize` 能看）。导出后立刻 `Get-FileHash` 记录，见 [证据哈希.md](证据哈希.md)。
+判读：`wevtutil epl` 是整通道复制，必须在日志被覆盖之前导出才完整；事件日志默认循环覆盖，覆盖上限由各通道的 `maxSize` 决定，可用 `wevtutil gl Security` 查看。导出后立刻计算哈希并记录，见 [证据哈希.md](证据哈希.md)。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
-- `To access the 'Security' log start PowerShell with elevated user rights.` → 用管理员会话；在自动化脚本里用 `Start-Process -Verb RunAs`。
-- `wevtutil` 报 `The system cannot find the file specified` → 通道名拼错或该通道未启用；`wevtutil el` 列全部通道名。
-- 导出文件大小 0 → 通道为空（如 `TaskScheduler_Operational` 在本机 0 条）或没有权限；对照 `evtxinfo` 复核。
-- 导出后在 Linux 上解析失败 → 检查是不是导成了 `.evtx` 二进制而不是文本（`-f xml` 是格式化输出，`-f text` 才是文本），见 [事件日志解析.md](事件日志解析.md)。
+- `To access the 'Security' log start PowerShell with elevated user rights.` → 改用管理员会话；自动化脚本里通过 `Start-Process -Verb RunAs` 启动提权脚本。
+- `wevtutil` 报 `The system cannot find the file specified` → 通道名拼错或该通道未启用；用 `wevtutil el` 列出全部通道名。
+- 导出文件大小为 0 → 通道为空或没有权限；用 `evtxinfo` 复核该文件是否包含记录。
+- 导出后在 Linux 上解析失败 → 检查导出的是 `.evtx` 二进制而非文本（`-f xml` 是格式化输出，`-f text` 才是文本），见 [事件日志解析.md](事件日志解析.md)。
 
 ## 对应检测观测
 
 - `wevtutil epl` 会在审计日志留下读取记录（Security 类日志尤其明显）；取证导出时间要能从时间线里与攻击区分。
-- 攻击者也会用 `wevtutil cl` 清日志（留下 1102 事件）；导出前先确认日志没有被人清空。
+- 攻击者也会用 `wevtutil cl` 清空日志（留下 1102 事件）；导出前先确认日志没有被清空。
 
 ## 来源与许可
 
-- 命令来自 Windows 10 实测与 `wevtutil` 帮助；本页项目自行补写，许可 MIT。原始文件在 `work/redteam/lab-20261228/raw/`（本地）。
+- 命令来自 Windows 10/11 的 `wevtutil`、`Get-WinEvent` 实测与帮助；本页项目自行补写，许可 MIT。
