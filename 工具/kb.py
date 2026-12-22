@@ -31,7 +31,7 @@ KINDS = ('explanation', 'code', 'shell', 'config', 'query', 'assertion', 'proced
 NAV_START, NAV_END = '<!-- kb-navigation:start -->', '<!-- kb-navigation:end -->'
 ALIAS_DIRECTORY = '知识库/参考资料/术语与别名/'
 ENTRY_NAMES = {'readme.md', '目录.md', '索引.md', '总览.md', '导读.md'}
-CARD_FIELDS = re.compile(r'^-\s*(适用系统与版本|适用版本|证据状态)\s*[：:]\s*(.+?)\s*$')
+CARD_FIELDS = re.compile(r'(适用系统与版本|适用版本|证据状态)\s*[：:]\s*([^｜\n]+)')
 
 
 def reference_record(path: Path) -> bool:
@@ -426,12 +426,11 @@ def alias_groups(index: dict[str, list[str]], query: str) -> list[set[str]]:
 
 
 def card_status(text: str) -> dict[str, str]:
-    """读取命令卡头部的适用版本与证据状态，供检索结果直接展示。"""
+    """读取卡头（单行 ｜ 分隔或逐行）的适用版本与证据状态，供检索结果直接展示。"""
     found: dict[str, str] = {}
     for line in text.splitlines()[:20]:
-        match = CARD_FIELDS.match(line.strip())
-        if match and match[1] not in found:
-            found[match[1]] = match[2]
+        for match in CARD_FIELDS.finditer(line):
+            found.setdefault(match[1], match[2].strip())
     status = {'evidence_status': found.get('证据状态', ''),
               'version': found.get('适用版本') or found.get('适用系统与版本', '')}
     return {key: value for key, value in status.items() if value}

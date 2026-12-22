@@ -938,6 +938,15 @@ class PlainFileTests(unittest.TestCase):
         doc = self.library.document('知识库/演示安全/命令卡/演示命令卡.md')
         self.assertEqual(doc.card['evidence_status'], hit['evidence_status'])
 
+    def test_command_card_compressed_header_fields(self):
+        self.write('知识库/演示安全/命令卡/压缩卡.md',
+                   '# 压缩卡\n- 服务：SSH ｜ 端口：22/tcp ｜ 动作：采集 ｜ 工具：`ssh` '
+                   '｜ 适用系统与版本：OpenSSH 9.x–10.x ｜ 前提：授权靶场 ｜ 占位符：`<TARGET_IP>` '
+                   '｜ 证据状态：文档核对\n\n## 命令\n\n查询压缩卡标记。\n')
+        hit = self.library.search('查询压缩卡标记')['results'][0]
+        self.assertEqual(hit['evidence_status'], '文档核对')
+        self.assertEqual(hit['applicable_version'], 'OpenSSH 9.x–10.x')
+
     def test_read_commands_do_not_write_any_index(self):
         self.write('知识库/演示/离线.md', '# 离线\n\n无需数据库。\n')
         before = set(self.root.rglob('*'))
