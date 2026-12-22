@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createGuide, searchGuide, subjectRows, topicExamples, isPrivate, upRoute, fileDirectory, directoryTarget, expandTree, articleName, readingBody } from '../docs/guide.js';
+import { createGuide, searchGuide, searchContent, subjectRows, topicExamples, isPrivate, upRoute, fileDirectory, directoryTarget, expandTree, articleName, readingBody } from '../docs/guide.js';
 const g=createGuide({
   '知识库/网络流量/HTTP协议':[['01.md','HTTP 请求基础'],['02.md','HTTP 响应']],
   '知识库/网络流量/DNS解析':[['lookup.md','DNS 查询']],
@@ -58,4 +58,18 @@ assert.equal(readingBody(metadata+'## Methods'),'## Methods');
 assert.equal(readingBody(metadata.replaceAll('\n','\r\n')+'## Methods'),'## Methods');
 assert.equal(readingBody('示例\n'+metadata),'示例\n'+metadata);
 assert.equal(readingBody('---\n正文\n---\n'),'---\n正文\n---\n');
+const sIdx={
+  ref:'a'.repeat(40),
+  aliases:{'系统版本':['windows 版本','操作系统识别','系统指纹','-o']},
+  docs:[
+    {p:'知识库/Web安全/扫描与结果判读/nmap系统识别.md',t:'nmap 操作系统与路由',c:'证据状态：靶场实测 ｜ 适用版本：nmap 7.9x',k:'服务：操作系统指纹识别 ｜ 动作：识别目标 OS ｜ 工具：nmap',b:'## 操作系统识别\n`nmap -sT -O --osscan-guess -p 80 <TARGET_IP>`\n条件：授权目标使用。\n'},
+    {p:'知识库/Windows/操作命令卡/进程与系统信息.md',t:'系统信息',c:'证据状态：靶场实测 ｜ 适用版本：Windows 10',k:'动作：查看系统版本 ｜ 工具：ver',b:'`ver`\n条件：本机查询。\n'},
+  ],
+};
+const versionHits=searchContent(sIdx,'Windows 版本');
+assert.equal(versionHits.length,2);
+const nmapHit=versionHits.find(h=>h.p.endsWith('nmap系统识别.md'));
+assert.ok(nmapHit&&nmapHit.snippet.includes('nmap -sT -O'));
+assert.equal(searchContent(sIdx,'nmap 系统版本')[0].p,nmapHit.p);
+assert.equal(searchContent(sIdx,'windows 版本','知识库/Windows')[0].p,'知识库/Windows/操作命令卡/进程与系统信息.md');
 console.log('Guide navigation & search passed');

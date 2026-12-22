@@ -31,7 +31,7 @@ KINDS = ('explanation', 'code', 'shell', 'config', 'query', 'assertion', 'proced
 NAV_START, NAV_END = '<!-- kb-navigation:start -->', '<!-- kb-navigation:end -->'
 ALIAS_DIRECTORY = '知识库/参考资料/术语与别名/'
 ENTRY_NAMES = {'readme.md', '目录.md', '索引.md', '总览.md', '导读.md'}
-CARD_FIELDS = re.compile(r'(适用系统与版本|适用版本|证据状态)\s*[：:]\s*([^｜\n]+)')
+CARD_FIELDS = re.compile(r'(语言/运行时|平台与架构|依赖与版本|适用系统与版本|适用版本|证据状态)\s*[：:]\s*([^｜\n]+)')
 
 
 def reference_record(path: Path) -> bool:
@@ -128,9 +128,28 @@ def kind_of(path: Path, text: str = '') -> str:
         return 'config'
     if suffix in {'.sql', '.kql', '.rules'} or language in {'sql', 'kql', 'spl', 'sigma', 'yara'}:
         return 'query'
+    # 场景卡把单行命令写成行内代码，紧跟“条件：”“作用：”两行，没有代码围栏。
+    if (re.search(r'(?m)^`[^`\n]+`\s*$', text)
+            and re.search(r'(?m)^(?:条件|作用)[：:]', text)):
+        return 'shell'
     if suffix in CODE_FORMATS or fence:
         return 'code'
     return 'explanation'
+
+
+def command_text(text: str) -> str:
+    """取出片段里的代码围栏与行内命令，供搜索给命令命中额外加权。"""
+    lines, fenced = [], False
+    for raw in text.splitlines():
+        line = raw.strip()
+        if re.match(r'^(`{3,}|~{3,})', line):
+            fenced = not fenced
+            continue
+        if not line:
+            continue
+        if fenced or re.fullmatch(r'`[^`\n]+`', line):
+            lines.append(line)
+    return '\n'.join(lines).casefold()
 
 
 def paragraph_spans(lines: list[str]):
@@ -270,7 +289,7 @@ class Library:
                         self._documents[relative] = Document(relative, signature, title,
                             text, split_fragments(relative, text, title),
                             0.1 if source_gateway(path, text) else 1.0,
-                            card_status(text) if '命令卡' in relative else None)
+                            card_of(text))
                     doc = self._documents[relative]
                     if relative.startswith(ALIAS_DIRECTORY):
                         for main, values in parse_alias_lines(doc.text).items():
@@ -300,7 +319,7 @@ class Library:
         title = title_of(text, path)
         return Document(canonical, (state.st_mtime_ns, state.st_size), title,
                         text, split_fragments(canonical, text, title), 1.0,
-                        card_status(text) if '命令卡' in canonical else None)
+                        card_of(text))
 
     def search(self, query='', *, topic='', kind='', limit=20, offset=0) -> dict:
         if limit < 1 or limit > 100 or offset < 0:
@@ -313,9 +332,6 @@ class Library:
         # 从参考资料/术语与别名中的普通表格派生别名组；查询命中任一名时
         # 同组别名都参与命中计算，映射只保存在本次内存视图里。
         groups = alias_groups(self._aliases, query)
-        alias_names = {name for group in groups for name in group
-                       if len(name) >= 3 or any(name == term for term in terms)}
-        expanded = {term: sorted({term, *alias_names}) for term in terms}
         pairs = {term[i:i + 2] for term in terms if re.fullmatch(r'[\u3400-\u9fff]{3,}', term)
                  for i in range(len(term) - 1)}
         ranked = []
@@ -330,12 +346,27 @@ class Library:
                     continue
                 body = fragment['text'].casefold()
                 heading = (fragment['title'] + ' ' + doc.path).casefold()
-                score = 0
+                commands = command_text(fragment['text'])
+                score = literal = 0.0
                 for term in terms:
-                    if any(alias_hit(alias, heading) for alias in expanded[term]):
+                    if alias_hit(term, heading):
                         score += 8
-                    if any(alias_hit(alias, body) for alias in expanded[term]):
+                        literal += 4
+                    if alias_hit(term, body):
                         score += 3
+                        literal += 2
+                    if commands and alias_hit(term, commands):
+                        score += 4
+                        literal += 2
+                # 术语别名组单独计分：命中扩展概念也算命中，避免只靠字面词
+                # 把“Windows 版本”局限在 Windows 主机查询、找不到 nmap -O。
+                for group in groups:
+                    if any(alias_hit(name, heading) for name in group):
+                        score += 10
+                    if any(alias_hit(name, body) for name in group):
+                        score += 4
+                    if commands and any(alias_hit(name, commands) for name in group):
+                        score += 6
                 if not score and pairs:
                     matched_pairs = sum(pair in body for pair in pairs)
                     # 只有多个双字组共同命中才作中文近似匹配，避免“旧内容”
@@ -345,11 +376,11 @@ class Library:
                 if terms and not score:
                     continue
                 ranked.append((score * doc.search_weight * document_priority(doc),
-                               doc.path, fragment['references'][0]['line_start'], fragment))
-        ranked.sort(key=lambda hit: (-hit[0], hit[1], hit[2]))
+                               literal, doc.path, fragment['references'][0]['line_start'], fragment))
+        ranked.sort(key=lambda hit: (-hit[0], -hit[1], hit[2], hit[3]))
         results = []
         for hit in ranked[offset:offset + limit]:
-            item = hit[3]
+            item = hit[4]
             card = cards.get(item['doc_id'])
             if card:
                 item = {**item, 'evidence_status': card.get('evidence_status', ''),
@@ -432,14 +463,21 @@ def card_status(text: str) -> dict[str, str]:
         for match in CARD_FIELDS.finditer(line):
             found.setdefault(match[1], match[2].strip())
     status = {'evidence_status': found.get('证据状态', ''),
-              'version': found.get('适用版本') or found.get('适用系统与版本', '')}
+              'version': (found.get('适用版本') or found.get('适用系统与版本')
+                          or found.get('平台与架构') or '')}
     return {key: value for key, value in status.items() if value}
+
+
+def card_of(text: str) -> dict[str, str] | None:
+    """按卡头字段识别场景卡，不依赖目录名，迁移后的命令卡也能带出证据状态。"""
+    status = card_status(text)
+    return status if status.get('evidence_status') else None
 
 
 def document_priority(doc: 'Document') -> float:
     """命令卡优先于普通说明，入口页次之；上游引用原文降低占比。"""
     parts = PurePosixPath(doc.path).parts
-    if '命令卡' in doc.path:
+    if doc.card or '命令卡' in doc.path:
         return 1.2
     if {'引用原文', '上游原文', '原文', '原件'} & set(parts):
         return 0.6

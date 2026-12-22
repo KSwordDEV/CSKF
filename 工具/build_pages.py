@@ -142,6 +142,155 @@ def page_title(prefix: bytes):
     return re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", label).replace("`", "")[:150]
 
 
+SEARCH_SKIP = PRIVATE | {"上游原文", "引用原文", "原文", "原件"}
+SEARCH_BLOB_LIMIT = 800_000
+SEARCH_BODY_LIMIT = 9_000
+CARD_EVIDENCE = re.compile(r"证据状态\s*[：:]")
+CARD_VERSION = re.compile(r"(?:适用系统与版本|适用版本|平台与架构|依赖与版本)\s*[：:]")
+CARD_FIELD = re.compile(r"(?:证据状态|适用系统与版本|适用版本|平台与架构|依赖与版本|语言/运行时|服务|端口|动作|工具)\s*[：:]")
+ALIAS_DIRECTORY = "知识库/参考资料/术语与别名/"
+ALIAS_HEADERS = {"主名", "术语", "工具", "别名"}
+
+
+def search_title(text: str) -> str:
+    match = re.search(r"(?m)^#\s+(.+?)\s*#*\s*$", text)
+    label = match.group(1).strip() if match else ""
+    return re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", label).replace("`", "")[:150]
+
+
+def card_summary(text: str) -> str:
+    """卡头字段供静态检索直接展示证据状态和适用版本，不写回正文。"""
+    lines = text.splitlines()[:20]
+    if not any(CARD_EVIDENCE.search(line) for line in lines):
+        return ""
+    if not any(CARD_VERSION.search(line) for line in lines):
+        return ""
+    for line in lines:
+        stripped = line.strip().lstrip("- ").strip()
+        if "｜" in stripped and CARD_EVIDENCE.search(stripped):
+            return stripped[:600]
+    fields = []
+    for line in lines:
+        stripped = line.strip().lstrip("- ").strip()
+        if CARD_FIELD.search(stripped):
+            fields.append(stripped)
+    return " ｜ ".join(dict.fromkeys(fields))[:600]
+
+
+def parse_aliases(text: str) -> dict[str, list[str]]:
+    mapping: dict[str, list[str]] = {}
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("|") or set(stripped) <= set("|-: "):
+            continue
+        cells = [cell.strip() for cell in stripped.strip("|").split("|")]
+        if len(cells) < 2 or cells[0] in ALIAS_HEADERS:
+            continue
+        main = cells[0].strip("`").casefold()
+        if not main or main.startswith("#"):
+            continue
+        names = {main}
+        for piece in re.split(r"[、,，/;；()（）]", cells[1]):
+            value = piece.strip().strip("`").strip().casefold()
+            if len(value) >= 2 and value not in {"—", "-"}:
+                names.add(value)
+        if len(names) > 1:
+            merged = dict.fromkeys([*mapping.get(main, []), *sorted(names)])
+            mapping[main] = [name for name in merged if name != main]
+    return mapping
+
+
+def read_blobs(root: Path, ref: str, paths):
+    """按顺序读取指定版本的 Markdown，跳过过大文件，不复制进仓库。"""
+    contents = {}
+    if not paths:
+        return contents
+    proc = subprocess.Popen(["git", "-C", str(root), "cat-file", "--batch"],
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    try:
+        for path in paths:
+            proc.stdin.write((ref + ":" + path + "\n").encode("utf-8"))
+            proc.stdin.flush()
+            header = proc.stdout.readline()
+            if not header:
+                break
+            parts = header.decode("utf-8", errors="replace").rstrip("\n").rsplit(" ", 2)
+            if len(parts) != 3 or not parts[2].isdigit():
+                continue
+            size = int(parts[2])
+            remaining = size
+            if size <= SEARCH_BLOB_LIMIT:
+                data = proc.stdout.read(size)
+                remaining = size - len(data)
+                contents[path] = data.decode("utf-8-sig", errors="replace")
+            else:
+                data = b""
+            while remaining > 0:
+                chunk = proc.stdout.read(min(remaining, 65536))
+                if not chunk:
+                    break
+                remaining -= len(chunk)
+            proc.stdout.read(1)
+    finally:
+        try:
+            proc.stdin.close()
+        except OSError:
+            pass
+        proc.stdout.close()
+        proc.wait()
+    return contents
+
+
+def card_keywords(text: str) -> str:
+    """只保留服务、动作、工具字段用于排序，避免“适用版本：Windows”这类卡头把所有卡都拉平。"""
+    lines = text.splitlines()[:20]
+    values = []
+    for line in lines:
+        stripped = line.strip().lstrip("- ").strip()
+        if "｜" in stripped and CARD_EVIDENCE.search(stripped):
+            for part in stripped.split("｜"):
+                if re.match(r"\s*(?:服务|动作|工具|语言/运行时)\s*[：:]", part):
+                    values.append(part.strip())
+        elif re.match(r"^(?:服务|动作|工具|语言/运行时)\s*[：:]", stripped):
+            values.append(stripped)
+    return " ".join(dict.fromkeys(values))[:400]
+
+
+def search_index(root: Path, ref: str, output: Path) -> None:
+    """为静态站点生成命令/场景卡全文检索数据；只发布精简文本，不复制原文附件。"""
+    listing = git("ls-tree", "-r", "-z", "--name-only", ref, "--", "知识库", root=root)
+    paths = []
+    for path in listing.decode("utf-8").split("\0"):
+        if not path or not path.lower().endswith((".md", ".markdown")):
+            continue
+        if set(path.split("/")) & SEARCH_SKIP:
+            continue
+        paths.append(path)
+    blobs = read_blobs(root, ref, paths)
+    docs, aliases = [], {}
+    for path in sorted(blobs):
+        text = blobs[path]
+        if path.startswith(ALIAS_DIRECTORY):
+            for main, names in parse_aliases(text).items():
+                merged = dict.fromkeys([*aliases.get(main, []), *names])
+                aliases[main] = [name for name in merged if name != main]
+            continue
+        summary = card_summary(text)
+        has_condition = bool(re.search(r"(?m)^(?:条件|作用)[：:]", text))
+        inline_command = bool(re.search(r"(?m)^`[^`\n]+`\s*$", text))
+        fenced = "```" in text or "~~~" in text
+        if not (summary or (inline_command and has_condition) or (fenced and (has_condition or "命令卡" in path))):
+            continue
+        docs.append({"p": path, "t": search_title(text), "c": summary,
+                     "k": card_keywords(text), "b": text.replace("\r\n", "\n")[:SEARCH_BODY_LIMIT]})
+    payload = {"ref": git("rev-parse", ref, root=root).decode().strip(),
+               "aliases": aliases, "docs": docs}
+    target = output / "data" / "search.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"生成命令与正文检索数据 {len(docs)} 份文档、{len(aliases)} 组术语别名。")
+
+
 def read_titles(root: Path, oids):
     titles = {}
     if not oids:
@@ -246,6 +395,7 @@ def build(root: Path, output: Path, ref: str) -> None:
         write_json(data / "trees" / (oid + ".json"), entries)
         stack.extend(e["sha"] for e in entries if e["type"] == "tree")
     guides(root, data, commits, seen)
+    search_index(root, ref, output)
     write_json(data / "commits.json", {"commits": commits, "repository": os.getenv("GITHUB_REPOSITORY")})
     for commit in commits:
         write_json(data / "changes" / (commit["sha"] + ".json"), {"files": changed(root, commit), "partial": False})

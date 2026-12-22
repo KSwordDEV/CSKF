@@ -1,6 +1,6 @@
 import { marked } from './vendor/marked.js';
 
-import { createGuide, searchGuide, subjectRows, topicExamples, routeName, parentOf, folderRoute, upRoute, fileDirectory, directoryTarget, expandTree, pretty, stem, articleName, readingBody, isPrivate } from './guide.js?v=5';
+import { createGuide, searchGuide, searchContent, subjectRows, topicExamples, routeName, parentOf, folderRoute, upRoute, fileDirectory, directoryTarget, expandTree, pretty, stem, articleName, readingBody, isPrivate } from './guide.js?v=6';
 
 let REPO, GH, API, RAW;
 function repository(name){
@@ -628,34 +628,65 @@ function recentPanel(box){
   box.append(head);
   for(const r of rows)box.append(resumeLink(r,true));
 }
-function searchPanel(box,guide,r){
-  const hits=searchGuide(guide,r.q||'');
+let searchIndexPromise=null;
+function loadSearchIndex(){
+  if(!searchIndexPromise)searchIndexPromise=json('./data/search.json',{cache:'no-cache'}).catch(()=>null);
+  return searchIndexPromise;
+}
+async function searchPanel(box,guide,r){
+  const query=r.q||'';
+  const index=await loadSearchIndex();
+  const hits=searchGuide(guide,query);
+  const content=index?searchContent(index,query):[];
+  const scopeOf=path=>path.startsWith('知识库/')?path.split('/').slice(0,2).join('/'):path.split('/')[0];
   const groups=new Map();
   for(const d of hits){
     const key=d.dir.startsWith('知识库/')?d.dir.split('/').slice(0,2).join('/'):d.dir.split('/')[0];
     groups.set(key,(groups.get(key)||0)+1);
   }
+  for(const h of content)groups.set(scopeOf(h.p),(groups.get(scopeOf(h.p))||0)+1);
   const selected=groups.has(r.dir)?r.dir:'';
-  const filtered=selected?hits.filter(d=>d.dir===selected||d.dir.startsWith(selected+'/')):hits;
+  const inScope=path=>!selected||path===selected||path.startsWith(selected+'/');
+  const filtered=selected?hits.filter(d=>inScope(d.dir)):hits;
+  const matched=selected?content.filter(h=>inScope(h.p)):content;
   const head=el('div','page-line');
-  head.append(el('h1','',filtered.length+' 篇匹配'));
+  head.append(el('h1','',(filtered.length+matched.length)+' 条匹配'));
   box.append(head);
-  const showTool=/^(winbindex|windows|windows\s*二进制(文件)?(下载)?|二进制文件下载|dll|exe|sys)$/i.test(r.q||'');
+  const showTool=/^(winbindex|windows|windows\s*二进制(文件)?(下载)?|二进制文件下载|dll|exe|sys)$/i.test(query);
   if(showTool)box.append(winbindexCard());
-  if(!hits.length){
-    if(!showTool)box.append(el('p','empty','没有匹配的主题、标题或文件名。试试更短的关键词。'));
+  if(!filtered.length&&!matched.length){
+    if(!showTool)box.append(el('p','empty',query?'没有匹配的标题、命令或正文。试试更短的关键词、英文工具名或常见别名（如“Windows 版本”“系统版本”）。':'输入关键词开始检索。'));
     return;
   }
-  const filters=el('nav','filters');filters.setAttribute('aria-label','筛选搜索结果');
   if(groups.size>1){
-    for(const [scope,count] of [['',hits.length],...groups]){
-      const a=routeLink((scope?pretty(title(scope)):'全部')+' '+count,{view:'search',q:r.q,dir:scope},'',{replace:true});
+    const filters=el('nav','filters');filters.setAttribute('aria-label','筛选搜索结果');
+    for(const [scope,count] of [['',filtered.length+matched.length],...groups]){
+      const a=routeLink((scope?pretty(title(scope)):'全部')+' '+count,{view:'search',q:query,dir:scope},'',{replace:true});
       if(scope===selected)a.setAttribute('aria-current','true');
       filters.append(a);
     }
     box.append(filters);
   }
-  box.append(pagesList(filtered));
+  if(matched.length){
+    box.append(el('h2','search-section','命令与正文匹配 · '+matched.length+' 条'));
+    if(index&&index.ref&&state.current&&index.ref!==state.current.sha)
+      box.append(el('p','muted','命令与正文索引基于最新提交 '+short(index.ref)+'，点击将打开该版本的文档。'));
+    const list=el('div','result-list search-hits');
+    for(const h of matched.slice(0,60)){
+      const a=routeLink('',{view:'read',file:h.p,v:index.ref},'result search-hit');
+      a.append(el('span','result-title',h.t||h.p.split('/').pop()));
+      const meta=el('small','result-dir',h.p.replace(/^知识库\//,''));
+      if(h.c)meta.append(el('span','search-card',h.c));
+      a.append(meta);
+      if(h.snippet)a.append(el('code','hit-snippet',h.snippet));
+      list.append(a);
+    }
+    box.append(list);
+  }
+  if(filtered.length){
+    if(matched.length)box.append(el('h2','search-section','标题与路径匹配 · '+filtered.length+' 篇'));
+    box.append(pagesList(filtered));
+  }
 }
 async function renderGuide(parent,serial){
   const r=state.route,box=el('div','guide');
@@ -665,7 +696,7 @@ async function renderGuide(parent,serial){
     const guide=await guideFor(state.current);
     if(serial!==state.viewSerial)return;
     if(guide.limited)box.append(el('p','muted','GitHub 仅返回部分目录，导航和搜索结果可能不完整。'));
-    if(r.view==='search')searchPanel(box,guide,r);
+    if(r.view==='search'){await searchPanel(box,guide,r);if(serial!==state.viewSerial)return;}
     else if(r.dir)renderFolder(box,guide,r.dir);
     else{
       if(r.view==='routes')routePanel(box,guide);

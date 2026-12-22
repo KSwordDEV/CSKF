@@ -148,6 +148,96 @@ export function searchGuide(guide, query, scope=''){
   return results.sort((a,b)=>b.rank-a.rank||a.d.dir.length-b.d.dir.length||collate(a.d.path,b.d.path)).map(x=>x.d);
 }
 
+// 静态站的命令与正文检索：索引由 build_pages.py 在发布时从普通 Markdown 生成。
+const lowerText = s => String(s||'').normalize('NFKC').toLowerCase();
+const queryTerms = q => {
+  const found = lowerText(q).match(/[\u3400-\u9fff]+|[a-z0-9_][a-z0-9_.+/-]*/g) || [];
+  return [...new Set(found)];
+};
+function nameHit(text, name){
+  if(/^[a-z0-9_.+-]+$/.test(name)){
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    return new RegExp('(?<![a-z0-9])' + escaped + '(?![a-z0-9])').test(text);
+  }
+  return text.includes(name);
+}
+function commandSnippet(body, candidates){
+  const lines=String(body||'').split(/\r?\n/);
+  const out=[], seen=new Set();
+  const push=line=>{
+    const t=String(line||'').trim();
+    if(!t||/^#{1,6}\s/.test(t)||seen.has(t)||t.length>220)return false;
+    seen.add(t);out.push(t);return true;
+  };
+  const looksCommand=line=>/^`[^`]+`$/.test(line.trim())||/^(?:\$ |sudo |nmap |masscan |rustscan |smbclient |curl |python|powershell|pwsh |ver\b|wmic |Get-|reg\b|sc\b|net\b|ssh )/i.test(line.trim());
+  for(let i=0;i<lines.length&&out.length<3;i++){
+    const line=lines[i].trim();
+    if(!line||!candidates.some(n=>nameHit(lowerText(line),n)))continue;
+    if(/^#{1,6}\s/.test(line)){
+      for(let j=i+1;j<lines.length&&out.length<3&&!/^#{1,6}\s/.test(lines[j].trim());j++){
+        if(looksCommand(lines[j])||/^(?:条件|作用)[：:]/.test(lines[j].trim()))push(lines[j]);
+      }
+    }else if(push(line)){
+      for(let j=i+1;j<Math.min(lines.length,i+3)&&out.length<3;j++){
+        if(/^(?:条件|作用)[：:]/.test(lines[j].trim()))push(lines[j]);
+      }
+    }
+  }
+  if(!out.length){
+    let inFence=false;
+    for(const raw of lines){
+      const line=raw.trim();
+      if(/^(`{3,}|~{3,})/.test(line)){inFence=!inFence;continue;}
+      if((inFence||looksCommand(line))&&push(line)&&out.length===3)break;
+    }
+  }
+  return out.join('\n');
+}
+export function searchContent(index, query, scope=''){
+  if(!index||!Array.isArray(index.docs))return [];
+  const terms=queryTerms(query);
+  if(!terms.length)return [];
+  const lowered=lowerText(query);
+  const groups=[];
+  for(const [main,names] of Object.entries(index.aliases||{})){
+    const all=[main,...names];
+    if(all.some(name=>nameHit(lowered,name)))groups.push(all);
+  }
+  const candidates=[...new Set([...terms,...groups.flat()])];
+  const results=[];
+  for(const doc of index.docs){
+    if(scope&&doc.p!==scope&&!doc.p.startsWith(scope+'/'))continue;
+    const heading=lowerText([doc.p,doc.t,doc.k].filter(Boolean).join(' '));
+    const bodyText=doc.b||'';
+    const body=lowerText(bodyText);
+    const commandLines=(()=>{
+      let fenced=false;const out=[];
+      for(const raw of bodyText.split(/\r?\n/)){
+        const line=raw.trim();
+        if(/^(`{3,}|~{3,})/.test(line)){fenced=!fenced;continue;}
+        if(!line)continue;
+        if(fenced||/^`[^`]+`$/.test(line))out.push(line);
+      }
+      return lowerText(out.join('\n'));
+    })();
+    let score=0,literal=0;
+    for(const term of terms){
+      if(nameHit(heading,term)){score+=8;literal+=4;}
+      if(nameHit(body,term)){score+=3;literal+=2;}
+      if(commandLines&&nameHit(commandLines,term)){score+=4;literal+=2;}
+    }
+    for(const group of groups){
+      if(group.some(name=>nameHit(heading,name)))score+=10;
+      if(group.some(name=>nameHit(body,name)))score+=4;
+      if(commandLines&&group.some(name=>nameHit(commandLines,name)))score+=6;
+    }
+    if(!score)continue;
+    if(doc.c)score*=1.2;
+    results.push({p:doc.p,t:doc.t||doc.p.replace(/^.*\//,'').replace(/\.md$/i,''),c:doc.c||'',snippet:commandSnippet(doc.b,candidates),score,literal});
+  }
+  return results.sort((a,b)=>b.score-a.score||b.literal-a.literal||a.p.length-b.p.length||(a.p<b.p?-1:a.p>b.p?1:0)).slice(0,80);
+}
+
 export function subjectRows(guide){
   const remaining=new Map((guide.folders.get('知识库')?.children||[]).map(f=>[f.name,f]));
   const groups=subjects.map(([label,names])=>{
