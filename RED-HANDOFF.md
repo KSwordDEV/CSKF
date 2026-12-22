@@ -590,25 +590,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-MOB-15 | 流量抓取与证书 | 移动代理抓包、证书安装、SSL Pinning 定位与绕过测试条件 | `移动命令卡/移动抓包.md` | 候选 |
 | R-MOB-16 | 应用更新与分发渠道 | 签名校验、更新源、分发包检查、版本一致性 | `移动命令卡/更新与分发.md` | 候选 |
 
-### 十七、命令卡：供应链、CI/CD 与代码审计
-
-建议目录：`知识库/供应链/操作命令卡/` 与 `知识库/安全开发/应用安全工程/命令卡/`。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-SUP-01 | 依赖枚举与锁文件 | npm/pip/go/maven/poetry 锁文件解析与版本锁定检查 | `供应链命令卡/依赖枚举.md` | 候选 |
-| R-SUP-02 | 漏洞扫描命令 | `npm audit`/`pip-audit`/`osv-scanner`/`trivy fs` 用法与结果解读 | `供应链命令卡/漏洞扫描.md` | 候选 |
-| R-SUP-03 | SBOM 生成 | Syft/CycloneDX 生成、格式差异与组件字段 | `供应链命令卡/SBOM生成.md` | 候选 |
-| R-SUP-04 | 制品签名与校验 | cosign/Sigstore 校验、镜像 digest 与发布校验 | `供应链命令卡/制品签名.md` | 候选 |
-| R-SUP-05 | GitHub Actions 审计 | 工作流权限、`pull_request_target`、第三方 Action 固定版本与脚本注入点 | `供应链命令卡/Actions审计.md` | 候选 |
-| R-SUP-06 | 工作流与仓库配置检查 | branch protection、environment、secrets、token 权限与审计日志 | `供应链命令卡/仓库配置检查.md` | 候选 |
-| R-SUP-07 | 构建环境与 Runner | 自建 Runner 隔离、缓存、凭据暴露与持久化 | `供应链命令卡/Runner检查.md` | 候选 |
-| R-SUP-08 | 镜像与仓库扫描 | `trivy image`/`grype`/`docker scout`、层与基础镜像检查 | `供应链命令卡/镜像扫描.md` | 候选 |
-| R-SUP-09 | 机密泄露扫描 | gitleaks/trufflehog 命令、历史提交、误报与密钥轮换 | `供应链命令卡/密钥泄露扫描.md` | 候选 |
-| R-SUP-10 | 代码静态审计 | semgrep/bandit/golangci-lint/codeql CLI 用法与规则选择 | `供应链命令卡/静态审计.md` | 候选 |
-| R-SUP-11 | 依赖混淆与私有源 | `.npmrc`/pip index/Go proxy 配置检查、包名范围与源优先级 | `供应链命令卡/依赖源检查.md` | 候选 |
-| R-SUP-12 | 发布流程与审批 | 标签签名、发布凭据、环境审批、制品与提交对应 | `供应链命令卡/发布流程.md` | 候选 |
-
 ### 十八、命令卡：AI 应用、RAG、MCP 与代理安全
 
 建议目录：`知识库/AI应用/操作命令卡/`，机制正文链接 `RAG检索与隔离/`、`MCP工具与资源/`、`审计日志/`。
