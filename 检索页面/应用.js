@@ -194,6 +194,12 @@
       const meta = el("span", "result-meta");
       meta.append(el("span", "kind-label", state.browsing ? "文档" : kinds[result.kind] || result.kind || "片段"));
       const topics = el("span", "result-topic", (result.topics || []).map(topicTitle).join(" / ")); meta.append(topics);
+      if (!state.browsing && result.evidence_status) {
+        meta.append(el("span", "result-evidence", `证据状态：${result.evidence_status}`));
+      }
+      if (!state.browsing && result.applicable_version) {
+        meta.append(el("span", "result-version", `适用版本：${result.applicable_version}`));
+      }
       item.append(meta, el("span", "result-title", result.title));
       if (state.browsing) item.append(el("span", "result-path", result.trail?.join(" / ") || result.path || ""));
       else item.append(el("span", "result-preview", (result.text || "").replace(/```[^\n]*\n?/g, "").replace(/[#*`]/g, "").slice(0, 260)));
@@ -401,7 +407,7 @@
     try {
       const data = await api("/api/fragment", { id });
       if (serial !== state.fragmentSerial || docSerial !== state.docSerial) return;
-      const fragment = { ...(data.meta || {}), id, text: data.text, doc_id: data.doc_id };
+      const fragment = { ...(data.meta || {}), ...(data.outcome ? { outcome: data.outcome } : {}), id, text: data.text, doc_id: data.doc_id };
       if (data.doc_id && data.doc_id !== state.document?.id) return openDocument(data.doc_id, fragment);
       state.fragment = fragment; state.selected = id; state.activeTab = "fragment";
       if (syncHash) updateHash(state.document.id, id);
