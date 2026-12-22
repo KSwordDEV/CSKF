@@ -892,6 +892,52 @@ class PlainFileTests(unittest.TestCase):
             kb.safe_file(self.root, '知识库/链接.md')
         self.assertEqual(self.library.search('不应发布')['matched'], 0)
 
+    def test_alias_table_expands_query_from_plain_markdown_in_memory(self):
+        self.write('知识库/参考资料/术语与别名/进攻术语.md', '# 进攻术语\n\n| 主名 | 别名 | 说明 |\n| --- | --- | --- |\n| 横向移动 | lateral movement、内网漫游 | 跨主机访问 |\n')
+        self.write('知识库/演示/机制.md', '# 内网漫游说明\n\nlateral movement 在授权靶场中记录跳板来源。\n')
+        before = set(self.root.rglob('*'))
+        result = self.library.search('横向移动')
+        self.assertEqual({hit['doc_id'] for hit in result['results']},
+                         {'知识库/演示/机制.md', '知识库/参考资料/术语与别名/进攻术语.md'})
+        self.assertEqual(result['results'][0]['doc_id'], '知识库/演示/机制.md')
+        self.assertIn(['lateral movement', '内网漫游', '横向移动'], result['aliases'])
+        self.assertEqual(self.library.search('lateral movement')['results'][0]['doc_id'], '知识库/演示/机制.md')
+        self.assertEqual(self.library.search('横向移')['aliases'], [])
+        self.assertEqual(set(self.root.rglob('*')), before)
+
+    def test_alias_english_name_requires_word_boundary(self):
+        self.write('知识库/参考资料/术语与别名/工具别名.md', '# 工具别名\n\n| 主名 | 别名 |\n| --- | --- |\n| cme | netexec |\n')
+        self.write('知识库/演示/机制.md', '# 说明\n\nnetexec 是别名。\n')
+        self.assertEqual(self.library.search('acme')['matched'], 0)
+        self.assertIn('知识库/演示/机制.md',
+                      {hit['doc_id'] for hit in self.library.search('cme')['results']})
+
+    def test_command_cards_outrank_articles_and_upstream_copies_and_entry_pages_rank_second(self):
+        self.write('知识库/演示安全/机制.md', '# 哈希传递\n\n哈希传递的机制说明。\n')
+        self.write('知识库/演示安全/操作命令卡/哈希传递.md', '# 哈希传递（演示）\n\n命令示例。\n')
+        self.write('知识库/演示安全/引用原文/哈希传递.md', '# 哈希传递\n\n上游原文。\n')
+        result = self.library.search('哈希传递')
+        self.assertEqual([hit['doc_id'] for hit in result['results']], [
+            '知识库/演示安全/操作命令卡/哈希传递.md', '知识库/演示安全/机制.md',
+            '知识库/演示安全/引用原文/哈希传递.md'])
+        docs = {doc.path: doc for doc in self.library.refresh()}
+        self.assertEqual(kb.document_priority(docs['知识库/演示安全/操作命令卡/哈希传递.md']), 1.2)
+        self.assertEqual(kb.document_priority(docs['知识库/演示安全/引用原文/哈希传递.md']), 0.6)
+
+    def test_command_card_search_shows_evidence_status_and_version(self):
+        self.write('知识库/演示安全/命令卡/演示命令卡.md',
+                   '# 演示命令卡\n- 适用系统与版本：Windows Server 2022（10.0.20348）\n- 前提：授权靶场\n'
+                   '- 证据状态：靶场实测（`work/redteam/lab-1/raw/run1.txt` 第 1–5 行）\n\n## 命令\n\n查询靶场标记。\n')
+        hit = self.library.search('查询靶场标记')['results'][0]
+        self.assertEqual(hit['evidence_status'], '靶场实测（`work/redteam/lab-1/raw/run1.txt` 第 1–5 行）')
+        self.assertEqual(hit['applicable_version'], 'Windows Server 2022（10.0.20348）')
+        status, output = self.cli('search', '查询靶场标记')
+        self.assertEqual(status, 0)
+        self.assertIn('证据状态：靶场实测', output)
+        self.assertIn('适用版本：Windows Server 2022', output)
+        doc = self.library.document('知识库/演示安全/命令卡/演示命令卡.md')
+        self.assertEqual(doc.card['evidence_status'], hit['evidence_status'])
+
     def test_read_commands_do_not_write_any_index(self):
         self.write('知识库/演示/离线.md', '# 离线\n\n无需数据库。\n')
         before = set(self.root.rglob('*'))

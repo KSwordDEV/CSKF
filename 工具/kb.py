@@ -30,6 +30,9 @@ TEXT_FORMATS = {'.md', '.mdx', '.txt', '.rst', '.adoc', '.sql', '.kql', '.rules'
     SHELL_FORMATS | CONFIG_FORMATS | CODE_FORMATS | HTML_FORMATS)
 KINDS = ('explanation', 'code', 'shell', 'config', 'query', 'assertion', 'procedure')
 NAV_START, NAV_END = '<!-- kb-navigation:start -->', '<!-- kb-navigation:end -->'
+ALIAS_DIRECTORY = '知识库/参考资料/术语与别名/'
+ENTRY_NAMES = {'readme.md', '目录.md', '索引.md', '总览.md', '导读.md'}
+CARD_FIELDS = re.compile(r'^-\s*(适用系统与版本|适用版本|证据状态)\s*[：:]\s*(.+?)\s*$')
 
 
 def reference_record(path: Path) -> bool:
@@ -201,6 +204,7 @@ class Document:
     text: str
     fragments: list[dict]
     search_weight: float = 1.0
+    card: dict = None
 
     @property
     def topics(self):
@@ -224,6 +228,7 @@ class Library:
         self._source_state = None
         self._originals: set[Path] = set()
         self._original_folders: set[Path] = set()
+        self._aliases: dict[str, list[str]] = {}
 
     def refresh(self) -> list[Document]:
         with self._lock:
@@ -245,6 +250,7 @@ class Library:
                 self._originals, folders = upstream_materials(self.root, files)
                 self._original_folders = {folder for folder in folders if folder.name != '本地阅读'}
                 self._source_state = source_state
+            aliases: dict[str, list[str]] = {}
             present = set()
             for path in files:
                 if (path.suffix.lower() not in TEXT_FORMATS or reference_record(path)
@@ -264,11 +270,17 @@ class Library:
                         title = title_of(text, path)
                         self._documents[relative] = Document(relative, signature, title,
                             text, split_fragments(relative, text, title),
-                            0.1 if source_gateway(path, text) else 1.0)
+                            0.1 if source_gateway(path, text) else 1.0,
+                            card_status(text) if '命令卡' in relative else None)
+                    doc = self._documents[relative]
+                    if relative.startswith(ALIAS_DIRECTORY):
+                        for main, values in parse_alias_lines(doc.text).items():
+                            aliases[main] = list(dict.fromkeys([*aliases.get(main, []), *values]))
                     present.add(relative)
                 except (FileNotFoundError, UnicodeError):
                     # 编辑器替换文件和误放的二进制文件不妨碍其他资料继续可查。
                     continue
+            self._aliases = aliases
             for stale in set(self._documents) - present:
                 del self._documents[stale]
             return [self._documents[key] for key in sorted(self._documents)]
@@ -288,7 +300,8 @@ class Library:
         state = path.stat()
         title = title_of(text, path)
         return Document(canonical, (state.st_mtime_ns, state.st_size), title,
-                        text, split_fragments(canonical, text, title))
+                        text, split_fragments(canonical, text, title), 1.0,
+                        card_status(text) if '命令卡' in canonical else None)
 
     def search(self, query='', *, topic='', kind='', limit=20, offset=0) -> dict:
         if limit < 1 or limit > 100 or offset < 0:
@@ -296,19 +309,34 @@ class Library:
         if len(query) > 300:
             raise ValueError('查询词最多 300 字符')
         # 常见英文标识符保持为词，中文保留整词并以双字组支持自然语言问法。
+        documents = self.refresh()
         terms = list(dict.fromkeys(re.findall(r'[\u3400-\u9fff]+|[a-z0-9_][a-z0-9_.+/-]*', query.casefold())))
+        # 从参考资料/术语与别名中的普通表格派生别名组；查询命中任一名时
+        # 同组别名都参与命中计算，映射只保存在本次内存视图里。
+        groups = alias_groups(self._aliases, query)
+        alias_names = {name for group in groups for name in group
+                       if len(name) >= 3 or any(name == term for term in terms)}
+        expanded = {term: sorted({term, *alias_names}) for term in terms}
         pairs = {term[i:i + 2] for term in terms if re.fullmatch(r'[\u3400-\u9fff]{3,}', term)
                  for i in range(len(term) - 1)}
         ranked = []
-        for doc in self.refresh():
-            if topic.casefold() not in doc.path.casefold():
+        cards = {}
+        for doc in documents:
+            if doc.card:
+                cards[doc.path] = doc.card
+            if topic and topic.casefold() not in doc.path.casefold():
                 continue
             for fragment in doc.fragments:
                 if kind and fragment['kind'] != kind:
                     continue
                 body = fragment['text'].casefold()
                 heading = (fragment['title'] + ' ' + doc.path).casefold()
-                score = sum((8 if term in heading else 0) + (3 if term in body else 0) for term in terms)
+                score = 0
+                for term in terms:
+                    if any(alias_hit(alias, heading) for alias in expanded[term]):
+                        score += 8
+                    if any(alias_hit(alias, body) for alias in expanded[term]):
+                        score += 3
                 if not score and pairs:
                     matched_pairs = sum(pair in body for pair in pairs)
                     # 只有多个双字组共同命中才作中文近似匹配，避免“旧内容”
@@ -317,10 +345,19 @@ class Library:
                         score = matched_pairs * 0.2
                 if terms and not score:
                     continue
-                ranked.append((score * doc.search_weight, doc.path, fragment['references'][0]['line_start'], fragment))
+                ranked.append((score * doc.search_weight * document_priority(doc),
+                               doc.path, fragment['references'][0]['line_start'], fragment))
         ranked.sort(key=lambda hit: (-hit[0], hit[1], hit[2]))
-        return {'results': [hit[3] for hit in ranked[offset:offset + limit]],
-                'matched': len(ranked), 'offset': offset, 'limit': limit}
+        results = []
+        for hit in ranked[offset:offset + limit]:
+            item = hit[3]
+            card = cards.get(item['doc_id'])
+            if card:
+                item = {**item, 'evidence_status': card.get('evidence_status', ''),
+                        'applicable_version': card.get('version', '')}
+            results.append(item)
+        return {'results': results, 'matched': len(ranked), 'offset': offset, 'limit': limit,
+                'aliases': [sorted(group) for group in groups]}
 
     def stats(self):
         docs = self.refresh()
@@ -336,6 +373,82 @@ class Library:
 # Markdown 行内链接允许一层成对括号；引用式链接的目标取自定义行。
 INLINE_LINK = re.compile(r'!?\[[^\]\n]*\]\(\s*(<[^>\n]+>|(?:[^\s()]|\([^()]*\))+)\s*(?:[\"\'][^\n]*?[\"\'])?\s*\)')
 REFERENCE_LINK = re.compile(r'^ {0,3}\[[^\]\n]+\]:\s*(<[^>\n]+>|\S+)', re.M)
+
+
+def parse_alias_lines(text: str) -> dict[str, list[str]]:
+    """从普通 Markdown 表格中派生术语与别名映射，不读写磁盘索引。
+
+    每行首个单元格是主名，其余单元格按顿号、逗号、斜杠或括号外的空白拆分。
+    以 `#` 开头的说明行不参与；查询词与映射值都做小写化，便于中英文混查。
+    """
+    mapping: dict[str, list[str]] = {}
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith('|') or set(stripped) <= set('|-: '):
+            continue
+        cells = [cell.strip() for cell in stripped.strip('|').split('|')]
+        if len(cells) < 2 or cells[0] in {'主名', '术语', '工具', '别名'}:
+            continue
+        main = cells[0].strip('`').casefold()
+        if not main or main.startswith('#'):
+            continue
+        aliases = {main}
+        # 只把第二列当作别名；说明列不参与，避免普通词语被误扩成同义词。
+        for piece in re.split(r'[、,，/;；()（）]', cells[1]):
+            value = piece.strip().strip('`').strip().casefold()
+            if len(value) >= 2 and value not in {'—', '-'}:
+                aliases.add(value)
+        if len(aliases) > 1:
+            merged = dict.fromkeys([*mapping.get(main, []), *sorted(aliases)])
+            mapping[main] = [alias for alias in merged if alias != main]
+    return mapping
+
+
+def alias_hit(name: str, text: str) -> bool:
+    """英文标识符按词边界命中，中文和其他符号按子串命中。"""
+    if re.fullmatch(r'[a-z0-9_.+-]+', name):
+        return bool(re.search(r'(?<![a-z0-9])' + re.escape(name) + r'(?![a-z0-9])', text))
+    return name in text
+
+
+def alias_groups(index: dict[str, list[str]], query: str) -> list[set[str]]:
+    """返回查询中命中的别名组；英文按词边界判断，中文按子串判断。"""
+    lowered = query.casefold()
+    groups = []
+    seen = set()
+    for main, aliases in index.items():
+        names = [main, *aliases]
+        if any(alias_hit(name, lowered) for name in names):
+            group = set(names)
+            if frozenset(group) not in seen:
+                seen.add(frozenset(group))
+                groups.append(group)
+    return groups
+
+
+def card_status(text: str) -> dict[str, str]:
+    """读取命令卡头部的适用版本与证据状态，供检索结果直接展示。"""
+    found: dict[str, str] = {}
+    for line in text.splitlines()[:20]:
+        match = CARD_FIELDS.match(line.strip())
+        if match and match[1] not in found:
+            found[match[1]] = match[2]
+    status = {'evidence_status': found.get('证据状态', ''),
+              'version': found.get('适用版本') or found.get('适用系统与版本', '')}
+    return {key: value for key, value in status.items() if value}
+
+
+def document_priority(doc: 'Document') -> float:
+    """命令卡优先于普通说明，入口页次之；上游引用原文降低占比。"""
+    parts = PurePosixPath(doc.path).parts
+    if '命令卡' in doc.path:
+        return 1.2
+    if {'引用原文', '上游原文', '原文', '原件'} & set(parts):
+        return 0.6
+    name = PurePosixPath(doc.path).name.casefold()
+    if name in ENTRY_NAMES or '场景入口' in parts:
+        return 1.1
+    return 1.0
 
 
 def source_gateway(path: Path, text: str) -> bool:
@@ -630,6 +743,13 @@ def print_search(result: dict, budget: int):
     for hit in result['results']:
         ref = hit['references'][0]
         header = f"\n{hit['title']} [{hit['kind']}]\n{hit['doc_id']}:{ref['line_start']}-{ref['line_end']}\n"
+        evidence = []
+        if hit.get('evidence_status'):
+            evidence.append('证据状态：' + hit['evidence_status'])
+        if hit.get('applicable_version'):
+            evidence.append('适用版本：' + hit['applicable_version'])
+        if evidence:
+            header += '｜'.join(evidence) + '\n'
         body = header + hit['text'] + '\n'
         if estimated_tokens(body) > remaining:
             # 完整代码放不下时只给定位，绝不输出半个围栏。
@@ -639,6 +759,10 @@ def print_search(result: dict, budget: int):
             break
         print(body, end='')
         remaining -= cost
+    aliases = result.get('aliases') or []
+    if aliases:
+        hints = [' / '.join(group) for group in aliases]
+        print('\n已按术语别名展开：' + '；'.join(hints))
     print(f"\n匹配 {result['matched']} 段；预算为近似 token 数。")
 
 

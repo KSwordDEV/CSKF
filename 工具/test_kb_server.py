@@ -165,6 +165,21 @@ class ReaderTests(unittest.TestCase):
             self.get('/api/unknown')
         self.assertEqual(context.exception.code, 404)
 
+    def test_command_card_evidence_status_is_returned_in_document_fragment_and_search(self):
+        relative = '知识库/演示安全/命令卡/演示命令卡.md'
+        self.write(relative, '# 演示命令卡\n- 适用系统与版本：Linux 6.12\n- 前提：授权靶场\n'
+                   '- 证据状态：文档核对（对照手册第 3 节）\n\n## 命令\n\n服务端检索标记。\n')
+        hit = self.get('/api/search', q='服务端检索标记')['results'][0]
+        self.assertEqual(hit['doc_id'], relative)
+        self.assertEqual(hit['evidence_status'], '文档核对（对照手册第 3 节）')
+        self.assertEqual(hit['applicable_version'], 'Linux 6.12')
+        doc = self.get('/api/document', id=relative)
+        self.assertEqual(doc['outcome'], {'evidence_status': '文档核对（对照手册第 3 节）', 'version': 'Linux 6.12'})
+        fragment = self.get('/api/fragment', id=hit['id'])
+        self.assertEqual(fragment['outcome'], doc['outcome'])
+        plain = self.get('/api/document', id=self.relative)
+        self.assertIsNone(plain['outcome'])
+
     def test_foreign_host_and_invalid_fragment_are_rejected(self):
         with self.assertRaises(HTTPError) as context:
             urlopen(Request(self.base + '/api/stats', headers={'Host': 'example.invalid'}), timeout=3)

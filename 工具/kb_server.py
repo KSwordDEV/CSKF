@@ -52,11 +52,13 @@ def document_payload(identity: str) -> dict:
                     assets.append({'path': relative, 'original_name': target.name})
         except (OSError, ValueError):
             continue  # 失效链接仍保留在正文，由 validate-layout 单独报告。
+    outcome = ({'evidence_status': doc.card.get('evidence_status', ''),
+                'version': doc.card.get('version', '')} if doc.card else None)
     return {'id': doc.path, 'title': doc.title, 'path': doc.path, 'text': doc.text,
             'topics': doc.topics, 'applicability': {},
             'line_basis': 'html-readable-text' if Path(doc.path).suffix.lower() in kb.HTML_FORMATS else 'file',
             'source': {'title': '出处和适用条件见正文', 'url': None, 'license': {}},
-            'revision': None, 'outcome': None,
+            'revision': None, 'outcome': outcome,
             'fragments': [{key: hit[key] for key in ('id', 'title', 'kind')} for hit in doc.fragments],
             'assets': assets}
 
@@ -91,10 +93,12 @@ def fragment_payload(identity: str) -> dict:
         raise ValueError('片段定位格式为 知识库/方向/题名.md@L起行-L末行')
     path, start, end = match[1], int(match[2]), int(match[3])
     doc = library().document(path)
+    outcome = ({'evidence_status': doc.card.get('evidence_status', ''),
+                'version': doc.card.get('version', '')} if doc.card else None)
     for hit in doc.fragments:
         if hit['id'] == identity:
             return {'meta': {key: value for key, value in hit.items() if key != 'text'},
-                    'text': hit['text'], 'doc_id': path}
+                    'outcome': outcome, 'text': hit['text'], 'doc_id': path}
     lines = doc.text.splitlines()
     if start > end or end > len(lines):
         raise ValueError('行范围超出当前正文，请重新搜索')
@@ -102,7 +106,8 @@ def fragment_payload(identity: str) -> dict:
     text = '\n'.join(lines[start - 1:end])
     return {'meta': {'id': identity, 'doc_id': path, 'title': doc.title,
                     'kind': kb.kind_of(Path(path), text), 'topics': doc.topics,
-                    'applicability': {}, 'references': [{'path': path, 'line_start': start, 'line_end': end}]},
+                    'applicability': {}, 'outcome': outcome,
+                    'references': [{'path': path, 'line_start': start, 'line_end': end}]},
             'text': text, 'doc_id': path}
 
 
