@@ -5,5 +5,6 @@
 <!-- kb-navigation:start -->
 
 - [Night Shift V6 · Low Tide](NightShiftV6-LowTide/README.md)
+- [Spaghetti · Linux 与 Windows 二进制对照](Spaghetti/README.md)
 
 <!-- kb-navigation:end -->
