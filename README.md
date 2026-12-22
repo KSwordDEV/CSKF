@@ -1,5 +1,9 @@
 # CSKF(CyberSecurityKnowledgeFramework)
 
+<a href="docs/assets/CSKF.svg"><img src="docs/assets/CSKF.png" alt="CSKF" width="160" height="160" align="right"></a>
+
+**QQ 群** `1127645130` · [加入群聊](https://KSword.dev/qq)
+
 AI 审核越发过分，不出几个月我们会真正意义上的无模可用。本仓库主要是给本地部署或者自由部署的破限模型提升智力，而不是高深技术文档，当然我们会尽可能把一些高深技术的文档也做出来。
 
 没错这里面的东西 AI 基本上都是一句话就能写，但以后可不一定是这样，为了避免万劫不复，本仓库尝试为最坏结局准备一下。
