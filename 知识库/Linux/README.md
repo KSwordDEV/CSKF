@@ -2,6 +2,7 @@
 
 <!-- kb-navigation:start -->
 
+- [Linux攻击面/](Linux攻击面/README.md)
 - [bpftrace观测/](bpftrace观测/README.md)
 - [systemd服务/](systemd服务/README.md)
 - [主机加固/](主机加固/README.md)

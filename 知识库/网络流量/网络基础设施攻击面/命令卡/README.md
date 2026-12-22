@@ -1,0 +1,43 @@
+# 网络基础设施攻击面命令卡
+
+本目录按 RED-HANDOFF 第十节拆分出的 R-NET-01..03 场景卡：一张卡对应一个服务或检查对象的一个动作，覆盖管理面（SNMP/端口/HTTP）、代理与 VPN 隧道、DNS 与 IPv6。命令使用占位符，不含真实设备地址、域名、凭据或运行记录。
+
+## 索引
+
+| 编号 | 场景卡 | 服务与动作 | 证据状态 |
+| --- | --- | --- | --- |
+| R-NET-01 | [SNMP系统信息读取.md](SNMP系统信息读取.md) | SNMP：社区串/v3 读取系统子树 | 靶场实测 |
+| R-NET-01 | [管理端口开放探测.md](管理端口开放探测.md) | nmap：TCP/UDP 管理端口状态 | 靶场实测 |
+| R-NET-01 | [管理面HTTP响应与标题检查.md](管理面HTTP响应与标题检查.md) | HTTP 管理面：响应头、标题与版本识别 | 靶场实测 |
+| R-NET-02 | [代理环境与proxychains链检查.md](代理环境与proxychains链检查.md) | 代理链：环境变量、配置与转发验证 | 靶场实测 |
+| R-NET-02 | [HTTP中间人代理连通性检查.md](HTTP中间人代理连通性检查.md) | mitmproxy：HTTP/HTTPS 拦截与失败判读 | 靶场实测 |
+| R-NET-02 | [WireGuard配置与接口检查.md](WireGuard配置与接口检查.md) | WireGuard：密钥、配置、启动与接口状态 | 靶场实测 |
+| R-NET-02 | [OpenVPN配置与连通性检查.md](OpenVPN配置与连通性检查.md) | OpenVPN：静态密钥、TLS 报错与握手确认 | 靶场实测 |
+| R-NET-02 | [VPN接口与路由痕迹检查.md](VPN接口与路由痕迹检查.md) | 本机网络栈：隧道接口、路由、DNS 与套接字 | 靶场实测 |
+| R-NET-03 | [DNS资源记录查询.md](DNS资源记录查询.md) | DNS：常见 RR、版本绑定与递归状态 | 靶场实测 |
+| R-NET-03 | [DNS区域传送与子域枚举.md](DNS区域传送与子域枚举.md) | DNS：AXFR、字典枚举与 PTR | 靶场实测 |
+| R-NET-03 | [DNSSEC链与信任锚验证.md](DNSSEC链与信任锚验证.md) | DNSSEC：签名/DS 与 delv 信任链校验 | 靶场实测 |
+| R-NET-03 | [DNS动态更新检查.md](DNS动态更新检查.md) | DNS：nsupdate 无密钥/TSIG 更新判读 | 靶场实测 |
+| R-NET-03 | [IPv6地址路由与连通性检查.md](IPv6地址路由与连通性检查.md) | IPv6：地址、路由、邻居、监听与连通性 | 靶场实测 |
+
+## 判读要点
+
+- SNMP 符号 OID 依赖本机 MIB 文件，缺 MIB 时直接改用数字 OID；错误社区串通常表现为超时而非明确拒绝。
+- 配置了管理面的 HTTP 响应可能有多行 `Server` 头，版本识别结果需以页面标题和登录页特征交叉验证。
+- proxychains 的 `strict_chain` 与 `proxy_dns` 决定 DNS 是否走代理解析；代理链失败时看 `socket error or timeout`。
+- mitmproxy 拦截 HTTPS 时客户端需信任其 CA，且上游自签证书会导致 502；`--proxy-insecure` 只影响客户端到代理/目标的校验分支，需区分状态码 `000` 与 `502`。
+- VPN 静态密钥模式在 OpenVPN 2.7 属于弃用路径，配置缺少 `allow-deprecated-insecure-static-crypto`、cipher 不一致或客户端未设 `nobind` 会直接失败。
+- DNS 泛解析会让不存在的子域也返回同一 IP；枚举前先用随机名字确认并过滤。AXFR 需要 TCP 53 且被服务器允许。
+- DNSSEC 验证依赖信任锚文件；`delv` 未加载锚显示 `No trusted keys were loaded`，锚错误显示 `broken trust chain`。
+- IPv6 只有 link-local 路由时访问文档/公网地址会得到 `Network is unreachable`；目标是否监听 `[::]` 可用 `ss` 与 `nmap -6` 核对。
+
+## 相关目录
+
+- 上级：[网络基础设施攻击面](../README.md)、[网络流量 目录](../../README.md)
+- 同方向：[协议命令卡](../../协议命令卡/README.md)、[DNS解析](../../DNS解析/README.md)
+- 机制与检测：[横向移动机制](../../网络与内网移动/横向移动机制/README.md)、[控制通道与远程任务](../../控制通道与远程任务/README.md)
+- 任务来源：[RED-HANDOFF.md](../../../../RED-HANDOFF.md)
+
+## 来源与许可
+
+- 项目自行补写，MIT 许可；命令依据隔离靶场中 NET-SNMP、Nmap、curl、proxychains-ng、mitmproxy、WireGuard、OpenVPN、BIND 9 等工具的实测输出整理。

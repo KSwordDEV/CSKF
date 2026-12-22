@@ -6,6 +6,7 @@
 - [AWS安全架构/](AWS安全架构/README.md)
 - [Azure云服务/](Azure云服务/README.md)
 - [GoogleCloud云服务/](GoogleCloud云服务/README.md)
+- [云SaaS红队/](云SaaS红队/README.md)
 - [Kubernetes安全基线/](Kubernetes安全基线/README.md)
 - [Kubernetes安全工程/](Kubernetes安全工程/README.md)
 - [Kubernetes权限/](Kubernetes权限/README.md)
