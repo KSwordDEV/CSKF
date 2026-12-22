@@ -14,6 +14,7 @@
 | [拆解注释/winrmattack-WSMan协议交互注释.md](拆解注释/winrmattack-WSMan协议交互注释.md) | winrmattack.py 的四个 SOAP 动作与 `WINRS_*` 参数注释 |
 | [拆解注释/WinRM与WMI安全配置文档注释.md](拆解注释/WinRM与WMI安全配置文档注释.md) | WinRM 认证/配额、WMI 远程权限与 ETW、DCOM 三开关、SCM 访问位、`TASK_LOGON_*` 的官方文档注释 |
 | [检测映射.md](检测映射.md) | 观测层次总表、关键观测点与判据（4624 type 3/10、4688、5140/5145、7045、WMI-Activity、TaskScheduler 106/200/201、WinRM、Sysmon 1/3/11/17/18）、YARA/Sigma/Suricata 方向、盲区、静态验证与库内检测目录链接 |
+| [场景入口/README.md](场景入口/README.md) | 横向渗透入口页（R-ENT-01..20）：按“输入 → 判断 → 分支 → 下一步链接”组织，链接到信息收集、判据、工具差异与 Web 入口 |
 | [上游原文/README.md](上游原文/README.md) | 上游来源表、commit、许可、选取范围、未复制仓库的库内处理、取得与校验 |
 | [上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt) | 上游文件 SHA-256 清单（59 条，已复验 0 不一致） |
 
