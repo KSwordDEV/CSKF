@@ -98,7 +98,7 @@ class CollectorTests(unittest.TestCase):
         (self.root / '.gitignore').write_text('/work/\n', encoding='utf-8')
         self.client = FakeClient(routes)
         budget = kwargs.pop('budget', collector.Budget(
-            self.root, usage=lambda root: 0, free=lambda root: 10_000_000_000))
+            self.root, free=lambda root: 10_000_000_000))
         self.c = collector.Collector(self.root, self.target, client=self.client,
                                      resolver=lambda host, port: [PUBLIC],
                                      clock=self.clock, sleep=self.clock.sleep,
@@ -114,7 +114,7 @@ class CollectorTests(unittest.TestCase):
         """同一模拟项目、另一个主题和全新实例，验证跨批次而非复用内存。"""
         client = FakeClient(routes)
         resolver = MagicMock(return_value=[PUBLIC])
-        budget = collector.Budget(self.root, usage=lambda root: 0,
+        budget = collector.Budget(self.root,
                                   free=lambda root: 10_000_000_000)
         instance = collector.Collector(
             self.root, '知识库/另一个主题/本地阅读/站点文章', client=client,
@@ -359,8 +359,7 @@ class CollectorTests(unittest.TestCase):
                 self.assertEqual(c.collect_one('https://example.org/article')[1], 'saved')
 
     def test_disk_limit_before_download_and_before_save(self):
-        budget = collector.Budget(self.root, usage=lambda root: collector.WORKING_LIMIT,
-                                  free=lambda root: collector.PROJECT_LIMIT)
+        budget = collector.Budget(self.root, free=lambda root: 0)
         c = self.make(self.routes())
         c.budget = budget
         with self.assertRaises(collector.Rejected):
@@ -373,14 +372,13 @@ class CollectorTests(unittest.TestCase):
         c = self.make(self.routes())
         c.budget = collector.Budget(
             self.root,
-            usage=lambda root: collector.WORKING_LIMIT if len(self.client.calls) >= 2 else 0,
-            free=lambda root: collector.PROJECT_LIMIT)
+            free=lambda root: 0 if len(self.client.calls) >= 2 else 10_000_000_000)
         self.assertEqual(c.collect_one('https://example.org/article')[1], 'disk_limit')
         self.assertEqual(len(self.client.calls), 2)
         self.assertEqual(list(c.target.glob('*/原始响应.html')), [])
 
     def test_low_free_space_is_rejected(self):
-        budget = collector.Budget(self.root, usage=lambda root: 0, free=lambda root: 20)
+        budget = collector.Budget(self.root, free=lambda root: 20)
         with self.assertRaises(collector.Rejected):
             budget.ensure(100)
 
@@ -708,8 +706,7 @@ class CollectorTests(unittest.TestCase):
         c = self.make(self.routes(), images=True)
         c.budget = collector.Budget(
             self.root,
-            usage=lambda root: collector.WORKING_LIMIT if len(self.client.calls) >= 2 else 0,
-            free=lambda root: collector.PROJECT_LIMIT)
+            free=lambda root: 0 if len(self.client.calls) >= 2 else 10_000_000_000)
         self.assertEqual(c.collect_one('https://example.org/article')[1], 'disk_limit')
         self.assertEqual(len(self.client.calls), 2)
         self.assertEqual(c.image_bytes, 0)

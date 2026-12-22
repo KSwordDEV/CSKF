@@ -19,8 +19,8 @@
 可能含脚本及远程资源，只作原件，不应直接在浏览器打开；工具不会执行它。
 只认可 article 或常见站点正文标记，过短或站点壳不保存。
 
-每文件最多 5,000,000 字节；项目每次写入前重算总量，控制在 145 GB 内，
-给 150 GB 硬上限留 5 GB。拒绝覆盖已有文章目录；中断留下的目录也不会覆盖。
+每文件最多 5,000,000 字节；不设项目总量上限，写入前只检查磁盘剩余空间。
+拒绝覆盖已有文章目录；中断留下的目录也不会覆盖。
 文章目录采用正文 h1（否则页面 title，清理站点后缀，最多 80 字符）加短 hash，
 旧 host+长 hash 目录仍识别为已存在，不建路径表。报告为 Markdown。
 
@@ -71,8 +71,6 @@ from kb_extract_text import extract_text
 
 
 FILE_LIMIT = 5_000_000
-PROJECT_LIMIT = 150_000_000_000
-WORKING_LIMIT = PROJECT_LIMIT - 5_000_000_000
 ROBOTS_LIMIT = 256_000
 IMAGE_COUNT_LIMIT = 30
 IMAGE_TOTAL_LIMIT = 100_000_000
@@ -473,26 +471,13 @@ def image_extension(data: bytes, media: str) -> str:
     return extension
 
 
-def tree_bytes(root: Path) -> int:
-    total = 0
-    def failed(error):
-        raise error
-    for parent, dirs, files in os.walk(root, onerror=failed, followlinks=False):
-        for name in files:
-            total += (Path(parent) / name).stat().st_size
-    return total
-
-
 class Budget:
-    def __init__(self, root: Path, usage=tree_bytes, free=None):
+    def __init__(self, root: Path, free=None):
         self.root = root
-        self.usage = usage
         self.free = free or (lambda path: shutil.disk_usage(path).free)
 
     def ensure(self, extra: int):
-        if extra < 0 or self.usage(self.root) + extra > WORKING_LIMIT:
-            raise Rejected('disk_limit', '项目总量将超过 145 GB 工作上限（150 GB 硬上限）')
-        if self.free(self.root) < extra + 5_000_000_000:
+        if extra < 0 or self.free(self.root) < extra + 5_000_000_000:
             raise Rejected('disk_limit', '磁盘可用空间不足，须保留 5 GB 处理空间')
 
 
