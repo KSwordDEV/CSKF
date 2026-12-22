@@ -522,25 +522,6 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 | R-WIN-24 | Exchange 与协作服务命令 | 邮箱权限、搜索与委派的只读/变更命令 | `Windows横向/Exchange命令.md` | 候选 |
 | R-WIN-25 | SCCM 枚举命令 | 站点服务器、管理点与分发点线索查询命令 | `Windows横向/SCCM命令.md` | 候选 |
 
-### 九、命令卡：凭据获取与本地提权
-
-建议目录：`知识库/身份权限/凭据获取与身份攻击/命令卡/` 与 `知识库/Windows/Windows端点攻防/命令卡/`、`知识库/Linux/Linux攻击面/命令卡/`。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-CRD-01 | LSASS 凭据转储 | 前提（管理员/SeDebug）、mimikatz/comsvcs 命令与版本差异、失败输出 | `凭据命令卡/LSASS转储.md` | 候选 |
-| R-CRD-02 | SAM 与 LSA 机密 | 注册表导出与离线读取命令、权限前提 | `凭据命令卡/SAM与LSA.md` | 候选 |
-| R-CRD-03 | DPAPI 与浏览器凭据 | 解密前提、命令与文件位置 | `凭据命令卡/DPAPI与浏览器.md` | 候选 |
-| R-CRD-04 | Kerberos 票据文件 | ccache/kirbi 的读取、转换与命令 | `凭据命令卡/Kerberos票据文件.md` | 候选 |
-| R-CRD-05 | Linux /etc/shadow 与 SSH 密钥 | 权限前提、读取与格式识别命令 | `凭据命令卡/Linux本地凭据.md` | 候选 |
-| R-CRD-06 | sudo、SUID、capability 枚举 | `sudo -l`、find SUID、`getcap` 命令与误报 | `提权命令卡/Linux权限枚举.md` | 候选 |
-| R-CRD-07 | systemd/PAM/cron 配置检查 | 可写 unit、timer、PAM 配置检查命令 | `提权命令卡/systemd与PAM.md` | 候选 |
-| R-CRD-08 | Linux 内核与容器提权线索 | 内核版本映射、命名空间与 cap 检查命令 | `提权命令卡/Linux内核与容器.md` | 候选 |
-| R-CRD-09 | Windows 令牌与特权 | `whoami /priv`、令牌类型、可用特权与失败输出 | `提权命令卡/Windows令牌.md` | 候选 |
-| R-CRD-10 | UAC 绕过命令卡 | 各自动提升对象与命令写法、版本前提与日志 | `提权命令卡/UAC绕过.md` | 候选 |
-| R-CRD-11 | 服务权限与路径 | `icacls`/`accesschk` 检查可写服务、未加引号路径、`AlwaysInstallElevated` | `提权命令卡/服务与安装器.md` | 候选 |
-| R-CRD-12 | 计划任务与 COM 提权线索 | 可写任务、COM 对象与配置查询命令 | `提权命令卡/任务与COM.md` | 候选 |
-
 ### 十、命令卡：Linux、云、容器与网络设备横向
 
 建议目录：`知识库/Linux/Linux攻击面/命令卡/`、`知识库/云与容器/云SaaS红队/命令卡/`、`知识库/网络流量/网络基础设施攻击面/命令卡/`。

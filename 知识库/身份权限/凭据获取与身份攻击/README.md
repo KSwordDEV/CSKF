@@ -62,7 +62,7 @@
 - [Linux 审计规则与说明](../../Linux/审计日志/Linux审计规则与说明-Neo23x0/README.md)、[osquery 主机查询](../../检测响应/osquery主机查询/README.md)：文件读取与 execve 观测。
 - [身份权限/ActiveDirectory 目录](../../身份权限/ActiveDirectory目录/README.md)、[身份权限/最小权限](../../身份权限/最小权限/README.md)。
 - 相邻主题：[持久化与启动链](../../检测响应/持久化与启动链/README.md)。
-- 命令卡：[补充工具/README.md](命令卡/补充工具/README.md)（kerbrute/medusa/hydra/patator/crowbar/netcat/socat/ligolo/chisel/proxychains/sshuttle/frp/gost/DNS隧道/sslh/ssh-audit/出口验证）、[身份命令卡/README.md](命令卡/身份命令卡/README.md)。
+- 命令卡：[补充工具/README.md](命令卡/补充工具/README.md)（kerbrute/medusa/hydra/patator/crowbar/netcat/socat/ligolo/chisel/proxychains/sshuttle/frp/gost/DNS隧道/sslh/ssh-audit/出口验证）、[身份命令卡/README.md](命令卡/身份命令卡/README.md)、[凭据命令卡/README.md](命令卡/凭据命令卡/README.md)（LSASS 转储、SAM 与 LSA、DPAPI 与浏览器、Kerberos 票据、Linux 本地凭据）、[提权命令卡/README.md](命令卡/提权命令卡/README.md)（Linux 权限枚举、systemd/PAM、内核与容器、Windows 令牌与 UAC、服务与任务权限）。
 
 ## 来源、许可与版本
 

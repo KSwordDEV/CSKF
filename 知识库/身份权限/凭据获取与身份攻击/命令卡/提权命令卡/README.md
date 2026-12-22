@@ -1,0 +1,33 @@
+# 提权命令卡（R-CRD-06..12 与 R-CRD-09..12）
+
+本目录收录 `RED-HANDOFF.md`「九、命令卡：凭据获取与本地提权」中 Linux 与 Windows 本地权限枚举/提权线索的 7 张命令卡。Linux 侧在 Kali Rolling 2026.3（WSL2，内核 6.18.33.2-microsoft-standard-WSL2）以 root 身份检查；Windows 侧在宿主机管理员高完整性会话（Windows 10 Pro for Workstations 10.0.19045.7943）检查。全部为只读枚举与配置核对，未执行任何提权利用，未修改服务、任务或 UAC 配置。
+
+## 索引
+
+| 编号 | 命令卡 | 内容 | 证据状态 |
+| --- | --- | --- | --- |
+| R-CRD-06 | [Linux权限枚举.md](Linux权限枚举.md) | `sudo -l` 与 sudoers.d、34 个 SUID、SGID、`getcap` 4 项、world-writable 误报 | 靶场实测 |
+| R-CRD-07 | [systemd与PAM.md](systemd与PAM.md) | 可写 unit/配置、8 个定时器、PAM 文件属主、cron.d 清单 | 靶场实测 |
+| R-CRD-08 | [Linux内核与容器.md](Linux内核与容器.md) | uname/CapEff、docker/containerd socket 与组、unshare 与 max_user_namespaces | 靶场实测 |
+| R-CRD-09 | [Windows令牌.md](Windows令牌.md) | `whoami /all` 25 特权、High 完整性标签、`runas /trustlevel` 降权对比、进程属主 | 靶场实测 |
+| R-CRD-10 | [UAC绕过.md](UAC绕过.md) | UAC 注册表 5 项、6 个 autoElevate 清单 | 配置与清单实测；利用命令未执行 |
+| R-CRD-11 | [服务与安装器.md](服务与安装器.md) | 未加引号路径过滤、`accesschk -uwc *`、spoolsv 权限、AlwaysInstallElevated | 靶场实测（只读） |
+| R-CRD-12 | [任务与COM.md](任务与COM.md) | 256 个任务与动作、任务文件 ACL、COM LocalServer32 抽样 | 靶场实测（只读） |
+
+## 实测环境与证据
+
+- 原始输出：`work/redteam/lab-20261234/raw/run_w1.txt`..`run_w4.txt`（Windows）、`run_k1.txt`..`run_k3.txt`（Kali），位于本地且被 `.gitignore` 忽略。
+- 工具版本：accesschk 6.15、sigcheck 2.93（Sysinternals）；`find`、`getcap`、`sudo`、`unshare`、`docker` 28.5.2、`ctr` 2.1.9（Kali 2026.3）。
+- 卡片中的账户名、SID 来自本机实测样本；不包含口令或哈希。
+
+## 相关
+
+- 机制正文：[令牌与权限模型](../../令牌与权限模型/README.md)、[口令攻击与凭据复用](../../口令攻击与凭据复用/README.md)
+- 相邻命令卡：[凭据命令卡/README.md](../凭据命令卡/README.md)、[身份命令卡/README.md](../身份命令卡/README.md)、[补充工具/README.md](../补充工具/README.md)
+- 检测规则：[Windows审计证据](../../../../检测响应/Windows审计证据/README.md)、[持久化与启动链](../../../../检测响应/持久化与启动链/README.md)、[Sysmon日志采集](../../../../检测响应/Sysmon日志采集/README.md)
+- 系统命令：[Linux/操作命令卡](../../../../Linux/操作命令卡/README.md)
+
+## 来源与许可
+
+- 各工具许可按上游：Sysinternals 工具（Microsoft 许可）、Kali 预装工具（各自上游许可，如 GPL/MIT/BSD）。
+- 项目自行补写；靶场输出在 `work/redteam/lab-20261234/raw/`。
