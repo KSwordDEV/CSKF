@@ -1044,14 +1044,14 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-PERS-01 | Windows 冷门启动点 | Print Monitor/Processor、IFEO/SilentProcessExit、Accessibility、AppInit/AppCertDLLs、PowerShell Profile、Time Providers、SSP/Auth Package | `持久化命令卡/Windows冷门启动点.md` | 候选 |
-| R-PERS-02 | Windows 认证与扩展持久化 | Password Filter/Network Provider、Hybrid Identity、COR_PROFILER、Office T1137.001–.006、浏览器/IDE 扩展 | `持久化命令卡/Windows认证与扩展.md` | 候选 |
-| R-PERS-03 | Windows 服务组件与安装器 | IIS 模块、SQL 存储过程、Exchange Transport Agent、MSI 修复、BITS、任务 SD 隐藏的创建/核对/清理 | `持久化命令卡/Windows服务组件.md` | 候选 |
-| R-PERS-04 | Linux 持久化补缺 | udev、Python startup、APT/DNF 钩子、motd、X11、initramfs、git hooks、cgroup release_agent | `持久化命令卡/Linux补缺.md` | 候选 |
-| R-PERS-05 | macOS 持久化补缺 | LaunchAgents/Daemons、SMAppService/BTM、配置描述文件/MDM、Authorization Plugins、Periodic/emond、Folder Actions | `持久化命令卡/macOS补缺.md` | 候选 |
-| R-PERS-06 | 云与 SaaS 持久化 | Entra 应用凭据/FIC/授权同意/CA 策略/PIM eligible/Agent ID；AWS 角色信任/GetFederationToken/Lambda/EventBridge/SSM；GCP SA key/WIF；邮箱规则/委派 | `持久化命令卡/云与SaaS持久化.md` | 候选 |
-| R-PERS-07 | 容器与 CI/CD 身份持久化 | K8s webhook/static pod/RBAC 聚合、vSphere VIB、GitHub App/Deploy key/OIDC subject、Job 与 Runner | `持久化命令卡/容器与CI持久化.md` | 候选 |
-| R-PERS-08 | 持久化检测映射与回滚 | 每项对应注册表/文件/服务/事件/云审计观测点、卸载步骤、残留验证与失败分支 | `持久化命令卡/检测映射与回滚.md` | 候选 |
+| R-PERS-01 | Windows 冷门启动点 | Print Monitor/Processor、IFEO/SilentProcessExit、Accessibility、AppInit/AppCertDLLs、PowerShell Profile、Time Providers、SSP/Auth Package | `持久化命令卡/Windows冷门启动点.md` | WangWei_CM认领 |
+| R-PERS-02 | Windows 认证与扩展持久化 | Password Filter/Network Provider、Hybrid Identity、COR_PROFILER、Office T1137.001–.006、浏览器/IDE 扩展 | `持久化命令卡/Windows认证与扩展.md` | WangWei_CM认领 |
+| R-PERS-03 | Windows 服务组件与安装器 | IIS 模块、SQL 存储过程、Exchange Transport Agent、MSI 修复、BITS、任务 SD 隐藏的创建/核对/清理 | `持久化命令卡/Windows服务组件.md` | WangWei_CM认领 |
+| R-PERS-04 | Linux 持久化补缺 | udev、Python startup、APT/DNF 钩子、motd、X11、initramfs、git hooks、cgroup release_agent | `持久化命令卡/Linux补缺.md` | WangWei_CM认领 |
+| R-PERS-05 | macOS 持久化补缺 | LaunchAgents/Daemons、SMAppService/BTM、配置描述文件/MDM、Authorization Plugins、Periodic/emond、Folder Actions | `持久化命令卡/macOS补缺.md` | WangWei_CM认领 |
+| R-PERS-06 | 云与 SaaS 持久化 | Entra 应用凭据/FIC/授权同意/CA 策略/PIM eligible/Agent ID；AWS 角色信任/GetFederationToken/Lambda/EventBridge/SSM；GCP SA key/WIF；邮箱规则/委派 | `持久化命令卡/云与SaaS持久化.md` | WangWei_CM认领 |
+| R-PERS-07 | 容器与 CI/CD 身份持久化 | K8s webhook/static pod/RBAC 聚合、vSphere VIB、GitHub App/Deploy key/OIDC subject、Job 与 Runner | `持久化命令卡/容器与CI持久化.md` | WangWei_CM认领 |
+| R-PERS-08 | 持久化检测映射与回滚 | 每项对应注册表/文件/服务/事件/云审计观测点、卸载步骤、残留验证与失败分支 | `持久化命令卡/检测映射与回滚.md` | WangWei_CM认领 |
 
 ### 四十二、命令卡：提权深化
 
