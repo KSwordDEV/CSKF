@@ -617,11 +617,11 @@
 | R-WIN-03 | impacket WMIExec | 命令、半交互模式、输出编码与超时问题 | `Windows横向/impacket-WMIExec.md` | 候选 |
 | R-WIN-04 | impacket ATExec | 命令、任务名、删除任务与残留检查 | `Windows横向/impacket-ATExec.md` | 候选 |
 | R-WIN-05 | impacket DCOMExec | 三个对象（ShellWindows/ShellBrowserWindow/MMC20）的完整命令与差异 | `Windows横向/impacket-DCOMExec.md` | 候选 |
-| R-WIN-06 | WinRM 明文与哈希 | `evil-winrm`、PowerShell Remoting 的会话建立、常见错误与端口差异 | `Windows横向/WinRM.md` | 候选 |
-| R-WIN-07 | WMI 远程执行 | `wmic`/PowerShell `Invoke-CimMethod`/`wmiexec` 命令与权限前提 | `Windows横向/WMI.md` | 候选 |
-| R-WIN-08 | SMB 管理共享 | `\\<TARGET_IP>\C$` 拷贝与执行命令、权限与日志观察 | `Windows横向/SMB管理共享.md` | 候选 |
-| R-WIN-09 | 计划任务横向 | `schtasks /S` 远程创建、运行、删除命令与失败输出 | `Windows横向/计划任务.md` | 候选 |
-| R-WIN-10 | 远程服务创建 | `sc \\<TARGET_IP> create/start/delete` 命令与权限、痕迹 | `Windows横向/远程服务.md` | 候选 |
+| R-WIN-06 | WinRM 明文与哈希 | `evil-winrm`、PowerShell Remoting 的会话建立、常见错误与端口差异 | `Windows横向/WinRM.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WIN-07 | WMI 远程执行 | `wmic`/PowerShell `Invoke-CimMethod`/`wmiexec` 命令与权限前提 | `Windows横向/WMI.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WIN-08 | SMB 管理共享 | `\\<TARGET_IP>\C$` 拷贝与执行命令、权限与日志观察 | `Windows横向/SMB管理共享.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WIN-09 | 计划任务横向 | `schtasks /S` 远程创建、运行、删除命令与失败输出 | `Windows横向/计划任务.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WIN-10 | 远程服务创建 | `sc \\<TARGET_IP> create/start/delete` 命令与权限、痕迹 | `Windows横向/远程服务.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WIN-11 | RDP 与受限场景 | `xfreerdp`/`mstsc` 参数、Pass-the-Hash 限制与剪贴板/驱动选择 | `Windows横向/RDP.md` | 候选 |
 | R-WIN-12 | Pass-the-Hash | impacket/netexec 的 hash 参数写法、目标协议差异与失败输出 | `Windows横向/PassTheHash.md` | 候选 |
 | R-WIN-13 | Pass-the-Ticket / Overpass-the-Hash | `KRB5CCNAME` 环境、`getTGT`/`getST` 命令、票据格式与时间偏差 | `Windows横向/Kerberos票据.md` | 候选 |
