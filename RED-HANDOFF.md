@@ -619,7 +619,7 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-MOB-08 | 运行时动态分析 | Frida 脚本注入、进程与 hook、常见 API 监控 | `移动命令卡/Frida使用.md` | 候选 |
+| R-MOB-08 | 运行时动态分析 | Frida 脚本注入、进程与 hook、常见 API 监控 | `移动命令卡/Frida使用.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 二十二、授权靶场实测接单队列
 
@@ -656,9 +656,9 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-MAC-04 | launchd 持久化 | LaunchAgents/Daemons、登录项、配置描述文件的加载/卸载、日志与残留 | `macOS命令卡/launchd.md` | 候选 |
-| R-MAC-07 | 端点安全与日志 | Endpoint Security、系统扩展、统一日志、审计与检测观测 | `macOS命令卡/端点观测.md` | 候选 |
-| R-MAC-08 | MDM 与配置描述文件 | `profiles` 查询、MDM 注册、描述文件、企业应用与证书 | `macOS命令卡/MDM与配置.md` | 候选 |
+| R-MAC-04 | launchd 持久化 | LaunchAgents/Daemons、登录项、配置描述文件的加载/卸载、日志与残留 | `macOS命令卡/launchd.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-MAC-07 | 端点安全与日志 | Endpoint Security、系统扩展、统一日志、审计与检测观测 | `macOS命令卡/端点观测.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-MAC-08 | MDM 与配置描述文件 | `profiles` 查询、MDM 注册、描述文件、企业应用与证书 | `macOS命令卡/MDM与配置.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ## 社区提案格式
 
