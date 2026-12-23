@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–170，共 132 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–175，共 137 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 132 张（R-C2X-01–13、52–170，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 137 张（R-C2X-01–13、52–175，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -280,6 +280,11 @@
 | R-C2X-168 | .NET 无文件执行：Add-Type 内存编译<br>[dotnet/AddType内存编译.md](dotnet/AddType内存编译.md) | PowerShell 侧 Add-Type -TypeDefinition (Get-Content <CS_FILE> -Raw) -Lang… | 见卡内前提 | 已交付 |
 | R-C2X-169 | CLR Profiling API + JIT hook 骨架<br>[dotnet/CLR分析器JITHook骨架.md](dotnet/CLR分析器JITHook骨架.md) | 实现 COM 回调 ICorProfilerCallback::Initialize 返回 COR_PRF_MONITOR_JIT_COMPIL… | 见卡内前提 | 已交付 |
 | R-C2X-170 | CLR 方法体替换<br>[dotnet/CLR方法体替换.md](dotnet/CLR方法体替换.md) | 在 JITCompilationStarted 中：GetFunctionInfo 得 ModuleID/mdToken → GetILFunc… | 见卡内前提 | 已交付 |
+| R-C2X-171 | PowerShell 编码执行与下载 cradle<br>[scripts/编码命令下载执行链.md](scripts/编码命令下载执行链.md) | 生成侧 [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes((Get-Con… | 见卡内前提 | 已交付 |
+| R-C2X-172 | PowerShell Runspace/反射内存加载<br>[scripts/Runspace内存加载.md](scripts/Runspace内存加载.md) | 方式一：[Reflection.Assembly]::Load([Convert]::FromBase64String($b64)) → $as… | 见卡内前提 | 已交付 |
+| R-C2X-173 | PowerShell 约束语言模式（CLM）状态探测脚本<br>[scripts/约束语言模式探测.md](scripts/约束语言模式探测.md) | 读取 $ExecutionContext.SessionState.LanguageMode（FullLanguage/ConstrainedL… | 见卡内前提 | 已交付 |
+| R-C2X-174 | VBScript/JScript 脚本宿主加载<br>[scripts/脚本宿主COM加载.md](scripts/脚本宿主COM加载.md) | 宿主 cscript.exe //nologo //B <SCRIPT_FILE> 或 wscript.exe //B <SCRIPT_FILE… | 见卡内前提 | 已交付 |
+| R-C2X-175 | HTA 应用启动链<br>[scripts/HTA应用启动链.md](scripts/HTA应用启动链.md) | 模板：<html><head><HTA:APPLICATION ID="app" APPLICATIONNAME="<APP_NAME>" SH… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
