@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 67 张（R-C2X-01–13、52–105，表中路径为相对链接、状态为「已交付」），其余 41 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 72 张（R-C2X-01–13、52–110，表中路径为相对链接、状态为「已交付」），其余 36 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -182,9 +182,9 @@
 | R-C2X-103 | frp 隧道配置（toml + systemd 单元）<br>[隧道/frp隧道与系统服务封装.md](隧道/frp隧道与系统服务封装.md) | 给出 frps/frpc TOML 的 token 认证、TLS 强制与代理转发配置及 systemd 单元模板 | 无 | 已交付 |
 | R-C2X-104 | Cloudflare Tunnel 配置与访问策略<br>[隧道/CloudflareTunnel与访问策略.md](隧道/CloudflareTunnel与访问策略.md) | 给出 cloudflared ingress 按主机/路径转发与 Zero Trust Access Service Token 策略及校验命令 | 无 | 已交付 |
 | R-C2X-105 | Chisel 服务端/客户端封装与认证配置<br>[隧道/Chisel封装与认证配置.md](隧道/Chisel封装与认证配置.md) | 给出 chisel 服务端/客户端系统服务封装、用户认证文件与 mTLS 参数配置 | 无 | 已交付 |
-| R-C2X-106 | ligolo-ng 代理证书与配置<br>`隧道/ligolo-ng证书与代理配置.md` | 用 OpenSSL 生成代理证书并按 ligolo-proxy/agent 参数配置监听、API 与 TUN 隧道 | 无 | 待交付 |
-| R-C2X-107 | 反向 SSH 隧道与自动重连脚本<br>`隧道/反向SSH隧道与重连脚本.md` | Bash/SSH 以远程端口转发建立反向隧道，按 exit code 判断并指数退避加抖动重连 | 无 | 待交付 |
-| R-C2X-110 | DNS/ICMP 备用隧道切换脚本<br>`隧道/DNS与ICMP备用隧道切换脚本.md` | Bash 守护脚本按健康探测结果在 systemd 管理的 DNS 与 ICMP 隧道单元间切换并记录状态 | 12、63 | 待交付 |
+| R-C2X-106 | ligolo-ng 代理证书与配置<br>[隧道/ligolo-ng证书与代理配置.md](隧道/ligolo-ng证书与代理配置.md) | 用 OpenSSL 生成代理证书并按 ligolo-proxy/agent 参数配置监听、API 与 TUN 隧道 | 无 | 已交付 |
+| R-C2X-107 | 反向 SSH 隧道与自动重连脚本<br>[隧道/反向SSH隧道与重连脚本.md](隧道/反向SSH隧道与重连脚本.md) | Bash/SSH 以远程端口转发建立反向隧道，按 exit code 判断并指数退避加抖动重连 | 无 | 已交付 |
+| R-C2X-110 | DNS/ICMP 备用隧道切换脚本<br>[隧道/DNS与ICMP备用隧道切换脚本.md](隧道/DNS与ICMP备用隧道切换脚本.md) | Bash 守护脚本按健康探测结果在 systemd 管理的 DNS 与 ICMP 隧道单元间切换并记录状态 | 12、63 | 已交付 |
 
 ## `代理链/`（R-C2X-108–109）
 
@@ -194,8 +194,8 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-108 | SOCKS5 中继服务实现（Go 或 C++：握手、认证、CONNECT、转发）<br>`代理链/SOCKS5中继握手与转发.md` | Go 单文件实现 SOCKS5 用户名口令认证、CONNECT 白名单校验与双向 io.Copy 中继 | 无 | 待交付 |
-| R-C2X-109 | 多跳端口转发链配置脚本<br>`代理链/多跳端口转发链脚本.md` | OpenSSH ProxyJump 多跳配置与启动脚本，实现经跳板链路的本地端口转发与健康检查 | 无 | 待交付 |
+| R-C2X-108 | SOCKS5 中继服务实现（Go 或 C++：握手、认证、CONNECT、转发）<br>[代理链/SOCKS5中继握手与转发.md](代理链/SOCKS5中继握手与转发.md) | Go 单文件实现 SOCKS5 用户名口令认证、CONNECT 白名单校验与双向 io.Copy 中继 | 无 | 已交付 |
+| R-C2X-109 | 多跳端口转发链配置脚本<br>[代理链/多跳端口转发链脚本.md](代理链/多跳端口转发链脚本.md) | OpenSSH ProxyJump 多跳配置与启动脚本，实现经跳板链路的本地端口转发与健康检查 | 无 | 已交付 |
 
 ## `cloud/`（R-C2X-113–128）
 
