@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–165，共 127 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–170，共 132 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 127 张（R-C2X-01–13、52–165，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 132 张（R-C2X-01–13、52–170，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -275,6 +275,11 @@
 | R-C2X-163 | WOW64 跨架构注入<br>[WOW64跨架构注入.md](WOW64跨架构注入.md) | 先判架构：IsWow64Process2(hTarget, &processMachine, &nativeMachine)，processMa… | 见卡内前提 | 已交付 |
 | R-C2X-164 | NtContinue 上下文恢复注入<br>[NtContinue上下文恢复注入.md](NtContinue上下文恢复注入.md) | OpenProcess(PROCESS_VM_OPERATION + PROCESS_VM_WRITE + PROCESS_VM_READ)、O… | 见卡内前提 | 已交付 |
 | R-C2X-165 | 注入目标探测与安全选择<br>[注入目标探测与安全选择.md](注入目标探测与安全选择.md) | 枚举：CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS) 或 NtQuerySystemInformati… | 见卡内前提 | 已交付 |
+| R-C2X-166 | 注入验证靶进程与观测脚本<br>[注入验证靶进程与观测脚本.md](注入验证靶进程与观测脚本.md) | 靶进程 <TARGET_BIN>（C++17，--mode gui/console/alertable）：gui 建顶层窗口跑 GetMessa… | 见卡内前提 | 已交付 |
+| R-C2X-167 | .NET 反射加载器增强<br>[dotnet/反射加载器增强.md](dotnet/反射加载器增强.md) | Assembly.Load(byte[]) → GetType → GetMethod("Run").Invoke(null, args) | 见卡内前提 | 已交付 |
+| R-C2X-168 | .NET 无文件执行：Add-Type 内存编译<br>[dotnet/AddType内存编译.md](dotnet/AddType内存编译.md) | PowerShell 侧 Add-Type -TypeDefinition (Get-Content <CS_FILE> -Raw) -Lang… | 见卡内前提 | 已交付 |
+| R-C2X-169 | CLR Profiling API + JIT hook 骨架<br>[dotnet/CLR分析器JITHook骨架.md](dotnet/CLR分析器JITHook骨架.md) | 实现 COM 回调 ICorProfilerCallback::Initialize 返回 COR_PRF_MONITOR_JIT_COMPIL… | 见卡内前提 | 已交付 |
+| R-C2X-170 | CLR 方法体替换<br>[dotnet/CLR方法体替换.md](dotnet/CLR方法体替换.md) | 在 JITCompilationStarted 中：GetFunctionInfo 得 ModuleID/mdToken → GetILFunc… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
