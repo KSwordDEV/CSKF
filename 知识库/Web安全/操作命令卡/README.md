@@ -5,9 +5,10 @@
 ## 证据状态与靶场说明
 
 - 本目录现有命令卡均为 `靶场实测`：在 Kali GNU/Linux Rolling 2026.3（WSL2，python3 3.14.8、Flask 3.1.3）的本地授权靶场上运行并保存原始输出。靶场只监听 `127.0.0.1:8080`，代码在仓库忽略目录 `work/redteam/lab-20261221/`，不提交。原始输出保存在同一目录的 `raw/run1.txt`–`raw/run7.txt`。
+- R-WEB-05 使用独立的原始套接字靶场：Ubuntu 24.04.4 LTS（WSL2），HTTP `127.0.0.1:18085`、TLS `127.0.0.1:18443`，脚本与原始输出在 `work/redteam/lab-20261223-web05/`（未提交）。
 - 靶场路由与服务设计：`/`（带 `Server: nginx/1.24.0` 伪造头与 `X-Powered-By: Flask`、`X-Lab-Version: 1.2`）、`/admin`（Basic，`admin:lab-pass`，失败 401）、`/login`（表单或 JSON 登录）、`/upload`（multipart 上传）、`/search?q=`（SQLite 字符串拼接 LIKE，可 UNION）、`/api/user/<id>`、`/cors`（回显 Origin 且 `Access-Control-Allow-Credentials: true`）、`/redirect?url=`（302）、`/.env`、`/backup.zip`、`/debug/exec?cmd=`（`/bin/sh -c`）、`/headers`（`X-Cache: HIT`、`Cache-Control: public, max-age=60`）。
-- 实测工具版本：curl 8.22.0、nmap 7.991、ffuf 2.3.0、gobuster（`dir` 子命令可用，无 `version` 子命令）、dirsearch 0.4.4、whatweb 0.6.4、nikto 2.6.1、nuclei v3.11.1、sqlmap 1.10.10#stable、hydra 9.7、openssl 3.6.5。
-- 靶场命令与通用目标命令的唯一差别是主机和端口：把 `127.0.0.1:8080` 换成 `<TARGET_IP>:<TARGET_PORT>` 即可；预期输出里的主机名、长度、时间戳会随目标变化。
+- 实测工具版本：curl 8.22.0、nmap 7.991、ffuf 2.3.0、gobuster（`dir` 子命令可用，无 `version` 子命令）、dirsearch 0.4.4、whatweb 0.6.4、nikto 2.6.1、nuclei v3.11.1、sqlmap 1.10.10#stable、hydra 9.7、openssl 3.6.5；R-WEB-05 另用 curl 8.5.0、netcat-openbsd 1.226、OpenSSL 3.0.13（Ubuntu 24.04.4 LTS，WSL2）。
+- 靶场命令与通用目标命令的差别是主机和端口：多数卡把 `127.0.0.1:8080` 换成 `<TARGET_IP>:<TARGET_PORT>`；R-WEB-05 把 `127.0.0.1:18085`/`18443` 换成 `<TARGET_IP>:<PORT>`，TLS 分支还把 `lab.example` 换成 `<DOMAIN>`。预期输出里的主机名、长度、时间戳会随目标变化。
 
 ## 实测得到的判读要点
 
@@ -24,6 +25,7 @@
 | R-WEB-01 | [curl基础.md](curl基础.md) | GET/HEAD、响应头与状态码、超时、`-sS` |
 | R-WEB-02 | [curl认证与Cookie.md](curl认证与Cookie.md) | Basic 认证成功/失败、Cookie 保存与复用 |
 | R-WEB-03 | [curl数据提交.md](curl数据提交.md) | 表单、JSON、multipart 上传 |
+| R-WEB-05 | [原始HTTP报文.md](原始HTTP报文.md) | 自定义头、重复头、HTTP/1.0、分块请求、原始报文与 `--raw` 判读 |
 | R-WEB-07 | [ffuf目录枚举.md](ffuf目录枚举.md) | 目录枚举、状态码过滤、非交互运行 |
 | R-WEB-09 | [gobuster.md](gobuster.md) | `dir` 模式、结果解读、版本差异 |
 | R-WEB-11 | [dirsearch与dirb.md](dirsearch与dirb.md) | `dirsearch` 字典枚举与默认响应过滤 |
