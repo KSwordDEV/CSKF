@@ -2,7 +2,7 @@
 
 本页是「检测响应 / 免杀与终端规避」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第二节、第三节、第十至十三节、第十五节与第十六节：R-C2X-14–42、147–225、248–275，共 136 张卡，分布在 `注入/`、`loader/`（含 `dotnet/`、`scripts/`、`pe/`、`multi/`）、`规避/`（含 `AMSI/`、`ETW/`、`syscall/`、`hook/`、`spoof/`、`sleep/`、`memory/`、`handle/`）、`端点对抗/`、`跨平台/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 17 张（R-C2X-14–30，表中路径为相对链接、状态为「已交付」），其余 119 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 22 张（R-C2X-14–35，表中路径为相对链接、状态为「已交付」），其余 114 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[控制通道与远程任务代码卡](../../../网络流量/控制通道与远程任务/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -154,8 +154,8 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-31 | ETW EtwEventWrite 补丁<br>`规避/ETW/EtwEventWrite补丁.md` | 将 ntdll!EtwEventWrite 入口覆写为返回 0 的桩，说明受影响 Provider 与遥测盲区 | 无 | 待交付 |
-| R-C2X-32 | ETW EtwEventWriteFull 与 NtTraceEvent 变体<br>`规避/ETW/NtTraceEvent与EtwEventWriteFull.md` | 对照 EtwEventWriteFull 与 NtTraceEvent 补丁位置、返回码及内核 TI 路径不受影响 | 无 | 待交付 |
+| R-C2X-31 | ETW EtwEventWrite 补丁<br>[规避/ETW/EtwEventWrite补丁.md](规避/ETW/EtwEventWrite补丁.md) | 将 ntdll!EtwEventWrite 入口覆写为返回 0 的桩，说明受影响 Provider 与遥测盲区 | 无 | 已交付 |
+| R-C2X-32 | ETW EtwEventWriteFull 与 NtTraceEvent 变体<br>[规避/ETW/NtTraceEvent与EtwEventWriteFull.md](规避/ETW/NtTraceEvent与EtwEventWriteFull.md) | 对照 EtwEventWriteFull 与 NtTraceEvent 补丁位置、返回码及内核 TI 路径不受影响 | 无 | 已交付 |
 | R-C2X-195 | ETW EtwEventWriteString 补丁<br>`规避/ETW/EtwEventWriteString补丁.md` | 将 ntdll!EtwEventWriteString 入口改为返回成功的桩并校验前后事件差异 | 无 | 待交付 |
 | R-C2X-196 | ETW EtwEventWriteTransfer 补丁<br>`规避/ETW/EtwEventWriteTransfer补丁.md` | 定位并补丁 ntdll!EtwEventWriteTransfer，说明与其它 EtwEventWrite* 导出相互独立需分别处理 | 无 | 待交付 |
 | R-C2X-197 | ETW EtwEventRegister 返回值篡改 / provider 用户态抑制<br>`规避/ETW/EtwEventRegister返回值篡改.md` | 篡改 EtwEventRegister 返回或 hook 注销指定 provider，抑制指定 GUID 的事件写入 | 无 | 待交付 |
@@ -172,8 +172,8 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-33 | SysWhispers3 直接/间接系统调用<br>`规避/syscall/SysWhispers3直接与间接.md` | 生成直接/间接 syscall 汇编桩，用 SSN 调用 NtAllocateVirtualMemory/NtWriteVirtualMemory/NtCreateThreadEx | 无 | 待交付 |
-| R-C2X-34 | Halo's Gate / Hell's Gate SSN 解析<br>`规避/syscall/SSN解析.md` | 读取 ntdll 导出表，按入口指令提取 SSN 或在被 hook 时用相邻导出推算 | 无 | 待交付 |
+| R-C2X-33 | SysWhispers3 直接/间接系统调用<br>[规避/syscall/SysWhispers3直接与间接.md](规避/syscall/SysWhispers3直接与间接.md) | 生成直接/间接 syscall 汇编桩，用 SSN 调用 NtAllocateVirtualMemory/NtWriteVirtualMemory/NtCreateThreadEx | 无 | 已交付 |
+| R-C2X-34 | Halo's Gate / Hell's Gate SSN 解析<br>[规避/syscall/SSN解析.md](规避/syscall/SSN解析.md) | 读取 ntdll 导出表，按入口指令提取 SSN 或在被 hook 时用相邻导出推算 | 无 | 已交付 |
 | R-C2X-208 | FreshyCalls：按导出函数地址排序解析 SSN<br>`规避/syscall/FreshyCalls排序解析SSN.md` | 解析 ntdll 导出表收集 Nt*/Zw* 地址，排序后以目标下标推算 SSN 并用入口立即数自检 | 无 | 待交付 |
 | R-C2X-209 | TartarusGate：检查 jmp 跳转模式提取 SSN<br>`规避/syscall/TartarusGate跳转提取SSN.md` | 检查目标 Nt* 入口跳转模式，若被 hook 则按邻近未 hook 桩的 SSN 与地址差推算 | 无 | 待交付 |
 | R-C2X-210 | RecycledGate：复用 ntdll 网关/gadget 的系统调用<br>`规避/syscall/RecycledGate复用网关.md` | 解析目标 SSN 并在未 hook 的 ntdll 桩内寻找 syscall;ret gadget 作为复用网关调用系统调用 | 209 | 待交付 |
@@ -188,7 +188,7 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-35 | ntdll 重映射解除用户态钩子<br>`规避/hook/ntdll重映射解除钩子.md` | 从 KnownDlls 或 System32 映射干净 ntdll 副本并回写 .text 解除用户态钩子 | 无 | 待交付 |
+| R-C2X-35 | ntdll 重映射解除用户态钩子<br>[规避/hook/ntdll重映射解除钩子.md](规避/hook/ntdll重映射解除钩子.md) | 从 KnownDlls 或 System32 映射干净 ntdll 副本并回写 .text 解除用户态钩子 | 无 | 已交付 |
 | R-C2X-200 | x64 用户态 inline hook 引擎<br>`规避/hook/x64内联钩子引擎.md` | 分配近旁 trampoline、解码搬迁指令、修正相对寻址并写入 E9 跳转，支持卸载恢复 | 无 | 待交付 |
 | R-C2X-201 | IAT/EAT Hook 与恢复<br>`规避/hook/IAT与EAT钩子与恢复.md` | 解析导入/导出表改写 IAT 槽位或 EAT 函数 RVA，记录原值并支持恢复与延迟导入说明 | 无 | 待交付 |
 | R-C2X-202 | 用户态钩子扫描器（磁盘与内存节区比对、EDR 模块与钩子清单）<br>`规避/hook/用户态钩子扫描器.md` | 比对进程模块内存与磁盘节区差异、解析跳转与 IAT/硬件断点，输出钩子与模块清单 | 无 | 待交付 |
