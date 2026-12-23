@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 72 张（R-C2X-01–13、52–110，表中路径为相对链接、状态为「已交付」），其余 36 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 77 张（R-C2X-01–13、52–115，表中路径为相对链接、状态为「已交付」），其余 31 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -168,8 +168,8 @@
 | R-C2X-100 | Cloudflare Worker 重定向器（按 UA/路径过滤并回退诱饵页）<br>[重定向器/Worker重定向与诱饵回退.md](重定向器/Worker重定向与诱饵回退.md) | Cloudflare Worker 校验 Host/路径前缀/UA/方法后带 X-Origin-Key 回源，否则返回诱饵 404 | 无 | 已交付 |
 | R-C2X-101 | AWS API Gateway/Lambda 重定向器（SAM 或 CloudFormation YAML）<br>[重定向器/APIGateway与Lambda重定向器.md](重定向器/APIGateway与Lambda重定向器.md) | SAM 定义 HTTP API 与 Python Lambda，校验令牌/路径/UA 后转发或返回诱饵 404 并记录精简日志 | 无 | 已交付 |
 | R-C2X-102 | CDN 域前置回源配置与 Host/SNI 一致性检查（配置片段 + 自检命令）<br>[重定向器/CDN域前置回源与一致性自检.md](重定向器/CDN域前置回源与一致性自检.md) | 给出 CDN 回源/Host/SNI 配置片段与 openssl/curl 自检命令，确认仅白名单 Host 可取回源内容 | 无 | 已交付 |
-| R-C2X-111 | 诱饵静态站与 404 回退配置<br>`重定向器/诱饵静态站与404回退.md` | nginx 配置默认 443 服务器只提供自编诱饵静态页与 404 回退，限制方法和隐藏文件 | 无 | 待交付 |
-| R-C2X-112 | 重定向器访问日志脱敏与审计配置<br>`重定向器/访问日志脱敏与审计.md` | nginx map/log_format 只记录脱敏与白名单字段并配置 logrotate 与权限审计 | 无 | 待交付 |
+| R-C2X-111 | 诱饵静态站与 404 回退配置<br>[重定向器/诱饵静态站与404回退.md](重定向器/诱饵静态站与404回退.md) | nginx 配置默认 443 服务器只提供自编诱饵静态页与 404 回退，限制方法和隐藏文件 | 无 | 已交付 |
+| R-C2X-112 | 重定向器访问日志脱敏与审计配置<br>[重定向器/访问日志脱敏与审计.md](重定向器/访问日志脱敏与审计.md) | nginx map/log_format 只记录脱敏与白名单字段并配置 logrotate 与权限审计 | 无 | 已交付 |
 
 ## `隧道/`（R-C2X-103–107、110）
 
@@ -205,9 +205,9 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-113 | Telegram Bot API 轮询通道（getUpdates/sendMessage，令牌占位）<br>`cloud/TelegramBot轮询通道.md` | 用 Telegram Bot API getUpdates 长轮询与 sendMessage 回传，限制 chat/用户与任务前缀并管理 offset | 无 | 待交付 |
-| R-C2X-114 | Discord Webhook/Bot 网关通道<br>`cloud/Discord网关与Webhook通道.md` | 通过 Discord Bot 网关 WSS 收消息、REST 回复并用 Resume 重连，或 Webhook 回传结果 | 无 | 待交付 |
-| R-C2X-115 | Microsoft Graph 邮件/OneDrive 轮询通道（测试租户应用注册与最小权限）<br>`cloud/Graph邮件与OneDrive轮询.md` | 用 Graph 客户端凭据令牌轮询邮件/OneDrive delta 或 children 下载任务并回写结果 | 无 | 待交付 |
+| R-C2X-113 | Telegram Bot API 轮询通道（getUpdates/sendMessage，令牌占位）<br>[cloud/TelegramBot轮询通道.md](cloud/TelegramBot轮询通道.md) | 用 Telegram Bot API getUpdates 长轮询与 sendMessage 回传，限制 chat/用户与任务前缀并管理 offset | 无 | 已交付 |
+| R-C2X-114 | Discord Webhook/Bot 网关通道<br>[cloud/Discord网关与Webhook通道.md](cloud/Discord网关与Webhook通道.md) | 通过 Discord Bot 网关 WSS 收消息、REST 回复并用 Resume 重连，或 Webhook 回传结果 | 无 | 已交付 |
+| R-C2X-115 | Microsoft Graph 邮件/OneDrive 轮询通道（测试租户应用注册与最小权限）<br>[cloud/Graph邮件与OneDrive轮询.md](cloud/Graph邮件与OneDrive轮询.md) | 用 Graph 客户端凭据令牌轮询邮件/OneDrive delta 或 children 下载任务并回写结果 | 无 | 已交付 |
 | R-C2X-116 | GitHub Issues/Gist/Actions 轮询通道（自建测试仓库、ETag、最小权限）<br>`cloud/GitHub议题Gist与Actions轮询.md` | 轮询 GitHub Issues/Gist/Actions 的测试仓库任务并用 ETag、条件和速率限制处理回传结果 | 无 | 待交付 |
 | R-C2X-117 | Slack Web API 频道轮询与回复通道<br>`cloud/Slack频道轮询与回复.md` | 用 conversations.history 轮询测试频道消息并以 chat.postMessage 线程回复，处理 Slack 错误码 | 无 | 待交付 |
 | R-C2X-118 | Notion API 页面/数据库轮询通道<br>`cloud/Notion数据库页面轮询.md` | 查询 Notion 测试数据库或页面块获取任务并更新状态、追加结果块，控制速率与游标 | 无 | 待交付 |
