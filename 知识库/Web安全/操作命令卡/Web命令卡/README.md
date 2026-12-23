@@ -1,12 +1,12 @@
-# Web 命令卡（第三批）
+# Web 命令卡
 
-本目录收录 [RED-HANDOFF](../../../../RED-HANDOFF.md) Web 任务中新增的命令卡，覆盖请求构造、目录与参数枚举、WAF 识别、模板扫描、文件包含、Host/转发头、CRLF 注入与路径规范化。每张卡遵循统一格式：单行八字段卡头、三行命令单元（命令、条件、作用）、`预期输出与失败分支`、`对应检测观测`、`来源与许可`。
+本目录收录 [RED-HANDOFF](../../../../RED-HANDOFF.md) Web 任务中新增的命令卡，覆盖请求构造、目录与参数枚举、WAF 识别、模板扫描、文件包含、Host/转发头、CRLF 注入、路径规范化，以及 SQL/NoSQL 注入、XSS、SSTI、SSRF、XXE、JWT 与 OAuth/OIDC 检查。每张卡遵循统一格式：单行八字段卡头、三行命令单元（命令、条件、作用）、`预期输出与失败分支`、`对应检测观测`、`来源与许可`。
 
 ## 证据状态
 
-- 本批 12 张卡均为 `靶场实测`：在 Kali GNU/Linux Rolling（WSL2，curl 8.22.0、ffuf 2.3.0、feroxbuster 2.13.1、wafw00f 2.4.2、nuclei v3.11.1、arjun v2.2.7、wget 1.25.0、httpie 3.2.4、PHP 8.4.27）的本地授权隔离靶场上执行并记录输出。
-- 靶场包括 Flask HTTP 服务、原始 HTTP 回显服务、自签 TLS 服务与 PHP 文件包含服务，只监听回环地址；源码保存在仓库忽略目录，不提交。卡中命令统一使用 `<TARGET_IP>`、`<PORT>` 等占位符。
-- 靶场命令与真实目标命令的差别主要是主机、端口、字典和响应内容；预期输出中的长度、耗时与页面文本会随目标变化。涉及外部 WAF、未安装工具或环境开关的分支在卡内单独标注。
+- 本目录 24 张卡均为 `靶场实测`：在 Kali GNU/Linux Rolling（WSL2，curl 8.22.0、ffuf 2.3.0、feroxbuster 2.13.1、wafw00f 2.4.2、nuclei v3.11.1、arjun v2.2.7、wget 1.25.0、httpie 3.2.4、PHP 8.4.27、sqlmap 1.10.10、dalfox v3.2.4、SSTImap 1.4.0、hashcat 7.1.2、PyJWT 2.15.1、lxml 6.1.3）的本地授权隔离靶场上执行并记录输出。
+- 靶场包括 Flask HTTP 服务、原始 HTTP 回显服务、自签 TLS 服务、PHP 文件包含服务、SQLite/模拟 NoSQL 接口、XSS/SSTI 页面、SSRF/XXE 接口、JWT/OIDC 模拟端点，只监听回环地址；源码保存在仓库忽略目录，不提交。卡中命令统一使用 `<TARGET_IP>`、`<PORT>` 等占位符。
+- 靶场命令与真实目标命令的差别主要是主机、端口、字典和响应内容；预期输出中的长度、耗时与页面文本会随目标变化。涉及外部 WAF、未安装工具、外部回连或环境开关的分支在卡内单独标注。
 
 ## 命令卡索引
 
@@ -24,6 +24,18 @@
 | R-WEB-49 | [主机与转发头.md](主机与转发头.md) | Host、X-Forwarded-Host、Forwarded、X-Forwarded-For 回显 |
 | R-WEB-52 | [CRLF注入.md](CRLF注入.md) | 响应头 CRLF 注入、双重编码与框架拒绝行为 |
 | R-WEB-54 | [路径规范化.md](路径规范化.md) | 默认规范化、`--path-as-is`、双斜杠、`;` 参数与编码点段 |
+| R-WEB-26 | [sqlmap请求定制.md](sqlmap请求定制.md) | 目标 URL/请求文件、参数定位、注入点识别与 SQLite 限制 |
+| R-WEB-28 | [sqlmap文件与命令.md](sqlmap文件与命令.md) | `--is-dba`、`--file-read`/`--file-write`、`--os-cmd` 在 SQLite 下的限制与分支 |
+| R-WEB-29 | [sqlmap选项.md](sqlmap选项.md) | `--tables`/`--dump`、`--flush-session`、`--tamper` 与线程/代理/随机 UA 选项 |
+| R-WEB-30 | [NoSQL注入.md](NoSQL注入.md) | JSON 请求体中的 `$ne`/`$regex` 操作符探测、状态码与响应差异判读 |
+| R-WEB-31 | [XSS探测.md](XSS探测.md) | dalfox scan 自动探测、JSON 结果提取与已编码端点对照 |
+| R-WEB-32 | [XSS上下文.md](XSS上下文.md) | HTML 正文、属性、脚本、URL 与 CSS 上下文的转发包与编码判读 |
+| R-WEB-33 | [SSTI探测.md](SSTI探测.md) | Jinja2 算术/对象表达式探测与 SSTImap 引擎识别、受控命令验证 |
+| R-WEB-36 | [SSRF探测.md](SSRF探测.md) | 内网路径、`file://`、gopher、关闭端口错误与带外回调判读 |
+| R-WEB-37 | [XXE探测.md](XXE探测.md) | XML 外部实体、普通 XML 基线、格式错误回显与盲 OOB 前置条件 |
+| R-WEB-42 | [JWT测试.md](JWT测试.md) | 获取/解码令牌、篡改声明、`alg: none` 与角色端点校验 |
+| R-WEB-43 | [JWT密钥爆破.md](JWT密钥爆破.md) | hashcat 16500 字典验证、`--show`、Python HMAC 复核与 OpenCL 失败分支 |
+| R-WEB-44 | [OAuth与OIDC检查.md](OAuth与OIDC检查.md) | OIDC 元数据、JWKS、授权跳转及 redirect_uri/response_type/state 校验 |
 
 ## 判读要点
 
@@ -32,11 +44,14 @@
 - 响应头可被伪造：wafw00f 的指纹、`Server`/`CF-RAY` 等头要与原始 `curl -i` 响应交叉核对；nuclei 自定义模板应保留模板与原始响应，避免把状态码命中直接当成漏洞。
 - CRLF、Host 转发头和路径规范化卡片先确认“请求是否真正到达应用并产生差异”，再延伸检查重定向、密码重置、缓存或访问控制影响；不要仅凭回显下结论。
 - 文件包含卡片中的 `php://filter` 对读取源码更可靠；`data://` 依赖 `allow_url_include`，默认关闭时返回空白，日志包含需要日志可写且包含路径可控。
+- 注入类卡片先建立基线：sqlmap 的 `--dbs` 在 SQLite 上会提示不支持库枚举，应改用 `--tables`；NoSQL 的 JSON 操作符、XSS 上下文、SSTI 表达式和 XXE 实体都要与正常输入对照，并记录状态码、响应体和错误文本。
+- 自动工具只作为入口：dalfox/SSTImap/sqlmap 的命中需要手工回显或受控验证；JWT/OIDC 卡片只使用授权测试账号与自建 client，`alg: none`、签名篡改和 redirect_uri 分支要区分被拒绝与可越权；hashcat 离线字典验证不产生目标流量，但依赖 OpenCL 环境并消耗算力。
+- SSRF/XXE 的盲回连需要授权监听器和可出站网络，本地隔离靶场未验证外部回连；XXE 必须显式使用 `Content-Type: application/xml`，否则可能被表单解析返回空文档。
 
 ## 链接与来源
 
 - 上级：[Web 操作命令卡](../README.md)
-- 相关机制：[Host与重定向](../../Host与重定向/README.md)、[路径与文件包含](../../路径与文件包含/README.md)、[WAF与CRS](../../WAF与CRS/README.md)、[扫描与结果判读](../../扫描与结果判读/README.md)、[HTTP协议](../../HTTP协议/README.md)、[代理与请求解析](../../代理与请求解析/README.md)
+- 相关机制：[Host与重定向](../../Host与重定向/README.md)、[路径与文件包含](../../路径与文件包含/README.md)、[WAF与CRS](../../WAF与CRS/README.md)、[扫描与结果判读](../../扫描与结果判读/README.md)、[HTTP协议](../../HTTP协议/README.md)、[代理与请求解析](../../代理与请求解析/README.md)、[SQL注入与参数绑定](../../SQL注入与参数绑定/README.md)、[NoSQL查询](../../NoSQL查询/README.md)、[XSS与输出编码](../../XSS与输出编码/README.md)、[模板与反序列化](../../模板与反序列化/README.md)、[SSRF与出口控制](../../SSRF与出口控制/README.md)、[JWT安全集成](../../JWT安全集成/README.md)、[OAuth与OIDC](../../OAuth与OIDC/README.md)
 - 同类命令卡：[curl基础.md](../curl基础.md)、[ffuf目录枚举.md](../ffuf目录枚举.md)、[nuclei基础.md](../nuclei基础.md)、[敏感文件发现.md](../敏感文件发现.md)
 - 待办入口：[RED-HANDOFF.md](../../../../RED-HANDOFF.md)
 - 来源与许可：项目自行补写，MIT 许可；工具版本与命令按各自 `--help` 及本地靶场实测整理，第三方工具许可以各自仓库为准。
