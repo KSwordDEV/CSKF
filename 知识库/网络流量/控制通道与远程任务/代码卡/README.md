@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–271、273–275，共 236 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–275，共 237 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 236 张（R-C2X-01–13、52–271、273–275，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 237 张（R-C2X-01–13、52–275，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -384,6 +384,7 @@
 | R-C2X-273 | 云审计日志弱化验证<br>[云审计日志弱化验证.md](云审计日志弱化验证.md) | 仅授权测试账号：操作前导出基线配置 aws --profile <AWS_PROFILE> --region <REGION> cloudtra… | 见卡内前提 | 已交付 |
 | R-C2X-274 | 跨平台 C2 植入体骨架<br>[跨平台C2植入体骨架.md](跨平台C2植入体骨架.md) | Go 1.22+ 单文件骨架：配置经 -ldflags "-X main.c2Host=<C2_HOST> -X main.c2Port=<C2… | 见卡内前提 | 已交付 |
 | R-C2X-275 | 跨平台实验清理与证据快照脚本<br>[跨平台实验清理与证据快照.md](跨平台实验清理与证据快照.md) | 先证据后清理：按 <EXPERIMENT_TAG> 收集本批实验产物（Linux 配置备份与日志、macOS plist 与日志、Windows… | 见卡内前提 | 已交付 |
+| R-C2X-272 | Kubernetes Pod 内 C2 回连与投影令牌读取<br>[Pod回连与令牌读取.md](Pod回连与令牌读取.md) | 自建 kind/k3d/minikube 靶场：kubectl create namespace <NS>、kubectl create ser… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
