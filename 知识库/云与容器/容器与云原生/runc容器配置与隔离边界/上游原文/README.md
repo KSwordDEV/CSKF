@@ -16,8 +16,8 @@
 - 提交者与提交时间：`Kir Kolyshkin <kolyshkin@gmail.com>`，`1797569400 -0800`（`2026-12-18T12:50:00+00:00`）
 - 提交主题：`VERSION: release v1.6.1`；提交正文：`Signed-off-by: Kir Kolyshkin <kolyshkin@gmail.com>`
 - 取得与归档日期：2026-12-23
-- 版本声明：`VERSION` 仅一行 `1.6.1`（无末尾换行，原始字节保留）；`go.mod` L1-L29 声明模块 `github.com/opencontainers/runc`、Go 版本 1.26.0，并固定 `cyphar.com/go-pathrs v0.2.7`、`github.com/opencontainers/runtime-spec v1.3.0`、`github.com/opencontainers/cgroups v0.1.2`、`github.com/opencontainers/selinux v1.15.1`、`github.com/seccomp/libseccomp-golang v0.12.0`、`github.com/checkpoint-restore/go-criu/v8 v8.5.0` 等依赖；`CHANGELOG.md` 首段标题为 `[1.6.1] - 2026-12-17`；`Makefile` L27-L28 通过 `-X main.gitCommit=` 与可选 `-X main.extraVersion=` 注入版本信息；`README.md` L61-L64 声明启用 `libpathrs` 构建标签时至少需要 libpathrs 0.2.5，CI 安装脚本使用 0.2.7；`CHANGELOG.md` L40-L78 同时记录 v1.6.0 对 CVE-2026-135844 的修复（`moby/sys/user v0.5.1`）
-- 许可：`LICENSE`（191 行、10,758 字节，首行为空行）为 Apache License 2.0 全文；`NOTICE`（17 行、515 字节，无末尾换行，原始字节保留）包含 `Copyright 2012-2015 Docker, Inc.`、项目开发声明与出口管制提示；`README.md` L16 说明官方发布由 `runc.keyring` 中密钥签名，该密钥文件未选入归档；所选自写内容与归档未改动任何上游字节，本专题只引用许可文本与声明，不对许可作法律解释
+- 版本声明：`VERSION` 仅一行 `1.6.1`（含末尾换行）；`go.mod` L1-L29 声明模块 `github.com/opencontainers/runc`、Go 版本 1.26.0，并固定 `cyphar.com/go-pathrs v0.2.7`、`github.com/opencontainers/runtime-spec v1.3.0`、`github.com/opencontainers/cgroups v0.1.2`、`github.com/opencontainers/selinux v1.15.1`、`github.com/seccomp/libseccomp-golang v0.12.0`、`github.com/checkpoint-restore/go-criu/v8 v8.5.0` 等依赖；`CHANGELOG.md` 首段标题为 `[1.6.1] - 2026-12-17`；`Makefile` L27-L28 通过 `-X main.gitCommit=` 与可选 `-X main.extraVersion=` 注入版本信息；`README.md` L61-L64 声明启用 `libpathrs` 构建标签时至少需要 libpathrs 0.2.5，CI 安装脚本使用 0.2.7；`CHANGELOG.md` L40-L78 同时记录 v1.6.0 对 CVE-2026-135844 的修复（`moby/sys/user v0.5.1`）
+- 许可：`LICENSE`（191 行、10,758 字节，首行为空行）为 Apache License 2.0 全文；`NOTICE`（17 行、515 字节，含末尾换行）包含 `Copyright 2012-2015 Docker, Inc.`、项目开发声明与出口管制提示；`README.md` L16 说明官方发布由 `runc.keyring` 中密钥签名，该密钥文件未选入归档；所选自写内容与归档未改动任何上游字节，本专题只引用许可文本与声明，不对许可作法律解释
 
 ## 仓库取舍与归档范围
 
