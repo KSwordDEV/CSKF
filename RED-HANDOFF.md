@@ -747,11 +747,11 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-HW-05 | JTAG/SWD 调试 | `openocd` 配置、`st-flash`/`pyocd` 连接、芯片识别与只读转储 | `固件命令卡/JTAG调试.md` | 候选 |
-| R-HW-06 | SPI 与 Flash 提取 | `flashrom` 读取/校验与 CH341A 接线说明、写保护与备份 | `固件命令卡/Flash提取.md` | 候选 |
-| R-HW-07 | 逻辑分析仪 | `sigrok-cli`/PulseView 抓取样例、协议解码与触发配置 | `固件命令卡/逻辑分析仪.md` | 候选 |
-| R-HW-11 | 固件仿真环境 | `qemu-system` 与 FirmAE/firmadyne 启动网络仿真、网桥配置与失败判读 | `固件命令卡/固件仿真.md` | 候选 |
-| R-HW-12 | 固件 Web 接口与漏洞测试 | 仿真后探测管理面、HTTP 端点、默认口令与已公开漏洞的核对方式 | `固件命令卡/管理面测试.md` | 候选 |
+| R-HW-05 | JTAG/SWD 调试 | `openocd` 配置、`st-flash`/`pyocd` 连接、芯片识别与只读转储 | `固件命令卡/JTAG调试.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-HW-06 | SPI 与 Flash 提取 | `flashrom` 读取/校验与 CH341A 接线说明、写保护与备份 | `固件命令卡/Flash提取.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-HW-07 | 逻辑分析仪 | `sigrok-cli`/PulseView 抓取样例、协议解码与触发配置 | `固件命令卡/逻辑分析仪.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-HW-11 | 固件仿真环境 | `qemu-system` 与 FirmAE/firmadyne 启动网络仿真、网桥配置与失败判读 | `固件命令卡/固件仿真.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-HW-12 | 固件 Web 接口与漏洞测试 | 仿真后探测管理面、HTTP 端点、默认口令与已公开漏洞的核对方式 | `固件命令卡/管理面测试.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 三十一、命令卡：初始访问、邮件与钓鱼投递
 
