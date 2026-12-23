@@ -609,21 +609,21 @@
 | R-WEB-19 | CMS 指纹与专用工具 | droopescan/joomscan/cmsmap 用法与适用 CMS | `Web命令卡/CMS扫描.md` | 候选 |
 | R-WEB-20 | wpscan 枚举 | `--enumerate` 用户/插件/主题、API token、漏洞查询与版本对照 | `Web命令卡/wpscan.md` | 候选 |
 | R-WEB-21 | API 端点发现 | kiterunner/ffuf 的 API 词表、版本前缀、JSON 响应判别 | `Web命令卡/API端点发现.md` | 候选 |
-| R-WEB-26 | sqlmap 请求定制 | `-r` 文件、`--level`/`--risk`、`--headers`、`--random-agent`、`--delay`/`--threads` | `Web命令卡/sqlmap请求定制.md` | 候选 |
-| R-WEB-28 | sqlmap 文件与命令能力 | `--is-dba`、`--file-read`/`--file-write`、`--os-shell` 的前提与证据 | `Web命令卡/sqlmap文件与命令.md` | 候选 |
-| R-WEB-29 | sqlmap 选项与 WAF 场景 | tamper 脚本常见选择、`--technique`、`--flush-session`、失败输出解读 | `Web命令卡/sqlmap选项.md` | 候选 |
-| R-WEB-30 | NoSQL 注入测试 | MongoDB 操作符 `$ne`/`$gt`/`$regex`、JSON 类型差异、curl/mongosh 验证 | `Web命令卡/NoSQL注入.md` | 候选 |
-| R-WEB-31 | XSS 自动探测 | dalfox 参数、输出回归、DOM 型与反射型区分、请求头注入 | `Web命令卡/XSS探测.md` | 候选 |
-| R-WEB-32 | XSS 上下文手工验证 | HTML/属性/脚本/URL/CSS 上下文 payload 与编码差异 | `Web命令卡/XSS上下文.md` | 候选 |
-| R-WEB-33 | SSTI 探测 | 各模板引擎探测表达式、算术回显判断、sstimap 用法 | `Web命令卡/SSTI探测.md` | 候选 |
-| R-WEB-36 | SSRF 探测 | 内网地址、云元数据、`file://`、`gopher://`、DNS 回连与过滤绕过说明 | `Web命令卡/SSRF探测.md` | 候选 |
-| R-WEB-37 | XXE 探测 | 外部实体 payload、盲 XXE 带外验证、DTD 结构、解析器差异 | `Web命令卡/XXE探测.md` | 候选 |
+| R-WEB-26 | sqlmap 请求定制 | `-r` 文件、`--level`/`--risk`、`--headers`、`--random-agent`、`--delay`/`--threads` | `Web命令卡/sqlmap请求定制.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-28 | sqlmap 文件与命令能力 | `--is-dba`、`--file-read`/`--file-write`、`--os-shell` 的前提与证据 | `Web命令卡/sqlmap文件与命令.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-29 | sqlmap 选项与 WAF 场景 | tamper 脚本常见选择、`--technique`、`--flush-session`、失败输出解读 | `Web命令卡/sqlmap选项.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-30 | NoSQL 注入测试 | MongoDB 操作符 `$ne`/`$gt`/`$regex`、JSON 类型差异、curl/mongosh 验证 | `Web命令卡/NoSQL注入.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-31 | XSS 自动探测 | dalfox 参数、输出回归、DOM 型与反射型区分、请求头注入 | `Web命令卡/XSS探测.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-32 | XSS 上下文手工验证 | HTML/属性/脚本/URL/CSS 上下文 payload 与编码差异 | `Web命令卡/XSS上下文.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-33 | SSTI 探测 | 各模板引擎探测表达式、算术回显判断、sstimap 用法 | `Web命令卡/SSTI探测.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-36 | SSRF 探测 | 内网地址、云元数据、`file://`、`gopher://`、DNS 回连与过滤绕过说明 | `Web命令卡/SSRF探测.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-37 | XXE 探测 | 外部实体 payload、盲 XXE 带外验证、DTD 结构、解析器差异 | `Web命令卡/XXE探测.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WEB-39 | Java 反序列化探测 | ysoserial payload 生成命令、类路径/依赖前提、带外探测方式 | `Web命令卡/Java反序列化.md` | 候选 |
 | R-WEB-40 | .NET 反序列化探测 | ysoserial.net 格式与参数、ViewState/Json.NET 等场景线索 | `Web命令卡/DotNet反序列化.md` | 候选 |
 | R-WEB-41 | PHP 反序列化与 phar | phpggc 用法、POP 链前提、phar 扩展触发条件 | `Web命令卡/PHP反序列化.md` | 候选 |
-| R-WEB-42 | JWT 解析与篡改 | jwt_tool 解码、alg none/密钥混淆、claims 修改、签名校验未闭合的判据 | `Web命令卡/JWT测试.md` | 候选 |
-| R-WEB-43 | JWT 弱密钥爆破 | hashcat `-m 16500`、字典与规则、密钥长度限制 | `Web命令卡/JWT密钥爆破.md` | 候选 |
-| R-WEB-44 | OAuth/OIDC 配置检查 | discovery 端点、redirect_uri 匹配、state/nonce、scope 提权、隐式流现状 | `Web命令卡/OAuth与OIDC检查.md` | 候选 |
+| R-WEB-42 | JWT 解析与篡改 | jwt_tool 解码、alg none/密钥混淆、claims 修改、签名校验未闭合的判据 | `Web命令卡/JWT测试.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-43 | JWT 弱密钥爆破 | hashcat `-m 16500`、字典与规则、密钥长度限制 | `Web命令卡/JWT密钥爆破.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-44 | OAuth/OIDC 配置检查 | discovery 端点、redirect_uri 匹配、state/nonce、scope 提权、隐式流现状 | `Web命令卡/OAuth与OIDC检查.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WEB-45 | SAML 响应检查 | 解码、签名位置、断言字段、重放与时间窗判断（仅静态与授权测试） | `Web命令卡/SAML检查.md` | 候选 |
 | R-WEB-46 | GraphQL 探测 | introspection、字段枚举、别名批量、clairoyance 字典生成、graphql-cop 检查项 | `Web命令卡/GraphQL探测.md` | 候选 |
 | R-WEB-47 | WebSocket 测试 | websocat 连接、Origin/认证头、消息格式、授权与越权验证 | `Web命令卡/WebSocket测试.md` | 候选 |
