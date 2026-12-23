@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 47 张（R-C2X-01–13、52–85，表中路径为相对链接、状态为「已交付」），其余 61 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 52 张（R-C2X-01–13、52–90，表中路径为相对链接、状态为「已交付」），其余 56 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -57,9 +57,9 @@
 | R-C2X-83 | Caldera contact_websocket 接触点<br>[caldera/WebSocket接触点.md](caldera/WebSocket接触点.md) | 对照 Caldera contact_websocket.py 说明 WebSocket 服务启动、路径前缀匹配 handler 与最小客户端示例 | D06 | 已交付 |
 | R-C2X-84 | Caldera contact_ftp 接触点<br>[caldera/FTP接触点.md](caldera/FTP接触点.md) | 对照 Caldera contact_ftp.py 说明 FTP 服务目录与 Alive/Response/Payload/Results 文件约定及心跳流程 | D06 | 已交付 |
 | R-C2X-85 | Caldera contact_gist 接触点<br>[caldera/Gist接触点.md](caldera/Gist接触点.md) | 对照 Caldera contact_gist.py 说明 GitHub Gist 轮询、instructions/payloads 描述前缀与分片上传 | D06 | 已交付 |
-| R-C2X-86 | Caldera contact_slack 接触点<br>`caldera/Slack接触点.md` | 对照 Caldera contact_slack.py 说明 Slack conversations.history 轮询、chat.postMessage 下发与消息删除 | D06 | 待交付 |
-| R-C2X-87 | Caldera contact_html 接触点<br>`caldera/HTML接触点.md` | 对照 Caldera contact_html.py 说明 HTML 模板页面以 base64 JSON 往返心跳与指令的接触点 | D06 | 待交付 |
-| R-C2X-88 | Caldera agent 心跳与指令协议<br>`caldera/Agent心跳与指令协议.md` | 对照 Caldera contact_svc/c_agent 说明 agent 首次注册、心跳取指令、结果回传与 sleep/jitter 计算 | D06 | 待交付 |
+| R-C2X-86 | Caldera contact_slack 接触点<br>[caldera/Slack接触点.md](caldera/Slack接触点.md) | 对照 Caldera contact_slack.py 说明 Slack conversations.history 轮询、chat.postMessage 下发与消息删除 | D06 | 已交付 |
+| R-C2X-87 | Caldera contact_html 接触点<br>[caldera/HTML接触点.md](caldera/HTML接触点.md) | 对照 Caldera contact_html.py 说明 HTML 模板页面以 base64 JSON 往返心跳与指令的接触点 | D06 | 已交付 |
+| R-C2X-88 | Caldera agent 心跳与指令协议<br>[caldera/Agent心跳与指令协议.md](caldera/Agent心跳与指令协议.md) | 对照 Caldera contact_svc/c_agent 说明 agent 首次注册、心跳取指令、结果回传与 sleep/jitter 计算 | D06 | 已交付 |
 
 ## `channel/`（R-C2X-06–10、12）
 
@@ -95,8 +95,8 @@
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
 | R-C2X-13 | Malleable C2 Profile http-get/http-post<br>[profile/MalleableHTTP块.md](profile/MalleableHTTP块.md) | 给出 Cobalt Strike Malleable C2 的 http-get/http-post、sleep/jitter/useragent 配置块并用 c2lint 校验 | 无 | 已交付 |
-| R-C2X-89 | Stockpile ability YAML 与 payload 配置<br>`profile/Ability与payload配置.md` | 给出 Stockpile/Caldera ability YAML 的必填键、platforms 下 command/cleanup 块、变量替换与最小示例 | D06 | 待交付 |
-| R-C2X-90 | Cobalt Strike Malleable C2 的注入与后渗透块<br>`profile/Malleable注入与后渗透块.md` | 给出 Malleable C2 的 stage、process-inject、post-ex 与 http-stager 配置骨架和 c2lint 校验 | 无 | 待交付 |
+| R-C2X-89 | Stockpile ability YAML 与 payload 配置<br>[profile/Ability与payload配置.md](profile/Ability与payload配置.md) | 给出 Stockpile/Caldera ability YAML 的必填键、platforms 下 command/cleanup 块、变量替换与最小示例 | D06 | 已交付 |
+| R-C2X-90 | Cobalt Strike Malleable C2 的注入与后渗透块<br>[profile/Malleable注入与后渗透块.md](profile/Malleable注入与后渗透块.md) | 给出 Malleable C2 的 stage、process-inject、post-ex 与 http-stager 配置骨架和 c2lint 校验 | 无 | 已交付 |
 | R-C2X-91 | Cobalt Strike Malleable C2 的传输块<br>`profile/Malleable传输块.md` | 给出 Malleable C2 的 dns-beacon、smb-beacon、TCP/SSH 监听与 http-config 传输块骨架及校验 | 无 | 待交付 |
 
 ## `transport/`（R-C2X-52–74）
