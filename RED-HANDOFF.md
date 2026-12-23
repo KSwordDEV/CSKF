@@ -783,9 +783,9 @@
 | R-LAT-09 | MSSQL 横向 | 连接、`xp_cmdshell` 前提、linked server、模拟与日志 | `横向命令卡/MSSQL.md` | 候选 |
 | R-LAT-10 | WinRM/RDP/计划任务/共享 | WinRM 会话、RDP Restricted Admin、SMB 共享与远程计划任务的命令与检测差异 | `横向命令卡/远程执行通道.md` | 候选 |
 | R-LAT-11 | 会话、令牌与凭据重用 | token 列举/模拟、`runas /netonly`、RDP 会话、Pass-the-Hash/Ticket/Key 的条件与输出 | `横向命令卡/会话与凭据重用.md` | 候选 |
-| R-LAT-12 | Linux/SSH 与容器横向 | SSH key/agent forward、sudo、容器 socket、K8s SA token 与节点访问 | `横向命令卡/Linux与容器横向.md` | 候选 |
-| R-LAT-13 | 云跨账号与 SaaS 横向 | AssumeRole/跨账号信任、OAuth token、SaaS 共享/API、IMDS 的查询与证据 | `横向命令卡/云与SaaS横向.md` | 候选 |
-| R-LAT-14 | 多级 pivot 与出口验证 | ligolo/chisel/SSH/ProxyChains 组合、路由/DNS/出站策略、退出与清理 | `横向命令卡/多级pivot.md` | 候选 |
+| R-LAT-12 | Linux/SSH 与容器横向 | SSH key/agent forward、sudo、容器 socket、K8s SA token 与节点访问 | `横向命令卡/Linux与容器横向.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-LAT-13 | 云跨账号与 SaaS 横向 | AssumeRole/跨账号信任、OAuth token、SaaS 共享/API、IMDS 的查询与证据 | `横向命令卡/云与SaaS横向.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-LAT-14 | 多级 pivot 与出口验证 | ligolo/chisel/SSH/ProxyChains 组合、路由/DNS/出站策略、退出与清理 | `横向命令卡/多级pivot.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-LAT-15 | Diamond/Sapphire 与 U2U/Bronze Bit | TGT PAC 改写、S4U2Self+U2U、CVE-2020-17049 的前提、票据请求与 4768/4769 检测 | `横向命令卡/Diamond与Sapphire.md` | 候选 |
 | R-LAT-16 | 跨域/信任与 SID 历史 | 信任密钥、SID Filtering、SID History、选择性认证、外部/林信任与跨域票据 | `横向命令卡/跨域信任.md` | 候选 |
 | R-LAT-17 | Kerberos relay 与 DHCPv6 | krbrelayx、ShadowCoerce、mitm6/DHCPv6 的配置、目标条件与日志 | `横向命令卡/Kerberos中继.md` | 候选 |
@@ -795,9 +795,9 @@
 | R-LAT-21 | 混合身份链 | ADFS DKM/Golden SAML、AZUREADSSOACC、MSOL DCSync、Syncjacking 等公开案例的静态核对 | `横向命令卡/混合身份链.md` | 候选 |
 | R-LAT-22 | 令牌型凭据与会话窃取 | PRT、refresh token、device code、AiTM、MFA fatigue、Cookie 重放的条件与日志 | `横向命令卡/令牌与会话.md` | 候选 |
 | R-LAT-23 | DPAPI 域备份密钥与密钥材料 | 域备份密钥、DPAPI_SYSTEM、keytab/AES Key/Pass-the-Key、gMSA/LAPS/自动登录 | `横向命令卡/密钥材料.md` | 候选 |
-| R-LAT-24 | Linux→AD 横向 | ccache/keytab、SSSD、SSH agent 转发、sudo 凭据与跨平台认证 | `横向命令卡/Linux到AD.md` | 候选 |
+| R-LAT-24 | Linux→AD 横向 | ccache/keytab、SSSD、SSH agent 转发、sudo 凭据与跨平台认证 | `横向命令卡/Linux到AD.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-LAT-25 | macOS 横向与 Keychain/MDM | Keychain 查询、MDM/配置描述文件、SSH/共享与跨平台会话复用（授权设备） | `横向命令卡/macOS横向.md` | 候选 |
-| R-LAT-26 | Kubernetes 横向 | SA token、exec/port-forward、kubelet、CDK/badPods 与云身份联动 | `横向命令卡/Kubernetes横向.md` | 候选 |
+| R-LAT-26 | Kubernetes 横向 | SA token、exec/port-forward、kubelet、CDK/badPods 与云身份联动 | `横向命令卡/Kubernetes横向.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-LAT-27 | VPN/ZTNA 与网络设备会话复用 | 会话令牌、配置导出、管理面复用条件与清理（衔接 R-NET-01..03） | `横向命令卡/VPN与设备会话.md` | 候选 |
 
 ### 三十四、命令卡：免杀与终端规避进阶
