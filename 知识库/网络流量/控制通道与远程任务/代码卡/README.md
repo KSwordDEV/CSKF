@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 27 张（R-C2X-01–13、52–65，表中路径为相对链接、状态为「已交付」），其余 81 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 32 张（R-C2X-01–13、52–70，表中路径为相对链接、状态为「已交付」），其余 76 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -121,11 +121,11 @@
 | R-C2X-63 | ICMP Echo 载荷隧道<br>[transport/ICMP_Echo载荷隧道.md](transport/ICMP_Echo载荷隧道.md) | 用 IcmpSendEcho 与 Go x/net/icmp 在 ICMP Echo 数据区封装带 magic/seq/CRC32 的任务帧并处理重传 | D03 | 已交付 |
 | R-C2X-64 | SMB 命名管道远程通道<br>[transport/SMB命名管道远程通道.md](transport/SMB命名管道远程通道.md) | 用 CreateFileW/CreateNamedPipeW 经 SMB 命名管道传输带长度前缀的帧，并以安全描述符和 SID 白名单限制客户端 | D03 | 已交付 |
 | R-C2X-65 | UDP beacon 与重传/去重层<br>[transport/UDP_beacon重传去重.md](transport/UDP_beacon重传去重.md) | WinSock/Go UDP 实现含 session/seq/ack/CRC 的帧头、发送窗口、RTO 重传、位图去重与分片重组 | D03 | 已交付 |
-| R-C2X-66 | Host 与 SNI 分离的域前置客户端<br>`transport/域前置Host与SNI分离.md` | WinHTTP 连接前置域（SNI/证书）并在请求头写源站 Host，核对状态码并在前置不可用时停止重试的域前置客户端 | D03、D04 | 待交付 |
-| R-C2X-67 | WinHTTP 系统代理与代理认证链<br>`transport/WinHTTP系统代理认证链.md` | 通过 WinHTTP 读取 IE/PAC 代理配置，处理 407 认证协商与重试的代理链客户端 | 无 | 待交付 |
-| R-C2X-68 | 出站连通性探测与多通道回退阶梯<br>`transport/出站探测多通道回退.md` | 按 ICMP/DNS/TCP 443/80/代理/DNS TXT/ICMP 顺序探测出站并维护回退与回切优先级 | 无 | 待交付 |
-| R-C2X-69 | HTTP 分阶段 stager<br>`transport/HTTP分阶段stager.md` | WinHTTP 下载 stage2、限制大小并用 SHA-256 校验后落盘交给执行单元，失败按重试次数丢弃重拉 | 无 | 待交付 |
-| R-C2X-70 | TCP 与 DNS stager 拉取阶段<br>`transport/TCP与DNS_stager拉取.md` | 优先经 TCP 长度+CRC32 拉取 stage2，失败回退 DNS TXT 分片重组的 stager 客户端与服务端 | D03 | 待交付 |
+| R-C2X-66 | Host 与 SNI 分离的域前置客户端<br>[transport/域前置Host与SNI分离.md](transport/域前置Host与SNI分离.md) | WinHTTP 连接前置域（SNI/证书）并在请求头写源站 Host，核对状态码并在前置不可用时停止重试的域前置客户端 | D03、D04 | 已交付 |
+| R-C2X-67 | WinHTTP 系统代理与代理认证链<br>[transport/WinHTTP系统代理认证链.md](transport/WinHTTP系统代理认证链.md) | 通过 WinHTTP 读取 IE/PAC 代理配置，处理 407 认证协商与重试的代理链客户端 | 无 | 已交付 |
+| R-C2X-68 | 出站连通性探测与多通道回退阶梯<br>[transport/出站探测多通道回退.md](transport/出站探测多通道回退.md) | 按 ICMP/DNS/TCP 443/80/代理/DNS TXT/ICMP 顺序探测出站并维护回退与回切优先级 | 无 | 已交付 |
+| R-C2X-69 | HTTP 分阶段 stager<br>[transport/HTTP分阶段stager.md](transport/HTTP分阶段stager.md) | WinHTTP 下载 stage2、限制大小并用 SHA-256 校验后落盘交给执行单元，失败按重试次数丢弃重拉 | 无 | 已交付 |
+| R-C2X-70 | TCP 与 DNS stager 拉取阶段<br>[transport/TCP与DNS_stager拉取.md](transport/TCP与DNS_stager拉取.md) | 优先经 TCP 长度+CRC32 拉取 stage2，失败回退 DNS TXT 分片重组的 stager 客户端与服务端 | D03 | 已交付 |
 | R-C2X-71 | 传输层加密帧与完整性校验<br>`transport/加密帧与完整性校验.md` | 用 HKDF-SHA256 派生双向密钥、AES-GCM/ChaCha20-Poly1305 AEAD 封装帧并做防重放窗口校验 | D03 | 待交付 |
 | R-C2X-72 | 流量填充、jitter 与心跳归一化<br>`transport/流量填充与心跳归一化.md` | 用随机填充对齐包长档位、BCryptGenRandom 抖动与空闲心跳归一化流量特征并输出统计计数 | D03 | 待交付 |
 | R-C2X-73 | SOCKS5 CONNECT 客户端通道<br>`transport/SOCKS5_CONNECT客户端.md` | 实现 SOCKS5 无认证/用户名口令协商与域名 CONNECT，并在原套接字上承载 HTTP/1.1 或 TLS | D03、52 | 待交付 |
