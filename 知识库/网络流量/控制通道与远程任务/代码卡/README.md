@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–240，共 202 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–245，共 207 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 202 张（R-C2X-01–13、52–240，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 207 张（R-C2X-01–13、52–245，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -350,6 +350,11 @@
 | R-C2X-238 | 服务创建与自启动宿主组合<br>[persist/服务创建与自启动宿主.md](persist/服务创建与自启动宿主.md) | 管理员 OpenSCManagerW(NULL, NULL, SC_MANAGER_CREATE_SERVICE) → CreateServic… | 见卡内前提 | 已交付 |
 | R-C2X-239 | BITS 任务通知命令持久化<br>[persist/BITS任务通知命令.md](persist/BITS任务通知命令.md) | 普通用户 CoInitializeEx → CoCreateInstance(CLSID_BackgroundCopyManager, IID_… | 见卡内前提 | 已交付 |
 | R-C2X-240 | 打印处理器与监视器 DLL 白利用<br>[persist/打印处理器与监视器DLL.md](persist/打印处理器与监视器DLL.md) | 仅隔离测试机管理员：reg export "HKLM\SYSTEM\CurrentControlSet\Control\Print" <BACK… | 见卡内前提 | 已交付 |
+| R-C2X-241 | AppInit_DLLs 与 AppCertDlls 测试卡<br>[persist/AppInit与AppCert测试.md](persist/AppInit与AppCert测试.md) | 仅旧系统或无安全启动的隔离测试机，先 reg export 备份：RegSetValueExW(HKLM, "SOFTWARE\Microsof… | 见卡内前提 | 已交付 |
+| R-C2X-242 | 白加黑宿主选择核对脚本<br>[verify/宿主选择核对脚本.md](verify/宿主选择核对脚本.md) | 只读 PowerShell 脚本：在 <CANDIDATE_DIR> 枚举 *.exe → Get-AuthenticodeSignature… | 见卡内前提 | 已交付 |
+| R-C2X-243 | 侧加载触发验证脚本<br>[verify/侧加载触发验证.md](verify/侧加载触发验证.md) | 管理员 PowerShell：$t0=Get-Date → Start-Process -FilePath <HOST_EXE> -Workin… | 见卡内前提 | 已交付 |
+| R-C2X-244 | 批量签名校验脚本<br>[verify/批量签名校验.md](verify/批量签名校验.md) | 递归枚举 <SCAN_DIR> 下 .exe/.dll/.sys/.ps1/.msi → 对每个文件 Get-AuthenticodeSigna… | 见卡内前提 | 已交付 |
+| R-C2X-245 | 自签测试 CA 链与测试签名策略配置<br>[verify/自签测试CA链配置.md](verify/自签测试CA链配置.md) | 在离线测试机生成自建根 CA：New-SelfSignedCertificate -Type Custom -Subject "CN=<TEST… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
