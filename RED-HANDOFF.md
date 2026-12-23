@@ -699,10 +699,10 @@
 | R-EVA-01 | 检测基线采集 | 提交样本前记录系统版本、Defender 引擎与签名版本、云保护与篡改保护状态、Sysmon 配置、AMSI/脚本块日志开关 | `免杀命令卡/基线采集.md` | 候选 |
 | R-EVA-02 | 本地扫描与隔离判读 | `MpCmdRun.exe -Scan`、`Start-MpScan`、`Get-MpThreatDetection`、隔离区查看与恢复的完整命令 | `免杀命令卡/本地扫描判读.md` | 候选 |
 | R-EVA-03 | 静态扫描命令 | 用 Defender 自定义扫描、YARA 扫描和 `strings`/`capa` 区分类特征与行为拦截 | `免杀命令卡/静态扫描.md` | 候选 |
-| R-EVA-05 | 下载与执行链 | `iwr`、`certutil -urlcache`、`bitsadmin /transfer`、`Start-BitsTransfer` 的完整命令与失败输出 | `免杀命令卡/下载执行链.md` | 候选 |
+| R-EVA-05 | 下载与执行链 | `iwr`、`certutil -urlcache`、`bitsadmin /transfer`、`Start-BitsTransfer` 的完整命令与失败输出 | `免杀命令卡/下载执行链.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-EVA-13 | PE 混淆与加壳 | 加壳工具、资源节与导入表混淆、时间戳与版本资源修改的命令与结果 | `免杀命令卡/PE混淆.md` | 候选 |
-| R-EVA-14 | 签名与证书滥用 | 合法签名工具滥用、自签与签名校验失败判读、不得伪造他人签名的边界 | `免杀命令卡/签名滥用.md` | 候选 |
-| R-EVA-15 | Lolbins 执行链 | `certutil`/`mshta`/`rundll32`/`regsvr32`/`wmic`/`msbuild`/`installutil` 的完整命令与日志痕迹 | `免杀命令卡/Lolbins执行链.md` | 候选 |
+| R-EVA-14 | 签名与证书滥用 | 合法签名工具滥用、自签与签名校验失败判读、不得伪造他人签名的边界 | `免杀命令卡/签名滥用.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-EVA-15 | Lolbins 执行链 | `certutil`/`mshta`/`rundll32`/`regsvr32`/`wmic`/`msbuild`/`installutil` 的完整命令与日志痕迹 | `免杀命令卡/Lolbins执行链.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-EVA-18 | 沙箱与调试器检测 | 常见检测项与误判来源、在靶场验证检测结果的方法 | `免杀命令卡/沙箱与调试器检测.md` | 候选 |
 | R-EVA-19 | 反虚拟机与环境指纹 | 虚拟机/云主机特征、时间与时区线索、检测与误判记录 | `免杀命令卡/环境指纹.md` | 候选 |
 | R-EVA-20 | 防御削弱操作 | 查看与变更 Defender 排除项、实时保护、ASR、篡改保护的命令，权限前提与恢复步骤 | `免杀命令卡/防御削弱操作.md` | 候选 |
@@ -750,12 +750,12 @@
 | R-IA-04 | OAuth 同意与设备码钓鱼核对 | 应用注册、scope、管理员同意、租户策略、设备码流程查询与审计日志 | `初始访问命令卡/OAuth同意钓鱼.md` | 候选 |
 | R-IA-08 | 边界设备与公开漏洞核对 | VPN/防火墙/Exchange/SharePoint/Confluence 版本识别、公开 n-day 条件与补丁核对（授权资产） | `初始访问命令卡/边界设备核对.md` | 候选 |
 | R-IA-10 | 第三方与供应链入口核对 | 外包/供应商 VPN、CI/CD、包仓库、OAuth 应用、GitHub App 权限清单与证据 | `初始访问命令卡/第三方入口.md` | 候选 |
-| R-IA-12 | ConsentFix 与 OAuth 本地回调验证 | 本地模拟授权码回调/localhost URL 窃取、租户策略、token 交换与审计日志（授权租户或本地 mock） | `初始访问命令卡/ConsentFix.md` | 候选 |
-| R-IA-13 | 协作平台与日历/PDF/二维码载体核对 | Teams/Slack 外部租户、日历邀请、PDF 内链、二维码指向与管控/日志 | `初始访问命令卡/协作平台载体.md` | 候选 |
+| R-IA-12 | ConsentFix 与 OAuth 本地回调验证 | 本地模拟授权码回调/localhost URL 窃取、租户策略、token 交换与审计日志（授权租户或本地 mock） | `初始访问命令卡/ConsentFix.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-IA-13 | 协作平台与日历/PDF/二维码载体核对 | Teams/Slack 外部租户、日历邀请、PDF 内链、二维码指向与管控/日志 | `初始访问命令卡/协作平台载体.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-IA-14 | 浏览器扩展与会话层核对 | Manifest V3 权限、native messaging、商店更新供应链、Cookie/会话访问边界与检测 | `初始访问命令卡/浏览器扩展与会话.md` | 候选 |
 | R-IA-15 | 邮箱规则与 OAuth 应用持久化 | 转发规则、收件规则、隐藏收件箱规则、OAuth 应用/scope、审计日志与清除 | `初始访问命令卡/邮箱规则与OAuth持久化.md` | 候选 |
 | R-IA-18 | 设备码/OAuth 新变体与 PRT | Broker client ID、设备码→Authentication Broker→设备注册 PRT、T1556.006/.007、T1098.005 与 Entra 审计字段 | `初始访问命令卡/设备码与PRT.md` | 候选 |
-| R-IA-19 | 邮件网关绕过载体矩阵 | HTML/SVG/PDF/QR、加密压缩包、Unicode 多形、.ics/日历邀请与网关日志对照 | `初始访问命令卡/网关绕过载体.md` | 候选 |
+| R-IA-19 | 邮件网关绕过载体矩阵 | HTML/SVG/PDF/QR、加密压缩包、Unicode 多形、.ics/日历邀请与网关日志对照 | `初始访问命令卡/网关绕过载体.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-IA-20 | 外部服务与身份入口 | VPN/Citrix/RMM 凭据、InfoStealer 日志重放、无 MFA 云服务、T1133/T1199 的授权核对与检测 | `初始访问命令卡/外部服务入口.md` | 候选 |
 
 ### 三十三、命令卡：内网横向与域渗透深化
