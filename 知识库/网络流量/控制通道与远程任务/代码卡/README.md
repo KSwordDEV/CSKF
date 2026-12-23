@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 82 张（R-C2X-01–13、52–120，表中路径为相对链接、状态为「已交付」），其余 26 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 87 张（R-C2X-01–13、52–125，表中路径为相对链接、状态为「已交付」），其余 21 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -213,11 +213,11 @@
 | R-C2X-118 | Notion API 页面/数据库轮询通道<br>[cloud/Notion数据库页面轮询.md](cloud/Notion数据库页面轮询.md) | 查询 Notion 测试数据库或页面块获取任务并更新状态、追加结果块，控制速率与游标 | 无 | 已交付 |
 | R-C2X-119 | Dropbox 文件轮询通道<br>[cloud/Dropbox文件轮询通道.md](cloud/Dropbox文件轮询通道.md) | 用 Dropbox OAuth 刷新令牌轮询指定目录、下载任务、上传结果并移动归档，维护 cursor | 无 | 已交付 |
 | R-C2X-120 | AWS S3 对象轮询 + SQS 队列通道<br>[cloud/S3对象与SQS队列通道.md](cloud/S3对象与SQS队列通道.md) | 用 SQS ReceiveMessage 唤醒读取 S3 任务对象、PutObject 写结果、成功删除消息并配置 DLQ | 无 | 已交付 |
-| R-C2X-121 | Azure Blob Storage/Queue 轮询通道<br>`cloud/AzureBlob与Queue通道.md` | 用托管标识列举 Blob 与接收 Queue 消息，下载任务、上传结果并按租约/幂等防重 | 无 | 待交付 |
-| R-C2X-122 | GCP Cloud Storage/PubSub 通道<br>`cloud/GCS对象与PubSub通道.md` | 用 ADC 列举 GCS 对象与拉取 Pub/Sub 消息，下载任务、上传结果后确认并配置死信主题 | 无 | 待交付 |
-| R-C2X-123 | Cloudflare Worker + KV/D1 轮询端点<br>`cloud/WorkerKV与D1轮询端点.md` | Worker 以 Bearer 令牌校验、D1 原子租约或 KV 队列实现任务下发与结果写入的轮询端点 | 无 | 待交付 |
-| R-C2X-124 | Serverless Function URL 轮询端点（AWS Lambda Function URL，204/超时/冷启动）<br>`cloud/LambdaFunctionURL轮询端点.md` | AWS Lambda Function URL 用 HMAC 与时间戳校验、DynamoDB 条件更新租约任务返回 204/JSON | 无 | 待交付 |
-| R-C2X-125 | MQTT 主题 C2 通道（TLS、订阅发布、QoS）<br>`cloud/MQTT主题发布订阅通道.md` | Mosquitto mTLS 与 ACL 主题隔离，paho-mqtt 客户端订阅命令主题并发布结果、去重与重连 | 无 | 待交付 |
+| R-C2X-121 | Azure Blob Storage/Queue 轮询通道<br>[cloud/AzureBlob与Queue通道.md](cloud/AzureBlob与Queue通道.md) | 用托管标识列举 Blob 与接收 Queue 消息，下载任务、上传结果并按租约/幂等防重 | 无 | 已交付 |
+| R-C2X-122 | GCP Cloud Storage/PubSub 通道<br>[cloud/GCS对象与PubSub通道.md](cloud/GCS对象与PubSub通道.md) | 用 ADC 列举 GCS 对象与拉取 Pub/Sub 消息，下载任务、上传结果后确认并配置死信主题 | 无 | 已交付 |
+| R-C2X-123 | Cloudflare Worker + KV/D1 轮询端点<br>[cloud/WorkerKV与D1轮询端点.md](cloud/WorkerKV与D1轮询端点.md) | Worker 以 Bearer 令牌校验、D1 原子租约或 KV 队列实现任务下发与结果写入的轮询端点 | 无 | 已交付 |
+| R-C2X-124 | Serverless Function URL 轮询端点（AWS Lambda Function URL，204/超时/冷启动）<br>[cloud/LambdaFunctionURL轮询端点.md](cloud/LambdaFunctionURL轮询端点.md) | AWS Lambda Function URL 用 HMAC 与时间戳校验、DynamoDB 条件更新租约任务返回 204/JSON | 无 | 已交付 |
+| R-C2X-125 | MQTT 主题 C2 通道（TLS、订阅发布、QoS）<br>[cloud/MQTT主题发布订阅通道.md](cloud/MQTT主题发布订阅通道.md) | Mosquitto mTLS 与 ACL 主题隔离，paho-mqtt 客户端订阅命令主题并发布结果、去重与重连 | 无 | 已交付 |
 | R-C2X-126 | Redis List/键空间 C2 通道（认证、TTL、命名空间伪装的测试环境）<br>`cloud/Redis列表键空间通道.md` | Redis TLS mTLS 与 ACL 限定命名空间，用 BLMOVE/List 队列收发任务结果并设置 TTL | 无 | 待交付 |
 | R-C2X-127 | 预签名 URL 分块上传/下载通道（云存储分块任务与结果）<br>`cloud/预签名URL分块传输通道.md` | S3 分段上传预签名 URL 分块 PUT 任务/结果，校验分片哈希并中止失败上传 | 无 | 待交付 |
 | R-C2X-128 | SaaS 通道令牌最小权限、配额与审计检查脚本（配置检查清单/脚本）<br>`cloud/SaaS令牌权限配额审计脚本.md` | Python 标准库脚本校验 SaaS manifest 的令牌来源、scope 子集、配额、TTL 与审计告警项并输出 findings | 无 | 待交付 |
