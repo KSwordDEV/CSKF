@@ -37,7 +37,7 @@ python3 framing_compare.py > raw/framing_run1.txt 2>&1
 - 重复 `Content-Length`：Node 返回 400；h11 接受相同值并读取第一个长度。
 - `Transfer-Encoding: xchunked`、冒号前空格、`chunked, gzip`：两者都拒绝，但错误类型/状态不同。
 - `Content-Length: 0` 后接第二条请求：Node 解析为两条请求；h11 在 `PAUSED` 后把剩余字节留在 `trailing_data`。
-- `framing_compare.py` 应输出：前端按 CL 看到一条 `POST /upload`，后端按 TE 看到 `POST /upload` 与 `GET /admin` 两条请求。
+- `framing_compare.py` 应输出：前端按 CL 看到一条 `POST /upload`，body 含 `0\r\n\r\nGET /admin...`，`remainder` 为空；后端按 TE 看到 `POST /upload` 与 `GET /admin` 两条请求；追加 victim 后后端看到三条请求。
 
 ## 证据边界
 
