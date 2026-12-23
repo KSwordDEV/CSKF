@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–150，共 112 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–155，共 117 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 112 张（R-C2X-01–13、52–150，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 117 张（R-C2X-01–13、52–155，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -260,6 +260,11 @@
 | R-C2X-148 | 线程执行劫持<br>[线程执行劫持.md](线程执行劫持.md) | OpenThread(THREAD_GET_CONTEXT + THREAD_SET_CONTEXT + THREAD_SUSPEND_RESU… | 见卡内前提 | 已交付 |
 | R-C2X-149 | 特殊用户 APC 注入<br>[特殊用户APC注入.md](特殊用户APC注入.md) | OpenProcess(PROCESS_VM_OPERATION + PROCESS_VM_WRITE + PROCESS_VM_READ) →… | 见卡内前提 | 已交付 |
 | R-C2X-150 | Atom 表注入<br>[Atom表注入.md](Atom表注入.md) | GlobalAddAtomW(<ATOM_DATA>) 把编码后的数据写入会话全局 Atom 表并记 ATOM（0xC000–0xFFFF） | 见卡内前提 | 已交付 |
+| R-C2X-151 | 回调函数注入<br>[回调函数注入.md](回调函数注入.md) | OpenProcess(PROCESS_CREATE_THREAD + PROCESS_VM_OPERATION + PROCESS_VM_WR… | 见卡内前提 | 已交付 |
+| R-C2X-152 | 窗口过程替换注入<br>[窗口过程替换注入.md](窗口过程替换注入.md) | 先 EnumWindows/FindWindowW(<WINDOW_CLASS>, <WINDOW_TITLE>) 找窗口并 GetWindow… | 见卡内前提 | 已交付 |
+| R-C2X-153 | 异常处理执行链注入<br>[异常处理执行链注入.md](异常处理执行链注入.md) | VEH 分支：VirtualAllocEx + WriteProcessMemory 在目标写 handler（签名 LONG CALLBACK… | 见卡内前提 | 已交付 |
+| R-C2X-154 | Instrumentation Callback 执行劫持<br>[InstrumentationCallback执行劫持.md](InstrumentationCallback执行劫持.md) | OpenProcess(PROCESS_SET_INFORMATION + PROCESS_QUERY_INFORMATION)（或直接用当前进… | 见卡内前提 | 已交付 |
+| R-C2X-155 | 模块镂空与 Phantom DLL<br>[模块镂空与PhantomDLL.md](模块镂空与PhantomDLL.md) | 变体 A（模块镂空）：在目标内 LoadLibraryW(<DECOY_DLL>)（远线程或 APC）→ 取模块基址（目标内 GetModule… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
