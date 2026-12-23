@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 22 张（R-C2X-01–13、52–60，表中路径为相对链接、状态为「已交付」），其余 86 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 27 张（R-C2X-01–13、52–65，表中路径为相对链接、状态为「已交付」），其余 81 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -116,11 +116,11 @@
 | R-C2X-58 | mTLS 双向证书 C2 通道<br>[transport/mTLS双向证书通道.md](transport/mTLS双向证书通道.md) | Go 服务端要求客户端证书并按指纹白名单校验，WinHTTP 客户端从当前用户 MY 存储选取客户端证书完成 mTLS 握手 | 无 | 已交付 |
 | R-C2X-59 | gRPC 双向流 C2 骨架<br>[transport/gRPC双向流骨架.md](transport/gRPC双向流骨架.md) | 用 protobuf 定义 Frame 与双向流 RPC，Go gRPC 服务端和客户端收发 TASK/RESULT/PING 并处理重连 | 无 | 已交付 |
 | R-C2X-60 | WebSocket C2 服务端与子协议帧<br>[transport/WebSocket服务端与子协议.md](transport/WebSocket服务端与子协议.md) | Go gorilla/websocket 服务端协商子协议、按二进制帧头读写、Ping/Pong 心跳与超时关闭，与 08 客户端配对 | D03 | 已交付 |
-| R-C2X-61 | DNS 权威服务端与 TXT/A 记录编解码<br>`transport/DNS权威服务端编解码.md` | Go miekg/dns 权威服务端用 TXT/A 记录承载任务与结果的分片编解码，处理 TCP 回退、TTL 与 NXDOMAIN | D03、D04 | 待交付 |
-| R-C2X-62 | DoT（DNS over TLS）客户端通道<br>`transport/DoT客户端通道.md` | Go/Schannel 连接 DoT 853，以 2 字节长度前缀收发 DNS 查询并在握手失败时记录原因回退普通 DNS | D03 | 待交付 |
-| R-C2X-63 | ICMP Echo 载荷隧道<br>`transport/ICMP_Echo载荷隧道.md` | 用 IcmpSendEcho 与 Go x/net/icmp 在 ICMP Echo 数据区封装带 magic/seq/CRC32 的任务帧并处理重传 | D03 | 待交付 |
-| R-C2X-64 | SMB 命名管道远程通道<br>`transport/SMB命名管道远程通道.md` | 用 CreateFileW/CreateNamedPipeW 经 SMB 命名管道传输带长度前缀的帧，并以安全描述符和 SID 白名单限制客户端 | D03 | 待交付 |
-| R-C2X-65 | UDP beacon 与重传/去重层<br>`transport/UDP_beacon重传去重.md` | WinSock/Go UDP 实现含 session/seq/ack/CRC 的帧头、发送窗口、RTO 重传、位图去重与分片重组 | D03 | 待交付 |
+| R-C2X-61 | DNS 权威服务端与 TXT/A 记录编解码<br>[transport/DNS权威服务端编解码.md](transport/DNS权威服务端编解码.md) | Go miekg/dns 权威服务端用 TXT/A 记录承载任务与结果的分片编解码，处理 TCP 回退、TTL 与 NXDOMAIN | D03、D04 | 已交付 |
+| R-C2X-62 | DoT（DNS over TLS）客户端通道<br>[transport/DoT客户端通道.md](transport/DoT客户端通道.md) | Go/Schannel 连接 DoT 853，以 2 字节长度前缀收发 DNS 查询并在握手失败时记录原因回退普通 DNS | D03 | 已交付 |
+| R-C2X-63 | ICMP Echo 载荷隧道<br>[transport/ICMP_Echo载荷隧道.md](transport/ICMP_Echo载荷隧道.md) | 用 IcmpSendEcho 与 Go x/net/icmp 在 ICMP Echo 数据区封装带 magic/seq/CRC32 的任务帧并处理重传 | D03 | 已交付 |
+| R-C2X-64 | SMB 命名管道远程通道<br>[transport/SMB命名管道远程通道.md](transport/SMB命名管道远程通道.md) | 用 CreateFileW/CreateNamedPipeW 经 SMB 命名管道传输带长度前缀的帧，并以安全描述符和 SID 白名单限制客户端 | D03 | 已交付 |
+| R-C2X-65 | UDP beacon 与重传/去重层<br>[transport/UDP_beacon重传去重.md](transport/UDP_beacon重传去重.md) | WinSock/Go UDP 实现含 session/seq/ack/CRC 的帧头、发送窗口、RTO 重传、位图去重与分片重组 | D03 | 已交付 |
 | R-C2X-66 | Host 与 SNI 分离的域前置客户端<br>`transport/域前置Host与SNI分离.md` | WinHTTP 连接前置域（SNI/证书）并在请求头写源站 Host，核对状态码并在前置不可用时停止重试的域前置客户端 | D03、D04 | 待交付 |
 | R-C2X-67 | WinHTTP 系统代理与代理认证链<br>`transport/WinHTTP系统代理认证链.md` | 通过 WinHTTP 读取 IE/PAC 代理配置，处理 407 认证协商与重试的代理链客户端 | 无 | 待交付 |
 | R-C2X-68 | 出站连通性探测与多通道回退阶梯<br>`transport/出站探测多通道回退.md` | 按 ICMP/DNS/TCP 443/80/代理/DNS TXT/ICMP 顺序探测出站并维护回退与回切优先级 | 无 | 待交付 |
