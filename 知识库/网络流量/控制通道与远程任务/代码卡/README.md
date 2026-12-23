@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–150，共 112 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 107 张（R-C2X-01–13、52–145，表中路径为相对链接、状态为「已交付」），其余 1 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 112 张（R-C2X-01–13、52–150，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -247,8 +247,19 @@
 | R-C2X-143 | 睡眠与抖动调度器<br>[implant/睡眠与抖动调度器.md](implant/睡眠与抖动调度器.md) | 用 GetTickCount64 计算间隔抖动、指数退避、分片可告警等待与 killdate/时间窗调度 | D03 | 已交付 |
 | R-C2X-144 | 自删除与痕迹清理<br>[implant/自删除与痕迹清理.md](implant/自删除与痕迹清理.md) | 用 MoveFileEx/FileDispositionInfo/cmd 延迟删除自身并清理自建临时文件与启动项 | D03 | 已交付 |
 | R-C2X-145 | 操作端命令行<br>[implant/操作端命令行.md](implant/操作端命令行.md) | Python argparse 实现 sessions/task/result/logs 子命令，经 HTTP 与本地模拟服务端交互并映射退出码 | D04 | 已交付 |
-| R-C2X-146 | 端到端联调脚本<br>`implant/端到端联调脚本.md` | Python 单脚本启动模拟控制端与植入体/代理，断言健康检查、任务下发、回显、错误码、分块哈希与超时并清理 | D03、D04、95、129–131、143 | 待交付 |
+| R-C2X-146 | 端到端联调脚本<br>[implant/端到端联调脚本.md](implant/端到端联调脚本.md) | Python 单脚本启动模拟控制端与植入体/代理，断言健康检查、任务下发、回显、错误码、分块哈希与超时并清理 | D03、D04、95、129–131、143 | 已交付 |
 
+
+## 扩展代码卡（R-C2X-147–275）
+
+**目录用途**：R-C2X-147 起的扩展代码卡（注入扩展、加载器与脚本宿主、AMSI/ETW/系统调用规避、白加黑与持久化、端点与内核、跨平台与云容器）。交付时落在本目录或对应子目录。
+
+| 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
+| --- | --- | --- | --- | --- |
+| R-C2X-147 | 全局钩子注入<br>[全局钩子注入.md](全局钩子注入.md) | 注入侧 LoadLibraryW(<HOOK_DLL>)（或 GetModuleHandleW）取模块句柄 → GetProcAddress(h… | 见卡内前提 | 已交付 |
+| R-C2X-148 | 线程执行劫持<br>[线程执行劫持.md](线程执行劫持.md) | OpenThread(THREAD_GET_CONTEXT + THREAD_SET_CONTEXT + THREAD_SUSPEND_RESU… | 见卡内前提 | 已交付 |
+| R-C2X-149 | 特殊用户 APC 注入<br>[特殊用户APC注入.md](特殊用户APC注入.md) | OpenProcess(PROCESS_VM_OPERATION + PROCESS_VM_WRITE + PROCESS_VM_READ) →… | 见卡内前提 | 已交付 |
+| R-C2X-150 | Atom 表注入<br>[Atom表注入.md](Atom表注入.md) | GlobalAddAtomW(<ATOM_DATA>) 把编码后的数据写入会话全局 Atom 表并记 ATOM（0xC000–0xFFFF） | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
