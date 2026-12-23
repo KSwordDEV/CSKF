@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–160，共 122 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–165，共 127 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 122 张（R-C2X-01–13、52–160，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 127 张（R-C2X-01–13、52–165，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -270,6 +270,11 @@
 | R-C2X-158 | 入口点覆写注入<br>[入口点覆写注入.md](入口点覆写注入.md) | CreateProcessW(<HOST_EXE>, ..., CREATE_SUSPENDED + CREATE_UNICODE_ENVIRO… | 见卡内前提 | 已交付 |
 | R-C2X-159 | 跨进程注入权限准备<br>[跨进程注入权限准备.md](跨进程注入权限准备.md) | OpenProcessToken(GetCurrentProcess(), TOKEN_ADJUST_PRIVILEGES + TOKEN_QU… | 见卡内前提 | 已交付 |
 | R-C2X-160 | LdrLoadDll 反射调用注入<br>[LdrLoadDll反射调用注入.md](LdrLoadDll反射调用注入.md) | OpenProcess(PROCESS_CREATE_THREAD + PROCESS_VM_OPERATION + PROCESS_VM_WR… | 见卡内前提 | 已交付 |
+| R-C2X-161 | 间接系统调用与调用栈伪造组合注入<br>[间接系统调用与栈伪造注入.md](间接系统调用与栈伪造注入.md) | 对接 R-C2X-33/34/36：先从 ntdll 导出表取 SSN（按 4C 8B D1 B8 ?? ?? ?? ?? 取号，被 hook… | 见卡内前提 | 已交付 |
+| R-C2X-162 | 注入清理与回滚<br>[注入清理与回滚.md](注入清理与回滚.md) | 每次注入写一条 UndoRecord{pid, base, size, origProtect, origBytes[64], patchedA… | 见卡内前提 | 已交付 |
+| R-C2X-163 | WOW64 跨架构注入<br>[WOW64跨架构注入.md](WOW64跨架构注入.md) | 先判架构：IsWow64Process2(hTarget, &processMachine, &nativeMachine)，processMa… | 见卡内前提 | 已交付 |
+| R-C2X-164 | NtContinue 上下文恢复注入<br>[NtContinue上下文恢复注入.md](NtContinue上下文恢复注入.md) | OpenProcess(PROCESS_VM_OPERATION + PROCESS_VM_WRITE + PROCESS_VM_READ)、O… | 见卡内前提 | 已交付 |
+| R-C2X-165 | 注入目标探测与安全选择<br>[注入目标探测与安全选择.md](注入目标探测与安全选择.md) | 枚举：CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS) 或 NtQuerySystemInformati… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
