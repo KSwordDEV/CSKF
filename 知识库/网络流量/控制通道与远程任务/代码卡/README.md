@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–185，共 147 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–190，共 152 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 147 张（R-C2X-01–13、52–185，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 152 张（R-C2X-01–13、52–190，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -295,6 +295,11 @@
 | R-C2X-183 | PE 导入隐藏与 API 哈希解析加载器<br>[pe/API哈希解析加载器.md](pe/API哈希解析加载器.md) | 编译期 constexpr 计算哈希（djb2：h = h * 33 + c | 见卡内前提 | 已交付 |
 | R-C2X-184 | Shellcode 编码器：UUID/IPv4/IPv6/MAC 编码与解码加载<br>[pe/UUID与地址编码加载.md](pe/UUID与地址编码加载.md) | 编码侧 Python 3.10+（uuid、socket 标准库）：shellcode 先补 \x90 至 16 字节整数倍（MAC 模式补至… | 见卡内前提 | 已交付 |
 | R-C2X-185 | Shellcode 分块加载与逐块解密<br>[pe/分块解密加载.md](pe/分块解密加载.md) | 块格式：MAGIC(4B "STG1") + SEQ(4B) + LEN(4B) + CRC32(4B) + DATA(按 AES-CTR 或… | 见卡内前提 | 已交付 |
+| R-C2X-186 | BOF 扩展：Beacon API 模拟层<br>[pe/BOF运行器BeaconAPI模拟层.md](pe/BOF运行器BeaconAPI模拟层.md) | 最小导出（__declspec(dllexport)，x64 调用约定与官方一致）：void BeaconDataParse(datap* pa… | 见卡内前提 | 已交付 |
+| R-C2X-187 | 反射式 DLL 加载器（sRDI 风格转换与注入）<br>[pe/sRDI风格反射DLL加载器.md](pe/sRDI风格反射DLL加载器.md) | 流程：LoadLibrary(<REF_DLL>) 取模块基址 → 解析导出目录（或取导出 ReflectiveLoader）→ RVA 转文件… | 见卡内前提 | 已交付 |
+| R-C2X-188 | Rust 版 Shellcode 加载器<br>[multi/RustShellcode加载器.md](multi/RustShellcode加载器.md) | windows crate：VirtualAlloc(None, sc.len(), MEM_COMMIT 与 MEM_RESERVE 组合标志… | 见卡内前提 | 已交付 |
+| R-C2X-189 | Nim 版 Shellcode 加载器<br>[multi/NimShellcode加载器.md](multi/NimShellcode加载器.md) | import winim/lean | 见卡内前提 | 已交付 |
+| R-C2X-190 | Zig 版 Shellcode 加载器<br>[multi/ZigShellcode加载器.md](multi/ZigShellcode加载器.md) | const std = @import("std"); const win = std.os.windows; const sc = @embe… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
