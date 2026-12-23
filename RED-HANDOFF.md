@@ -845,13 +845,8 @@
 | --- | --- | --- | --- | --- |
 | R-C2-01 | Sliver 服务端与监听器 | teamserver、listener、implant 生成、协议选择、会话管理与日志（本地隔离） | `C2命令卡/Sliver.md` | 候选 |
 | R-C2-02 | Mythic 部署与操作 | 容器部署、callback、payload 生成、任务记录与清理 | `C2命令卡/Mythic.md` | 候选 |
-| R-C2-05 | socat/chisel/frp 隧道 | 正向/反向/SOCKS、连接保持、认证、端口与失败判读 | `C2命令卡/隧道工具.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-C2-06 | ligolo-ng 多层代理 | tun 接口、agent/proxy、路由、多级 pivot 与清理 | `C2命令卡/ligolo-ng.md` | 候选 |
-| R-C2-07 | SSH 隧道组合 | `-L`/`-R`/`-D`、ProxyJump、autossh、authorized_keys 限制与日志 | `C2命令卡/SSH隧道.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-C2-09 | DNS/DoH 通道 | dnscat2/iodine/Sliver DNS listener 配置、解析日志、限制与检测 | `C2命令卡/DNS通道.md` | 候选 |
-| R-C2-12 | 指纹与网络侧观测 | JA3/JA4/JARM、Zeek/Suricata/代理日志查询、beacon 特征与误报 | `C2命令卡/指纹与观测.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-C2-13 | C2 主机侧痕迹检查 | 进程、服务、文件、注册表、网络连接与日志项的枚举与清理 | `C2命令卡/主机侧痕迹.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-C2-14 | C2 演练收尾与销毁 | kill switch、监听关闭、域名/云资源/证书清理、证据归档与残留验证 | `C2命令卡/收尾与销毁.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-C2-15 | Cobalt Strike 公开文档与 Beacon 对照 | 官方公开使用手册/博客中的 Beacon 命令、BOF、日志、killdate 与许可边界（不提供盗版或破解） | `C2命令卡/CobaltStrike公开资料.md` | 候选 |
 | R-C2-18 | Brute Ratel 公开资料对照 | 官网/release notes 中的版本、DoH/external C2、许可边界与检测资料（仅静态） | `C2命令卡/BruteRatel公开资料.md` | 候选 |
 | R-C2-19 | Covenant/Merlin/Pupy 静态拆解 | Grunt 通道、Merlin HTTP/2/HTTP/3-QUIC/JWE/OPAQUE、Pupy 通信模块的源码阅读与差异 | `C2命令卡/其他框架静态拆解.md` | 候选 |
