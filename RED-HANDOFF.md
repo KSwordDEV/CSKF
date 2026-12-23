@@ -656,12 +656,7 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-MAC-01 | 系统与安全状态采集 | `sw_vers`、`uname -m`、系统完整性、FileVault、安全启动、Rosetta 与用户组 | `macOS命令卡/系统信息.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-MAC-02 | TCC 与隐私权限查询 | TCC 数据库位置、权限记录查询、Full Disk Access/屏幕录制/自动化与重置 | `macOS命令卡/TCC.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-MAC-03 | Keychain 与凭据检查 | `security` 查询、钥匙串项、应用 ACL、iCloud Keychain 边界与清理 | `macOS命令卡/Keychain.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-MAC-04 | launchd 持久化 | LaunchAgents/Daemons、登录项、配置描述文件的加载/卸载、日志与残留 | `macOS命令卡/launchd.md` | 候选 |
-| R-MAC-05 | XPC、Mach 与进程通信 | launchctl、服务枚举、XPC 客户端/服务与代码签名检查 | `macOS命令卡/XPC.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-MAC-06 | SIP/SSV 与恢复模式 | `csrutil` 状态、签名系统卷、受保护路径、恢复模式限制 | `macOS命令卡/SIP与SSV.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-MAC-07 | 端点安全与日志 | Endpoint Security、系统扩展、统一日志、审计与检测观测 | `macOS命令卡/端点观测.md` | 候选 |
 | R-MAC-08 | MDM 与配置描述文件 | `profiles` 查询、MDM 注册、描述文件、企业应用与证书 | `macOS命令卡/MDM与配置.md` | 候选 |
 
