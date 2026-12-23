@@ -1,12 +1,12 @@
 # C2 命令卡
 
-本目录收录 [RED-HANDOFF](../../../../../RED-HANDOFF.md) C2 任务中新增的命令卡，覆盖隧道工具、SSH 隧道、指纹与观测、主机侧痕迹、收尾与销毁。每张卡遵循统一格式：单行八字段卡头、三行命令单元（命令、条件、作用）、`预期输出与失败分支`、`对应检测观测`、`来源与许可`。
+本目录收录 [RED-HANDOFF](../../../../../RED-HANDOFF.md) C2 任务中新增的命令卡，覆盖隧道工具、SSH 隧道、指纹与观测、指纹与 Profile 预检、主机侧痕迹、收尾与销毁。每张卡遵循统一格式：单行八字段卡头、三行命令单元（命令、条件、作用）、`预期输出与失败分支`、`对应检测观测`、`来源与许可`。
 
 ## 证据状态
 
-- 本目录 5 张卡均为 `靶场实测`：在 Kali GNU/Linux Rolling（WSL2，socat 1.8.1.3、chisel 1.13.0-0kali1、OpenSSH_10.6p1、TShark 4.6.9、Suricata 8.0.8、tcpdump 4.99.6、nginx 1.30.4、jq）的本地授权隔离环境中执行并记录输出。
+- 本目录 6 张卡均为 `靶场实测`：在 Kali GNU/Linux Rolling（WSL2，socat 1.8.1.3、chisel 1.13.0-0kali1、OpenSSH_10.6p1、TShark 4.6.9、Suricata 8.0.8、tcpdump 4.99.6、nginx 1.30.4、jq、OpenSSL、Salesforce JARM 脚本 Version 1.0）的本地授权隔离环境中执行并记录输出。
 - 靶场仅使用回环地址、自建 HTTP/TLS/sshd 服务和临时证书；停止与清理只作用于本次演练记录的 PID、监听、文件与归档。Windows 主机侧命令在本机 Windows PowerShell 5.1 环境中只读执行，Security 日志权限不足分支按实测记录。
-- 以下分支在卡内单独标注为 `文档核对` 或未安装对照，未计入对应命令的本地执行结论：frp TOML 配置、autossh 重连、Zeek/zeek-cut 命令格式、JARM 脚本参数、云资源与域名清理命令。卡中命令统一使用 `<...>` 占位符，不包含真实凭据、真实主机名、PID 或运行日志。
+- 以下分支在卡内单独标注为 `文档核对` 或未安装对照，未计入对应命令的本地执行结论：frp TOML 配置、autossh 重连、Zeek/zeek-cut 命令格式、JA4S/JA4X 解析器输出、云资源与域名清理命令。卡中命令统一使用 `<...>` 占位符，不包含真实凭据、真实主机名、PID 或运行日志。
 
 ## 命令卡索引
 
@@ -15,6 +15,7 @@
 | R-C2-05 | [隧道工具.md](隧道工具.md) | socat 正向转发、chisel 服务端/客户端反向与正向转发、SOCKS5、认证失败与 frp 对照 |
 | R-C2-07 | [SSH隧道.md](SSH隧道.md) | 自建 sshd、`-L`/`-R`/`-D` 转发、ProxyJump、保活、authorized_keys 限制与日志 |
 | R-C2-12 | [指纹与观测.md](指纹与观测.md) | tcpdump/tshark 会话与周期提取、TLS JA3/JA4、Suricata EVE、nginx JSON 日志与 Zeek/JARM 对照 |
+| R-C2-23 | [指纹与Profile预检.md](指纹与Profile预检.md) | JARM 主动探测、SNI/证书/JA3S/JA4 预检、CDN 边界、sleep/jitter 分布与 JA4S/JA4X 文档对照 |
 | R-C2-13 | [主机侧痕迹.md](主机侧痕迹.md) | Linux 进程/监听/服务/日志/临时文件，Windows 进程/端口/服务/计划任务/启动项/事件日志 |
 | R-C2-14 | [收尾与销毁.md](收尾与销毁.md) | PID 核对与停止、残留检查、证据哈希与归档校验、临时证书清理、云/域名清理流程对照 |
 
