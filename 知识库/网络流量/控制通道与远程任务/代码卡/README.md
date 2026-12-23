@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–180，共 142 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–185，共 147 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 142 张（R-C2X-01–13、52–180，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 147 张（R-C2X-01–13、52–185，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -290,6 +290,11 @@
 | R-C2X-178 | MSBuild 内联任务执行配置<br>[dotnet/MSBuild内联任务.md](dotnet/MSBuild内联任务.md) | .proj 模板：<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com… | 见卡内前提 | 已交付 |
 | R-C2X-179 | InstallUtil 安装器类执行链<br>[dotnet/InstallUtil安装器类.md](dotnet/InstallUtil安装器类.md) | C#：[System.ComponentModel.RunInstaller(true)] public class <CLASS_NAME>… | 见卡内前提 | 已交付 |
 | R-C2X-180 | LNK 快捷方式生成器<br>[scripts/LNK快捷方式生成.md](scripts/LNK快捷方式生成.md) | PowerShell：$ws = New-Object -ComObject WScript.Shell → $l = $ws.CreateSh… | 见卡内前提 | 已交付 |
+| R-C2X-181 | 自解压/压缩包与 ISO/IMG 投递包装<br>[scripts/自解压与镜像投递包装.md](scripts/自解压与镜像投递包装.md) | 压缩包：Compress-Archive -Path <PAYLOAD_DIR>\* -DestinationPath <ZIP_PATH> -… | 见卡内前提 | 已交付 |
+| R-C2X-182 | PE 加壳器骨架<br>[pe/PE加壳器骨架.md](pe/PE加壳器骨架.md) | 生成侧：读取 IMAGE_DOS_HEADER → IMAGE_NT_HEADERS64 → 遍历节表，新增 .pack 节（VirtualAd… | 见卡内前提 | 已交付 |
+| R-C2X-183 | PE 导入隐藏与 API 哈希解析加载器<br>[pe/API哈希解析加载器.md](pe/API哈希解析加载器.md) | 编译期 constexpr 计算哈希（djb2：h = h * 33 + c | 见卡内前提 | 已交付 |
+| R-C2X-184 | Shellcode 编码器：UUID/IPv4/IPv6/MAC 编码与解码加载<br>[pe/UUID与地址编码加载.md](pe/UUID与地址编码加载.md) | 编码侧 Python 3.10+（uuid、socket 标准库）：shellcode 先补 \x90 至 16 字节整数倍（MAC 模式补至… | 见卡内前提 | 已交付 |
+| R-C2X-185 | Shellcode 分块加载与逐块解密<br>[pe/分块解密加载.md](pe/分块解密加载.md) | 块格式：MAGIC(4B "STG1") + SEQ(4B) + LEN(4B) + CRC32(4B) + DATA(按 AES-CTR 或… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
