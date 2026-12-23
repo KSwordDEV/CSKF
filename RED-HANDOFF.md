@@ -771,19 +771,13 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-HW-01 | 固件提取与识别 | `binwalk` 扫描与提取、`file` 确认结构、结果目录组织 | `固件命令卡/binwalk提取.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-HW-02 | 无签名固件解析 | `unblob`、`firmware-mod-kit` 的安装与提取命令 | `固件命令卡/固件解析工具.md` | 候选 |
-| R-HW-03 | 文件系统解包 | `unsquashfs`、`sasquatch`、`jefferson`、`ubireader_extract_images`、`7z` 的命令与差异 | `固件命令卡/文件系统解包.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-HW-04 | UART 串口连接 | `picocom`、`screen`、`minicom` 参数、波特率猜测与引脚定位 | `固件命令卡/UART连接.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-HW-05 | JTAG/SWD 调试 | `openocd` 配置、`st-flash`/`pyocd` 连接、芯片识别与只读转储 | `固件命令卡/JTAG调试.md` | 候选 |
 | R-HW-06 | SPI 与 Flash 提取 | `flashrom` 读取/校验与 CH341A 接线说明、写保护与备份 | `固件命令卡/Flash提取.md` | 候选 |
 | R-HW-07 | 逻辑分析仪 | `sigrok-cli`/PulseView 抓取样例、协议解码与触发配置 | `固件命令卡/逻辑分析仪.md` | 候选 |
 | R-HW-08 | UEFI 与芯片固件检查 | `UEFITool`、`uefi-firmware-parser`、`CHIPSEC` 命令与安全配置核查 | `固件命令卡/UEFI检查.md` | 候选 |
-| R-HW-09 | 固件口令与密钥搜索 | 提取文件系统中的 shadow、配置文件、证书与云凭证线索的搜索命令 | `固件命令卡/凭据搜索.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-HW-10 | QEMU 用户态运行 | `qemu-user`/`qemu-arm` 运行 MIPS/ARM 二进制与库依赖路径设置 | `固件命令卡/qemu-user.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-HW-11 | 固件仿真环境 | `qemu-system` 与 FirmAE/firmadyne 启动网络仿真、网桥配置与失败判读 | `固件命令卡/固件仿真.md` | 候选 |
 | R-HW-12 | 固件 Web 接口与漏洞测试 | 仿真后探测管理面、HTTP 端点、默认口令与已公开漏洞的核对方式 | `固件命令卡/管理面测试.md` | 候选 |
-| R-HW-13 | 固件签名与更新校验 | 更新包格式、签名验证位置、回滚保护与实际校验命令 | `固件命令卡/签名与更新.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-HW-14 | 嵌入式协议 fuzz 基础 | boofuzz/自定义脚本的输入格式、串口/TCP 接入与崩溃记录 | `固件命令卡/嵌入式fuzz.md` | 候选 |
 
 ### 二十九、命令卡：OSINT 与公开信息收集
