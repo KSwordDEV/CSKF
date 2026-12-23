@@ -1,0 +1,41 @@
+# 无线命令卡
+
+本子目录包含 R-RF-01..16 的 16 张命令卡，覆盖 Wi-Fi 监听/发现/注入/离线测试、WPS、Wifite、客户端测试、蓝牙与 BLE、Zigbee/802.15.4、RFID 高频/低频、NFC/MIFARE、SDR、CAN 总线与检测观测。仅用于自有设备、隔离靶场或书面授权的频谱测试；无硬件的条目以本机帮助和失败分支核对为依据，证据状态标为文档核对。
+
+## 卡片索引
+
+| 编号 | 卡片 | 主题 | 证据状态 |
+| --- | --- | --- | --- |
+| R-RF-01 | [无线网卡与监听](无线网卡与监听.md) | `iw`、`airmon-ng` 查询/启停监听模式与恢复托管 | 文档核对 |
+| R-RF-02 | [airodump](airodump.md) | 扫描、BSSID/信道过滤、主从表与捕获文件 | 文档核对 |
+| R-RF-03 | [aireplay](aireplay.md) | 注入测试、fakeauth、deauth、ARP 重放边界 | 文档核对 |
+| R-RF-04 | [WPA离线测试](WPA离线测试.md) | `hcxdumptool` 采集、`hcxpcapngtool` 转换、`hashcat -m 22000` | 文档核对 |
+| R-RF-05 | [WPS测试](WPS测试.md) | `wash`、`reaver`、`bully` 与锁定/限速失败分支 | 文档核对 |
+| R-RF-06 | [wifite](wifite.md) | Wifite 参数、交互选择、被动模式与保存限制 | 文档核对 |
+| R-RF-07 | [客户端测试](客户端测试.md) | 客户端列表、探测请求、低噪声解除认证与影响 | 文档核对 |
+| R-RF-08 | [蓝牙扫描](蓝牙扫描.md) | `bluetoothctl`、`btmgmt` 扫描、信息与配对记录 | 文档核对 |
+| R-RF-09 | [BLE分析](BLE分析.md) | BLE 扫描、GATT 读取、`gatttool` 与 `btlejack` 边界 | 文档核对 |
+| R-RF-10 | [Zigbee](Zigbee.md) | KillerBee 适配器、抓包、PAN/信道与 beacon 注入 | 文档核对 |
+| R-RF-11 | [RFID高频](RFID高频.md) | Proxmark3 HF 扫描、ISO14443A 与 MIFARE 信息 | 文档核对 |
+| R-RF-12 | [RFID低频](RFID低频.md) | Proxmark3 LF 扫描、HID/AWID/Indala/EM/T55xx | 文档核对 |
+| R-RF-13 | [NFC与MIFARE](NFC与MIFARE.md) | `mfoc`/`mfcuk` 默认密钥测试、`nfcpy` 与写保护 | 文档核对 |
+| R-RF-14 | [SDR接收](SDR接收.md) | `rtl_sdr` 录制、GQRX/GNU Radio 配置与频谱观察 | 文档核对 |
+| R-RF-15 | [CAN总线](CAN总线.md) | `can-utils`、虚拟 `vcan` 收发/回放与硬件前提 | 靶场实测 |
+| R-RF-16 | [检测观测](检测观测.md) | AP/WIDS/端点/频谱/总线证据与时间窗对齐 | 文档核对 |
+
+## 判读要点
+
+- 本机 WSL2 没有无线 PHY、蓝牙控制器、Proxmark3 与 SDR 设备，因此卡片先核对工具版本、帮助、协议语法和无设备失败分支；不能把帮助输出当作实际射频收发结果。
+- `vcan` 虚拟 CAN 接口已实测 `candump`/`cansend` 收发一条帧并清理接口；实体 CAN 接口、位速率与 SavvyCAN 连接仍属文档核对。
+- `airodump-ng` 本身不注入；`aireplay-ng`、`hcxdumptool`、`zbstumbler` 和 `canplayer` 会发送或重放帧；`WPS` 与无线注入可能触发 AP 锁定、客户端掉线或 WIDS 告警，必须限定时长与次数。
+- 捕获文件、卡片转储、BLE 设备标识与 CAN 日志可能包含 MAC、SSID、密钥或个人数据，只在授权范围内保存并脱敏；不要把真实密钥或卡数据写入仓库。
+- 卡内链接相对仓库根目录外的位置一律使用相对路径；命令卡格式遵循 [数据契约](../../../../../项目文档/数据契约.md)。
+
+## 相关导航
+
+- [无线与射频安全总览](../../README.md)
+- [网络流量总览](../../../README.md)
+- [IoT 与 OT 安全](../../../IoT与OT安全/README.md)
+- [Sigma 规则](../../../../检测响应/Sigma规则/README.md)
+- [Suricata 流量检测](../../../../检测响应/Suricata流量检测/README.md)
+- [RED-HANDOFF](../../../../../RED-HANDOFF.md)
