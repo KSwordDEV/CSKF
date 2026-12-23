@@ -2,7 +2,7 @@
 
 本页是「检测响应 / 免杀与终端规避」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第二节、第三节、第十至十三节、第十五节与第十六节：R-C2X-14–42、147–225、248–275，共 136 张卡，分布在 `注入/`、`loader/`（含 `dotnet/`、`scripts/`、`pe/`、`multi/`）、`规避/`（含 `AMSI/`、`ETW/`、`syscall/`、`hook/`、`spoof/`、`sleep/`、`memory/`、`handle/`）、`端点对抗/`、`跨平台/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 27 张（R-C2X-14–40，表中路径为相对链接、状态为「已交付」），其余 109 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 29 张（R-C2X-14–42，表中路径为相对链接、状态为「已交付」），其余 107 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[控制通道与远程任务代码卡](../../../网络流量/控制通道与远程任务/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -68,8 +68,8 @@
 | --- | --- | --- | --- | --- |
 | R-C2X-39 | 载荷加密外壳与解密桩<br>[loader/加密载荷外壳.md](loader/加密载荷外壳.md) | 生成侧 XOR/RC4/AES 加密 shellcode 存资源，运行侧取密钥解密到可执行内存并调用 | 无 | 已交付 |
 | R-C2X-40 | .NET 反射加载器<br>[loader/DotNet反射加载器.md](loader/DotNet反射加载器.md) | C# 从资源或下载读取程序集字节，用 Assembly.Load 并反射调用入口点 | 无 | 已交付 |
-| R-C2X-41 | BOF/COFF 内存加载器<br>`loader/BOF与COFF加载器.md` | 解析 COFF 节表、重定位与外部符号，在内存复制节区并调用 BOF 入口 | 无 | 待交付 |
-| R-C2X-42 | Go Shellcode 加载器<br>`loader/GoShellcode加载器.md` | Go 分配 RW/RWX 内存写入 shellcode 并调用 CreateThread 执行，说明交叉编译与静态特征 | 无 | 待交付 |
+| R-C2X-41 | BOF/COFF 内存加载器<br>[loader/BOF与COFF加载器.md](loader/BOF与COFF加载器.md) | 解析 COFF 节表、重定位与外部符号，在内存复制节区并调用 BOF 入口 | 无 | 已交付 |
+| R-C2X-42 | Go Shellcode 加载器<br>[loader/GoShellcode加载器.md](loader/GoShellcode加载器.md) | Go 分配 RW/RWX 内存写入 shellcode 并调用 CreateThread 执行，说明交叉编译与静态特征 | 无 | 已交付 |
 
 ## `loader/dotnet/`（R-C2X-167–170、178–179）
 
