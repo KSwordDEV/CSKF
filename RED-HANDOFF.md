@@ -776,34 +776,34 @@ PR 按内容、目标环境、影响与可核验性逐项审阅。可以独立�
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-POST-01 | 会话接管与环境确认 | `whoami /all`、`ipconfig /all`、`systeminfo`、`hostname`、`query user`、`route print`、`Get-Date` 与时区 | `后渗透命令卡/环境确认.md` | 候选 |
-| R-POST-02 | 主机测绘 | `Get-ComputerInfo`、`Get-NetIPConfiguration`、`Get-NetTCPConnection`、`Get-Process` 与已装软件查询 | `后渗透命令卡/主机测绘.md` | 候选 |
-| R-POST-03 | 补丁、软件与安全配置 | `wmic qfe`、`Get-HotFix`、卸载项、Defender 状态、防火墙配置查询 | `后渗透命令卡/补丁与配置.md` | 候选 |
-| R-POST-04 | 域关系确认 | `whoami /groups`、`nltest /dsgetdc`、`net group "Domain Admins" /domain`、信任查询 | `后渗透命令卡/域关系确认.md` | 候选 |
-| R-POST-05 | 本地凭据收集 | `cmdkey /list`、`vaultcmd`、`sekurlsa::logonpasswords`、SAM/LSA 保存命令与权限前提 | `后渗透命令卡/本地凭据收集.md` | 候选 |
-| R-POST-06 | LSASS 转储变体 | `procdump`、`comsvcs.dll MiniDump`、任务管理器转储的完整命令与检测事件 | `后渗透命令卡/LSASS转储变体.md` | 候选 |
-| R-POST-07 | DPAPI 与浏览器凭据 | `dpapi::` 系列命令、Chrome/Edge 数据目录与解密步骤、失败原因 | `后渗透命令卡/DPAPI与浏览器.md` | 候选 |
-| R-POST-08 | 本地凭据文件 | `unattend.xml`、`web.config`、GPP `cpassword`、`sysprep`、PowerShell 历史与密钥文件位置 | `后渗透命令卡/凭据文件.md` | 候选 |
-| R-POST-09 | 云 CLI 凭据缓存 | `.aws/credentials`、`az account show`、`gcloud auth list`、`kubectl config`、`.docker/config.json` 位置与检查 | `后渗透命令卡/云CLI凭据.md` | 候选 |
-| R-POST-10 | 令牌与会话模拟 | `whoami /priv`、令牌列举与模拟命令、`runas /netonly`、`Invoke-Command -Credential` 前提 | `后渗透命令卡/令牌模拟.md` | 候选 |
-| R-POST-11 | 本机凭据搜索 | `reg query`、PowerShell 递归搜索配置与文本、`findstr /si` 的完整命令与超时控制 | `后渗透命令卡/本机凭据搜索.md` | 候选 |
-| R-POST-12 | 凭据分类与用途 | 明文口令、NTLM 哈希、Kerberos 票据、证书、API Key 各自能走哪些协议与命令卡 | `后渗透命令卡/凭据分类.md` | 候选 |
-| R-POST-13 | 本机数据打包与外传 | 压缩、编码、分块与校验命令；带宽、时间窗与检测对应的说明 | `后渗透命令卡/数据打包外传.md` | 候选 |
-| R-POST-14 | Windows 权限维持 | 注册表 Run、服务、启动项、计划任务、WMI 订阅的创建、检查与卸载命令 | `后渗透命令卡/Windows持久化.md` | 候选 |
-| R-POST-15 | COM 与 DLL 劫持维持 | 可写目录、缺失 DLL 搜索路径与 COM 对象注册命令、触发与清理 | `后渗透命令卡/COM与DLL劫持.md` | 候选 |
-| R-POST-16 | 后门账户与 SSH 公钥 | `net user /add`、特权组添加、隐藏账户线索、`authorized_keys` 写入与清理 | `后渗透命令卡/后门账户.md` | 候选 |
-| R-POST-17 | Linux 权限维持 | cron、systemd unit/timer、`.bashrc`、`ld.so.preload`、SSH 公钥、PAM 修改与卸载命令 | `后渗透命令卡/Linux持久化.md` | 候选 |
-| R-POST-18 | 域权限维持 | 目录 ACL 授予、DCSync 权限、Golden/Silver Ticket 前提、Skeleton Key、Shadow Credentials 链接 | `后渗透命令卡/域权限维持.md` | 候选 |
-| R-POST-19 | 票据与凭据库管理 | `ticketer`、kirbi/ccache 转换、`klist purge`、凭据保管与过期检查 | `后渗透命令卡/票据管理.md` | 候选 |
-| R-POST-20 | 内网侦察与网段判断 | 本机路由与 ARP、可达网段、端口探测、主机发现的命令与低噪声顺序 | `后渗透命令卡/内网侦察.md` | 候选 |
-| R-POST-21 | 横向移动执行记录 | 按 `R-WIN-*` 选择通道后，记录目标、凭据类型、命令、结果与证据的命令序列 | `后渗透命令卡/横向执行记录.md` | 候选 |
-| R-POST-22 | C2 通道与 beacon 测试 | 按网络出口条件选 HTTP/DNS/SMB/TCP 通道的配置与验证步骤，链接 C2 框架专题 | `后渗透命令卡/C2通道测试.md` | 候选 |
-| R-POST-23 | 目标数据定位 | `Get-ChildItem -Recurse`、`findstr`、`grep -r`、`locate`、按扩展名与近期修改筛选 | `后渗透命令卡/数据定位.md` | 候选 |
-| R-POST-24 | 数据打包与归档 | `tar`、`zip`、`7z`、`robocopy`、`split` 的完整命令、校验与传输准备 | `后渗透命令卡/数据打包.md` | 候选 |
-| R-POST-25 | 清理与回滚 | 删除服务、任务、账号、文件、注册表项与日志的顺序，残留检查与验证方法 | `后渗透命令卡/清理回滚.md` | 候选 |
-| R-POST-26 | 会话撤收 | 退出会话、断连、撤销账号、恢复配置、确认无残留进程与监听的步骤 | `后渗透命令卡/会话撤收.md` | 候选 |
-| R-POST-27 | 后渗透报告 | 时间线、操作清单、证据文件、可信度、未复现项与来源标注模板 | `后渗透命令卡/后渗透报告.md` | 候选 |
-| R-POST-28 | 与检测联动 | 每步操作对应的事件 ID、字段、规则方向与 BLUE 检测验证条目 | `后渗透命令卡/检测联动.md` | 候选 |
+| R-POST-01 | 会话接管与环境确认 | `whoami /all`、`ipconfig /all`、`systeminfo`、`hostname`、`query user`、`route print`、`Get-Date` 与时区 | `后渗透命令卡/环境确认.md` | WangWei_CM认领 |
+| R-POST-02 | 主机测绘 | `Get-ComputerInfo`、`Get-NetIPConfiguration`、`Get-NetTCPConnection`、`Get-Process` 与已装软件查询 | `后渗透命令卡/主机测绘.md` | WangWei_CM认领 |
+| R-POST-03 | 补丁、软件与安全配置 | `wmic qfe`、`Get-HotFix`、卸载项、Defender 状态、防火墙配置查询 | `后渗透命令卡/补丁与配置.md` | WangWei_CM认领 |
+| R-POST-04 | 域关系确认 | `whoami /groups`、`nltest /dsgetdc`、`net group "Domain Admins" /domain`、信任查询 | `后渗透命令卡/域关系确认.md` | WangWei_CM认领 |
+| R-POST-05 | 本地凭据收集 | `cmdkey /list`、`vaultcmd`、`sekurlsa::logonpasswords`、SAM/LSA 保存命令与权限前提 | `后渗透命令卡/本地凭据收集.md` | WangWei_CM认领 |
+| R-POST-06 | LSASS 转储变体 | `procdump`、`comsvcs.dll MiniDump`、任务管理器转储的完整命令与检测事件 | `后渗透命令卡/LSASS转储变体.md` | WangWei_CM认领 |
+| R-POST-07 | DPAPI 与浏览器凭据 | `dpapi::` 系列命令、Chrome/Edge 数据目录与解密步骤、失败原因 | `后渗透命令卡/DPAPI与浏览器.md` | WangWei_CM认领 |
+| R-POST-08 | 本地凭据文件 | `unattend.xml`、`web.config`、GPP `cpassword`、`sysprep`、PowerShell 历史与密钥文件位置 | `后渗透命令卡/凭据文件.md` | WangWei_CM认领 |
+| R-POST-09 | 云 CLI 凭据缓存 | `.aws/credentials`、`az account show`、`gcloud auth list`、`kubectl config`、`.docker/config.json` 位置与检查 | `后渗透命令卡/云CLI凭据.md` | WangWei_CM认领 |
+| R-POST-10 | 令牌与会话模拟 | `whoami /priv`、令牌列举与模拟命令、`runas /netonly`、`Invoke-Command -Credential` 前提 | `后渗透命令卡/令牌模拟.md` | WangWei_CM认领 |
+| R-POST-11 | 本机凭据搜索 | `reg query`、PowerShell 递归搜索配置与文本、`findstr /si` 的完整命令与超时控制 | `后渗透命令卡/本机凭据搜索.md` | WangWei_CM认领 |
+| R-POST-12 | 凭据分类与用途 | 明文口令、NTLM 哈希、Kerberos 票据、证书、API Key 各自能走哪些协议与命令卡 | `后渗透命令卡/凭据分类.md` | WangWei_CM认领 |
+| R-POST-13 | 本机数据打包与外传 | 压缩、编码、分块与校验命令；带宽、时间窗与检测对应的说明 | `后渗透命令卡/数据打包外传.md` | WangWei_CM认领 |
+| R-POST-14 | Windows 权限维持 | 注册表 Run、服务、启动项、计划任务、WMI 订阅的创建、检查与卸载命令 | `后渗透命令卡/Windows持久化.md` | WangWei_CM认领 |
+| R-POST-15 | COM 与 DLL 劫持维持 | 可写目录、缺失 DLL 搜索路径与 COM 对象注册命令、触发与清理 | `后渗透命令卡/COM与DLL劫持.md` | WangWei_CM认领 |
+| R-POST-16 | 后门账户与 SSH 公钥 | `net user /add`、特权组添加、隐藏账户线索、`authorized_keys` 写入与清理 | `后渗透命令卡/后门账户.md` | WangWei_CM认领 |
+| R-POST-17 | Linux 权限维持 | cron、systemd unit/timer、`.bashrc`、`ld.so.preload`、SSH 公钥、PAM 修改与卸载命令 | `后渗透命令卡/Linux持久化.md` | WangWei_CM认领 |
+| R-POST-18 | 域权限维持 | 目录 ACL 授予、DCSync 权限、Golden/Silver Ticket 前提、Skeleton Key、Shadow Credentials 链接 | `后渗透命令卡/域权限维持.md` | WangWei_CM认领 |
+| R-POST-19 | 票据与凭据库管理 | `ticketer`、kirbi/ccache 转换、`klist purge`、凭据保管与过期检查 | `后渗透命令卡/票据管理.md` | WangWei_CM认领 |
+| R-POST-20 | 内网侦察与网段判断 | 本机路由与 ARP、可达网段、端口探测、主机发现的命令与低噪声顺序 | `后渗透命令卡/内网侦察.md` | WangWei_CM认领 |
+| R-POST-21 | 横向移动执行记录 | 按 `R-WIN-*` 选择通道后，记录目标、凭据类型、命令、结果与证据的命令序列 | `后渗透命令卡/横向执行记录.md` | WangWei_CM认领 |
+| R-POST-22 | C2 通道与 beacon 测试 | 按网络出口条件选 HTTP/DNS/SMB/TCP 通道的配置与验证步骤，链接 C2 框架专题 | `后渗透命令卡/C2通道测试.md` | WangWei_CM认领 |
+| R-POST-23 | 目标数据定位 | `Get-ChildItem -Recurse`、`findstr`、`grep -r`、`locate`、按扩展名与近期修改筛选 | `后渗透命令卡/数据定位.md` | WangWei_CM认领 |
+| R-POST-24 | 数据打包与归档 | `tar`、`zip`、`7z`、`robocopy`、`split` 的完整命令、校验与传输准备 | `后渗透命令卡/数据打包.md` | WangWei_CM认领 |
+| R-POST-25 | 清理与回滚 | 删除服务、任务、账号、文件、注册表项与日志的顺序，残留检查与验证方法 | `后渗透命令卡/清理回滚.md` | WangWei_CM认领 |
+| R-POST-26 | 会话撤收 | 退出会话、断连、撤销账号、恢复配置、确认无残留进程与监听的步骤 | `后渗透命令卡/会话撤收.md` | WangWei_CM认领 |
+| R-POST-27 | 后渗透报告 | 时间线、操作清单、证据文件、可信度、未复现项与来源标注模板 | `后渗透命令卡/后渗透报告.md` | WangWei_CM认领 |
+| R-POST-28 | 与检测联动 | 每步操作对应的事件 ID、字段、规则方向与 BLUE 检测验证条目 | `后渗透命令卡/检测联动.md` | WangWei_CM认领 |
 
 ### 二十六、命令卡：云 IaC、权限审计与提权工具
 
