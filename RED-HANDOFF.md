@@ -656,17 +656,17 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-LAT-15 | Diamond/Sapphire 与 U2U/Bronze Bit | TGT PAC 改写、S4U2Self+U2U、CVE-2020-17049 的前提、票据请求与 4768/4769 检测 | `横向命令卡/Diamond与Sapphire.md` | 候选 |
-| R-LAT-16 | 跨域/信任与 SID 历史 | 信任密钥、SID Filtering、SID History、选择性认证、外部/林信任与跨域票据 | `横向命令卡/跨域信任.md` | 候选 |
-| R-LAT-17 | Kerberos relay 与 DHCPv6 | krbrelayx、ShadowCoerce、mitm6/DHCPv6 的配置、目标条件与日志 | `横向命令卡/Kerberos中继.md` | 候选 |
-| R-LAT-18 | 强制认证工具族 | Coercer、PetitPotam、DFSCoerce、PrinterBug、MS-EVEN、CheeseOunce 的靶场核对与检测 | `横向命令卡/强制认证工具族.md` | 候选 |
-| R-LAT-19 | ADCS ESC9–16 与 CA 持久化 | ESC9–16、Certifried、KB5014754、PKINIT UnPAC、DPERSIST/PERSIST、NTAuth 伪造与吊销盲区 | `横向命令卡/ADCS扩展与CA持久化.md` | 候选 |
-| R-LAT-20 | DCShadow 与目录复制滥用 | DCShadow 注册/复制、DRSUAPI 权限、目录复制日志与检测 | `横向命令卡/DCShadow.md` | 候选 |
-| R-LAT-21 | 混合身份链 | ADFS DKM/Golden SAML、AZUREADSSOACC、MSOL DCSync、Syncjacking 等公开案例的静态核对 | `横向命令卡/混合身份链.md` | 候选 |
-| R-LAT-22 | 令牌型凭据与会话窃取 | PRT、refresh token、device code、AiTM、MFA fatigue、Cookie 重放的条件与日志 | `横向命令卡/令牌与会话.md` | 候选 |
-| R-LAT-23 | DPAPI 域备份密钥与密钥材料 | 域备份密钥、DPAPI_SYSTEM、keytab/AES Key/Pass-the-Key、gMSA/LAPS/自动登录 | `横向命令卡/密钥材料.md` | 候选 |
-| R-LAT-25 | macOS 横向与 Keychain/MDM | Keychain 查询、MDM/配置描述文件、SSH/共享与跨平台会话复用（授权设备） | `横向命令卡/macOS横向.md` | 候选 |
-| R-LAT-27 | VPN/ZTNA 与网络设备会话复用 | 会话令牌、配置导出、管理面复用条件与清理（衔接 R-NET-01..03） | `横向命令卡/VPN与设备会话.md` | 候选 |
+| R-LAT-15 | Diamond/Sapphire 与 U2U/Bronze Bit | TGT PAC 改写、S4U2Self+U2U、CVE-2020-17049 的前提、票据请求与 4768/4769 检测 | `横向命令卡/Diamond与Sapphire.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-LAT-16 | 跨域/信任与 SID 历史 | 信任密钥、SID Filtering、SID History、选择性认证、外部/林信任与跨域票据 | `横向命令卡/跨域信任.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-LAT-17 | Kerberos relay 与 DHCPv6 | krbrelayx、ShadowCoerce、mitm6/DHCPv6 的配置、目标条件与日志 | `横向命令卡/Kerberos中继.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-LAT-18 | 强制认证工具族 | Coercer、PetitPotam、DFSCoerce、PrinterBug、MS-EVEN、CheeseOunce 的靶场核对与检测 | `横向命令卡/强制认证工具族.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-LAT-19 | ADCS ESC9–16 与 CA 持久化 | ESC9–16、Certifried、KB5014754、PKINIT UnPAC、DPERSIST/PERSIST、NTAuth 伪造与吊销盲区 | `横向命令卡/ADCS扩展与CA持久化.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-LAT-20 | DCShadow 与目录复制滥用 | DCShadow 注册/复制、DRSUAPI 权限、目录复制日志与检测 | `横向命令卡/DCShadow.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-LAT-21 | 混合身份链 | ADFS DKM/Golden SAML、AZUREADSSOACC、MSOL DCSync、Syncjacking 等公开案例的静态核对 | `横向命令卡/混合身份链.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-LAT-22 | 令牌型凭据与会话窃取 | PRT、refresh token、device code、AiTM、MFA fatigue、Cookie 重放的条件与日志 | `横向命令卡/令牌与会话.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-LAT-23 | DPAPI 域备份密钥与密钥材料 | 域备份密钥、DPAPI_SYSTEM、keytab/AES Key/Pass-the-Key、gMSA/LAPS/自动登录 | `横向命令卡/密钥材料.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-LAT-25 | macOS 横向与 Keychain/MDM | Keychain 查询、MDM/配置描述文件、SSH/共享与跨平台会话复用（授权设备） | `横向命令卡/macOS横向.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-LAT-27 | VPN/ZTNA 与网络设备会话复用 | 会话令牌、配置导出、管理面复用条件与清理（衔接 R-NET-01..03） | `横向命令卡/VPN与设备会话.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 三十五、命令卡：macOS 攻击面
 
