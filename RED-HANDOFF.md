@@ -612,11 +612,6 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-WIN-01 | impacket PSExec | 完整命令、参数、命名管道与服务痕迹、失败输出与下一分支 | `Windows横向/impacket-PSExec.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-02 | impacket SMBExec | 命令、输出回读机制、适用版本与常见报错 | `Windows横向/impacket-SMBExec.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-03 | impacket WMIExec | 命令、半交互模式、输出编码与超时问题 | `Windows横向/impacket-WMIExec.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-04 | impacket ATExec | 命令、任务名、删除任务与残留检查 | `Windows横向/impacket-ATExec.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-05 | impacket DCOMExec | 三个对象（ShellWindows/ShellBrowserWindow/MMC20）的完整命令与差异 | `Windows横向/impacket-DCOMExec.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WIN-11 | RDP 与受限场景 | `xfreerdp`/`mstsc` 参数、Pass-the-Hash 限制与剪贴板/驱动选择 | `Windows横向/RDP.md` | 候选 |
 | R-WIN-12 | Pass-the-Hash | impacket/netexec 的 hash 参数写法、目标协议差异与失败输出 | `Windows横向/PassTheHash.md` | 候选 |
 | R-WIN-13 | Pass-the-Ticket / Overpass-the-Hash | `KRB5CCNAME` 环境、`getTGT`/`getST` 命令、票据格式与时间偏差 | `Windows横向/Kerberos票据.md` | 候选 |
