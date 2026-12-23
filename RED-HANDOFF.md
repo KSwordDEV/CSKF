@@ -1021,23 +1021,6 @@
 | R-OT-11 | OT 日志与检测观测 | 工控 IDS/Zeek/Suricata 规则、异常行为、可用性风险 | `工控命令卡/OT检测.md` | 候选 |
 | R-OT-12 | 安全边界与回滚 | 授权确认、工艺影响、停机风险、快照/恢复与禁做清单 | `工控命令卡/安全边界.md` | 候选 |
 
-### 三十九、命令卡：云与 SaaS 横向深化
-
-建议目录：`知识库/云与容器/云SaaS红队/命令卡/`，与 `R-CLD-01..04`、`R-CLD2-*`、`R-LAT-13/26` 互相链接；仅在授权云账号、测试租户或本地模拟环境中操作。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-CLD3-01 | 元数据与临时凭证验证 | IMDSv1/v2、GCP metadata、Azure IMDS、ECS task metadata、SSRF 场景与限制 | `云SaaS命令卡/元数据.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD3-02 | 对象存储公开面与签名 URL | S3/Blob/GCS 的 ACL/策略、版本与日志、签名 URL 泄露与清理 | `云SaaS命令卡/对象存储公开面.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD3-03 | 跨账号角色与信任链 | AssumeRole、信任策略条件键、Organizations、Azure 托管身份、GCP 跨项目服务账号 | `云SaaS命令卡/跨账号链.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD3-04 | 身份提供方与 OAuth 应用 | Entra ID/Okta/Google Workspace 应用注册、scope、redirect URI、同意权限、服务主体 | `云SaaS命令卡/身份提供方.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD3-05 | M365/Workspace 共享与邮箱规则 | 共享链接/匿名链接、委托、转发/收件规则、审计日志与撤权 | `云SaaS命令卡/共享与邮箱规则.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD3-06 | GitHub/GitLab OIDC 与 Actions 信任 | OIDC subject 条件、Workflow 权限、secrets、环境审批、Runner 与制品 | `云SaaS命令卡/CI_OIDC.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD3-07 | K8s 服务账号与云身份 | IRSA/Workload Identity、SA token audience、Projected token、RBAC 与云角色联动 | `云SaaS命令卡/K8s云身份.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD3-08 | 云原生持久化 | IAM 用户/密钥/角色信任、函数、EventBridge/定时、OAuth 应用、服务主体与清理 | `云SaaS命令卡/云持久化.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD3-09 | 云审计与日志盲区 | CloudTrail/Config/GuardDuty、Azure Activity/Monitor、GCP Audit、保留/跨区域/删除 | `云SaaS命令卡/云审计日志.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD3-10 | 云资源清理与撤收 | 密钥/角色/策略/函数/规则/应用/OAuth 授权清理与残留复核 | `云SaaS命令卡/云清理撤收.md` | 认领中（WangWei_CM，2026-12-23） |
-
 ## 社区提案格式
 
 提案用 Markdown 说明以下内容，相关资料用相对链接关联：

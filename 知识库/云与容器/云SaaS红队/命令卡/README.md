@@ -18,6 +18,16 @@
 | R-CLD-04 | [S3存储桶枚举与权限判读.md](S3存储桶枚举与权限判读.md) | S3：桶/对象列表、ACL 与匿名访问 | 靶场实测 |
 | R-CLD-04 | [GCS存储桶枚举与访问判读.md](GCS存储桶枚举与访问判读.md) | GCS：桶与对象列表、拒绝判读 | 靶场实测 |
 | R-CLD-04 | [Azure Blob容器枚举.md](Azure Blob容器枚举.md) | Blob：容器与 Blob 列表、拒绝判读 | 靶场实测 |
+| R-CLD3-01 | [元数据.md](元数据.md) | AWS IMDS/ECS、GCP Metadata、Azure IMDS：请求头要求、身份与临时凭据 | 靶场实测 |
+| R-CLD3-02 | [对象存储公开面.md](对象存储公开面.md) | S3/GCS/Blob：匿名访问、桶策略/ACL/PublicAccessBlock、版本与日志、预签名 URL | 靶场实测 |
+| R-CLD3-03 | [跨账号链.md](跨账号链.md) | STS/IAM：角色信任条件键、AssumeRole/WebIdentity 成功与拒绝分支 | 靶场实测 |
+| R-CLD3-04 | [身份提供方.md](身份提供方.md) | Entra ID/Graph：应用注册、redirect URI、服务主体、同意 scope 与应用凭据 | 靶场实测 |
+| R-CLD3-05 | [共享与邮箱规则.md](共享与邮箱规则.md) | Graph/Drive：云盘共享链接权限、邮箱转发与收件规则 | 靶场实测 |
+| R-CLD3-06 | [CI_OIDC.md](../代码卡/CI_OIDC.md) | CI：GitHub Actions/OIDC 信任、workflow 权限、环境审批与 Runner 核对（代码卡） | 文档核对 |
+| R-CLD3-07 | [K8s云身份.md](../代码卡/K8s云身份.md) | K8s：ServiceAccount 云身份注解、Projected 令牌、RBAC 与令牌声明核对（代码卡） | 文档核对 |
+| R-CLD3-08 | [云持久化.md](云持久化.md) | AWS IAM/Lambda/EventBridge、Entra 应用凭据、GCP 服务账号 IAM：建立与复核 | 靶场实测 |
+| R-CLD3-09 | [云审计日志.md](云审计日志.md) | CloudTrail/GuardDuty、Azure 诊断设置、GCP Audit 与日志桶保留 | 靶场实测 |
+| R-CLD3-10 | [云清理撤收.md](云清理撤收.md) | 按逆序删除密钥/用户/策略/规则/函数/应用凭据/信任并复核 | 靶场实测 |
 
 ## 判读要点
 
@@ -25,12 +35,14 @@
 - 云元数据服务都要请求头：AWS IMDSv2 需要先 `PUT /latest/api/token`，GCP 要求 `Metadata-Flavor: Google`，Azure 要求 `Metadata: true`。
 - `gcloud --access-token-file` 只用于携带令牌，不生成 credentialed account；`az` 对自签 ARM 端点需要 `REQUESTS_CA_BUNDLE`。
 - 对象存储的公开读看 ACL（AllUsers READ）或匿名访问状态码；私有对象通常是 403/AccessDenied，不要把 403 误判成对象不存在。
+- 角色信任看 `AssumeRolePolicyDocument` 的 `Principal` 与 `Condition`（`sts:ExternalId`、OIDC `aud`/`sub`）；创建类操作（IAM 用户/密钥、规则、函数、应用凭据）必须按清理卡逆序删除并复核。
 
 ## 相关目录
 
 - 上级：[云SaaS红队](../README.md)、[云与容器](../../README.md)
 - 同方向：[AWS云服务](../../AWS云服务/README.md)、[Azure云服务](../../Azure云服务/README.md)、[GoogleCloud云服务](../../GoogleCloud云服务/README.md)
 - 机制与检测：[AWS 权限求值](../../容器与云原生/云身份与资源权限/AWS权限求值/README.md)、[云身份与 OAuth 滥用](../../容器与云原生/云身份与OAuth滥用/README.md)、[Kubernetes 攻击面](../../容器与云原生/Kubernetes攻击面/README.md)
+- 代码卡：[代码卡/README.md](../代码卡/README.md)
 - 任务来源：[RED-HANDOFF.md](../../../../RED-HANDOFF.md)
 
 ## 来源与许可
