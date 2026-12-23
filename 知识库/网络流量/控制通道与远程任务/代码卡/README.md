@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–195，共 157 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–200，共 162 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 157 张（R-C2X-01–13、52–195，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 162 张（R-C2X-01–13、52–200，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -305,6 +305,11 @@
 | R-C2X-193 | AMSI Provider COM 注册劫持（仅自备/靶场，写 CLSID 注册、加载与卸载）<br>[AMSI/AMSIProvider注册劫持与卸载.md](AMSI/AMSIProvider注册劫持与卸载.md) | 自写 x64 COM DLL：DllGetClassObject → IClassFactory::CreateInstance 返回实现 IA… | 见卡内前提 | 已交付 |
 | R-C2X-194 | 硬件断点 AMSI 绕过（Dr0 拦截 AmsiScanBuffer 返回 E_INVALIDARG，VEH 处理）<br>[AMSI/硬件断点AMSI绕过.md](AMSI/硬件断点AMSI绕过.md) | AddVectoredExceptionHandler(1, Handler) → GetProcAddress(amsi!AmsiScanBu… | 见卡内前提 | 已交付 |
 | R-C2X-195 | ETW EtwEventWriteString 补丁<br>[ETW/EtwEventWriteString补丁.md](ETW/EtwEventWriteString补丁.md) | GetModuleHandleW(L"ntdll.dll") → GetProcAddress("EtwEventWriteString") →… | 见卡内前提 | 已交付 |
+| R-C2X-196 | ETW EtwEventWriteTransfer 补丁<br>[ETW/EtwEventWriteTransfer补丁.md](ETW/EtwEventWriteTransfer补丁.md) | GetProcAddress(ntdll, "EtwEventWriteTransfer") → 备份入口 → VirtualProtect →… | 见卡内前提 | 已交付 |
+| R-C2X-197 | ETW EtwEventRegister 返回值篡改 / provider 用户态抑制<br>[ETW/EtwEventRegister返回值篡改.md](ETW/EtwEventRegister返回值篡改.md) | GetProcAddress(ntdll, "EtwEventRegister") → 保存原函数 → 方案 A：入口覆写为 B8 05 00… | 见卡内前提 | 已交付 |
+| R-C2X-198 | NtTraceControl 停用指定 ETW 会话（仅靶场）<br>[ETW/NtTraceControl停用会话.md](ETW/NtTraceControl停用会话.md) | QueryAllTracesW(0, NULL, &count) → 分配 EVENT_TRACE_PROPERTIES → QueryAllT… | 见卡内前提 | 已交付 |
+| R-C2X-199 | ETW TI 与内核路径覆盖边界验证脚本<br>[ETW/TI内核路径覆盖边界验证.md](ETW/TI内核路径覆盖边界验证.md) | PowerShell 脚本：logman query providers 或 TdhEnumerateProviders 确认 Microsof… | 见卡内前提 | 已交付 |
+| R-C2X-200 | x64 用户态 inline hook 引擎<br>[hook/x64内联钩子引擎.md](hook/x64内联钩子引擎.md) | VirtualAlloc(近 ±2GB 内搜索, PAGE_EXECUTE_READWRITE) 建 trampoline → 长度解码器逐条取… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
