@@ -844,27 +844,12 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-CTF-01 | pwntools 基础 | `process`/`remote`、`sendlineafter`/`recvuntil`、`ELF`/`ROP`、`p64`/`p32` 完整模板 | `CTF命令卡/pwntools.md` | 候选 |
-| R-CTF-02 | pwndbg 与 gef | 安装加载、常用命令（`checksec`/`vmmap`/`heap`/`got`/`search`）、与 GDB 差异 | `CTF命令卡/pwndbg与gef.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-03 | ROPgadget 与 ropper | 搜索 gadget 命令、过滤条件、输出与地址计算 | `CTF命令卡/ROPgadget.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-04 | one_gadget 与 libc 识别 | `one_gadget` 用法、`libc-database` 与 `libcsearcher` 匹配 libc 版本 | `CTF命令卡/libc匹配.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-05 | seccomp-tools 与沙箱检查 | `seccomp-tools dump`、`checksec`、系统调用白名单判读 | `CTF命令卡/seccomp.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-06 | patchelf 与 pwninit | 修改解释器与 RPATH、合并 libc 与 ld 的命令 | `CTF命令卡/patchelf与pwninit.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-07 | 跨架构运行与调试 | `qemu-user`、`gdb-multiarch`、`set sysroot` 与库路径 | `CTF命令卡/跨架构.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-08 | z3 求解 | 约束建模、BitVec/Int、求解与超时设置示例 | `CTF命令卡/z3.md` | 候选 |
-| R-CTF-09 | angr 基础 | 加载二进制、`explore`/`simulation_manager`、约束与路径爆炸控制 | `CTF命令卡/angr.md` | 候选 |
-| R-CTF-10 | radare2/rizin | `aaa`/`afl`/`pdf`/`iz`/`px` 与脚本模式、与 Ghidra 取舍 | `CTF命令卡/radare2.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-11 | Ghidra 无界面分析 | `analyzeHeadless` 参数、脚本导出与反编译文本 | `CTF命令卡/Ghidra无界面.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-12 | capstone 与 unicorn | 线性反汇编、模拟执行片段、stub 与 hook | `CTF命令卡/capstone与unicorn.md` | 候选 |
-| R-CTF-13 | AFL++ 与 fuzz 驱动 | 编译插桩、初始语料、崩溃分类、持久化运行 | `CTF命令卡/AFL++.md` | 候选 |
-| R-CTF-14 | 堆利用观察 | `vis_heap_chunks`、`bins`、`tcache` 与 pwndbg 命令 | `CTF命令卡/堆观察.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-15 | 常见溢出利用模板 | ret2text/ret2libc/ret2csu/格式化字符串模板与 gdb 验证步骤 | `CTF命令卡/溢出模板.md` | 候选 |
-| R-CTF-16 | 杂项与隐写 | `binwalk`、`steghide`、`zsteg`、`stegsolve`、`outguess`、`exiftool`、`foremost` 的声音/图片隐写命令 | `CTF命令卡/隐写工具.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-17 | 压缩包与口令 | `fcrackzip`、`zip2john`+`john`、伪加密与已知明文攻击 | `CTF命令卡/压缩包口令.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-18 | 编码与分析 | `xxd`、`base64`、`xortool`、`CyberChef`、`ciphey` 的常见流量 | `CTF命令卡/编码分析.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-19 | RSA 与密码学工具 | `RsaCtfTool`、`openssl` 小指数/共模攻击示例、`xortool`、`hashpump` | `CTF命令卡/密码学工具.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-20 | Python 字节码与打包 | `pycdc`/`uncompyle6`、pyinstaller 提取与 `.pyc` 反编译 | `CTF命令卡/pyc反编译.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CTF-21 | Web CTF 基础命令 | PHP 过滤链、Flask session 伪造、`curl` 传参、模板注入探测的组合命令 | `CTF命令卡/WebCTF.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-CTF-01 | pwntools 基础 | `process`/`remote`、`sendlineafter`/`recvuntil`、`ELF`/`ROP`、`p64`/`p32` 完整模板 | `CTF命令卡/pwntools.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-CTF-08 | z3 求解 | 约束建模、BitVec/Int、求解与超时设置示例 | `CTF命令卡/z3.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-CTF-09 | angr 基础 | 加载二进制、`explore`/`simulation_manager`、约束与路径爆炸控制 | `CTF命令卡/angr.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-CTF-12 | capstone 与 unicorn | 线性反汇编、模拟执行片段、stub 与 hook | `CTF命令卡/capstone与unicorn.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-CTF-13 | AFL++ 与 fuzz 驱动 | 编译插桩、初始语料、崩溃分类、持久化运行 | `CTF命令卡/AFL++.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-CTF-15 | 常见溢出利用模板 | ret2text/ret2libc/ret2csu/格式化字符串模板与 gdb 验证步骤 | `CTF命令卡/溢出模板.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 三十一、命令卡：初始访问、邮件与钓鱼投递
 
