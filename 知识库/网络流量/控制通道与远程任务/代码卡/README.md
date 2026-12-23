@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 92 张（R-C2X-01–13、52–130，表中路径为相对链接、状态为「已交付」），其余 16 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 97 张（R-C2X-01–13、52–135，表中路径为相对链接、状态为「已交付」），其余 11 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -232,11 +232,11 @@
 | --- | --- | --- | --- | --- |
 | R-C2X-129 | 任务分发器与命令路由表<br>[implant/任务分发器与命令路由表.md](implant/任务分发器与命令路由表.md) | 解析 16 字节信封头，校验 magic/长度/CRC 并按 opcode 路由 handler，返回约定错误码 | D03 | 已交付 |
 | R-C2X-130 | 命令执行与管道捕获<br>[implant/命令执行与管道捕获.md](implant/命令执行与管道捕获.md) | 用 CreatePipe、CreateProcessW 与 Job Object 执行命令并捕获合并输出，支持超时强杀 | D03 | 已交付 |
-| R-C2X-131 | 文件分块上传下载<br>`implant/文件分块上传下载.md` | 按块读写 .part 文件并校验 SHA-256，支持窗口/ack 重传与 .part 续传 | D03 | 待交付 |
-| R-C2X-132 | 目录枚举与文件查找<br>`implant/目录枚举与文件查找.md` | 用 FindFirstFileExW/FindNextFileW 迭代枚举目录、记录属性与重解析点并限制深度 | D03 | 待交付 |
-| R-C2X-133 | 进程枚举与进程操作<br>`implant/进程枚举与进程操作.md` | 用 Toolhelp 快照枚举进程/线程，查询路径、架构、会话与用户，并可终止/挂起/恢复 | D03 | 待交付 |
-| R-C2X-134 | 屏幕截图与图像编码<br>`implant/屏幕截图与图像编码.md` | 用 GDI BitBlt/GetDIBits 抓屏输出 BMP，或用 WIC 编码 PNG，处理失败分支 | D03 | 待交付 |
-| R-C2X-135 | 剪贴板读写<br>`implant/剪贴板读写.md` | 用 OpenClipboard/GetClipboardData/SetClipboardData 读写 CF_UNICODETEXT 并处理占用重试 | D03 | 待交付 |
+| R-C2X-131 | 文件分块上传下载<br>[implant/文件分块上传下载.md](implant/文件分块上传下载.md) | 按块读写 .part 文件并校验 SHA-256，支持窗口/ack 重传与 .part 续传 | D03 | 已交付 |
+| R-C2X-132 | 目录枚举与文件查找<br>[implant/目录枚举与文件查找.md](implant/目录枚举与文件查找.md) | 用 FindFirstFileExW/FindNextFileW 迭代枚举目录、记录属性与重解析点并限制深度 | D03 | 已交付 |
+| R-C2X-133 | 进程枚举与进程操作<br>[implant/进程枚举与进程操作.md](implant/进程枚举与进程操作.md) | 用 Toolhelp 快照枚举进程/线程，查询路径、架构、会话与用户，并可终止/挂起/恢复 | D03 | 已交付 |
+| R-C2X-134 | 屏幕截图与图像编码<br>[implant/屏幕截图与图像编码.md](implant/屏幕截图与图像编码.md) | 用 GDI BitBlt/GetDIBits 抓屏输出 BMP，或用 WIC 编码 PNG，处理失败分支 | D03 | 已交付 |
+| R-C2X-135 | 剪贴板读写<br>[implant/剪贴板读写.md](implant/剪贴板读写.md) | 用 OpenClipboard/GetClipboardData/SetClipboardData 读写 CF_UNICODETEXT 并处理占用重试 | D03 | 已交付 |
 | R-C2X-136 | 端口扫描与内网探测<br>`implant/端口扫描与内网探测.md` | 用非阻塞 WinSock connect+select 并发扫描 CIDR/端口，记录 open/closed/filtered 与 banner | D03 | 待交付 |
 | R-C2X-137 | 内嵌 SOCKS5 代理<br>`implant/内嵌SOCKS5代理.md` | 在植入体内用 WinSock 实现 SOCKS5 无认证/口令握手与 CONNECT 转发，拒绝 BIND/UDP | D03 | 待交付 |
 | R-C2X-138 | 端口转发与清理<br>`implant/端口转发与清理.md` | 监听回环端口并用 stream_id 帧经控制会话转发，支持背压、空闲关闭与可回收集合清理 | D03 | 待交付 |
