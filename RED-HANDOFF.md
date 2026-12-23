@@ -656,17 +656,6 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-LAT-01 | NTLM 中继验证 | Responder/ntlmrelayx 在隔离靶场的配置、SMB/LDAP/HTTP/ADCS 目标、签名与 EPA 前提 | `横向命令卡/NTLM中继.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-LAT-02 | 强制认证与触发链 | PetitPotam/PrinterBug/DFSCoerce 类工具的本地靶场验证、触发条件、失败输出与日志 | `横向命令卡/强制认证.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-LAT-03 | Kerberos 委派与票据 | unconstrained/constrained/RBCD 查询与测试、S4U2Self/U2U、票据转换与时间偏差 | `横向命令卡/Kerberos委派.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-LAT-04 | ADCS ESC 验证 | certipy find/ESC 模板与 CA 配置核对、证书申请、利用前提与修复/检测 | `横向命令卡/ADCS_ESC.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-LAT-05 | ACL 与 BloodHound 路径 | SharpHound/BloodHound 采集、查询、路径确认与权限验证 | `横向命令卡/ACL与BloodHound.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-LAT-06 | GPO/SYSVOL 权限核对 | GPO 链接/安全过滤、SYSVOL 文件、GPP cpassword 搜索与写入测试（授权靶场） | `横向命令卡/GPO与SYSVOL.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-LAT-07 | SCCM/MECM 枚举与接管条件 | 站点/管理点/分发点/NAA/客户端策略查询、权限与日志 | `横向命令卡/SCCM.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-LAT-08 | Exchange/ADFS/Entra Connect 核对 | 邮箱委派与 EWS 搜索、ADFS 证书/DKM、同步账户与混合信任检查 | `横向命令卡/Exchange与混合身份.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-LAT-09 | MSSQL 横向 | 连接、`xp_cmdshell` 前提、linked server、模拟与日志 | `横向命令卡/MSSQL.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-LAT-10 | WinRM/RDP/计划任务/共享 | WinRM 会话、RDP Restricted Admin、SMB 共享与远程计划任务的命令与检测差异 | `横向命令卡/远程执行通道.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-LAT-11 | 会话、令牌与凭据重用 | token 列举/模拟、`runas /netonly`、RDP 会话、Pass-the-Hash/Ticket/Key 的条件与输出 | `横向命令卡/会话与凭据重用.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-LAT-15 | Diamond/Sapphire 与 U2U/Bronze Bit | TGT PAC 改写、S4U2Self+U2U、CVE-2020-17049 的前提、票据请求与 4768/4769 检测 | `横向命令卡/Diamond与Sapphire.md` | 候选 |
 | R-LAT-16 | 跨域/信任与 SID 历史 | 信任密钥、SID Filtering、SID History、选择性认证、外部/林信任与跨域票据 | `横向命令卡/跨域信任.md` | 候选 |
 | R-LAT-17 | Kerberos relay 与 DHCPv6 | krbrelayx、ShadowCoerce、mitm6/DHCPv6 的配置、目标条件与日志 | `横向命令卡/Kerberos中继.md` | 候选 |
