@@ -766,23 +766,23 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-OSINT-01 | 域名与注册信息 | `whois`、RDAP、注册商与 NS 查询、隐私代理说明 | `OSINT命令卡/域名注册.md` | 候选 |
-| R-OSINT-02 | DNS 记录全景 | A/AAAA/MX/TXT/NS/CNAME/SOA 查询与解析链核对 | `OSINT命令卡/DNS全景.md` | 候选 |
-| R-OSINT-03 | 证书透明度检索 | crt.sh 查询、SAN 导出、历史证书与子域线索 | `OSINT命令卡/证书透明度.md` | 候选 |
-| R-OSINT-04 | 网页存档历史 | Wayback Machine 查询与差异对比、已删除页面取证 | `OSINT命令卡/网页存档.md` | 候选 |
-| R-OSINT-05 | 搜索引擎高级语法 | Google/Bing dork 组合与 `site:`/`filetype:`/`inurl:` 用法 | `OSINT命令卡/搜索语法.md` | 候选 |
-| R-OSINT-06 | GitHub 代码搜索 | `gh search code`、`gh api search/code` 与仓库线索检索命令 | `OSINT命令卡/GitHub搜索.md` | 候选 |
-| R-OSINT-07 | 网络空间测绘 | FOFA/Shodan/Censys/Quake 查询语法、历史数据与时效标注 | `OSINT命令卡/网络空间测绘.md` | 候选 |
-| R-OSINT-08 | 批量 URL 与站点画像 | urlscan.io API 查询、截图与 DOM 留存 | `OSINT命令卡/urlscan.md` | 候选 |
-| R-OSINT-09 | SpiderFoot 自动化收集 | 模块选择、目标类型、结果导出与误报过滤 | `OSINT命令卡/SpiderFoot.md` | 候选 |
-| R-OSINT-10 | Maltego 与图谱 | 实体与转换、导出图谱、本地运行与数据来源 | `OSINT命令卡/Maltego.md` | 候选 |
-| R-OSINT-11 | recon-ng 工作区 | 模块搜索/加载/运行、API 配置与数据库导出 | `OSINT命令卡/recon-ng.md` | 候选 |
-| R-OSINT-12 | 用户名与账号探测 | `sherlock`、`holehe` 查询与误报判断、仅用于用户名枚举 | `OSINT命令卡/账号探测.md` | 候选 |
-| R-OSINT-13 | 文档元数据提取 | `exiftool` 读取与清理、Office/PDF 属性与作者线索 | `OSINT命令卡/元数据提取.md` | 候选 |
-| R-OSINT-14 | 网站元数据与公开文件 | `metagoofil`、公开文档收集与来源登记 | `OSINT命令卡/公开文件.md` | 候选 |
-| R-OSINT-15 | IP/ASN 与归属 | IP 信息查询、ASN 与路由归属、CDN/托管判断 | `OSINT命令卡/IP与ASN.md` | 候选 |
-| R-OSINT-16 | 泄漏数据与凭据查询 | HIBP 查询范围与授权、泄漏来源引用与脱敏记录 | `OSINT命令卡/泄漏查询.md` | 候选 |
-| R-OSINT-17 | 邮件头与发件域分析 | 原始邮件头字段、SPF/DKIM/DMARC 验证命令与结果解读 | `OSINT命令卡/邮件头分析.md` | 候选 |
+| R-OSINT-01 | 域名与注册信息 | `whois`、RDAP、注册商与 NS 查询、隐私代理说明 | `OSINT命令卡/域名注册.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-02 | DNS 记录全景 | A/AAAA/MX/TXT/NS/CNAME/SOA 查询与解析链核对 | `OSINT命令卡/DNS全景.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-03 | 证书透明度检索 | crt.sh 查询、SAN 导出、历史证书与子域线索 | `OSINT命令卡/证书透明度.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-04 | 网页存档历史 | Wayback Machine 查询与差异对比、已删除页面取证 | `OSINT命令卡/网页存档.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-05 | 搜索引擎高级语法 | Google/Bing dork 组合与 `site:`/`filetype:`/`inurl:` 用法 | `OSINT命令卡/搜索语法.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-06 | GitHub 代码搜索 | `gh search code`、`gh api search/code` 与仓库线索检索命令 | `OSINT命令卡/GitHub搜索.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-07 | 网络空间测绘 | FOFA/Shodan/Censys/Quake 查询语法、历史数据与时效标注 | `OSINT命令卡/网络空间测绘.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-08 | 批量 URL 与站点画像 | urlscan.io API 查询、截图与 DOM 留存 | `OSINT命令卡/urlscan.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-09 | SpiderFoot 自动化收集 | 模块选择、目标类型、结果导出与误报过滤 | `OSINT命令卡/SpiderFoot.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-10 | Maltego 与图谱 | 实体与转换、导出图谱、本地运行与数据来源 | `OSINT命令卡/Maltego.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-11 | recon-ng 工作区 | 模块搜索/加载/运行、API 配置与数据库导出 | `OSINT命令卡/recon-ng.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-12 | 用户名与账号探测 | `sherlock`、`holehe` 查询与误报判断、仅用于用户名枚举 | `OSINT命令卡/账号探测.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-13 | 文档元数据提取 | `exiftool` 读取与清理、Office/PDF 属性与作者线索 | `OSINT命令卡/元数据提取.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-14 | 网站元数据与公开文件 | `metagoofil`、公开文档收集与来源登记 | `OSINT命令卡/公开文件.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-15 | IP/ASN 与归属 | IP 信息查询、ASN 与路由归属、CDN/托管判断 | `OSINT命令卡/IP与ASN.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-16 | 泄漏数据与凭据查询 | HIBP 查询范围与授权、泄漏来源引用与脱敏记录 | `OSINT命令卡/泄漏查询.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-OSINT-17 | 邮件头与发件域分析 | 原始邮件头字段、SPF/DKIM/DMARC 验证命令与结果解读 | `OSINT命令卡/邮件头分析.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 三十一、命令卡：初始访问、邮件与钓鱼投递
 
