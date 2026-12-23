@@ -1,6 +1,6 @@
 # 横向命令卡
 
-本目录是横向移动机制的命令卡入口，覆盖已授权测试环境中的 Windows/AD 横向深化路径（NTLM 中继、强制认证、Kerberos 委派、ADCS、ACL/BloodHound、GPO/SYSVOL、SCCM、Exchange/混合身份、MSSQL、远程执行通道、会话与凭据重用）以及 Linux、容器、Kubernetes、云与 SaaS、多级跳板、Linux 到 AD 场景。每张卡按“服务、端口、动作、工具、适用版本、前提、占位符、证据状态”单行卡头组织，命令单元给出条件和作用，末尾给出预期输出与失败分支、对应检测观测和来源许可。R-LAT-01..11 基于本机帮助与文档核对，R-LAT-12/13/14/24/26 在隔离环境完成本地实测。
+本目录是横向移动机制的命令卡入口，覆盖已授权测试环境中的 Windows/AD 横向深化路径（NTLM 中继、强制认证、Kerberos 委派与中继、ADCS、ACL/BloodHound、GPO/SYSVOL、SCCM、Exchange/混合身份、MSSQL、远程执行通道、会话与凭据重用、Diamond/Sapphire、跨域信任、DCShadow、混合身份链、令牌会话、密钥材料）以及 Linux、容器、Kubernetes、云与 SaaS、多级跳板、Linux 到 AD、macOS 和 VPN/设备会话场景。每张卡按“服务、端口、动作、工具、适用版本、前提、占位符、证据状态”单行卡头组织，命令单元给出条件和作用，末尾给出预期输出与失败分支、对应检测观测和来源许可。R-LAT-01..11 与 R-LAT-15..23/25/27 基于本机帮助与文档核对，R-LAT-12/13/14/24/26 在隔离环境完成本地实测。
 
 ## 命令卡索引
 
@@ -20,8 +20,19 @@
 | R-LAT-12 | [Linux与容器横向](Linux与容器横向.md) | SSH 私钥与 agent 转发、sudo 规则、Docker socket、Kubernetes ServiceAccount 令牌 | `ssh`、`ssh-add`、`sudo`、`docker`、`kubectl`、`curl` | 靶场实测 |
 | R-LAT-13 | [云与SaaS横向](云与SaaS横向.md) | AWS STS/IAM/S3、GCP 项目与服务账号、Azure 登录状态、SaaS API 与元数据服务 | `aws`、`gcloud`、`az`、`curl`、`jq` | 靶场实测 |
 | R-LAT-14 | [多级pivot](多级pivot.md) | 端口转发、反向隧道、SSH 动态代理、ProxyChains 与退出清理 | `socat`、`chisel`、`ssh`、`proxychains4` | 靶场实测 |
+| R-LAT-15 | [Diamond与Sapphire](Diamond与Sapphire.md) | 票据伪造、S4U2Self/S4U2Proxy、PAC 与 Sapphire 票据链 | `impacket-ticketer`、`impacket-getST`、`impacket-describeTicket` | 文档核对 |
+| R-LAT-16 | [跨域信任](跨域信任.md) | 域信任枚举、信任密钥、跨域票据申请与成员枚举 | PowerShell AD、`nltest`、`ldapsearch`、`impacket-ticketer`、`impacket-getST` | 文档核对 |
+| R-LAT-17 | [Kerberos中继](Kerberos中继.md) | IPv6/DNS 中继、krbrelayx 与 ADCS/LDAP 中继路径 | `krbrelayx`、`mitm6`、`impacket-ntlmrelayx` | 文档核对 |
+| R-LAT-18 | [强制认证工具族](强制认证工具族.md) | 多协议强制认证方法扫描与触发工具族对照 | `coercer`、`printerbug`、`mitm6`、`impacket-ntlmrelayx` | 文档核对 |
+| R-LAT-19 | [ADCS扩展与CA持久化](ADCS扩展与CA持久化.md) | ADCS 模板/CA 权限、证书申请认证与 CA 持久化面核对 | `certipy-ad`、`certutil` | 文档核对 |
+| R-LAT-20 | [DCShadow](DCShadow.md) | 临时域控注册、属性推送与目录修改观测 | `mimikatz`、`impacket-secretsdump`、`repadmin`、PowerShell AD | 文档核对 |
+| R-LAT-21 | [混合身份链](混合身份链.md) | AD FS、Entra Connect 与混合同步凭据/配置核对 | AD FS/ADSync PowerShell、`impacket-secretsdump`、`az` | 文档核对 |
+| R-LAT-22 | [令牌与会话](令牌与会话.md) | 令牌解码、Graph/API 请求、Cookie 与 CLI 访问令牌核对 | `roadtx`、`curl`、`az` | 文档核对 |
+| R-LAT-23 | [密钥材料](密钥材料.md) | DPAPI 备份密钥、本地 hive、DCSync、keytab、gMSA/LAPS 与自动登录 | `impacket-dpapi`、`impacket-secretsdump`、`impacket-getTGT`、`klist`、`reg` | 文档核对 |
 | R-LAT-24 | [Linux到AD](Linux到AD.md) | Kerberos 票据/keytab、LDAP 查询、SPN 枚举、SMB/WinRM 与 SSSD | `kinit`、`klist`、`kvno`、`ldapsearch`、`nxc`、`impacket-*`、`evil-winrm` | 靶场实测 |
+| R-LAT-25 | [macOS横向](macOS横向.md) | Keychain、MDM/描述文件、SSH/SMB 与 AD 绑定查询 | `security`、`profiles`、`dsconfigad`、`ssh`、`smbutil` | 文档核对 |
 | R-LAT-26 | [Kubernetes横向](Kubernetes横向.md) | Pod/Secret/RBAC 枚举、ServiceAccount 令牌、日志、exec/port-forward 与云身份联动 | `kubectl`、`curl`、`jq` | 靶场实测 |
+| R-LAT-27 | [VPN与设备会话](VPN与设备会话.md) | VPN 隧道/路由核对、设备 SSH/API 只读查询、会话复用与清理 | `wg`、`openvpn`、`ssh`、`curl` | 文档核对 |
 
 ## 判读要点
 
