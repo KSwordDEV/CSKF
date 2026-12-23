@@ -748,13 +748,13 @@
 | R-IA-02 | 钓鱼演练环境与隔离 | 测试域名/证书、邮件域与落地页分离、日志、数据隔离与清理（不含真实凭据） | `初始访问命令卡/演练环境.md` | 候选 |
 | R-IA-03 | AiTM/反向代理演练 | Evilginx/Modlishka 类工具在本地靶场的部署前提、配置、证书、日志、会话数据隔离与销毁 | `初始访问命令卡/AiTM演练.md` | 候选 |
 | R-IA-04 | OAuth 同意与设备码钓鱼核对 | 应用注册、scope、管理员同意、租户策略、设备码流程查询与审计日志 | `初始访问命令卡/OAuth同意钓鱼.md` | 候选 |
-| R-IA-05 | 文件容器投递检查 | LNK/ISO/IMG/VHD/CHM/HTA/WSF/OneNote 的构造、MOTW 标记、执行条件与静态检查 | `初始访问命令卡/文件容器投递.md` | 候选 |
-| R-IA-06 | HTML smuggling 与下载链 | base64/blob/JS 下载、浏览器行为、下载来源与代理/网关日志判读 | `初始访问命令卡/HTML-smuggling.md` | 候选 |
-| R-IA-07 | Office/脚本宿主/安装器执行链 | 宏、OneNote、WSH、ClickOnce、MSI/MSP/APPX、脚本/安装器静态特征、执行前提与日志痕迹 | `初始访问命令卡/脚本宿主与安装器.md` | 候选 |
+| R-IA-05 | 文件容器投递检查 | LNK/ISO/IMG/VHD/CHM/HTA/WSF/OneNote 的构造、MOTW 标记、执行条件与静态检查 | `初始访问命令卡/文件容器投递.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-IA-06 | HTML smuggling 与下载链 | base64/blob/JS 下载、浏览器行为、下载来源与代理/网关日志判读 | `初始访问命令卡/HTML-smuggling.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-IA-07 | Office/脚本宿主/安装器执行链 | 宏、OneNote、WSH、ClickOnce、MSI/MSP/APPX、脚本/安装器静态特征、执行前提与日志痕迹 | `初始访问命令卡/脚本宿主与安装器.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-IA-08 | 边界设备与公开漏洞核对 | VPN/防火墙/Exchange/SharePoint/Confluence 版本识别、公开 n-day 条件与补丁核对（授权资产） | `初始访问命令卡/边界设备核对.md` | 候选 |
-| R-IA-09 | USB 与物理媒介演练 | BadUSB/只读镜像、自动运行策略、EDR 与策略观测、清理与恢复 | `初始访问命令卡/USB与物理媒介.md` | 候选 |
+| R-IA-09 | USB 与物理媒介演练 | BadUSB/只读镜像、自动运行策略、EDR 与策略观测、清理与恢复 | `初始访问命令卡/USB与物理媒介.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-IA-10 | 第三方与供应链入口核对 | 外包/供应商 VPN、CI/CD、包仓库、OAuth 应用、GitHub App 权限清单与证据 | `初始访问命令卡/第三方入口.md` | 候选 |
-| R-IA-11 | ClickFix/FileFix 类交互诱导演示 | 伪造验证页→剪贴板/运行框/资源管理器路径的本地靶场复现、生成脚本静态检查、日志与用户端起止点；不向真实用户投递 | `初始访问命令卡/ClickFix类交互诱导.md` | 候选 |
+| R-IA-11 | ClickFix/FileFix 类交互诱导演示 | 伪造验证页→剪贴板/运行框/资源管理器路径的本地靶场复现、生成脚本静态检查、日志与用户端起止点；不向真实用户投递 | `初始访问命令卡/ClickFix类交互诱导.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-IA-12 | ConsentFix 与 OAuth 本地回调验证 | 本地模拟授权码回调/localhost URL 窃取、租户策略、token 交换与审计日志（授权租户或本地 mock） | `初始访问命令卡/ConsentFix.md` | 候选 |
 | R-IA-13 | 协作平台与日历/PDF/二维码载体核对 | Teams/Slack 外部租户、日历邀请、PDF 内链、二维码指向与管控/日志 | `初始访问命令卡/协作平台载体.md` | 候选 |
 | R-IA-14 | 浏览器扩展与会话层核对 | Manifest V3 权限、native messaging、商店更新供应链、Cookie/会话访问边界与检测 | `初始访问命令卡/浏览器扩展与会话.md` | 候选 |
