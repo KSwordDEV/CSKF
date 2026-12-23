@@ -612,16 +612,6 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-WIN-16 | AD 枚举 PowerShell | PowerView 常用命令与 LDAP 等价查询，输出格式与权限 | `Windows横向/AD枚举.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-17 | 域与信任枚举 | 域、信任、SID、域控发现命令 | `Windows横向/域与信任.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-18 | ACL 与权限路径 | 查看对象 ACL、继承与可利用权限的命令 | `Windows横向/ACL查询.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-19 | ADCS 枚举与申请 | `certipy find/req` 命令、参数、证书输出与模板前提 | `Windows横向/ADCS命令.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-20 | Kerberoasting / AS-REP | 命令、所需权限、输出 hash 格式与破解入口链接 | `Windows横向/Kerberos攻击命令.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-21 | DCSync | 所需权限、命令与输出、检测事件 | `Windows横向/DCSync.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-22 | RBCD 与 Shadow Credentials | 机器账户、写入属性与票据申请的命令链 | `Windows横向/RBCD与ShadowCredentials.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-23 | MSSQL 横向 | `xp_cmdshell` 前提、impacket `mssqlclient` 命令与权限 | `Windows横向/MSSQL横向.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-24 | Exchange 与协作服务命令 | 邮箱权限、搜索与委派的只读/变更命令 | `Windows横向/Exchange命令.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-25 | SCCM 枚举命令 | 站点服务器、管理点与分发点线索查询命令 | `Windows横向/SCCM命令.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 十一、命令卡：身份、目录与协议认证
 

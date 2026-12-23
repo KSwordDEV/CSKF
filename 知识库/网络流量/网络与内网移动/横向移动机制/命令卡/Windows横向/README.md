@@ -2,7 +2,7 @@
 
 本目录是横向移动机制中 Windows 原生远程执行与文件操作命令卡的入口，面向已授权的 Windows 隔离测试环境。每张卡按“服务、端口、动作、工具、适用版本、前提、占位符、证据状态”单行卡头组织，命令单元给出条件和作用，末尾给出预期输出与失败分支、对应检测观测和来源许可。
 
-本批命令围绕 WinRM/PowerShell Remoting、WMI/CIM、SMB 管理共享、Task Scheduler 与 Service Control Manager 五个常用入口，并补充 Impacket 的 PSExec、SMBExec、WMIExec、ATExec 与 DCOMExec 五条远程执行命令卡，以及 RDP、PassTheHash、Kerberos 票据、NetExec 模块与 BloodHound 采集五张命令卡，覆盖本机枚举、远程语法、日志字段、输出回读机制、清理与权限失败分支。Windows 原生命令在非提权 Windows 10 隔离环境实测或核对语法；Impacket 命令卡已完成 Impacket v0.13.1 帮助、参数与源码逻辑核对，远程认证与执行仍需在授权靶机验证；RDP、Kerberos 票据和 NetExec/BloodHound 卡片分别记录本地参数核对、隔离 KDC 票据处理和帮助核对结果，真实域环境采集需在授权靶机验证。涉及创建任务、创建服务、写入共享、远程登录、导出凭据或采集域数据的操作必须限制在授权测试环境，并在测试后清理。
+本目录前 15 张卡覆盖 WinRM/PowerShell Remoting、WMI/CIM、SMB 管理共享、Task Scheduler、Service Control Manager、Impacket 五条远程执行路径，以及 RDP、PassTheHash、Kerberos 票据、NetExec 模块与 BloodHound 采集；本批新增 10 张域与横向执行命令卡，覆盖 AD 枚举、域与信任、ACL 查询、ADCS、Kerberos 攻击场景、DCSync、RBCD 与 Shadow Credentials、MSSQL 横向、Exchange 与 SCCM。Windows 原生命令在非提权 Windows 10 隔离环境实测或核对语法；Impacket、Certipy 与域功能命令已核对本机帮助和源码逻辑，远程认证、域对象修改与横向执行仍需在授权靶场验证。涉及创建任务、创建服务、写入共享、远程登录、导出凭据、修改目录对象或采集域数据的操作必须限制在授权测试环境，并在测试后清理。
 
 ## 命令卡索引
 
@@ -23,6 +23,16 @@
 | R-WIN-13 | [Kerberos票据](Kerberos票据.md) | `kinit`/`klist`/`KRB5CCNAME`、Impacket 申请 TGT/ST、票据描述与 ccache/kirbi 转换 | `kinit`、`klist`、`impacket-getTGT`、`impacket-getST`、`impacket-describeTicket`、`impacket-ticketConverter` | 靶场实测 |
 | R-WIN-14 | [netexec模块](netexec模块.md) | NetExec 协议入口、SMB 枚举/导出/执行、WinRM/LDAP/MSSQL/RDP 参数与模块清单 | `nxc` | 文档核对 |
 | R-WIN-15 | [BloodHound采集](BloodHound采集.md) | `bloodhound-python`/CE 采集条与 SharpHound 参数、采集集合、认证方式与输出包 | `bloodhound-python`、`bloodhound-ce-python`、`SharpHound.exe` | 文档核对 |
+| R-WIN-16 | [AD枚举](AD枚举.md) | ActiveDirectory/PowerShell、dsquery、nltest、ldapsearch 与 Impacket 枚举用户、计算机、组、SPN 和对象属性 | `Get-ADUser`、`Get-ADComputer`、`Get-ADGroup`、`dsquery`、`nltest`、`impacket-GetADUsers`、`impacket-lookupsid` | 靶场实测 |
+| R-WIN-17 | [域与信任](域与信任.md) | 枚举域基础属性、域控清单、信任方向/类型、选择性认证、SID 过滤与域发现路径 | `Get-ADDomain`、`Get-ADTrust`、`Get-ADObject`、`nltest`、`dsquery`、`impacket-lookupsid` | 文档核对 |
+| R-WIN-18 | [ACL查询](ACL查询.md) | 文件/目录与 AD 对象 DACL、Owner、ACE、继承权限及指定主体权限读取 | `Get-Acl`、`icacls`、`dsacls`、`impacket-dacledit` | 靶场实测 |
+| R-WIN-19 | [ADCS命令](ADCS命令.md) | ADCS CA/模板枚举、可滥用模板查找、证书申请、PFX 认证与 Shadow Credentials 检查 | `certipy-ad`、`certutil`、`ldapsearch` | 文档核对 |
+| R-WIN-20 | [Kerberos攻击命令](Kerberos攻击命令.md) | SPN 与 AS-REP 枚举、TGT/ST 请求、ccache/kirbi 转换、Kerberos 哈希离线校验 | `impacket-GetUserSPNs`、`impacket-GetNPUsers`、`impacket-getTGT`、`impacket-ticketConverter`、`hashcat` | 文档核对 |
+| R-WIN-21 | [DCSync](DCSync.md) | 复制权限与对象 ACL 核对、DRSUAPI 域凭据导出、输出文件权限与清理 | `impacket-secretsdump`、`impacket-dacledit`、`repadmin` | 文档核对 |
+| R-WIN-22 | [RBCD与ShadowCredentials](RBCD与ShadowCredentials.md) | 委派关系枚举、RBCD 写入/读取/清理、Key Credential 查询与证书认证测试 | `impacket-findDelegation`、`impacket-rbcd`、`impacket-addcomputer`、`certipy-ad` | 文档核对 |
+| R-WIN-23 | [MSSQL横向](MSSQL横向.md) | Windows/SQL 认证连接、数据库/登录/链路服务器枚举、`xp_cmdshell` 与 `sqlcmd` 查询 | `impacket-mssqlclient`、`sqlcmd`、`Invoke-Sqlcmd` | 文档核对 |
+| R-WIN-24 | [Exchange命令](Exchange命令.md) | 邮箱与收件人枚举、邮箱权限、管理角色分配与 NSPI 查询 | `Get-Mailbox`、`Get-MailboxPermission`、`Get-ManagementRoleAssignment`、`impacket-exchanger` | 文档核对 |
+| R-WIN-25 | [SCCM命令](SCCM命令.md) | SCCM 设备/集合/应用枚举、集合直接成员规则、应用部署、WMI/CIM 与站点 SQL 查询 | `Get-CMDevice`、`Get-CMCollection`、`Add-CMDeviceCollectionDirectMembershipRule`、`Get-CimInstance`、`sqlcmd` | 文档核对 |
 
 ## 判读要点
 
@@ -36,7 +46,13 @@
 - RDP 的 `/pth` 需要目标允许 Restricted Admin 且账户具备管理员权限；`/p`、`/pth` 会出现在进程列表，优先使用 `/from-stdin`、`/args-from` 或受控配置文件，并注意剪贴板/驱动器重定向会扩大数据暴露面。
 - Kerberos 票据卡区分 ccache 与 kirbi 格式：`klist` 可核对缓存，`impacket-describeTicket` 未提供服务密钥时只能显示元数据并提示缺少解密密钥；`impacket-ticketConverter` 已完成往返转换测试。本地 MIT KDC 与 Impacket `getTGT` 出现 ASN.1 TagSet 兼容性错误，`getST` 仅有帮助核对，不能把兼容性失败当作凭据错误。
 - NetExec 与 BloodHound 卡片按本机 1.5.1/2.17.1.0 帮助和模块清单核对；`[REMOVED]` 模块、`All`/`Default`/`DCOnly` 采集范围与 Legacy/CE 数据格式需按版本确认，实际采集前确认账户权限和授权窗口，输出 JSON/ZIP 属于敏感域拓扑数据。
-- 所有远程执行路径都应记录目标、账户、时间窗与清理结果；涉及任务、服务、共享写入、远程登录、凭据导出或域数据采集的操作只在明确授权的隔离靶机执行。
+- AD 枚举卡把 `Get-AD*`、`dsquery`、`nltest`、`ldapsearch` 与 Impacket 的结果交叉核对；非域主机执行会返回“找不到运行 Active Directory Web 服务的默认服务器”，属于环境失败分支。
+- 域与信任卡中 `Get-ADTrust` 与 `nltest` 的视图可能不同：单域不可见、选择性认证、SID 过滤和跨域 ACL 都会影响返回对象，不能仅凭空结果判断信任不存在。
+- ACL 卡先用 `Get-Acl`/`icacls` 核对本地文件基线，再核对 AD 对象 `nTSecurityDescriptor`、`dsacls` 与 `impacket-dacledit -action read`；权限来自组、SID 映射缺失或继承时不一定直接显示主体。
+- ADCS 卡须先 `find` 只读枚举，再核对模板、CA 和认证权限；证书申请、PFX 认证与 Shadow Credentials 属于敏感操作，仅在书面授权的 ADCS/AD 靶场运行并记录回滚。
+- Kerberos 卡区分 AS-REP `18200` 与 TGS-REP `13100` 哈希模式，注意 etype 23 降级、时钟偏差与 ASN.1 兼容性错误；票据与 ccache 属于凭据材料，使用后清理。
+- DCSync、RBCD 与 Shadow Credentials 卡涉及目录复制或对象属性修改，必须核对授权范围、保存修改前基线和清理结果；读取失败、权限不足和对象不存在要分别记录。
+- MSSQL、Exchange 与 SCCM 卡在本机无对应服务/模块时只能核对帮助与文档；本机探测确认相关 PowerShell 模块/线程命名空间缺失，真实横向执行需在授权靶场验证。
 
 ## 相关导航
 
