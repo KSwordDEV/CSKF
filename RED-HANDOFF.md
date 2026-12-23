@@ -674,20 +674,20 @@
 | --- | --- | --- | --- | --- |
 | R-MOB-01 | ADB 与设备连接 | `adb devices`、授权、无线调试、日志与文件传输 | `移动命令卡/ADB基础.md` | 候选 |
 | R-MOB-02 | 应用包信息与安装 | `adb shell pm list packages`、`pm path`、安装/卸载与版本 | `移动命令卡/应用包管理.md` | 候选 |
-| R-MOB-03 | APK 静态分析 | `apktool`/`jadx`/`aapt` 解包、清单与权限、关键组件 | `移动命令卡/APK分析.md` | 候选 |
-| R-MOB-04 | 反编译与字符串 | `jadx` CLI、`dex2jar`、搜索 API 与硬编码密钥 | `移动命令卡/反编译与字符串.md` | 候选 |
-| R-MOB-05 | 签名与校验 | `apksigner`/`jarsigner` 验证、重签名流程与失败输出 | `移动命令卡/APK签名.md` | 候选 |
-| R-MOB-06 | 组件与权限审计 | 导出组件、`uses-permission`、网络配置与备份允许标志 | `移动命令卡/组件与权限.md` | 候选 |
-| R-MOB-07 | 证书与网络配置 | 应用内 CA/证书固定、`network_security_config`、拦截验证 | `移动命令卡/证书固定.md` | 候选 |
+| R-MOB-03 | APK 静态分析 | `apktool`/`jadx`/`aapt` 解包、清单与权限、关键组件 | `移动命令卡/APK分析.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-MOB-04 | 反编译与字符串 | `jadx` CLI、`dex2jar`、搜索 API 与硬编码密钥 | `移动命令卡/反编译与字符串.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-MOB-05 | 签名与校验 | `apksigner`/`jarsigner` 验证、重签名流程与失败输出 | `移动命令卡/APK签名.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-MOB-06 | 组件与权限审计 | 导出组件、`uses-permission`、网络配置与备份允许标志 | `移动命令卡/组件与权限.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-MOB-07 | 证书与网络配置 | 应用内 CA/证书固定、`network_security_config`、拦截验证 | `移动命令卡/证书固定.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-MOB-08 | 运行时动态分析 | Frida 脚本注入、进程与 hook、常见 API 监控 | `移动命令卡/Frida使用.md` | 候选 |
 | R-MOB-09 | 动态分析辅助 | `objection` 探查、命令列表与典型会话 | `移动命令卡/objection.md` | 候选 |
 | R-MOB-10 | 本地存储与凭据 | `/data/data`、SharedPreferences、SQLite、日志与缓存位置 | `移动命令卡/本地存储.md` | 候选 |
 | R-MOB-11 | 模拟器与代理 | 模拟器网络配置、代理设置、CA 安装与证书信任 | `移动命令卡/模拟器与代理.md` | 候选 |
 | R-MOB-12 | iOS 应用与设备 | `idevice*` 工具链、IPA 解包、Info.plist、entitlements | `移动命令卡/iOS分析.md` | 候选 |
 | R-MOB-13 | 移动端动态分析（iOS） | 越狱设备、Cydia/LLDB、Frida 与关键存储路径 | `移动命令卡/iOS动态分析.md` | 候选 |
-| R-MOB-14 | WebView 与深链接 | 深链接/URL Scheme 测试、WebView 配置与 JS 桥检查 | `移动命令卡/WebView与深链接.md` | 候选 |
+| R-MOB-14 | WebView 与深链接 | 深链接/URL Scheme 测试、WebView 配置与 JS 桥检查 | `移动命令卡/WebView与深链接.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-MOB-15 | 流量抓取与证书 | 移动代理抓包、证书安装、SSL Pinning 定位与绕过测试条件 | `移动命令卡/移动抓包.md` | 候选 |
-| R-MOB-16 | 应用更新与分发渠道 | 签名校验、更新源、分发包检查、版本一致性 | `移动命令卡/更新与分发.md` | 候选 |
+| R-MOB-16 | 应用更新与分发渠道 | 签名校验、更新源、分发包检查、版本一致性 | `移动命令卡/更新与分发.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 二十二、授权靶场实测接单队列
 
