@@ -657,22 +657,22 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-RF-01 | 无线网卡与监听模式 | `airmon-ng` 启停、`iw dev` 查询、支持监听模式的芯片与驱动说明 | `无线命令卡/无线网卡与监听.md` | 候选 |
-| R-RF-02 | 无线发现与抓包 | `airodump-ng` 参数、信道/频段、BSSID 过滤与输出文件 | `无线命令卡/airodump.md` | 候选 |
-| R-RF-03 | 无线注入与握手捕获 | `aireplay-ng` 的 deauth、ARP 重放、握手捕获与授权边界 | `无线命令卡/aireplay.md` | 候选 |
-| R-RF-04 | WPA/WPA2 离线测试 | `hcxdumptool`/`hcxpcapngtool` 转换与 `hashcat -m 22000` 配合 | `无线命令卡/WPA离线测试.md` | 候选 |
-| R-RF-05 | WPS 与测试流程 | `wash`、`reaver`/`bully` 命令、失败输出与防护建议（WPS 关闭） | `无线命令卡/WPS测试.md` | 候选 |
-| R-RF-06 | Wifite 与自动化流程 | `wifite` 参数、目标选择、输出保存与限制 | `无线命令卡/wifite.md` | 候选 |
-| R-RF-07 | 客户端与解除认证测试 | 客户端列表、探测请求、低噪声解除认证测试与影响范围 | `无线命令卡/客户端测试.md` | 候选 |
-| R-RF-08 | 蓝牙扫描 | `bluetoothctl`、`btmgmt` 的设备扫描、服务枚举与配对记录 | `无线命令卡/蓝牙扫描.md` | 候选 |
-| R-RF-09 | BLE 分析与工具 | `btlejack`、`gatttool` 的扫描、连接与 GATT 读取命令 | `无线命令卡/BLE分析.md` | 候选 |
-| R-RF-10 | Zigbee 与 802.15.4 | `killerbee` 抓包与注入命令、信道与 PAN 设置、适配器要求 | `无线命令卡/Zigbee.md` | 候选 |
-| R-RF-11 | RFID 高频卡 | `proxmark3` HF 读取、扫描与输出解释 | `无线命令卡/RFID高频.md` | 候选 |
-| R-RF-12 | RFID 低频卡 | `proxmark3` LF 读取与 `lf search`、门禁卡测试边界 | `无线命令卡/RFID低频.md` | 候选 |
-| R-RF-13 | NFC 与 MIFARE | `mfoc`/`mfcuk`/`nfcpy` 用法、默认密钥测试与卡片写保护 | `无线命令卡/NFC与MIFARE.md` | 候选 |
-| R-RF-14 | SDR 接收与频谱观察 | `rtl_sdr`、GQRX/GNU Radio 的录制、解调与频率设置 | `无线命令卡/SDR接收.md` | 候选 |
-| R-RF-15 | 车载与 CAN 总线 | `can-utils`（`candump`/`cansniffer`/`cansend`）、`SavvyCAN` 与接口初始化 | `无线命令卡/CAN总线.md` | 候选 |
-| R-RF-16 | 无线检测观测 | 如何用 AP 日志、WIDS/WIPS 与频谱证据说明测试行为 | `无线命令卡/检测观测.md` | 候选 |
+| R-RF-01 | 无线网卡与监听模式 | `airmon-ng` 启停、`iw dev` 查询、支持监听模式的芯片与驱动说明 | `无线命令卡/无线网卡与监听.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-02 | 无线发现与抓包 | `airodump-ng` 参数、信道/频段、BSSID 过滤与输出文件 | `无线命令卡/airodump.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-03 | 无线注入与握手捕获 | `aireplay-ng` 的 deauth、ARP 重放、握手捕获与授权边界 | `无线命令卡/aireplay.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-04 | WPA/WPA2 离线测试 | `hcxdumptool`/`hcxpcapngtool` 转换与 `hashcat -m 22000` 配合 | `无线命令卡/WPA离线测试.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-05 | WPS 与测试流程 | `wash`、`reaver`/`bully` 命令、失败输出与防护建议（WPS 关闭） | `无线命令卡/WPS测试.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-06 | Wifite 与自动化流程 | `wifite` 参数、目标选择、输出保存与限制 | `无线命令卡/wifite.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-07 | 客户端与解除认证测试 | 客户端列表、探测请求、低噪声解除认证测试与影响范围 | `无线命令卡/客户端测试.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-08 | 蓝牙扫描 | `bluetoothctl`、`btmgmt` 的设备扫描、服务枚举与配对记录 | `无线命令卡/蓝牙扫描.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-09 | BLE 分析与工具 | `btlejack`、`gatttool` 的扫描、连接与 GATT 读取命令 | `无线命令卡/BLE分析.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-10 | Zigbee 与 802.15.4 | `killerbee` 抓包与注入命令、信道与 PAN 设置、适配器要求 | `无线命令卡/Zigbee.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-11 | RFID 高频卡 | `proxmark3` HF 读取、扫描与输出解释 | `无线命令卡/RFID高频.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-12 | RFID 低频卡 | `proxmark3` LF 读取与 `lf search`、门禁卡测试边界 | `无线命令卡/RFID低频.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-13 | NFC 与 MIFARE | `mfoc`/`mfcuk`/`nfcpy` 用法、默认密钥测试与卡片写保护 | `无线命令卡/NFC与MIFARE.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-14 | SDR 接收与频谱观察 | `rtl_sdr`、GQRX/GNU Radio 的录制、解调与频率设置 | `无线命令卡/SDR接收.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-15 | 车载与 CAN 总线 | `can-utils`（`candump`/`cansniffer`/`cansend`）、`SavvyCAN` 与接口初始化 | `无线命令卡/CAN总线.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-RF-16 | 无线检测观测 | 如何用 AP 日志、WIDS/WIPS 与频谱证据说明测试行为 | `无线命令卡/检测观测.md` | 认领中（WangWei_CM，2026-12-23） |
 
 
 ### 三十一、命令卡：初始访问、邮件与钓鱼投递
