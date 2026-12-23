@@ -2,7 +2,7 @@
 
 本页是「检测响应 / 免杀与终端规避」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第二节、第三节、第十至十三节、第十五节与第十六节：R-C2X-14–42、147–225、248–275，共 136 张卡，分布在 `注入/`、`loader/`（含 `dotnet/`、`scripts/`、`pe/`、`multi/`）、`规避/`（含 `AMSI/`、`ETW/`、`syscall/`、`hook/`、`spoof/`、`sleep/`、`memory/`、`handle/`）、`端点对抗/`、`跨平台/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 22 张（R-C2X-14–35，表中路径为相对链接、状态为「已交付」），其余 114 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 27 张（R-C2X-14–40，表中路径为相对链接、状态为「已交付」），其余 109 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[控制通道与远程任务代码卡](../../../网络流量/控制通道与远程任务/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -66,8 +66,8 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-39 | 载荷加密外壳与解密桩<br>`loader/加密载荷外壳.md` | 生成侧 XOR/RC4/AES 加密 shellcode 存资源，运行侧取密钥解密到可执行内存并调用 | 无 | 待交付 |
-| R-C2X-40 | .NET 反射加载器<br>`loader/DotNet反射加载器.md` | C# 从资源或下载读取程序集字节，用 Assembly.Load 并反射调用入口点 | 无 | 待交付 |
+| R-C2X-39 | 载荷加密外壳与解密桩<br>[loader/加密载荷外壳.md](loader/加密载荷外壳.md) | 生成侧 XOR/RC4/AES 加密 shellcode 存资源，运行侧取密钥解密到可执行内存并调用 | 无 | 已交付 |
+| R-C2X-40 | .NET 反射加载器<br>[loader/DotNet反射加载器.md](loader/DotNet反射加载器.md) | C# 从资源或下载读取程序集字节，用 Assembly.Load 并反射调用入口点 | 无 | 已交付 |
 | R-C2X-41 | BOF/COFF 内存加载器<br>`loader/BOF与COFF加载器.md` | 解析 COFF 节表、重定位与外部符号，在内存复制节区并调用 BOF 入口 | 无 | 待交付 |
 | R-C2X-42 | Go Shellcode 加载器<br>`loader/GoShellcode加载器.md` | Go 分配 RW/RWX 内存写入 shellcode 并调用 CreateThread 执行，说明交叉编译与静态特征 | 无 | 待交付 |
 
@@ -205,7 +205,7 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-36 | 调用栈伪造<br>`规避/spoof/调用栈伪造.md` | 构造指向 BaseThreadInitThunk/RtlUserThreadStart 的伪造返回地址链并跳入目标函数，说明 CET 限制 | 无 | 待交付 |
+| R-C2X-36 | 调用栈伪造<br>[规避/spoof/调用栈伪造.md](规避/spoof/调用栈伪造.md) | 构造指向 BaseThreadInitThunk/RtlUserThreadStart 的伪造返回地址链并跳入目标函数，说明 CET 限制 | 无 | 已交付 |
 | R-C2X-213 | 系统调用 + 调用栈伪造组合（SilentMoonwalk 风格栈帧构造）<br>`规避/spoof/SilentMoonwalk栈帧构造.md` | 解析 .pdata/UNWIND_INFO 合成合法调用栈帧，切换到合成栈后经间接系统调用执行并恢复 | 210、211 | 待交付 |
 | R-C2X-214 | 线程栈伪造（挂起线程构造返回地址链后恢复）<br>`规避/spoof/挂起线程栈帧伪造.md` | 挂起新建或既有线程，在栈上构造 BaseThreadInitThunk/RtlUserThreadStart 返回链并改上下文恢复 | 无 | 待交付 |
 | R-C2X-215 | ThreadStackSpoofer（睡眠期间隐藏线程调用栈）<br>`规避/spoof/ThreadStackSpoofer睡眠隐藏.md` | hook Sleep/NtDelayExecution，在睡眠期间替换返回地址为合法帧、唤醒后恢复原栈 | 无 | 待交付 |
@@ -218,8 +218,8 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-37 | Ekko 计时器睡眠混淆<br>`规避/sleep/Ekko计时器.md` | 用 CreateTimerQueueTimer 回调与 NtContinue 上下文链在睡眠期加密载荷内存并恢复执行 | 无 | 待交付 |
-| R-C2X-38 | Foliage 与 Fiber 睡眠混淆<br>`规避/sleep/Foliage与Fiber.md` | 用 Fiber 切换与 APC/延迟回调在等待期间加密内存、唤醒后解密恢复 | 无 | 待交付 |
+| R-C2X-37 | Ekko 计时器睡眠混淆<br>[规避/sleep/Ekko计时器.md](规避/sleep/Ekko计时器.md) | 用 CreateTimerQueueTimer 回调与 NtContinue 上下文链在睡眠期加密载荷内存并恢复执行 | 无 | 已交付 |
+| R-C2X-38 | Foliage 与 Fiber 睡眠混淆<br>[规避/sleep/Foliage与Fiber.md](规避/sleep/Foliage与Fiber.md) | 用 Fiber 切换与 APC/延迟回调在等待期间加密内存、唤醒后解密恢复 | 无 | 已交付 |
 | R-C2X-216 | Ekko 变体：ROP/NtContinue sleep mask<br>`规避/sleep/Ekko变体NtContinue睡眠掩码.md` | 预置多个 ROP CONTEXT，经 NtContinue 驱动 VirtualProtect/SystemFunction032 加密等待、解密与恢复 | 37 | 待交付 |
 | R-C2X-217 | Foliage APX/异常触发变体睡眠混淆<br>`规避/sleep/FoliageAPX异常触发睡眠混淆.md` | 用挂起线程、APC 链或异常触发驱动 NtContinue CONTEXT 链完成睡眠期加解密 | 38 | 待交付 |
 | R-C2X-218 | CreateWaitableTimerEx + SetWaitableTimer + NtContinue 睡眠混淆<br>`规避/sleep/可等待计时器NtContinue睡眠混淆.md` | 用高分辨率可等待计时器等待并配合 NtContinue CONTEXT 链在睡眠期加密/解密载荷 | 无 | 待交付 |
