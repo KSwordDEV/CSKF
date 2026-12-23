@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 35 张（R-C2X-01–13、52–71、73–74，表中路径为相对链接、状态为「已交付」），其余 73 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 37 张（R-C2X-01–13、52–75，表中路径为相对链接、状态为「已交付」），其余 71 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -36,7 +36,7 @@
 | --- | --- | --- | --- | --- |
 | R-C2X-03 | Sliver HTTP C2 会话与信封编解码<br>[sliver/HTTP会话与信封.md](sliver/HTTP会话与信封.md) | 对照 Sliver http.go/envelope_reader/encoders 说明 HTTP 会话的信封读取、解密解压、protobuf 解包与响应写入 | D05 | 已交付 |
 | R-C2X-04 | Sliver DNS C2 标签编码与分片<br>[sliver/DNS标签编码与分片.md](sliver/DNS标签编码与分片.md) | 对照 Sliver dns.go 说明任务/结果按 DNS 标签切分、FQDN 构造与按 seq 重组 | D05 | 已交付 |
-| R-C2X-75 | Sliver mTLS C2 会话与证书<br>`sliver/mTLS会话与证书.md` | 对照 Sliver mtls.go 说明 TLS1.3 双向证书、MUX/1 前缀、yamux 多流与 74 字节签名信封读写 | D05 | 待交付 |
+| R-C2X-75 | Sliver mTLS C2 会话与证书<br>[sliver/mTLS会话与证书.md](sliver/mTLS会话与证书.md) | 对照 Sliver mtls.go 说明 TLS1.3 双向证书、MUX/1 前缀、yamux 多流与 74 字节签名信封读写 | D05 | 已交付 |
 | R-C2X-76 | Sliver WireGuard C2 通道<br>`sliver/WireGuard通道.md` | 对照 Sliver wireguard.go 说明 NetTUN 设备、密钥交换监听与隧道内 yamux 信封收发 | D05 | 待交付 |
 | R-C2X-77 | Sliver TCP stager 会话<br>`sliver/TCP分阶段载荷投递.md` | 对照 Sliver tcp-stager.go 说明监听 accept 后写出 stage2 shellcode 并关闭的 TCP stager 流程 | D05 | 待交付 |
 | R-C2X-78 | Sliver C2 Profile 配置块<br>`sliver/C2Profile配置块.md` | 整理 Sliver c2profile 与 server.yaml 的 HTTP/DNS/mTLS 等配置键、生成 flag 及校验失败分支 | D05 | 待交付 |
@@ -127,7 +127,7 @@
 | R-C2X-69 | HTTP 分阶段 stager<br>[transport/HTTP分阶段stager.md](transport/HTTP分阶段stager.md) | WinHTTP 下载 stage2、限制大小并用 SHA-256 校验后落盘交给执行单元，失败按重试次数丢弃重拉 | 无 | 已交付 |
 | R-C2X-70 | TCP 与 DNS stager 拉取阶段<br>[transport/TCP与DNS_stager拉取.md](transport/TCP与DNS_stager拉取.md) | 优先经 TCP 长度+CRC32 拉取 stage2，失败回退 DNS TXT 分片重组的 stager 客户端与服务端 | D03 | 已交付 |
 | R-C2X-71 | 传输层加密帧与完整性校验<br>[transport/加密帧与完整性校验.md](transport/加密帧与完整性校验.md) | 用 HKDF-SHA256 派生双向密钥、AES-GCM/ChaCha20-Poly1305 AEAD 封装帧并做防重放窗口校验 | D03 | 已交付 |
-| R-C2X-72 | 流量填充、jitter 与心跳归一化<br>`transport/流量填充与心跳归一化.md` | 用随机填充对齐包长档位、BCryptGenRandom 抖动与空闲心跳归一化流量特征并输出统计计数 | D03 | 待交付 |
+| R-C2X-72 | 流量填充、jitter 与心跳归一化<br>[transport/流量填充与心跳归一化.md](transport/流量填充与心跳归一化.md) | 用随机填充对齐包长档位、BCryptGenRandom 抖动与空闲心跳归一化流量特征并输出统计计数 | D03 | 已交付 |
 | R-C2X-73 | SOCKS5 CONNECT 客户端通道<br>[transport/SOCKS5_CONNECT客户端.md](transport/SOCKS5_CONNECT客户端.md) | 实现 SOCKS5 无认证/用户名口令协商与域名 CONNECT，并在原套接字上承载 HTTP/1.1 或 TLS | D03、52 | 已交付 |
 | R-C2X-74 | TLS 指纹与 ALPN/SNI 伪装配置<br>[transport/TLS指纹与ALPN_SNI配置.md](transport/TLS指纹与ALPN_SNI配置.md) | 用 Go crypto/tls 或 Schannel 配置套件、曲线、ALPN、SNI 并与 JA3/JA4 基线对照说明差距 | 无 | 已交付 |
 
