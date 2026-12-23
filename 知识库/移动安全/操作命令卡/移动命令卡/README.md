@@ -22,7 +22,7 @@
 
 判读要点：
 
-- R-MOB-08（广告与第三方 SDK 数据流检查）在代码卡目录，不在本命令卡目录。
+- R-MOB-08（运行时动态分析：Frida 脚本注入、进程与 hook、常见 API 监控）在 [移动端代码卡](../代码卡/Frida使用.md)，不在本命令卡目录。
 - 证据状态以每张卡头为准：帮助、源码与官方文档核对不能当作真实设备执行成功；本地合成 IPA、mitmdump/tshark/openssl 验证只覆盖对应分支。
 - `exported="true"`、`allowBackup`、`usesCleartextTraffic` 等属性只是风险线索，需要结合组件权限、intent 校验、签名保护与授权设备测试判断可利用性。
 - `apksigner verify` 的 v1/v2/v3 结果受清单 minSdk 与 `--min-sdk-version` 影响；`jarsigner -verify` 只代表 JAR/v1 签名部分，不能替代 apksigner。
@@ -31,4 +31,4 @@
 - 移动应用本地存储、Keychain、流文件与抓包可能含令牌和个人信息，应隔离保存、限制访问并在交付前脱敏。
 - 所有样本、签名密钥、口令与解包产物应放在隔离工作目录，不写入仓库、日志或公开报告。
 
-相关入口：[安卓安全](../../安卓/README.md)、[安卓组件安全](../../安卓/组件安全/README.md)、[安卓权限模型](../../安卓/权限模型/README.md)、[安卓网络通信](../../安卓/网络通信/README.md)、[安卓逆向分析](../../安卓/逆向分析/README.md)、[安卓工具与调试](../../安卓/工具与调试/README.md)、[iOS](../../iOS/README.md)、[移动安全](../../README.md)、[RED-HANDOFF](../../../../RED-HANDOFF.md)、[数据契约](../../../../项目文档/数据契约.md)。
+相关入口：[移动端代码卡](../代码卡/README.md)、[安卓安全](../../安卓/README.md)、[安卓组件安全](../../安卓/组件安全/README.md)、[安卓权限模型](../../安卓/权限模型/README.md)、[安卓网络通信](../../安卓/网络通信/README.md)、[安卓逆向分析](../../安卓/逆向分析/README.md)、[安卓工具与调试](../../安卓/工具与调试/README.md)、[iOS](../../iOS/README.md)、[移动安全](../../README.md)、[RED-HANDOFF](../../../../RED-HANDOFF.md)、[数据契约](../../../../项目文档/数据契约.md)。
