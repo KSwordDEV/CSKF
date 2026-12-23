@@ -766,18 +766,6 @@
 | R-LAT-25 | macOS 横向与 Keychain/MDM | Keychain 查询、MDM/配置描述文件、SSH/共享与跨平台会话复用（授权设备） | `横向命令卡/macOS横向.md` | 候选 |
 | R-LAT-27 | VPN/ZTNA 与网络设备会话复用 | 会话令牌、配置导出、管理面复用条件与清理（衔接 R-NET-01..03） | `横向命令卡/VPN与设备会话.md` | 候选 |
 
-### 三十四、命令卡：免杀与终端规避进阶
-
-建议目录：`知识库/检测响应/免杀与终端规避/命令卡/进阶/`，与 `R-EVA-01..28` 互补；所有测试仅在隔离虚拟机快照内进行，记录引擎版本、快照点与回滚。原按代码卡交付的 `R-EVA2-01..10/14/15/17/18/19/22/25` 已移入 [RED-C2X-HANDOFF.md](RED-C2X-HANDOFF.md)；本节保留测试矩阵、检测映射、产品版本与静态机制类文档条目，`R-EVA2-11/12/23` 等写成文档而非卡。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-EVA2-11 | 多引擎测试矩阵 | Defender/第三方引擎/云查杀、提交次数、系统版本矩阵与记录表 | `免杀命令卡/进阶/多引擎矩阵.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-EVA2-12 | 检测对照与证据 | 每项技术映射 Sysmon/ETW/AMSI/EDR 事件、规则方向与误报 | `免杀命令卡/进阶/检测映射.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-EVA2-13 | EDR Freeze 与 BYOI | EDR 进程挂起/安装器更新窗口/EDR 自身组件滥用的公开案例、恢复条件与检测（仅授权隔离靶场） | `免杀命令卡/进阶/EDR-FREEZE与BYOI.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-EVA2-20 | EDR 杀手生态 | EDRKillShifter、Terminator、EDRSilencer（WFP 断连）、EDR-Freeze、Qilin/HeartCrypt 公开样本与 T1685/T1687 遥测 | `免杀命令卡/进阶/EDR杀手生态.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-EVA2-23 | 产品版本矩阵 | MDE/WdFilter/ELAM/ASR、CrowdStrike、SentinelOne、Cortex、Sophos、Elastic 的版本与遥测差异（承接 R-EVA-23..26） | `免杀命令卡/进阶/产品版本矩阵.md` | 认领中（WangWei_CM，2026-12-23） |
-
 ### 三十五、命令卡：macOS 攻击面
 
 建议目录：`知识库/移动安全/macOS/命令卡/`（目录新建时补 README 与来源说明），仅限自有设备或明确授权的 macOS 靶机。
