@@ -8,9 +8,14 @@
 | R-HW-02 | [固件解析工具.md](固件解析工具.md) | unblob 复合镜像分解、chunk 比例与 firmware-mod-kit 备份重建 |
 | R-HW-03 | [文件系统解包.md](文件系统解包.md) | SquashFS、JFFS2、UBI 与 ZIP 的解包工具选择 |
 | R-HW-04 | [UART连接.md](UART连接.md) | 串口参数、screen/minicom 连接与日志记录 |
+| R-HW-05 | [JTAG调试.md](JTAG调试.md) | OpenOCD 适配器、TAP 检查、内存读取与 ST-Link 调试 |
+| R-HW-06 | [Flash提取.md](Flash提取.md) | SPI Flash 识别、CH341A 备份校验与写保护 |
+| R-HW-07 | [逻辑分析仪.md](逻辑分析仪.md) | sigrok-cli 采样、触发配置与协议解码 |
 | R-HW-08 | [UEFI检查.md](UEFI检查.md) | UEFI 卷解析、uefi-firmware-parser/CHIPSEC 解码与只读检查 |
 | R-HW-09 | [凭据搜索.md](凭据搜索.md) | 解包目录和镜像中的凭据、私钥与证书线索 |
 | R-HW-10 | [qemu-user.md](qemu-user.md) | 跨架构 ELF 模拟、sysroot、strace 与 gdb-multiarch |
+| R-HW-11 | [固件仿真.md](固件仿真.md) | QEMU/OVMF 启动、虚拟网络与 FirmAE/Firmadyne 流程 |
+| R-HW-12 | [管理面测试.md](管理面测试.md) | 管理面板识别、目录枚举、登录测试与版本漏洞检索 |
 | R-HW-13 | [签名与更新.md](签名与更新.md) | 更新包哈希、RSA/ECDSA/CMS 验签与版本降级检查 |
 
 ## 判读要点
@@ -21,6 +26,10 @@
 - 串口先核对设备节点、波特率和电平，再使用 screen/minicom/picocom；本机以虚拟 PTY 验证了参数设置和日志捕获，真实硬件需结合板卡资料确认引脚。
 - 复合镜像先看 unblob 的 chunk 表与识别比例：未知头、多个文件系统或压缩层要保留 offset 与切片，再逐层解包；`firmware-mod-kit` 的备份/重建流程需在可回滚副本中执行，不能直接刷写设备。
 - UEFI 解析优先在副本目录读取，`chipsec_util uefi decode` 会在输入镜像同目录写报告；`chipsec_main` 在无驱动或未识别平台上的 `NOT APPLICABLE`/跳过输出不等于安全结论，真实平台检查需授权、驱动与平台资料。
+- 调试与编程器先离线核对连接和版本：OpenOCD 的 `dummy` 适配器可验证配置解析和失败分支，ST-Link/真实 TAP 需硬件与正确接线；CH341A 操作前确认 25xx 引脚、3.3V/1.8V 电平和写保护，真实芯片先做两次读取与哈希对照，dummy 模拟器跨进程不保留写入状态。
+- 逻辑分析仪先核对被测信号电压、采样率和触发条件；`sigrok-cli --scan` 找不到硬件或采样率不足会导致解码失败，PulseView 与真实 `fx2lafw` 采集需按本地安装和接线核对。
+- QEMU/OVMF 启动使用 pflash 成对挂载 4M 代码与可写变量副本；`-bios` 对 4M OVMF 会报错，虚拟网络应保持隔离并检查内核网络驱动。FirmAE/Firmadyne 仅在上游依赖和授权环境就绪后使用，缺 root、依赖或镜像格式不支持时会提前失败。
+- 管理面识别先做低请求量的服务和版本确认，再在授权窗口内做目录枚举与登录测试；软 404、401/403 响应和设备负载要结合响应长度、标题、日志和锁定策略判读，版本漏洞检索命中需核对受影响组件与利用前提。
 
 ## 相关导航
 
