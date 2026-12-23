@@ -605,18 +605,10 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-WEB-04 | curl 代理、DNS 与 TLS 选项 | `--proxy`、`--resolve`、`-k` 的前提、`--http1.1`、限速与超时 | `Web命令卡/curl代理与TLS.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-05 | 原始 HTTP 报文发送 | `--raw`/`--path-as-is`、自定义头、HTTP/1.0 与分块请求、重复头 | `Web命令卡/原始HTTP报文.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-06 | wget/httpie 替代写法 | 递归、限速、保存响应、与 curl 的行为差异 | `Web命令卡/下载与替代工具.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-08 | ffuf 虚拟主机与参数枚举 | Host 头枚举、`-X` 方法、POST JSON 枚举、结果排序 | `Web命令卡/ffuf主机与参数.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-10 | feroxbuster 递归扫描 | 递归深度、过滤、限速、状态码黑名单、自动保存 | `Web命令卡/feroxbuster.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WEB-12 | Web 字典选择 | SecLists 分类、raft 文件、语言/框架专用路径、字典裁剪 | `Web命令卡/字典选择.md` | 候选 |
-| R-WEB-15 | WAF 识别 | wafw00f 用法、响应特征、与拦截率配合的判断限制 | `Web命令卡/WAF识别.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-17 | nuclei 自定义模板 | 请求/匹配器/提取器结构、DSL、误报与版本写法 | `Web命令卡/nuclei模板.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WEB-19 | CMS 指纹与专用工具 | droopescan/joomscan/cmsmap 用法与适用 CMS | `Web命令卡/CMS扫描.md` | 候选 |
 | R-WEB-20 | wpscan 枚举 | `--enumerate` 用户/插件/主题、API token、漏洞查询与版本对照 | `Web命令卡/wpscan.md` | 候选 |
 | R-WEB-21 | API 端点发现 | kiterunner/ffuf 的 API 词表、版本前缀、JSON 响应判别 | `Web命令卡/API端点发现.md` | 候选 |
-| R-WEB-22 | 隐藏参数枚举 | Arjun 用法、GET/POST/JSON 参数出处与绕过提示 | `Web命令卡/参数枚举.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WEB-26 | sqlmap 请求定制 | `-r` 文件、`--level`/`--risk`、`--headers`、`--random-agent`、`--delay`/`--threads` | `Web命令卡/sqlmap请求定制.md` | 候选 |
 | R-WEB-28 | sqlmap 文件与命令能力 | `--is-dba`、`--file-read`/`--file-write`、`--os-shell` 的前提与证据 | `Web命令卡/sqlmap文件与命令.md` | 候选 |
 | R-WEB-29 | sqlmap 选项与 WAF 场景 | tamper 脚本常见选择、`--technique`、`--flush-session`、失败输出解读 | `Web命令卡/sqlmap选项.md` | 候选 |
@@ -624,7 +616,6 @@
 | R-WEB-31 | XSS 自动探测 | dalfox 参数、输出回归、DOM 型与反射型区分、请求头注入 | `Web命令卡/XSS探测.md` | 候选 |
 | R-WEB-32 | XSS 上下文手工验证 | HTML/属性/脚本/URL/CSS 上下文 payload 与编码差异 | `Web命令卡/XSS上下文.md` | 候选 |
 | R-WEB-33 | SSTI 探测 | 各模板引擎探测表达式、算术回显判断、sstimap 用法 | `Web命令卡/SSTI探测.md` | 候选 |
-| R-WEB-35 | 本地与远程文件包含 | wrapper 用法、路径遍历、日志投毒前提、回显与盲读判别 | `Web命令卡/文件包含.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WEB-36 | SSRF 探测 | 内网地址、云元数据、`file://`、`gopher://`、DNS 回连与过滤绕过说明 | `Web命令卡/SSRF探测.md` | 候选 |
 | R-WEB-37 | XXE 探测 | 外部实体 payload、盲 XXE 带外验证、DTD 结构、解析器差异 | `Web命令卡/XXE探测.md` | 候选 |
 | R-WEB-39 | Java 反序列化探测 | ysoserial payload 生成命令、类路径/依赖前提、带外探测方式 | `Web命令卡/Java反序列化.md` | 候选 |
@@ -637,9 +628,6 @@
 | R-WEB-46 | GraphQL 探测 | introspection、字段枚举、别名批量、clairoyance 字典生成、graphql-cop 检查项 | `Web命令卡/GraphQL探测.md` | 候选 |
 | R-WEB-47 | WebSocket 测试 | websocat 连接、Origin/认证头、消息格式、授权与越权验证 | `Web命令卡/WebSocket测试.md` | 候选 |
 | R-WEB-48 | HTTP 请求走私探测 | CL/TE 组合、前后端解析差异、无危害探测方法与局限 | `Web命令卡/请求走私.md` | 候选 |
-| R-WEB-49 | Host 与转发头测试 | Host/X-Forwarded-Host/Forwarded 在不同组件的作用、密码重置链接场景 | `Web命令卡/主机与转发头.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-52 | CRLF 注入与响应拆分 | 编码、不同中间件处理、回显判据 | `Web命令卡/CRLF注入.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-54 | 路径规范化与绕过 | `--path-as-is`、编码变体、分号/重复斜杠、不同服务器归一化顺序 | `Web命令卡/路径规范化.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WEB-55 | 常见中间件版本线索 | Tomcat/Spring/Struts/WebLogic/Shiro/Log4j/Jenkins 的响应线索与版本核对入口 | `Web命令卡/中间件版本线索.md` | 候选 |
 | R-WEB-56 | Web 管理后台访问线索 | 默认路径、默认账户、登录限速、只读探测方法与授权边界 | `Web命令卡/管理后台线索.md` | 候选 |
 | R-WEB-58 | ZAP 与 Burp 命令行/自动化 | ZAP baseline/full scan、认证上下文、Burp 代理配合 curl、报告导出 | `Web命令卡/代理工具自动化.md` | 候选 |
