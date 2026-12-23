@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 17 张（R-C2X-01–13、52–55，表中路径为相对链接、状态为「已交付」），其余 91 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 22 张（R-C2X-01–13、52–60，表中路径为相对链接、状态为「已交付」），其余 86 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -111,11 +111,11 @@
 | R-C2X-53 | HTTP/2 beacon<br>[transport/HTTP2_WinHTTP.md](transport/HTTP2_WinHTTP.md) | 用 WinHTTP 启用 HTTP/2、校验响应版本为 HTTP/2.0 并在不支持时降级 HTTP/1.1 的 beacon | D03、D04 | 已交付 |
 | R-C2X-54 | HTTP/3/QUIC beacon 骨架<br>[transport/QUIC_MsQuic骨架.md](transport/QUIC_MsQuic骨架.md) | 用 MsQuic 或 quic-go 建立 QUIC/HTTP/3 连接并按回调收发请求、失败指数退避的 beacon 骨架 | D03 | 已交付 |
 | R-C2X-55 | 长轮询与分块流式下行通道<br>[transport/长轮询分块下行.md](transport/长轮询分块下行.md) | WinHTTP 长轮询客户端按行切 JSON 帧、逐帧 ACK，Go 服务端用 Flusher 流式下行并处理 204/超时 | D03、D04 | 已交付 |
-| R-C2X-56 | HTTP 头与 Cookie 隐写任务通道<br>`transport/头部Cookie隐写通道.md` | 把任务与结果分片编码进 Cookie、自定义头和 ETag/If-None-Match 往返的 HTTP 头隐写通道 | D03、D04 | 待交付 |
-| R-C2X-57 | 自签测试 CA 与证书校验覆盖<br>`transport/自签测试CA与校验.md` | 用自签测试根 CA 签发服务端证书，演示导入 Root 的严格校验或靶场安全标志覆盖及链校验 API | 无 | 待交付 |
-| R-C2X-58 | mTLS 双向证书 C2 通道<br>`transport/mTLS双向证书通道.md` | Go 服务端要求客户端证书并按指纹白名单校验，WinHTTP 客户端从当前用户 MY 存储选取客户端证书完成 mTLS 握手 | 无 | 待交付 |
-| R-C2X-59 | gRPC 双向流 C2 骨架<br>`transport/gRPC双向流骨架.md` | 用 protobuf 定义 Frame 与双向流 RPC，Go gRPC 服务端和客户端收发 TASK/RESULT/PING 并处理重连 | 无 | 待交付 |
-| R-C2X-60 | WebSocket C2 服务端与子协议帧<br>`transport/WebSocket服务端与子协议.md` | Go gorilla/websocket 服务端协商子协议、按二进制帧头读写、Ping/Pong 心跳与超时关闭，与 08 客户端配对 | D03 | 待交付 |
+| R-C2X-56 | HTTP 头与 Cookie 隐写任务通道<br>[transport/头部Cookie隐写通道.md](transport/头部Cookie隐写通道.md) | 把任务与结果分片编码进 Cookie、自定义头和 ETag/If-None-Match 往返的 HTTP 头隐写通道 | D03、D04 | 已交付 |
+| R-C2X-57 | 自签测试 CA 与证书校验覆盖<br>[transport/自签测试CA与校验.md](transport/自签测试CA与校验.md) | 用自签测试根 CA 签发服务端证书，演示导入 Root 的严格校验或靶场安全标志覆盖及链校验 API | 无 | 已交付 |
+| R-C2X-58 | mTLS 双向证书 C2 通道<br>[transport/mTLS双向证书通道.md](transport/mTLS双向证书通道.md) | Go 服务端要求客户端证书并按指纹白名单校验，WinHTTP 客户端从当前用户 MY 存储选取客户端证书完成 mTLS 握手 | 无 | 已交付 |
+| R-C2X-59 | gRPC 双向流 C2 骨架<br>[transport/gRPC双向流骨架.md](transport/gRPC双向流骨架.md) | 用 protobuf 定义 Frame 与双向流 RPC，Go gRPC 服务端和客户端收发 TASK/RESULT/PING 并处理重连 | 无 | 已交付 |
+| R-C2X-60 | WebSocket C2 服务端与子协议帧<br>[transport/WebSocket服务端与子协议.md](transport/WebSocket服务端与子协议.md) | Go gorilla/websocket 服务端协商子协议、按二进制帧头读写、Ping/Pong 心跳与超时关闭，与 08 客户端配对 | D03 | 已交付 |
 | R-C2X-61 | DNS 权威服务端与 TXT/A 记录编解码<br>`transport/DNS权威服务端编解码.md` | Go miekg/dns 权威服务端用 TXT/A 记录承载任务与结果的分片编解码，处理 TCP 回退、TTL 与 NXDOMAIN | D03、D04 | 待交付 |
 | R-C2X-62 | DoT（DNS over TLS）客户端通道<br>`transport/DoT客户端通道.md` | Go/Schannel 连接 DoT 853，以 2 字节长度前缀收发 DNS 查询并在握手失败时记录原因回退普通 DNS | D03 | 待交付 |
 | R-C2X-63 | ICMP Echo 载荷隧道<br>`transport/ICMP_Echo载荷隧道.md` | 用 IcmpSendEcho 与 Go x/net/icmp 在 ICMP Echo 数据区封装带 magic/seq/CRC32 的任务帧并处理重传 | D03 | 待交付 |
