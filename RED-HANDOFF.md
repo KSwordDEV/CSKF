@@ -793,13 +793,13 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2-01 | Sliver 服务端与监听器 | teamserver、listener、implant 生成、协议选择、会话管理与日志（本地隔离） | `C2命令卡/Sliver.md` | 候选 |
-| R-C2-02 | Mythic 部署与操作 | 容器部署、callback、payload 生成、任务记录与清理 | `C2命令卡/Mythic.md` | 候选 |
-| R-C2-06 | ligolo-ng 多层代理 | tun 接口、agent/proxy、路由、多级 pivot 与清理 | `C2命令卡/ligolo-ng.md` | 候选 |
-| R-C2-15 | Cobalt Strike 公开文档与 Beacon 对照 | 官方公开使用手册/博客中的 Beacon 命令、BOF、日志、killdate 与许可边界（不提供盗版或破解） | `C2命令卡/CobaltStrike公开资料.md` | 候选 |
-| R-C2-18 | Brute Ratel 公开资料对照 | 官网/release notes 中的版本、DoH/external C2、许可边界与检测资料（仅静态） | `C2命令卡/BruteRatel公开资料.md` | 候选 |
-| R-C2-19 | Covenant/Merlin/Pupy 静态拆解 | Grunt 通道、Merlin HTTP/2/HTTP/3-QUIC/JWE/OPAQUE、Pupy 通信模块的源码阅读与差异 | `C2命令卡/其他框架静态拆解.md` | 候选 |
-| R-C2-20 | P2P 与内部代理链对照 | CS SMB/TCP、Havoc pivot、Mythic P2P、Merlin P2P 的拓扑、权限与审计留痕 | `C2命令卡/P2P与代理链.md` | 候选 |
+| R-C2-01 | Sliver 服务端与监听器 | teamserver、listener、implant 生成、协议选择、会话管理与日志（本地隔离） | `C2命令卡/Sliver.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-C2-02 | Mythic 部署与操作 | 容器部署、callback、payload 生成、任务记录与清理 | `C2命令卡/Mythic.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-C2-06 | ligolo-ng 多层代理 | tun 接口、agent/proxy、路由、多级 pivot 与清理 | `C2命令卡/ligolo-ng.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-C2-15 | Cobalt Strike 公开文档与 Beacon 对照 | 官方公开使用手册/博客中的 Beacon 命令、BOF、日志、killdate 与许可边界（不提供盗版或破解） | `C2命令卡/CobaltStrike公开资料.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-C2-18 | Brute Ratel 公开资料对照 | 官网/release notes 中的版本、DoH/external C2、许可边界与检测资料（仅静态） | `C2命令卡/BruteRatel公开资料.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-C2-19 | Covenant/Merlin/Pupy 静态拆解 | Grunt 通道、Merlin HTTP/2/HTTP/3-QUIC/JWE/OPAQUE、Pupy 通信模块的源码阅读与差异 | `C2命令卡/其他框架静态拆解.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-C2-20 | P2P 与内部代理链对照 | CS SMB/TCP、Havoc pivot、Mythic P2P、Merlin P2P 的拓扑、权限与审计留痕 | `C2命令卡/P2P与代理链.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 三十三、命令卡：内网横向与域渗透深化
 
