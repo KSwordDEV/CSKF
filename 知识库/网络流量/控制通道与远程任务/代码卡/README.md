@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 87 张（R-C2X-01–13、52–125，表中路径为相对链接、状态为「已交付」），其余 21 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 92 张（R-C2X-01–13、52–130，表中路径为相对链接、状态为「已交付」），其余 16 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -218,9 +218,9 @@
 | R-C2X-123 | Cloudflare Worker + KV/D1 轮询端点<br>[cloud/WorkerKV与D1轮询端点.md](cloud/WorkerKV与D1轮询端点.md) | Worker 以 Bearer 令牌校验、D1 原子租约或 KV 队列实现任务下发与结果写入的轮询端点 | 无 | 已交付 |
 | R-C2X-124 | Serverless Function URL 轮询端点（AWS Lambda Function URL，204/超时/冷启动）<br>[cloud/LambdaFunctionURL轮询端点.md](cloud/LambdaFunctionURL轮询端点.md) | AWS Lambda Function URL 用 HMAC 与时间戳校验、DynamoDB 条件更新租约任务返回 204/JSON | 无 | 已交付 |
 | R-C2X-125 | MQTT 主题 C2 通道（TLS、订阅发布、QoS）<br>[cloud/MQTT主题发布订阅通道.md](cloud/MQTT主题发布订阅通道.md) | Mosquitto mTLS 与 ACL 主题隔离，paho-mqtt 客户端订阅命令主题并发布结果、去重与重连 | 无 | 已交付 |
-| R-C2X-126 | Redis List/键空间 C2 通道（认证、TTL、命名空间伪装的测试环境）<br>`cloud/Redis列表键空间通道.md` | Redis TLS mTLS 与 ACL 限定命名空间，用 BLMOVE/List 队列收发任务结果并设置 TTL | 无 | 待交付 |
-| R-C2X-127 | 预签名 URL 分块上传/下载通道（云存储分块任务与结果）<br>`cloud/预签名URL分块传输通道.md` | S3 分段上传预签名 URL 分块 PUT 任务/结果，校验分片哈希并中止失败上传 | 无 | 待交付 |
-| R-C2X-128 | SaaS 通道令牌最小权限、配额与审计检查脚本（配置检查清单/脚本）<br>`cloud/SaaS令牌权限配额审计脚本.md` | Python 标准库脚本校验 SaaS manifest 的令牌来源、scope 子集、配额、TTL 与审计告警项并输出 findings | 无 | 待交付 |
+| R-C2X-126 | Redis List/键空间 C2 通道（认证、TTL、命名空间伪装的测试环境）<br>[cloud/Redis列表键空间通道.md](cloud/Redis列表键空间通道.md) | Redis TLS mTLS 与 ACL 限定命名空间，用 BLMOVE/List 队列收发任务结果并设置 TTL | 无 | 已交付 |
+| R-C2X-127 | 预签名 URL 分块上传/下载通道（云存储分块任务与结果）<br>[cloud/预签名URL分块传输通道.md](cloud/预签名URL分块传输通道.md) | S3 分段上传预签名 URL 分块 PUT 任务/结果，校验分片哈希并中止失败上传 | 无 | 已交付 |
+| R-C2X-128 | SaaS 通道令牌最小权限、配额与审计检查脚本（配置检查清单/脚本）<br>[cloud/SaaS令牌权限配额审计脚本.md](cloud/SaaS令牌权限配额审计脚本.md) | Python 标准库脚本校验 SaaS manifest 的令牌来源、scope 子集、配额、TTL 与审计告警项并输出 findings | 无 | 已交付 |
 
 ## `implant/`（R-C2X-129–146）
 
@@ -230,8 +230,8 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-129 | 任务分发器与命令路由表<br>`implant/任务分发器与命令路由表.md` | 解析 16 字节信封头，校验 magic/长度/CRC 并按 opcode 路由 handler，返回约定错误码 | D03 | 待交付 |
-| R-C2X-130 | 命令执行与管道捕获<br>`implant/命令执行与管道捕获.md` | 用 CreatePipe、CreateProcessW 与 Job Object 执行命令并捕获合并输出，支持超时强杀 | D03 | 待交付 |
+| R-C2X-129 | 任务分发器与命令路由表<br>[implant/任务分发器与命令路由表.md](implant/任务分发器与命令路由表.md) | 解析 16 字节信封头，校验 magic/长度/CRC 并按 opcode 路由 handler，返回约定错误码 | D03 | 已交付 |
+| R-C2X-130 | 命令执行与管道捕获<br>[implant/命令执行与管道捕获.md](implant/命令执行与管道捕获.md) | 用 CreatePipe、CreateProcessW 与 Job Object 执行命令并捕获合并输出，支持超时强杀 | D03 | 已交付 |
 | R-C2X-131 | 文件分块上传下载<br>`implant/文件分块上传下载.md` | 按块读写 .part 文件并校验 SHA-256，支持窗口/ack 重传与 .part 续传 | D03 | 待交付 |
 | R-C2X-132 | 目录枚举与文件查找<br>`implant/目录枚举与文件查找.md` | 用 FindFirstFileExW/FindNextFileW 迭代枚举目录、记录属性与重解析点并限制深度 | D03 | 待交付 |
 | R-C2X-133 | 进程枚举与进程操作<br>`implant/进程枚举与进程操作.md` | 用 Toolhelp 快照枚举进程/线程，查询路径、架构、会话与用户，并可终止/挂起/恢复 | D03 | 待交付 |
