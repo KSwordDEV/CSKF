@@ -37,6 +37,11 @@
 
 原子数合计 106 个，全部为上游 YAML 中的 `atomic_tests` 条目；只归档了各技术目录下的 `.yaml` 与 `.md`，以及仓库根部的 `LICENSE.txt`、`README.md`。
 
+## 命令卡与代码卡
+
+- [命令卡/README.md](命令卡/README.md)：R-PERS-01/03/04/08 场景卡，覆盖 Windows 冷门启动点与服务组件、Linux 补缺、检测映射与回滚。
+- [代码卡/README.md](代码卡/README.md)：R-PERS-02/05/06/07 离线核对脚本，覆盖 Windows 认证与扩展、macOS 补缺、云与 SaaS、容器与 CI/CD 持久化面。
+
 ## 目录结构
 
 - `AtomicRedTeam/LICENSE.txt`、`AtomicRedTeam/README.md`：上游仓库根文件，原样保存。
