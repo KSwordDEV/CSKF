@@ -844,12 +844,12 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-CTF-01 | pwntools 基础 | `process`/`remote`、`sendlineafter`/`recvuntil`、`ELF`/`ROP`、`p64`/`p32` 完整模板 | `CTF命令卡/pwntools.md` | 候选 |
-| R-CTF-08 | z3 求解 | 约束建模、BitVec/Int、求解与超时设置示例 | `CTF命令卡/z3.md` | 候选 |
-| R-CTF-09 | angr 基础 | 加载二进制、`explore`/`simulation_manager`、约束与路径爆炸控制 | `CTF命令卡/angr.md` | 候选 |
-| R-CTF-12 | capstone 与 unicorn | 线性反汇编、模拟执行片段、stub 与 hook | `CTF命令卡/capstone与unicorn.md` | 候选 |
-| R-CTF-13 | AFL++ 与 fuzz 驱动 | 编译插桩、初始语料、崩溃分类、持久化运行 | `CTF命令卡/AFL++.md` | 候选 |
-| R-CTF-15 | 常见溢出利用模板 | ret2text/ret2libc/ret2csu/格式化字符串模板与 gdb 验证步骤 | `CTF命令卡/溢出模板.md` | 候选 |
+| R-CTF-01 | pwntools 基础 | `process`/`remote`、`sendlineafter`/`recvuntil`、`ELF`/`ROP`、`p64`/`p32` 完整模板 | `CTF命令卡/pwntools.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-CTF-08 | z3 求解 | 约束建模、BitVec/Int、求解与超时设置示例 | `CTF命令卡/z3.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-CTF-09 | angr 基础 | 加载二进制、`explore`/`simulation_manager`、约束与路径爆炸控制 | `CTF命令卡/angr.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-CTF-12 | capstone 与 unicorn | 线性反汇编、模拟执行片段、stub 与 hook | `CTF命令卡/capstone与unicorn.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-CTF-13 | AFL++ 与 fuzz 驱动 | 编译插桩、初始语料、崩溃分类、持久化运行 | `CTF命令卡/AFL++.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-CTF-15 | 常见溢出利用模板 | ret2text/ret2libc/ret2csu/格式化字符串模板与 gdb 验证步骤 | `CTF命令卡/溢出模板.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 三十一、命令卡：初始访问、邮件与钓鱼投递
 
