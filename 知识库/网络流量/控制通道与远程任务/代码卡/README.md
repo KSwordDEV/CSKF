@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–255，共 217 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–260，共 222 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 217 张（R-C2X-01–13、52–255，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 222 张（R-C2X-01–13、52–260，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -365,6 +365,11 @@
 | R-C2X-253 | 句柄复制与进程访问验证<br>[句柄复制与进程访问验证.md](句柄复制与进程访问验证.md) | 自备进程 A 打开 <OBJECT_NAME>（事件、文件或进程句柄）→ DuplicateHandle(GetCurrentProcess()… | 见卡内前提 | 已交付 |
 | R-C2X-254 | EDR 用户态模块与钩子清单采集<br>[EDR模块与钩子清单采集.md](EDR模块与钩子清单采集.md) | CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, <TARGET_PID>) → Module32Firs… | 见卡内前提 | 已交付 |
 | R-C2X-255 | 内核通知移除后的遥测断档验证<br>[内核通知移除遥测断档验证.md](内核通知移除遥测断档验证.md) | 自备教学驱动注册 PsSetCreateProcessNotifyRoutineEx 与 PsSetCreateLoadImageNotifyR… | 见卡内前提 | 已交付 |
+| R-C2X-256 | 驱动完整性与缓解状态检测脚本<br>[驱动完整性与缓解状态判读.md](驱动完整性与缓解状态判读.md) | 只读脚本：Confirm-SecureBootUEFI、Get-CimInstance -Namespace root\Microsoft\Wi… | 见卡内前提 | 已交付 |
+| R-C2X-257 | PatchGuard/驱动兼容性探测<br>[PatchGuard与驱动兼容性探测.md](PatchGuard与驱动兼容性探测.md) | 只读判读流程：动态取 ntdll!RtlGetVersion（不用已弃用的 GetVersionEx）取得 dwMajorVersion/dwM… | 见卡内前提 | 已交付 |
+| R-C2X-258 | 硬件断点 Hook 组合验证<br>[硬件断点Hook组合验证.md](硬件断点Hook组合验证.md) | 与 R-C2X-204 的 API 转发/恢复区分，本卡专注调试寄存器路径：在自备测试进程 <TARGET_PID> 的目标 API <TARG… | 见卡内前提 | 已交付 |
+| R-C2X-259 | EDR 进程/服务/驱动状态只读采集脚本<br>[EDR进程服务驱动状态采集.md](EDR进程服务驱动状态采集.md) | 只读采集：Get-CimInstance Win32_Service 按 <VENDOR_PATTERN> 过滤名称、DisplayName、P… | 见卡内前提 | 已交付 |
+| R-C2X-260 | 端点对抗检测映射与边界说明<br>[端点对抗检测映射与边界说明.md](端点对抗检测映射与边界说明.md) | 检查脚本与映射配置（非攻击实现）：<MAPPING_FILE>（YAML/JSON）定义 card_id → telemetry_source（… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
