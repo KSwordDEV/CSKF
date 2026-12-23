@@ -1038,21 +1038,6 @@
 | R-CLD3-09 | 云审计与日志盲区 | CloudTrail/Config/GuardDuty、Azure Activity/Monitor、GCP Audit、保留/跨区域/删除 | `云SaaS命令卡/云审计日志.md` | 候选 |
 | R-CLD3-10 | 云资源清理与撤收 | 密钥/角色/策略/函数/规则/应用/OAuth 授权清理与残留复核 | `云SaaS命令卡/云清理撤收.md` | 候选 |
 
-### 四十二、命令卡：提权深化
-
-建议目录：`知识库/身份权限/凭据获取与身份攻击/命令卡/提权/` 与 `知识库/云与容器/云SaaS红队/命令卡/提权/`，与已交付的 `R-CRD-*`、`R-WIN-*`、`R-LAT-*` 互相链接，不重复已有单条命令。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-PE-01 | Windows 令牌与 Potato 家族 | SeImpersonate 版本矩阵：JuicyPotato/PrintSpoofer/GodPotato/RoguePotato/EfsPotato/SweetPotato 的前提、补丁与失败输出 | `提权命令卡/Potato家族.md` | 认领中（WangWei_CM，2026-12-22） |
-| R-PE-02 | Windows 特权与备份语义 | SeBackup/SeRestore/SeTakeOwnership/SeManageVolume/SeDebug 的权限、复制与读取路径、检测 | `提权命令卡/特权与备份.md` | 认领中（WangWei_CM，2026-12-22） |
-| R-PE-03 | Windows 服务/路径/ACL 与 UAC | 弱服务/注册表 ACL、未加引号路径、AlwaysInstallElevated、DLL 劫持、UAC COM 清单与 AppDomainManager | `提权命令卡/服务与ACL.md` | 认领中（WangWei_CM，2026-12-22） |
-| R-PE-04 | Windows 漏洞与中继提权 | PrintNightmare、HiveNightmare、PetitPotam、KrbRelayUp 的版本/补丁前提、公开复现与检测（授权靶场） | `提权命令卡/漏洞与中继提权.md` | 认领中（WangWei_CM，2026-12-22） |
-| R-PE-05 | Linux 提权新链与内核 CVE | CVE-2025-6018/6019、CVE-2023-4911、Dirty Pipe、CVE-2024-1086、overlayfs、sudo CVE-2025-32462/63、Docker/privileged | `提权命令卡/Linux新链.md` | 认领中（WangWei_CM，2026-12-22） |
-| R-PE-06 | 云 IAM 提权 | AWS PassRole/CreatePolicyVersion/UpdateAssumeRolePolicy/GetFederationToken；Entra 管理员→应用凭据→租户；Azure RBAC/托管身份；GCP serviceAccountTokenCreator/actAs/setIamPolicy；NHI/GenAI 角色 | `提权命令卡/云IAM提权.md` | 认领中（WangWei_CM，2026-12-22） |
-| R-PE-07 | 容器/Kubernetes 提权 | RBAC escalate/bind/impersonate、nodes/proxy、kubelet 10250、etcd、特权容器与宿主挂载 | `提权命令卡/K8s提权.md` | 认领中（WangWei_CM，2026-12-22） |
-| R-PE-08 | 提权证据、检测与修复映射 | 事件 ID/日志、文件/注册表痕迹、失败原因、修复与回滚验证、与检测规则对照 | `提权命令卡/检测与修复映射.md` | 认领中（WangWei_CM，2026-12-22） |
-
 ## 社区提案格式
 
 提案用 Markdown 说明以下内容，相关资料用相对链接关联：

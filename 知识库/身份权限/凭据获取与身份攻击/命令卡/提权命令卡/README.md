@@ -13,6 +13,14 @@
 | R-CRD-10 | [UAC绕过.md](UAC绕过.md) | UAC 注册表 5 项、6 个 autoElevate 清单 | 配置与清单实测；利用命令未执行 |
 | R-CRD-11 | [服务与安装器.md](服务与安装器.md) | 未加引号路径过滤、`accesschk -uwc *`、spoolsv 权限、AlwaysInstallElevated | 靶场实测（只读） |
 | R-CRD-12 | [任务与COM.md](任务与COM.md) | 256 个任务与动作、任务文件 ACL、COM LocalServer32 抽样 | 靶场实测（只读） |
+| R-PE-01 | [Potato家族.md](Potato家族.md) | SeImpersonate 版本矩阵与 JuicyPotato/PrintSpoofer/GodPotato/RoguePotato/EfsPotato/SweetPotato 前提、补丁与失败输出 | 靶场实测 |
+| R-PE-02 | [特权与备份.md](特权与备份.md) | SeBackup/SeRestore/SeTakeOwnership/SeManageVolume/SeDebug 权限、复制读取路径与检测 | 靶场实测 |
+| R-PE-03 | [服务与ACL.md](服务与ACL.md) | 弱服务/注册表 ACL、未加引号路径、AlwaysInstallElevated、DLL 劫持、UAC COM 清单与 AppDomainManager | 靶场实测 |
+| R-PE-04 | [漏洞与中继提权.md](../../代码卡/漏洞与中继提权.md) | PrintNightmare、HiveNightmare、PetitPotam、KrbRelayUp 前提与检测；代码卡 | 文档核对 |
+| R-PE-05 | [Linux新链.md](../../代码卡/Linux新链.md) | CVE-2025-6018/6019、CVE-2023-4911、Dirty Pipe、CVE-2024-1086、overlayfs、sudo CVE-2025-32462/63；代码卡 | 文档核对 |
+| R-PE-06 | [云IAM提权.md](云IAM提权.md) | AWS PassRole/策略版本/信任策略/联盟令牌；Entra 应用凭据；Azure RBAC 与托管身份；GCP actAs/setIamPolicy | 靶场实测 |
+| R-PE-07 | [K8s提权.md](K8s提权.md) | RBAC escalate/bind/impersonate、nodes/proxy、kubelet 10250、etcd、特权容器与宿主挂载 | 靶场实测 |
+| R-PE-08 | [检测与修复映射.md](检测与修复映射.md) | 事件 ID/日志、文件与注册表痕迹、失败原因、修复回滚验证与检测规则对照 | 文档核对 |
 
 ## 实测环境与证据
 
