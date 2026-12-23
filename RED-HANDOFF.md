@@ -612,11 +612,6 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-WIN-11 | RDP 与受限场景 | `xfreerdp`/`mstsc` 参数、Pass-the-Hash 限制与剪贴板/驱动选择 | `Windows横向/RDP.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-12 | Pass-the-Hash | impacket/netexec 的 hash 参数写法、目标协议差异与失败输出 | `Windows横向/PassTheHash.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-13 | Pass-the-Ticket / Overpass-the-Hash | `KRB5CCNAME` 环境、`getTGT`/`getST` 命令、票据格式与时间偏差 | `Windows横向/Kerberos票据.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-14 | netexec 常用模块 | `nxc smb/winrm/ldap/mssql/rdp` 的参数、模块选取与常见报错 | `Windows横向/netexec模块.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WIN-15 | BloodHound 采集 | `SharpHound`/`bloodhound-python` 命令、采集参数、输出文件与权限要求 | `Windows横向/BloodHound采集.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WIN-16 | AD 枚举 PowerShell | PowerView 常用命令与 LDAP 等价查询，输出格式与权限 | `Windows横向/AD枚举.md` | 候选 |
 | R-WIN-17 | 域与信任枚举 | 域、信任、SID、域控发现命令 | `Windows横向/域与信任.md` | 候选 |
 | R-WIN-18 | ACL 与权限路径 | 查看对象 ACL、继承与可利用权限的命令 | `Windows横向/ACL查询.md` | 候选 |
