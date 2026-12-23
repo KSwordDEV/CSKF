@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–205，共 167 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–210，共 172 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 167 张（R-C2X-01–13、52–205，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 172 张（R-C2X-01–13、52–210，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -315,6 +315,11 @@
 | R-C2X-203 | ntdll 按函数脱钩恢复（从干净副本/ KnownDlls 逐函数恢复被 hook 导出）<br>[hook/ntdll逐函数脱钩恢复.md](hook/ntdll逐函数脱钩恢复.md) | GetModuleHandleW(L"ntdll.dll") 取已加载基址 → NtOpenSection(\KnownDlls\ntdll.d… | 见卡内前提 | 已交付 |
 | R-C2X-204 | 硬件断点 Hook（Dr0–Dr7 + SetThreadContext + VEH 转发）<br>[hook/硬件断点Hook与VEH转发.md](hook/硬件断点Hook与VEH转发.md) | AddVectoredExceptionHandler(1, Handler) → Thread32First/Thread32Next 枚举线… | 见卡内前提 | 已交付 |
 | R-C2X-205 | 进程缓解策略探测（CFG/CET/Shadow Stack/ACG 查询与判读）<br>[hook/进程缓解策略探测.md](hook/进程缓解策略探测.md) | OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, <TARGET_PID>) → Ge… | 见卡内前提 | 已交付 |
+| R-C2X-206 | ETW/AMSI 遥测自检脚本（provider 枚举、事件缺失对照）<br>[ETW/遥测自检脚本.md](ETW/遥测自检脚本.md) | PowerShell 脚本：logman query providers 输出筛选安全/AMSI 相关 provider，读取注册表 HKLM\… | 见卡内前提 | 已交付 |
+| R-C2X-207 | Windows 事件日志清理验证脚本（ClearEventLog/wevtutil，仅隔离靶场并附恢复）<br>[ETW/事件日志清理验证脚本.md](ETW/事件日志清理验证脚本.md) | 先保留恢复点：靶场虚拟机快照 + wevtutil epl <LOG_NAME> <BACKUP_EVTX>、wevtutil gl <LOG_… | 见卡内前提 | 已交付 |
+| R-C2X-208 | FreshyCalls：按导出函数地址排序解析 SSN<br>[syscall/FreshyCalls排序解析SSN.md](syscall/FreshyCalls排序解析SSN.md) | GetModuleHandleW(L"ntdll.dll") → 解析 PE 导出目录 AddressOfNames/AddressOfName… | 见卡内前提 | 已交付 |
+| R-C2X-209 | TartarusGate：检查 jmp 跳转模式提取 SSN<br>[syscall/TartarusGate跳转提取SSN.md](syscall/TartarusGate跳转提取SSN.md) | 读目标 Nt* 入口前 32 字节：4C 8B D1 B8 <imm32> 直接取 SSN | 见卡内前提 | 已交付 |
+| R-C2X-210 | RecycledGate：复用 ntdll 网关/gadget 的系统调用<br>[syscall/RecycledGate复用网关.md](syscall/RecycledGate复用网关.md) | 对照 RecycledGate 公开实现：解析 ntdll 导出并按哈希匹配目标 Nt* → 以 Hellsgate/Halosgate/Tar… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
