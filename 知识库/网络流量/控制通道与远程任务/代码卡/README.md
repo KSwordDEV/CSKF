@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–235，共 197 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–240，共 202 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 197 张（R-C2X-01–13、52–235，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 202 张（R-C2X-01–13、52–240，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -345,6 +345,11 @@
 | R-C2X-233 | WMI 事件订阅持久化<br>[persist/WMI事件订阅持久化.md](persist/WMI事件订阅持久化.md) | 管理员 PowerShell 在 root/subscription 依次 Set-WmiInstance -Class __EventFilt… | 见卡内前提 | 已交付 |
 | R-C2X-234 | Run 键与启动文件夹启动链<br>[persist/Run键与启动文件夹.md](persist/Run键与启动文件夹.md) | RegSetValueExW(HKCU, "Software\Microsoft\Windows\CurrentVersion\Run", <V… | 见卡内前提 | 已交付 |
 | R-C2X-235 | IFEO Debugger 劫持<br>[persist/IFEO调试器劫持.md](persist/IFEO调试器劫持.md) | 仅在自备隔离测试机先备份 reg export "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersi… | 见卡内前提 | 已交付 |
+| R-C2X-236 | Winlogon Shell 与 Userinit 劫持<br>[persist/Winlogon启动项修改.md](persist/Winlogon启动项修改.md) | 仅自备隔离测试机（先打快照）：reg export "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVer… | 见卡内前提 | 已交付 |
+| R-C2X-237 | 计划任务 COM 接口创建<br>[persist/计划任务COM接口注册.md](persist/计划任务COM接口注册.md) | CoInitializeEx → CoCreateInstance(CLSIDFromString(L"{0F87369F-A4E5-4CFC-… | 见卡内前提 | 已交付 |
+| R-C2X-238 | 服务创建与自启动宿主组合<br>[persist/服务创建与自启动宿主.md](persist/服务创建与自启动宿主.md) | 管理员 OpenSCManagerW(NULL, NULL, SC_MANAGER_CREATE_SERVICE) → CreateServic… | 见卡内前提 | 已交付 |
+| R-C2X-239 | BITS 任务通知命令持久化<br>[persist/BITS任务通知命令.md](persist/BITS任务通知命令.md) | 普通用户 CoInitializeEx → CoCreateInstance(CLSID_BackgroundCopyManager, IID_… | 见卡内前提 | 已交付 |
+| R-C2X-240 | 打印处理器与监视器 DLL 白利用<br>[persist/打印处理器与监视器DLL.md](persist/打印处理器与监视器DLL.md) | 仅隔离测试机管理员：reg export "HKLM\SYSTEM\CurrentControlSet\Control\Print" <BACK… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
