@@ -612,9 +612,9 @@
 | R-WEB-39 | Java 反序列化探测 | ysoserial payload 生成命令、类路径/依赖前提、带外探测方式 | `Web命令卡/Java反序列化.md` | 候选 |
 | R-WEB-40 | .NET 反序列化探测 | ysoserial.net 格式与参数、ViewState/Json.NET 等场景线索 | `Web命令卡/DotNet反序列化.md` | 候选 |
 | R-WEB-41 | PHP 反序列化与 phar | phpggc 用法、POP 链前提、phar 扩展触发条件 | `Web命令卡/PHP反序列化.md` | 候选 |
-| R-WEB-45 | SAML 响应检查 | 解码、签名位置、断言字段、重放与时间窗判断（仅静态与授权测试） | `Web命令卡/SAML检查.md` | 候选 |
-| R-WEB-46 | GraphQL 探测 | introspection、字段枚举、别名批量、clairoyance 字典生成、graphql-cop 检查项 | `Web命令卡/GraphQL探测.md` | 候选 |
-| R-WEB-47 | WebSocket 测试 | websocat 连接、Origin/认证头、消息格式、授权与越权验证 | `Web命令卡/WebSocket测试.md` | 候选 |
+| R-WEB-45 | SAML 响应检查 | 解码、签名位置、断言字段、重放与时间窗判断（仅静态与授权测试） | `Web命令卡/SAML检查.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-46 | GraphQL 探测 | introspection、字段枚举、别名批量、clairoyance 字典生成、graphql-cop 检查项 | `Web命令卡/GraphQL探测.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-47 | WebSocket 测试 | websocat 连接、Origin/认证头、消息格式、授权与越权验证 | `Web命令卡/WebSocket测试.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WEB-48 | HTTP 请求走私探测 | CL/TE 组合、前后端解析差异、无危害探测方法与局限 | `Web命令卡/请求走私.md` | 候选 |
 | R-WEB-55 | 常见中间件版本线索 | Tomcat/Spring/Struts/WebLogic/Shiro/Log4j/Jenkins 的响应线索与版本核对入口 | `Web命令卡/中间件版本线索.md` | 候选 |
 | R-WEB-56 | Web 管理后台访问线索 | 默认路径、默认账户、登录限速、只读探测方法与授权边界 | `Web命令卡/管理后台线索.md` | 候选 |
@@ -673,10 +673,10 @@
 | R-IDN-17 | Shadow Credentials | `msDS-KeyCredentialLink` 写入条件、证书与票据申请命令 | `身份命令卡/ShadowCredentials.md` | 候选 |
 | R-IDN-18 | 本地与域令牌模拟 | `runas`、`mimikatz` 令牌命令、`Invoke-Command` 凭据参数前提 | `身份命令卡/令牌模拟.md` | 候选 |
 | R-IDN-19 | 哈希传递命令汇总 | SMB/WinRM/LDAP/MSSQL 各协议的 hash 参数写法与差异 | `身份命令卡/哈希传递.md` | 候选 |
-| R-IDN-20 | OIDC discovery 与配置 | discovery 端点、JWKS、issuer、回调与 scope 检查命令 | `身份命令卡/OIDC配置检查.md` | 候选 |
-| R-IDN-21 | SAML 元数据与断言解析 | IdP/SP 元数据、签名证书、断言字段解析与重放边界 | `身份命令卡/SAML解析.md` | 候选 |
-| R-IDN-22 | 会话与 Cookie 属性检查 | `Set-Cookie` 属性、SameSite、Session 固定与退出后复用检查 | `身份命令卡/会话检查.md` | 候选 |
-| R-IDN-23 | 本地认证与 PAM 检查 | `/etc/pam.d`、SSSD、`pam_tally2`/`faillock`、SSH 认证方式检查 | `身份命令卡/Linux认证配置.md` | 候选 |
+| R-IDN-20 | OIDC discovery 与配置 | discovery 端点、JWKS、issuer、回调与 scope 检查命令 | `身份命令卡/OIDC配置检查.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-IDN-21 | SAML 元数据与断言解析 | IdP/SP 元数据、签名证书、断言字段解析与重放边界 | `身份命令卡/SAML解析.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-IDN-22 | 会话与 Cookie 属性检查 | `Set-Cookie` 属性、SameSite、Session 固定与退出后复用检查 | `身份命令卡/会话检查.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-IDN-23 | 本地认证与 PAM 检查 | `/etc/pam.d`、SSSD、`pam_tally2`/`faillock`、SSH 认证方式检查 | `身份命令卡/Linux认证配置.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-IDN-24 | 身份日志与事件读取 | 4624/4625/4768/4769/4776/5136 的事件读取与关联字段 | `身份命令卡/身份日志读取.md` | 候选 |
 
 ### 十六、命令卡：移动安全
@@ -771,19 +771,13 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-HW-01 | 固件提取与识别 | `binwalk` 扫描与提取、`file` 确认结构、结果目录组织 | `固件命令卡/binwalk提取.md` | 候选 |
 | R-HW-02 | 无签名固件解析 | `unblob`、`firmware-mod-kit` 的安装与提取命令 | `固件命令卡/固件解析工具.md` | 候选 |
-| R-HW-03 | 文件系统解包 | `unsquashfs`、`sasquatch`、`jefferson`、`ubireader_extract_images`、`7z` 的命令与差异 | `固件命令卡/文件系统解包.md` | 候选 |
-| R-HW-04 | UART 串口连接 | `picocom`、`screen`、`minicom` 参数、波特率猜测与引脚定位 | `固件命令卡/UART连接.md` | 候选 |
 | R-HW-05 | JTAG/SWD 调试 | `openocd` 配置、`st-flash`/`pyocd` 连接、芯片识别与只读转储 | `固件命令卡/JTAG调试.md` | 候选 |
 | R-HW-06 | SPI 与 Flash 提取 | `flashrom` 读取/校验与 CH341A 接线说明、写保护与备份 | `固件命令卡/Flash提取.md` | 候选 |
 | R-HW-07 | 逻辑分析仪 | `sigrok-cli`/PulseView 抓取样例、协议解码与触发配置 | `固件命令卡/逻辑分析仪.md` | 候选 |
 | R-HW-08 | UEFI 与芯片固件检查 | `UEFITool`、`uefi-firmware-parser`、`CHIPSEC` 命令与安全配置核查 | `固件命令卡/UEFI检查.md` | 候选 |
-| R-HW-09 | 固件口令与密钥搜索 | 提取文件系统中的 shadow、配置文件、证书与云凭证线索的搜索命令 | `固件命令卡/凭据搜索.md` | 候选 |
-| R-HW-10 | QEMU 用户态运行 | `qemu-user`/`qemu-arm` 运行 MIPS/ARM 二进制与库依赖路径设置 | `固件命令卡/qemu-user.md` | 候选 |
 | R-HW-11 | 固件仿真环境 | `qemu-system` 与 FirmAE/firmadyne 启动网络仿真、网桥配置与失败判读 | `固件命令卡/固件仿真.md` | 候选 |
 | R-HW-12 | 固件 Web 接口与漏洞测试 | 仿真后探测管理面、HTTP 端点、默认口令与已公开漏洞的核对方式 | `固件命令卡/管理面测试.md` | 候选 |
-| R-HW-13 | 固件签名与更新校验 | 更新包格式、签名验证位置、回滚保护与实际校验命令 | `固件命令卡/签名与更新.md` | 候选 |
 | R-HW-14 | 嵌入式协议 fuzz 基础 | boofuzz/自定义脚本的输入格式、串口/TCP 接入与崩溃记录 | `固件命令卡/嵌入式fuzz.md` | 候选 |
 
 ### 二十九、命令卡：OSINT 与公开信息收集
@@ -844,19 +838,13 @@
 | --- | --- | --- | --- | --- |
 | R-C2-01 | Sliver 服务端与监听器 | teamserver、listener、implant 生成、协议选择、会话管理与日志（本地隔离） | `C2命令卡/Sliver.md` | 候选 |
 | R-C2-02 | Mythic 部署与操作 | 容器部署、callback、payload 生成、任务记录与清理 | `C2命令卡/Mythic.md` | 候选 |
-| R-C2-05 | socat/chisel/frp 隧道 | 正向/反向/SOCKS、连接保持、认证、端口与失败判读 | `C2命令卡/隧道工具.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-C2-06 | ligolo-ng 多层代理 | tun 接口、agent/proxy、路由、多级 pivot 与清理 | `C2命令卡/ligolo-ng.md` | 候选 |
-| R-C2-07 | SSH 隧道组合 | `-L`/`-R`/`-D`、ProxyJump、autossh、authorized_keys 限制与日志 | `C2命令卡/SSH隧道.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-C2-09 | DNS/DoH 通道 | dnscat2/iodine/Sliver DNS listener 配置、解析日志、限制与检测 | `C2命令卡/DNS通道.md` | 候选 |
-| R-C2-12 | 指纹与网络侧观测 | JA3/JA4/JARM、Zeek/Suricata/代理日志查询、beacon 特征与误报 | `C2命令卡/指纹与观测.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-C2-13 | C2 主机侧痕迹检查 | 进程、服务、文件、注册表、网络连接与日志项的枚举与清理 | `C2命令卡/主机侧痕迹.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-C2-14 | C2 演练收尾与销毁 | kill switch、监听关闭、域名/云资源/证书清理、证据归档与残留验证 | `C2命令卡/收尾与销毁.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-C2-15 | Cobalt Strike 公开文档与 Beacon 对照 | 官方公开使用手册/博客中的 Beacon 命令、BOF、日志、killdate 与许可边界（不提供盗版或破解） | `C2命令卡/CobaltStrike公开资料.md` | 候选 |
 | R-C2-18 | Brute Ratel 公开资料对照 | 官网/release notes 中的版本、DoH/external C2、许可边界与检测资料（仅静态） | `C2命令卡/BruteRatel公开资料.md` | 候选 |
 | R-C2-19 | Covenant/Merlin/Pupy 静态拆解 | Grunt 通道、Merlin HTTP/2/HTTP/3-QUIC/JWE/OPAQUE、Pupy 通信模块的源码阅读与差异 | `C2命令卡/其他框架静态拆解.md` | 候选 |
 | R-C2-20 | P2P 与内部代理链对照 | CS SMB/TCP、Havoc pivot、Mythic P2P、Merlin P2P 的拓扑、权限与审计留痕 | `C2命令卡/P2P与代理链.md` | 候选 |
 | R-C2-22 | 隧道协议补全 | ICMP/NamedPipe/DoT/WebSocket/QUIC 隧道的本地配置、限制与网络观测 | `C2命令卡/隧道协议补全.md` | 候选 |
-| R-C2-23 | 指纹与 Profile 预检 | JARM、JA4S/JA4X、TLS 证书/SNI、CDN 校验、sleep/jitter 分布统计与 preflight 核对 | `C2命令卡/指纹与Profile预检.md` | 候选 |
 
 ### 三十三、命令卡：内网横向与域渗透深化
 
