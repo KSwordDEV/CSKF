@@ -613,27 +613,6 @@
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
 
-### 十一、命令卡：身份、目录与协议认证
-
-建议目录：`知识库/身份权限/凭据获取与身份攻击/命令卡/` 与 `知识库/身份权限/授权策略/命令卡/`，机制正文链接已有 Kerberos、NTLM、ADCS、LDAP、SAML/OAuth 专题。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-IDN-06 | 委派配置查询 | 非约束/约束/基于资源的委派查询命令与属性字段 | `身份命令卡/委派查询.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-08 | Responder 监听与输出 | 接口选择、分析模式、NTLMv2 输出格式与 hashcat 模式 | `身份命令卡/Responder.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-09 | ntlmrelayx 用法 | 目标列表、SMB/LDAP/HTTP 中继、SOCKS 与 socks 模式、失败原因 | `身份命令卡/ntlmrelayx.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-10 | ADCS 枚举与利用 | `certipy find`/`req`/`auth`、ESC 模板条件、证书转换与 LDAP Shell | `身份命令卡/certipy.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-11 | 域账户与 SPN 查询 | `Get-ADUser`/PowerView/impacket 命令、SPN、ACL 与信任字段 | `身份命令卡/域账户与SPN.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-12 | 组与嵌套权限枚举 | 组递归成员、`net group`、LDAP `memberOf` 与权限映射 | `身份命令卡/组成员枚举.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-13 | GPO 与 SYSVOL 查询 | GPO 链接、`gpresult`/`Get-GPO`、SYSVOL 脚本路径与 ACL | `身份命令卡/GPO与SYSVOL.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-14 | 信任与林信息 | 信任方向、SID 过滤、`nltest`/PowerView/impacket 命令 | `身份命令卡/域信任.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-15 | DCSync 条件与命令 | 复制权限检查、impacket/secretsdump 命令、输出与事件 | `身份命令卡/DCSync.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-16 | 机器账户与 RBCD | `ms-DS-MachineAccountQuota` 查询、机器账户创建、RBCD 写入命令 | `身份命令卡/RBCD.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-17 | Shadow Credentials | `msDS-KeyCredentialLink` 写入条件、证书与票据申请命令 | `身份命令卡/ShadowCredentials.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-18 | 本地与域令牌模拟 | `runas`、`mimikatz` 令牌命令、`Invoke-Command` 凭据参数前提 | `身份命令卡/令牌模拟.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-19 | 哈希传递命令汇总 | SMB/WinRM/LDAP/MSSQL 各协议的 hash 参数写法与差异 | `身份命令卡/哈希传递.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-24 | 身份日志与事件读取 | 4624/4625/4768/4769/4776/5136 的事件读取与关联字段 | `身份命令卡/身份日志读取.md` | 认领中（WangWei_CM，2026-12-23） |
-
 ### 十六、命令卡：移动安全
 
 建议目录：`知识库/移动安全/操作命令卡/`，机制正文链接 `知识库/移动安全/安卓/`、`iOS/`。
