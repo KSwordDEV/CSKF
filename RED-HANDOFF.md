@@ -804,7 +804,6 @@
 | R-OSINT-10 | Maltego 与图谱 | 实体与转换、导出图谱、本地运行与数据来源 | `OSINT命令卡/Maltego.md` | 候选 |
 | R-OSINT-11 | recon-ng 工作区 | 模块搜索/加载/运行、API 配置与数据库导出 | `OSINT命令卡/recon-ng.md` | 候选 |
 | R-OSINT-12 | 用户名与账号探测 | `sherlock`、`holehe` 查询与误报判断、仅用于用户名枚举 | `OSINT命令卡/账号探测.md` | 候选 |
-| R-OSINT-13 | 文档元数据提取 | `exiftool` 读取与清理、Office/PDF 属性与作者线索 | `OSINT命令卡/元数据提取.md` | 认领中（tanxiylsl，2026-12-23） |
 | R-OSINT-14 | 网站元数据与公开文件 | `metagoofil`、公开文档收集与来源登记 | `OSINT命令卡/公开文件.md` | 候选 |
 | R-OSINT-15 | IP/ASN 与归属 | IP 信息查询、ASN 与路由归属、CDN/托管判断 | `OSINT命令卡/IP与ASN.md` | 候选 |
 | R-OSINT-16 | 泄漏数据与凭据查询 | HIBP 查询范围与授权、泄漏来源引用与脱敏记录 | `OSINT命令卡/泄漏查询.md` | 候选 |
