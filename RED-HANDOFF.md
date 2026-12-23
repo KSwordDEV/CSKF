@@ -787,20 +787,6 @@
 | R-IA-19 | 邮件网关绕过载体矩阵 | HTML/SVG/PDF/QR、加密压缩包、Unicode 多形、.ics/日历邀请与网关日志对照 | `初始访问命令卡/网关绕过载体.md` | 候选 |
 | R-IA-20 | 外部服务与身份入口 | VPN/Citrix/RMM 凭据、InfoStealer 日志重放、无 MFA 云服务、T1133/T1199 的授权核对与检测 | `初始访问命令卡/外部服务入口.md` | 候选 |
 
-### 三十二、命令卡：C2 框架、重定向与隧道
-
-建议目录：`知识库/网络流量/控制通道与远程任务/命令卡/`，与 `R-POST-22`、Sliver/Caldera 专题及 Suricata/Zeek 检测材料互相链接。仅限本地隔离网络或明确授权环境，不部署到公网。原按代码卡交付的 `R-C2-03/04/08/10/11/16/17/21` 已移入 [RED-C2X-HANDOFF.md](RED-C2X-HANDOFF.md)，本节只保留命令卡与观测类条目。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-C2-01 | Sliver 服务端与监听器 | teamserver、listener、implant 生成、协议选择、会话管理与日志（本地隔离） | `C2命令卡/Sliver.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-C2-02 | Mythic 部署与操作 | 容器部署、callback、payload 生成、任务记录与清理 | `C2命令卡/Mythic.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-C2-06 | ligolo-ng 多层代理 | tun 接口、agent/proxy、路由、多级 pivot 与清理 | `C2命令卡/ligolo-ng.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-C2-15 | Cobalt Strike 公开文档与 Beacon 对照 | 官方公开使用手册/博客中的 Beacon 命令、BOF、日志、killdate 与许可边界（不提供盗版或破解） | `C2命令卡/CobaltStrike公开资料.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-C2-18 | Brute Ratel 公开资料对照 | 官网/release notes 中的版本、DoH/external C2、许可边界与检测资料（仅静态） | `C2命令卡/BruteRatel公开资料.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-C2-19 | Covenant/Merlin/Pupy 静态拆解 | Grunt 通道、Merlin HTTP/2/HTTP/3-QUIC/JWE/OPAQUE、Pupy 通信模块的源码阅读与差异 | `C2命令卡/其他框架静态拆解.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-C2-20 | P2P 与内部代理链对照 | CS SMB/TCP、Havoc pivot、Mythic P2P、Merlin P2P 的拓扑、权限与审计留痕 | `C2命令卡/P2P与代理链.md` | 认领中（WangWei_CM，2026-12-23） |
-
 ### 三十三、命令卡：内网横向与域渗透深化
 
 建议目录：`知识库/网络流量/网络与内网移动/横向移动机制/命令卡/` 与 `知识库/身份权限/凭据获取与身份攻击/命令卡/`，与 `R-WIN-*`、`R-IDN-*`、`R-POST-*` 互相链接，不重复既有单条命令。
