@@ -852,7 +852,7 @@
 | R-C2-19 | Covenant/Merlin/Pupy 静态拆解 | Grunt 通道、Merlin HTTP/2/HTTP/3-QUIC/JWE/OPAQUE、Pupy 通信模块的源码阅读与差异 | `C2命令卡/其他框架静态拆解.md` | 候选 |
 | R-C2-20 | P2P 与内部代理链对照 | CS SMB/TCP、Havoc pivot、Mythic P2P、Merlin P2P 的拓扑、权限与审计留痕 | `C2命令卡/P2P与代理链.md` | 候选 |
 | R-C2-22 | 隧道协议补全 | ICMP/NamedPipe/DoT/WebSocket/QUIC 隧道的本地配置、限制与网络观测 | `C2命令卡/隧道协议补全.md` | 候选 |
-| R-C2-23 | 指纹与 Profile 预检 | JARM、JA4S/JA4X、TLS 证书/SNI、CDN 校验、sleep/jitter 分布统计与 preflight 核对 | `C2命令卡/指纹与Profile预检.md` | 候选 |
+| R-C2-23 | 指纹与 Profile 预检 | JARM、JA4S/JA4X、TLS 证书/SNI、CDN 校验、sleep/jitter 分布统计与 preflight 核对 | `C2命令卡/指纹与Profile预检.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 三十三、命令卡：内网横向与域渗透深化
 
