@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–225，共 187 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–226、228–230，共 191 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 187 张（R-C2X-01–13、52–225，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 191 张（R-C2X-01–13、52–226、228–230，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -335,6 +335,10 @@
 | R-C2X-223 | 句柄权限降级与冗余句柄清理<br>[handle/句柄权限降级与冗余句柄清理.md](handle/句柄权限降级与冗余句柄清理.md) | OpenProcess(PROCESS_ALL_ACCESS, FALSE, <TARGET_PID>) → DuplicateHandle(h… | 见卡内前提 | 已交付 |
 | R-C2X-224 | 睡眠混淆检测对照脚本（加密期/唤醒期内存扫描与 VAD 对照）<br>[sleep/睡眠混淆内存对照扫描脚本.md](sleep/睡眠混淆内存对照扫描脚本.md) | PowerShell 7 脚本内联 C# P/Invoke：OpenProcess(PROCESS_QUERY_INFORMATION、PROC… | 见卡内前提 | 已交付 |
 | R-C2X-225 | PEB/线程隐藏标志与 NtSetInformationThread(ThreadHideFromDebugger)<br>[hook/调试隐藏标志与ThreadHideFromDebugger.md](hook/调试隐藏标志与ThreadHideFromDebugger.md) | NtQueryInformationProcess(GetCurrentProcess(), ProcessBasicInformation(0… | 见卡内前提 | 已交付 |
+| R-C2X-226 | `.local` 文件 DLL 重定向<br>[sideload/本地目录重定向配置.md](sideload/本地目录重定向配置.md) | 在自备宿主目录创建 <HOST_EXE>.local 目录并把 <DLL_NAME> 放入其中（或建零字节 <HOST_EXE>.local 文… | 见卡内前提 | 已交付 |
+| R-C2X-228 | App Paths 与 PATH 环境变量侧加载<br>[sideload/AppPaths与PATH侧加载.md](sideload/AppPaths与PATH侧加载.md) | RegSetKeyValueW(HKCU, "Software\Microsoft\Windows\CurrentVersion\App Pat… | 见卡内前提 | 已交付 |
+| R-C2X-229 | DLL 导出转发器自动生成器<br>[sideload/导出转发器生成.md](sideload/导出转发器生成.md) | 解析 dumpbin /exports <ORIG_DLL> 输出或直接读 PE 导出目录（ImageDirectoryEntryToData… | 见卡内前提 | 已交付 |
+| R-C2X-230 | COM TreatAs 类重定向劫持<br>[com/TreatAs类重定向劫持.md](com/TreatAs类重定向劫持.md) | RegCreateKeyExW(HKCU, "Software\Classes\CLSID\{<TARGET_CLSID>}\TreatAs")… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
