@@ -605,16 +605,16 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-WEB-12 | Web 字典选择 | SecLists 分类、raft 文件、语言/框架专用路径、字典裁剪 | `Web命令卡/字典选择.md` | 候选 |
+| R-WEB-12 | Web 字典选择 | SecLists 分类、raft 文件、语言/框架专用路径、字典裁剪 | `Web命令卡/字典选择.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WEB-19 | CMS 指纹与专用工具 | droopescan/joomscan/cmsmap 用法与适用 CMS | `Web命令卡/CMS扫描.md` | 候选 |
 | R-WEB-20 | wpscan 枚举 | `--enumerate` 用户/插件/主题、API token、漏洞查询与版本对照 | `Web命令卡/wpscan.md` | 候选 |
-| R-WEB-21 | API 端点发现 | kiterunner/ffuf 的 API 词表、版本前缀、JSON 响应判别 | `Web命令卡/API端点发现.md` | 候选 |
+| R-WEB-21 | API 端点发现 | kiterunner/ffuf 的 API 词表、版本前缀、JSON 响应判别 | `Web命令卡/API端点发现.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WEB-39 | Java 反序列化探测 | ysoserial payload 生成命令、类路径/依赖前提、带外探测方式 | `Web命令卡/Java反序列化.md` | 候选 |
 | R-WEB-40 | .NET 反序列化探测 | ysoserial.net 格式与参数、ViewState/Json.NET 等场景线索 | `Web命令卡/DotNet反序列化.md` | 候选 |
-| R-WEB-41 | PHP 反序列化与 phar | phpggc 用法、POP 链前提、phar 扩展触发条件 | `Web命令卡/PHP反序列化.md` | 候选 |
-| R-WEB-48 | HTTP 请求走私探测 | CL/TE 组合、前后端解析差异、无危害探测方法与局限 | `Web命令卡/请求走私.md` | 候选 |
-| R-WEB-55 | 常见中间件版本线索 | Tomcat/Spring/Struts/WebLogic/Shiro/Log4j/Jenkins 的响应线索与版本核对入口 | `Web命令卡/中间件版本线索.md` | 候选 |
-| R-WEB-56 | Web 管理后台访问线索 | 默认路径、默认账户、登录限速、只读探测方法与授权边界 | `Web命令卡/管理后台线索.md` | 候选 |
+| R-WEB-41 | PHP 反序列化与 phar | phpggc 用法、POP 链前提、phar 扩展触发条件 | `Web命令卡/PHP反序列化.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-48 | HTTP 请求走私探测 | CL/TE 组合、前后端解析差异、无危害探测方法与局限 | `Web命令卡/请求走私.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-55 | 常见中间件版本线索 | Tomcat/Spring/Struts/WebLogic/Shiro/Log4j/Jenkins 的响应线索与版本核对入口 | `Web命令卡/中间件版本线索.md` | 认领中（WangWei_CM，2026-12-23） |
+| R-WEB-56 | Web 管理后台访问线索 | 默认路径、默认账户、登录限速、只读探测方法与授权边界 | `Web命令卡/管理后台线索.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 八、命令卡：Windows 域与横向执行
 
