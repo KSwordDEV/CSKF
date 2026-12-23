@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–245，共 207 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–250，共 212 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 207 张（R-C2X-01–13、52–245，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 212 张（R-C2X-01–13、52–250，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -355,6 +355,11 @@
 | R-C2X-243 | 侧加载触发验证脚本<br>[verify/侧加载触发验证.md](verify/侧加载触发验证.md) | 管理员 PowerShell：$t0=Get-Date → Start-Process -FilePath <HOST_EXE> -Workin… | 见卡内前提 | 已交付 |
 | R-C2X-244 | 批量签名校验脚本<br>[verify/批量签名校验.md](verify/批量签名校验.md) | 递归枚举 <SCAN_DIR> 下 .exe/.dll/.sys/.ps1/.msi → 对每个文件 Get-AuthenticodeSigna… | 见卡内前提 | 已交付 |
 | R-C2X-245 | 自签测试 CA 链与测试签名策略配置<br>[verify/自签测试CA链配置.md](verify/自签测试CA链配置.md) | 在离线测试机生成自建根 CA：New-SelfSignedCertificate -Type Custom -Subject "CN=<TEST… | 见卡内前提 | 已交付 |
+| R-C2X-246 | 白加黑投递包构建脚本<br>[pack/投递包构建脚本.md](pack/投递包构建脚本.md) | 目录布局 <PACK_NAME>/host/ 放自备 <HOST_EXE>、<DLL_NAME>、可选 <CONFIG_NAME> 与 READ… | 见卡内前提 | 已交付 |
+| R-C2X-247 | 白加黑演示环境清理与回滚脚本<br>[verify/演示环境清理回滚.md](verify/演示环境清理回滚.md) | 幂等 PowerShell 脚本按 <CLEANUP_MANIFEST>（JSON 白名单，只列本演示创建的对象）逐项处理：① 服务：存在则 S… | 见卡内前提 | 已交付 |
+| R-C2X-248 | 自备测试驱动加载器<br>[自备测试驱动加载器.md](自备测试驱动加载器.md) | OpenSCManagerW(SC_MANAGER_CREATE_SERVICE) → CreateServiceW(SERVICE_KERNE… | 见卡内前提 | 已交付 |
+| R-C2X-249 | 内核进程/线程通知回调注册与注销<br>[内核进程线程通知回调.md](内核进程线程通知回调.md) | DriverEntry → PsSetCreateProcessNotifyRoutineEx(NotifyCreateProcess, FAL… | 见卡内前提 | 已交付 |
+| R-C2X-250 | Minifilter 文件回调骨架<br>[Minifilter文件回调骨架.md](Minifilter文件回调骨架.md) | DriverEntry → FltRegisterFilter(DriverObject, &Registration, &FilterHand… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
