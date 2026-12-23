@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–226、228–230，共 191 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–235，共 197 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 191 张（R-C2X-01–13、52–226、228–230，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 197 张（R-C2X-01–13、52–235，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -339,6 +339,12 @@
 | R-C2X-228 | App Paths 与 PATH 环境变量侧加载<br>[sideload/AppPaths与PATH侧加载.md](sideload/AppPaths与PATH侧加载.md) | RegSetKeyValueW(HKCU, "Software\Microsoft\Windows\CurrentVersion\App Pat… | 见卡内前提 | 已交付 |
 | R-C2X-229 | DLL 导出转发器自动生成器<br>[sideload/导出转发器生成.md](sideload/导出转发器生成.md) | 解析 dumpbin /exports <ORIG_DLL> 输出或直接读 PE 导出目录（ImageDirectoryEntryToData… | 见卡内前提 | 已交付 |
 | R-C2X-230 | COM TreatAs 类重定向劫持<br>[com/TreatAs类重定向劫持.md](com/TreatAs类重定向劫持.md) | RegCreateKeyExW(HKCU, "Software\Classes\CLSID\{<TARGET_CLSID>}\TreatAs")… | 见卡内前提 | 已交付 |
+| R-C2X-227 | 清单与激活上下文 DLL 重定向<br>[sideload/清单激活上下文重定向.md](sideload/清单激活上下文重定向.md) | 自备宿主清单 <HOST_EXE>.manifest 写 <dependency><dependentAssembly><assemblyIde… | 见卡内前提 | 已交付 |
+| R-C2X-231 | 计划任务 COM 类覆盖劫持<br>[com/计划任务类COM覆盖.md](com/计划任务类COM覆盖.md) | 先备份 reg export "HKCU\Software\Classes\CLSID\{0F87369F-A4E5-4CFC-BD3E-73E… | 见卡内前提 | 已交付 |
+| R-C2X-232 | Shell 扩展处理程序劫持<br>[com/Shell扩展处理程序劫持.md](com/Shell扩展处理程序劫持.md) | 注册 HKCU\Software\Classes\*\shellex\ContextMenuHandlers\<HANDLER_NAME> 默认… | 见卡内前提 | 已交付 |
+| R-C2X-233 | WMI 事件订阅持久化<br>[persist/WMI事件订阅持久化.md](persist/WMI事件订阅持久化.md) | 管理员 PowerShell 在 root/subscription 依次 Set-WmiInstance -Class __EventFilt… | 见卡内前提 | 已交付 |
+| R-C2X-234 | Run 键与启动文件夹启动链<br>[persist/Run键与启动文件夹.md](persist/Run键与启动文件夹.md) | RegSetValueExW(HKCU, "Software\Microsoft\Windows\CurrentVersion\Run", <V… | 见卡内前提 | 已交付 |
+| R-C2X-235 | IFEO Debugger 劫持<br>[persist/IFEO调试器劫持.md](persist/IFEO调试器劫持.md) | 仅在自备隔离测试机先备份 reg export "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersi… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
