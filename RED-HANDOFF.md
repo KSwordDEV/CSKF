@@ -618,10 +618,6 @@
 | R-WEB-48 | HTTP 请求走私探测 | CL/TE 组合、前后端解析差异、无危害探测方法与局限 | `Web命令卡/请求走私.md` | 候选 |
 | R-WEB-55 | 常见中间件版本线索 | Tomcat/Spring/Struts/WebLogic/Shiro/Log4j/Jenkins 的响应线索与版本核对入口 | `Web命令卡/中间件版本线索.md` | 候选 |
 | R-WEB-56 | Web 管理后台访问线索 | 默认路径、默认账户、登录限速、只读探测方法与授权边界 | `Web命令卡/管理后台线索.md` | 候选 |
-| R-WEB-58 | ZAP 与 Burp 命令行/自动化 | ZAP baseline/full scan、认证上下文、Burp 代理配合 curl、报告导出 | `Web命令卡/代理工具自动化.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-59 | 反向与绑定 shell 对照 | bash/nc/python/perl/php/powershell 的写法、编码、回连地址占位符与监听方式 | `Web命令卡/反弹Shell对照.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-60 | TTY 升级与执行确认 | pty、stty、socat、rlwrap；`id`/`whoami`/`hostname` 验证执行结果 | `Web命令卡/TTY与执行确认.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-61 | 下载与文件传输 | curl/wget/certutil/bitsadmin 的受控下载、校验、路径与失败输出 | `Web命令卡/文件传输.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 八、命令卡：Windows 域与横向执行
 
