@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 77 张（R-C2X-01–13、52–115，表中路径为相对链接、状态为「已交付」），其余 31 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 82 张（R-C2X-01–13、52–120，表中路径为相对链接、状态为「已交付」），其余 26 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -208,11 +208,11 @@
 | R-C2X-113 | Telegram Bot API 轮询通道（getUpdates/sendMessage，令牌占位）<br>[cloud/TelegramBot轮询通道.md](cloud/TelegramBot轮询通道.md) | 用 Telegram Bot API getUpdates 长轮询与 sendMessage 回传，限制 chat/用户与任务前缀并管理 offset | 无 | 已交付 |
 | R-C2X-114 | Discord Webhook/Bot 网关通道<br>[cloud/Discord网关与Webhook通道.md](cloud/Discord网关与Webhook通道.md) | 通过 Discord Bot 网关 WSS 收消息、REST 回复并用 Resume 重连，或 Webhook 回传结果 | 无 | 已交付 |
 | R-C2X-115 | Microsoft Graph 邮件/OneDrive 轮询通道（测试租户应用注册与最小权限）<br>[cloud/Graph邮件与OneDrive轮询.md](cloud/Graph邮件与OneDrive轮询.md) | 用 Graph 客户端凭据令牌轮询邮件/OneDrive delta 或 children 下载任务并回写结果 | 无 | 已交付 |
-| R-C2X-116 | GitHub Issues/Gist/Actions 轮询通道（自建测试仓库、ETag、最小权限）<br>`cloud/GitHub议题Gist与Actions轮询.md` | 轮询 GitHub Issues/Gist/Actions 的测试仓库任务并用 ETag、条件和速率限制处理回传结果 | 无 | 待交付 |
-| R-C2X-117 | Slack Web API 频道轮询与回复通道<br>`cloud/Slack频道轮询与回复.md` | 用 conversations.history 轮询测试频道消息并以 chat.postMessage 线程回复，处理 Slack 错误码 | 无 | 待交付 |
-| R-C2X-118 | Notion API 页面/数据库轮询通道<br>`cloud/Notion数据库页面轮询.md` | 查询 Notion 测试数据库或页面块获取任务并更新状态、追加结果块，控制速率与游标 | 无 | 待交付 |
-| R-C2X-119 | Dropbox 文件轮询通道<br>`cloud/Dropbox文件轮询通道.md` | 用 Dropbox OAuth 刷新令牌轮询指定目录、下载任务、上传结果并移动归档，维护 cursor | 无 | 待交付 |
-| R-C2X-120 | AWS S3 对象轮询 + SQS 队列通道<br>`cloud/S3对象与SQS队列通道.md` | 用 SQS ReceiveMessage 唤醒读取 S3 任务对象、PutObject 写结果、成功删除消息并配置 DLQ | 无 | 待交付 |
+| R-C2X-116 | GitHub Issues/Gist/Actions 轮询通道（自建测试仓库、ETag、最小权限）<br>[cloud/GitHub议题Gist与Actions轮询.md](cloud/GitHub议题Gist与Actions轮询.md) | 轮询 GitHub Issues/Gist/Actions 的测试仓库任务并用 ETag、条件和速率限制处理回传结果 | 无 | 已交付 |
+| R-C2X-117 | Slack Web API 频道轮询与回复通道<br>[cloud/Slack频道轮询与回复.md](cloud/Slack频道轮询与回复.md) | 用 conversations.history 轮询测试频道消息并以 chat.postMessage 线程回复，处理 Slack 错误码 | 无 | 已交付 |
+| R-C2X-118 | Notion API 页面/数据库轮询通道<br>[cloud/Notion数据库页面轮询.md](cloud/Notion数据库页面轮询.md) | 查询 Notion 测试数据库或页面块获取任务并更新状态、追加结果块，控制速率与游标 | 无 | 已交付 |
+| R-C2X-119 | Dropbox 文件轮询通道<br>[cloud/Dropbox文件轮询通道.md](cloud/Dropbox文件轮询通道.md) | 用 Dropbox OAuth 刷新令牌轮询指定目录、下载任务、上传结果并移动归档，维护 cursor | 无 | 已交付 |
+| R-C2X-120 | AWS S3 对象轮询 + SQS 队列通道<br>[cloud/S3对象与SQS队列通道.md](cloud/S3对象与SQS队列通道.md) | 用 SQS ReceiveMessage 唤醒读取 S3 任务对象、PutObject 写结果、成功删除消息并配置 DLQ | 无 | 已交付 |
 | R-C2X-121 | Azure Blob Storage/Queue 轮询通道<br>`cloud/AzureBlob与Queue通道.md` | 用托管标识列举 Blob 与接收 Queue 消息，下载任务、上传结果并按租约/幂等防重 | 无 | 待交付 |
 | R-C2X-122 | GCP Cloud Storage/PubSub 通道<br>`cloud/GCS对象与PubSub通道.md` | 用 ADC 列举 GCS 对象与拉取 Pub/Sub 消息，下载任务、上传结果后确认并配置死信主题 | 无 | 待交付 |
 | R-C2X-123 | Cloudflare Worker + KV/D1 轮询端点<br>`cloud/WorkerKV与D1轮询端点.md` | Worker 以 Bearer 令牌校验、D1 原子租约或 KV 队列实现任务下发与结果写入的轮询端点 | 无 | 待交付 |
