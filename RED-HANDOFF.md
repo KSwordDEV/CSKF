@@ -770,29 +770,6 @@
 | R-EVA-27 | 授权靶场复测 | 在隔离虚拟机快照内执行—验证—回滚全流程，保存原始输出与清理记录 | `免杀命令卡/靶场复测.md` | 候选 |
 | R-EVA-28 | 与检测侧对照 | 把每条规避动作映射到检测观测、Sigma/YARA 规则方向与 BLUE 清单条目 | `免杀命令卡/检测对照.md` | 候选 |
 
-### 二十六、命令卡：云 IaC、权限审计与提权工具
-
-建议目录：`知识库/云与容器/云SaaS红队/命令卡/` 与 `知识库/云与容器/容器与云原生/命令卡/`，与 `R-CLD-01..04`、`R-LNX-03` 互相链接。
-
-| 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
-| --- | --- | --- | --- | --- |
-| R-CLD2-01 | Pacu 基础 | 会话初始化、模块搜索与执行、保存与导出结果的完整命令 | `云工具命令卡/Pacu.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-02 | CloudFox 枚举 | AWS/Azure 可用命令、输出文件、权限分析与使用前提 | `云工具命令卡/CloudFox.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-03 | aws-enumerator 与 IAM 分析 | 角色/策略/信任枚举命令、`aws iam simulate-principal-policy` 用法 | `云工具命令卡/IAM分析.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-04 | AWS 持久化与权限提升条件 | IAM 角色信任、用户策略、Lambda 与令牌权限的检查命令与前提 | `云工具命令卡/AWS提权条件.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-05 | S3 与对象存储探测 | 区域与桶枚举、ACL 与策略检查、签名与访问拒绝判读 | `云工具命令卡/对象存储探测.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-06 | AzureHound 与 Azure 枚举 | 采集命令、输出与 BloodHound 导入、认证方式 | `云工具命令卡/AzureHound.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-07 | ROADtools 与 Azure 令牌 | 设备码认证、令牌获取与 Graph 查询命令 | `云工具命令卡/ROADtools.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-08 | GCP IAM 枚举 | `gcloud` 身份、角色、策略与项目列表查询、权限判断命令 | `云工具命令卡/GCP枚举.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-09 | Terraform 计划与状态查看 | `terraform show`/`plan`/`output`/`state list` 的只读命令与状态文件敏感字段 | `云工具命令卡/Terraform只读查看.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-10 | IaC 扫描与配置错误 | tfsec/Checkov/terrascan 的完整命令、规则选择与输出解读 | `云工具命令卡/IaC扫描.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-11 | Kubernetes 基线检查 | kube-bench、kube-hunter 的运行命令与结果分级 | `K8s命令卡/基线工具.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-12 | Kubernetes 漏洞与权限扫描 | kubescape、trivy k8s、rbac-police 的完整命令与输出 | `K8s命令卡/安全检查工具.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-13 | Kubernetes 权限与越权验证 | `kubectl auth can-i --list`、`--as`、TokenRequest 与 ServiceAccount 权限验证 | `K8s命令卡/权限验证.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-14 | 容器镜像与配置检查 | `docker inspect`、`docker history`、镜像层敏感文件、非 root 与 cap 检查 | `K8s命令卡/镜像检查.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-15 | 容器逃逸条件验证 | 特权容器、挂载 socket、hostPath、capability 的检查与触发条件（与 `R-LNX-02` 链接） | `K8s命令卡/逃逸条件.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-CLD2-16 | 云审计日志查询 | CloudTrail/Activity/Audit 记录的 `aws logs`、`az monitor`、`gcloud logging read` 完整命令 | `云工具命令卡/审计日志查询.md` | 认领中（WangWei_CM，2026-12-23） |
-
 ### 二十七、命令卡：无线、射频、蓝牙与 RFID
 
 建议目录：`知识库/网络流量/无线与射频安全/命令卡/`（目录新建时补齐 README 与机制条目），仅用于授权频谱与自有设备。
