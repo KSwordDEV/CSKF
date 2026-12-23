@@ -1,10 +1,11 @@
 # 初始访问命令卡
 
-本目录收录初始访问阶段的邮件认证检查、绕过分析、文件容器与 HTML smuggling 下载链、脚本宿主/安装器、USB 物理媒介演练、ClickFix 类交互诱导、OAuth 本地回调与 ConsentFix 类链路，以及协作平台和网关载体矩阵，面向自有域名、授权测试域或隔离 DNS/SMTP/Windows/WSL 环境。查询类命令只读公网或指定 DNS 服务器的记录；模拟/探测类命令必须先获得目标所有者的授权。
+本目录收录初始访问阶段的邮件认证检查、绕过分析、文件容器与 HTML smuggling 下载链、脚本宿主/安装器、USB 物理媒介演练、ClickFix 类交互诱导、OAuth 同意/设备码与 ConsentFix 类链路、浏览器扩展与会话属性、邮箱规则与 OAuth 持久化、外部服务入口/TLS 与日志核对，以及协作平台和网关载体矩阵，面向自有域名、授权测试域、测试租户或隔离 DNS/SMTP/Windows/WSL 环境。查询类命令只读指定 DNS/Graph 或测试服务记录；模拟、写规则和探测类命令必须先获得目标所有者授权，且只在本地 mock 或书面授权的测试租户执行。
 
 | 编号 | 命令卡 | 主题 |
 | --- | --- | --- |
 | R-IA-01 | [邮件认证检查.md](邮件认证检查.md) | SPF、DKIM、DMARC 记录查询与基本判读 |
+| R-IA-04 | [OAuth同意钓鱼.md](OAuth同意钓鱼.md) | OAuth 设备码/授权码回调、应用注册、委托授权 grant、租户策略与目录审计 |
 | R-IA-05 | [文件容器投递.md](文件容器投递.md) | LNK/OOXML/ISO/IMG/VHD/VHDX 容器构造、MOTW 与静态检查 |
 | R-IA-06 | [HTML-smuggling.md](HTML-smuggling.md) | 浏览器端 base64/Blob 解码、下载链与静态特征 |
 | R-IA-07 | [脚本宿主与安装器.md](脚本宿主与安装器.md) | cscript/mshta/Office 宏容器、下载链与安装器静态检查 |
@@ -12,8 +13,12 @@
 | R-IA-11 | [ClickFix类交互诱导.md](ClickFix类交互诱导.md) | 伪造验证页、剪贴板权限与运行框交互判读 |
 | R-IA-12 | [ConsentFix.md](ConsentFix.md) | OAuth 授权码本地回调、重放与错误回调分支、ConsentFix 类链路核对 |
 | R-IA-13 | [协作平台载体.md](协作平台载体.md) | ICS、PDF、HTML/SVG 与二维码协作邀请载体的生成和静态检查 |
+| R-IA-14 | [浏览器扩展与会话.md](浏览器扩展与会话.md) | 扩展清单、Native Messaging 主机与注册表、扩展包及 HTTP/HTTPS Cookie 属性 |
+| R-IA-15 | [邮箱规则与OAuth持久化.md](邮箱规则与OAuth持久化.md) | Graph 邮件文件夹/收件规则、委托授权 grant、审计/登录日志与 Exchange 分支 |
 | R-IA-16 | [邮件认证绕过分析.md](邮件认证绕过分析.md) | 原始邮件头、认证结果解析与配置薄弱点分析 |
+| R-IA-18 | [设备码与PRT.md](设备码与PRT.md) | 设备码轮询/重放、id_token 声明、设备信任、条件访问与 PRT 边界 |
 | R-IA-19 | [网关绕过载体.md](网关绕过载体.md) | HTML/SVG/PDF/二维码、加密 ZIP、Unicode 与 ICS 网关载体矩阵 |
+| R-IA-20 | [外部服务入口.md](外部服务入口.md) | HTTP/HTTPS 头与表单、TLS 证书、API/JWT、登录日志与日志脱敏 |
 
 ## 判读要点
 
@@ -24,6 +29,9 @@
 - HTML smuggling 与 ClickFix 类页面以浏览器真实渲染和权限分支为准：自动点击通常没有用户激活，剪贴板写入可能返回 `NotAllowedError`；应记录页面、DOM、代理日志和用户交互步骤。
 - USB/物理媒介演练要区分 subst 映射盘、虚拟磁盘镜像和真实可移动设备，核对 `NoDriveTypeAutoRun` 等策略；物理 BadUSB 只在专用硬件与书面授权下进行，结束后卸载镜像并清理盘符映射。
 - OAuth/ConsentFix 类核对只在本地 mock 或书面授权的测试租户进行：观察授权码回调、state/nonce、PKCE、redirect URI 精确匹配、授权码单次兑换与同意记录；本地回环回调不代表真实身份提供商策略，测试结束清理测试应用与 token。
+- 设备码与 PRT 核对要区分本地 mock 中的 `authorization_pending`/单次兑换/id_token 声明与真实租户的设备注册、条件访问和登录日志；本机未获取真实 PRT，不能把解码出的测试声明或设备字段当作可重放凭据。
+- 浏览器扩展/会话与邮箱/授权持久化核对只读本地 fixture、注册表、Mock Graph 或授权测试租户：检查扩展权限、native host 清单/注册项、Cookie 属性、隐藏文件夹、收件规则、委托 grant、审计与登录日志；写规则只在本地 mock 中执行并回归清理，不触碰真实邮箱。
+- 外部服务入口检查只扫描本地 mock 或书面授权目标：HTTP/TLS 头、表单、证书、JWT 声明、未认证/已认证 API 与测试日志脱敏分别核对；日志中出现密码/token 时立即移出报告，不能把本地 mock 的服务版本或日志字段当作生产告警。
 - 协作平台与网关载体（ICS、PDF、HTML/SVG、二维码、加密 ZIP、Unicode 变体）先做静态类型、链接和字节检查，再在隔离环境渲染；本机输出只说明载体本身，不能代替 Teams/Slack 租户策略或邮件网关的真实拦截结论。
 - 所有测试邮件、DNS 记录、下载地址、脚本与容器只使用占位符或自有测试域/隔离目录，不在卡片、工单或日志中保留真实凭据、真实收件人、真实用户和未授权目标。
 
