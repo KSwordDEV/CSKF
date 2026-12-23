@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 102 张（R-C2X-01–13、52–140，表中路径为相对链接、状态为「已交付」），其余 6 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 107 张（R-C2X-01–13、52–145，表中路径为相对链接、状态为「已交付」），其余 1 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -242,11 +242,11 @@
 | R-C2X-138 | 端口转发与清理<br>[implant/端口转发与清理.md](implant/端口转发与清理.md) | 监听回环端口并用 stream_id 帧经控制会话转发，支持背压、空闲关闭与可回收集合清理 | D03 | 已交付 |
 | R-C2X-139 | 令牌窃取与模拟<br>[implant/令牌窃取与模拟.md](implant/令牌窃取与模拟.md) | 用 OpenProcessToken/DuplicateTokenEx/ImpersonateLoggedOnUser 模拟目标令牌或创建主令牌进程 | D03 | 已交付 |
 | R-C2X-140 | 持久化安装与卸载<br>[implant/持久化安装与卸载.md](implant/持久化安装与卸载.md) | 统一接口安装/卸载服务、计划任务与 Run 启动项并保留回滚记录与失败码 | D03 | 已交付 |
-| R-C2X-141 | 文件打包与内存暂存<br>`implant/文件打包与内存暂存.md` | 遍历目录过滤排除项，按 TAR 或 ZIP store 在内存打包达上限降级临时文件并写 SHA-256 清单 | D03 | 待交付 |
-| R-C2X-142 | 配置加载与热更新<br>`implant/配置加载与热更新.md` | 从 RCDATA 资源读取 HMAC 校验配置，校验版本/范围后原子热更新并支持回退 | D03、143 | 待交付 |
-| R-C2X-143 | 睡眠与抖动调度器<br>`implant/睡眠与抖动调度器.md` | 用 GetTickCount64 计算间隔抖动、指数退避、分片可告警等待与 killdate/时间窗调度 | D03 | 待交付 |
-| R-C2X-144 | 自删除与痕迹清理<br>`implant/自删除与痕迹清理.md` | 用 MoveFileEx/FileDispositionInfo/cmd 延迟删除自身并清理自建临时文件与启动项 | D03 | 待交付 |
-| R-C2X-145 | 操作端命令行<br>`implant/操作端命令行.md` | Python argparse 实现 sessions/task/result/logs 子命令，经 HTTP 与本地模拟服务端交互并映射退出码 | D04 | 待交付 |
+| R-C2X-141 | 文件打包与内存暂存<br>[implant/文件打包与内存暂存.md](implant/文件打包与内存暂存.md) | 遍历目录过滤排除项，按 TAR 或 ZIP store 在内存打包达上限降级临时文件并写 SHA-256 清单 | D03 | 已交付 |
+| R-C2X-142 | 配置加载与热更新<br>[implant/配置加载与热更新.md](implant/配置加载与热更新.md) | 从 RCDATA 资源读取 HMAC 校验配置，校验版本/范围后原子热更新并支持回退 | D03、143 | 已交付 |
+| R-C2X-143 | 睡眠与抖动调度器<br>[implant/睡眠与抖动调度器.md](implant/睡眠与抖动调度器.md) | 用 GetTickCount64 计算间隔抖动、指数退避、分片可告警等待与 killdate/时间窗调度 | D03 | 已交付 |
+| R-C2X-144 | 自删除与痕迹清理<br>[implant/自删除与痕迹清理.md](implant/自删除与痕迹清理.md) | 用 MoveFileEx/FileDispositionInfo/cmd 延迟删除自身并清理自建临时文件与启动项 | D03 | 已交付 |
+| R-C2X-145 | 操作端命令行<br>[implant/操作端命令行.md](implant/操作端命令行.md) | Python argparse 实现 sessions/task/result/logs 子命令，经 HTTP 与本地模拟服务端交互并映射退出码 | D04 | 已交付 |
 | R-C2X-146 | 端到端联调脚本<br>`implant/端到端联调脚本.md` | Python 单脚本启动模拟控制端与植入体/代理，断言健康检查、任务下发、回显、错误码、分块哈希与超时并清理 | D03、D04、95、129–131、143 | 待交付 |
 
 
