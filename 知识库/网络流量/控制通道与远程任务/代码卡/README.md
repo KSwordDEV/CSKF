@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–210，共 172 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–215，共 177 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 172 张（R-C2X-01–13、52–210，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 177 张（R-C2X-01–13、52–215，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -320,6 +320,11 @@
 | R-C2X-208 | FreshyCalls：按导出函数地址排序解析 SSN<br>[syscall/FreshyCalls排序解析SSN.md](syscall/FreshyCalls排序解析SSN.md) | GetModuleHandleW(L"ntdll.dll") → 解析 PE 导出目录 AddressOfNames/AddressOfName… | 见卡内前提 | 已交付 |
 | R-C2X-209 | TartarusGate：检查 jmp 跳转模式提取 SSN<br>[syscall/TartarusGate跳转提取SSN.md](syscall/TartarusGate跳转提取SSN.md) | 读目标 Nt* 入口前 32 字节：4C 8B D1 B8 <imm32> 直接取 SSN | 见卡内前提 | 已交付 |
 | R-C2X-210 | RecycledGate：复用 ntdll 网关/gadget 的系统调用<br>[syscall/RecycledGate复用网关.md](syscall/RecycledGate复用网关.md) | 对照 RecycledGate 公开实现：解析 ntdll 导出并按哈希匹配目标 Nt* → 以 Hellsgate/Halosgate/Tar… | 见卡内前提 | 已交付 |
+| R-C2X-211 | 间接系统调用桩（仅设置 eax/r10，跳到 ntdll `syscall; ret` gadget）<br>[syscall/间接系统调用桩.md](syscall/间接系统调用桩.md) | 定位 gadget：GetProcAddress(ntdll, "NtClose") → 扫描桩体匹配 4C 8B D1 B8 ?? ?? ??… | 见卡内前提 | 已交付 |
+| R-C2X-212 | 直接系统调用注入链（NtAllocateVirtualMemory → NtWriteVirtualMemory → NtCreateThreadEx 全 syscall）<br>[syscall/直接系统调用注入链.md](syscall/直接系统调用注入链.md) | 运行时解析各函数 SSN 并生成直接 syscall 桩（自写可执行页内 4C 8B D1 B8 <SSN> 0F 05 C3）→ NtAllo… | 见卡内前提 | 已交付 |
+| R-C2X-213 | 系统调用 + 调用栈伪造组合（SilentMoonwalk 风格栈帧构造）<br>[spoof/SilentMoonwalk栈帧构造.md](spoof/SilentMoonwalk栈帧构造.md) | 解析 kernel32/ntdll 的 .pdata（RUNTIME_FUNCTION）与 UNWIND_INFO，计算目标合法帧（如 kern… | 见卡内前提 | 已交付 |
+| R-C2X-214 | 线程栈伪造（挂起线程构造返回地址链后恢复）<br>[spoof/挂起线程栈帧伪造.md](spoof/挂起线程栈帧伪造.md) | CreateThread(..., CREATE_SUSPENDED, ...) 或 NtCreateThreadEx(CREATE_SUSPE… | 见卡内前提 | 已交付 |
+| R-C2X-215 | ThreadStackSpoofer（睡眠期间隐藏线程调用栈）<br>[spoof/ThreadStackSpoofer睡眠隐藏.md](spoof/ThreadStackSpoofer睡眠隐藏.md) | 在 kernel32!Sleep（或 ntdll!NtDelayExecution）入口装 inline hook → 替代函数先 RtlCap… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
