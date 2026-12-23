@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–265，共 227 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–266、268–270，共 231 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 227 张（R-C2X-01–13、52–265，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 231 张（R-C2X-01–13、52–266、268–270，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -375,6 +375,10 @@
 | R-C2X-263 | Linux ld.so.preload 与 LD_PRELOAD 用户态劫持<br>[ld.so.preload与LD_PRELOAD劫持.md](ld.so.preload与LD_PRELOAD劫持.md) | 自备 libhook.so：__attribute__((constructor)) 初始化，覆盖 open/read/write 等符号并在函… | 见卡内前提 | 已交付 |
 | R-C2X-264 | Linux .init_array 构造器注入与 ELF 修补<br>[ELF构造器注入与修补.md](ELF构造器注入与修补.md) | 变体 A：自备 ctor.c 用 __attribute__((constructor)) 生成 <VICTIM_ELF>，运行观察构造器在 m… | 见卡内前提 | 已交付 |
 | R-C2X-265 | Linux systemd 服务与定时器持久化<br>[systemd服务与定时器持久化.md](systemd服务与定时器持久化.md) | 写单元文件 <UNIT_NAME>.service：[Unit] Description=<DESC>、[Service] Type=onesh… | 见卡内前提 | 已交付 |
+| R-C2X-266 | Linux cron/at 与 shell 启动脚本持久化<br>[cron与启动脚本持久化.md](cron与启动脚本持久化.md) | 备份 crontab -l > <CRONTAB_BACKUP>（无 crontab 时记录为空标记），写入实验任务 * * * * * <TE… | 见卡内前提 | 已交付 |
+| R-C2X-268 | macOS DYLD_INSERT_LIBRARIES 与 dylib 劫持<br>[DYLD注入与dylib劫持.md](DYLD注入与dylib劫持.md) | 自备 evil.dylib：clang -dynamiclib -o <DYLIB_NAME> evil.c -framework Founda… | 见卡内前提 | 已交付 |
+| R-C2X-269 | macOS launchd LaunchAgent/LaunchDaemon 持久化<br>[launchd持久化配置与清理.md](launchd持久化配置与清理.md) | 写 plist <PLIST_PATH>（~/Library/LaunchAgents/<LABEL>.plist 或 /Library/Lau… | 见卡内前提 | 已交付 |
+| R-C2X-270 | macOS Mach-O 内存加载器<br>[MachO内存加载器.md](MachO内存加载器.md) | 自备测试载荷：clang -c -fPIC payload.c 后用 objcopy/xxd -i 转字节数组，或 nasm 汇编函数 → mm… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
