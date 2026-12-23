@@ -612,9 +612,6 @@
 | R-WEB-39 | Java 反序列化探测 | ysoserial payload 生成命令、类路径/依赖前提、带外探测方式 | `Web命令卡/Java反序列化.md` | 候选 |
 | R-WEB-40 | .NET 反序列化探测 | ysoserial.net 格式与参数、ViewState/Json.NET 等场景线索 | `Web命令卡/DotNet反序列化.md` | 候选 |
 | R-WEB-41 | PHP 反序列化与 phar | phpggc 用法、POP 链前提、phar 扩展触发条件 | `Web命令卡/PHP反序列化.md` | 候选 |
-| R-WEB-45 | SAML 响应检查 | 解码、签名位置、断言字段、重放与时间窗判断（仅静态与授权测试） | `Web命令卡/SAML检查.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-46 | GraphQL 探测 | introspection、字段枚举、别名批量、clairoyance 字典生成、graphql-cop 检查项 | `Web命令卡/GraphQL探测.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-47 | WebSocket 测试 | websocat 连接、Origin/认证头、消息格式、授权与越权验证 | `Web命令卡/WebSocket测试.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-WEB-48 | HTTP 请求走私探测 | CL/TE 组合、前后端解析差异、无危害探测方法与局限 | `Web命令卡/请求走私.md` | 候选 |
 | R-WEB-55 | 常见中间件版本线索 | Tomcat/Spring/Struts/WebLogic/Shiro/Log4j/Jenkins 的响应线索与版本核对入口 | `Web命令卡/中间件版本线索.md` | 候选 |
 | R-WEB-56 | Web 管理后台访问线索 | 默认路径、默认账户、登录限速、只读探测方法与授权边界 | `Web命令卡/管理后台线索.md` | 候选 |
@@ -673,10 +670,6 @@
 | R-IDN-17 | Shadow Credentials | `msDS-KeyCredentialLink` 写入条件、证书与票据申请命令 | `身份命令卡/ShadowCredentials.md` | 候选 |
 | R-IDN-18 | 本地与域令牌模拟 | `runas`、`mimikatz` 令牌命令、`Invoke-Command` 凭据参数前提 | `身份命令卡/令牌模拟.md` | 候选 |
 | R-IDN-19 | 哈希传递命令汇总 | SMB/WinRM/LDAP/MSSQL 各协议的 hash 参数写法与差异 | `身份命令卡/哈希传递.md` | 候选 |
-| R-IDN-20 | OIDC discovery 与配置 | discovery 端点、JWKS、issuer、回调与 scope 检查命令 | `身份命令卡/OIDC配置检查.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-21 | SAML 元数据与断言解析 | IdP/SP 元数据、签名证书、断言字段解析与重放边界 | `身份命令卡/SAML解析.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-22 | 会话与 Cookie 属性检查 | `Set-Cookie` 属性、SameSite、Session 固定与退出后复用检查 | `身份命令卡/会话检查.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-23 | 本地认证与 PAM 检查 | `/etc/pam.d`、SSSD、`pam_tally2`/`faillock`、SSH 认证方式检查 | `身份命令卡/Linux认证配置.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-IDN-24 | 身份日志与事件读取 | 4624/4625/4768/4769/4776/5136 的事件读取与关联字段 | `身份命令卡/身份日志读取.md` | 候选 |
 
 ### 十六、命令卡：移动安全

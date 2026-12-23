@@ -1,10 +1,10 @@
 # Web 命令卡
 
-本目录收录 [RED-HANDOFF](../../../../RED-HANDOFF.md) Web 任务中新增的命令卡，覆盖请求构造、目录与参数枚举、WAF 识别、模板扫描、文件包含、Host/转发头、CRLF 注入、路径规范化、SQL/NoSQL 注入、XSS、SSTI、SSRF、XXE、JWT 与 OAuth/OIDC 检查，以及代理自动化、反弹 Shell 对照、TTY 分配与文件传输校验。每张卡遵循统一格式：单行八字段卡头、三行命令单元（命令、条件、作用）、`预期输出与失败分支`、`对应检测观测`、`来源与许可`。
+本目录收录 [RED-HANDOFF](../../../../RED-HANDOFF.md) Web 任务中新增的命令卡，覆盖请求构造、目录与参数枚举、WAF 识别、模板扫描、文件包含、Host/转发头、CRLF 注入、路径规范化、SQL/NoSQL 注入、XSS、SSTI、SSRF、XXE、JWT、OAuth/OIDC、SAML、GraphQL 与 WebSocket 检查，以及代理自动化、反弹 Shell 对照、TTY 分配与文件传输校验。每张卡遵循统一格式：单行八字段卡头、三行命令单元（命令、条件、作用）、`预期输出与失败分支`、`对应检测观测`、`来源与许可`。
 
 ## 证据状态
 
-- 本目录 28 张卡均为 `靶场实测`：在 Kali GNU/Linux Rolling（WSL2，curl 8.22.0、ffuf 2.3.0、feroxbuster 2.13.1、wafw00f 2.4.2、nuclei v3.11.1、arjun v2.2.7、wget 1.25.0、httpie 3.2.4、PHP 8.4.27、sqlmap 1.10.10、dalfox v3.2.4、SSTImap 1.4.0、hashcat 7.1.2、PyJWT 2.15.1、lxml 6.1.3、zaproxy 2.17.0、PowerShell 7、ncat 7.991、socat 1.8）的本地授权隔离靶场上执行并记录输出。
+- 本目录 31 张卡均为 `靶场实测`：在 Kali GNU/Linux Rolling（WSL2，curl 8.22.0、ffuf 2.3.0、feroxbuster 2.13.1、wafw00f 2.4.2、nuclei v3.11.1、arjun v2.2.7、wget 1.25.0、httpie 3.2.4、PHP 8.4.27、sqlmap 1.10.10、dalfox v3.2.4、SSTImap 1.4.0、hashcat 7.1.2、PyJWT 2.15.1、lxml 6.1.3、zaproxy 2.17.0、PowerShell 7、ncat 7.991、socat 1.8、xmllint、OpenSSL 3.6.5、websockets 17.1、jq）的本地授权隔离靶场上执行并记录输出；部分工具化分支在卡内标注为文档核对。
 - 靶场包括 Flask HTTP 服务、原始 HTTP 回显服务、自签 TLS 服务、PHP 文件包含服务、SQLite/模拟 NoSQL 接口、XSS/SSTI 页面、SSRF/XXE 接口、JWT/OIDC 模拟端点、ZAP 快速扫描目标、本地 Python HTTP 下载服务以及仅监听回环地址的反弹/绑定 Shell 测试端；源码保存在仓库忽略目录，不提交。卡中命令统一使用 `<TARGET_IP>`、`<PORT>` 等占位符。
 - 靶场命令与真实目标命令的差别主要是主机、端口、字典和响应内容；预期输出中的长度、耗时与页面文本会随目标变化。涉及外部 WAF、未安装工具、外部回连、Burp Suite 界面、Windows `certutil`/`bitsadmin` 或环境开关的分支在卡内单独标注。
 
@@ -36,6 +36,9 @@
 | R-WEB-42 | [JWT测试.md](JWT测试.md) | 获取/解码令牌、篡改声明、`alg: none` 与角色端点校验 |
 | R-WEB-43 | [JWT密钥爆破.md](JWT密钥爆破.md) | hashcat 16500 字典验证、`--show`、Python HMAC 复核与 OpenCL 失败分支 |
 | R-WEB-44 | [OAuth与OIDC检查.md](OAuth与OIDC检查.md) | OIDC 元数据、JWKS、授权跳转及 redirect_uri/response_type/state 校验 |
+| R-WEB-45 | [SAML检查.md](SAML检查.md) | SAML 元数据、证书、断言解码、有效期/受众/属性与 Signature 位置检查 |
+| R-WEB-46 | [GraphQL探测.md](GraphQL探测.md) | GraphQL 内省、类型字段、只读查询、别名批量与非法字段错误 |
+| R-WEB-47 | [WebSocket测试.md](WebSocket测试.md) | WebSocket 握手 401/403/101、Origin/Cookie 校验与 Python 客户端收发 |
 | R-WEB-58 | [代理工具自动化.md](代理工具自动化.md) | ZAP 无界面快速扫描 HTML/JSON 报告、jq 告警提取与 `curl -x` 代理转发 |
 | R-WEB-59 | [反弹Shell对照.md](反弹Shell对照.md) | 回连监听、bash/Python/Perl/PHP/PowerShell 回连、nc/ncat/socat 绑定 Shell |
 | R-WEB-60 | [TTY与执行确认.md](TTY与执行确认.md) | `script`/`pty.spawn` 分配 PTY、`stty` 尺寸与 TERM、socat PTY、身份确认 |
@@ -54,11 +57,14 @@
 - ZAP 快速扫描会发送主动测试流量，服务器告警需回到原始请求/响应核对；`curl -x` 只用于确认代理链路和请求头改写，Burp Suite 界面步骤未在本地安装。
 - 反弹 Shell 与 TTY 卡片只在自建隔离网络执行：监听端保持交互式终端，PowerShell 循环以单独一行 `exit` 结束；会话输出中的用户名/主机名和 ANSI 序列应脱敏后再记录。
 - 文件下载先确认授权、路径和退出码，再比较文件大小与 SHA-256；`curl -f` 与 `wget -q` 的错误呈现不同，Windows `certutil`/`bitsadmin` 分支仅作文档核对。
+- SAML 检查先确认元数据 EntityID、NameIDFormat 与 SSO 地址，再解码断言核对 StatusCode、Audience、Conditions 有效期和 Signature 父节点；`count(Signature)` 为 0 或大于 0 都不能单独证明签名有效，签名封装/重放结论必须在授权 SP 上验证。
+- GraphQL 先发送只读内省与最小查询建立基线，再测试别名批量、非法字段错误和复杂度限制；内省被禁用时用错误建议与文档核对工具，禁止对生产端点进行高开销查询或未授权 mutation。
+- WebSocket 先用 curl 对照无 Cookie、错误 Origin、正确 Origin+Cookie 的 401/403/101，再用 Python 客户端验证消息收发；curl 升级成功后超时退出属于正常，Origin 校验缺失需结合 Cookie 属性与浏览器同源模型确认 CSWSH 影响。
 
 ## 链接与来源
 
 - 上级：[Web 操作命令卡](../README.md)
-- 相关机制：[Host与重定向](../../Host与重定向/README.md)、[路径与文件包含](../../路径与文件包含/README.md)、[WAF与CRS](../../WAF与CRS/README.md)、[扫描与结果判读](../../扫描与结果判读/README.md)、[HTTP协议](../../HTTP协议/README.md)、[代理与请求解析](../../代理与请求解析/README.md)、[命令执行边界](../../命令执行边界/README.md)、[SQL注入与参数绑定](../../SQL注入与参数绑定/README.md)、[NoSQL查询](../../NoSQL查询/README.md)、[XSS与输出编码](../../XSS与输出编码/README.md)、[模板与反序列化](../../模板与反序列化/README.md)、[SSRF与出口控制](../../SSRF与出口控制/README.md)、[JWT安全集成](../../JWT安全集成/README.md)、[OAuth与OIDC](../../OAuth与OIDC/README.md)
+- 相关机制：[Host与重定向](../../Host与重定向/README.md)、[路径与文件包含](../../路径与文件包含/README.md)、[WAF与CRS](../../WAF与CRS/README.md)、[扫描与结果判读](../../扫描与结果判读/README.md)、[HTTP协议](../../HTTP协议/README.md)、[代理与请求解析](../../代理与请求解析/README.md)、[命令执行边界](../../命令执行边界/README.md)、[SQL注入与参数绑定](../../SQL注入与参数绑定/README.md)、[NoSQL查询](../../NoSQL查询/README.md)、[XSS与输出编码](../../XSS与输出编码/README.md)、[模板与反序列化](../../模板与反序列化/README.md)、[SSRF与出口控制](../../SSRF与出口控制/README.md)、[JWT安全集成](../../JWT安全集成/README.md)、[OAuth与OIDC](../../OAuth与OIDC/README.md)、[SAML集成](../../SAML集成/README.md)、[GraphQL](../../GraphQL/README.md)、[WebSocket](../../WebSocket/README.md)、[Cookie与会话](../../Cookie与会话/README.md)。身份侧对应解析卡：[SAML解析](../../../身份权限/凭据获取与身份攻击/命令卡/身份命令卡/SAML解析.md)、[OIDC配置检查](../../../身份权限/凭据获取与身份攻击/命令卡/身份命令卡/OIDC配置检查.md)、[会话检查](../../../身份权限/凭据获取与身份攻击/命令卡/身份命令卡/会话检查.md)
 - 同类命令卡：[curl基础.md](../curl基础.md)、[ffuf目录枚举.md](../ffuf目录枚举.md)、[nuclei基础.md](../nuclei基础.md)、[敏感文件发现.md](../敏感文件发现.md)、[命令注入.md](../命令注入.md)
 - 待办入口：[RED-HANDOFF.md](../../../../RED-HANDOFF.md)
 - 来源与许可：项目自行补写，MIT 许可；工具版本与命令按各自 `--help` 及本地靶场实测整理，第三方工具许可以各自仓库为准。
