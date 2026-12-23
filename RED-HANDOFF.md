@@ -781,11 +781,11 @@
 | R-EVA2-11 | 多引擎测试矩阵 | Defender/第三方引擎/云查杀、提交次数、系统版本矩阵与记录表 | `免杀命令卡/进阶/多引擎矩阵.md` | 候选 |
 | R-EVA2-12 | 检测对照与证据 | 每项技术映射 Sysmon/ETW/AMSI/EDR 事件、规则方向与误报 | `免杀命令卡/进阶/检测映射.md` | 候选 |
 | R-EVA2-13 | EDR Freeze 与 BYOI | EDR 进程挂起/安装器更新窗口/EDR 自身组件滥用的公开案例、恢复条件与检测（仅授权隔离靶场） | `免杀命令卡/进阶/EDR-FREEZE与BYOI.md` | 候选 |
-| R-EVA2-16 | Shadow Stack/CET 兼容性 | CET/硬件强制栈保护与 indirect syscall、stack spoof 的冲突与适用版本 | `免杀命令卡/进阶/CET兼容性.md` | 候选 |
+| R-EVA2-16 | Shadow Stack/CET 兼容性 | CET/硬件强制栈保护与 indirect syscall、stack spoof 的冲突与适用版本 | `免杀命令卡/进阶/CET兼容性.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-EVA2-20 | EDR 杀手生态 | EDRKillShifter、Terminator、EDRSilencer（WFP 断连）、EDR-Freeze、Qilin/HeartCrypt 公开样本与 T1685/T1687 遥测 | `免杀命令卡/进阶/EDR杀手生态.md` | 候选 |
-| R-EVA2-21 | 驱动信任与 LOLDrivers | 驱动时间戳翻转、WDAC TBS 哈希、过期/泄露证书、CVE-2025-59033 与驱动加载日志 | `免杀命令卡/进阶/驱动信任缺口.md` | 候选 |
+| R-EVA2-21 | 驱动信任与 LOLDrivers | 驱动时间戳翻转、WDAC TBS 哈希、过期/泄露证书、CVE-2025-59033 与驱动加载日志 | `免杀命令卡/进阶/驱动信任缺口.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-EVA2-23 | 产品版本矩阵 | MDE/WdFilter/ELAM/ASR、CrowdStrike、SentinelOne、Cortex、Sophos、Elastic 的版本与遥测差异（承接 R-EVA-23..26） | `免杀命令卡/进阶/产品版本矩阵.md` | 候选 |
-| R-EVA2-24 | 静态免杀补遗 | 签名类型学、加壳/VMProtect/LLVM 混淆、PE 元数据、过期证书与签名校验失败判读 | `免杀命令卡/进阶/静态免杀补遗.md` | 候选 |
+| R-EVA2-24 | 静态免杀补遗 | 签名类型学、加壳/VMProtect/LLVM 混淆、PE 元数据、过期证书与签名校验失败判读 | `免杀命令卡/进阶/静态免杀补遗.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 三十五、命令卡：macOS 攻击面
 
