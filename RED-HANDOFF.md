@@ -606,7 +606,6 @@
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
 | R-WEB-04 | curl 代理、DNS 与 TLS 选项 | `--proxy`、`--resolve`、`-k` 的前提、`--http1.1`、限速与超时 | `Web命令卡/curl代理与TLS.md` | 候选 |
-| R-WEB-05 | 原始 HTTP 报文发送 | `--raw`/`--path-as-is`、自定义头、HTTP/1.0 与分块请求、重复头 | `Web命令卡/原始HTTP报文.md` | 认领中（tanxiylsl，2026-12-23） |
 | R-WEB-06 | wget/httpie 替代写法 | 递归、限速、保存响应、与 curl 的行为差异 | `Web命令卡/下载与替代工具.md` | 候选 |
 | R-WEB-08 | ffuf 虚拟主机与参数枚举 | Host 头枚举、`-X` 方法、POST JSON 枚举、结果排序 | `Web命令卡/ffuf主机与参数.md` | 候选 |
 | R-WEB-10 | feroxbuster 递归扫描 | 递归深度、过滤、限速、状态码黑名单、自动保存 | `Web命令卡/feroxbuster.md` | 候选 |
