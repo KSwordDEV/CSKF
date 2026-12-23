@@ -747,14 +747,11 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-HW-02 | 无签名固件解析 | `unblob`、`firmware-mod-kit` 的安装与提取命令 | `固件命令卡/固件解析工具.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-HW-05 | JTAG/SWD 调试 | `openocd` 配置、`st-flash`/`pyocd` 连接、芯片识别与只读转储 | `固件命令卡/JTAG调试.md` | 候选 |
 | R-HW-06 | SPI 与 Flash 提取 | `flashrom` 读取/校验与 CH341A 接线说明、写保护与备份 | `固件命令卡/Flash提取.md` | 候选 |
 | R-HW-07 | 逻辑分析仪 | `sigrok-cli`/PulseView 抓取样例、协议解码与触发配置 | `固件命令卡/逻辑分析仪.md` | 候选 |
-| R-HW-08 | UEFI 与芯片固件检查 | `UEFITool`、`uefi-firmware-parser`、`CHIPSEC` 命令与安全配置核查 | `固件命令卡/UEFI检查.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-HW-11 | 固件仿真环境 | `qemu-system` 与 FirmAE/firmadyne 启动网络仿真、网桥配置与失败判读 | `固件命令卡/固件仿真.md` | 候选 |
 | R-HW-12 | 固件 Web 接口与漏洞测试 | 仿真后探测管理面、HTTP 端点、默认口令与已公开漏洞的核对方式 | `固件命令卡/管理面测试.md` | 候选 |
-| R-HW-14 | 嵌入式协议 fuzz 基础 | boofuzz/自定义脚本的输入格式、串口/TCP 接入与崩溃记录 | `固件命令卡/嵌入式fuzz.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 三十一、命令卡：初始访问、邮件与钓鱼投递
 
@@ -762,7 +759,6 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-IA-01 | 邮件认证记录查询 | `dig`/`host` 查询 SPF/DKIM/DMARC 记录、原始邮件头字段、对齐与失败原因判读 | `初始访问命令卡/邮件认证检查.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-IA-02 | 钓鱼演练环境与隔离 | 测试域名/证书、邮件域与落地页分离、日志、数据隔离与清理（不含真实凭据） | `初始访问命令卡/演练环境.md` | 候选 |
 | R-IA-03 | AiTM/反向代理演练 | Evilginx/Modlishka 类工具在本地靶场的部署前提、配置、证书、日志、会话数据隔离与销毁 | `初始访问命令卡/AiTM演练.md` | 候选 |
 | R-IA-04 | OAuth 同意与设备码钓鱼核对 | 应用注册、scope、管理员同意、租户策略、设备码流程查询与审计日志 | `初始访问命令卡/OAuth同意钓鱼.md` | 候选 |
@@ -777,8 +773,6 @@
 | R-IA-13 | 协作平台与日历/PDF/二维码载体核对 | Teams/Slack 外部租户、日历邀请、PDF 内链、二维码指向与管控/日志 | `初始访问命令卡/协作平台载体.md` | 候选 |
 | R-IA-14 | 浏览器扩展与会话层核对 | Manifest V3 权限、native messaging、商店更新供应链、Cookie/会话访问边界与检测 | `初始访问命令卡/浏览器扩展与会话.md` | 候选 |
 | R-IA-15 | 邮箱规则与 OAuth 应用持久化 | 转发规则、收件规则、隐藏收件箱规则、OAuth 应用/scope、审计日志与清除 | `初始访问命令卡/邮箱规则与OAuth持久化.md` | 候选 |
-| R-IA-16 | 邮件认证对齐与内部域名伪造分析 | SPF include/多重 SPF、DKIM 对齐、DMARC `p=none`、第三方网关未入 SPF、原始头判读（仅授权域名/本地 MTA 实验） | `初始访问命令卡/邮件认证绕过分析.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IA-17 | SMTP smuggling 与可信 SaaS 发信滥用 | DATA 定界/端点解析差异、可信 SaaS 中继发信案例、回退通道与网关检测（本地实验） | `初始访问命令卡/SMTP-smuggling与SaaS发信.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-IA-18 | 设备码/OAuth 新变体与 PRT | Broker client ID、设备码→Authentication Broker→设备注册 PRT、T1556.006/.007、T1098.005 与 Entra 审计字段 | `初始访问命令卡/设备码与PRT.md` | 候选 |
 | R-IA-19 | 邮件网关绕过载体矩阵 | HTML/SVG/PDF/QR、加密压缩包、Unicode 多形、.ics/日历邀请与网关日志对照 | `初始访问命令卡/网关绕过载体.md` | 候选 |
 | R-IA-20 | 外部服务与身份入口 | VPN/Citrix/RMM 凭据、InfoStealer 日志重放、无 MFA 云服务、T1133/T1199 的授权核对与检测 | `初始访问命令卡/外部服务入口.md` | 候选 |
