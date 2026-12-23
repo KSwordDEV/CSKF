@@ -2,7 +2,7 @@
 
 本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–146，共 108 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 57 张（R-C2X-01–13、52–95，表中路径为相对链接、状态为「已交付」），其余 51 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 62 张（R-C2X-01–13、52–100，表中路径为相对链接、状态为「已交付」），其余 46 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -152,7 +152,7 @@
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
 | R-C2X-95 | 自研 HTTP C2 服务端<br>[server/自研HTTPC2服务端.md](server/自研HTTPC2服务端.md) | Go 实现 /register、/poll、/result、/task 的会话令牌校验、任务队列、结果记录与优雅退出 | D03、D04 | 已交付 |
-| R-C2X-96 | 自研 DNS 与 HTTP 混合 C2 服务端<br>`server/自研DNS与HTTP混合C2服务端.md` | Go 实现 DNS A/AAAA/TXT 分片任务应答与 HTTP /result 回传的混合服务端，与 04/61 配对 | D03、D04、04、61 | 待交付 |
+| R-C2X-96 | 自研 DNS 与 HTTP 混合 C2 服务端<br>[server/自研DNS与HTTP混合C2服务端.md](server/自研DNS与HTTP混合C2服务端.md) | Go 实现 DNS A/AAAA/TXT 分片任务应答与 HTTP /result 回传的混合服务端，与 04/61 配对 | D03、D04、04、61 | 已交付 |
 
 ## `重定向器/`（R-C2X-97–102、111–112）
 
@@ -162,10 +162,10 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-97 | nginx stream ssl_preread SNI 分流与 TLS 透传配置<br>`重定向器/SNI分流与TLS透传.md` | 用 nginx stream ssl_preread 按 SNI 将流量分流到 C2 或诱饵上游，不终止 TLS 透传 | 无 | 待交付 |
-| R-C2X-98 | HAProxy ACL（UA/路径/SNI 过滤）转发与回退配置<br>`重定向器/HAProxy条件转发与回退.md` | HAProxy frontend 按 SNI/UA/路径/Host ACL 转发 C2，否则返回诱饵 404 的配置 | 无 | 待交付 |
-| R-C2X-99 | Caddyfile 反向代理过滤与诱饵站配置<br>`重定向器/Caddy过滤与诱饵站.md` | Caddyfile 按 UA/路径/SNI 匹配 reverse_proxy，其余返回诱饵页并输出 JSON 访问日志 | 无 | 待交付 |
-| R-C2X-100 | Cloudflare Worker 重定向器（按 UA/路径过滤并回退诱饵页）<br>`重定向器/Worker重定向与诱饵回退.md` | Cloudflare Worker 校验 Host/路径前缀/UA/方法后带 X-Origin-Key 回源，否则返回诱饵 404 | 无 | 待交付 |
+| R-C2X-97 | nginx stream ssl_preread SNI 分流与 TLS 透传配置<br>[重定向器/SNI分流与TLS透传.md](重定向器/SNI分流与TLS透传.md) | 用 nginx stream ssl_preread 按 SNI 将流量分流到 C2 或诱饵上游，不终止 TLS 透传 | 无 | 已交付 |
+| R-C2X-98 | HAProxy ACL（UA/路径/SNI 过滤）转发与回退配置<br>[重定向器/HAProxy条件转发与回退.md](重定向器/HAProxy条件转发与回退.md) | HAProxy frontend 按 SNI/UA/路径/Host ACL 转发 C2，否则返回诱饵 404 的配置 | 无 | 已交付 |
+| R-C2X-99 | Caddyfile 反向代理过滤与诱饵站配置<br>[重定向器/Caddy过滤与诱饵站.md](重定向器/Caddy过滤与诱饵站.md) | Caddyfile 按 UA/路径/SNI 匹配 reverse_proxy，其余返回诱饵页并输出 JSON 访问日志 | 无 | 已交付 |
+| R-C2X-100 | Cloudflare Worker 重定向器（按 UA/路径过滤并回退诱饵页）<br>[重定向器/Worker重定向与诱饵回退.md](重定向器/Worker重定向与诱饵回退.md) | Cloudflare Worker 校验 Host/路径前缀/UA/方法后带 X-Origin-Key 回源，否则返回诱饵 404 | 无 | 已交付 |
 | R-C2X-101 | AWS API Gateway/Lambda 重定向器（SAM 或 CloudFormation YAML）<br>`重定向器/APIGateway与Lambda重定向器.md` | SAM 定义 HTTP API 与 Python Lambda，校验令牌/路径/UA 后转发或返回诱饵 404 并记录精简日志 | 无 | 待交付 |
 | R-C2X-102 | CDN 域前置回源配置与 Host/SNI 一致性检查（配置片段 + 自检命令）<br>`重定向器/CDN域前置回源与一致性自检.md` | 给出 CDN 回源/Host/SNI 配置片段与 openssl/curl 自检命令，确认仅白名单 Host 可取回源内容 | 无 | 待交付 |
 | R-C2X-111 | 诱饵静态站与 404 回退配置<br>`重定向器/诱饵静态站与404回退.md` | nginx 配置默认 443 服务器只提供自编诱饵静态页与 404 回退，限制方法和隐藏文件 | 无 | 待交付 |
