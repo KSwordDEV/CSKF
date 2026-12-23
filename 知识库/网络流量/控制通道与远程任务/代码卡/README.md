@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–220，共 182 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–225，共 187 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 182 张（R-C2X-01–13、52–220，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 187 张（R-C2X-01–13、52–225，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -330,6 +330,11 @@
 | R-C2X-218 | CreateWaitableTimerEx + SetWaitableTimer + NtContinue 睡眠混淆<br>[sleep/可等待计时器NtContinue睡眠混淆.md](sleep/可等待计时器NtContinue睡眠混淆.md) | CreateWaitableTimerExW(NULL, NULL, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION… | 见卡内前提 | 已交付 |
 | R-C2X-219 | 堆加密与敏感字符串隐藏（堆分配加密容器、按需解密）<br>[memory/堆加密容器与按需解密.md](memory/堆加密容器与按需解密.md) | 自写 EncryptedHeap 容器：构造时 HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, si… | 见卡内前提 | 已交付 |
 | R-C2X-220 | PAGE_NOACCESS/VEH 分页守卫按需解密执行<br>[memory/分页守卫按需解密执行.md](memory/分页守卫按需解密执行.md) | VirtualAlloc(NULL, total, MEM_COMMIT、MEM_RESERVE, PAGE_READWRITE) → 写入按页… | 见卡内前提 | 已交付 |
+| R-C2X-221 | 内存伪装与模块偏好（私有可执行页最小化、映像节区偏好、映射合法性）<br>[memory/私有可执行页与映像节偏好.md](memory/私有可执行页与映像节偏好.md) | 分配阶段只用 VirtualAlloc(..., PAGE_READWRITE)，仅在调用窗口 VirtualProtect(..., PAGE… | 见卡内前提 | 已交付 |
+| R-C2X-222 | 编译期字符串加密与运行时栈解密（宏/模板实现）<br>[memory/编译期字符串加密与栈解密.md](memory/编译期字符串加密与栈解密.md) | template<size_t N, uint8_t Seed> struct EncStr { char data[N]; constexpr… | 见卡内前提 | 已交付 |
+| R-C2X-223 | 句柄权限降级与冗余句柄清理<br>[handle/句柄权限降级与冗余句柄清理.md](handle/句柄权限降级与冗余句柄清理.md) | OpenProcess(PROCESS_ALL_ACCESS, FALSE, <TARGET_PID>) → DuplicateHandle(h… | 见卡内前提 | 已交付 |
+| R-C2X-224 | 睡眠混淆检测对照脚本（加密期/唤醒期内存扫描与 VAD 对照）<br>[sleep/睡眠混淆内存对照扫描脚本.md](sleep/睡眠混淆内存对照扫描脚本.md) | PowerShell 7 脚本内联 C# P/Invoke：OpenProcess(PROCESS_QUERY_INFORMATION、PROC… | 见卡内前提 | 已交付 |
+| R-C2X-225 | PEB/线程隐藏标志与 NtSetInformationThread(ThreadHideFromDebugger)<br>[hook/调试隐藏标志与ThreadHideFromDebugger.md](hook/调试隐藏标志与ThreadHideFromDebugger.md) | NtQueryInformationProcess(GetCurrentProcess(), ProcessBasicInformation(0… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
