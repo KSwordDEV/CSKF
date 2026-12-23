@@ -2,7 +2,7 @@
 
 本页是「检测响应 / 免杀与终端规避」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第二节、第三节、第十至十三节、第十五节与第十六节：R-C2X-14–42、147–225、248–275，共 136 张卡，分布在 `注入/`、`loader/`（含 `dotnet/`、`scripts/`、`pe/`、`multi/`）、`规避/`（含 `AMSI/`、`ETW/`、`syscall/`、`hook/`、`spoof/`、`sleep/`、`memory/`、`handle/`）、`端点对抗/`、`跨平台/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 7 张（R-C2X-14–20，表中路径为相对链接、状态为「已交付」），其余 129 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 12 张（R-C2X-14–25，表中路径为相对链接、状态为「已交付」），其余 124 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[控制通道与远程任务代码卡](../../../网络流量/控制通道与远程任务/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -29,11 +29,11 @@
 | R-C2X-18 | Early Bird APC 注入<br>[注入/EarlyBird注入.md](注入/EarlyBird注入.md) | 以挂起方式创建进程、读 PEB 定位映像基址并写入 shellcode/APC 后恢复线程的 Early Bird 注入 | 无 | 已交付 |
 | R-C2X-19 | NtMapViewOfSection 跨进程映射注入<br>[注入/Section映射注入.md](注入/Section映射注入.md) | 用 NtCreateSection 与 NtMapViewOfSection 把载荷映射到目标进程并创建线程 | 无 | 已交付 |
 | R-C2X-20 | Process Hollowing 映像替换<br>[注入/ProcessHollowing.md](注入/ProcessHollowing.md) | 挂起创建宿主进程、解除原映像映射、写入替换 PE 与设置入口上下文后恢复执行 | 无 | 已交付 |
-| R-C2X-21 | Process Ghosting<br>`注入/ProcessGhosting.md` | 以 DELETE 挂起临时文件写入 PE、创建 Section 后关闭文件，再由 Section 创建进程执行 | 无 | 待交付 |
-| R-C2X-22 | Process Doppelganging（TxF 事务）<br>`注入/ProcessDoppelganging.md` | 在 TxF 事务中写 PE 并创建 Section、回滚事务后由 Section 创建进程执行 | 无 | 待交付 |
-| R-C2X-23 | Process Herpaderping<br>`注入/ProcessHerpaderping.md` | 创建映像 Section 后改写磁盘文件内容，使进程由 Section 启动而磁盘内容不同 | 无 | 待交付 |
-| R-C2X-24 | Module Stomping 与 Phantom DLL<br>`注入/ModuleStomping.md` | 加载合法模块并改写其 .text 为 shellcode/PE 内容或映射后覆写，随后调用执行 | 无 | 待交付 |
-| R-C2X-25 | PoolParty 线程池注入<br>`注入/PoolParty线程池注入.md` | 定位目标线程池 WorkerFactory 结构，写入伪造任务并通过已有池线程触发执行 | 无 | 待交付 |
+| R-C2X-21 | Process Ghosting<br>[注入/ProcessGhosting.md](注入/ProcessGhosting.md) | 以 DELETE 挂起临时文件写入 PE、创建 Section 后关闭文件，再由 Section 创建进程执行 | 无 | 已交付 |
+| R-C2X-22 | Process Doppelganging（TxF 事务）<br>[注入/ProcessDoppelganging.md](注入/ProcessDoppelganging.md) | 在 TxF 事务中写 PE 并创建 Section、回滚事务后由 Section 创建进程执行 | 无 | 已交付 |
+| R-C2X-23 | Process Herpaderping<br>[注入/ProcessHerpaderping.md](注入/ProcessHerpaderping.md) | 创建映像 Section 后改写磁盘文件内容，使进程由 Section 启动而磁盘内容不同 | 无 | 已交付 |
+| R-C2X-24 | Module Stomping 与 Phantom DLL<br>[注入/ModuleStomping.md](注入/ModuleStomping.md) | 加载合法模块并改写其 .text 为 shellcode/PE 内容或映射后覆写，随后调用执行 | 无 | 已交付 |
+| R-C2X-25 | PoolParty 线程池注入<br>[注入/PoolParty线程池注入.md](注入/PoolParty线程池注入.md) | 定位目标线程池 WorkerFactory 结构，写入伪造任务并通过已有池线程触发执行 | 无 | 已交付 |
 | R-C2X-26 | ThreadlessInject 无远程线程注入<br>`注入/ThreadlessInject.md` | 覆盖目标高频导出函数入口跳转到 shellcode，借目标自然调用执行而不新建线程 | 无 | 待交付 |
 | R-C2X-27 | KernelCallbackTable 注入<br>`注入/KernelCallbackTable注入.md` | 读取目标 PEB KernelCallbackTable，覆写回调槽位并向目标窗口发消息触发 shellcode | 无 | 待交付 |
 | R-C2X-28 | 反射式 DLL 加载（反射加载器骨架）<br>`注入/反射式DLL加载.md` | 在内存中解析 PE 重定位与导入、复制节区并调用 DllMain 的反射式 DLL 加载骨架 | 无 | 待交付 |
