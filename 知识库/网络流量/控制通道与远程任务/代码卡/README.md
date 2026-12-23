@@ -1,8 +1,8 @@
 # 控制通道与远程任务代码卡
 
-本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–200，共 162 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
+本页是「网络流量 / 控制通道与远程任务」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第一节与第五至九节：R-C2X-01–13、52–205，共 167 张卡，分布在 `beacon/`、`sliver/`、`caldera/`、`channel/`、`redirector/`、`profile/`、`transport/`、`framework/`、`server/`、`重定向器/`、`隧道/`、`代理链/`、`cloud/`、`implant/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。
 
-当前交付状态：已交付 162 张（R-C2X-01–13、52–200，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：已交付 167 张（R-C2X-01–13、52–205，表中路径为相对链接、状态为「已交付」），其余 0 张待交付。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)、[Windows 端点攻防代码卡](../../../Windows/Windows端点攻防/代码卡/README.md)；相邻主题入口：[Windows 端点攻防](../../../Windows/Windows端点攻防/README.md)。
 
@@ -310,6 +310,11 @@
 | R-C2X-198 | NtTraceControl 停用指定 ETW 会话（仅靶场）<br>[ETW/NtTraceControl停用会话.md](ETW/NtTraceControl停用会话.md) | QueryAllTracesW(0, NULL, &count) → 分配 EVENT_TRACE_PROPERTIES → QueryAllT… | 见卡内前提 | 已交付 |
 | R-C2X-199 | ETW TI 与内核路径覆盖边界验证脚本<br>[ETW/TI内核路径覆盖边界验证.md](ETW/TI内核路径覆盖边界验证.md) | PowerShell 脚本：logman query providers 或 TdhEnumerateProviders 确认 Microsof… | 见卡内前提 | 已交付 |
 | R-C2X-200 | x64 用户态 inline hook 引擎<br>[hook/x64内联钩子引擎.md](hook/x64内联钩子引擎.md) | VirtualAlloc(近 ±2GB 内搜索, PAGE_EXECUTE_READWRITE) 建 trampoline → 长度解码器逐条取… | 见卡内前提 | 已交付 |
+| R-C2X-201 | IAT/EAT Hook 与恢复<br>[hook/IAT与EAT钩子与恢复.md](hook/IAT与EAT钩子与恢复.md) | IAT：GetModuleHandleW(<MODULE_NAME>) → 解析 IMAGE_NT_HEADERS → IMAGE_DIRECT… | 见卡内前提 | 已交付 |
+| R-C2X-202 | 用户态钩子扫描器（磁盘与内存节区比对、EDR 模块与钩子清单）<br>[hook/用户态钩子扫描器.md](hook/用户态钩子扫描器.md) | CreateToolhelp32Snapshot(TH32CS_SNAPMODULE、<TARGET_PID>) → Module32First… | 见卡内前提 | 已交付 |
+| R-C2X-203 | ntdll 按函数脱钩恢复（从干净副本/ KnownDlls 逐函数恢复被 hook 导出）<br>[hook/ntdll逐函数脱钩恢复.md](hook/ntdll逐函数脱钩恢复.md) | GetModuleHandleW(L"ntdll.dll") 取已加载基址 → NtOpenSection(\KnownDlls\ntdll.d… | 见卡内前提 | 已交付 |
+| R-C2X-204 | 硬件断点 Hook（Dr0–Dr7 + SetThreadContext + VEH 转发）<br>[hook/硬件断点Hook与VEH转发.md](hook/硬件断点Hook与VEH转发.md) | AddVectoredExceptionHandler(1, Handler) → Thread32First/Thread32Next 枚举线… | 见卡内前提 | 已交付 |
+| R-C2X-205 | 进程缓解策略探测（CFG/CET/Shadow Stack/ACG 查询与判读）<br>[hook/进程缓解策略探测.md](hook/进程缓解策略探测.md) | OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, <TARGET_PID>) → Ge… | 见卡内前提 | 已交付 |
 
 ## 维护约定
 
