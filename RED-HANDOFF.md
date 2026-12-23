@@ -605,10 +605,6 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-WEB-19 | CMS 指纹与专用工具 | droopescan/joomscan/cmsmap 用法与适用 CMS | `Web命令卡/CMS扫描.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-20 | wpscan 枚举 | `--enumerate` 用户/插件/主题、API token、漏洞查询与版本对照 | `Web命令卡/wpscan.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-39 | Java 反序列化探测 | ysoserial payload 生成命令、类路径/依赖前提、带外探测方式 | `Web命令卡/Java反序列化.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-WEB-40 | .NET 反序列化探测 | ysoserial.net 格式与参数、ViewState/Json.NET 等场景线索 | `Web命令卡/DotNet反序列化.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 八、命令卡：Windows 域与横向执行
 

@@ -1,12 +1,12 @@
 # Web 命令卡
 
-本目录收录 [RED-HANDOFF](../../../../RED-HANDOFF.md) Web 任务中新增的命令卡，覆盖请求构造、字典选择、目录与 API 端点枚举、参数枚举、WAF 识别、模板扫描、文件包含、Host/转发头、CRLF 注入、请求走私、路径规范化、中间件版本线索、管理后台线索、SQL/NoSQL 注入、XSS、SSTI、PHP 反序列化、SSRF、XXE、JWT、OAuth/OIDC、SAML、GraphQL 与 WebSocket 检查，以及代理自动化、反弹 Shell 对照、TTY 分配与文件传输校验。每张卡遵循统一格式：单行八字段卡头、三行命令单元（命令、条件、作用）、`预期输出与失败分支`、`对应检测观测`、`来源与许可`。
+本目录收录 [RED-HANDOFF](../../../../RED-HANDOFF.md) Web 任务中新增的命令卡，覆盖请求构造、字典选择、目录与 API 端点枚举、参数枚举、WAF 识别、模板扫描、文件包含、Host/转发头、CRLF 注入、请求走私、路径规范化、中间件版本线索、管理后台线索、CMS 指纹与扫描、WordPress 检查、SQL/NoSQL 注入、XSS、SSTI、PHP/Java/.NET 反序列化、SSRF、XXE、JWT、OAuth/OIDC、SAML、GraphQL 与 WebSocket 检查，以及代理自动化、反弹 Shell 对照、TTY 分配与文件传输校验。每张卡遵循统一格式：单行八字段卡头、三行命令单元（命令、条件、作用）、`预期输出与失败分支`、`对应检测观测`、`来源与许可`。
 
 ## 证据状态
 
-- 本目录 37 张卡均为 `靶场实测`：在 Kali GNU/Linux Rolling（WSL2，curl 8.22.0、ffuf 2.3.0、feroxbuster 2.13.1、wafw00f 2.4.2、nuclei v3.11.1、arjun v2.2.7、wget 1.25.0、httpie 3.2.4、PHP 8.4.27、phpggc、sqlmap 1.10.10、dalfox v3.2.4、SSTImap 1.4.0、hashcat 7.1.2、PyJWT 2.15.1、lxml 6.1.3、zaproxy 2.17.0、PowerShell 7、ncat 7.991、socat 1.8.1.3、xmllint、OpenSSL 3.6.5、whatweb 2.4.2、websockets 17.1、jq、file、GNU date）的本地授权隔离靶场上执行并记录输出；部分工具化分支在卡内标注为文档核对。
-- 靶场包括 Flask HTTP 服务、原始 HTTP 回显/解析差分服务、自签 TLS 服务、PHP 文件包含与 PHAR/良性反序列化服务、SQLite/模拟 NoSQL 接口、XSS/SSTI 页面、SSRF/XXE 接口、JWT/OIDC 模拟端点、中间件与管理登录响应指纹端点、ZAP 快速扫描目标、本地 Python HTTP 下载服务以及仅监听回环地址的反弹/绑定 Shell 测试端；源码保存在仓库忽略目录，不提交。卡中命令统一使用 `<TARGET_IP>`、`<PORT>` 等占位符。
-- 靶场命令与真实目标命令的差别主要是主机、端口、字典和响应内容；预期输出中的长度、耗时与页面文本会随目标变化。涉及外部 WAF、未安装工具、外部回连、Burp Suite 界面、Windows `certutil`/`bitsadmin` 或环境开关的分支在卡内单独标注。
+- 本目录 41 张卡中 40 张为 `靶场实测`，1 张（R-WEB-20 [wpscan.md](wpscan.md)）为 `文档核对`：在 Kali GNU/Linux Rolling（WSL2，curl 8.22.0、ffuf 2.3.0、feroxbuster 2.13.1、wafw00f 2.4.2、nuclei v3.11.1、arjun v2.2.7、wget 1.25.0、httpie 3.2.4、PHP 8.4.27、phpggc、sqlmap 1.10.10、dalfox v3.2.4、SSTImap 1.4.0、hashcat 7.1.2、PyJWT 2.15.1、lxml 6.1.3、zaproxy 2.17.0、PowerShell 7、ncat 7.991、socat 1.8.1.3、xmllint、OpenSSL 3.6.5、whatweb 2.4.2、joomscan 0.0.7、OpenJDK 25.0.5、ysoserial v0.0.6、ysoserial.net v1.36（Mono 6.14.1）、mcs、websockets 17.1、jq、file、GNU date）的本地授权隔离靶场上执行并记录输出；部分工具化分支在卡内标注为文档核对。
+- 靶场包括 Flask HTTP 服务、原始 HTTP 回显/解析差分服务、自签 TLS 服务、PHP 文件包含与 PHAR/良性反序列化服务、Joomla/WordPress 模拟站点与 ASP.NET ViewState 模拟页面、SQLite/模拟 NoSQL 接口、XSS/SSTI 页面、SSRF/XXE 接口、JWT/OIDC 模拟端点、中间件与管理登录响应指纹端点、ZAP 快速扫描目标、本地 Python HTTP 下载服务以及仅监听回环地址的反弹/绑定 Shell 测试端；源码保存在仓库忽略目录，不提交。卡中命令统一使用 `<TARGET_IP>`、`<PORT>` 等占位符。
+- 靶场命令与真实目标命令的差别主要是主机、端口、字典和响应内容；预期输出中的长度、耗时与页面文本会随目标变化。涉及外部 WAF、未安装工具、wpscan 数据库更新、droopescan/CMSmap、Windows/.NET Framework gadget、外部回连、Burp Suite 界面、Windows `certutil`/`bitsadmin` 或环境开关的分支在卡内单独标注。
 
 ## 命令卡索引
 
@@ -20,6 +20,8 @@
 | R-WEB-12 | [字典选择.md](字典选择.md) | SecLists raft 分类与计数、按长度裁剪、ffuf 扩展名与 JSON 结果 |
 | R-WEB-15 | [WAF识别.md](WAF识别.md) | wafw00f 通用检测、路径探测与请求计数 |
 | R-WEB-17 | [nuclei模板.md](nuclei模板.md) | 自定义 YAML 模板、JSONL 输出与 matcher/extractor 判读 |
+| R-WEB-19 | [CMS扫描.md](CMS扫描.md) | whatweb/curl 指纹、joomscan Joomla 枚举、droopescan/CMSmap 文档用法 |
+| R-WEB-20 | [wpscan.md](wpscan.md) | wpscan 版本与数据库依赖、WordPress 生成器/REST/插件线索、枚举参数与缺库失败 |
 | R-WEB-21 | [API端点发现.md](API端点发现.md) | API 词表枚举、版本前缀、401/403/404 区分与 Swagger JSON 核对 |
 | R-WEB-22 | [参数枚举.md](参数枚举.md) | arjun 的 GET、POST、JSON 隐藏参数发现 |
 | R-WEB-35 | [文件包含.md](文件包含.md) | PHP 本地文件包含、目录遍历、`php://filter` 与日志包含 |
@@ -35,6 +37,8 @@
 | R-WEB-33 | [SSTI探测.md](SSTI探测.md) | Jinja2 算术/对象表达式探测与 SSTImap 引擎识别、受控命令验证 |
 | R-WEB-36 | [SSRF探测.md](SSRF探测.md) | 内网路径、`file://`、gopher、关闭端口错误与带外回调判读 |
 | R-WEB-37 | [XXE探测.md](XXE探测.md) | XML 外部实体、普通 XML 基线、格式错误回显与盲 OOB 前置条件 |
+| R-WEB-39 | [Java反序列化.md](Java反序列化.md) | ysoserial 链与依赖、URLDNS/CommonsCollections1 载荷、序列化头与上传验证 |
+| R-WEB-40 | [DotNet反序列化.md](DotNet反序列化.md) | ViewState 提取与二进制头、ysoserial.net Mono 分支与 Windows 依赖限制 |
 | R-WEB-41 | [PHP反序列化.md](PHP反序列化.md) | phpggc 链与版本、serialized/base64/URL/phar 输出、`phar.readonly` 与良性类触发 |
 | R-WEB-42 | [JWT测试.md](JWT测试.md) | 获取/解码令牌、篡改声明、`alg: none` 与角色端点校验 |
 | R-WEB-43 | [JWT密钥爆破.md](JWT密钥爆破.md) | hashcat 16500 字典验证、`--show`、Python HMAC 复核与 OpenCL 失败分支 |
@@ -60,6 +64,9 @@
 - 文件包含卡片中的 `php://filter` 对读取源码更可靠；`data://` 依赖 `allow_url_include`，默认关闭时返回空白，日志包含需要日志可写且包含路径可控。
 - 注入类卡片先建立基线：sqlmap 的 `--dbs` 在 SQLite 上会提示不支持库枚举，应改用 `--tables`；NoSQL 的 JSON 操作符、XSS 上下文、SSTI 表达式和 XXE 实体都要与正常输入对照，并记录状态码、响应体和错误文本。
 - 自动工具只作为入口：dalfox/SSTImap/sqlmap 的命中需要手工回显或受控验证；JWT/OIDC 卡片只使用授权测试账号与自建 client，`alg: none`、签名篡改和 redirect_uri 分支要区分被拒绝与可越权；hashcat 离线字典验证不产生目标流量，但依赖 OpenCL 环境并消耗算力。
+- CMS 扫描先确认授权和速率：whatweb/curl 的 `generator`、manifest 与插件 readme 版本可被缓存、模板或 WAF 改写，joomscan 组件名只是路径/指纹线索；droopescan、CMSmap 未在本机实测，按文档核对分支，不把扫描器输出直接当作可利用版本。
+- wpscan 的数据库是完整扫描硬前提：缺库时 JSON 会给出 `scan_aborted`，`--update` 依赖 `data.wpscan.org`；REST 用户、生成器、插件/主题版本只作线索，禁止把公开用户枚举直接延伸为口令爆破，aggressive 插件检测会显著增加请求量。
+- Java/.NET 反序列化先区分序列化头（Java `aced0005`、BinaryFormatter `0001000000ffffff`、ViewState/LosFormatter `ff01`）与目标实际反序列化入口；ysoserial 链依赖目标 classpath 和版本匹配，Mono 下部分 gadget 缺 Windows/WPF 程序集，Windows-only 分支标文档核对；ViewState 受 machineKey 校验/加密保护，能解码或生成格式不等于能绕过校验。
 - PHP 反序列化先核对 phpggc 链的版本范围和 magic 方法触发条件，`phar.readonly=1` 只限制创建而非读取；本地用良性类验证 `unserialize`/`phar://` 文件函数触发，禁止把真实命令执行载荷投递到生产环境。
 - 请求走私卡片的本地服务是简化的解析差分靶场，只验证原始 CL/TE 报文构造与耗时观测；真实代理结论需要结合版本勘误和隔离对照，禁止用 `/delay` 路径进行缓存投毒或影响其他用户的连接。
 - 中间件版本线索和管理后台检查都以响应头、错误页、默认端点和少量路径词表为线索：`Server`/`X-Powered-By` 可能伪造或被网关覆盖，whatweb 指纹需与正文及官方公告核对；429、Retry-After 和账号锁定行为因系统而异，禁止默认口令猜测。
