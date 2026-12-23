@@ -644,9 +644,6 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-IDN-03 | Kerberos 基础票据操作 | `kinit`/`klist`/`kdestroy`、ccache 位置、时钟偏差错误与排查 | `身份命令卡/Kerberos基础.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-04 | 票据申请与转换 | `impacket-getTGT`/`getST`、kirbi 与 ccache 互转、`-dc-ip` 与 hash 参数 | `身份命令卡/票据申请与转换.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-IDN-05 | Kerberoasting 与 AS-REP | 所需权限、输出格式、`hashcat -m 13100/18200` 对应与失败输出 | `身份命令卡/Kerberoast与ASREP.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-IDN-06 | 委派配置查询 | 非约束/约束/基于资源的委派查询命令与属性字段 | `身份命令卡/委派查询.md` | 候选 |
 | R-IDN-08 | Responder 监听与输出 | 接口选择、分析模式、NTLMv2 输出格式与 hashcat 模式 | `身份命令卡/Responder.md` | 候选 |
 | R-IDN-09 | ntlmrelayx 用法 | 目标列表、SMB/LDAP/HTTP 中继、SOCKS 与 socks 模式、失败原因 | `身份命令卡/ntlmrelayx.md` | 候选 |
