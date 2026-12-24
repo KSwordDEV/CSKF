@@ -18,6 +18,7 @@
 | R-HW-12 | [管理面测试.md](管理面测试.md) | 管理面板识别、目录枚举、登录测试与版本漏洞检索 |
 | R-HW-13 | [签名与更新.md](签名与更新.md) | 更新包哈希、RSA/ECDSA/CMS 验签与版本降级检查 |
 | R-DEEP-070 | [板级总线与电平判读.md](板级总线与电平判读.md) | SPI/I2C/UART 电平与时序、CH341A 25xx 引脚/写保护、sigrok-cli 解码参数（合并 R-HW-04/06/07 共用电路前提） |
+| R-DEEP-055 | [CHIPSEC平台检查.md](CHIPSEC平台检查.md) | CHIPSEC 1.13.16 `common.smm`/`smm_dma`/`smm_lock`/`spi_lock`/`bios_wp`/`secureboot.variables` 逐模块判读、`intelmetool -b` 与失败分支 |
 
 ## 判读要点
 

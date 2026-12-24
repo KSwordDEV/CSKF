@@ -17,6 +17,7 @@
 | B-FLD-07 | [云审计日志.md](云审计日志.md) | CloudTrail、Azure Activity/Entra 登录与审核、GCP Audit Log 关键字段、主体与委派链映射、成功/失败判据差异 | 文档核对 |
 | B-FLD-08 | [跨源对齐.md](跨源对齐.md) | 时区/夏令时/时钟偏差/采集延迟与 epoch 单位归一、进程 `ProcessGuid`/PID/`LogonId`、SID/`auid`/Entra `userId`/IAM `principalId` 跨源主体对齐方法与陷阱 | 文档核对 |
 | B-FLD-09 | [事件缺失判据.md](事件缺失判据.md) | 查不到日志时区分「未发生、配置未开/排除、采集传输丢失或滚动覆盖、权限或查询过滤」四类根因的正对照与只读核查命令 | 文档核对 |
+| B-AUDIT-19 | [SaaS审计.md](SaaS审计.md) | Salesforce EventLogFile、Atlassian 审计记录、Snowflake ACCOUNT_USAGE 的登录/权限/导出/集成字段与规则方向 | 文档核对 |
 
 ## 使用约定
 
