@@ -1,6 +1,6 @@
 # 802.1X 与 RADIUS 日志基线检测卡（EAP 类型、RADIUS 报文与 PMF/OWE）
 
-适用系统与版本：企业 Wi-Fi/有线 802.1X 网络中的 AP/无线控制器（NAS）、FreeRADIUS 3.2.x（库内参考 3.2.9）、Windows NPS（Server 2016–2025 文档口径）与 RadSec（TCP/2083）；日志分析主机 Linux（bash、`journalctl`、grep/awk/sort、openssl、`tshark` 4.x、`jq`）与 Windows PowerShell 5.1/7.x（`Get-WinEvent`）｜ 权限与前提：读取 RADIUS/NPS 认证日志需对应系统管理员或日志组权限（如 Linux `systemd-journal` 组或 FreeRADIUS 日志目录读取权）；抓包仅限授权网络或离线 pcap；严禁用本卡命令伪造 RADIUS 服务器、发起认证字典攻击或修改生产 FreeRADIUS/NPS 配置 ｜ 完整命令：见下文「完整命令」 ｜ 预期输出或字段样例：见下文「预期输出或字段样例」 ｜ 失败或空结果判据：见下文「失败或空结果判据」 ｜ 对应事件与日志字段：见下文「对应事件与日志字段」 ｜ 来源与许可：见文末「来源与许可」 ｜ 证据状态：文档核对
+适用系统与版本：企业 Wi-Fi/有线 802.1X 网络中的 AP/无线控制器（NAS）、FreeRADIUS 3.2.x（库内参考 3.2.9）、Windows NPS（Server 2016–2025 文档口径）与 RadSec（TCP/2083）；日志分析主机 Linux（bash、`journalctl`、grep/awk/sort、openssl、`tshark` 4.x、`jq`）与 Windows PowerShell 5.1/7.x（`Get-WinEvent`） ｜ 权限与前提：读取 RADIUS/NPS 认证日志需对应系统管理员或日志组权限（如 Linux `systemd-journal` 组或 FreeRADIUS 日志目录读取权）；抓包仅限授权网络或离线 pcap；严禁用本卡命令伪造 RADIUS 服务器、发起认证字典攻击或修改生产 FreeRADIUS/NPS 配置 ｜ 完整命令：见下文「完整命令」 ｜ 预期输出或字段样例：见下文「预期输出或字段样例」 ｜ 失败或空结果判据：见下文「失败或空结果判据」 ｜ 对应事件与日志字段：见下文「对应事件与日志字段」 ｜ 来源与许可：见文末「来源与许可」 ｜ 证据状态：文档核对
 
 对应 BLUE-HANDOFF 条目 `B-DEEP-042`，补 B-RF-04 在 RADIUS/EAP 侧的字段空白。协议时序与报文字段机制见 [8021X_EAP_EAPOL与RADIUS](../机制长文/8021X_EAP_EAPOL与RADIUS.md)，PMF/OWE 位与握手见 [OWE与PMF80211w](../机制长文/OWE与PMF80211w.md)，完整 FreeRADIUS/hostapd 配置拆解见 [hostapd_FreeRADIUS企业认证配置](../代码卡/hostapd_FreeRADIUS企业认证配置.md)，Rogue AP 侧射频映射见 [RogueAP与WIDS告警映射](../检测映射/RogueAP与WIDS告警映射.md)。
 
