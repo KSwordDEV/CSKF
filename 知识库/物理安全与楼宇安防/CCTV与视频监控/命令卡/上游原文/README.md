@@ -14,8 +14,8 @@
 
 ## NVD CVE 2.0 原始记录（来源报告用）
 
-- [NVD-CVE-2021-36260.json](NVD-CVE-2021-36260.json)：NVD API `<https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-36260>`，海康威视部分型号 Web 命令注入（描述与 CPE `versionEndExcluding` 区间），取得 2026-12-24。
+- [NVD-CVE-2021-36260.json](NVD-CVE-2021-36260.json)：NVD API `<https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-36260>`，海康威视部分型号 Web 命令注入（CPE 上界使用闭区间 `versionEndIncluding`，`versionEndExcluding` 非空为 0 条），取得 2026-12-24。
 - [NVD-CVE-2021-33045.json](NVD-CVE-2021-33045.json)：NVD API `<https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-33045>`，大华部分 IPC/NVR/XVR/VTO/VTH 登录认证绕过，CPE 含 `2.820.0000000.5.r.210705`、`4.001.0000005.1.r.210709` 等精确构建串（另含 VTO/VTH 条目，对讲方向可交叉引用），取得 2026-12-24。
 - [NVD-CVE-2023-28811.json](NVD-CVE-2023-28811.json)：NVD API `<https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-28811>`，海康威视部分 NVR/DVR 密码找回功能缓冲区溢出（同一 LAN 触发），`versionEndExcluding` 如 `4.1.60`（具体型号各异），取得 2026-12-24。
 
-NVD JSON 中 `versionEndExcluding` 为空或为通配符 `*` 的条目表示 NVD 未给出单一版本边界，必须回到厂商安全通报与具体型号 Release Notes 核对，不能据此判定安全或受影响。自写 README 与许可说明采用 MIT；官方通报与厂商网页版权归原机构所有。
+NVD JSON 中 `versionEndExcluding`（开区间）与 `versionEndIncluding`（闭区间）可能混用；两者皆空或 CPE 版本字段为 `*` 时，表示 NVD 未给出明确版本上界，必须回到厂商安全通报与具体型号 Release Notes 核对，不能据此判定安全或受影响。自写 README 与许可说明采用 MIT；官方通报与厂商网页版权归原机构所有。

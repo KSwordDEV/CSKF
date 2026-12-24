@@ -13,9 +13,7 @@
     - [pyenvisalink/honeywell_envisalinkdefs.py](pyenvisalink/honeywell_envisalinkdefs.py)：`evl_CID_Qualifiers`、`evl_ArmDisarm_CIDs`、`evl_CID_Events` 码表。
     - [pyenvisalink/dsc_envisalinkdefs.py](pyenvisalink/dsc_envisalinkdefs.py)：DSC TPI `evl_Commands`、`evl_ArmModes`、`evl_ResponseTypes`（如 601/602/700/750/655）。
     - [pyenvisalink/dsc_client.py](pyenvisalink/dsc_client.py)：TPI 校验和与组帧、`handle_partition_state_change`、`handle_zone_bypass_update` 位域解析。
-    - [pyenvisalink/envisalink_base_client.py](pyenvisalink/envisalink_base_client.py)：TCP 长连接、按 `
-` 读行（5 秒超时）、`
-` 写帧与日志脱敏 `scrub_sensitive_data`。
+    - [pyenvisalink/envisalink_base_client.py](pyenvisalink/envisalink_base_client.py)：TCP 长连接、按 LF（字节 `0x0A`）读行（单次读取 5 秒超时）、按 CRLF 结尾写帧与日志脱敏 `scrub_sensitive_data`。
 - **baresip**（BSD-3-Clause，[LICENSE](baresip/LICENSE)，独立归档，不并入自写 MIT 内容）：
   - 仓库：<https://github.com/baresip/baresip>
   - 固定 commit：`f2845b1c8cc999616385110c8274383e79e5993f`

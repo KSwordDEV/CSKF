@@ -10,8 +10,8 @@
 - 固定 commit：`4d7c50d410a7619cc42f3e52d89fb217acd78472`
 - 取得时间：2026-12-24
 - 许可：MIT（[LICENSE](ATM-XFS-Simulator/LICENSE)）。注意：上游 LICENSE 原文版权行为占位文本 `Copyright (c) 2026 <YOUR NAME OR HANDLE>`，本库原样保留，不擅自填写权利人姓名。
-- 适用条件与局限：这是教学型闭环路模拟器，非生产 XFS SP 实现；目录名虽为 `xfs3x`，部分接口与常量来自教学简化（如 `xfs_cdm.h` 自带注释声明 `WFSCDMDISPENSE` 为 SIMPLIFIED），错误码数值与真实 CWA 规范需对照厂商正式 CWA 文本（写卡时核对）。`pin_firmware.cpp` 的 ISO-0 组块格式真实但 `eppEncrypt` 是教学用 XOR+`0x11` 假加密且 PIN/PAN/PEK 为硬编码演示值，正文引用时已明确警示。模拟器自身仅绑定回环地址；本库只静态归档源码，不编译运行。
-- 文件：[atm_native/atm.cpp](ATM-XFS-Simulator/atm_native/atm.cpp)、[xfs3x/include/xfs_cdm.h](ATM-XFS-Simulator/xfs3x/include/xfs_cdm.h)、[xfs3x/src/sp_cdm.cpp](ATM-XFS-Simulator/xfs3x/src/sp_cdm.cpp)、[xfs3x/src/cdm_firmware.cpp](ATM-XFS-Simulator/xfs3x/src/cdm_firmware.cpp)、[xfs3x/src/pin_firmware.cpp](ATM-XFS-Simulator/xfs3x/src/pin_firmware.cpp)。
+- 适用条件与局限：这是教学型闭环路模拟器，非生产 XFS SP 实现；目录名虽为 `xfs3x`，部分接口与常量来自教学简化（如 `xfs_cdm.h` 自带注释声明 `WFSCDMDISPENSE` 为 SIMPLIFIED），错误码数值与真实 CWA 规范需对照厂商正式 CWA 文本（写卡时核对）。仓库内有两条不同的 PIN 加密代码路径：`pin_firmware.cpp` 的 `eppEncrypt` 是 XOR+`0x11` 假加密（PIN/PAN/PEK 硬编码）；`switch_sim/src/hsm.cpp` 虽用 AES-128（调用外部 `aes.h`），但密钥硬编码于源码且把 8 字节 ISO-0 块补零成 16 字节做单块 AES、产出 32 个十六进制字符，并非生产 8 字节 PIN 块报文格式。`atm.cpp` 主流程调用 `hsm::encryptPinBlock`，其主机报文走简化文本协议且未附带 MAC 字段。模拟器自身仅绑定回环地址（`atm.cpp` 默认 host 为 `127.0.0.1`）；本库只静态归档源码，不编译运行。
+- 文件（6 个源码文件）：[atm_native/atm.cpp](ATM-XFS-Simulator/atm_native/atm.cpp)、[xfs3x/include/xfs_cdm.h](ATM-XFS-Simulator/xfs3x/include/xfs_cdm.h)、[xfs3x/src/sp_cdm.cpp](ATM-XFS-Simulator/xfs3x/src/sp_cdm.cpp)、[xfs3x/src/cdm_firmware.cpp](ATM-XFS-Simulator/xfs3x/src/cdm_firmware.cpp)、[xfs3x/src/pin_firmware.cpp](ATM-XFS-Simulator/xfs3x/src/pin_firmware.cpp)、[switch_sim/src/hsm.cpp](ATM-XFS-Simulator/switch_sim/src/hsm.cpp)。
 
 ### 2. jPOS（AGPL-3.0，非 MIT）
 
@@ -19,7 +19,7 @@
 - 固定 commit：`c81f47daa6b5fce11d9b3d3c91fd4985167a122b`
 - 取得时间：2026-12-24
 - 许可：GNU Affero General Public License v3（AGPL-3.0，[LICENSE](jpos/LICENSE)）。**独立归档，不并入自写 MIT 内容。**
-- 文件：[SMAdapter.java](jpos/jpos/src/main/java/org/jpos/security/SMAdapter.java)（ZMK/ZPK/TMK/TPK/TAK/PVK/CVK/BDK 定义，`encryptPIN`/`translatePIN` 接口与明文 PIN 安全告警）、[BaseSMAdapter.java](jpos/jpos/src/main/java/org/jpos/security/BaseSMAdapter.java)（安全模块适配器基类与 `NameRegistrar` 注册）、[EncryptedPIN.java](jpos/jpos/src/main/java/org/jpos/security/EncryptedPIN.java)（PIN 块、格式号与账号关联，`dump` 输出 `<pin-block>` 十六进制的日志泄露面）。
+- 文件（5 个源码文件）：[SMAdapter.java](jpos/jpos/src/main/java/org/jpos/security/SMAdapter.java)（ZMK/ZPK/TMK/TPK/TAK/PVK/CVK/BDK/ZAK 定义，`encryptPIN`/`translatePIN` 接口与明文 PIN 安全告警）、[BaseSMAdapter.java](jpos/jpos/src/main/java/org/jpos/security/BaseSMAdapter.java)（安全模块适配器基类与 `NameRegistrar` 注册，`encryptPIN`/`translatePIN` 事件日志参数构造）、[EncryptedPIN.java](jpos/jpos/src/main/java/org/jpos/security/EncryptedPIN.java)（PIN 块、格式号与账号关联，`dump` 输出 `<pin-block>` 十六进制的日志泄露面）、[SimpleMsg.java](jpos/jpos/src/main/java/org/jpos/util/SimpleMsg.java)（通用 `Loggeable` 消息的 XML 渲染，未对 `name` 字段做自动打码）、[ProtectedLogListener.java](jpos/jpos/src/main/java/org/jpos/util/ProtectedLogListener.java)（仅按 `ISOMsg` 字段编号保护/擦除，对纯文本 `SimpleMsg` 参数不生效）。
 
 ### 3. ccid（LGPL-2.1，非 MIT）
 
