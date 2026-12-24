@@ -1,5 +1,15 @@
 # 对象权限
 
+<!-- red-candidate-topics:start -->
+
+## 扩展研究方向专题（2026-12-24）
+
+以下专题来自 [RED-HANDOFF.md](../../../RED-HANDOFF.md) 的扩展研究候选方向，已交付为独立说明；证据状态为文档核对。
+
+- [对象与动作授权](对象与动作授权/README.md)：读取、修改、删除、复制和分享是否分别检查权限；父资源授权是否覆盖子对象及附件？
+
+<!-- red-candidate-topics:end -->
+
 <!-- kb-navigation:start -->
 
 - [对象权限防护速查/](对象权限防护速查/README.md)

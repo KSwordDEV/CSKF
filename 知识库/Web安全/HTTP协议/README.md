@@ -1,5 +1,15 @@
 # HTTP协议
 
+<!-- red-candidate-topics:start -->
+
+## 扩展研究方向专题（2026-12-24）
+
+以下专题来自 [RED-HANDOFF.md](../../../RED-HANDOFF.md) 的扩展研究候选方向，已交付为独立说明；证据状态为文档核对。
+
+- [HTTP定界与协议转换](HTTP定界与协议转换/README.md)：HTTP版本转换、消息定界、连接复用和异常请求处理在前后端是否一致；收维护者补丁与回归材料。
+
+<!-- red-candidate-topics:end -->
+
 <!-- kb-navigation:start -->
 
 - [Django快捷函数/](Django快捷函数/README.md)
