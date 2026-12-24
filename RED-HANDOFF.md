@@ -317,11 +317,6 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-164 | IBM i / AS400 | IBM i 7.4/7.5 对象模型、*PUBLIC/授权列表、adopted authority、QSYS2.QCMDEXC 与 CL 调用前提；机制长文+IBM 文档选章；静态摘录/文档核对 | `知识库/关键行业与遗留系统/IBM-i/对象权限/IBM_i权限与CL执行面.md` | 衔接 `DB2 Injection.md` 中 IBM i 段 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-165 | IBM i / AS400 | TN5250（992/tcp）、Telnet、FTP、ODBC/JDBC、Navigator 与 HTTP 管理口；只读服务与版本核对命令卡、占位符、隔离复现边界；文档核对 | `知识库/关键行业与遗留系统/IBM-i/命令卡/5250与外围入口.md` | 新增，无专用卡 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-166 | 旧 Unix 与旧 Windows | AIX {smd5}/{ssha256}/{ssha512}、/etc/security/passwd、Solaris shadow/crypt、HP-UX trusted system、PAM/NSS；机制长文+上游 hashcat 对照+PAM 配置拆解；静态摘录/文档核对 | `知识库/关键行业与遗留系统/遗留主机/旧Unix/认证与口令机制.md`、`拆解注释/PAM配置注释.md` | 扩展 hashcat 散列样例 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-167 | 旧 Unix 与旧 Windows | XP SP2 SafeDllSearchMode、Win7 UAC「Never notify」与 Win8+ 差异、XP/2003 SCM 默认权限、KB2871997 WDigest、at.exe/.job、Sysmon 22 自 8.1 起；机制长文+Microsoft Docs 版本对照；文档核对 | `知识库/关键行业与遗留系统/遗留主机/旧Windows/XP_2003_7版本差异与观测缺口.md` | 汇总白加黑卡与令牌模型中的散点版本条件 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-168 | 旧 Unix 与旧 Windows | XP/2003/7 HMI 与工程站宿主、工程备份与凭据残留、跨网段跳板与数据摆渡；公开复盘静态摘录+边界与只读核查命令卡；来源报告/静态摘录 | `知识库/关键行业与遗留系统/遗留主机/工控遗留宿主/上位机与迁移风险.md` | 只写宿主，链接 `工控协议命令卡/安全边界.md`，不重复 OT 协议 | 认领中（WangWei_CM，2026-12-23） |
 
 #### 数据安全、隐私与合规治理（红 3 条）
 
