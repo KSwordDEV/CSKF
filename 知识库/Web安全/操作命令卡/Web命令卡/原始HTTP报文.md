@@ -80,3 +80,4 @@
 
 - 项目自行补写，MIT 许可；命令在 curl 8.22.0（Kali GNU/Linux Rolling，WSL2）的本地授权靶场对回显与分块响应端点实测；curl 使用 curl 许可证（以仓库为准）。
 - 补充分支在 Ubuntu 24.04.4 LTS（WSL2）的 `127.0.0.1` 原始套接字靶场核对，curl 8.5.0、netcat-openbsd 1.226、OpenSSL 3.0.13；原始输出与脚本不提交。
+- netcat-openbsd 与 OpenSSL 按各自发行版许可；参数释义以 `man nc`、`man s_client` 为准。
