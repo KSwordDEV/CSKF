@@ -1,5 +1,7 @@
 # transport
 
+**目录用途**：传输协议与通道扩展；[新传输与隧道演进.md](新传输与隧道演进.md) 给出 WebTransport、QUIC 自定义流、DoH3、ECS、IPv6-only 与 P2P DHT/多级中继的 D03 帧对照、检测观测与拆卡前置条件。
+
 <!-- kb-navigation:start -->
 
 - [DNS权威服务端编解码.md](DNS权威服务端编解码.md)
@@ -22,6 +24,7 @@
 - [原始HTTP11_beacon.md](原始HTTP11_beacon.md)
 - [域前置Host与SNI分离.md](域前置Host与SNI分离.md)
 - [头部Cookie隐写通道.md](头部Cookie隐写通道.md)
+- [新传输与隧道演进.md](新传输与隧道演进.md)
 - [流量填充与心跳归一化.md](流量填充与心跳归一化.md)
 - [自签测试CA与校验.md](自签测试CA与校验.md)
 - [长轮询分块下行.md](长轮询分块下行.md)

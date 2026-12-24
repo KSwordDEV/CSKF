@@ -8,5 +8,6 @@
 - [sleep/](sleep/README.md)
 - [spoof/](spoof/README.md)
 - [syscall/](syscall/README.md)
+- [Windows安全缓解与遥测变化核对.md](Windows安全缓解与遥测变化核对.md)
 
 <!-- kb-navigation:end -->
