@@ -4,6 +4,7 @@
 
 <!-- kb-navigation:start -->
 
+- [机制与源码拆解.md](机制与源码拆解.md)（R-DEEP-144：eMRTD 访问状态机、EF/DG 结构与 CSCA/DSC 信任链）
 - [上游原文/README.md](上游原文/README.md)（R-DEEP-144：ICAO 9303 Part 11 上游清单与校验）
 - [上游原文/ICAO9303-Part11/README.md](上游原文/ICAO9303-Part11/README.md)（R-DEEP-144：BAC/EAC/PACE、EF/DG、CSCA/DSC 机制与源码摘录）
 - [拆解注释/README.md](拆解注释/README.md)

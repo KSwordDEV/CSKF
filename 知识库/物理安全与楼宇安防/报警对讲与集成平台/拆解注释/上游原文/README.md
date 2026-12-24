@@ -19,7 +19,7 @@
 ## 关联但未归档在本目录的库内原件（避免重复保存）
 
 - `db/zm_create.sql.in`（默认 `admin` 行与 `Users` 权限枚举）与 `web/api/app/Config/routes.php`（API 路由映射）未在上述 6 个源码文件内，主文档对这两处的引用给出固定 commit 的 GitHub 行号链接（如 `https://github.com/ZoneMinder/zoneminder/blob/f47395b70d9301694da5e79db83dd20bf41e779b/db/zm_create.sql.in#L1021-L1046`）。
-- 大华设备 CA 根证书通报 HTML（DHCC-SA-202606-001）已归档在相邻 CCTV 目录：[DHCC-SA-202606-001-dahua-ca.html](../../CCTV与视频监控/命令卡/上游原文/DHCC-SA-202606-001-dahua-ca.html)，本目录不重复复制。
+- 大华设备 CA 根证书通报 HTML（DHCC-SA-202606-001）已归档在相邻 CCTV 目录：[DHCC-SA-202606-001-dahua-ca.html](../../../CCTV与视频监控/命令卡/上游原文/DHCC-SA-202606-001-dahua-ca.html)，本目录不重复复制。
 
 ## NVD 来源报告（[NVD-NOTICE.txt](NVD-NOTICE.txt)）
 

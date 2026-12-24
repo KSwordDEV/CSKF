@@ -24,4 +24,4 @@
 - **IETF RFC 3261**（Internet Society (2002) All Rights Reserved，见 [IETF/LICENSE-NOTICE.txt](IETF/LICENSE-NOTICE.txt)，独立归档，不并入自写 MIT 内容）：
   - 来源：<https://www.rfc-editor.org/rfc/rfc3261.txt>（2002-06，标准固定编号无源码 commit）
   - 取得时间：2026-12-24
-  - 归档文件：[IETF/rfc3261.txt](IETF/rfc3261.txt)：SIP 注册（§10）、INVITE/SDP（§13）、100rel/PRACK（§20.2 扩展引用）与 401/407 认证（§22）条款核对。
+  - 归档文件：[IETF/rfc3261.txt](IETF/rfc3261.txt)：SIP 注册（§10）、INVITE/SDP（§13）与 401/407 认证（§22、§20.27、§20.44）条款核对。勘误：RFC 3261 §20.2 实为 `Accept-Encoding`；`100rel` 令牌仅在 RFC 3261 示例（L2649、L9845）出现，PRACK 方法与 100rel 扩展由 RFC 3262 定义（RFC 3262 正文未归档，相关条款写卡时核对）。

@@ -13,7 +13,7 @@
 
 ## 库内已归档、未重复复制的 ONVIF 官方 PDF
 
-ONVIF Core 23.12、Media 24.12、Profile S 1.3、Profile T 1.0、Streaming 26.06、Profile G 1.1 官方 PDF 与 ONVIF 许可文件已归档在库内 [ONVIF服务与鉴权/上游原文/ONVIF](../../../../网络流量/IoT与OT安全/摄像头与NVR/ONVIF服务与鉴权/README.md)。按数据契约「同一原文只保存一份」，本目录不重复保存上述 PDF，主文档直接以相对路径链接到该目录对应 PDF 并标注页码/条款。ONVIF PDF 版权归 ONVIF 所有，独立归档，不并入自写 MIT 内容。
+ONVIF Core 23.12、Media 24.12、Profile S 1.3、Profile T 1.0、Streaming 26.06、Profile G 1.1 官方 PDF 与 ONVIF 许可文件已归档在库内 [ONVIF服务与鉴权/上游原文/ONVIF](../../../网络流量/IoT与OT安全/摄像头与NVR/ONVIF服务与鉴权/README.md)。按数据契约「同一原文只保存一份」，本目录不重复保存上述 PDF，主文档直接以相对路径链接到该目录对应 PDF 并标注页码/条款。ONVIF PDF 版权归 ONVIF 所有，独立归档，不并入自写 MIT 内容。
 
 ## 适用条件
 

@@ -51,9 +51,7 @@ go2rtc 的两步取流逻辑：
 </trt:GetStreamUri>
 ```
 
-Media 24.12 §5.15.1（[ONVIF-Media-Service-Spec-24.12.pdf PDF 第 49 页](../../网络流量/IoT与OT安全/摄像头与NVR/ONVIF服务与鉴权/上游原文/ONVIF/MONVIF-Media-Service-Spec-24.12.pdf)，注正确链接见下方列表）说明：`GetStreamUri` 请求以 RTSP 为控制协议发起实时媒体流的 URI，返回 URI 应在 profile 变更后依然长期有效（`InvalidAfterConnect=false`、`InvalidAfterReboot=false`、`timeout=PT0S`），除非设备设置 `NoRTSPStreaming` 能力，否则设备须支持按 Profile 获取流 URI。`StreamSetup` 合法组合表（Table 4）包括 RTP unicast over UDP、RTP over RTSP over HTTP/TCP 等。注意：**`GetStreamUri` 只返回 RTSP URL，不在这一步传输视频码流本身，也不等于已经完成 RTSP `DESCRIBE`/`PLAY` 鉴权。**
-
-（PDF 准确链接：[ONVIF-Media-Service-Spec-24.12.pdf](../../网络流量/IoT与OT安全/摄像头与NVR/ONVIF服务与鉴权/上游原文/ONVIF/ONVIF-Media-Service-Spec-24.12.pdf)。）
+Media 24.12 §5.15.1（[ONVIF-Media-Service-Spec-24.12.pdf PDF 第 49 页](../../网络流量/IoT与OT安全/摄像头与NVR/ONVIF服务与鉴权/上游原文/ONVIF/ONVIF-Media-Service-Spec-24.12.pdf)）说明：`GetStreamUri` 请求以 RTSP 为控制协议发起实时媒体流的 URI，返回 URI 应在 profile 变更后依然长期有效（`InvalidAfterConnect=false`、`InvalidAfterReboot=false`、`timeout=PT0S`），除非设备设置 `NoRTSPStreaming` 能力，否则设备须支持按 Profile 获取流 URI。`StreamSetup` 合法组合表（Table 4）包括 RTP unicast over UDP、RTP over RTSP over HTTP/TCP 等。注意：**`GetStreamUri` 只返回 RTSP URL，不在这一步传输视频码流本身，也不等于已经完成 RTSP `DESCRIBE`/`PLAY` 鉴权。**
 
 ### 2.3 WS-Security UsernameToken：PasswordDigest 计算与重放窗口
 
