@@ -287,16 +287,11 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-049 | GNSS 干扰与欺骗 | 机制+案例边界：GPS L1 C/A、Galileo E1 OS、BeiDou B1C/B1I 信号与导航电文，Jamming/Spoofing/Meaconing 前提与影响，仅屏蔽室/仿真器；`来源报告` | `知识库/网络流量/卫星与定位/机制长文/GNSS信号与干扰欺骗机制.md` | 补 RED 扩展二 GNSS 单行与 OWASP Drone GPS spoofing 项 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-050 | TETRA/DMR/P25 专网 | 机制长文+命令卡：ETSI TETRA（TEA1/2/3）、DMR Tier II/III、P25 Phase 1/2 加密与鉴权，授权频段被动监测与离线回放（`multimon-ng`/`trunk-recorder`）；`来源报告` | `知识库/网络流量/专网与定位/机制长文/TETRA_DMR_P25专网安全.md`；`知识库/网络流量/无线与射频安全/命令卡/无线命令卡/专网被动监测.md` | 新增，与 R-RF-14 并列 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-051 | UWB 与定位 | 机制长文：IEEE 802.15.4z HRPP/IR-UWB、FiRa MAC、ToF/TDoA/AoA 与中继/测距放大前提；`静态摘录` | `知识库/网络流量/专网与定位/机制长文/UWB测距与定位安全.md` | 补 BLE/Zigbee/Matter 之外定位物理层 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-052 | SDR 物理层流图 | 代码卡：GNU Radio 3.11 + SoapySDR 源、FM/ASK/FSK 解调、采样率与 ppm 校准注释，HackRF One/USRP B200 授权前提与校验命令；`文档核对` | `知识库/网络流量/专网与定位/代码卡/GNU_Radio物理层流图.md` | 扩展 R-RF-14 的流图入口，链 R-DEEP-048/29 | 认领中（WangWei_CM，2026-12-23） |
 
 #### 硬件、芯片与固件信任链（红 23 条）
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-053 | UEFI 启动链与固件防护 | UEFI Spec 2.10/2.11 安全启动与 Authenticated Variables（PK/KEK/db/dbx、EFI_SIGNATURE_LIST、ESRT）；机制长文 + 规范原文摘录（版本/许可/取得时间） | `知识库/二进制/固件与硬件安全/UEFI安全启动/机制与源码拆解.md`、`上游原文/` | 深化 R-HW-08，补 Windows启动链全景 UEFI 缺口 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-064 | Android 启动信任链与熔丝 | OTP/eFuse 与 Anti-Rollback（高通 SECBOOT、熔丝位、SoC 唯一密钥、回滚计数器）、解锁状态判定与不可逆风险；来源报告 + 案例复现边界 | `知识库/二进制/固件与硬件安全/Android启动链/OTP与熔丝.md` | 补 B-HW-03 熔丝项的机理面 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-065 | 固件更新与反回滚 | UEFI capsule（UEFI Spec 2.10 Capsule Update、ESRT、FwUpdateDxe、CapsuleApp）与 fwupd 2.x/LVFS 元数据签名；机制长文 + `fwupdmgr get-devices/get-updates/verify` 只读命令卡 | `知识库/二进制/固件与硬件安全/固件更新/UEFI-capsule与fwupd.md` | 将 R-HW-13 通用验签深化为标准更新框架 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-066 | 固件更新与反回滚 | A/B 分区与 OTA 签名（Android `update_engine`、bootctrl、slot 元数据、delta OTA、回滚窗口）配置/代码拆解 + 签名验证命令卡（静态摘录） | `知识库/二进制/固件与硬件安全/固件更新/AB分区与OTA签名.md` | 补 R-HW-13 版本比较与 B-HW-06 机理 | 认领中（WangWei_CM，2026-12-23） |

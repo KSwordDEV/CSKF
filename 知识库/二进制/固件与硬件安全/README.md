@@ -21,3 +21,7 @@
 - [TrustZone与TEE/README.md](TrustZone与TEE/README.md)：ARM TrustZone/`SCR_EL3`/TZASC/TZPC/SMC 与 Trusted Board Boot（R-DEEP-060，`静态摘录`）、OP-TEE 3.22.0 边界拆解与 QEMU virt 构建校验代码卡（R-DEEP-061，`静态摘录`）、Secure Element 与 Apple SEP/Data Protection 对照（R-DEEP-062，`来源报告`）。
 - [Android启动链/README.md](Android启动链/README.md)：BootROM→ABL→AVB 2.0（VBMeta、链式分区、回滚索引）与 dm-verity 哈希树、`veritymode` 映射（R-DEEP-063，证据状态 `静态摘录`）。
 - [外设接口/README.md](外设接口/README.md)：USB HID/BadUSB 与 Facedancer 描述符、按键注入前提与授权边界（R-DEEP-074，`静态摘录`）；PCIe DMA、IOMMU/VT-d 重映射、中断重映射、Thunderbolt 安全级别与授权（R-DEEP-075，`静态摘录`）。
+- [UEFI安全启动/README.md](UEFI安全启动/README.md)：Secure Boot 与认证变量（PK/KEK/db/dbx、EFI_SIGNATURE_LIST、ESRT）规范与 EDK2 源码拆解 [机制与源码拆解.md](UEFI安全启动/机制与源码拆解.md)（R-DEEP-053，深化 R-HW-08、补 `Windows启动链全景.md` UEFI 缺口，`静态摘录`），同目录另有 Boot Guard/SMM 与 BlackLotus dbx 撤销专题。
+- [Android启动链/OTP与熔丝.md](Android启动链/OTP与熔丝.md)：OTP/eFuse、高通 SECBOOT 熔丝与虚拟 fuse、QFPROM raw/corrected 读取、解锁状态与 AVB 回滚计数器机理（R-DEEP-064，`静态摘录`）。
+- [固件更新/README.md](固件更新/README.md)：UEFI Capsule、ESRT 与 fwupd 2.1.9/LVFS JCat 元数据签名（R-DEEP-065），以及 Android A/B `update_engine` payload 签名、`max_timestamp` 与 bootctrl 回滚窗口（R-DEEP-066），均 `静态摘录`。
+- [固件分析/提取与仿真工具对照.md](固件分析/提取与仿真工具对照.md)：EMBA、FACT、binwalk 2.4.3、unblob 与 avatar² 提取/仿真边界对照（R-DEEP-067，`文档核对`）；另附代码卡 [代码卡/Unicorn固件片段模拟.md](代码卡/Unicorn固件片段模拟.md)（R-DEEP-068，`文档核对`，拼接脚本已本机运行核对）。
