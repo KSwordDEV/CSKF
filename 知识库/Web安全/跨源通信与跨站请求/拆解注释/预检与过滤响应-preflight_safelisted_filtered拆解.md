@@ -83,3 +83,7 @@ MDN `cross-origin-resource-policy/index.md` 给出 `same-origin`/`same-site`/`cr
 | 「`Access-Control-Allow-Headers: *` 可用于任意请求」 | `include` 下 `*` 不作通配符；`Authorization` 永远需逐名列出 | `fetch.bs:7118-7128`、`fetch.bs:4025-4029` |
 | 「`no-cors` 阻止浏览器发请求」 | 只把返回给脚本的响应变成 opaque；请求仍发出 | `fetch.bs:2077-2080`、`fetch.bs:5066-5105` |
 | 「CORP 是 CORS 的另一种写法」 | 作用于 opaque 路径，按 embedder policy 推导默认策略 | `fetch.bs:4411-4495`、`fetch.bs:5892-5903` |
+
+---
+
+出处与许可：本页为原创中文拆解（MIT，仓库根 `LICENSE`）；依据本专题 `上游原文/` 归档的固定版本：`whatwg/fetch` 提交 `a6bf6049c21a475a4eb11e747021201174f1d683`（CC-BY-4.0，源码 BSD-3-Clause）、`httpwg/http-extensions` `b3cbf06cc16c127e1353a303103cccdc1b330432`（IETF Trust 文档许可）、`w3c/webappsec-fetch-metadata` `388c204d54306eba416e850358bd8db2fa484a0d` 与 `w3c/webappsec-csp` `a204fd8e7dbc8455d5efa43bbffde063aff04e4a`（W3C Software and Document License）、`OWASP/CheatSheetSeries` `43afc3e61edbd454d7ac72597a95602bd13d16f0`（CC-BY-SA-4.0）、`mdn/content` `bf3ae29c839071db41d54ba917e01b5571a809fc`（CC-BY-SA-2.5 等）；取得时间：2026-12-24 UTC；适用条件：静态阅读与源码/规范行号核对，未安装 Node.js/浏览器、未搭建跨源或 Cookie/CSRF 实验环境、未构造载荷或抓包，结论以固定提交为准。

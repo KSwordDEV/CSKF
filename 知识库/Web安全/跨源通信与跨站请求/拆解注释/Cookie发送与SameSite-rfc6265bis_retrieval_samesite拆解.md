@@ -82,3 +82,7 @@ MDN `files/en-us/web/http/reference/headers/set-cookie/index.md:131-154` 给出�
 | 「`HttpOnly` 阻止 Cookie 被发送到跨站」 | 只阻止非 HTTP API 读取，不影响 HTTP 请求的 `Cookie` 头 | `draft-ietf-httpbis-rfc6265bis.md:1984-1985`、`fetch.bs:3515-3518` |
 | 「`__Host-` 只是命名约定」 | 规范要求 `Secure` + `host-only` + `Path=/`，缺一即忽略 | `draft-ietf-httpbis-rfc6265bis.md:1821-1830` |
 | 「跨站顶层导航可以设置任何 SameSite Cookie」 | 是，但 `SameSite=None` 仍须 `Secure`；跨站子资源/嵌套导航则不能设置 `Lax`/`Strict` | `draft-ietf-httpbis-rfc6265bis.md:822-825,1791-1815` |
+
+---
+
+出处与许可：本页为原创中文拆解（MIT，仓库根 `LICENSE`）；依据本专题 `上游原文/` 归档的固定版本：`whatwg/fetch` 提交 `a6bf6049c21a475a4eb11e747021201174f1d683`（CC-BY-4.0，源码 BSD-3-Clause）、`httpwg/http-extensions` `b3cbf06cc16c127e1353a303103cccdc1b330432`（IETF Trust 文档许可）、`w3c/webappsec-fetch-metadata` `388c204d54306eba416e850358bd8db2fa484a0d` 与 `w3c/webappsec-csp` `a204fd8e7dbc8455d5efa43bbffde063aff04e4a`（W3C Software and Document License）、`OWASP/CheatSheetSeries` `43afc3e61edbd454d7ac72597a95602bd13d16f0`（CC-BY-SA-4.0）、`mdn/content` `bf3ae29c839071db41d54ba917e01b5571a809fc`（CC-BY-SA-2.5 等）；取得时间：2026-12-24 UTC；适用条件：静态阅读与源码/规范行号核对，未安装 Node.js/浏览器、未搭建跨源或 Cookie/CSRF 实验环境、未构造载荷或抓包，结论以固定提交为准。
