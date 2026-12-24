@@ -20,6 +20,7 @@
 - [Electron进程边界/](Electron进程边界/README.md)
 - [Sparkle应用更新与签名校验/](Sparkle应用更新与签名校验/README.md)
 - [ThickClient攻击面/](ThickClient攻击面/README.md)
+- [客户端更新与配置分发/](客户端更新与配置分发/README.md)
 - [检查卡/](检查卡/README.md)
 
 <!-- kb-navigation:end -->
