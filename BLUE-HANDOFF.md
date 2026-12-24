@@ -91,18 +91,6 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| B-WEB-10 | CSP 策略分析 | 指令覆盖、unsafe-inline/eval、nonce/hash、报告端点设置 | `Web检查卡/CSP分析.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WEB-11 | 输入校验与输出编码 | 模板自动转义、参数化查询、输出上下文、WAF 与过滤器规则对照 | `Web检查卡/输入输出边界.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WEB-12 | API 认证与令牌检查 | JWT 算法与过期、刷新令牌、Token 存储、API 密钥作用域 | `Web检查卡/API认证.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WEB-13 | API 文档与接口暴露 | Swagger/OpenAPI/GraphQL introspection 暴露、版本与调试接口 | `Web检查卡/API暴露.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WEB-14 | GraphQL 安全配置 | introspection、查询深度/复杂度限制、别名与批量限制、授权覆盖 | `Web检查卡/GraphQL配置.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WEB-15 | 代理与网关配置检查 | Host/转发头信任、XFF 解析、超时、请求体限制、路径规范化一致性 | `Web检查卡/代理网关配置.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WEB-16 | 缓存与 CDN 配置 | 缓存键、私有响应缓存头、Vary、缓存欺骗与边缘规则 | `Web检查卡/缓存CDN.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WEB-17 | Web 服务器与中间件基线 | Nginx/Apache/IIS/Tomcat 版本、默认内容、管理入口与危险方法 | `Web检查卡/中间件基线.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WEB-18 | 日志与审计配置 | 访问日志字段、错误日志、认证日志、WAF 日志留存与时间同步 | `Web检查卡/日志审计.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WEB-19 | WAF 规则与覆盖检查 | 规则集版本、日志模式、误报率、关键攻击类型覆盖清单 | `Web检查卡/WAF覆盖.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WEB-20 | 依赖与前端组件检查 | JS 库版本、Source Map 暴露、第三方脚本与 SRI 完整性 | `Web检查卡/前端组件.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WEB-21 | 站点自动化扫描配置 | ZAP baseline、认证上下文、排除路径与报告输出 | `Web检查卡/自动化扫描.md` | 认领中（WangWei_CM，2026-12-23） |
 | B-WEB-22 | Web 攻击检测规则 | 针对 SQLi/XSS/命令注入/路径穿越的访问日志与 WAF 规则方向 | `Web检查卡/Web攻击规则.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 七、密码学、证书与密钥管理检查
