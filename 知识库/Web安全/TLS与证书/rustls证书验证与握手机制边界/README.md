@@ -43,3 +43,12 @@
 - 上游：<https://github.com/rustls/rustls>，标签 `v/0.23.49` 为轻量标签（`git cat-file -t refs/tags/v/0.23.49` 返回 `commit`，无独立 tag 对象），直接指向提交 `b2228364e2f5165f81be82d9d1e8f871a22cf190`（树 `435f1bae23ba91d83412bfedd991c5adfc23fc16`，父提交 `6a4044db00b50ffee1d649b7539e8188243a4556`，作者与提交者 `Joe Birr-Pixton <jpixton@gmail.com>`，作者时间戳 `1797006416 +0000` 即 `2026-12-11T16:26:56Z`，提交时间戳 `1797009062 +0000` 即 `2026-12-11T17:11:02Z`，提交主题 `Prepare 0.23.49`，提交说明正文为空），取得日期 2026-12-22。`rustls/Cargo.toml` 声明 `name = "rustls"`、`version = "0.23.49"`、`edition = "2021"`、`rust-version = "1.71"`、`license = "Apache-2.0 OR ISC OR MIT"`，默认特性为 `["aws_lc_rs", "logging", "prefer-post-quantum", "std", "tls12"]`。根目录 `LICENSE`（10 行、286 字节）声明可在 Apache License 2.0、MIT 或 ISC 中任选其一，正文分别为 `LICENSE-APACHE`（201 行、10,847 字节）、`LICENSE-ISC`（15 行、775 字节）与 `LICENSE-MIT`（25 行、1,082 字节）；`README.md` 的 License 段与 `rustls/Cargo.toml` 一致；仓库对象树中不存在 `COPYING`/`NOTICE` 常规文件，`rustls/LICENSE-APACHE`、`rustls/LICENSE-ISC`、`rustls/LICENSE-MIT` 为 mode 120000 符号链接，未重复归档。`SECURITY.md`（71 行、2,676 字节）记录支持版本窗口、MSRV 政策、GitHub security advisories 报告渠道、补丁与公告流程及 cargo fuzz 提示，未写响应时限。所选文件保持原样，未改动任何字符。
 - 归档：`上游原文/rustls-0.23.49/` 共 90 个文件、1,804,135 字节、51,714 行，单文件最大 `rustls/tests/api.rs`（351,753 字节、10,260 行），全部小于 5 MB。全部通过 `git cat-file blob HEAD:<路径>` 从固定提交对象库读取原始字节，未复制工作区副本，未检出 Git 历史；全部为 LF 换行、无 CR、非空，并且全部以 LF 结尾，无末尾换行的归档文件 0 个（名单为空，未做任何补换行操作）。`上游原文/SHA256SUMS.txt` 共 90 行、9,570 字节，自身 SHA-256 为 `995418128e6e3f97f88be4c5043e612dc79bc9a4171dd9a066a36d3336b25695`，每行格式为“64 位小写十六进制 SHA-256 + 两个空格 + 相对 `上游原文/` 的路径”，按路径码点排序，不包含 `上游原文/README.md` 与自身。
 - 自写文档：专题内 10 篇（本 README、机制与源码拆解、五篇逐段注释、拆解注释索引、检测映射、上游原文说明），加上专题外来源说明共 11 篇；全部为 UTF-8 无 BOM、LF 换行、末尾有换行，不含零宽字符与禁用标记，正文均包含“静态阅读”“未安装”“未执行”“未实测”。逐文件清单、字节、行数、分组与校验方式见 [上游原文/README.md](上游原文/README.md)。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

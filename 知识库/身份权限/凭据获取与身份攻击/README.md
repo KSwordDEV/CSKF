@@ -69,3 +69,29 @@
 - 发布者：Red Canary, Inc.；仓库 <https://github.com/redcanaryco/atomic-red-team>；固定提交 `a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6`；取得日期 2026-12-20。
 - 许可：MIT，许可全文保留在 [AtomicRedTeam/LICENSE.txt](AtomicRedTeam/LICENSE.txt)（Copyright (c) 2018 Red Canary, Inc.）。原文未改写；中文注释与整理部分为本库补写。
 - 统一来源说明见 [AtomicRedTeam-持久化与凭据.md](../../参考资料/来源说明/红队与对抗/AtomicRedTeam-持久化与凭据.md)。
+
+<!-- kb-navigation:start -->
+
+- [ADCS与PKI攻击/](ADCS与PKI攻击/README.md)
+- [AtomicRedTeam/](AtomicRedTeam/README.md)
+- [DPAPI与浏览器凭据/](DPAPI与浏览器凭据/README.md)
+- [Kerberos攻击族/](Kerberos攻击族/README.md)
+- [LSASS保护与凭据读取/](LSASS保护与凭据读取/README.md)
+- [NTLM与认证中继/](NTLM与认证中继/README.md)
+- [代码卡/](代码卡/README.md)
+- [令牌与权限模型/](令牌与权限模型/README.md)
+- [企业身份与信任关系/](企业身份与信任关系/README.md)
+- [口令攻击与凭据复用/](口令攻击与凭据复用/README.md)
+- [后渗透命令卡/](后渗透命令卡/README.md)
+- [命令卡/](命令卡/README.md)
+- [Kerberoasting与哈希传递-T1558.003-T1550.002.md](Kerberoasting与哈希传递-T1558.003-T1550.002.md)
+- [LSASS内存转储-T1003.001.md](LSASS内存转储-T1003.001.md)
+- [NTDS目录数据库提取-T1003.003.md](NTDS目录数据库提取-T1003.003.md)
+- [SAM与LSA机密-T1003.002-004.md](SAM与LSA机密-T1003.002-004.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+- [云账户与服务账号滥用-T1078.004.md](云账户与服务账号滥用-T1078.004.md)
+- [口令猜测与喷洒-T1110.md](口令猜测与喷洒-T1110.md)
+- [文件与历史记录凭据搜索-T1552.md](文件与历史记录凭据搜索-T1552.md)
+- [浏览器与密码管理器凭据-T1555.003-005.md](浏览器与密码管理器凭据-T1555.003-005.md)
+
+<!-- kb-navigation:end -->

@@ -149,3 +149,10 @@
 - 归档只包含源码与文档的静态文本，不含任何模型权重、词库（NLTK `vader_lexicon`/`punkt_tab`、spaCy `en_core_web_sm`/`zh_core_web_sm`）、第三方依赖、`secrets_plugins` 实现文件、测试/示例/基准数据或运行日志；因此无法仅凭本目录核对模型许可、推理效果、插件加载结果与运行时行为。
 - 未执行任何安装、编译、导入、模型加载、扫描、服务启动、端点调用、外部请求或检测规则运行；所有绕过、误报/漏报、并发与日志行为判断均为静态阅读推演，已在机制文与注释中逐处标明“未执行验证/静态推断”。
 - 本归档不含 `上游原文/README.md` 与 `SHA256SUMS.txt` 的哈希自校验值（见上节正文给出的 `SHA256SUMS.txt` 自身 SHA-256）；如校验文件被改动，需重新与上述哈希和文件集合核对。
+
+<!-- kb-navigation:start -->
+
+- [LLM-Guard-v0.3.16/](LLM-Guard-v0.3.16/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

@@ -152,3 +152,19 @@ AMSI 与 ETW 的微软官方原文、PowerSploit 模块源码、Rubeus、Impacke
 - 各来源按各自许可分发：微软文档为 CC BY 4.0（保留署名、许可链接与改动说明；本目录未改动文档字节，ATT&CK 转换稿属本库转换），sdk-api 代码样例为 MIT；PayloadsAllTheThings、Gophish、UnhookingLinuxEdr 为 MIT；PowerSploit、Empire、Mythic 为 BSD-3-Clause；BlackArrow 为仓库 README 的 MIT 声明；MITRE ATT&CK 按 `MITRE-ATTACK/LICENSE.txt` 保留版权标注。本库不把第三方材料改为 MIT。
 - 本目录的 README、8 篇导读与脚本为本库原创，采用本库 MIT 许可；导读中的引文、命令和配置来自上述上游，仍按上游许可与署名条件使用。
 - 原文中的命令、脚本和配置只作阅读材料。实验前提、隔离要求、检测线索和清理步骤写在各导读的相关片段旁；导入、检索和阅读不会执行这些内容，针对真实系统运行须另行取得授权。
+
+<!-- kb-navigation:start -->
+
+- [BlackArrow-redteam-research/](BlackArrow-redteam-research/README.md)
+- [Empire/](Empire/README.md)
+- [Gophish/](Gophish/README.md)
+- [MITRE-ATTACK/](MITRE-ATTACK/README.md)
+- [Microsoft-Win32-API与启动项文档/](Microsoft-Win32-API与启动项文档/)
+- [Mythic/](Mythic/README.md)
+- [PayloadsAllTheThings/](PayloadsAllTheThings/)
+- [PowerSploit/](PowerSploit/)
+- [UnhookingLinuxEdr/](UnhookingLinuxEdr/)
+- [导读/](导读/README.md)
+- [校验清单.md](校验清单.md)
+
+<!-- kb-navigation:end -->

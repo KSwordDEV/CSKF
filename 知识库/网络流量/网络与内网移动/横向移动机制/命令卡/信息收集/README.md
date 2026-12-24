@@ -30,3 +30,22 @@
 ## 来源与许可
 
 - openssl 3.6.5、curl 8.22.0、nmap 7.991、whatweb 0.6.4、ffuf 2.3.0、gobuster、dirsearch 实测；工具许可按各自上游仓库。
+
+<!-- kb-navigation:start -->
+
+- [DNS与子域.md](DNS与子域.md)
+- [LDAP查询.md](LDAP查询.md)
+- [Linux本机查询.md](Linux本机查询.md)
+- [SMB枚举.md](SMB枚举.md)
+- [SNMP与时间.md](SNMP与时间.md)
+- [TLS证书.md](TLS证书.md)
+- [Web指纹.md](Web指纹.md)
+- [Windows本机查询.md](Windows本机查询.md)
+- [云凭证位置.md](云凭证位置.md)
+- [凭据位置搜索.md](凭据位置搜索.md)
+- [端口与服务.md](端口与服务.md)
+- [证据保存.md](证据保存.md)
+- [远程管理端口.md](远程管理端口.md)
+- [邻接主机.md](邻接主机.md)
+
+<!-- kb-navigation:end -->

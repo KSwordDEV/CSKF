@@ -54,3 +54,12 @@
 - 相邻专题：[JWT安全集成](../../JWT安全集成/README.md)（JWT 验签与 claims 校验，可与 ID Token 的 `ProviderVerifier` 对照）
 - 相邻专题：[代理与请求解析](../../代理与请求解析/README.md)（转发头、路径归一化与请求头语义，可与请求头注入和上游转发对照）
 - 相邻专题：[SAML集成](../../SAML集成/README.md)（断言式 SSO 代理的登录与会话机制，可与 OIDC 代理对照）
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

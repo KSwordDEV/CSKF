@@ -215,3 +215,10 @@
 4. 本说明为静态阅读与本地文本/哈希校验结果，未安装 HarfBuzz 或其依赖，未执行构建、配置、整形、子集化、测试、模糊测试或网络探测，全部行为结论未执行、未实测。
 
 相关文档：[专题 README](../README.md)、[机制与源码拆解](../机制与源码拆解.md)、[检测映射](../检测映射.md)、[拆解注释索引](../拆解注释/README.md)、[来源说明](../../../../参考资料/来源说明/红队与对抗/HarfBuzz字体整形与表解析边界.md)。
+
+<!-- kb-navigation:start -->
+
+- [harfbuzz-15.2.0/](harfbuzz-15.2.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

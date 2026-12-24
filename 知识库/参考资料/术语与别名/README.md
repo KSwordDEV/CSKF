@@ -4,8 +4,8 @@
 
 <!-- kb-navigation:start -->
 
-- [进攻术语.md](进攻术语.md)
 - [工具别名.md](工具别名.md)
+- [进攻术语.md](进攻术语.md)
 
 <!-- kb-navigation:end -->
 

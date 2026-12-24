@@ -16,3 +16,14 @@
 建议阅读顺序为 `lesson.py`、`infer.py` 中的 `investigate`、`reproduce.py` 中的 `check_bits` 与 `check_detail`，最后看测试程序怎样保证反例不能悄悄通过。
 
 所有脚本均为本次独立编写的离线复算程序。原始采集和复算的区别见[对照与来源](../对照与来源.md)。2026 年 12 月 22 日，MIT 许可。
+
+<!-- kb-navigation:start -->
+
+- [convert.py](convert.py)
+- [infer.py](infer.py)
+- [lesson.py](lesson.py)
+- [profile_pe.py](profile_pe.py)
+- [reproduce.py](reproduce.py)
+- [test_analysis.py](test_analysis.py)
+
+<!-- kb-navigation:end -->

@@ -72,3 +72,13 @@ sha256sum -c SHA256SUMS.txt
 
 - 通过 git 在固定提交上读取路径内容（`git show <commit>:<path>`）后写入本目录；各来源目录下保留了对应 `LICENSE`/`LICENSE.txt`/`LICENSE.md`/`LICENSE-CODE` 原件。
 - 只做静态阅读与源码分析，没有编译、运行、加载或执行任何上游脚本、测试与二进制；未保存凭据、个人数据或真实攻击地址。
+
+<!-- kb-navigation:start -->
+
+- [MicrosoftDocs-PowerShell-Docs/](MicrosoftDocs-PowerShell-Docs/)
+- [MicrosoftDocs-sdk-api/](MicrosoftDocs-sdk-api/)
+- [MicrosoftDocs-windowsserverdocs/](MicrosoftDocs-windowsserverdocs/)
+- [PowerShell-PowerShell/](PowerShell-PowerShell/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

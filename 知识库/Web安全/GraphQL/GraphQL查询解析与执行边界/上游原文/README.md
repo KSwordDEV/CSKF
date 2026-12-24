@@ -197,3 +197,10 @@
 | `src/validation/__tests__/MaxIntrospectionDepthRule-test.ts` | 15,395 | 738 |
 | `src/validation/__tests__/NoSchemaIntrospectionCustomRule-test.ts` | 3,379 | 140 |
 | `src/validation/__tests__/validation-test.ts` | 4,284 | 169 |
+
+<!-- kb-navigation:start -->
+
+- [graphql-js-v17.1.0/](graphql-js-v17.1.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

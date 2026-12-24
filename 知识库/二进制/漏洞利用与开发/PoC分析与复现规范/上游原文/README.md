@@ -56,3 +56,12 @@ sha256sum -c SHA256SUMS.txt
 ## 出处与许可
 
 上游文件的版权与许可归各自上游作者所有；本目录完整保留其许可证文本。摘要与用途说明见 [来源说明](../../../../参考资料/来源说明/红队与对抗/PoC分析与复现规范.md)。
+
+<!-- kb-navigation:start -->
+
+- [logging-log4j2/](logging-log4j2/)
+- [metasploit-framework/](metasploit-framework/)
+- [nuclei-templates/](nuclei-templates/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

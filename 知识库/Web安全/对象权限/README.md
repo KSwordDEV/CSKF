@@ -2,7 +2,6 @@
 
 <!-- kb-navigation:start -->
 
-- [PortSwigger访问控制/](PortSwigger访问控制/README.md)
 - [对象权限防护速查/](对象权限防护速查/README.md)
 - [ASP.NET Core 10：为没有授权元数据的端点设置回退策略.md](ASP.NET%20Core%2010：为没有授权元数据的端点设置回退策略.md)
 - [IDOR 修复：在对象查询中同时约束项目 ID 与当前所有者.md](IDOR%20修复：在对象查询中同时约束项目%20ID%20与当前所有者.md)

@@ -51,3 +51,12 @@
 - 同层相关专题：[rsync协议解析与路径边界](../../文件传输/rsync协议解析与路径边界/README.md)、[横向移动机制](../../网络与内网移动/横向移动机制/README.md)、[Sliver源码架构](../../控制通道与远程任务/Sliver源码架构/README.md)
 - 相关命令卡：[OpenVPN配置与连通性检查](../../网络基础设施攻击面/命令卡/OpenVPN配置与连通性检查.md)、[WireGuard配置与接口检查](../../网络基础设施攻击面/命令卡/WireGuard配置与接口检查.md)
 - 上级领域：[知识库](../../../README.md)
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

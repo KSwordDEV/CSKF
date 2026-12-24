@@ -50,3 +50,27 @@
 - [Sigma 规则](../../../../../检测响应/Sigma规则/README.md)
 - [Suricata 流量检测](../../../../../检测响应/Suricata流量检测/README.md)
 - [RED-HANDOFF](../../../../../../RED-HANDOFF.md)
+
+<!-- kb-navigation:start -->
+
+- [AiTM演练.md](AiTM演练.md)
+- [ClickFix类交互诱导.md](ClickFix类交互诱导.md)
+- [ConsentFix.md](ConsentFix.md)
+- [HTML-smuggling.md](HTML-smuggling.md)
+- [OAuth同意钓鱼.md](OAuth同意钓鱼.md)
+- [USB与物理媒介.md](USB与物理媒介.md)
+- [协作平台载体.md](协作平台载体.md)
+- [外部服务入口.md](外部服务入口.md)
+- [文件容器投递.md](文件容器投递.md)
+- [浏览器扩展与会话.md](浏览器扩展与会话.md)
+- [演练环境.md](演练环境.md)
+- [第三方入口.md](第三方入口.md)
+- [网关绕过载体.md](网关绕过载体.md)
+- [脚本宿主与安装器.md](脚本宿主与安装器.md)
+- [设备码与PRT.md](设备码与PRT.md)
+- [边界设备核对.md](边界设备核对.md)
+- [邮件认证检查.md](邮件认证检查.md)
+- [邮件认证绕过分析.md](邮件认证绕过分析.md)
+- [邮箱规则与OAuth持久化.md](邮箱规则与OAuth持久化.md)
+
+<!-- kb-navigation:end -->

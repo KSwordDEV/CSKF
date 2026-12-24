@@ -11,3 +11,14 @@
 | `SigmaHQ/sigma` | `5ba74f214919cf937f1f1c37ea0044940913eca0` | DRL-1.1 | `sigma/LICENSE`、`aws_sts_assumerole_misuse.yml`、`aws_iam_backdoor_users_keys.yml`、`aws_passed_role_to_glue_development_endpoint.yml`、`aws_delete_identity.yml`、`aws_delete_saml_provider.yml` |
 
 合计 22 个文件（含 5 份许可证原文），全部文件均已完成 SHA-256 校验登记。
+
+<!-- kb-navigation:start -->
+
+- [cloudsplaining/](cloudsplaining/)
+- [data-perimeter-policy-examples/](data-perimeter-policy-examples/)
+- [policy_sentry/](policy_sentry/)
+- [service-control-policy-examples/](service-control-policy-examples/)
+- [sigma/](sigma/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

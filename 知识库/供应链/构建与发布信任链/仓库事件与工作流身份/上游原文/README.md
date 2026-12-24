@@ -10,3 +10,13 @@
 | `github/docs` | `92b5c4d58ad626ce9babb7aef4e37f687f76f1ca` | CC-BY-4.0 | `github-docs/LICENSE`、`securely-using-pull_request_target.md`、`oidc.md`、`github_token.md` |
 
 合计 18 个文件（含 4 份许可证原文），全部文件均已完成 SHA-256 校验登记。
+
+<!-- kb-navigation:start -->
+
+- [actionlint/](actionlint/)
+- [github-docs/](github-docs/)
+- [scorecard/](scorecard/)
+- [zizmor/](zizmor/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

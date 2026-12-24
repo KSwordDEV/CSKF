@@ -41,3 +41,12 @@
 - 上游：<https://github.com/firecracker-microvm/firecracker>，标签 `v1.19.0`（annotated tag 对象 `70df2d2d9f934895f3bf04e563f4c3fa6bd14dfb`，标签者 `Ilias Stamatis <ilstam@amazon.com>`，标签时间 `1797441411 +0000` 即 2026-12-16T17:16:51Z，标签消息为 1.19.0 发布说明、对象中未见签名块；解引用提交 `2877ca690fcb45557ec9322bd5cca36a5883d941`，提交树 `ae2908c27423ea7bbec307bd7a37b7d78e916842`，父提交 `30a6f731fece8e8f44e3687cb4dfac49dad7331a`，作者与提交者 `Ilias Stamatis <ilstam@amazon.com>`，作者时间 `1797433131 +0000` 即 2026-12-16T14:58:51Z、提交时间 `1797439124 +0000` 即 2026-12-16T16:38:44Z，提交主题 `chore: Release v1.19.0`），取得日期 2026-12-23。`LICENSE`（11,358 字节、202 行）为 Apache-2.0 全文，`NOTICE`（535 字节、12 行）声明主体 Apache-2.0、Chromium OS BSD 风格片段见 `THIRD-PARTY`（1,562 字节、27 行）以及构建期 libseccomp LGPLv2.1。所选文件保持原样，未改动任何字符。
 - 归档：`上游原文/firecracker-v1.19.0/` 共 90 个文件、2,213,248 字节、57,673 行，单文件最大 `CHANGELOG.md`（130,755 字节、2,559 行），全部小于 5 MB；全部通过 `git cat-file blob HEAD:<路径>` 从固定提交对象库读取原始字节并逐文件用 `sha1("blob " + 长度 + "\\0" + 原始字节)` 与对象树 blob SHA-1 复核；全部为合法 UTF-8、LF 换行、无 BOM、无 CR、非空、有末尾换行；8 个归档文件 9 行含上游自带禁用字面量，节选与自写文档均已避开。`SHA256SUMS.txt` 90 行、10,413 字节，自身 SHA-256 为 `4198207f1303f44f98c2870423c16c409c478bb68808d2f964f3de0ebdc59f5a`。
 - 仅登记未复制：766 个未选合规候选与 24 个非合规条目（非合规条目由含 CR 的 23 个、非 UTF-8 的 24 个、不小于 5 MB 的 1 个 `src/vmm/src/test_utils/mock_resources/test_noisy_elf.bin` 等条件重叠后合计 24 个；另有 38 个合法 UTF-8 文本无末尾换行，它们仍属合规候选但未归档，归档的 90 个文件全部有末尾换行）、构建与测试工具链、KVM、libseccomp、第三方系统组件、检测规则语法与外部公告；理由与替代说明见[来源说明](../../../参考资料/来源说明/红队与对抗/Firecracker微虚拟机与隔离边界.md)。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

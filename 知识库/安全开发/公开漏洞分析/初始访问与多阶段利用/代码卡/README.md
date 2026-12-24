@@ -21,3 +21,9 @@
 - [Suricata 流量检测](../../../../检测响应/Suricata流量检测/README.md)
 - [数据契约](../../../../../项目文档/数据契约.md)
 - [RED-HANDOFF](../../../../../RED-HANDOFF.md)
+
+<!-- kb-navigation:start -->
+
+- [SMTP-smuggling与SaaS发信.md](SMTP-smuggling与SaaS发信.md)
+
+<!-- kb-navigation:end -->

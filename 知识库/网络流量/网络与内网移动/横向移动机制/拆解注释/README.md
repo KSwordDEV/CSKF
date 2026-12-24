@@ -11,3 +11,13 @@
 | [WinRM与WMI安全配置文档注释.md](WinRM与WMI安全配置文档注释.md) | `上游原文/win32/desktop-src/WinRM/authentication-for-remote-connections.md`、`installation-and-configuration-for-windows-remote-management.md`、`quotas.md`；`WmiSdk/creating-processes-remotely.md`、`securing-a-remote-wmi-connection.md`、`tracing-wmi-activity.md`、`logging-wmi-activity.md`；`com/enabledcom.md`、`launchpermission.md`、`defaultlaunchpermission.md`；`Services/service-security-and-access-rights.md`、`installing-a-service.md`；`TaskSchd/taskfolder-registertask.md`、`security-contexts-for-running-tasks.md` | §3.1、§3.3、§3.4、§3.5、§7、§8 | WinRM 默认认证与准入、`quickconfig` 与配额、`Win32_Process.Create` 不可交互与权限、WMI ETW 通道、`EnableDCOM`/`LaunchPermission`/`DefaultLaunchPermission` 优先级、SCM 访问位、`TASK_LOGON_*` 与默认 DACL |
 
 补充：`wmiexec.py` 与 `atexec.py` 的逐行注释未单独成篇，其关键行（`wmiexec.py:45,69-118,127,254-297`、`atexec.py:65,116-125,128-139,141-185,189-253`）已在 [机制与源码拆解.md](../机制与源码拆解.md) §4.3、§4.4、§6.3、§6.6 中以行号逐段说明；接口侧见 [SCMR与TSCH-RPC接口注释.md](SCMR与TSCH-RPC接口注释.md)。
+
+<!-- kb-navigation:start -->
+
+- [DCOM-Exec三大对象激活链注释.md](DCOM-Exec三大对象激活链注释.md)
+- [SCMR与TSCH-RPC接口注释.md](SCMR与TSCH-RPC接口注释.md)
+- [WinRM与WMI安全配置文档注释.md](WinRM与WMI安全配置文档注释.md)
+- [psexec与smbexec服务执行链注释.md](psexec与smbexec服务执行链注释.md)
+- [winrmattack-WSMan协议交互注释.md](winrmattack-WSMan协议交互注释.md)
+
+<!-- kb-navigation:end -->

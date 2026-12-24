@@ -49,3 +49,23 @@
 ## 来源与许可
 
 本目录卡片为原创，采用 MIT 许可；各工具版本、来源与许可信息列在对应卡片的 `来源与许可` 小节。公共导航由维护者按 [数据契约](../../../../../项目文档/数据契约.md) 合并，本目录只维护自身索引。
+
+<!-- kb-navigation:start -->
+
+- [BruteRatel公开资料.md](BruteRatel公开资料.md)
+- [CobaltStrike公开资料.md](CobaltStrike公开资料.md)
+- [DNS通道.md](DNS通道.md)
+- [Mythic.md](Mythic.md)
+- [P2P与代理链.md](P2P与代理链.md)
+- [SSH隧道.md](SSH隧道.md)
+- [Sliver.md](Sliver.md)
+- [ligolo-ng.md](ligolo-ng.md)
+- [主机侧痕迹.md](主机侧痕迹.md)
+- [其他框架静态拆解.md](其他框架静态拆解.md)
+- [指纹与Profile预检.md](指纹与Profile预检.md)
+- [指纹与观测.md](指纹与观测.md)
+- [收尾与销毁.md](收尾与销毁.md)
+- [隧道协议补全.md](隧道协议补全.md)
+- [隧道工具.md](隧道工具.md)
+
+<!-- kb-navigation:end -->

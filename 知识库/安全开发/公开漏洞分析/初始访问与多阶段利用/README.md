@@ -67,3 +67,18 @@ Windows 无 `sha256sum` 时，可用 `python -c` 读取清单逐行比较，或�
 - 机制与修复：[Web 安全漏洞机制与输入边界](../../../Web安全/漏洞机制与输入边界/README.md)、[命令执行边界](../../../Web安全/命令执行边界/README.md)、[路径与文件包含](../../../Web安全/路径与文件包含/README.md)、[SSRF 与出口控制](../../../Web安全/SSRF与出口控制/README.md)、[模板与反序列化](../../../Web安全/模板与反序列化/README.md)、[公开漏洞分析](../README.md)。
 - 检测观测：[Sigma 规则](../../../检测响应/Sigma规则/README.md)、[Sysmon 日志采集](../../../检测响应/Sysmon日志采集/README.md)、[Windows 日志分析](../../../检测响应/Windows日志分析/README.md)、[Windows 审计证据](../../../检测响应/Windows审计证据/README.md)、[Suricata 流量检测](../../../检测响应/Suricata流量检测/README.md)、[YARA 文件规则](../../../检测响应/YARA文件规则/README.md)。
 - 主机与身份：[Active Directory 目录](../../../身份权限/ActiveDirectory目录/README.md)、[Linux 审计日志](../../../Linux/审计日志/Linux审计规则与说明-Neo23x0/README.md)。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/)
+- [代码卡/](代码卡/README.md)
+- [反向代理钓鱼与AiTM/](反向代理钓鱼与AiTM/README.md)
+- [命令卡/](命令卡/README.md)
+- [局域网名称解析欺骗/](局域网名称解析欺骗/README.md)
+- [投递格式与恶意附件/](投递格式与恶意附件/README.md)
+- [01-钓鱼与用户执行测试片段拆解.md](01-钓鱼与用户执行测试片段拆解.md)
+- [02-脚本解释器测试定义注释.md](02-脚本解释器测试定义注释.md)
+- [03-远程服务与横向移动测试定义注释.md](03-远程服务与横向移动测试定义注释.md)
+- [04-Vulhub多阶段环境前提利用链与修复.md](04-Vulhub多阶段环境前提利用链与修复.md)
+
+<!-- kb-navigation:end -->

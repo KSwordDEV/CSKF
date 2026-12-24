@@ -267,3 +267,9 @@
 
 静态边界：本目录与专题全部结论来自固定标签 `version-3.55.0`（提交 `65ceee7c97b1ec3db2c2e76a78f3c254abc1d473`）的静态阅读；未安装 SQLite，未执行编译、链接、测试、Tcl 运行、CLI、SQL 解析或扩展加载，未实测任何行为；未验证提交签名或任何外部页面，也未访问网络获取额外公告。
 
+<!-- kb-navigation:start -->
+
+- [sqlite-version-3.55.0/](sqlite-version-3.55.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

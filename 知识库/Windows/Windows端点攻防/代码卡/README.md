@@ -109,3 +109,9 @@
 ## 来源与许可
 
 本页基于 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 的代码卡规划整理；原创部分采用 MIT 许可，取得日期 2026-12-22。
+
+<!-- kb-navigation:start -->
+
+- [白加黑/](白加黑/README.md)
+
+<!-- kb-navigation:end -->

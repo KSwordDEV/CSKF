@@ -51,3 +51,10 @@
 ## 许可与使用边界
 
 归档为 GPLv3 许可的未修改原文，保留 `sliver/LICENSE` 与各文件版权声明；二次分发衍生作品须遵守 GPLv3（提供对应源码、保留声明、标注修改）。材料仅用于授权的红队演练、检测工程与防御学习。
+
+<!-- kb-navigation:start -->
+
+- [sliver/](sliver/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

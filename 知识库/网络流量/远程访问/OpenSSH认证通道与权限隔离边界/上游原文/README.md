@@ -199,3 +199,10 @@
 | `ssh-sk.c` | 23059 | 883 |
 | `ssh-pkcs11-client.c` | 12404 | 493 |
 | `sftp-usergroup.c` | 5653 | 242 |
+
+<!-- kb-navigation:start -->
+
+- [openssh-V_10_6_P2/](openssh-V_10_6_P2/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

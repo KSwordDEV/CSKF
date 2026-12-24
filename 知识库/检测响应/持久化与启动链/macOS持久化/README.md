@@ -43,3 +43,12 @@
 - 同层：[Windows 启动链全景目录](../Windows启动链全景/)、[Linux 持久化全景目录](../Linux持久化全景/)、[Windows 计划任务与系统服务](../Windows计划任务与系统服务-T1053.005-T1543.003.md)、[Linux cron 与 systemd 服务](../Linux-cron与systemd服务-T1053.003-T1543.002.md)
 - 本库相关：[终端检测机制深挖](../../终端检测机制深挖/README.md)、[检测响应/Sigma 规则](../../../检测响应/Sigma规则/README.md)、[检测响应/YARA 文件规则](../../../检测响应/YARA文件规则/README.md)、[检测响应/Suricata 流量检测](../../../检测响应/Suricata流量检测/README.md)
 - 来源说明：[macOS持久化](../../../参考资料/来源说明/红队与对抗/macOS持久化.md)
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

@@ -60,3 +60,12 @@
 ## 出处
 
 上游 BC-SECURITY/Empire `51d6a6a59c6b596b11acf8d305887c58c89b9a2e`（BSD-3-Clause）、HavocFramework/Havoc `c84f7755a8b1c0f737576bdd3a0e982a296012f1`（GPL-3.0）、its-a-feature/Mythic `94fc3df4dbfe78c7e8208099d157f48c9723b5d8`（BSD-3-Clause），源码取得日期 2026-12-20，本文档编写日期 2026-12-21。结论仅对归档提交的源码成立；未编译未运行。本文档为自行整理，引用源码时逐处标注相对路径与行号，机制出处见各节与 [来源说明](../../../参考资料/来源说明/红队与对抗/开源C2框架架构.md)。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

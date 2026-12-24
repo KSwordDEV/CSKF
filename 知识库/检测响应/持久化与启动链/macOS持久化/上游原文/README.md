@@ -42,3 +42,12 @@ sha256sum -c SHA256SUMS.txt
 ## 未归档但登记的来源
 
 Apple Support/开发者文档与 MITRE ATT&CK 页面因页面版权或仓库许可不明，仅在本库来源说明中登记 URL 与摘要，不复制正文：见 [macOS持久化来源说明](../../../../参考资料/来源说明/红队与对抗/macOS持久化.md)。
+
+<!-- kb-navigation:start -->
+
+- [atomic-red-team/](atomic-red-team/)
+- [launchd/](launchd/)
+- [opendirectory/](opendirectory/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

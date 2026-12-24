@@ -53,3 +53,12 @@
 - 相邻专题：[simdjson 解析与深度边界](../simdjson解析与深度边界/README.md)（同为二进制/文本解析边界分析，可与 Zstandard 的帧头字段、块上限与错误码模型对照）
 - 相邻专题：[RE2 正则引擎与线性时间匹配边界](../RE2正则引擎与线性时间匹配边界/README.md)（同为内存与输入边界分析，可与 Zstandard 的窗口与流式缓冲约束对照）
 - 相邻专题：[PyYAML 解析与标签构造边界](../PyYAML解析与标签构造边界/README.md)（同为不可信输入解析边界，可与 Zstandard 的字典/前缀信任模型对照）
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

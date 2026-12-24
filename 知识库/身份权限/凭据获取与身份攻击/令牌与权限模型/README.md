@@ -49,3 +49,12 @@ Windows Internals 书籍不在库内复制，仅在来源说明中保留公开�
 - 同级：[LSASS 保护与凭据读取](../LSASS保护与凭据读取/)、[Kerberos 攻击族](../Kerberos攻击族/)、[DPAPI 与浏览器凭据](../DPAPI与浏览器凭据/README.md)、[Kerberoasting 与哈希传递](../Kerberoasting与哈希传递-T1558.003-T1550.002.md)
 - 相关系列：[终端检测机制深挖](../../../检测响应/终端检测机制深挖/README.md)
 - 检测规则与日志：[Sigma 规则](../../../检测响应/Sigma规则/README.md)、[YARA 文件规则](../../../检测响应/YARA文件规则/README.md)、[Sysmon 日志采集](../../../检测响应/Sysmon日志采集/README.md)、[Windows 日志分析](../../../检测响应/Windows日志分析/README.md)、[Suricata 流量检测](../../../检测响应/Suricata流量检测/README.md)
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

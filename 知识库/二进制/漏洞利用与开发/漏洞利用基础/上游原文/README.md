@@ -27,3 +27,13 @@
 - Linux 选内核自我保护、x86 CET 影子栈、x86-64 虚拟地址布局三篇文档；未选内核构建、`/GS` 对应用户态 ASLR 文档等。
 
 更完整的许可与缺口说明见 [来源说明](../../../../参考资料/来源说明/红队与对抗/漏洞利用基础.md)。
+
+<!-- kb-navigation:start -->
+
+- [how2heap/](how2heap/README.md)
+- [linux/](linux/)
+- [microsoft-win32/](microsoft-win32/)
+- [pwntools/](pwntools/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

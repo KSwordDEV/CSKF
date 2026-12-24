@@ -306,3 +306,10 @@
 5. 静态边界：本目录仅保存上游原文、哈希清单与本说明，不包含可执行程序、构建产物、测试载荷或自动生成的检测规则；本次工作未安装、未编译、未执行、未实测 WAMR 及其依赖，所有机制与检测结论均为静态阅读所得。
 
 相关入口：[专题 README](../README.md)、[机制与源码拆解](../机制与源码拆解.md)、[检测映射](../检测映射.md)、[拆解注释索引](../拆解注释/README.md)、[SHA256SUMS.txt](SHA256SUMS.txt)、[来源说明](../../../../参考资料/来源说明/红队与对抗/WAMR运行时与WebAssembly沙箱边界.md)。
+
+<!-- kb-navigation:start -->
+
+- [wamr-2.4.6/](wamr-2.4.6/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

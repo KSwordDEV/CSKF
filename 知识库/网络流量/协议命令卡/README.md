@@ -44,3 +44,32 @@
 - 内网横向中的信息收集卡：[横向移动机制/命令卡/信息收集](../网络与内网移动/横向移动机制/命令卡/信息收集/README.md)。
 - 攻击面扫描卡：[扫描与结果判读](../../Web安全/扫描与结果判读/README.md)。
 - 身份与证书：见 `知识库/身份权限/` 相关专题。
+
+<!-- kb-navigation:start -->
+
+- [BPF过滤.md](BPF过滤.md)
+- [DNS批量.md](DNS批量.md)
+- [DNS校验.md](DNS校验.md)
+- [IPv6检查.md](IPv6检查.md)
+- [SMB观察.md](SMB观察.md)
+- [SuricataEVE.md](SuricataEVE.md)
+- [Suricata运行.md](Suricata运行.md)
+- [Suricata配置.md](Suricata配置.md)
+- [TLS握手.md](TLS握手.md)
+- [Zeek日志关联.md](Zeek日志关联.md)
+- [Zeek脚本.md](Zeek脚本.md)
+- [Zeek运行.md](Zeek运行.md)
+- [dig排查.md](dig排查.md)
+- [tcpdump基础.md](tcpdump基础.md)
+- [tshark字段提取.md](tshark字段提取.md)
+- [tshark读取.md](tshark读取.md)
+- [代理出口检查.md](代理出口检查.md)
+- [协议还原.md](协议还原.md)
+- [抓包轮转.md](抓包轮转.md)
+- [显示过滤器.md](显示过滤器.md)
+- [样本脱敏.md](样本脱敏.md)
+- [流跟踪与重组.md](流跟踪与重组.md)
+- [端口连通性.md](端口连通性.md)
+- [隧道与转发.md](隧道与转发.md)
+
+<!-- kb-navigation:end -->

@@ -2,9 +2,9 @@
 
 <!-- kb-navigation:start -->
 
-- [b64decoder/](b64decoder/README.md)
-- [echo-as-a-service/](echo-as-a-service/README.md)
-- [gunzip-as-a-service/](gunzip-as-a-service/README.md)
-- [lejit/](lejit/README.md)
+- [b64decoder/](b64decoder/)
+- [echo-as-a-service/](echo-as-a-service/)
+- [gunzip-as-a-service/](gunzip-as-a-service/)
+- [lejit/](lejit/)
 
 <!-- kb-navigation:end -->

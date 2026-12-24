@@ -57,3 +57,15 @@
 - 上游仓库：<https://github.com/electron/electron>，标签 `v45.8.2`，提交 `829b69e8cb3579771a0412e5ba35f46aabc55de8`，取得日期 2026-12-21，许可 MIT。
 - 选取文件与原文对应：[上游原文/README.md](上游原文/README.md)、[上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt)。
 - 本页为项目自行补写，许可 MIT。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [Electron：IPC 订阅只把校验后的数值交给页面回调.md](Electron：IPC%20订阅只把校验后的数值交给页面回调.md)
+- [Electron：preload 只暴露一个固定 IPC 能力.md](Electron：preload%20只暴露一个固定%20IPC%20能力.md)
+- [Electron：主进程同时校验 IPC 窗口、主框架与来源.md](Electron：主进程同时校验%20IPC%20窗口、主框架与来源.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

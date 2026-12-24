@@ -41,3 +41,12 @@
 - 同层专题：[用户态钩子与解除](../用户态钩子与解除/)（目录）、[直接与间接系统调用](../直接与间接系统调用/README.md)、[睡眠混淆与内存加密](../睡眠混淆与内存加密/)（目录）
 - 相关方向：[EDR 对抗与终端监控](../../EDR对抗与终端监控/README.md)、[免杀与终端规避](../../免杀与终端规避/README.md)、[终端检测机制官方文档](../../终端检测机制官方文档/README.md)
 - 检测规则：[Sigma 规则](../../../检测响应/Sigma规则/README.md)、[YARA 文件规则](../../../检测响应/YARA文件规则/README.md)、[Sysmon 日志采集](../../../检测响应/Sysmon日志采集/README.md)、[Windows 日志分析](../../../检测响应/Windows日志分析/README.md)、[Suricata 流量检测](../../../检测响应/Suricata流量检测/README.md)
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

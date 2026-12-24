@@ -5,3 +5,10 @@
 在实验根目录运行 `python3 -B scripts/reproduce.py --out my-run` 可从 [data](../data/README.md) 重新计算。运行 `python3 -B scripts/test_analysis.py` 会逐对象比较结果，并检查反例。
 
 结果仅适用于[报告](../README.md)列出的观测条件。2026 年 12 月 22 日，MIT 许可。
+
+<!-- kb-navigation:start -->
+
+- [points.json](points.json)
+- [summary.json](summary.json)
+
+<!-- kb-navigation:end -->

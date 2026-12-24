@@ -34,3 +34,16 @@
 ## 来源与许可
 
 本目录文档为项目补写，采用 MIT 许可；命令行为在 Windows 10 Pro 19045 隔离环境的 PowerShell 5.1/7 与本地工具中验证，第三方工具按各自许可使用。
+
+<!-- kb-navigation:start -->
+
+- [CET兼容性.md](CET兼容性.md)
+- [EDR-FREEZE与BYOI.md](EDR-FREEZE与BYOI.md)
+- [EDR杀手生态.md](EDR杀手生态.md)
+- [产品版本矩阵.md](产品版本矩阵.md)
+- [多引擎矩阵.md](多引擎矩阵.md)
+- [检测映射.md](检测映射.md)
+- [静态免杀补遗.md](静态免杀补遗.md)
+- [驱动信任缺口.md](驱动信任缺口.md)
+
+<!-- kb-navigation:end -->

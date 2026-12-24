@@ -199,3 +199,10 @@
 | `src/tool_operate.c` | 78985 | 2651 |
 | `src/tool_parsecfg.c` | 12221 | 410 |
 | `src/tool_urlglob.c` | 23798 | 819 |
+
+<!-- kb-navigation:start -->
+
+- [curl-8_24_0/](curl-8_24_0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

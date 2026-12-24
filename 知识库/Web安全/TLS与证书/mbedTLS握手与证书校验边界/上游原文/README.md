@@ -289,3 +289,10 @@
 ## 静态边界声明
 
 本专题全部结论来自固定提交的静态阅读、文本统计与哈希计算；未安装、未编译、未启动或执行 Mbed TLS、PSA 密码实现、示例程序、诊断工具、CMake、Python、Perl、编译器、测试或任何依赖；未执行任何握手、0-RTT、证书解析、链验证、记录解密、模糊测试、CLI 调用或网络探测；全部行为判断未执行、未实测。
+
+<!-- kb-navigation:start -->
+
+- [mbedtls-4.3.0/](mbedtls-4.3.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

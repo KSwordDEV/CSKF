@@ -162,3 +162,10 @@
 - [拆解注释索引](../拆解注释/README.md)
 - [SHA256SUMS.txt](SHA256SUMS.txt)
 - [来源说明](../../../../参考资料/来源说明/红队与对抗/Jackson多态反序列化与默认类型边界.md)
+
+<!-- kb-navigation:start -->
+
+- [jackson-databind-3.3.1/](jackson-databind-3.3.1/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

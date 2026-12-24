@@ -52,3 +52,12 @@
 ## 出处
 
 本页为库内自写，未复制外部文章正文。上游仓库地址、固定提交、许可与校验见 [上游原文/README.md](上游原文/README.md)、[上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt) 与 [来源说明](../../../参考资料/来源说明/红队与对抗/用户态钩子与解除.md)；Linux 侧对照引用库内 [公开文章与工具选编/UnhookingLinuxEdr](../../../参考资料/引用原文/公开文章与工具选编/UnhookingLinuxEdr/readme.txt)。取得日期 2026-12-20。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

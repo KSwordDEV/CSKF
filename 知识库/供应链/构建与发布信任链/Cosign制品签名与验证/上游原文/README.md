@@ -133,3 +133,10 @@
 | 90 | `Cosign-v3.1.7/pkg/providers/filesystem/filesystem.go` | 1,543 | 54 | `9dce75449d455f6e` |
 
 说明：文件清单按归档选取顺序列出 90 个内容文件，不含本 `README.md` 与 `SHA256SUMS.txt`；字节数与行数按归档原始字节统计（行数按 LF 分行、与 CRLF 实际行数一致），SHA-256 仅列前 16 位，完整值见 [`SHA256SUMS.txt`](SHA256SUMS.txt)。需要复核许可原文时查阅 [`Cosign-v3.1.7/LICENSE`](Cosign-v3.1.7/LICENSE)；专题主文见 [`../机制与源码拆解.md`](../机制与源码拆解.md)。
+
+<!-- kb-navigation:start -->
+
+- [Cosign-v3.1.7/](Cosign-v3.1.7/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

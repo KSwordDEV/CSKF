@@ -676,6 +676,17 @@ def readable_link(name: str) -> str:
 
 def generate_navigation(root: Path) -> int:
     """从可发布文件生成 README；保留手写说明，只替换工具自己的标记区。"""
+    def read_exact(path: Path) -> str:
+        # 知识库按 -text 保存，不能经文本模式把 CRLF 与 LF 混排统一掉。
+        return path.read_bytes().decode('utf-8')
+
+    def dominant_newline(text: str) -> str:
+        crlf = text.count('\r\n')
+        return '\r\n' if crlf and crlf >= text.count('\n') - crlf else '\n'
+
+    def write_exact(path: Path, content: str) -> None:
+        path.write_bytes(content.encode('utf-8'))
+
     root = root.resolve()
     base = root / '知识库'
     present = list(visible_files(base))
@@ -703,12 +714,13 @@ def generate_navigation(root: Path) -> int:
             # 某目录改成仅本地材料后，清理旧的机器区块，不创建空的公开入口，
             # 不删除文件，也不删原有手写导读。
             if readme.exists():
-                previous = readme.read_text(encoding='utf-8')
+                previous = read_exact(readme)
                 if NAV_START in previous and NAV_END in previous:
                     start, end = previous.index(NAV_START), previous.index(NAV_END) + len(NAV_END)
-                    content = (previous[:start] + previous[end:]).rstrip() + '\n'
+                    newline = dominant_newline(previous[start:end])
+                    content = (previous[:start] + previous[end:]).rstrip() + newline
                     if content != previous:
-                        readme.write_text(content, encoding='utf-8')
+                        write_exact(readme, content)
                         changed += 1
             continue
         entries = []
@@ -716,21 +728,29 @@ def generate_navigation(root: Path) -> int:
             if child.is_dir() and child in folders:
                 target = readable_link(child.name) + '/'
                 child_readme = child / 'README.md'
+                has_exact_readme = any(path.name == 'README.md' for path in child.iterdir())
                 can_generate = not read_only_material(child_readme, originals, original_folders)
-                if child_readme not in ignored and (child_readme.is_file() or can_generate):
+                if child_readme not in ignored and (has_exact_readme or can_generate):
                     target += 'README.md'
                 entries.append(f'- [{child.name}/]({target})')
             elif child in files:
                 entries.append(f'- [{child.name}]({readable_link(child.name)})')
-        block = NAV_START + '\n\n' + '\n'.join(entries) + '\n\n' + NAV_END
-        previous = readme.read_text(encoding='utf-8') if readme.exists() else '# ' + folder.name + '\n'
+        previous = read_exact(readme) if readme.exists() else ''
         if NAV_START in previous and NAV_END in previous:
             start, end = previous.index(NAV_START), previous.index(NAV_END) + len(NAV_END)
-            content = previous[:start] + block + previous[end:]
+            newline = dominant_newline(previous[start:end])
         else:
-            content = previous.rstrip() + '\n\n' + block + '\n'
+            newline = dominant_newline(previous) if previous else '\n'
+        block = NAV_START + newline + newline + newline.join(entries) + newline + newline + NAV_END
+        if readme.exists():
+            if NAV_START in previous and NAV_END in previous:
+                content = previous[:start] + block + previous[end:]
+            else:
+                content = previous.rstrip() + newline + newline + block + newline
+        else:
+            content = '# ' + folder.name + newline + newline + block + newline
         if content != previous:
-            readme.write_text(content, encoding='utf-8')
+            write_exact(readme, content)
             changed += 1
     return changed
 

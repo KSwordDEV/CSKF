@@ -50,3 +50,12 @@
 - 上级导航：[HTTP协议](../README.md)、[Web安全](../../README.md)
 - 相邻专题：[nghttp2 帧解析与 HPACK 边界](../nghttp2帧解析与HPACK边界/README.md)（HTTP/2 帧与 HPACK 边界，可与本专题的 h2 衔接、头剥离与流控/取消观测对照）
 - 相邻专题：[QUIC 传输与流控边界](../QUIC传输与流控边界/README.md)（传输层流控与连接迁移边界，可与本专题的 HTTP/2 流控、连接关闭与超时观测对照）
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

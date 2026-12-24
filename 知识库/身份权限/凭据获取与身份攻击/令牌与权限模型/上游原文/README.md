@@ -65,3 +65,13 @@
 
 - 本目录内容用于静态阅读、机制对照与检测研究；未编译或运行任何示例，未执行任何令牌、UAC、命名管道或服务操作。
 - 各来源许可不同，再分发时分别遵守 CC BY 4.0 署名、MIT 版权与许可声明、DRL 1.1 以及 MITRE ATT&CK 使用条款。
+
+<!-- kb-navigation:start -->
+
+- [Windows-classic-samples/](Windows-classic-samples/)
+- [mitre-attack-cti/](mitre-attack-cti/)
+- [sigma/](sigma/)
+- [win32/](win32/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

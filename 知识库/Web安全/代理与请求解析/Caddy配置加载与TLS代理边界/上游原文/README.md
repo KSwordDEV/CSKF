@@ -254,3 +254,10 @@
 分组小计：9 个文件、73,653 字节、2,883 行。
 
 总计：90 个文件、1,571,545 字节、48,208 行；单文件最大 `modules/caddyhttp/reverseproxy/reverseproxy.go`（82,613 字节、2,205 行）。
+
+<!-- kb-navigation:start -->
+
+- [caddy-v2.11.9/](caddy-v2.11.9/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

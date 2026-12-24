@@ -52,3 +52,12 @@
 - 相邻专题：[RE2 正则引擎与线性时间匹配边界](../RE2正则引擎与线性时间匹配边界/README.md)（同属解析器与线性/边界分析，可与 simdjson 的 Stage 1 索引、错误模型与内存预算对照）
 - 相邻专题：[PyYAML 解析与标签构造边界](../PyYAML解析与标签构造边界/README.md)（同属解析与构造边界，可与 simdjson 的标签/标量解析与错误返回对照）
 - 相邻专题：[Jinja 模板渲染与沙箱边界](../../模板与反序列化/Jinja模板渲染与沙箱边界/README.md)（渲染与沙箱边界，可与 simdjson 的 On-Demand 按需校验与深度限制对照）
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

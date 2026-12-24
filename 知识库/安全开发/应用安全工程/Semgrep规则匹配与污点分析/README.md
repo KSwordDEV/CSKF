@@ -50,3 +50,12 @@
 - 上级导航：[应用安全工程](../README.md)
 - 相邻专题：[OWASP安全速查手册](../OWASP安全速查手册/README.md)（应用安全基线与控制项，可与 Semgrep 规则检查的开发期检测对照）
 - 相邻专题：[Presidio敏感信息识别与匿名化](../数据安全与隐私/Presidio敏感信息识别与匿名化/README.md)（数据流与敏感信息识别，可与污点源/汇建模对照）
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

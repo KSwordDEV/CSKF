@@ -6,3 +6,10 @@
 | --- | --- | --- |
 | [OSSEM 与 ATT&CK 数据源模型拆解](OSSEM与ATT&CK数据源模型拆解.md) | `OSSEM-DM/process_created_process.yml`、`process_created_file.yml`、`attack-datasources/process.yml` | 实体-行为-事件映射关系、Windows 4688 与 Sysmon 对照及 `information`/`activity` 组件划分 |
 | [KrabsETW 用户态订阅实现拆解](KrabsETW用户态订阅实现拆解.md) | `krabsetw/user_trace_001.cpp`、`krabsetw/etw.hpp` | `StartTrace`/`OpenTrace`/`EnableTraceEx2`/`ProcessTrace` 生命周期与用户态 ETW 订阅边界 |
+
+<!-- kb-navigation:start -->
+
+- [KrabsETW用户态订阅实现拆解.md](KrabsETW用户态订阅实现拆解.md)
+- [OSSEM与ATT&CK数据源模型拆解.md](OSSEM与ATT&CK数据源模型拆解.md)
+
+<!-- kb-navigation:end -->

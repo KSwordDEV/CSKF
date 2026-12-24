@@ -69,3 +69,33 @@
 
 - Metasploit Framework 6.5.7-dev、msfvenom、PostgreSQL 在 Kali GNU/Linux Rolling 2026.3 实测；Metasploit Framework 为 BSD-3-Clause（Rapid7）。
 - 靶场配置、脚本与原始输出在 `work/redteam/lab-20261224/`（本地，被 `.gitignore` 忽略）。
+
+<!-- kb-navigation:start -->
+
+- [Meterpreter凭据.md](Meterpreter凭据.md)
+- [Meterpreter基础.md](Meterpreter基础.md)
+- [Meterpreter提权.md](Meterpreter提权.md)
+- [Meterpreter文件.md](Meterpreter文件.md)
+- [Meterpreter网络.md](Meterpreter网络.md)
+- [Payload选择.md](Payload选择.md)
+- [msfvenom基础.md](msfvenom基础.md)
+- [msfvenom格式.md](msfvenom格式.md)
+- [msfvenom编码.md](msfvenom编码.md)
+- [会话管理.md](会话管理.md)
+- [后渗透模块.md](后渗透模块.md)
+- [启动与工作区.md](启动与工作区.md)
+- [失败判读.md](失败判读.md)
+- [执行模块.md](执行模块.md)
+- [持久化模块.md](持久化模块.md)
+- [搜索与模块信息.md](搜索与模块信息.md)
+- [日志与证据.md](日志与证据.md)
+- [版本与依赖.md](版本与依赖.md)
+- [监听Handler.md](监听Handler.md)
+- [目标与参数.md](目标与参数.md)
+- [资源脚本.md](资源脚本.md)
+- [路由与代理.md](路由与代理.md)
+- [载荷检查.md](载荷检查.md)
+- [辅助扫描模块.md](辅助扫描模块.md)
+- [进程迁移.md](进程迁移.md)
+
+<!-- kb-navigation:end -->

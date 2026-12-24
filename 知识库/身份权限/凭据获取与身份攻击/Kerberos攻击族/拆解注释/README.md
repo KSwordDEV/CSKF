@@ -24,3 +24,13 @@
 - 机制全貌：[机制与源码拆解.md](../机制与源码拆解.md)
 - 检测对应：[检测映射.md](../检测映射.md)
 - 来源与许可：[上游原文/README.md](../上游原文/README.md)、[上游原文/SHA256SUMS.txt](../上游原文/SHA256SUMS.txt)
+
+<!-- kb-navigation:start -->
+
+- [01-as-rep-roasting.md](01-as-rep-roasting.md)
+- [02-kerberoasting.md](02-kerberoasting.md)
+- [03-forge-ticket.md](03-forge-ticket.md)
+- [04-s4u-delegation.md](04-s4u-delegation.md)
+- [05-ticket-request-chain.md](05-ticket-request-chain.md)
+
+<!-- kb-navigation:end -->

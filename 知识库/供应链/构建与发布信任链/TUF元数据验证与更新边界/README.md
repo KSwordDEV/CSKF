@@ -68,3 +68,12 @@
 - 上游仓库：<https://github.com/theupdateframework/python-tuf>，标签 `v7.0.1`（annotated 标签对象 `c162c6113b90e26f6bffc81c59310384d68dcdd2`），解引用提交 `49eb1da48c58cf0cbb0f2e490f7ad39fbd8c1f15`，取得与归档日期 2026-12-23，许可 `MIT OR Apache-2.0`。
 - 选取文件与原文对应：[上游原文/README.md](上游原文/README.md)、[上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt)、[来源说明](../../../参考资料/来源说明/红队与对抗/TUF元数据验证与更新边界.md)。
 - 本页为项目自行补写，许可 MIT；内容为静态阅读与文本分析，未安装、未执行、未实测。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

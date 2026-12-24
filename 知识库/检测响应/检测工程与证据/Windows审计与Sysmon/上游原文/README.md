@@ -12,3 +12,13 @@
 | `sigma/` | <https://github.com/SigmaHQ/sigma> | `5ba74f214919cf937f1f1c37ea0044940913eca0` | DRL-1.1（`sigma/LICENSE`） | 2 |
 
 合计 13 个文件，取得日期均为 **2026-12-21**。完整校验值见 [SHA256SUMS.txt](SHA256SUMS.txt)。
+
+<!-- kb-navigation:start -->
+
+- [EnableWindowsLogSettings/](EnableWindowsLogSettings/)
+- [palantir-wef/](palantir-wef/)
+- [sigma/](sigma/)
+- [sysmon-modular/](sysmon-modular/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

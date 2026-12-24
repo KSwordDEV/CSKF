@@ -146,3 +146,10 @@
 - 行数按 LF 分行统计；CRLF 文件的回车符不计入行分隔。归档字节与行尾以此目录实际文件为准，SHA-256 清单按原始字节计算。完整 SHA-256 以 `SHA256SUMS.txt` 为准，表中只列前 16 位便于快速核对。
 - 原文版权头与 `LICENSE`（MIT 及第三方条款）保留原样；引用或再分发请遵守该许可。
 - 本目录 `README.md` 由项目自行补写（许可 MIT），不在 `SHA256SUMS.txt` 中。
+
+<!-- kb-navigation:start -->
+
+- [Sparkle-2.11.0/](Sparkle-2.11.0/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

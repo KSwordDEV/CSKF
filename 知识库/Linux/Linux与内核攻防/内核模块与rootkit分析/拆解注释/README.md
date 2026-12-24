@@ -24,3 +24,12 @@
 
 - 各篇上游许可与固定提交见 [上游原文/README.md](../上游原文/README.md) 与 [来源说明](../../../../参考资料/来源说明/红队与对抗/内核模块与rootkit分析.md)。
 - 引用行号对应固定提交的原文；上游更新后行号可能漂移。
+
+<!-- kb-navigation:start -->
+
+- [diamorphine-系统调用表与隐藏机制.md](diamorphine-系统调用表与隐藏机制.md)
+- [ftrace-hook-ftrace挂钩与防递归.md](ftrace-hook-ftrace挂钩与防递归.md)
+- [kmod-insmod与lsmod的用户态路径.md](kmod-insmod与lsmod的用户态路径.md)
+- [lime-内存取证模块与内存导出.md](lime-内存取证模块与内存导出.md)
+
+<!-- kb-navigation:end -->

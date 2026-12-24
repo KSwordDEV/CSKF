@@ -58,3 +58,12 @@
 ---
 
 出处：<https://github.com/envoyproxy/envoy>，标签 `v1.40.2`，提交 `b2d89e0ae53916f28770771fbdd49c5c99c5c5a2`，提交作者日期 `2026-10-27T00:33:10Z`；上游归档按 Apache License 2.0，自写文档按本库 MIT 许可；取得日期：2026-12-22。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

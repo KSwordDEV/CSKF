@@ -159,3 +159,10 @@
 | `python/re2_test.py` | 19325 | 495 |
 | `python/setup.py` | 5730 | 159 |
 | `python/toolchains/generate.py` | 2417 | 100 |
+
+<!-- kb-navigation:start -->
+
+- [re2-2026-12-08/](re2-2026-12-08/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

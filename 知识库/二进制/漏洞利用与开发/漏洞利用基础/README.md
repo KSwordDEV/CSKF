@@ -49,3 +49,16 @@
 ## 出处与许可
 
 原创正文与拆解注释采用项目 MIT 许可；上游原文、引用片段与许可文件按各自原许可归属，保留版权与许可文本。上游固定提交与校验值见 [上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt)。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [内存破坏与常见漏洞类型.md](内存破坏与常见漏洞类型.md)
+- [堆利用基础.md](堆利用基础.md)
+- [栈溢出与ROP.md](栈溢出与ROP.md)
+- [检测映射.md](检测映射.md)
+- [缓解机制-Windows与Linux.md](缓解机制-Windows与Linux.md)
+- [调试与实验记录.md](调试与实验记录.md)
+
+<!-- kb-navigation:end -->

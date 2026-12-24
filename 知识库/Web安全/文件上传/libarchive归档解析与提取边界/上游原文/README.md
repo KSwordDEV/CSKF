@@ -166,3 +166,9 @@
 - `libarchive-v3.8.12/unzip/bsdunzip.1` — 5,360 字节 / 202 行
 - `libarchive-v3.8.12/unzip/bsdunzip.c` — 32,048 字节 / 1,433 行
 
+<!-- kb-navigation:start -->
+
+- [libarchive-v3.8.12/](libarchive-v3.8.12/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

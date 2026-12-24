@@ -52,3 +52,13 @@
 - 许可：MIT，上游 `LICENSE.txt` 原文保留在 [AtomicRedTeam/LICENSE.txt](AtomicRedTeam/LICENSE.txt)（Copyright (c) 2018 Red Canary, Inc.）。T1014 的 `src/Linux/T1014.c` 另标 `MODULE_LICENSE("GPL")`，原文保留。
 - 完整来源说明：[AtomicRedTeam-免杀与内存.md](../../参考资料/来源说明/红队与对抗/AtomicRedTeam-免杀与内存.md)。
 - 本页表格、中文注释与导读为库内补写；上游 YAML、Markdown 与源码为原文。
+
+<!-- kb-navigation:start -->
+
+- [AtomicRedTeam/](AtomicRedTeam/README.md)
+- [T1014-内核模块加载测试注释.md](T1014-内核模块加载测试注释.md)
+- [T1070-痕迹清理与时间戳篡改测试注释.md](T1070-痕迹清理与时间戳篡改测试注释.md)
+- [T1112-注册表篡改与终端遥测削弱注释.md](T1112-注册表篡改与终端遥测削弱注释.md)
+- [T1564-隐藏文件流与排除路径测试注释.md](T1564-隐藏文件流与排除路径测试注释.md)
+
+<!-- kb-navigation:end -->

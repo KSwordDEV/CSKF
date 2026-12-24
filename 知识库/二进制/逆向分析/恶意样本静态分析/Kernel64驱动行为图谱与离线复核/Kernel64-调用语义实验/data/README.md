@@ -17,3 +17,10 @@
 | [classroom.jsonl](classroom.jsonl) | 12 行 | 合成练习，由 `convert.py --demo` 生成，未计入样本实测 |
 
 数据表按 UTF-8 读取。CSV 数量均不含表头。计数有不同的单位，逐事件表是示例子集。引用与许可见[来源](../对照与来源.md)。
+
+<!-- kb-navigation:start -->
+
+- [histograms.json](histograms.json)
+- [identity.json](identity.json)
+
+<!-- kb-navigation:end -->

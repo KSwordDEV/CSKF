@@ -33,3 +33,13 @@
 1. 在仓库根用固定提交与上游路径比对：`git -C <上游克隆> show 33474b711d73750e9b912e0a4f5daf22cb9aff4d:<路径>`（cert-manager）或 `d2b8e492c7a99bc69a85fb6ca666ea960c60cecf:<路径>`（trust-manager）与 `上游原文/...` 下同名文件比对；或直接按 `上游原文/SHA256SUMS.txt` 校验原文未被改动。
 2. 本目录代码块是节选，含省略号与少量排版调整；逐行核对以 `上游原文/` 文件为准。注释中提到的行号均可在对应原文的该行附近找到对应语句。
 3. 注释中的行为判断仅来自静态代码阅读；涉及实际时序、事件触发次数、ACME 服务器交互、Kubernetes 准入校验与告警效果的内容均未实测，已在主文第 11 章统一标注。
+
+<!-- kb-navigation:start -->
+
+- [01-Certificate API与续期密钥字段注释.md](01-Certificate%20API与续期密钥字段注释.md)
+- [02-续期时刻与触发策略注释.md](02-续期时刻与触发策略注释.md)
+- [03-触发控制与密钥轮换注释.md](03-触发控制与密钥轮换注释.md)
+- [04-Secret写入与ARI轮询注释.md](04-Secret写入与ARI轮询注释.md)
+- [05-trust-manager信任束与迁移注释.md](05-trust-manager信任束与迁移注释.md)
+
+<!-- kb-navigation:end -->

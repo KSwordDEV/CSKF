@@ -60,3 +60,12 @@
 - 相邻方向：[免杀与终端规避](../../免杀与终端规避/README.md)、[EDR 对抗与终端监控](../../EDR对抗与终端监控/README.md)、[终端检测机制官方文档](../../终端检测机制官方文档/README.md)
 - 检测规则：[Sigma 规则](../../../检测响应/Sigma规则/README.md)、[YARA 文件规则](../../../检测响应/YARA文件规则/README.md)、[Sysmon 日志采集](../../../检测响应/Sysmon日志采集/README.md)、[Windows 日志分析](../../../检测响应/Windows日志分析/README.md)
 - 来源说明：[终端篡改与驱动滥用](../../../参考资料/来源说明/红队与对抗/终端篡改与驱动滥用.md)
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

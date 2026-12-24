@@ -24,3 +24,13 @@
 | 第 7.1–7.2 节 DNS 编码 | `dnscat2-DNS隧道编码注释.md` |
 | 第 7.3 节 包格式 | `dnscat2-包格式与帧解析注释.md` |
 | 第 7.5 节 加密与签名 | `dnscat2-加密与签名注释.md` |
+
+<!-- kb-navigation:start -->
+
+- [JA3与JA4指纹构造注释.md](JA3与JA4指纹构造注释.md)
+- [Malleable-C2-jQuery-profile注释.md](Malleable-C2-jQuery-profile注释.md)
+- [dnscat2-DNS隧道编码注释.md](dnscat2-DNS隧道编码注释.md)
+- [dnscat2-加密与签名注释.md](dnscat2-加密与签名注释.md)
+- [dnscat2-包格式与帧解析注释.md](dnscat2-包格式与帧解析注释.md)
+
+<!-- kb-navigation:end -->

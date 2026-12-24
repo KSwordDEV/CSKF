@@ -21,3 +21,12 @@
 ## 出处
 
 上游源码：BC-SECURITY/Empire `51d6a6a59c6b596b11acf8d305887c58c89b9a2e`（BSD-3-Clause）、HavocFramework/Havoc `c84f7755a8b1c0f737576bdd3a0e982a296012f1`（GPL-3.0）、its-a-feature/Mythic `94fc3df4dbfe78c7e8208099d157f48c9723b5d8`（BSD-3-Clause）。本文为自行整理的注释，与主文互为索引。取得日期 2026-12-20，编写日期 2026-12-21。静态阅读，未编译未运行。
+
+<!-- kb-navigation:start -->
+
+- [Payload生成与构建.md](Payload生成与构建.md)
+- [Profile与模块机制.md](Profile与模块机制.md)
+- [任务模型与报文往返.md](任务模型与报文往返.md)
+- [加密与密钥体系.md](加密与密钥体系.md)
+
+<!-- kb-navigation:end -->

@@ -51,3 +51,16 @@ find . -type f ! -name SHA256SUMS.txt -printf '%P\0' | sort -z | xargs -0 sha256
 
 - 取得日期：2026-12-20。
 - 上游仓库、固定提交与许可见上表；每个文件的哈希见 [SHA256SUMS.txt](SHA256SUMS.txt)。
+
+<!-- kb-navigation:start -->
+
+- [MITRE-ATTACK-STIX/](MITRE-ATTACK-STIX/README.md)
+- [MicrosoftDocs-sdk-api/](MicrosoftDocs-sdk-api/)
+- [MicrosoftDocs-win32/](MicrosoftDocs-win32/)
+- [VMDE/](VMDE/README.md)
+- [al-khaser/](al-khaser/)
+- [pafish/](pafish/)
+- [windows-command-line-obfuscation/](windows-command-line-obfuscation/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

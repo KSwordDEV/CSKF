@@ -22,3 +22,10 @@
 ## 来源与许可
 
 - 项目自行补写，MIT 许可；脚本依据 Kubernetes RBAC/ServiceAccount 与 GitHub Actions/OIDC 公开文档整理，字段形状对照本地模拟端点接口，证据状态为文档核对。
+
+<!-- kb-navigation:start -->
+
+- [CI_OIDC.md](CI_OIDC.md)
+- [K8s云身份.md](K8s云身份.md)
+
+<!-- kb-navigation:end -->

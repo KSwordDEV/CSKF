@@ -20,3 +20,9 @@
 - [模糊测试资料](../../模糊测试/README.md)
 - [数据契约](../../../../项目文档/数据契约.md)
 - [RED-HANDOFF](../../../../RED-HANDOFF.md)
+
+<!-- kb-navigation:start -->
+
+- [嵌入式fuzz.md](嵌入式fuzz.md)
+
+<!-- kb-navigation:end -->

@@ -166,3 +166,10 @@
 - `libxml2-v2.15.4/shell.c` — 50,515 字节 / 1,598 行
 - `libxml2-v2.15.4/xmlcatalog.c` — 16,796 字节 / 690 行
 - `libxml2-v2.15.4/lintmain.c` — 251 字节 / 14 行
+
+<!-- kb-navigation:start -->
+
+- [libxml2-v2.15.4/](libxml2-v2.15.4/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

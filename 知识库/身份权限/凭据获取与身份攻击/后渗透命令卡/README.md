@@ -52,3 +52,36 @@
 ## 来源与许可
 
 - 项目自行补写，MIT 许可；命令依据隔离靶场中 Windows PowerShell/cmd 与 Kali WSL 工具的实测输出及官方文档核对整理。
+
+<!-- kb-navigation:start -->
+
+- [C2通道测试.md](C2通道测试.md)
+- [COM与DLL劫持.md](COM与DLL劫持.md)
+- [DPAPI与浏览器.md](DPAPI与浏览器.md)
+- [LSASS转储变体.md](LSASS转储变体.md)
+- [Linux持久化.md](Linux持久化.md)
+- [Windows持久化.md](Windows持久化.md)
+- [主机测绘.md](主机测绘.md)
+- [云CLI凭据.md](云CLI凭据.md)
+- [令牌模拟.md](令牌模拟.md)
+- [会话撤收.md](会话撤收.md)
+- [内网侦察.md](内网侦察.md)
+- [凭据分类.md](凭据分类.md)
+- [凭据文件.md](凭据文件.md)
+- [后渗透报告.md](后渗透报告.md)
+- [后门账户.md](后门账户.md)
+- [域关系确认.md](域关系确认.md)
+- [域权限维持.md](域权限维持.md)
+- [数据定位.md](数据定位.md)
+- [数据打包.md](数据打包.md)
+- [数据打包外传.md](数据打包外传.md)
+- [本地凭据收集.md](本地凭据收集.md)
+- [本机凭据搜索.md](本机凭据搜索.md)
+- [检测联动.md](检测联动.md)
+- [横向执行记录.md](横向执行记录.md)
+- [清理回滚.md](清理回滚.md)
+- [环境确认.md](环境确认.md)
+- [票据管理.md](票据管理.md)
+- [补丁与配置.md](补丁与配置.md)
+
+<!-- kb-navigation:end -->

@@ -183,3 +183,9 @@
 - 仅静态阅读；未安装、编译、启动或执行任何组件、脚本、CLI、备份、恢复、同步、维护、GC、删除或检测验证。
 - 许可与版权头保持原样；本目录不包含本库补写的机制文、注释、检测映射或来源说明，那些文件位于专题目录与参考资料目录。
 
+<!-- kb-navigation:start -->
+
+- [Velero-v1.19.0/](Velero-v1.19.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

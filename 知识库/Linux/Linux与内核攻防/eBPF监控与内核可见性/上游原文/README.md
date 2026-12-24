@@ -52,3 +52,18 @@ sha256sum -c SHA256SUMS.txt
 ## 5. 引用方式
 
 正文行号对应固定提交下的归档文件，例如 `include/uapi/linux/bpf.h:922-960` 指本目录 `linux/include/uapi/linux/bpf.h` 的第 922 至 960 行，而不是上游当前 `HEAD` 的行号（专题正文中引用时带 `linux/` 前缀，如 `linux/include/uapi/linux/bpf.h:922`）。原文与中文补写分文件保存；新增结论、验证设计和版本差异说明写在专题文档中。
+
+<!-- kb-navigation:start -->
+
+- [bad-bpf/](bad-bpf/README.md)
+- [bcc/](bcc/)
+- [cilium-ebpf/](cilium-ebpf/)
+- [falco-rules/](falco-rules/README.md)
+- [libbpf/](libbpf/)
+- [linux/](linux/)
+- [nysm/](nysm/README.md)
+- [tetragon/](tetragon/)
+- [triplecross/](triplecross/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

@@ -34,3 +34,12 @@
 
 - 相邻专题：[容器逃逸机制](../容器逃逸/README.md)、[云身份与 OAuth 滥用](../云身份与OAuth滥用/README.md)
 - 库内既有安全工程：[Kubernetes 安全工程](../../Kubernetes安全工程/官方安全文档/README.md)、[RBAC 最佳实践](../../Kubernetes集群/RBAC最佳实践/README.md)、[Pod 安全准入](../../Kubernetes集群/Pod安全准入/README.md)、[集群审计](../../Kubernetes集群/集群审计/README.md)
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

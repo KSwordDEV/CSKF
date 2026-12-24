@@ -53,3 +53,14 @@
 | `Windows-classic-samples/Samples/AmsiProvider/AmsiProvider.cpp` | [拆解注释/Windows-classic-samples-AmsiProvider注释.md](../拆解注释/Windows-classic-samples-AmsiProvider注释.md) |
 | `Windows-classic-samples/Samples/AmsiStream/AmsiStream.cpp` | [拆解注释/Windows-classic-samples-AmsiStream注释.md](../拆解注释/Windows-classic-samples-AmsiStream注释.md) |
 | `AmsiScanBufferBypass/AmsiBypass.cs`、`SharpSploit/Amsi.cs` | [拆解注释/AmsiScanBuffer补丁实现对照注释.md](../拆解注释/AmsiScanBuffer补丁实现对照注释.md) |
+
+<!-- kb-navigation:start -->
+
+- [AmsiScanBufferBypass/](AmsiScanBufferBypass/README.md)
+- [PowerShell/](PowerShell/)
+- [SharpSploit/](SharpSploit/)
+- [Windows-classic-samples/](Windows-classic-samples/)
+- [sdk-api/](sdk-api/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

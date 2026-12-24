@@ -227,3 +227,10 @@
 | `test/unit/cff_parser_spec.js` | 46,658 | 1,311 |
 | `test/unit/jpeg_stream_spec.js` | 8,617 | 251 |
 | `test/unit/metadata_spec.js` | 11,414 | 249 |
+
+<!-- kb-navigation:start -->
+
+- [pdfjs-v6.5.438/](pdfjs-v6.5.438/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

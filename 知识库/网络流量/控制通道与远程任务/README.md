@@ -42,3 +42,19 @@
 - 仅做学习归档与静态整理；不提供运行步骤，本文档与脚本不启动服务器、不生成或执行植入体、载荷与探测。
 - Sliver 上游为 GPL-3.0，Caldera 与 Stockpile 为 Apache-2.0；再分发代码或修改版本时分别遵守对应许可与署名要求，原文与 `LICENSE`/`NOTICE` 保持原样。
 - `Caldera/conf/default.yml`、`conf/agents.yml` 与 Stockpile 能力/Source YAML 中出现的口令、key 与 `#{...}` 变量均为上游演示值或待填占位符，不是本库提供的可用凭据。
+
+<!-- kb-navigation:start -->
+
+- [C2流量与协议特征/](C2流量与协议特征/README.md)
+- [Caldera/](Caldera/README.md)
+- [Sliver/](Sliver/README.md)
+- [Sliver源码架构/](Sliver源码架构/README.md)
+- [Stockpile/](Stockpile/README.md)
+- [代码卡/](代码卡/README.md)
+- [命令卡/](命令卡/README.md)
+- [开源C2框架架构/](开源C2框架架构/README.md)
+- [Caldera能力链与adversary配置注释.md](Caldera能力链与adversary配置注释.md)
+- [Sliver架构与C2配置拆解.md](Sliver架构与C2配置拆解.md)
+- [控制通道审计隔离与停止条件.md](控制通道审计隔离与停止条件.md)
+
+<!-- kb-navigation:end -->

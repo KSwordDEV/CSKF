@@ -12,3 +12,13 @@
 | `falco-rules/` | <https://github.com/falcosecurity/rules> | `e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428` | Apache-2.0（`falco-rules/LICENSE`） | 2 |
 
 合计 14 个文件，取得日期均为 **2026-12-21**。完整校验值见 [SHA256SUMS.txt](SHA256SUMS.txt)，可在当前目录运行 `sha256sum -c SHA256SUMS.txt` 复核。
+
+<!-- kb-navigation:start -->
+
+- [falco-rules/](falco-rules/)
+- [linux/](linux/)
+- [moby/](moby/)
+- [runc/](runc/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

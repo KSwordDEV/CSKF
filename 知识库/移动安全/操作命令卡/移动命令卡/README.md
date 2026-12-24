@@ -32,3 +32,23 @@
 - 所有样本、签名密钥、口令与解包产物应放在隔离工作目录，不写入仓库、日志或公开报告。
 
 相关入口：[移动端代码卡](../代码卡/README.md)、[安卓安全](../../安卓/README.md)、[安卓组件安全](../../安卓/组件安全/README.md)、[安卓权限模型](../../安卓/权限模型/README.md)、[安卓网络通信](../../安卓/网络通信/README.md)、[安卓逆向分析](../../安卓/逆向分析/README.md)、[安卓工具与调试](../../安卓/工具与调试/README.md)、[iOS](../../iOS/README.md)、[移动安全](../../README.md)、[RED-HANDOFF](../../../../RED-HANDOFF.md)、[数据契约](../../../../项目文档/数据契约.md)。
+
+<!-- kb-navigation:start -->
+
+- [ADB基础.md](ADB基础.md)
+- [APK分析.md](APK分析.md)
+- [APK签名.md](APK签名.md)
+- [WebView与深链接.md](WebView与深链接.md)
+- [iOS分析.md](iOS分析.md)
+- [iOS动态分析.md](iOS动态分析.md)
+- [objection.md](objection.md)
+- [反编译与字符串.md](反编译与字符串.md)
+- [应用包管理.md](应用包管理.md)
+- [更新与分发.md](更新与分发.md)
+- [本地存储.md](本地存储.md)
+- [模拟器与代理.md](模拟器与代理.md)
+- [移动抓包.md](移动抓包.md)
+- [组件与权限.md](组件与权限.md)
+- [证书固定.md](证书固定.md)
+
+<!-- kb-navigation:end -->

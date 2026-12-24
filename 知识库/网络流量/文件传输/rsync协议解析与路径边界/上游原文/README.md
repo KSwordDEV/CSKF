@@ -174,3 +174,10 @@
 | `support/rrsync` | 46201 | 1038 |
 | `support/rrsync.1.md` | 6852 | 191 |
 | `testsuite/rsync_proto.py` | 42342 | 1073 |
+
+<!-- kb-navigation:start -->
+
+- [rsync-v3.5.2/](rsync-v3.5.2/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

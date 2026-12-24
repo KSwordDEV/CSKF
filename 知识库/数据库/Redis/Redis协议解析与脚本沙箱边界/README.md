@@ -52,3 +52,12 @@
 - 上级目录既有专题：[Redis 7+：用 ACL DRYRUN 检查命令和键范围](../Redis%207+：用%20ACL%20DRYRUN%20检查命令和键范围.md)
 - 上级目录既有专题：[Redis：仅本机访问时显式绑定 IPv4 回环地址](../Redis：仅本机访问时显式绑定%20IPv4%20回环地址.md)
 - 上级目录既有专题：[Redis：先以禁用状态定义只读键前缀 ACL](../Redis：先以禁用状态定义只读键前缀%20ACL.md)
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

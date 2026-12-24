@@ -43,3 +43,12 @@
 - 同批相邻专题：[反向代理钓鱼与 AiTM](../反向代理钓鱼与AiTM/README.md)
 - 凭据侧衔接：[NTLM 与认证中继](../../../../身份权限/凭据获取与身份攻击/NTLM与认证中继/README.md)（名称解析投毒之后，客户端主动向响应者发起认证；能否中继还取决于 SMB 签名、LDAP 签名与通道绑定等条件）
 - 官方基线：[Microsoft 安全基线文档](../../../../参考资料/来源说明/红队与对抗/MicrosoftDocs-win32-AMSI与ETW.md) 与 `上游原文/windowsserverdocs` 中的 `osconfig-how-to-configure-security-baselines.md`
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

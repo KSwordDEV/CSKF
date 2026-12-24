@@ -342,3 +342,10 @@
 ## 取得方式与校验
 
 取得方式为浅克隆 `etcd-io/etcd` 并核对 `refs/tags/v3.7.5` 为 annotated tag（`git cat-file -p refs/tags/v3.7.5` 得标签对象 `798f159bbf658bf556149e6c34105e59568f369a`、tagger `Ivan Valdes <iv@a.ki>`、标签时间戳 `1797380899 -0800` 即 `2026-12-16T00:28:19+00:00`、消息 `v3.7.5` 并附 PGP 签名但未验证），解引用提交为 `fa584c3d18508839a18415675572391aeacd0646`，提交树 `ad7ce0e7b86d6609db078dfbad4f15b2b766c559`，父提交 `09b5ab94d9068e99c81b66b330108117129df152`，作者 `Ivan Valdes <ivan@vald.es>`、提交者 `Ivan Valdes <iv@a.ki>`，作者与提交时间均为 `1797380781 -0800`（`2026-12-16T00:26:21+00:00`），主题 `version: bump up to 3.7.5`，正文 `Signed-off-by: Ivan Valdes <iv@a.ki>` 并附未验证的 PGP 签名。90 个归档文件全部通过 `git cat-file blob HEAD:<路径>` 从固定提交对象库读取原始字节，而不是复制工作区文件，并逐文件用 `sha1("blob " + 十进制字节数 + "\0" + 原始字节)` 与对象树 blob SHA-1 复核一致；随后用 SHA-256 生成清单。90 个文件全部为 LF 换行、无 CR、无空文件、全部小于 5 MB、全部为合法 UTF-8、全部有末尾换行；未补换行、未转码、未改任何字符。以上均为静态文本与哈希核对，本专题未安装、未编译、未运行任何组件，未验证上游 PGP 签名，所有机制结论未执行、未实测。
+
+<!-- kb-navigation:start -->
+
+- [etcd-v3.7.5/](etcd-v3.7.5/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

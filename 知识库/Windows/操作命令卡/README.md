@@ -51,3 +51,28 @@
 - [检测响应/Windows日志分析](../../检测响应/Windows日志分析/README.md)
 - [数字取证/Windows痕迹](../../数字取证/Windows痕迹/README.md)
 - [数字取证/操作命令卡](../../数字取证/操作命令卡/README.md)
+
+<!-- kb-navigation:start -->
+
+- [Autoruns.md](Autoruns.md)
+- [PowerShell远程.md](PowerShell远程.md)
+- [ProcExp与Procmon.md](ProcExp与Procmon.md)
+- [Sysinternals获取.md](Sysinternals获取.md)
+- [TCPView.md](TCPView.md)
+- [auditpol.md](auditpol.md)
+- [certutil与bitsadmin.md](certutil与bitsadmin.md)
+- [handle与accesschk.md](handle与accesschk.md)
+- [icacls与takeown.md](icacls与takeown.md)
+- [net命令.md](net命令.md)
+- [reg命令.md](reg命令.md)
+- [robocopy.md](robocopy.md)
+- [schtasks.md](schtasks.md)
+- [sc命令.md](sc命令.md)
+- [sigcheck.md](sigcheck.md)
+- [wmic.md](wmic.md)
+- [事件日志工具.md](事件日志工具.md)
+- [域查询工具.md](域查询工具.md)
+- [备份与快照.md](备份与快照.md)
+- [进程与系统信息.md](进程与系统信息.md)
+
+<!-- kb-navigation:end -->

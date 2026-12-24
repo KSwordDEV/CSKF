@@ -257,3 +257,10 @@
 6. 只读核对上游对象（如保留 `sub_mosquitto` 克隆）时，可用 `git -C sub_mosquitto rev-parse v2.1.4^{}` 核对标签是否解引用到 `d69b6b757d05857fc54fd3c12628f22cf4b1540d`，并确认工作区状态为干净；本专题未在 `sub_mosquitto` 内做任何写操作、提交或清理。
 
 全部复验步骤只读本地归档文件与 Git 对象，不安装、不编译、不启动、不执行 Mosquitto 或任何工具链、测试与网络探测；归档标签与提交的 PGP 签名段未验证，所有内容均为静态阅读，未安装、未执行、未实测。
+
+<!-- kb-navigation:start -->
+
+- [mosquitto-v2.1.4/](mosquitto-v2.1.4/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

@@ -17,3 +17,10 @@
 - 查询结果可能包含账户名、bundle identifier、服务名、路径和证书信息，报告与共享材料应脱敏，不保存真实凭据或设备唯一标识。
 
 相关入口：[移动安全](../README.md)、[macOS 持久化](../../检测响应/持久化与启动链/macOS持久化/README.md)、[RED-HANDOFF](../../../RED-HANDOFF.md)、[数据契约](../../../项目文档/数据契约.md)。
+
+<!-- kb-navigation:start -->
+
+- [代码卡/](代码卡/README.md)
+- [命令卡/](命令卡/README.md)
+
+<!-- kb-navigation:end -->

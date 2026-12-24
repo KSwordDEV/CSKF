@@ -31,3 +31,9 @@
 - 上游测试 YAML、脚本与文档按原路径保存，文件大小上限 5 MB；二进制、镜像、转储和大型数据集不随库保存。
 - 中文注释与拆解文档标明上游文件位置与版本，区分上游原文、本库补写和本机实测。测试定义里的命令只作为阅读材料，导入和检索不会执行。
 - 检测与防护配合已有资料：[Sigma 规则](../检测响应/Sigma规则/README.md)、[YARA 文件规则](../检测响应/YARA文件规则/README.md)、[Sysmon 日志采集](../检测响应/Sysmon日志采集/README.md)、[Windows 审计证据](../检测响应/Windows审计证据/README.md)、[Suricata 流量检测](../检测响应/网络入侵检测/Suricata官方手册/README.md)。
+
+<!-- kb-navigation:start -->
+
+- [基础设施命令卡/](基础设施命令卡/README.md)
+
+<!-- kb-navigation:end -->

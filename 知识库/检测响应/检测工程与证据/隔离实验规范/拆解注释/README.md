@@ -7,3 +7,11 @@
 | [DetectionLab 隔离边界审计](DetectionLab隔离边界审计.md) | `DetectionLab/Vagrantfile` | 私有网段划分与默认开启的剪贴板、宿主机 DNS、公网 DNS、共享目录泄露点 |
 | [Atomic Red Team 前置与清理拆解](AtomicRedTeam前置与清理拆解.md) | `atomic-red-team/T1059.001.yaml` | `prereq_command`/`get_prereq_command` 外网依赖风险与 `cleanup_command` 覆盖局限 |
 | [FakeNet-NG 流量重定向与抓包拆解](FakeNetNG流量重定向与抓包拆解.md) | `flare-fakenet-ng/default.ini`、`windows.py` | `DivertTraffic`、`NetworkMode`、`DumpPackets` 配置与 WinDivert 拦截线程逻辑 |
+
+<!-- kb-navigation:start -->
+
+- [AtomicRedTeam前置与清理拆解.md](AtomicRedTeam前置与清理拆解.md)
+- [DetectionLab隔离边界审计.md](DetectionLab隔离边界审计.md)
+- [FakeNetNG流量重定向与抓包拆解.md](FakeNetNG流量重定向与抓包拆解.md)
+
+<!-- kb-navigation:end -->

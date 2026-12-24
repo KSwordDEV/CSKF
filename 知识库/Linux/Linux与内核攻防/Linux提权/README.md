@@ -66,3 +66,12 @@
 - PEASS-ng（linPEAS）：<https://github.com/peass-ng/PEASS-ng>，提交 `4de11b0bfd5fb1d58834172aa95afd2843d3b286`，GPL-3.0，取得日期 2026-12-20。
 - 适用条件：Linux 本地提权面，静态阅读；不构成任何主机上的可利用性结论。
 - 本专题补写文字按项目约定采用 MIT；上游原文保持其原有许可（见各 `上游原文/<仓库>/LICENSE`）。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

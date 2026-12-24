@@ -44,3 +44,12 @@
 - 同目录：[浏览器与密码管理器凭据-T1555.003-005.md](../浏览器与密码管理器凭据-T1555.003-005.md)（凭据位置与 TTP 视角）、[SAM与LSA机密-T1003.002-004.md](../SAM与LSA机密-T1003.002-004.md)（`DPAPI_SYSTEM` 所在的 LSA 机密）、[LSASS保护与凭据读取](../LSASS保护与凭据读取/机制与源码拆解.md)、[Kerberos攻击族](../Kerberos攻击族/)
 - 横向：[终端检测机制深挖](../../../检测响应/终端检测机制深挖/README.md)、[免杀与终端规避](../../../检测响应/免杀与终端规避/README.md)
 - 检测规则与日志：[Sigma 规则](../../../检测响应/Sigma规则/README.md)、[YARA 文件规则](../../../检测响应/YARA文件规则/README.md)、[Sysmon 日志采集](../../../检测响应/Sysmon日志采集/README.md)、[Windows 审计证据](../../../检测响应/Windows审计证据/README.md)
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

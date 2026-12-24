@@ -6,3 +6,14 @@
 - [Sylius LiveArg 地址 IDOR](Sylius%20LiveArg%20%E5%9C%B0%E5%9D%80%20IDOR.md)
 - [Orchard GraphQL 单项内容授权缺失](Orchard%20GraphQL%20%E5%8D%95%E9%A1%B9%E5%86%85%E5%AE%B9%E6%8E%88%E6%9D%83%E7%BC%BA%E5%A4%B1.md)
 - [graphql-ruby 异常路径放行 resolver](graphql-ruby%20%E5%BC%82%E5%B8%B8%E8%B7%AF%E5%BE%84%E6%94%BE%E8%A1%8C%20resolver.md)
+
+<!-- kb-navigation:start -->
+
+- [Orchard GraphQL 单项内容授权缺失.md](Orchard%20GraphQL%20单项内容授权缺失.md)
+- [Sentry 跨组织事件 IDOR.md](Sentry%20跨组织事件%20IDOR.md)
+- [Spree 游客地址归属错误.md](Spree%20游客地址归属错误.md)
+- [Sylius LiveArg 地址 IDOR.md](Sylius%20LiveArg%20地址%20IDOR.md)
+- [Wekan 跨看板自定义字段修改.md](Wekan%20跨看板自定义字段修改.md)
+- [graphql-ruby 异常路径放行 resolver.md](graphql-ruby%20异常路径放行%20resolver.md)
+
+<!-- kb-navigation:end -->

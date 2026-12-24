@@ -72,3 +72,12 @@
 - 上游文件与校验：[上游原文/README.md](上游原文/README.md)、[上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt)
 - 来源说明：[知识库/参考资料/来源说明/红队与对抗/Kerberos攻击族.md](../../../参考资料/来源说明/红队与对抗/Kerberos攻击族.md)
 - 交付记录：工作包 handoff 不随库发布，取得与校验说明见来源说明。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

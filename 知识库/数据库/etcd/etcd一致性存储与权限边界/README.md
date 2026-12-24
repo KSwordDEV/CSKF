@@ -43,3 +43,12 @@
 - 上游：<https://github.com/etcd-io/etcd>，标签 `v3.7.5`（annotated tag 对象 `798f159bbf658bf556149e6c34105e59568f369a`，标签者 `Ivan Valdes <iv@a.ki>`，标签时间戳 `1797380899 -0800` 即 `2026-12-16T00:28:19+00:00`，标签消息 `v3.7.5` 并附 PGP 签名、签名未验证；解引用提交 `fa584c3d18508839a18415675572391aeacd0646`，提交树 `ad7ce0e7b86d6609db078dfbad4f15b2b766c559`，父提交 `09b5ab94d9068e99c81b66b330108117129df152`，作者 `Ivan Valdes <ivan@vald.es>`、提交者 `Ivan Valdes <iv@a.ki>`，时间 `1797380781 -0800` 即 `2026-12-16T00:26:21+00:00`，主题 `version: bump up to 3.7.5`，正文 `Signed-off-by: Ivan Valdes <iv@a.ki>`），取得日期 2026-12-23。`README.md` L203-205 声明 etcd 采用 Apache 2.0 并指向 `LICENSE`；`LICENSE`（202 行、11,347 字节）为 Apache License 2.0 文本，L1 为空行、L2 为 `Apache License`、L3 为 `Version 2.0, January 2004`、L190 为 `Copyright 2013 The etcd Authors`，L192-202 为标准尾声段。所选文件保持原样，未改动任何字符。
 - 归档：`上游原文/etcd-v3.7.5/` 共 90 个文件、907,729 字节、28,926 行，单文件最大 `api/etcdserverpb/rpc_grpc.pb.go`（88,333 字节、2,137 行），全部小于 5 MB。全部通过 `git cat-file blob HEAD:<路径>` 从固定提交对象库读取原始字节并逐文件用 `sha1("blob " + 长度 + "\0" + 原始字节)` 与对象树 blob SHA-1 复核，未复制工作区副本，未检出 Git 历史与其它分支；全部为 LF 换行、无 CR、无空文件、合法 UTF-8、有末尾换行。`THREAT_MODEL.md`、`security/README.md` 与 `security/security-release-process.md` 记录部署边界与漏洞披露流程，`Documentation/postmortems/v3.5-data-inconsistency.md` 记录 3.5 数据不一致事故，均按原字节归档。
 - 仅登记未复制：1,406 个未归档树条目（`server/` 其余实现、`tests/` 其余测试与语料、`client/` 其余实现、`Documentation/` 其余文件、`etcdctl/` 其余子命令、`pkg/`、`tools/`、`etcdutl/`、`api/`、`security/` 其余文件、仓库根目录其余文件以及 `contrib/`、`cache/`、`scripts/`、`hack/`、`.github/`、`.devcontainer/`、`logos/` 等）、构建与测试工具链、第三方依赖与运行时、外部 issue/CVE/文档页面、真实数据与运行环境；理由与替代说明见[来源说明](../../../参考资料/来源说明/红队与对抗/etcd一致性存储与权限边界.md)。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

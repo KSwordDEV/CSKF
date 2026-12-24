@@ -169,3 +169,10 @@
 
 - 引用入口：[专题 README](../README.md)、[机制与源码拆解](../机制与源码拆解.md)、[检测映射](../检测映射.md)、[拆解注释索引](../拆解注释/README.md)、[来源说明](../../../../参考资料/来源说明/红队与对抗/Semgrep规则匹配与污点分析.md)。
 - 本归档只做静态阅读、原文抽取与 SHA-256 校验；没有安装、编译、启动或执行 Semgrep、osemgrep、pysemgrep、semgrep-core、任何测试脚本、规则扫描、命令或 Sigma/YARA/Suricata 规则。上游原文的完整性只证明文件字节与固定提交一致，不代表任何运行行为已被验证。
+
+<!-- kb-navigation:start -->
+
+- [Semgrep-v1.190.0/](Semgrep-v1.190.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

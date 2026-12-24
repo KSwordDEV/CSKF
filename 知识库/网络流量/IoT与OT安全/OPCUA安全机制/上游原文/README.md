@@ -146,3 +146,10 @@
 - 行数按 LF 分行统计；本批归档文件无回车字节。完整 SHA-256 以 `SHA256SUMS.txt` 为准，表中只列前 16 位便于快速核对。
 - 原文版权头与 `LICENSE` 保留原样；部分插件源文件头声明 CC0-1.0。引用或再分发请遵守适用许可与文件头声明。
 - 本目录 `README.md` 由项目自行补写（许可 MIT），不在 `SHA256SUMS.txt` 中。
+
+<!-- kb-navigation:start -->
+
+- [open62541-v1.5.11/](open62541-v1.5.11/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

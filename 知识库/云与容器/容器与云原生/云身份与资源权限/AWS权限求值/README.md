@@ -26,3 +26,12 @@
 
 - **静态阅读与源码/策略核验**：本专题归档的 `aws-samples`、`salesforce/cloudsplaining`、`salesforce/policy_sentry` 与 `SigmaHQ/sigma` 原文均按固定 Git 提交拉取并完成 SHA-256 校验，行号与函数名均经静态核验。
 - **未执行声明**：未在任何 AWS 账户部署或模拟 SCP/RCP/IAM 策略，未调用 AWS STS 或 CloudTrail 实测接口。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

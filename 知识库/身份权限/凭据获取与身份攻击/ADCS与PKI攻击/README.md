@@ -47,3 +47,12 @@
 - 工具复用：[开源红队工具手册/Certipy](../../../参考资料/引用原文/开源红队工具手册/Certipy/README.md)
 - 检测侧：[Windows 审计证据](../../../检测响应/Windows审计证据/README.md)、[Windows 日志分析](../../../检测响应/Windows日志分析/README.md)、[Sigma 规则](../../../检测响应/Sigma规则/README.md)、[Suricata 流量检测](../../../检测响应/Suricata流量检测/README.md)、[YARA 文件规则](../../../检测响应/YARA文件规则/README.md)
 - 同批交接记录：`work/红队深水区-批次1/ADCS与PKI攻击/handoff.md`（仅在工作区，不在知识库正文内）。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

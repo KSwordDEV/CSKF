@@ -153,3 +153,10 @@
 - `pyyaml-6.0.5/tests/legacy_tests/data/duplicate-anchor-1.loader-error` — 33 字节 / 3 行
 - `pyyaml-6.0.5/tests/legacy_tests/data/undefined-anchor.loader-error` — 24 字节 / 3 行
 - `pyyaml-6.0.5/tests/legacy_tests/data/spec-10-10.data` — 212 字节 / 8 行
+
+<!-- kb-navigation:start -->
+
+- [pyyaml-6.0.5/](pyyaml-6.0.5/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

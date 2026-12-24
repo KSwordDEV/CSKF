@@ -41,3 +41,21 @@
 ## 来源与许可
 
 - 项目自行补写，MIT 许可；命令依据隔离靶场中 NET-SNMP、Nmap、curl、proxychains-ng、mitmproxy、WireGuard、OpenVPN、BIND 9 等工具的实测输出整理。
+
+<!-- kb-navigation:start -->
+
+- [DNSSEC链与信任锚验证.md](DNSSEC链与信任锚验证.md)
+- [DNS动态更新检查.md](DNS动态更新检查.md)
+- [DNS区域传送与子域枚举.md](DNS区域传送与子域枚举.md)
+- [DNS资源记录查询.md](DNS资源记录查询.md)
+- [HTTP中间人代理连通性检查.md](HTTP中间人代理连通性检查.md)
+- [IPv6地址路由与连通性检查.md](IPv6地址路由与连通性检查.md)
+- [OpenVPN配置与连通性检查.md](OpenVPN配置与连通性检查.md)
+- [SNMP系统信息读取.md](SNMP系统信息读取.md)
+- [VPN接口与路由痕迹检查.md](VPN接口与路由痕迹检查.md)
+- [WireGuard配置与接口检查.md](WireGuard配置与接口检查.md)
+- [代理环境与proxychains链检查.md](代理环境与proxychains链检查.md)
+- [管理端口开放探测.md](管理端口开放探测.md)
+- [管理面HTTP响应与标题检查.md](管理面HTTP响应与标题检查.md)
+
+<!-- kb-navigation:end -->

@@ -51,3 +51,32 @@
 - SQLite：[SQLite/](../SQLite/README.md)
 - Kafka：[Kafka/](../Kafka/README.md)
 - 身份与凭据：R-IDN 系列命令卡见 [身份命令卡](../../身份权限/凭据获取与身份攻击/命令卡/身份命令卡/README.md)
+
+<!-- kb-navigation:start -->
+
+- [Elasticsearch检查.md](Elasticsearch检查.md)
+- [Kafka操作.md](Kafka操作.md)
+- [Kafka配置检查.md](Kafka配置检查.md)
+- [MSSQL命令执行.md](MSSQL命令执行.md)
+- [MSSQL文件与链接.md](MSSQL文件与链接.md)
+- [MSSQL连接.md](MSSQL连接.md)
+- [MongoDB查询.md](MongoDB查询.md)
+- [MongoDB连接.md](MongoDB连接.md)
+- [MySQL导出.md](MySQL导出.md)
+- [MySQL文件与提权.md](MySQL文件与提权.md)
+- [MySQL枚举.md](MySQL枚举.md)
+- [MySQL连接.md](MySQL连接.md)
+- [PostgreSQL导出.md](PostgreSQL导出.md)
+- [PostgreSQL提权.md](PostgreSQL提权.md)
+- [PostgreSQL枚举.md](PostgreSQL枚举.md)
+- [PostgreSQL连接.md](PostgreSQL连接.md)
+- [Redis危险命令.md](Redis危险命令.md)
+- [Redis探查.md](Redis探查.md)
+- [Redis认证.md](Redis认证.md)
+- [SQLite.md](SQLite.md)
+- [凭据位置.md](凭据位置.md)
+- [备份文件.md](备份文件.md)
+- [数据库指纹.md](数据库指纹.md)
+- [日志与审计.md](日志与审计.md)
+
+<!-- kb-navigation:end -->

@@ -58,3 +58,13 @@ sha256sum -c SHA256SUMS.txt
 ```
 
 校验结果与来源说明见 [来源说明](../../../../参考资料/来源说明/红队与对抗/口令攻击与凭据复用.md)。
+
+<!-- kb-navigation:start -->
+
+- [MicrosoftDocs-win32/](MicrosoftDocs-win32/)
+- [hashcat/](hashcat/README.md)
+- [hashcat-utils/](hashcat-utils/README.md)
+- [rfc/](rfc/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

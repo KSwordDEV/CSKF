@@ -18,3 +18,12 @@
 ## 出处
 
 上游：Benjamin Delpy（gentilkiwi），<https://github.com/gentilkiwi/mimikatz>，提交 `7663c7cad24c964beb4e6601b7559388ac65edd4`（2026-12-12），CC BY 4.0（README「Licence」段），取得日期 2026-12-20。本页为库内自写索引；校验见 [../上游原文/SHA256SUMS.txt](../上游原文/SHA256SUMS.txt)。
+
+<!-- kb-navigation:start -->
+
+- [msv1_0-主凭据结构与版本偏移.md](msv1_0-主凭据结构与版本偏移.md)
+- [nt6-LSA内存加密与密钥获取.md](nt6-LSA内存加密与密钥获取.md)
+- [utils-LogonSessionList特征定位.md](utils-LogonSessionList特征定位.md)
+- [wdigest-包回调与明文口令去向.md](wdigest-包回调与明文口令去向.md)
+
+<!-- kb-navigation:end -->

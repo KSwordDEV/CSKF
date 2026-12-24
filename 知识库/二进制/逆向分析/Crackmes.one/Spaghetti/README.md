@@ -11,6 +11,8 @@
 
 <!-- kb-navigation:start -->
 
+- [scripts/](scripts/README.md)
+- [measurements.json](measurements.json)
 - [深入静态分析报告.md](深入静态分析报告.md)
 - [纯静态逆向分析方法论与实操指南.md](纯静态逆向分析方法论与实操指南.md)
 

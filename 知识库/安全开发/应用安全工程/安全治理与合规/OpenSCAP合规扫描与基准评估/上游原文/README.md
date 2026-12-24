@@ -184,3 +184,10 @@
 
 - 需要按行号核对源码时，从 `OpenSCAP-1.4.6/<路径>` 打开对应归档文件；专题主文、五篇注释与检测映射中的行号均以本固定提交为准。归档只包含选定的 90 个文件，未归档模块内部实现与行号不在本专题结论范围内。
 - 本目录仅做静态阅读、静态源码与文档归档，没有安装、编译、构建或运行 OpenSCAP、`oscap`、探针、SCE、XSLT、修复脚本、`oscap-ssh`、`oscap-docker` 或任何校验/测试/扫描命令，未执行、未实测任何 OpenSCAP 命令或依赖，也没有从上游内容 URL 下载任何远端资源。本 README 与 `SHA256SUMS.txt` 的核对仅为文件字节与 SHA-256 计算。
+
+<!-- kb-navigation:start -->
+
+- [OpenSCAP-1.4.6/](OpenSCAP-1.4.6/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

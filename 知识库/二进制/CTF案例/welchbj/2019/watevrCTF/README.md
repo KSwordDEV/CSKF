@@ -2,8 +2,8 @@
 
 <!-- kb-navigation:start -->
 
-- [pickle-store/](pickle-store/README.md)
-- [super-calc/](super-calc/README.md)
-- [super-sandbox/](super-sandbox/README.md)
+- [pickle-store/](pickle-store/)
+- [super-calc/](super-calc/)
+- [super-sandbox/](super-sandbox/)
 
 <!-- kb-navigation:end -->

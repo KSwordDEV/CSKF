@@ -97,3 +97,10 @@
 - 本目录只代表 `4.4.0` 标签的一个子集，不能当作 Kafka 全仓镜像；`README.md` 为仓库总览，不代表安全配置手册。
 - 上游 `docs/security/*.md` 的正文与同提交代码在个别默认值展示上存在差异：例如 SSL 文档的“值得考虑的配置项”示例写 `ssl.enabled.protocols=TLSv1.2,TLSv1.1,TLSv1`（`encryption-and-authentication-using-ssl.md` L273），而 `SslConfigs.java` 的默认值为 `TLSv1.2,TLSv1.3`（L58）；`ssl.keystore.type` 的代码默认值为 `JKS`（L63），SSL 文档正文说明 `keytool` 自 Java 9 起默认生成 PKCS12 格式并建议命令显式指定（L33）。专题在相关处保留差异并以源码为准。
 - 未归档的类（例如 `DefaultKafkaPrincipalBuilder`、`SaslClientAuthenticator`、`SocketServer`、`KafkaApis`）在正文中只按官方文档或已归档调用点描述，不给出其内部实现与行号。
+
+<!-- kb-navigation:start -->
+
+- [kafka-4.4.0/](kafka-4.4.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

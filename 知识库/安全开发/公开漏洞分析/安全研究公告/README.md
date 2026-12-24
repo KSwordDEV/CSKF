@@ -27,3 +27,12 @@
 - [Sylius LiveArg 地址 IDOR](%E5%AF%B9%E8%B1%A1%E6%9D%83%E9%99%90%E4%B8%8E%E9%89%B4%E6%9D%83/Sylius%20LiveArg%20%E5%9C%B0%E5%9D%80%20IDOR.md)：GHSL-2026-055_Sylius；修复 2.0.16 / 2.1.12 / 2.2.3。
 - [Orchard GraphQL 单项内容授权缺失](%E5%AF%B9%E8%B1%A1%E6%9D%83%E9%99%90%E4%B8%8E%E9%89%B4%E6%9D%83/Orchard%20GraphQL%20%E5%8D%95%E9%A1%B9%E5%86%85%E5%AE%B9%E6%8E%88%E6%9D%83%E7%BC%BA%E5%A4%B1.md)：GHSL-2026-073_Orchard_CMS；修复 3.0.0；release/2.2 分支修复但发行版号未明。
 - [graphql-ruby 异常路径放行 resolver](%E5%AF%B9%E8%B1%A1%E6%9D%83%E9%99%90%E4%B8%8E%E9%89%B4%E6%9D%83/graphql-ruby%20%E5%BC%82%E5%B8%B8%E8%B7%AF%E5%BE%84%E6%94%BE%E8%A1%8C%20resolver.md)：GHSL-2026-152_graphql-ruby；修复 2.6.6。
+
+<!-- kb-navigation:start -->
+
+- [反序列化/](反序列化/README.md)
+- [对象权限与鉴权/](对象权限与鉴权/README.md)
+- [注入与执行边界/](注入与执行边界/README.md)
+- [路径与文件边界/](路径与文件边界/README.md)
+
+<!-- kb-navigation:end -->

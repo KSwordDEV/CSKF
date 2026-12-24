@@ -53,3 +53,12 @@
 - 上游仓库：<https://github.com/sparkle-project/Sparkle>，标签 `2.11.0`，提交 `bef2743ccad93e1c04e70c44cd80252d90d2637f`，取得日期 2026-12-21，许可 MIT（附第三方许可条款）。
 - 选取文件与原文对应：[上游原文/README.md](上游原文/README.md)、[上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt)。
 - 本页为项目自行补写，许可 MIT。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

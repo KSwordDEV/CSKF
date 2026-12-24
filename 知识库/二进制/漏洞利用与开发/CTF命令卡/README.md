@@ -39,3 +39,23 @@
 - [Shellcode命令卡](../Shellcode命令卡/README.md)
 - [二进制导航](../../README.md)
 - [RED-HANDOFF 第三十节](../../../../RED-HANDOFF.md)
+
+<!-- kb-navigation:start -->
+
+- [Ghidra无界面.md](Ghidra无界面.md)
+- [ROPgadget.md](ROPgadget.md)
+- [WebCTF.md](WebCTF.md)
+- [libc匹配.md](libc匹配.md)
+- [patchelf与pwninit.md](patchelf与pwninit.md)
+- [pwndbg与gef.md](pwndbg与gef.md)
+- [pyc反编译.md](pyc反编译.md)
+- [radare2.md](radare2.md)
+- [seccomp.md](seccomp.md)
+- [压缩包口令.md](压缩包口令.md)
+- [堆观察.md](堆观察.md)
+- [密码学工具.md](密码学工具.md)
+- [编码分析.md](编码分析.md)
+- [跨架构.md](跨架构.md)
+- [隐写工具.md](隐写工具.md)
+
+<!-- kb-navigation:end -->

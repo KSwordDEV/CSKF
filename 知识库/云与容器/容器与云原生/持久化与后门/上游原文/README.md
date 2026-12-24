@@ -42,3 +42,13 @@ sha256sum -c SHA256SUMS.txt
 - 未取得 Kubernetes 某个发行版 release 的独立 `CHANGELOG`；版本差异以归档的 website 当前分支文档和源码为准，未在真实集群验证。
 - 未归档 DaemonSet 控制器、admission webhook 实际调度实现（`dispatcher`）或 etcd 源码；本专题只描述已保存文件和其明确可见的调用关系。
 - IMDS mock 是测试工具，不是 AWS 生产 IMDS 的实现；token 算法细节只用于解释 mock 和 v2 协议流程，不代表生产端安全实现。
+
+<!-- kb-navigation:start -->
+
+- [amazon-ec2-metadata-mock/](amazon-ec2-metadata-mock/README.md)
+- [aws-sdk-go-v2/](aws-sdk-go-v2/)
+- [kubernetes/](kubernetes/)
+- [kubernetes-website/](kubernetes-website/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

@@ -16,3 +16,11 @@
 - 代码卡按 [数据契约](../../../../项目文档/数据契约.md) 的单行卡头、分段代码与固定收尾组织；与命令卡配合使用，不替代命令卡中的采集步骤。
 
 相关入口：[macOS 目录](../README.md)、[macOS 命令卡](../命令卡/macOS命令卡/README.md)、[macOS 持久化](../../../检测响应/持久化与启动链/macOS持久化/README.md)、[RED-HANDOFF](../../../../RED-HANDOFF.md)、[数据契约](../../../../项目文档/数据契约.md)。
+
+<!-- kb-navigation:start -->
+
+- [MDM与配置.md](MDM与配置.md)
+- [launchd.md](launchd.md)
+- [端点观测.md](端点观测.md)
+
+<!-- kb-navigation:end -->

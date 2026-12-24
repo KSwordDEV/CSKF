@@ -30,3 +30,15 @@
 ## 来源与许可
 
 库内出处：项目补写（MIT）；依据隔离靶场中本地模拟服务实测整理。
+
+<!-- kb-navigation:start -->
+
+- [Agent记忆.md](Agent记忆.md)
+- [LLM评测映射.md](LLM评测映射.md)
+- [RAG与向量库.md](RAG与向量库.md)
+- [提示注入.md](提示注入.md)
+- [模型供应链.md](模型供应链.md)
+- [系统提示泄露.md](系统提示泄露.md)
+- [过度代理.md](过度代理.md)
+
+<!-- kb-navigation:end -->

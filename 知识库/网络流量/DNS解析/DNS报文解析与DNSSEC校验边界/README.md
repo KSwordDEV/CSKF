@@ -52,3 +52,12 @@
 - 相邻文档：[区分 DNS NXDOMAIN 响应与未见响应](../区分%20DNS%20NXDOMAIN%20响应与未见响应.md)（DNS 响应码与未见响应的观测边界，可与 `Msg.unpack` 的 Rcode 处理对照）
 - 相邻文档：[用 TShark 导出 DNS 查询名与查询类型](../用%20TShark%20导出%20DNS%20查询名与查询类型.md)（抓包字段导出，可与报文头/Question 编解码对照）
 - 相邻文档：[用 Zeek uid 回查同一连接的 DNS 事务](../用%20Zeek%20uid%20回查同一连接的%20DNS%20事务.md)（连接级关联，可与 TCP/UDP 传输与错 ID 处理对照）
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

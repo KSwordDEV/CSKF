@@ -50,3 +50,12 @@
 
 - 上级导航：[HTTP 协议](../README.md)、[Web 安全](../../README.md)
 - 相邻专题：[PyYAML 解析与标签构造边界](../../编码与解析/PyYAML解析与标签构造边界/README.md)（同为不可信字节/对象输入进入解析与构造链路的边界拆解，可与本专题 UDP 载荷进入传输解析链路的分析视角对照）
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

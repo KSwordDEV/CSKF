@@ -136,3 +136,14 @@ sha256sum -c SHA256SUMS.txt
 ## 6. 引用方式
 
 正文行号对应固定提交下的归档文件，例如 `kernel/module/main.c:3066-3087` 指本目录 `linux/kernel/module/main.c` 的第 3066 至 3087 行，而不是上游当前 `HEAD` 的行号；`Diamorphine/diamorphine.c:193-266`、`ftrace-hook/ftrace_hook.c:127-160`、`LiME/src/main.c:162-275`、`kmod/libkmod/libkmod-module.c:632-658` 同理。原文与中文补写分文件保存；结论、验证设计与版本差异说明写在专题文档中。
+
+<!-- kb-navigation:start -->
+
+- [Diamorphine/](Diamorphine/README.md)
+- [LiME/](LiME/README.md)
+- [ftrace-hook/](ftrace-hook/)
+- [kmod/](kmod/)
+- [linux/](linux/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

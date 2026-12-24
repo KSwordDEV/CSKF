@@ -43,3 +43,12 @@
 - 上游：<https://github.com/webmproject/libwebp>，标签 `v1.6.0`（annotated tag 对象 `b7e29b9d75bd31422b00c2a446d49d7af06c328d`，标签者 `James Zern <jzern@google.com>`，标签时间戳 `1752101965 -0700` 即 `2025-07-09T22:59:25+00:00`，标签消息首行 `libwebp-1.6.0` 并附 PGP 签名、签名未验证；解引用提交 `4fa21912338357f89e4fd51cf2368325b59e9bd9`，提交树 `3a7830b9713d9187cf1211862d4571ff58b0d507`，父提交 `370aa5817ed324d38453685a61ffdda9f961ee3e`，作者与提交者 `James Zern <jzern@google.com>`，时间 `1751934000 -0700` 即 `2025-07-08T00:20:00+00:00`，提交主题 `update ChangeLog`），取得日期 2026-12-23。`README.md` L23-26 声明与 WebM 项目相同许可并指向 `COPYING` 与 `PATENTS`；`COPYING`（30 行、1,496 字节）为 BSD 三条款文本，`PATENTS`（23 行、1,436 字节）为附加专利授权；`NEWS` 首段列出 1.6.0 的 API 变更、优化与修复声明。所选文件保持原样，未改动任何字符。
 - 归档：`上游原文/libwebp-v1.6.0/` 共 90 个文件、1,403,823 字节、38,160 行，单文件最大 `src/enc/vp8l_enc.c`（71,847 字节、1,938 行），全部小于 5 MB。全部通过 `git cat-file blob HEAD:<路径>` 从固定提交对象库读取原始字节并逐文件用 `sha1("blob " + 长度 + "\\0" + 原始字节)` 与对象树 blob SHA-1 复核，未复制工作区副本，未检出 Git 历史与其它分支；全部为 LF 换行、无 CR、无空文件、合法 UTF-8、有末尾换行。`COPYING` 与 `PATENTS` 为许可与专利文本，五篇注释按行号节选相关内容。
 - 仅登记未复制：247 个未选路径（`src/dsp/` 的 SIMD/汇编实现、`src/enc/` 的其余搜索器与代价估计、`src/utils/` 其余工具、`imageio/`、`extras/`、`sharpyuv/`、`tests/` 其余测试语料与驱动、`examples/` 其余工具、`cmake/`、`m4/`、`gradle/`、`swig/`、`webp_js/`、`man/`、`doc/` 其余文件、`doc/` 下以禁用标记词命名的文件与 `ChangeLog` 等）、构建与测试工具链、第三方图像/压缩库、检测规则语法与外部公告；理由与替代说明见[来源说明](../../../参考资料/来源说明/红队与对抗/libwebp图像解码与资源边界.md)。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

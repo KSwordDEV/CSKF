@@ -12,3 +12,14 @@
 | `Yara-Rules/rules` | `0f93570194a80d2f2032869055808b0ddcdfb360` | GPL-2.0 | `yara-rules/LICENSE`、`JJencode.yar` |
 
 合计 19 个文件（含 6 份许可证原文），全部文件均已完成 SHA-256 校验登记。
+
+<!-- kb-navigation:start -->
+
+- [pySigma/](pySigma/)
+- [sigma/](sigma/)
+- [sigma-specification/](sigma-specification/)
+- [yara/](yara/)
+- [yara-x/](yara-x/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

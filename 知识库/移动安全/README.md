@@ -5,6 +5,8 @@
 <!-- kb-navigation:start -->
 
 - [iOS/](iOS/README.md)
+- [macOS/](macOS/README.md)
 - [安卓/](安卓/README.md)
+- [操作命令卡/](操作命令卡/README.md)
 
 <!-- kb-navigation:end -->

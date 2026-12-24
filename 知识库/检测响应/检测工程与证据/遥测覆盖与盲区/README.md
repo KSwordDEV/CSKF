@@ -24,3 +24,12 @@
 
 - **静态阅读与源码核验**：本专题归档的 `OSSEM-DM`、`attack-datasources` 与 `krabsetw` 原文均按固定 Git 提交拉取并完成 SHA-256 校验，行号与符号均经静态核验。
 - **未执行声明**：未在本机加载内核驱动、未部署 PPL 保护服务测试 ETW-TI、未运行用户态脱钩或致盲工具。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

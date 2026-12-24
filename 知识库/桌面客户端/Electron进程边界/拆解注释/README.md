@@ -27,3 +27,13 @@
 1. 在仓库根执行 `git -C <repo> show 829b69e8cb3579771a0412e5ba35f46aabc55de8:<上游路径>` 与 `上游原文/electron/<上游路径>` 比对，或使用 `上游原文/SHA256SUMS.txt` 校验文件未被改动。
 2. 本目录代码块是节选，含省略号与排版调整（02 中 `ReplyWhenSettled` 等处以 `...` 代替完整实现，03 中一处链式调用按同义排版并已注明），逐行核对以 `上游原文` 为准。
 3. 注释中的行为判断仅来自代码阅读；涉及运行时表现（控制台文案、警告次数、微任务顺序）未实测，已在各处标注为“按代码”“实现上”或“未验证”。
+
+<!-- kb-navigation:start -->
+
+- [01-contextBridge暴露与参数代理注释.md](01-contextBridge暴露与参数代理注释.md)
+- [02-ipcMain与IPC派发注释.md](02-ipcMain与IPC派发注释.md)
+- [03-ipcRenderer与结构化克隆注释.md](03-ipcRenderer与结构化克隆注释.md)
+- [04-senderFrame与origin注释.md](04-senderFrame与origin注释.md)
+- [05-沙箱预加载与模块白名单注释.md](05-沙箱预加载与模块白名单注释.md)
+
+<!-- kb-navigation:end -->

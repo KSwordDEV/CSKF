@@ -146,3 +146,14 @@ K008 的 A 组 base 入口栈顶为 `0x14000ddda`，出口为 `0x14000dddb`。RS
 ## 7　材料与来源
 
 分析对象为 Kernel64 Fast 1.0.2.4 x64 的两份文件，文件身份见[输入摘要](data/identity.json)。观测和复核日期为 2026 年 12 月 22 日。实验环境、文献固定版本、原报告统计分母复算与适用限制见[对照与来源](对照与来源.md)。原创报告、观测表及脚本按仓库 MIT 许可提供，第三方资料遵循原许可。
+
+<!-- kb-navigation:start -->
+
+- [data/](data/README.md)
+- [results/](results/README.md)
+- [scripts/](scripts/README.md)
+- [实操教程.md](实操教程.md)
+- [对照与来源.md](对照与来源.md)
+- [观测格式.md](观测格式.md)
+
+<!-- kb-navigation:end -->

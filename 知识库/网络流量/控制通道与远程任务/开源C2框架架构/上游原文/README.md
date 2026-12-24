@@ -69,3 +69,12 @@
 ## 许可与使用边界
 
 归档为各上游许可的未修改原文：`Empire/LICENSE` 与 `Mythic/LICENSE` 为 BSD-3-Clause，`Havoc/LICENSE` 为 GPL-3.0 全文；保留各文件版权与许可声明。Havoc 源码的二次分发或衍生作品须遵守 GPL-3.0（提供对应源码、保留声明、标注修改）。材料仅用于授权的红队演练、检测工程与防御学习。
+
+<!-- kb-navigation:start -->
+
+- [Empire/](Empire/)
+- [Havoc/](Havoc/)
+- [Mythic/](Mythic/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

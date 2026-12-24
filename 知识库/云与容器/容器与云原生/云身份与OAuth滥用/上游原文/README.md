@@ -129,3 +129,17 @@ sha256sum -c SHA256SUMS.txt
 - Entra 仓库的 `LICENSE` 与 `LICENSE-CODE` 正文均为 MIT；但 `README.md` 的法律声明称文档采用 CC BY 4.0、代码采用 MIT。归档保留该差异，不擅自改写；使用文档正文时按更具体的 `LICENSE` 文件与 README 声明核对，相关说明同步记录在话题来源说明中。
 - AWS 仓库为修改版 MIT 归档仓库，内容可能过时，不能代替当前 AWS 官方文档。
 - RFC 8628 与 RFC 9700 的正文版权与代码组件许可是不同层，分别见各 RFC 末尾“Intellectual Property”“Copyright Notice”等段落；归档仅保存纯文本全文。
+
+<!-- kb-navigation:start -->
+
+- [RFC8628/](RFC8628/)
+- [RFC9700/](RFC9700/)
+- [ROADtools/](ROADtools/README.md)
+- [attack-stix-data/](attack-stix-data/README.md)
+- [aws-iam-docs/](aws-iam-docs/README.md)
+- [botocore/](botocore/)
+- [entra-docs/](entra-docs/README.md)
+- [msal-python/](msal-python/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

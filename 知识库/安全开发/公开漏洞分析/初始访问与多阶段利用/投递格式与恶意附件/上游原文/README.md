@@ -29,3 +29,13 @@
 ## 校验
 
 在 `上游原文/` 目录下执行 `sha256sum -c SHA256SUMS.txt`。清单覆盖本目录全部上游文件（含派生 JSON 与抽取说明），不含 `README.md` 与 `SHA256SUMS.txt` 自身。校验日期 2026-12-21（取得日期按 UTC 记为 2026-12-20）。
+
+<!-- kb-navigation:start -->
+
+- [attack-stix-data/](attack-stix-data/README.md)
+- [microsoft-sdk-api/](microsoft-sdk-api/README.md)
+- [microsoft-win32/](microsoft-win32/README.md)
+- [microsoft-windowsserverdocs/](microsoft-windowsserverdocs/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

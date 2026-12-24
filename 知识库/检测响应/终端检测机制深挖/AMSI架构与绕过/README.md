@@ -66,3 +66,12 @@
 - 取得日期：2026-12-21。
 - 许可：见上表与 [上游原文/README.md](上游原文/README.md)。
 - 适用条件：Windows 10 / Server 2016 及以上（AMSI 引入版本）；PowerShell 相关结论以 7.x 源码为准，5.1 的差异未逐一核验。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

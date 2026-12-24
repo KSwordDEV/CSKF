@@ -18,3 +18,9 @@
 ## 来源与许可
 
 库内出处：项目补写（MIT）；依据隔离靶场中本地模拟服务实测整理。
+
+<!-- kb-navigation:start -->
+
+- [MCP工具调用.md](MCP工具调用.md)
+
+<!-- kb-navigation:end -->

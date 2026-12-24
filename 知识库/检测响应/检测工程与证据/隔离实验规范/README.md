@@ -26,3 +26,12 @@
 
 - **静态阅读与配置核验**：本专题归档的 `DetectionLab`、`atomic-red-team` 与 `flare-fakenet-ng` 原文均按固定 Git 提交拉取并完成 SHA-256 校验，行号与配置项均经静态核验。
 - **未执行声明**：未在本机启动 Vagrant 虚拟机、未运行 Atomic Red Team 测试命令、未加载 WinDivert 驱动或捕获真实恶意流量。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

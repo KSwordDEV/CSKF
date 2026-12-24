@@ -146,3 +146,10 @@
 - [检测映射](../检测映射.md)
 - [拆解注释索引](../拆解注释/README.md)
 - [来源说明](../../../../参考资料/来源说明/红队与对抗/SAML断言处理与元数据信任.md)
+
+<!-- kb-navigation:start -->
+
+- [simplesamlphp-v2.5.6/](simplesamlphp-v2.5.6/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

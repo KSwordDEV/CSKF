@@ -61,3 +61,12 @@
 - Linux-PAM 手册：<https://github.com/linux-pam/linux-pam>，提交 `5179235cc97652c68022931125382cad82d4e41e`，Linux-PAM 许可（BSD 风格），取得日期 2026-12-21。
 - OpenSSH 手册：<https://github.com/openssh/openssh-portable>，提交 `158f72ee64318c506e71bd262144bd3b2c2c6e46`，OpenSSH 许可（BSD 风格），取得日期 2026-12-21。
 - 全部原件的逐文件 SHA-256 与行字节数见 [上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt) 与 [上游原文/README.md](上游原文/README.md)。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

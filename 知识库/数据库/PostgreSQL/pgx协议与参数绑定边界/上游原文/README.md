@@ -158,3 +158,10 @@
 | `pgtype/range_codec.go` | 10698 | 401 |
 | `pgtype/raw_binary_read_test.go` | 2061 | 62 |
 | `pgtype/uuid.go` | 5934 | 291 |
+
+<!-- kb-navigation:start -->
+
+- [pgx-v5.13.0/](pgx-v5.13.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

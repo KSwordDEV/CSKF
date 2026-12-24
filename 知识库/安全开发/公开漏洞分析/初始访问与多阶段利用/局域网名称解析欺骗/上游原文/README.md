@@ -67,3 +67,12 @@ find . -type f ! -path './SHA256SUMS.txt' ! -path './README.md' -print0 \
 ```
 
 通用来源、许可与证据状态另见 [局域网名称解析欺骗.md](../../../../../参考资料/来源说明/红队与对抗/局域网名称解析欺骗.md)。
+
+<!-- kb-navigation:start -->
+
+- [responder/](responder/)
+- [rfc/](rfc/)
+- [windowsserverdocs/](windowsserverdocs/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

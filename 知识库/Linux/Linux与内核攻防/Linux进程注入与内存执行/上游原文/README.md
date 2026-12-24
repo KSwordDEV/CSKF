@@ -44,3 +44,14 @@ sha256sum -c SHA256SUMS.txt
 ## 5. 引用方式
 
 正文行号对应固定提交下的归档文件，例如 `kernel/ptrace.c:276-347` 指本目录 `linux/kernel/ptrace.c` 的第 276 至 347 行，而不是上游当前 `HEAD` 的行号。原文与中文补写分文件保存；新增结论、验证设计和版本差异说明写在专题文档中。
+
+<!-- kb-navigation:start -->
+
+- [linux/](linux/)
+- [man-pages/](man-pages/)
+- [ptrace-inject/](ptrace-inject/README.md)
+- [ulexecve/](ulexecve/README.md)
+- [xtap/](xtap/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

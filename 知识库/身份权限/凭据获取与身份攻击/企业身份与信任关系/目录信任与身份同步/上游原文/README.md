@@ -9,3 +9,12 @@
 | `SigmaHQ/sigma` | `5ba74f214919cf937f1f1c37ea0044940913eca0` | DRL-1.1 | `sigma/LICENSE`、`azure_federation_modified.yml`、`azure_aadhybridhealth_adfs_new_server.yml`、`azure_aadhybridhealth_adfs_service_delete.yml` |
 
 合计 14 个文件（含 3 份许可证原文），全部文件均已完成 SHA-256 校验登记。
+
+<!-- kb-navigation:start -->
+
+- [AADInternals/](AADInternals/)
+- [entra-docs/](entra-docs/)
+- [sigma/](sigma/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

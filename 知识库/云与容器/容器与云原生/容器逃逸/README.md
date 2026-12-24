@@ -34,3 +34,12 @@
 
 - 相邻专题：[Kubernetes 攻击面](../Kubernetes攻击面/README.md)、[eBPF 监控与内核可见性](../../../Linux/Linux与内核攻防/eBPF监控与内核可见性/README.md)
 - 已有检测规则：[Falco 容器与主机检测规则](../../../检测响应/容器运行时检测/Falco容器与主机检测规则/README.md)、[Falco 官方手册](../../../检测响应/运行时检测/Falco官方手册/README.md)
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

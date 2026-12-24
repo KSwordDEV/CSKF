@@ -55,3 +55,12 @@
 - [Pallets 安全工程](../Pallets安全工程/README.md)：Flask/Werkzeug 等 Python Web 框架的请求解析与签名机制参照。
 - [Express 安全部署](../Express安全部署/README.md)：Node.js Web 框架的中间件顺序、代理头与部署边界参照。
 - [Web 安全总览](../../README.md) 与 [编码与解析](../../编码与解析/README.md)：上级分类目录及输入解析/编码边界专题。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

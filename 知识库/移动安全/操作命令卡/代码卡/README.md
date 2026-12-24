@@ -14,3 +14,9 @@
 - `node --check` 只验证语法；Frida/RPC 接口按 Frida 16.x 文档核对。测试结束后停止注入、删除临时脚本与输出并恢复应用状态。
 
 相关入口：[移动端命令卡](../移动命令卡/README.md)、[移动安全目录](../../README.md)、[安卓逆向分析](../../安卓/逆向分析/README.md)、[安卓工具与调试](../../安卓/工具与调试/README.md)、[RED-HANDOFF](../../../../RED-HANDOFF.md)、[数据契约](../../../../项目文档/数据契约.md)。
+
+<!-- kb-navigation:start -->
+
+- [Frida使用.md](Frida使用.md)
+
+<!-- kb-navigation:end -->

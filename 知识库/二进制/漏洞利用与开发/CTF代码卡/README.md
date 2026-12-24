@@ -25,3 +25,14 @@
 - [Shellcode 命令卡](../Shellcode命令卡/README.md)
 - [二进制知识库](../../README.md)
 - [RED-HANDOFF 待办](../../../../RED-HANDOFF.md)
+
+<!-- kb-navigation:start -->
+
+- [AFL++与fuzz驱动.md](AFL++与fuzz驱动.md)
+- [angr符号执行.md](angr符号执行.md)
+- [capstone与unicorn.md](capstone与unicorn.md)
+- [pwntools基础.md](pwntools基础.md)
+- [z3约束求解.md](z3约束求解.md)
+- [溢出模板.md](溢出模板.md)
+
+<!-- kb-navigation:end -->

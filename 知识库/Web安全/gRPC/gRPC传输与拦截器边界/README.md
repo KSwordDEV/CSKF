@@ -51,3 +51,12 @@
 
 - 上级导航：[gRPC](../README.md)、[Web安全](../../README.md)、[知识库](../../../README.md)
 - 专题内导航：[机制与源码拆解.md](机制与源码拆解.md)、[检测映射.md](检测映射.md)、[拆解注释目录](拆解注释/README.md)、[上游原文说明](上游原文/README.md)
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

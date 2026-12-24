@@ -82,3 +82,13 @@ sha256sum -c SHA256SUMS.txt
 | [拆解注释/](../拆解注释/) | 同上，逐段对照具体行号 |
 | [检测映射.md](../检测映射.md) | 主要是 API 语义与字段结构；日志与事件部分来自公开文档推理，本机无实测 |
 
+<!-- kb-navigation:start -->
+
+- [MicrosoftDocs-sdk-api-dpapi/](MicrosoftDocs-sdk-api-dpapi/)
+- [MicrosoftDocs-win32-cng-dpapi/](MicrosoftDocs-win32-cng-dpapi/)
+- [SharpDPAPI/](SharpDPAPI/README.md)
+- [chromium-os_crypt/](chromium-os_crypt/README.md)
+- [linux-keys/](linux-keys/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

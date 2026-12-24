@@ -11,3 +11,13 @@
 | [VulcanRaven-合成调用栈注释.md](VulcanRaven-合成调用栈注释.md) | `CallStackSpoofer/VulcanRaven/VulcanRaven.cpp` | `8d8d9ab7501090c9aec6243610b09c88082d1889` | 16–17、69–101、95–205、211–278、286–427、434–590、684–749、751–898 | `StackFrame` 结构、三套模板栈、`UNWIND_INFO` 解析、`InitialiseFakeThreadState` 与线程上下文设置 |
 
 相关：机制总述见 [../机制与源码拆解.md](../机制与源码拆解.md)，检测侧见 [../检测映射.md](../检测映射.md)，上游来源与许可见 [../上游原文/README.md](../上游原文/README.md)。行号均对应各自文档开头列出的 commit 与归档文件。
+
+<!-- kb-navigation:start -->
+
+- [SilentMoonwalk-AddressHunter.h注释.md](SilentMoonwalk-AddressHunter.h注释.md)
+- [SilentMoonwalk-DesyncSpoofer.asm注释.md](SilentMoonwalk-DesyncSpoofer.asm注释.md)
+- [SilentMoonwalk-SyntheticSpoofer.asm注释.md](SilentMoonwalk-SyntheticSpoofer.asm注释.md)
+- [SilentMoonwalk-帧解析与路径选择注释.md](SilentMoonwalk-帧解析与路径选择注释.md)
+- [VulcanRaven-合成调用栈注释.md](VulcanRaven-合成调用栈注释.md)
+
+<!-- kb-navigation:end -->

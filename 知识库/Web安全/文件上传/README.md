@@ -2,6 +2,10 @@
 
 <!-- kb-navigation:start -->
 
+- [Pillow图像解码与资源边界/](Pillow图像解码与资源边界/README.md)
+- [libarchive归档解析与提取边界/](libarchive归档解析与提取边界/README.md)
+- [libwebp图像解码与资源边界/](libwebp图像解码与资源边界/README.md)
+- [pdf.js解析与脚本沙箱边界/](pdf.js解析与脚本沙箱边界/README.md)
 - [文件上传/](文件上传/README.md)
 - [文件上传速查/](文件上传速查/README.md)
 - [Django 5.2：2.5 MiB 上传阈值控制落盘，不拒绝大文件.md](Django%205.2：2.5%20MiB%20上传阈值控制落盘，不拒绝大文件.md)

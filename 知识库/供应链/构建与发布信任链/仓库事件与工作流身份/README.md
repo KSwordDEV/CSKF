@@ -26,3 +26,12 @@
 
 - **静态阅读与源码/文档核验**：本专题归档的 `zizmorcore/zizmor`、`ossf/scorecard`、`rhysd/actionlint` 与 `github/docs` 原文均按固定 Git 提交拉取并完成 SHA-256 校验，行号与函数名均经静态核验。
 - **未执行声明**：未在任何真实仓库运行 GitHub Actions 工作流、未签发 OIDC 令牌、未触发 `pull_request_target` 或部署审批测试。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

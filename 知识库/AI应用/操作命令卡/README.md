@@ -41,3 +41,18 @@
 ## 来源与许可
 
 - 项目自行补写（MIT），实测日期 2026-12-22。
+
+<!-- kb-navigation:start -->
+
+- [代码卡/](代码卡/README.md)
+- [红队/](红队/README.md)
+- [MCP审计.md](MCP审计.md)
+- [RAG隔离检查.md](RAG隔离检查.md)
+- [向量库检查.md](向量库检查.md)
+- [工具调用日志.md](工具调用日志.md)
+- [提示注入测试.md](提示注入测试.md)
+- [数据流检查.md](数据流检查.md)
+- [模型API测试.md](模型API测试.md)
+- [输出验证.md](输出验证.md)
+
+<!-- kb-navigation:end -->

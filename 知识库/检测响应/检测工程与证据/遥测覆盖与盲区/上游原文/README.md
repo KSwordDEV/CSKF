@@ -9,3 +9,12 @@
 | `microsoft/krabsetw` | `d71d74e12ae7df09f6353e664bade9328fe09031` | MIT | `krabsetw/LICENSE`、`user_trace_001.cpp`、`etw.hpp` |
 
 合计 8 个文件（含 3 份许可证原文），全部文件均已完成 SHA-256 校验登记。
+
+<!-- kb-navigation:start -->
+
+- [OSSEM-DM/](OSSEM-DM/)
+- [attack-datasources/](attack-datasources/)
+- [krabsetw/](krabsetw/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

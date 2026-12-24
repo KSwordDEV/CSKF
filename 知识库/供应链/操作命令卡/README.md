@@ -45,3 +45,20 @@
 
 - 各工具按上游许可：npm（Artistic-2.0）、pip-audit（Apache-2.0）、bandit（Apache-2.0）、syft/trivy/cosign（Apache-2.0）、gitleaks（MIT）、trufflehog（AGPL-3.0）、GnuPG（GPL-3.0）。
 - 项目自行补写，许可 MIT；靶场输出在 `work/redteam/lab-20261235/raw/`。
+
+<!-- kb-navigation:start -->
+
+- [Actions审计.md](Actions审计.md)
+- [Runner检查.md](Runner检查.md)
+- [SBOM生成.md](SBOM生成.md)
+- [仓库配置检查.md](仓库配置检查.md)
+- [依赖枚举.md](依赖枚举.md)
+- [依赖源检查.md](依赖源检查.md)
+- [制品签名.md](制品签名.md)
+- [发布流程.md](发布流程.md)
+- [密钥泄露扫描.md](密钥泄露扫描.md)
+- [漏洞扫描.md](漏洞扫描.md)
+- [镜像扫描.md](镜像扫描.md)
+- [静态审计.md](静态审计.md)
+
+<!-- kb-navigation:end -->

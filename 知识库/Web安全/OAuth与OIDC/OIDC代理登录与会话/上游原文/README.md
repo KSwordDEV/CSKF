@@ -174,3 +174,10 @@
 - `oauth2-proxy-v7.15.6/pkg/upstream/http.go` — 8,874 字节 / 267 行
 - `oauth2-proxy-v7.15.6/pkg/upstream/proxy.go` — 7,517 字节 / 188 行
 - `oauth2-proxy-v7.15.6/pkg/upstream/rewrite.go` — 2,776 字节 / 81 行
+
+<!-- kb-navigation:start -->
+
+- [oauth2-proxy-v7.15.6/](oauth2-proxy-v7.15.6/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

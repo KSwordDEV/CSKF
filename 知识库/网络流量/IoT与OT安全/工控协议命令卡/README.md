@@ -19,3 +19,20 @@
 | R-OT-12 | [安全边界.md](安全边界.md) | 工控实验安全边界与快照回滚 | 靶场实测 |
 
 代码卡：[协议fuzz.md](代码卡/协议fuzz.md)（R-OT-10，工控协议 fuzz 实验台）。
+
+<!-- kb-navigation:start -->
+
+- [代码卡/](代码卡/README.md)
+- [BACnet.md](BACnet.md)
+- [DNP3.md](DNP3.md)
+- [EtherNetIP.md](EtherNetIP.md)
+- [IEC104.md](IEC104.md)
+- [Modbus.md](Modbus.md)
+- [OPCUA.md](OPCUA.md)
+- [OT检测.md](OT检测.md)
+- [PLC管理面.md](PLC管理面.md)
+- [S7comm.md](S7comm.md)
+- [安全边界.md](安全边界.md)
+- [测绘与分区.md](测绘与分区.md)
+
+<!-- kb-navigation:end -->

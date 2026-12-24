@@ -57,3 +57,14 @@
 - 许可：MIT，上游 `LICENSE.txt` 原文保留在 [AtomicRedTeam/LICENSE.txt](AtomicRedTeam/LICENSE.txt)（Copyright (c) 2018 Red Canary, Inc.，要求保留版权与许可声明）。
 - 完整来源说明：[AtomicRedTeam-免杀与内存.md](../../参考资料/来源说明/红队与对抗/AtomicRedTeam-免杀与内存.md)。T1218.010 等目录内的测试源码带有各自署名与许可注释，原文保留。
 - 本页表格、中文注释与导读为库内补写；上游 YAML、Markdown 与源码为原文。
+
+<!-- kb-navigation:start -->
+
+- [AtomicRedTeam/](AtomicRedTeam/README.md)
+- [代码卡/](代码卡/README.md)
+- [命令卡/](命令卡/README.md)
+- [T1027-混淆与编码载荷测试注释.md](T1027-混淆与编码载荷测试注释.md)
+- [T1140-解码与运行环境检查注释.md](T1140-解码与运行环境检查注释.md)
+- [T1218-签名二进制代理执行测试注释.md](T1218-签名二进制代理执行测试注释.md)
+
+<!-- kb-navigation:end -->

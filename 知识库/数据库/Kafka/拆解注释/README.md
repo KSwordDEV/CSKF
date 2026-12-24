@@ -43,3 +43,13 @@
 1. 在仓库根按 `../上游原文/SHA256SUMS.txt` 重新计算 SHA-256，或在 `../上游原文/` 目录下用 `sha256sum -c SHA256SUMS.txt`（Windows 可用 Python `hashlib.sha256` 逐项比对），确认原文未被改动；如需与上游仓库比对，使用 `git -C <上游克隆> show 1156b2752aaa28eafc0b4c4d387e63356793268d:<路径>` 与 `上游原文/kafka-4.4.0/<路径>` 比较。
 2. 本目录代码块是节选；注释中提到的行号均可在对应原文的该行附近找到对应语句（如 `ScramSaslServer.java` L227-237 的 `verifyClientProof()`、`StandardAuthorizerData.java` L423-430 的匹配分支）。
 3. 所有行为判断仅来自静态代码阅读与已归档官方文档；未运行 Kafka、未执行 ACL/令牌/SCRAM 操作、未做日志级别调整实验。涉及实际时序、日志落点与日志量、判定耗时、动态重配置在滚动升级中的行为、委托令牌在途连接存活时间等内容均未实测，已在主文第 12 章统一标注。
+
+<!-- kb-navigation:start -->
+
+- [01-SASL握手与连接认证注释.md](01-SASL握手与连接认证注释.md)
+- [02-SCRAM凭据与服务端校验注释.md](02-SCRAM凭据与服务端校验注释.md)
+- [03-TLS双向认证与主体映射注释.md](03-TLS双向认证与主体映射注释.md)
+- [04-Authorizer接口与StandardAuthorizer注释.md](04-Authorizer接口与StandardAuthorizer注释.md)
+- [05-ACL判定与授权审计注释.md](05-ACL判定与授权审计注释.md)
+
+<!-- kb-navigation:end -->

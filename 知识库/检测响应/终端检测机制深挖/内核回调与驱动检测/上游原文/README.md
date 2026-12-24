@@ -45,3 +45,13 @@
 | [02-obcallback-句柄保护回调.md](../拆解注释/02-obcallback-句柄保护回调.md) | `Windows-driver-samples/general/obcallback/driver/callback.c`、`tdriver.c` |
 | [03-minispy-微过滤器注册与回调.md](../拆解注释/03-minispy-微过滤器注册与回调.md) | `Windows-driver-samples/filesys/miniFilter/minispy/filter/RegistrationData.c`、`minispy.c`、`mspyKern.h` 与 fltkernel 文档 |
 | [04-EtwTiViewer-ETW-TI消费与驱动转发.md](../拆解注释/04-EtwTiViewer-ETW-TI消费与驱动转发.md) | `EtwTiViewer/EtwTiViewer/EtwConsumer.cpp`、`EtwTiDriver/EtwTiDriver.c`、`EtwTiShared.h` 与 evntrace 文档 |
+
+<!-- kb-navigation:start -->
+
+- [EtwTiViewer/](EtwTiViewer/README.md)
+- [MicrosoftDocs-sdk-api/](MicrosoftDocs-sdk-api/)
+- [MicrosoftDocs-windows-driver-docs-ddi/](MicrosoftDocs-windows-driver-docs-ddi/)
+- [Windows-driver-samples/](Windows-driver-samples/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

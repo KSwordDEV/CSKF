@@ -34,3 +34,16 @@
 ## 来源与许可
 
 - 项目自行补写，MIT 许可；命令依据隔离靶场中 nginx、named、whois、OpenSSL、GnuPG、cosign、syft、trivy、iproute2 等工具的实测输出整理。
+
+<!-- kb-navigation:start -->
+
+- [ROE核对.md](ROE核对.md)
+- [域名证书核对.md](域名证书核对.md)
+- [工具自检.md](工具自检.md)
+- [报告与复测.md](报告与复测.md)
+- [清理撤收.md](清理撤收.md)
+- [行动日志.md](行动日志.md)
+- [资产隔离.md](资产隔离.md)
+- [重定向基线.md](重定向基线.md)
+
+<!-- kb-navigation:end -->

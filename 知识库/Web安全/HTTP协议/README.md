@@ -3,6 +3,10 @@
 <!-- kb-navigation:start -->
 
 - [Django快捷函数/](Django快捷函数/README.md)
+- [HyperHTTP连接与请求边界/](HyperHTTP连接与请求边界/README.md)
+- [QUIC传输与流控边界/](QUIC传输与流控边界/README.md)
+- [curl请求解析与传输认证边界/](curl请求解析与传输认证边界/README.md)
+- [nghttp2帧解析与HPACK边界/](nghttp2帧解析与HPACK边界/README.md)
 - [内置视图/](内置视图/README.md)
 - [嵌套框架图/](嵌套框架图/README.md)
 - [点击劫持防护速查/](点击劫持防护速查/README.md)

@@ -69,3 +69,13 @@ sha256sum -c SHA256SUMS.txt
 - 本归档是**静态资料**；未编译、未运行上游脚本、未向真实或仿真 CA 发出请求。
 - 公开研究文章（SpecterOps *Certified Pre-Owned* 白皮书/博客、*Certificates and Pwnage and Patches*、Black Hat 2021 演讲页）许可不明，**只登记 URL，不在本目录复制正文**。登记项见专题来源说明。
 - 文本中的行号均以各文件在固定提交下的原始行号为准，复制副本未加行号前缀。Markdown 文档的许可须保留上游署名/许可说明；转载或再分发请同时保留各目录 `LICENSE`/`License.md`。
+
+<!-- kb-navigation:start -->
+
+- [Certipy/](Certipy/README.md)
+- [GhostPack-Certify/](GhostPack-Certify/README.md)
+- [GhostPack-PSPKIAudit/](GhostPack-PSPKIAudit/README.md)
+- [microsoft-windowsserverdocs/](microsoft-windowsserverdocs/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

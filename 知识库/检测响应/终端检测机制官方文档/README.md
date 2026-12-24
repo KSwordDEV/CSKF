@@ -22,3 +22,9 @@
 - 范围：`desktop-src/AMSI` 全部 Markdown、`toc.yml` 与 `images` 配图，以及 `desktop-src/ETW` 中上列入门与工具文档；不含整个 `desktop-src` 与构建文件。
 - 校验：`MicrosoftDocs-win32/SHA256SUMS.txt` 记录 26 个文件的 SHA-256。
 - 状态：原文仅作为文档文本归档，未在 Windows 上调用 AMSI 或开启 ETW 会话实测。
+
+<!-- kb-navigation:start -->
+
+- [MicrosoftDocs-win32/](MicrosoftDocs-win32/README.md)
+
+<!-- kb-navigation:end -->

@@ -28,3 +28,22 @@
 本专题只分析 Windows x64 用户程序 `Kernel64_Fast_1.0.2.4_Release.exe` 及配套驱动 `Kernel64Drv.vmp.sys`。两份输入的 SHA-256 见[核验数据](11-Kernel64-图谱与核验.json)。未启动用户程序，未在 Windows 中加载驱动。外层解包已通过离线仿真复核，545 个原生代码区间的统计不能用来计算虚拟指令还原率。全量去虚拟化尚未完成。
 
 材料整理于 2026 年 12 月 21 至 22 日。首轮静态分析、报告对照和后续离线复核分开保存。对照文献见[脱壳结果与行为对照](03-脱壳结果与行为对照.md)，系统接口依据见[新增证据](13-Kernel64-新增证据.md)。原创报告和图表采用 [MIT 许可](../../../../../LICENSE)，引用资料遵循各自许可。
+
+<!-- kb-navigation:start -->
+
+- [Kernel64-调用语义实验/](Kernel64-调用语义实验/README.md)
+- [SVG/](SVG/README.md)
+- [01-独立静态分析.md](01-独立静态分析.md)
+- [02-静态证据.json](02-静态证据.json)
+- [03-脱壳结果与行为对照.md](03-脱壳结果与行为对照.md)
+- [04-脱壳核验记录.json](04-脱壳核验记录.json)
+- [05-Kernel64-脱壳与行为还原.html](05-Kernel64-脱壳与行为还原.html)
+- [06-Kernel64-技术报告.md](06-Kernel64-技术报告.md)
+- [07-Kernel64-深度核验.json](07-Kernel64-深度核验.json)
+- [09-Kernel64-行为图谱.html](09-Kernel64-行为图谱.html)
+- [10-Kernel64-行为总图.svg](10-Kernel64-行为总图.svg)
+- [11-Kernel64-图谱与核验.json](11-Kernel64-图谱与核验.json)
+- [13-Kernel64-新增证据.md](13-Kernel64-新增证据.md)
+- [14-Kernel64-进程判定.svg](14-Kernel64-进程判定.svg)
+
+<!-- kb-navigation:end -->

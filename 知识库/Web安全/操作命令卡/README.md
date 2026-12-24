@@ -50,3 +50,32 @@
 - 相关机制：[CORS与跨域消息](../CORS与跨域消息/README.md)、[Host与重定向](../Host与重定向/README.md)、[SQL注入与参数绑定](../SQL注入与参数绑定/README.md)、[源码与配置泄露](../源码与配置泄露/README.md)、[文件上传](../文件上传/README.md)、[命令执行边界](../命令执行边界/README.md)
 - 检测观测：[Suricata流量检测](../../检测响应/Suricata流量检测/README.md)、[威胁狩猎](../../检测响应/威胁狩猎/README.md)、[事件响应](../../检测响应/事件响应/README.md)
 - 靶场源码：`work/redteam/lab-20261221/app.py`（本地，`work/` 被 `.gitignore` 忽略）
+
+<!-- kb-navigation:start -->
+
+- [Web命令卡/](Web命令卡/README.md)
+- [场景入口/](场景入口/README.md)
+- [CORS测试.md](CORS测试.md)
+- [HTTP方法枚举.md](HTTP方法枚举.md)
+- [curl基础.md](curl基础.md)
+- [curl数据提交.md](curl数据提交.md)
+- [curl认证与Cookie.md](curl认证与Cookie.md)
+- [dirsearch与dirb.md](dirsearch与dirb.md)
+- [ffuf目录枚举.md](ffuf目录枚举.md)
+- [gobuster.md](gobuster.md)
+- [nikto.md](nikto.md)
+- [nuclei基础.md](nuclei基础.md)
+- [sqlmap基础.md](sqlmap基础.md)
+- [sqlmap枚举.md](sqlmap枚举.md)
+- [whatweb.md](whatweb.md)
+- [中间件版本线索.md](中间件版本线索.md)
+- [命令注入.md](命令注入.md)
+- [实测清单.md](实测清单.md)
+- [开放重定向.md](开放重定向.md)
+- [手工指纹.md](手工指纹.md)
+- [敏感文件发现.md](敏感文件发现.md)
+- [文件上传.md](文件上传.md)
+- [登录口测试.md](登录口测试.md)
+- [缓存测试.md](缓存测试.md)
+
+<!-- kb-navigation:end -->

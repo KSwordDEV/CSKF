@@ -165,3 +165,10 @@
 | `tests/utils.py` | 12763 | 370 |
 
 本说明页只描述归档范围、固定版本与校验口径；机制与判断见 [机制与源码拆解](../机制与源码拆解.md)、[检测映射](../检测映射.md) 与 [拆解注释](../拆解注释/README.md)，来源登记与未执行声明见 [来源说明](../../../../参考资料/来源说明/红队与对抗/TUF元数据验证与更新边界.md)。
+
+<!-- kb-navigation:start -->
+
+- [python-tuf-v7.0.1/](python-tuf-v7.0.1/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

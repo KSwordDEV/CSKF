@@ -53,3 +53,12 @@
 - 上游仓库：<https://github.com/go-webauthn/webauthn>，标签 `v0.18.2`，附注签名标签对象 `9372e4a01d7b196d5682e00df046344e3e51d47e`，提交 `a4c6fc6a4399bcd1ba982c116189f1598d9d5eec`，取得日期 2026-12-22，许可 BSD-3-Clause。
 - 选取文件与原文对应：[上游原文/README.md](上游原文/README.md)、[上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt)。
 - 本页为项目自行补写，许可 MIT。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

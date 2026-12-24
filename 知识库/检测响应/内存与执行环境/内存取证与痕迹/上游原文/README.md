@@ -39,3 +39,13 @@ sha256sum -c SHA256SUMS.txt
 - 机制长文：[../机制与源码拆解.md](../机制与源码拆解.md)
 - 文中引用的来源登记：[../../../参考资料/来源说明/红队与对抗/内存取证与痕迹.md](../../../../参考资料/来源说明/红队与对抗/内存取证与痕迹.md)
 - 检测映射：[../检测映射.md](../检测映射.md)
+
+<!-- kb-navigation:start -->
+
+- [microsoft-avml/](microsoft-avml/README.md)
+- [microsoft-sdk-api-memory/](microsoft-sdk-api-memory/)
+- [microsoft-win32-memory/](microsoft-win32-memory/)
+- [volatility3/](volatility3/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

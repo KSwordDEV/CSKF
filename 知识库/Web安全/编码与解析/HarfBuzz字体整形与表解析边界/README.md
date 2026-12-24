@@ -50,3 +50,12 @@
 
 - 上级分类：[编码与解析](../README.md)、[Web 安全](../../README.md)
 - 邻近专题：[PCRE2 回溯与匹配资源边界](../PCRE2回溯与匹配资源边界/README.md)、[simdjson 解析与深度边界](../simdjson解析与深度边界/README.md)、[DOMPurify 清洗与命名空间边界](../DOMPurify清洗与命名空间边界/README.md)、[PyYAML 解析与标签构造边界](../PyYAML解析与标签构造边界/README.md)、[RE2 正则引擎与线性时间匹配边界](../RE2正则引擎与线性时间匹配边界/README.md)、[Ajv 验证器与原型污染边界](../Ajv验证器与原型污染边界/README.md)
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

@@ -26,3 +26,12 @@
 ## 来源与许可
 
 库内出处：项目补写（MIT）；命令依据隔离靶场 Windows 10 与 Kali WSL 实测及官方文档整理。
+
+<!-- kb-navigation:start -->
+
+- [Linux补缺.md](Linux补缺.md)
+- [Windows冷门启动点.md](Windows冷门启动点.md)
+- [Windows服务组件.md](Windows服务组件.md)
+- [检测映射与回滚.md](检测映射与回滚.md)
+
+<!-- kb-navigation:end -->

@@ -21,3 +21,12 @@
 ## 出处
 
 上游 BishopFox/sliver 提交 `42770b9b4fd47f2ad988cbcab95b3d3b4eb2b819`，GPL-3.0；本目录为自行整理的注释，与主文互为索引。取得日期 2026-12-20，编写日期 2026-12-21。静态阅读，未编译未运行。
+
+<!-- kb-navigation:start -->
+
+- [任务模型与Envelope.md](任务模型与Envelope.md)
+- [传输层与信封编码.md](传输层与信封编码.md)
+- [扩展机制与Wasm运行时.md](扩展机制与Wasm运行时.md)
+- [生成器与Stage构建.md](生成器与Stage构建.md)
+
+<!-- kb-navigation:end -->

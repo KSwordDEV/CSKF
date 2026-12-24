@@ -55,3 +55,12 @@
 - 上游仓库：<https://github.com/simplesamlphp/simplesamlphp>，标签 <https://github.com/simplesamlphp/simplesamlphp/releases/tag/v2.5.6>（静态归档取得入口）。
 - 归档路径：`上游原文/simplesamlphp-v2.5.6/`，校验清单：[SHA256SUMS.txt](上游原文/SHA256SUMS.txt)。
 - 撰写日期：2026-12-22。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

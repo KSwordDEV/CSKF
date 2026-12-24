@@ -32,3 +32,10 @@ sha256sum -c SHA256SUMS.txt
 ## 未归档但登记的来源
 
 Microsoft Learn 在线页面（如 Active Setup、RunOnce Registry Key 等未归档条目）、MITRE ATT&CK 技术页、Microsoft Sysmon 与 Windows 安全审计说明等，因页面版权、站点条款或未检得明确开放许可，仅在本库来源说明中登记 URL 与摘要，不复制正文：见 [Windows启动链全景来源说明](../../../../参考资料/来源说明/红队与对抗/Windows启动链全景.md)。
+
+<!-- kb-navigation:start -->
+
+- [MicrosoftDocs-win32/](MicrosoftDocs-win32/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

@@ -189,3 +189,10 @@
 | `doc/dom.md` | 47334 | 1026 |
 | `doc/ondemand_design.md` | 41818 | 784 |
 | `doc/parse_many.md` | 25476 | 486 |
+
+<!-- kb-navigation:start -->
+
+- [simdjson-v5.5.0/](simdjson-v5.5.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

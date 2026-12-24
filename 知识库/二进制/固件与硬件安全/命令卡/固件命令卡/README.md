@@ -39,3 +39,21 @@
 - [QEMU 资料](../../../../云与容器/虚拟化安全/CTF-Wiki/QEMU/README.md)
 - [数据契约](../../../../../项目文档/数据契约.md)
 - [RED-HANDOFF](../../../../../RED-HANDOFF.md)
+
+<!-- kb-navigation:start -->
+
+- [Flash提取.md](Flash提取.md)
+- [JTAG调试.md](JTAG调试.md)
+- [UART连接.md](UART连接.md)
+- [UEFI检查.md](UEFI检查.md)
+- [binwalk提取.md](binwalk提取.md)
+- [qemu-user.md](qemu-user.md)
+- [凭据搜索.md](凭据搜索.md)
+- [固件仿真.md](固件仿真.md)
+- [固件解析工具.md](固件解析工具.md)
+- [文件系统解包.md](文件系统解包.md)
+- [签名与更新.md](签名与更新.md)
+- [管理面测试.md](管理面测试.md)
+- [逻辑分析仪.md](逻辑分析仪.md)
+
+<!-- kb-navigation:end -->

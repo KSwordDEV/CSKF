@@ -173,3 +173,10 @@
 以上 90 个文件的字节数合计 548,943，行数合计 17,611；单文件最大为 `ChangeLog`（`root` 组，41,782 字节、818 行），全部文件均小于 5 MB。
 
 引用入口：[专题 README](../README.md)、[机制与源码拆解](../机制与源码拆解.md)、[检测映射](../检测映射.md)、[拆解注释索引](../拆解注释/README.md)、[SHA256SUMS.txt](SHA256SUMS.txt) 与 [来源说明](../../../../参考资料/来源说明/红队与对抗/libsodium密码原语与误用边界.md)。本目录全部说明均为静态阅读，未安装、未编译、未执行、未实测。
+
+<!-- kb-navigation:start -->
+
+- [libsodium-1.0.23-RELEASE/](libsodium-1.0.23-RELEASE/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

@@ -59,3 +59,10 @@ python -c "import hashlib,pathlib; root=pathlib.Path('.'); lines=[l.split('  ',1
 ## 许可声明
 
 `electron/` 下文件按 MIT 许可原样复制，许可与版权声明保留在各文件头及 `electron/LICENSE` 中；本库补写的注释与说明位于专题其他文件中，不在本目录内。若需再次分发，请同时保留 [LICENSE](electron/LICENSE) 与文件头版权声明。
+
+<!-- kb-navigation:start -->
+
+- [electron/](electron/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

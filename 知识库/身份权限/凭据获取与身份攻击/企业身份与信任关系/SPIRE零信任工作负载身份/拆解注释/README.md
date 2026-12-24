@@ -104,3 +104,13 @@
 3. **核对代码围栏与静态声明**：每处节选均由一对三反引号围栏包围，原文件代码行内不含三反引号；全部自写 Markdown 为 UTF-8 无 BOM、LF 行尾。五篇注释均含“静态阅读”“未执行”“未实测”声明，未安装、编译或运行任何上游代码、插件、CLI、数据库、测试或检测规则。
 4. **核对上游版本**：固定版本为标签 `v1.16.1`（annotated tag 对象 `9f6b8f8e9b2e391c6c27d8b124edaa31d59fe750`），解引用提交 `c81100d0ea9d9975dfdc12a378cdc3ad25b41a5a`，提交日期 `2026-12-14T12:18:17-03:00`，主题 `Update CHANGELOG for 1.16.1 release (#7497)`，许可 Apache-2.0；归档时按仓库相对路径保存原始字节。
 5. **局限**：本目录节选不是完整仓库，未归档的插件实现、SQL 迁移/schema、`rpccontext`/`audit` 内部、`ca/lifetime`、客户端 xDS 拨号实现与平台 peertracker 实现均未包含；对应静态盲区已在各篇注释、主文第 14 章与来源说明中登记。
+
+<!-- kb-navigation:start -->
+
+- [01-节点证明注册条目与授权缓存注释.md](01-节点证明注册条目与授权缓存注释.md)
+- [02-CA密钥与X509-JWT-WIT签发轮换注释.md](02-CA密钥与X509-JWT-WIT签发轮换注释.md)
+- [03-Bundle管理与联邦注释.md](03-Bundle管理与联邦注释.md)
+- [04-Agent数据面Workload与SDS证明缓存注释.md](04-Agent数据面Workload与SDS证明缓存注释.md)
+- [05-Server控制面授权审计CLI与配置注释.md](05-Server控制面授权审计CLI与配置注释.md)
+
+<!-- kb-navigation:end -->

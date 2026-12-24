@@ -51,3 +51,12 @@
 - 上级导航：[HTTP协议](../README.md)、[Web安全](../../README.md)
 - 相邻专题：[PyYAML 解析与标签构造边界](../../编码与解析/PyYAML解析与标签构造边界/README.md)（语言解析库边界的对照，可与本专题帧与 HPACK 解析边界并读）
 - 相邻专题：[Nginx 请求解析与访问控制](../../代理与请求解析/Nginx请求解析与访问控制/README.md)（HTTP 请求解析与访问控制边界，可与本专题 HTTP 头字段校验与 CLI 边界对照）
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

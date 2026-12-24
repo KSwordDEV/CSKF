@@ -2,7 +2,7 @@
 
 <!-- kb-navigation:start -->
 
-- [ghost/](ghost/README.md)
-- [split-second/](split-second/README.md)
+- [ghost/](ghost/)
+- [split-second/](split-second/)
 
 <!-- kb-navigation:end -->

@@ -83,3 +83,11 @@ sha256sum -c SHA256SUMS.txt
 ## 未归档但登记的来源
 
 Linux 手册页中提到的 run-parts、cron/anacron、`/etc/rc.local`、`/etc/profile.d`、`~/.config/autostart`、`/etc/ld.so.preload` 等机制不来自本目录的 4 个上游仓库：它们只在专题正文和 [Linux持久化全景 来源说明](../../../../参考资料/来源说明/红队与对抗/Linux持久化全景.md) 中登记规范名称与要点，未复制任何上游正文。
+
+<!-- kb-navigation:start -->
+
+- [linux-pam/](linux-pam/)
+- [systemd/](systemd/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

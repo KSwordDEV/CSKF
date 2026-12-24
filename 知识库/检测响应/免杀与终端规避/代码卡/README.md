@@ -303,3 +303,13 @@
 ## 来源与许可
 
 本页基于 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 的代码卡规划整理；原创部分采用 MIT 许可，取得日期 2026-12-22。
+
+<!-- kb-navigation:start -->
+
+- [loader/](loader/README.md)
+- [注入/](注入/README.md)
+- [规避/](规避/README.md)
+- [检测映射-C2网络.md](检测映射-C2网络.md)
+- [检测映射-主机与内存.md](检测映射-主机与内存.md)
+
+<!-- kb-navigation:end -->

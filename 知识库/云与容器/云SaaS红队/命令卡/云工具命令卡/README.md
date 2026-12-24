@@ -36,3 +36,19 @@
 ## 来源与许可
 
 - 项目自行补写，MIT 许可；命令依据各工具 `--help`、官方命令文档与隔离模拟端点实测结果整理，证据状态见各卡卡头。
+
+<!-- kb-navigation:start -->
+
+- [AWS提权条件.md](AWS提权条件.md)
+- [AzureHound.md](AzureHound.md)
+- [CloudFox.md](CloudFox.md)
+- [GCP枚举.md](GCP枚举.md)
+- [IAM分析.md](IAM分析.md)
+- [IaC扫描.md](IaC扫描.md)
+- [Pacu.md](Pacu.md)
+- [ROADtools.md](ROADtools.md)
+- [Terraform只读查看.md](Terraform只读查看.md)
+- [审计日志查询.md](审计日志查询.md)
+- [对象存储探测.md](对象存储探测.md)
+
+<!-- kb-navigation:end -->

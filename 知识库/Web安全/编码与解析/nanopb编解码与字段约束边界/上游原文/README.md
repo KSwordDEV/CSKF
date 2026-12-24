@@ -220,3 +220,9 @@
 | `tests/message_sizes/messages1.proto` | 548 | 29 |
 | `tests/oneof/oneof.proto` | 589 | 32 |
 
+<!-- kb-navigation:start -->
+
+- [nanopb-0.4.9.3/](nanopb-0.4.9.3/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

@@ -45,3 +45,15 @@
 - 克隆：`git clone --depth 1 --filter=blob:none --sparse`（代理 http://127.0.0.1:17897），sparse-checkout 只检出上表选定路径；提交以 `git rev-parse HEAD` 固定记录。
 - 校验：`SHA256SUMS.txt` 中路径相对本目录（`<仓库名>/<仓库内相对路径>`），格式为 `sha256  path`。用 Python `hashlib.sha256` 逐条复验：52/52 一致，0 失败，合计 961,100 字节。
 - 本目录内任何文件均未在 Windows 上编译、运行或执行；仅作静态阅读材料。
+
+<!-- kb-navigation:start -->
+
+- [EtwExplorer/](EtwExplorer/README.md)
+- [SilkETW/](SilkETW/README.md)
+- [dotnet-runtime/](dotnet-runtime/)
+- [krabsetw/](krabsetw/README.md)
+- [sdk-api/](sdk-api/)
+- [win32/](win32/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

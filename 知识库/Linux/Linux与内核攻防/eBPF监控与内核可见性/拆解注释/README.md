@@ -17,3 +17,13 @@
 - 先读 [机制与源码拆解.md](../机制与源码拆解.md) 了解整体结构，再按主题选读本目录篇目；观测面、auditd 字段与检测方向见 [检测映射.md](../检测映射.md)。
 - 行号对应固定提交，不复用上游当前 `HEAD`；原文与中文补写分文件保存，需要核对原文时打开 `上游原文/<来源>/<路径>`。
 - 笔记中的“未编译、未加载”适用于本目录全部篇目；其中的检测与对抗效果均为静态阅读得出的推理，不作本机实测结论。
+
+<!-- kb-navigation:start -->
+
+- [01-linux-bpf系统调用-ringbuf与写用户内存helper.md](01-linux-bpf系统调用-ringbuf与写用户内存helper.md)
+- [02-bad-bpf-pidhide-getdents64目录项改写.md](02-bad-bpf-pidhide-getdents64目录项改写.md)
+- [03-nysm-隐藏bpf对象-审计日志与pid.md](03-nysm-隐藏bpf对象-审计日志与pid.md)
+- [04-tetragon-通用kprobe与lsm观测流水线.md](04-tetragon-通用kprobe与lsm观测流水线.md)
+- [05-triplecross-XDP触发器与execve劫持.md](05-triplecross-XDP触发器与execve劫持.md)
+
+<!-- kb-navigation:end -->

@@ -44,3 +44,12 @@
 - 上游：<https://github.com/caddyserver/caddy>，标签 `v2.11.9`（annotated tag 对象 `a356e5048bf0059a7b7bdc10f7823d410bd8d86b`，标签者 `Francis Lavoie <lavofr@gmail.com>`，标签时间戳 `1793840468 -0500` 即 `2026-11-05T06:01:08+00:00`，标签消息首行 `Release v2.11.9` 并附 SSH 签名、签名未验证；解引用提交 `0d98caea58f794f88e709b1bef2880996a471bca`，提交树 `5af0329527ad6aadebc48e02953d8385fa428b78`，父提交 `2971095ca933c37c4f1d7f397184b0dd7e6899fd`，作者 `Kévin Dunglas <kevin@dunglas.fr>`、作者时间 `1793833362 +0100` 即 `2026-11-04T22:02:42+00:00`，提交者 `Francis Lavoie <lavofr@gmail.com>`、提交时间 `1793833511 -0500` 即 `2026-11-05T04:05:11+00:00`，提交主题 `fastcgi: reject paths whose escaped form selects another script (#8357)`，正文 `(cherry picked from commit 3d005442e4ee1b1fd8c129ff47c74ae636438fdf)`，提交对象带 SSH `gpgsig` 签名、签名未验证），取得日期 2026-12-23。`go.mod` L1 为 `module github.com/caddyserver/caddy/v2`、L3 为 `go 1.26.0`，`README.md` L108 写明 `Go 1.26.0 or newer`；`LICENSE`（202 行、11,358 字节）为 Apache License 2.0 文本（L1 为空行、L2 为 `Apache License`、L3 为 `Version 2.0, January 2004`），`AUTHORS`（10 行、399 字节）在 L8-10 列出 Matthew Holt、Light Code Labs 与 Ardan Labs。所选文件保持原样，未改动任何字符。
 - 归档：`上游原文/caddy-v2.11.9/` 共 90 个文件、1,571,545 字节、48,208 行，单文件最大 `modules/caddyhttp/reverseproxy/reverseproxy.go`（82,613 字节、2,205 行），全部小于 5 MB。全部通过 `git cat-file blob HEAD:<路径>` 从固定提交对象库读取原始字节并逐文件用 `sha1("blob " + 长度 + "\0" + 原始字节)` 与对象树 blob SHA-1 复核，未复制工作区副本，未检出 Git 历史与其它分支；全部为 LF 换行、无 CR、无空文件、合法 UTF-8、有末尾换行。`LICENSE` 与 `AUTHORS` 为许可与作者文本，五篇注释按行号节选相关内容。
 - 仅登记未复制：650 个未选路径（`caddytest/` 309 个、`modules/` 215 个、`caddyconfig/` 40 个、仓库根目录 35 个、`.github/` 18 个、`internal/` 15 个、`cmd/` 14 个、`notify/` 4 个）、Go 工具链与测试框架、第三方依赖与 ACME 外部 CA、检测规则语法与外部公告、真实配置、日志与网络数据；理由与替代说明见[来源说明](../../../参考资料/来源说明/红队与对抗/Caddy配置加载与TLS代理边界.md)。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

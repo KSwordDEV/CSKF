@@ -59,3 +59,12 @@
 - 相邻专题：[代理与请求解析](../../代理与请求解析/README.md)（路径归一化与转发头语义，可与 `StrictHttpFirewall` 与 `PathPatternRequestMatcher` 对照）
 - 相邻专题：[多因素认证](../../多因素认证/README.md)（多因素流程，可与认证成功后的权限合并分支对照）
 - 相邻专题：[对象权限](../../对象权限/README.md)（资源级授权，可与 `AuthorizationManager` 与表达式授权对照）
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

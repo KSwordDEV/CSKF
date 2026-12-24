@@ -48,3 +48,29 @@
 ## 来源与许可
 
 - 项目自行补写，MIT 许可；命令依据隔离靶场中 AWS CLI、Google Cloud SDK、Azure CLI 与本地模拟端点的实测输出整理。
+
+<!-- kb-navigation:start -->
+
+- [云工具命令卡/](云工具命令卡/README.md)
+- [AWS EC2实例枚举.md](AWS%20EC2实例枚举.md)
+- [AWS IAM枚举.md](AWS%20IAM枚举.md)
+- [AWS IMDSv2元数据读取.md](AWS%20IMDSv2元数据读取.md)
+- [AWS当前身份确认.md](AWS当前身份确认.md)
+- [Azure Blob容器枚举.md](Azure%20Blob容器枚举.md)
+- [Azure IMDS访问.md](Azure%20IMDS访问.md)
+- [Azure托管身份登录.md](Azure托管身份登录.md)
+- [Azure资源与权限枚举.md](Azure资源与权限枚举.md)
+- [GCP元数据服务访问.md](GCP元数据服务访问.md)
+- [GCP访问令牌与配置检查.md](GCP访问令牌与配置检查.md)
+- [GCS存储桶枚举与访问判读.md](GCS存储桶枚举与访问判读.md)
+- [S3存储桶枚举与权限判读.md](S3存储桶枚举与权限判读.md)
+- [云审计日志.md](云审计日志.md)
+- [云持久化.md](云持久化.md)
+- [云清理撤收.md](云清理撤收.md)
+- [元数据.md](元数据.md)
+- [共享与邮箱规则.md](共享与邮箱规则.md)
+- [对象存储公开面.md](对象存储公开面.md)
+- [跨账号链.md](跨账号链.md)
+- [身份提供方.md](身份提供方.md)
+
+<!-- kb-navigation:end -->

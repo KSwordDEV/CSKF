@@ -119,3 +119,10 @@
 - 本目录是专题写作时点的静态快照，不代表 MISP 后续版本行为；2.5 系列后续提交可能改动代码、字段或默认值。
 - 归档文件仅用于机制阅读与引用定位，不是可部署的完整 MISP 发行包：缺少入口脚本、Composer 依赖、前端、数据库迁移、大部分控制器与视图、后台任务行为类、外部脚本与数据仓库，不能据此直接安装运行。
 - 本次未安装、启动或执行 MISP、PHP、MySQL/MariaDB、Redis、worker、Suricata、YARA 或任何脚本；未运行 API、Feed、同步、导出或检测规则。所有机制结论均为固定提交的静态阅读结果，运行期行为与未归档实现见专题主文第 13、14 章与来源说明。
+
+<!-- kb-navigation:start -->
+
+- [MISP-2.5.56/](MISP-2.5.56/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

@@ -43,3 +43,12 @@
 - 上游：<https://github.com/Mbed-TLS/mbedtls>，标签 `mbedtls-4.3.0`（annotated tag 对象 `6a62c61ac6fd6f5b700fdb6248d8e0cabd7e14fe`，标签者 `Minos Galanakis <minos.galanakis@arm.com>`，标签时间戳 `1794476907 +0000` 即 UTC `2026-11-12T09:48:27Z`，标签消息 `Mbed TLS 4.3.0`，标签对象无签名块且签名未验证；同一提交另有 annotated tag `v4.3.0`，对象 `7ad5d99db40801b48b4e2b713d567d40d34ff7c8`；解引用提交 `eafb4a72592addfd5ba1326caad2f3e9adef49ad`，提交树 `cae6d0d3656b5eaebdd771b13968ba7c9cd5817d`，父提交 `0f8fb39d830576d4df4c7edce311a4f05e02531f`，作者与提交者 `Minos Galanakis <minos.galanakis@arm.com>`，作者时间 `1793810723 +0000` 即 UTC `2026-11-04T16:45:23Z`，提交时间 `1794266728 +0000` 即 UTC `2026-11-09T23:25:28Z`，提交主题 `ChangeLog: Added CVEs and attributions`，正文 `Signed-off-by: Minos Galanakis <minos.galanakis@arm.com>`，提交对象无签名块且签名未验证），取得与归档日期 2026-12-23。根目录 `LICENSE` 共 553 行、29,852 字节，L1-4 声明双许可 Apache-2.0 OR GPL-2.0-or-later，用户可自行选择其一，后续附两份许可全文；`README.md` L241-244 作相同声明；`LICENSE` 首行为 `Mbed TLS files are provided under a dual [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html)`。归档保留原始字节，未作改写，也不在此作法律解释；本库自写 Markdown 按项目约定采用 MIT，归档文件与逐行节选的再分发应自行核实上游双许可与各版权声明。
 - 归档：`上游原文/mbedtls-4.3.0/` 共 90 个文件、3,802,605 字节、99,436 行，单文件最大 `ChangeLog`（370,240 字节、6,689 行），全部小于 5 MB。全部通过 `git cat-file blob HEAD:<路径>` 从固定提交对象库读取原始字节并逐文件用 `sha1("blob " + 长度 + "\\0" + 原始字节)` 与对象树 blob SHA-1 复核，未复制工作区副本，未检出 Git 历史与其它分支；全部为 LF 换行、无 CR、无空文件、合法 UTF-8、有末尾换行。`SHA256SUMS.txt` 按路径码点排序，包含 90 个路径（均以 `mbedtls-4.3.0/` 为前缀），不包含 `上游原文/README.md` 与自身。两个 gitlink `tf-psa-crypto` 与 `framework` 未检出、未归档。
 - 仅登记未复制：233 个未选合规候选（`tests/` 的多数套件与语料、`scripts/` 与 `.github/` 全部条目、`docs/` 其余文件、`include/mbedtls/` 与 `library/` 的其余文件、`programs/` 的其余示例与工具、根目录其他文件等）、4 个非 UTF-8 模糊语料、4 个含 CR 的模板/脚本、两个未检出 gitlink（PSA 底层密码原语与框架测试工具）、构建与测试工具链（CMake、Python、Perl、编译器、测试驱动、fuzzer、sanitizer 等）、第三方依赖与平台运行时、检测规则语法与 SIEM 查询语言、外部公告/CVE/issue/许可页面、真实证书/密钥/会话/日志与运行环境；未复制原因与库内处理见[来源说明](../../../参考资料/来源说明/红队与对抗/mbedTLS握手与证书校验边界.md)。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

@@ -109,6 +109,8 @@
 - [osquery文件表定义/](osquery文件表定义/README.md)
 - [systemd服务执行环境/](systemd服务执行环境/README.md)
 - [tcpdump抓包命令手册/](tcpdump抓包命令手册/README.md)
+- [公开文章与工具选编/](公开文章与工具选编/README.md)
+- [开源红队工具手册/](开源红队工具手册/README.md)
 - [许可依据/](许可依据/README.md)
 - [许可证据/](许可证据/README.md)
 - [来源说明.md](来源说明.md)

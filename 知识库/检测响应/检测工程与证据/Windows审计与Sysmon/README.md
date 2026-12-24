@@ -34,3 +34,12 @@
 
 - 库内既有检测工程：[Windows 审计证据](../../Windows审计证据/官方事件与策略/README.md)、[Sysmon 日志采集](../../Sysmon日志采集/README.md)、[Windows 事件转发](../../Windows事件转发/README.md)、[Sigma 规则](../../Sigma规则/README.md)
 - 相邻机制专题：[ETW 架构与绕过](../../终端检测机制深挖/ETW架构与绕过/README.md)、[内核回调与驱动检测](../../终端检测机制深挖/内核回调与驱动检测/README.md)
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

@@ -51,3 +51,12 @@
 | `win32/desktop-src/WinRM/*.md`、`win32/desktop-src/WmiSdk/*.md`、`win32/desktop-src/com/*.md`、`win32/desktop-src/Services/*.md`、`win32/desktop-src/TaskSchd/*.md` | [拆解注释/WinRM与WMI安全配置文档注释.md](../拆解注释/WinRM与WMI安全配置文档注释.md) |
 | 库内 `开源红队工具手册/impacket/examples/psexec.py`、`smbexec.py` | [拆解注释/psexec与smbexec服务执行链注释.md](../拆解注释/psexec与smbexec服务执行链注释.md) |
 | 库内 `开源红队工具手册/impacket/examples/wmiexec.py`、`atexec.py` | 见 [机制与源码拆解.md](../机制与源码拆解.md) 第 4、6 节；[SCMR与TSCH-RPC接口注释.md](../拆解注释/SCMR与TSCH-RPC接口注释.md) 对照接口侧 |
+
+<!-- kb-navigation:start -->
+
+- [impacket/](impacket/)
+- [sysinternals/](sysinternals/)
+- [win32/](win32/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

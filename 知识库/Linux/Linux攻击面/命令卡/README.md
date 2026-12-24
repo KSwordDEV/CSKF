@@ -46,3 +46,28 @@
 ## 来源与许可
 
 - 项目自行补写，MIT 许可；命令依据隔离靶场中 OpenSSH、Docker、containerd、kubectl、etcd 等工具的实测输出整理。
+
+<!-- kb-navigation:start -->
+
+- [Docker守护进程套接字访问.md](Docker守护进程套接字访问.md)
+- [Kubernetes RBAC权限自检.md](Kubernetes%20RBAC权限自检.md)
+- [Kubernetes kubeconfig与API枚举.md](Kubernetes%20kubeconfig与API枚举.md)
+- [SSH主机密钥采集.md](SSH主机密钥采集.md)
+- [SSH代理转发检查.md](SSH代理转发检查.md)
+- [SSH密钥与口令登录验证.md](SSH密钥与口令登录验证.md)
+- [SUID与capabilities.md](SUID与capabilities.md)
+- [etcd mTLS访问与键枚举.md](etcd%20mTLS访问与键枚举.md)
+- [sudo与polkit.md](sudo与polkit.md)
+- [内核提权核对.md](内核提权核对.md)
+- [内核观测.md](内核观测.md)
+- [凭据材料.md](凭据材料.md)
+- [容器命名空间与运行时枚举.md](容器命名空间与运行时枚举.md)
+- [容器逃逸.md](容器逃逸.md)
+- [容器镜像元数据检查.md](容器镜像元数据检查.md)
+- [容器默认权限与特权检查.md](容器默认权限与特权检查.md)
+- [持久化.md](持久化.md)
+- [本地枚举.md](本地枚举.md)
+- [横向.md](横向.md)
+- [痕迹与清理.md](痕迹与清理.md)
+
+<!-- kb-navigation:end -->

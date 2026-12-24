@@ -20,3 +20,13 @@
 - 所有查询结果可能包含用户名、bundle identifier、服务名、路径与设备信息，交付前按授权范围脱敏；脚本和临时输出不要写入仓库。
 
 相关入口：[macOS 目录说明](../../README.md)、[移动安全](../../../README.md)、[移动端命令卡](../../../操作命令卡/移动命令卡/README.md)、[macOS 持久化](../../../../检测响应/持久化与启动链/macOS持久化/README.md)、[Sigma 规则](../../../../检测响应/Sigma规则/README.md)、[Suricata 流量检测](../../../../检测响应/Suricata流量检测/README.md)、[RED-HANDOFF](../../../../../RED-HANDOFF.md)、[数据契约](../../../../../项目文档/数据契约.md)。
+
+<!-- kb-navigation:start -->
+
+- [Keychain.md](Keychain.md)
+- [SIP与SSV.md](SIP与SSV.md)
+- [TCC.md](TCC.md)
+- [XPC.md](XPC.md)
+- [系统信息.md](系统信息.md)
+
+<!-- kb-navigation:end -->

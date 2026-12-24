@@ -159,3 +159,10 @@
 - `jinja-3.1.6/requirements/docs.in` — 69 字节 / 4 行
 - `jinja-3.1.6/requirements/tests.in` — 12 字节 / 2 行
 - `jinja-3.1.6/requirements/typing.in` — 5 字节 / 1 行
+
+<!-- kb-navigation:start -->
+
+- [jinja-3.1.6/](jinja-3.1.6/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

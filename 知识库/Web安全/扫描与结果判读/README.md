@@ -50,3 +50,33 @@
 
 - nmap 7.991、dnsrecon 1.3.1、dnsenum 1.3.1、fierce、smbmap v1.10.7、enum4linux 0.9.1、nxc、rpcclient（Samba 4.25.1）、onesixtyone、net-snmp 5.9.5.2 实测；工具许可按各自上游仓库。
 - R-SCN-01/08/09/12–17/21–25 另用 masscan 1.3.2、rustscan 2.3.0、naabu、subfinder v2.17.0、amass v5.1.1、findomain 11.0.0-beta.2、dnsx v1.3.1、httpx-toolkit v1.9.0、theHarvester 4.11.1、searchsploit、whatweb 0.6.4、tcpdump 4.99.6、suricata 8.0.8 在回环靶场实测；shodan Python 1.31.0 与 censys 2.3.0 在本机无凭据，仅记录失败输出。
+
+<!-- kb-navigation:start -->
+
+- [NetBIOS与RPC.md](NetBIOS与RPC.md)
+- [SMB共享枚举.md](SMB共享枚举.md)
+- [SNMP枚举.md](SNMP枚举.md)
+- [amass.md](amass.md)
+- [dnsenum与fierce.md](dnsenum与fierce.md)
+- [dnsrecon.md](dnsrecon.md)
+- [httpx.md](httpx.md)
+- [masscan.md](masscan.md)
+- [nmap主机发现.md](nmap主机发现.md)
+- [nmap性能与输出.md](nmap性能与输出.md)
+- [nmap服务探测.md](nmap服务探测.md)
+- [nmap端口扫描.md](nmap端口扫描.md)
+- [nmap系统识别.md](nmap系统识别.md)
+- [nmap脚本.md](nmap脚本.md)
+- [rustscan与naabu.md](rustscan与naabu.md)
+- [subfinder.md](subfinder.md)
+- [theHarvester.md](theHarvester.md)
+- [公开资产数据.md](公开资产数据.md)
+- [报告结构.md](报告结构.md)
+- [漏洞检索.md](漏洞检索.md)
+- [结果判读.md](结果判读.md)
+- [结果合并.md](结果合并.md)
+- [范围与授权.md](范围与授权.md)
+- [资产发现组合.md](资产发现组合.md)
+- [速率与告警控制.md](速率与告警控制.md)
+
+<!-- kb-navigation:end -->

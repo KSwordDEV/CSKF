@@ -62,3 +62,28 @@
 
 - pwntools、nasm、gcc、ndisasm、checksec、msfvenom 在 Kali GNU/Linux Rolling 2026.3 实测；pwntools MIT、nasm BSD-2-Clause、GCC GPLv3。
 - 靶场配置、脚本与原始输出在 `work/redteam/lab-20261224/`（本地，被 `.gitignore` 忽略）。
+
+<!-- kb-navigation:start -->
+
+- [DotNet载荷.md](DotNet载荷.md)
+- [Linux执行.md](Linux执行.md)
+- [Linux网络片段.md](Linux网络片段.md)
+- [PowerShell加载.md](PowerShell加载.md)
+- [Windows加载器.md](Windows加载器.md)
+- [内存保护.md](内存保护.md)
+- [分阶段加载.md](分阶段加载.md)
+- [加密载荷.md](加密载荷.md)
+- [坏字符处理.md](坏字符处理.md)
+- [基础概念.md](基础概念.md)
+- [失败排查.md](失败排查.md)
+- [执行与清理.md](执行与清理.md)
+- [架构差异.md](架构差异.md)
+- [检测观测.md](检测观测.md)
+- [注入变体.md](注入变体.md)
+- [版本差异.md](版本差异.md)
+- [生成与提取.md](生成与提取.md)
+- [调试验证.md](调试验证.md)
+- [远程注入.md](远程注入.md)
+- [靶场验证.md](靶场验证.md)
+
+<!-- kb-navigation:end -->

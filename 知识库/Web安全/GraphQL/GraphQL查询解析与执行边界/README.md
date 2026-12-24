@@ -53,3 +53,12 @@
 - 上级导航：[GraphQL](../README.md)、[Web安全](../../README.md)
 - 相邻专题：[OWASP 接口安全风险](../../REST接口/OWASP接口安全风险/README.md)（接口认证、授权、输入与速率限制，可与 GraphQL 生产边界对照）
 - 相邻专题：[Jinja 模板渲染与沙箱边界](../../模板与反序列化/Jinja模板渲染与沙箱边界/README.md)（同为“解析—求值—边界”机制的专题样本，可与 GraphQL 的验证/执行分层对照）
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

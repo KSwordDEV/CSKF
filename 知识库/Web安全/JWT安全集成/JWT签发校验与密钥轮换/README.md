@@ -54,3 +54,12 @@
 - 相邻专题：[Cookie与会话](../../Cookie与会话/README.md)（浏览器侧令牌存储与重放边界）
 - 相邻专题：[CSRF防护](../../CSRF防护/README.md)（表单与 Cookie 自动携带带来的请求伪造边界）
 - 相邻专题：[SSRF与出口控制](../../SSRF与出口控制/README.md)（`jku` 自动取键与外部 Fetcher 白名单的网络侧对照）
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

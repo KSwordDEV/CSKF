@@ -213,3 +213,10 @@
 
 - 专题入口：[专题 README](../README.md)；机制主线：[机制与源码拆解](../机制与源码拆解.md)；观测设计：[检测映射](../检测映射.md)；节选索引：[拆解注释/README.md](../拆解注释/README.md)；来源说明：[Firecracker微虚拟机与隔离边界.md](../../../../参考资料/来源说明/红队与对抗/Firecracker微虚拟机与隔离边界.md)
 - 归档原文只作为静态阅读与逐行节选的证据，全部结论未执行、未实测；未安装、未编译、未运行任何被分析组件、构建工具、测试或隔离环境，未访问 GitHub 页面、CVE 公告或任何外部签名验证服务。
+
+<!-- kb-navigation:start -->
+
+- [firecracker-v1.19.0/](firecracker-v1.19.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

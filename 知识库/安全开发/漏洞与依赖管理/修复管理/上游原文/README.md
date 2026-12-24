@@ -102,3 +102,10 @@
 - 审计写入使用 `django-pghistory` 与 PostgreSQL 触发器；`dojo/auditlog/ui/views.py` 仍会同时读取旧的 `auditlog.models.LogEntry` 历史用于展示，但 `configure_audit_system()` 会对遗留的 `DD_AUDITLOG_TYPE` / `AUDITLOG_TYPE` 配置直接报错。
 - 官方文档与源码存在若干口径差异（如资产层级文档仍提及 RBAC 角色、误报历史与逐工具比较的表述、SLA 文档把 Pro 与 OS 路径混排），专题在相应处保留差异并以固定提交源码为准，详见主文与来源说明。
 - 未归档的类或模块（如 `dojo/finding/ui/`、解析器、通知任务、Pro 插件）在正文中只按已归档调用点或官方文档描述，不给出内部实现与行号。
+
+<!-- kb-navigation:start -->
+
+- [django-DefectDojo-3.6.100/](django-DefectDojo-3.6.100/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

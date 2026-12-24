@@ -139,3 +139,10 @@
 - 归档中 7 篇文档：`docs/learn_presidio/concepts.md`、`docs/analyzer/index.md`、`docs/analyzer/decision_process.md`、`docs/anonymizer/index.md`、`docs/structured/index.md`、`docs/image-redactor/index.md`、`docs/design.md`。
 
 本说明与全部归档仅用于静态阅读核对；未安装、未运行 Presidio 或任何脚本、服务、模型与测试。
+
+<!-- kb-navigation:start -->
+
+- [Presidio-2.2.366/](Presidio-2.2.366/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

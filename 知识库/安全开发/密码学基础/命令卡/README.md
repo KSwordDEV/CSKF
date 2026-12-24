@@ -78,3 +78,37 @@
 
 - OpenSSL 3.6.5、GnuPG、OpenSSH、hashcat v7.1.2、John jumbo、hashid、sslyze、testssl 3.2.4、sslscan 2.1.5、CeWL 6.2.1、crunch 在 Kali GNU/Linux Rolling 2026.3 实测；各工具许可按上游仓库（OpenSSL Apache-2.0、GPG GPL-3.0、OpenSSH BSD、hashcat MIT、John GPLv2、sslyze Apache-2.0、testssl GPLv2、sslscan GPLv3）。
 - 靶场配置、脚本与原始输出在 `work/redteam/lab-20261223/`（本地，被 `.gitignore` 忽略）。
+
+<!-- kb-navigation:start -->
+
+- [CSR与CA.md](CSR与CA.md)
+- [GPG.md](GPG.md)
+- [JWT验签.md](JWT验签.md)
+- [John用法.md](John用法.md)
+- [OpenSSL对称加密.md](OpenSSL对称加密.md)
+- [OpenSSL非对称.md](OpenSSL非对称.md)
+- [PKCS12与Keystore.md](PKCS12与Keystore.md)
+- [SSH密钥.md](SSH密钥.md)
+- [STARTTLS检查.md](STARTTLS检查.md)
+- [TLS连接验证.md](TLS连接验证.md)
+- [TLS配置检查.md](TLS配置检查.md)
+- [age.md](age.md)
+- [hashcat攻击方式.md](hashcat攻击方式.md)
+- [hashcat模式.md](hashcat模式.md)
+- [hashcat运行管理.md](hashcat运行管理.md)
+- [口令存储格式.md](口令存储格式.md)
+- [吊销检查.md](吊销检查.md)
+- [哈希与校验.md](哈希与校验.md)
+- [哈希识别.md](哈希识别.md)
+- [字典生成.md](字典生成.md)
+- [密钥查找.md](密钥查找.md)
+- [弱随机与弱密钥.md](弱随机与弱密钥.md)
+- [授权与证据.md](授权与证据.md)
+- [文档口令.md](文档口令.md)
+- [签名验证流程.md](签名验证流程.md)
+- [系统凭据哈希.md](系统凭据哈希.md)
+- [证书解析.md](证书解析.md)
+- [证书透明度.md](证书透明度.md)
+- [配置误用检查.md](配置误用检查.md)
+
+<!-- kb-navigation:end -->

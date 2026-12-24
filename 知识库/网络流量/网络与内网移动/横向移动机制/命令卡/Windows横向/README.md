@@ -69,3 +69,33 @@
 - [凭据获取与身份攻击](../../../../../身份权限/凭据获取与身份攻击/README.md)
 - [数据契约](../../../../../../项目文档/数据契约.md)
 - [RED-HANDOFF](../../../../../../RED-HANDOFF.md)
+
+<!-- kb-navigation:start -->
+
+- [ACL查询.md](ACL查询.md)
+- [ADCS命令.md](ADCS命令.md)
+- [AD枚举.md](AD枚举.md)
+- [BloodHound采集.md](BloodHound采集.md)
+- [DCSync.md](DCSync.md)
+- [Exchange命令.md](Exchange命令.md)
+- [Kerberos攻击命令.md](Kerberos攻击命令.md)
+- [Kerberos票据.md](Kerberos票据.md)
+- [MSSQL横向.md](MSSQL横向.md)
+- [PassTheHash.md](PassTheHash.md)
+- [RBCD与ShadowCredentials.md](RBCD与ShadowCredentials.md)
+- [RDP.md](RDP.md)
+- [SCCM命令.md](SCCM命令.md)
+- [SMB管理共享.md](SMB管理共享.md)
+- [WMI.md](WMI.md)
+- [WinRM.md](WinRM.md)
+- [impacket-ATExec.md](impacket-ATExec.md)
+- [impacket-DCOMExec.md](impacket-DCOMExec.md)
+- [impacket-PSExec.md](impacket-PSExec.md)
+- [impacket-SMBExec.md](impacket-SMBExec.md)
+- [impacket-WMIExec.md](impacket-WMIExec.md)
+- [netexec模块.md](netexec模块.md)
+- [域与信任.md](域与信任.md)
+- [计划任务.md](计划任务.md)
+- [远程服务.md](远程服务.md)
+
+<!-- kb-navigation:end -->

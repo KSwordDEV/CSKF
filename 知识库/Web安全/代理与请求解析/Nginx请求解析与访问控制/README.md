@@ -51,3 +51,12 @@
 
 - 上级导航：[代理与请求解析](../README.md)、[Web安全](../../README.md)
 - 相邻专题：[Envoy 请求边界与授权过滤](../Envoy请求边界与授权过滤/README.md)（代理头信任与授权过滤，可与 Nginx realip/access/auth_request 对照）
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

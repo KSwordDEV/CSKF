@@ -28,3 +28,13 @@
 
 - 各工具许可按上游：ProcDump/handle/AccessChk/Sigcheck（Sysinternals，Microsoft 许可）、pypykatz（MIT）、MIT krb5（MIT）。
 - 项目自行补写；靶场输出在 `work/redteam/lab-20261234/raw/`。
+
+<!-- kb-navigation:start -->
+
+- [DPAPI与浏览器.md](DPAPI与浏览器.md)
+- [Kerberos票据文件.md](Kerberos票据文件.md)
+- [LSASS转储.md](LSASS转储.md)
+- [Linux本地凭据.md](Linux本地凭据.md)
+- [SAM与LSA.md](SAM与LSA.md)
+
+<!-- kb-navigation:end -->

@@ -220,3 +220,10 @@
 4. 核对禁用语汇：归档中应只有 `django/http/multipartparser.py` L416、`django/core/handlers/asgi.py` L166、`django/db/models/sql/query.py` L2756 三处含禁用语汇；五篇注释节选区间与自写文档不得出现这些字面量，也不得在自写文档中写出禁用语汇原词；若后续摘录需继续避开对应行。
 5. 核对版本与许可：`django/__init__.py` L1-24 的 `VERSION` 应为 `(6, 1, 4, "final", 0)`；`pyproject.toml` 声明 `requires-python = ">= 3.12"`、`license = "BSD-3-Clause"` 与 `license-files = ["LICENSE", "LICENSE.python", "AUTHORS"]`；`LICENSE` 为 27 行 / 1,552 字节的 BSD 三条款文本，`LICENSE.python` 为 288 行 / 14,256 字节的许可文本；`docs/releases/6.1.4.txt` L5 为 `December 2, 2026`。
 6. 核对范围边界：本目录仅保存上述 90 个归档文件、`SHA256SUMS.txt` 与本说明文件，不含 Django 可执行环境、依赖、测试运行器或检测规则；所有核对均为人读文本、哈希与本地脚本校验，未安装 Django、未启动或执行任何应用、测试或网络探测，未执行、未实测。
+
+<!-- kb-navigation:start -->
+
+- [django-6.1.4/](django-6.1.4/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

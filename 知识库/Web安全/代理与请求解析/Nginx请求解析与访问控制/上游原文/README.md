@@ -171,3 +171,9 @@
 - `nginx-1.30.9/src/http/v3/ngx_http_v3_module.c` — 11,390 字节 / 393 行
 - `nginx-1.30.9/src/http/v3/ngx_http_v3_table.c` — 22,668 字节 / 715 行
 
+<!-- kb-navigation:start -->
+
+- [nginx-1.30.9/](nginx-1.30.9/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

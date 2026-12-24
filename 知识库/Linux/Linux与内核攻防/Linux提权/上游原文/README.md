@@ -59,3 +59,12 @@
 | `peass/linPEAS/builder/linpeas_parts/6_users_information/{7_Sudo_l.sh,8_Sudo_tokens.sh}`、`1_system_information/2_Sudo_version.sh` | [拆解注释/linPEAS-sudo配置与版本检查注释.md](../拆解注释/linPEAS-sudo配置与版本检查注释.md) |
 | `peass/linPEAS/builder/linpeas_parts/4_procs_crons_timers_srvcs_sockets/{7_Cron_jobs.sh,11_Systemd.sh}`、`8_interesting_perms_files/6_Misconfigured_ldso.sh` | [拆解注释/linPEAS-定时任务与ldso配置注释.md](../拆解注释/linPEAS-定时任务与ldso配置注释.md) |
 | `les/linux-exploit-suggester.sh`、`peass/.../functions/kernel_cve_registry_checks.sh`、`variables/kernel_cve_registry_data.sh` | [拆解注释/漏洞建议器匹配逻辑注释.md](../拆解注释/漏洞建议器匹配逻辑注释.md) |
+
+<!-- kb-navigation:start -->
+
+- [gtfobins/](gtfobins/README.md)
+- [les/](les/README.md)
+- [peass/](peass/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

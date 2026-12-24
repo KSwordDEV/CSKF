@@ -63,3 +63,14 @@ sha256sum -c SHA256SUMS.txt
 - 未执行任何上游脚本、构建命令、载荷、驱动加载、IOCTL、服务停止、注册表或安全描述符修改。
 - 未保存真实凭据、个人数据、二进制驱动样本；YAML 中的样本哈希只用于检测研究对照。
 - 本机实测：无。若需在隔离环境复现检测，先读 [检测映射.md](../检测映射.md) 第 8 节的验证设计；本专题未运行其中任何步骤。
+
+<!-- kb-navigation:start -->
+
+- [EDRSandblast/](EDRSandblast/README.md)
+- [KDU/](KDU/README.md)
+- [LOLDrivers/](LOLDrivers/README.md)
+- [Win32-docs/](Win32-docs/)
+- [sdk-api/](sdk-api/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

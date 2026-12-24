@@ -50,3 +50,12 @@
 - 同级相关专题：[Python 安全接口](../Python安全接口/README.md)
 - 方法参考专题：[curl 请求解析与传输认证边界](../../Web安全/HTTP协议/curl请求解析与传输认证边界/README.md)、[Zstandard 帧解析与解压边界](../../Web安全/编码与解析/Zstandard帧解析与解压边界/README.md)
 - 上级领域：[知识库](../../README.md)
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

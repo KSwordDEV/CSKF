@@ -198,3 +198,10 @@
 | `examples/simple_decompression.c` | 2311 | 65 |
 | `examples/streaming_decompression.c` | 3650 | 100 |
 | `examples/streaming_memory_usage.c` | 5837 | 137 |
+
+<!-- kb-navigation:start -->
+
+- [zstd-v1.6.0/](zstd-v1.6.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

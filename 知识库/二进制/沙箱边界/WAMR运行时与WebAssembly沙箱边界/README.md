@@ -63,3 +63,12 @@
 - 上级分类导航：[二进制 · 沙箱边界](../README.md)、[二进制总览](../../README.md)。
 - 同目录相邻专题：[CTF-Wiki](../CTF-Wiki/README.md)。
 - 邻近专题：[FreeMarker 模板渲染与沙箱边界](../../../Web安全/模板与反序列化/FreeMarker模板渲染与沙箱边界/README.md)、[Jinja 模板渲染与沙箱边界](../../../Web安全/模板与反序列化/Jinja模板渲染与沙箱边界/README.md)、[PCRE2 回溯与匹配资源边界](../../../Web安全/编码与解析/PCRE2回溯与匹配资源边界/README.md)、[pdf.js 解析与脚本沙箱边界](../../../Web安全/文件上传/pdf.js解析与脚本沙箱边界/README.md)。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

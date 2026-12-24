@@ -53,3 +53,12 @@
 - 上游仓库：<https://github.com/open62541/open62541>，标签 `v1.5.11`，提交 `0efcedd79fde32de822acac48d1fc38007cea9ea`，取得日期 2026-12-21，许可 MPL-2.0（部分插件文件头为 CC0-1.0）。
 - 选取文件与原文对应：[上游原文/README.md](上游原文/README.md)、[上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt)。
 - 本页为项目自行补写，许可 MIT。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

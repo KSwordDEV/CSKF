@@ -8,3 +8,12 @@
 | 02 | [02-palantir-WEF订阅与XPath查询.md](02-palantir-WEF订阅与XPath查询.md) | `palantir-wef/wef-subscriptions/Process-Execution.xml` | WEF 订阅 XML、XPath `<Select>` 过滤边界与权限前提 |
 | 03 | [03-Yamato-Windows日志扩容与auditpol-GUID基线.md](03-Yamato-Windows日志扩容与auditpol-GUID基线.md) | `EnableWindowsLogSettings/YamatoSecurityConfigureWinEventLogs.bat` | `wevtutil` 扩容、`auditpol` GUID 写法与 PowerShell 32/64 位注册表路径注意项 |
 | 04 | [04-Sigma-LSASS进程访问跨源字段映射.md](04-Sigma-LSASS进程访问跨源字段映射.md) | `sigma/rules/windows/process_access/proc_access_win_lsass_memdump.yml` | Sigma `process_access` 字段与 Sysmon EID 10 的对应关系及误报治理 |
+
+<!-- kb-navigation:start -->
+
+- [01-sysmon-modular-规则组与LSASS访问配置.md](01-sysmon-modular-规则组与LSASS访问配置.md)
+- [02-palantir-WEF订阅与XPath查询.md](02-palantir-WEF订阅与XPath查询.md)
+- [03-Yamato-Windows日志扩容与auditpol-GUID基线.md](03-Yamato-Windows日志扩容与auditpol-GUID基线.md)
+- [04-Sigma-LSASS进程访问跨源字段映射.md](04-Sigma-LSASS进程访问跨源字段映射.md)
+
+<!-- kb-navigation:end -->

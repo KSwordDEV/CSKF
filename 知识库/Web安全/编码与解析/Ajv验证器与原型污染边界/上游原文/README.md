@@ -159,3 +159,10 @@
 - `ajv-v8.19.0/spec/issues/1625_evaluated_truthy_pattern_properties.spec.ts` — 537 字节 / 20 行
 - `ajv-v8.19.0/spec/security.spec.ts` — 784 字节 / 25 行
 - `ajv-v8.19.0/spec/security/object.json` — 772 字节 / 31 行
+
+<!-- kb-navigation:start -->
+
+- [ajv-v8.19.0/](ajv-v8.19.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

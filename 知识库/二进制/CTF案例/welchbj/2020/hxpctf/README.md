@@ -2,6 +2,6 @@
 
 <!-- kb-navigation:start -->
 
-- [audited/](audited/README.md)
+- [audited/](audited/)
 
 <!-- kb-navigation:end -->

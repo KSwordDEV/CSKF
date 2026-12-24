@@ -66,3 +66,23 @@
 
 - 命令来自本机 Kali GNU/Linux Rolling 2026.3 上各工具的实测（strace 7.3、ltrace 0.7.91、procps-ng、sysstat、util-linux、acl 2.3.2、libcap、dpkg 1.23.11、auditd 4.2.1、jq 1.8.2、rpm 6.1.0）与各自 man 页；工具许可按上游（GPL / LGPL / MIT 等）。
 - 靶场脚本与原始输出在 `work/redteam/lab-20261225/`（本地，被 `.gitignore` 忽略）；交付说明见 `work/redteam/lab-20261225/handoff.md`。
+
+<!-- kb-navigation:start -->
+
+- [auditd.md](auditd.md)
+- [lsof与端口.md](lsof与端口.md)
+- [ltrace与动态库.md](ltrace与动态库.md)
+- [strace.md](strace.md)
+- [systemd诊断.md](systemd诊断.md)
+- [内核参数.md](内核参数.md)
+- [包与文件校验.md](包与文件校验.md)
+- [命名空间与容器.md](命名空间与容器.md)
+- [定时任务.md](定时任务.md)
+- [性能跟踪.md](性能跟踪.md)
+- [文本与JSON流水线.md](文本与JSON流水线.md)
+- [日志与内核消息.md](日志与内核消息.md)
+- [磁盘与挂载.md](磁盘与挂载.md)
+- [账户与ACL.md](账户与ACL.md)
+- [进程与资源.md](进程与资源.md)
+
+<!-- kb-navigation:end -->

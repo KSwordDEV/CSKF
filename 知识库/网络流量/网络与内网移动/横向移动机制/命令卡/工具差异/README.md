@@ -40,3 +40,21 @@
 ## 来源与许可
 
 - 项目自行补写（MIT），实测日期 2026-12-22。工具版本：impacket 0.13.1、nxc 1.5.1、certipy-ad 5.1.0、bloodhound-ce-python 1.9.1、sqlmap 1.10.10#stable、nuclei 3.11.1、hashcat 7.1.2、john 1.9.0-jumbo-1、tcpdump 4.99.6、tshark 4.6.9、volatility3 2.28.2、powershell 5.1.19041.7940、pwsh 7.6.6。
+
+<!-- kb-navigation:start -->
+
+- [BloodHound.md](BloodHound.md)
+- [PowerShell.md](PowerShell.md)
+- [Shell转义.md](Shell转义.md)
+- [Volatility.md](Volatility.md)
+- [impacket.md](impacket.md)
+- [netexec.md](netexec.md)
+- [nuclei.md](nuclei.md)
+- [sqlmap.md](sqlmap.md)
+- [凭据工具.md](凭据工具.md)
+- [密码工具.md](密码工具.md)
+- [抓包工具.md](抓包工具.md)
+- [探测工具.md](探测工具.md)
+- [移动工具.md](移动工具.md)
+
+<!-- kb-navigation:end -->

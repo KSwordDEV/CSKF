@@ -160,3 +160,10 @@
 | `testdata/testoutput2` | 545716 | 25439 |
 | `testdata/testinputheap` | 909 | 35 |
 | `testdata/testoutputheap-8` | 4313 | 88 |
+
+<!-- kb-navigation:start -->
+
+- [pcre2-10.50/](pcre2-10.50/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

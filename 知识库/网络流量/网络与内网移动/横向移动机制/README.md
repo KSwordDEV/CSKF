@@ -64,3 +64,14 @@
 - 上游版本：impacket `0b1d1555`、win32 `bc82a65f`、sysinternals `94dbc69d`（完整哈希见上表与 [上游原文/SHA256SUMS.txt](上游原文/SHA256SUMS.txt)）。
 - 许可：Apache 2.0 改写版（impacket）；CC BY 4.0 + MIT（MicrosoftDocs 两仓）。
 - 适用条件：上述上游客体（Windows 10/11/Server 2016+ 的通用行为）与 impacket 该提交版本的实现细节；不同版本的事件号/通道可用性需按 [检测映射.md](检测映射.md) §5 核对。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [命令卡/](命令卡/README.md)
+- [场景入口/](场景入口/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

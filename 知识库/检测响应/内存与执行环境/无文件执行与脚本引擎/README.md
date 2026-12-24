@@ -61,3 +61,12 @@
 - 取得日期：2026-12-20。
 - 许可：各上游文件按其目录内 `LICENSE*` 文件执行；本专题原创文字与注释采用 MIT。
 - 适用条件：AMSI 行为以 Windows 10 及以上、PowerShell 5.1/7（Windows）为准；非 Windows 平台上 PowerShell 的 AMSI 调用在源码中被编译为直接返回 `AMSI_RESULT_NOT_DETECTED`，不应当据此推断 Windows 行为。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

@@ -34,3 +34,12 @@ sha256sum -c SHA256SUMS.txt
 ```
 
 清单共列出本目录下 18 个上游文件，不含 `SHA256SUMS.txt` 自身与两份本地说明文件。
+
+<!-- kb-navigation:start -->
+
+- [dotnet-docs/](dotnet-docs/)
+- [dotnet-runtime/](dotnet-runtime/)
+- [powershell/](powershell/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

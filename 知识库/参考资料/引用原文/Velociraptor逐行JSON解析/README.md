@@ -4,7 +4,7 @@
 
 <!-- kb-navigation:start -->
 
-- [阅读入口.md](阅读入口.md)
 - [来源说明.md](来源说明.md)
+- [阅读入口.md](阅读入口.md)
 
 <!-- kb-navigation:end -->

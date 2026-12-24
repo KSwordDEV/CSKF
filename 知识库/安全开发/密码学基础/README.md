@@ -13,3 +13,10 @@
 - 身份与口令方向：[口令攻击与凭据复用](../../身份权限/凭据获取与身份攻击/口令攻击与凭据复用/README.md)、[ADCS与PKI攻击](../../身份权限/凭据获取与身份攻击/ADCS与PKI攻击/README.md)
 - 证书运维机制：[证书身份与运维](../../身份权限/证书身份与运维/README.md)
 - Web 侧 JWT：[JWT安全集成](../../Web安全/JWT安全集成/README.md)
+
+<!-- kb-navigation:start -->
+
+- [libsodium密码原语与误用边界/](libsodium密码原语与误用边界/README.md)
+- [命令卡/](命令卡/README.md)
+
+<!-- kb-navigation:end -->

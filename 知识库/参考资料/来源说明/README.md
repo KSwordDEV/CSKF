@@ -6,6 +6,7 @@
 - [CTF-Wiki/](CTF-Wiki/README.md)
 - [welchbj/](welchbj/README.md)
 - [历史资料收录/](历史资料收录/README.md)
+- [红队与对抗/](红队与对抗/README.md)
 - [ASP.NET Core 10 官方文档：代理、授权和请求标识.md](ASP.NET%20Core%2010%20官方文档：代理、授权和请求标识.md)
 - [AWS IAM、S3 与 CloudTrail 工程文档选集.md](AWS%20IAM、S3%20与%20CloudTrail%20工程文档选集.md)
 - [Android Developers：组件可见性、权限和 ADB 包元数据.md](Android%20Developers：组件可见性、权限和%20ADB%20包元数据.md)
@@ -70,9 +71,9 @@
 - [osquery配置日志与主机事件.md](osquery配置日志与主机事件.md)
 - [systemd.exec 官方执行环境手册.md](systemd.exec%20官方执行环境手册.md)
 - [tcpdump 与 libpcap 过滤表达式官方手册.md](tcpdump%20与%20libpcap%20过滤表达式官方手册.md)
-- [本项目自写片段.md](本项目自写片段.md)
 - [吾爱公开安全记录.md](吾爱公开安全记录.md)
-- [吾爱移动安全精华记录.md](吾爱移动安全精华记录.md)
 - [吾爱板块归档记录.md](吾爱板块归档记录.md)
+- [吾爱移动安全精华记录.md](吾爱移动安全精华记录.md)
+- [本项目自写片段.md](本项目自写片段.md)
 
 <!-- kb-navigation:end -->

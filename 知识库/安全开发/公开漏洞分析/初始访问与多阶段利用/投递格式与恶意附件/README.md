@@ -30,3 +30,12 @@
 - 未复制超过 5 MB 的 ATT&CK 全量 `enterprise-attack.json`，只保存按技术 ID 派生的 22 个对象与抽取说明。
 - Microsoft Learn 在线页、NVD、MSRC、Sigma 规则与公开研究未取得明确再分发许可，仅登记稳定链接、文档 ID 或根地址。
 - Atomic Red Team 的 T1204/T1566 原子测试未复制到本目录；库内测试片段以[初始访问与多阶段利用专题 README](../README.md) 的注释为准。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

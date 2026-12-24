@@ -9,3 +9,12 @@
 - [代码卡/README.md](../代码卡/README.md)：R-PE-04/05 提权漏洞与中继、Linux 提权新链静态核对脚本
 
 返回上层：[凭据获取与身份攻击](../README.md)。
+
+<!-- kb-navigation:start -->
+
+- [凭据命令卡/](凭据命令卡/README.md)
+- [提权命令卡/](提权命令卡/README.md)
+- [补充工具/](补充工具/README.md)
+- [身份命令卡/](身份命令卡/README.md)
+
+<!-- kb-navigation:end -->

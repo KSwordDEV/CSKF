@@ -64,3 +64,13 @@ RFC 文件来自 `https://www.rfc-editor.org/rfc/rfc4178.txt`、`rfc4559.txt`、
 | [ntlmrelayx 的 SMB 与 LDAP 中继](../拆解注释/ntlmrelayx-SMB与LDAP中继.md) | `impacket/impacket/examples/ntlmrelayx/servers/smbrelayserver.py`、`clients/ldaprelayclient.py`、`clients/smbrelayclient.py`、`examples/ntlmrelayx.py` |
 | [Responder 的 NTLM 捕获与降级](../拆解注释/Responder-NTLM捕获与降级.md) | `responder/servers/SMB.py`、`servers/HTTP.py`、`servers/LDAP.py`、`settings.py`、`packets.py` |
 | [检测映射](../检测映射.md) | LDAP/SMB 签名与 CBT 文档事件、相关 RFC 与工具实现细节 |
+
+<!-- kb-navigation:start -->
+
+- [impacket/](impacket/)
+- [microsoft-windowsserverdocs/](microsoft-windowsserverdocs/)
+- [responder/](responder/README.md)
+- [rfc/](rfc/)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

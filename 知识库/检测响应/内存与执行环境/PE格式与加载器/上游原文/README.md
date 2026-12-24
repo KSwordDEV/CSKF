@@ -43,3 +43,13 @@
 - `SHA256SUMS.txt` 列出本目录 18 个上游文件的 SHA-256，路径相对本目录，包含 4 个 LICENSE 和 pe_to_shellcode、pefile 的 README。
 - 校验方式：在本目录执行 `sha256sum -c SHA256SUMS.txt`，18 行均返回 `OK`（2026-12-20 生成清单后实际执行）。
 - 18 个文件合计 860,814 字节，单文件最大为 `microsoft-win32/desktop-src/Debug/pe-format.md`（335,441 字节），均小于 5 MB；无二进制、构建产物、个人数据或凭据。
+
+<!-- kb-navigation:start -->
+
+- [donut/](donut/)
+- [microsoft-win32/](microsoft-win32/)
+- [pe_to_shellcode/](pe_to_shellcode/README.md)
+- [pefile/](pefile/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

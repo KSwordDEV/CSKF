@@ -51,3 +51,12 @@
 - 上级导航：[模板与反序列化](../README.md)、[Web安全](../../README.md)
 - 相邻专题：[XSS输出编码速查](../../XSS与输出编码/XSS输出编码速查/README.md)（HTML 输出编码与自动转义边界，可与 `autoescape`/`|safe`/`|tojson` 对照）
 - 相邻专题：[DOM型XSS防护速查](../../XSS与输出编码/DOM型XSS防护速查/README.md)（前端 DOM 渲染与安全输出，可与模板输出进入下游语言时的边界对照）
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

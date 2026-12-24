@@ -2,8 +2,8 @@
 
 <!-- kb-navigation:start -->
 
-- [bop-it/](bop-it/README.md)
-- [canary/](canary/README.md)
-- [no-canary/](no-canary/README.md)
+- [bop-it/](bop-it/)
+- [canary/](canary/)
+- [no-canary/](no-canary/)
 
 <!-- kb-navigation:end -->

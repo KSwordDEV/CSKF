@@ -170,3 +170,10 @@
 | `docs/reference/ImageCms.rst` | 13916 | 396 |
 | `docs/handbook/security.rst` | 14494 | 321 |
 | `docs/COPYING` | 1475 | 32 |
+
+<!-- kb-navigation:start -->
+
+- [pillow-13.0.0/](pillow-13.0.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

@@ -7,3 +7,11 @@
 | [Entra Connect 标识与匹配保护拆解](EntraConnect标识与匹配保护拆解.md) | `entra-docs/*.md`（4 份官方文档） | `sourceAnchor` 演进、软/硬匹配冲突、2026-07-01 硬匹配保护与 PTA 组件安全架构 |
 | [混合认证组件与令牌边界拆解](混合认证组件与令牌边界拆解.md) | `AADInternals/PTA.ps1`、`SyncAgent.ps1`、`ADFS.ps1`、`FederatedIdentityTools.ps1` | PTA/Sync Agent 注册证书链、AD FS 令牌加密结构与 SAML/WS-Fed 签发方核查 |
 | [Entra 联合与混合健康 Sigma 规则拆解](Entra联合与混合健康Sigma规则拆解.md) | `sigma/azure_federation_modified.yml`、`azure_aadhybridhealth_adfs_*.yml` | 联合域篡改与 AD FS Hybrid Health 异常实例变更检测逻辑 |
+
+<!-- kb-navigation:start -->
+
+- [EntraConnect标识与匹配保护拆解.md](EntraConnect标识与匹配保护拆解.md)
+- [Entra联合与混合健康Sigma规则拆解.md](Entra联合与混合健康Sigma规则拆解.md)
+- [混合认证组件与令牌边界拆解.md](混合认证组件与令牌边界拆解.md)
+
+<!-- kb-navigation:end -->

@@ -174,3 +174,10 @@
 | `freemarker-core/src/test/java/freemarker/cache/FileTemplateLoaderTest.java` | 4242 | 121 |
 | `freemarker-core/src/test/java/freemarker/cache/TemplateNameFormatTest.java` | 15377 | 346 |
 | `freemarker-core/src/test/java/freemarker/cache/TemplateCacheTest.java` | 18699 | 465 |
+
+<!-- kb-navigation:start -->
+
+- [freemarker-2.3.35/](freemarker-2.3.35/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

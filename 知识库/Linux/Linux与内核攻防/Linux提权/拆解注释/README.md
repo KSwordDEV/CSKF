@@ -13,3 +13,13 @@
 - 每篇结尾的"文末出处"给出上游提交、许可与取得日期（2026-12-20）。
 - 本目录文字按项目约定采用 MIT；上游原文保持原有许可。
 - 来源与许可边界见 [来源说明](../../../../参考资料/来源说明/红队与对抗/Linux提权.md)。
+
+<!-- kb-navigation:start -->
+
+- [GTFOBins条目结构与SUID上下文注释.md](GTFOBins条目结构与SUID上下文注释.md)
+- [linPEAS-SUID与能力位枚举注释.md](linPEAS-SUID与能力位枚举注释.md)
+- [linPEAS-sudo配置与版本检查注释.md](linPEAS-sudo配置与版本检查注释.md)
+- [linPEAS-定时任务与ldso配置注释.md](linPEAS-定时任务与ldso配置注释.md)
+- [漏洞建议器匹配逻辑注释.md](漏洞建议器匹配逻辑注释.md)
+
+<!-- kb-navigation:end -->

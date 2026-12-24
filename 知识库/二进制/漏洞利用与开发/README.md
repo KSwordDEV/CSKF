@@ -15,3 +15,14 @@
 
 - 进程注入与内存执行：[进程注入家族](../../检测响应/内存与执行环境/进程注入家族/README.md)
 - 终端检测：[终端检测机制深挖](../../检测响应/终端检测机制深挖/README.md)
+
+<!-- kb-navigation:start -->
+
+- [CTF代码卡/](CTF代码卡/README.md)
+- [CTF命令卡/](CTF命令卡/README.md)
+- [Metasploit命令卡/](Metasploit命令卡/README.md)
+- [PoC分析与复现规范/](PoC分析与复现规范/README.md)
+- [Shellcode命令卡/](Shellcode命令卡/README.md)
+- [漏洞利用基础/](漏洞利用基础/README.md)
+
+<!-- kb-navigation:end -->

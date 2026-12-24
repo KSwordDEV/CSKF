@@ -39,3 +39,21 @@
 
 - 各工具许可按上游：Sysinternals 工具（Microsoft 许可）、Kali 预装工具（各自上游许可，如 GPL/MIT/BSD）。
 - 项目自行补写；靶场输出在 `work/redteam/lab-20261234/raw/`。
+
+<!-- kb-navigation:start -->
+
+- [K8s提权.md](K8s提权.md)
+- [Linux内核与容器.md](Linux内核与容器.md)
+- [Linux权限枚举.md](Linux权限枚举.md)
+- [Potato家族.md](Potato家族.md)
+- [UAC绕过.md](UAC绕过.md)
+- [Windows令牌.md](Windows令牌.md)
+- [systemd与PAM.md](systemd与PAM.md)
+- [云IAM提权.md](云IAM提权.md)
+- [任务与COM.md](任务与COM.md)
+- [服务与ACL.md](服务与ACL.md)
+- [服务与安装器.md](服务与安装器.md)
+- [检测与修复映射.md](检测与修复映射.md)
+- [特权与备份.md](特权与备份.md)
+
+<!-- kb-navigation:end -->

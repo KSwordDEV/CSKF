@@ -144,3 +144,18 @@ GitHub 来源的三个仓库均按固定提交的 tarball 导出，解压根目�
 - 官网固定提交的 `content/docs` 是主线文档树，仓库内版本化快照目录最高为 `v1.21-docs`；README 与升级说明中的版本行为以 v1.22.0 源码为准，官网文档只作官方说明的固定快照。
 - cert-manager、trust-manager 与官网仓库的 `LICENSE` 正文均为 Apache-2.0；三份 `LICENSE` 随各自目录保存，未合并或改写。
 - 六份 RFC 的正文版权与代码组件许可为不同层：RFC 8555、8659、8737、8738 的代码组件为 Simplified BSD License，RFC 9773 为 Revised BSD License，RFC 5280 为 BCP 78 下的 2008 年版权声明；归档仅保存 RFC Editor 纯文本全文。
+
+<!-- kb-navigation:start -->
+
+- [RFC5280/](RFC5280/)
+- [RFC8555/](RFC8555/)
+- [RFC8659/](RFC8659/)
+- [RFC8737/](RFC8737/)
+- [RFC8738/](RFC8738/)
+- [RFC9773/](RFC9773/)
+- [cert-manager/](cert-manager/README.md)
+- [cert-manager-website/](cert-manager-website/)
+- [trust-manager/](trust-manager/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

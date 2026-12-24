@@ -73,3 +73,22 @@
 - 发布者：Red Canary, Inc.；仓库 <https://github.com/redcanaryco/atomic-red-team>；固定提交 `a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6`；取得日期 2026-12-20。
 - 许可：MIT，许可全文保留在 [AtomicRedTeam/LICENSE.txt](AtomicRedTeam/LICENSE.txt)（Copyright (c) 2018 Red Canary, Inc.）。原文未改写；中文注释与整理部分为本库补写。
 - 统一来源说明见 [AtomicRedTeam-持久化与凭据.md](../../参考资料/来源说明/红队与对抗/AtomicRedTeam-持久化与凭据.md)。
+
+<!-- kb-navigation:start -->
+
+- [AtomicRedTeam/](AtomicRedTeam/README.md)
+- [Linux持久化全景/](Linux持久化全景/README.md)
+- [Windows启动链全景/](Windows启动链全景/README.md)
+- [macOS持久化/](macOS持久化/README.md)
+- [代码卡/](代码卡/README.md)
+- [命令卡/](命令卡/README.md)
+- [Linux-cron与systemd服务-T1053.003-T1543.002.md](Linux-cron与systemd服务-T1053.003-T1543.002.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+- [WMI事件订阅与COM劫持-T1546.003-015.md](WMI事件订阅与COM劫持-T1546.003-015.md)
+- [Windows计划任务与系统服务-T1053.005-T1543.003.md](Windows计划任务与系统服务-T1053.005-T1543.003.md)
+- [Winlogon与ActiveSetup-T1547.004-014.md](Winlogon与ActiveSetup-T1547.004-014.md)
+- [注册表Run键与启动目录-T1547.001.md](注册表Run键与启动目录-T1547.001.md)
+- [账户与凭据操纵-T1098.md](账户与凭据操纵-T1098.md)
+- [账户创建-T1136.md](账户创建-T1136.md)
+
+<!-- kb-navigation:end -->

@@ -42,3 +42,12 @@
 - 许可：MIT，上游 `LICENSE.txt` 原文保留在 [AtomicRedTeam/LICENSE.txt](AtomicRedTeam/LICENSE.txt)（Copyright (c) 2018 Red Canary, Inc.）。部分 `src/` 文件开头保留原作者署名或参考链接，原文未删改。
 - 完整来源说明：[AtomicRedTeam-免杀与内存.md](../../参考资料/来源说明/红队与对抗/AtomicRedTeam-免杀与内存.md)。
 - 本页表格、中文注释与导读为库内补写；上游 YAML、Markdown 与源码为原文。
+
+<!-- kb-navigation:start -->
+
+- [AtomicRedTeam/](AtomicRedTeam/README.md)
+- [T1055-进程注入子技术对照与关键命令注释.md](T1055-进程注入子技术对照与关键命令注释.md)
+- [T1055.009-Linux-proc内存改写测试注释.md](T1055.009-Linux-proc内存改写测试注释.md)
+- [T1620-T1106-反射加载与本机API执行注释.md](T1620-T1106-反射加载与本机API执行注释.md)
+
+<!-- kb-navigation:end -->

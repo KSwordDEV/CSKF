@@ -166,3 +166,9 @@
 - 仅静态阅读；未安装、编译、启动或执行任何组件、脚本、CLI、数据库、SMTP、迁移、身份操作或检测验证。
 - 许可与版权头保持原样；本目录不包含本库补写的机制文、注释、检测映射或来源说明，那些文件位于专题目录与参考资料目录。
 
+<!-- kb-navigation:start -->
+
+- [Kratos-v26.2.0/](Kratos-v26.2.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

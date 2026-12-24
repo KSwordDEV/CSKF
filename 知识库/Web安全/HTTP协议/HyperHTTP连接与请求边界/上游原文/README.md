@@ -158,3 +158,10 @@
 | `examples/hello-http2.rs` | 3347 | 89 |
 | `examples/http_proxy.rs` | 4694 | 148 |
 | `examples/upgrades.rs` | 6837 | 197 |
+
+<!-- kb-navigation:start -->
+
+- [hyper-1.13.1/](hyper-1.13.1/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

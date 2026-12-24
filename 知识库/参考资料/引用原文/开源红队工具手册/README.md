@@ -58,3 +58,27 @@
 各仓库的许可证原文均随仓库保存在对应目录（`LICENSE`、`LICENSE.md`、`LICENSE.txt` 或 README 许可段）；mimikatz 的 CC BY 4.0 声明位于其 `README.md` 末尾“Licence”段。逐仓库的发布者、固定提交、取得时间、许可要点、选定与排除范围见 [开源红队工具手册来源说明](../../来源说明/红队与对抗/开源红队工具手册.md)。
 
 本库仅做归档、摘要与注释，未运行这些工具或命令，未验证其功能、免杀效果或对特定产品版本的有效性；使用时须在自有或已获书面授权的隔离环境中进行。
+
+<!-- kb-navigation:start -->
+
+- [BYOSI/](BYOSI/README.md)
+- [BestEdrOfTheMarket/](BestEdrOfTheMarket/README.md)
+- [BloodHound/](BloodHound/README.md)
+- [Certipy/](Certipy/README.md)
+- [GTFOBins/](GTFOBins/README.md)
+- [Havoc/](Havoc/README.md)
+- [PayloadsAllTheThings/](PayloadsAllTheThings/README.md)
+- [PowerSploit/](PowerSploit/README.md)
+- [Rubeus/](Rubeus/README.md)
+- [ThreadStackSpoofer/](ThreadStackSpoofer/README.md)
+- [donut/](donut/README.md)
+- [impacket/](impacket/README.md)
+- [lolbas/](lolbas/README.md)
+- [mimikatz/](mimikatz/README.md)
+- [sliver/](sliver/README.md)
+- [C2框架与初始访问及Linux工具链.md](C2框架与初始访问及Linux工具链.md)
+- [Windows凭据获取与域内Kerberos工具.md](Windows凭据获取与域内Kerberos工具.md)
+- [免杀与EDR对抗的公开研究材料.md](免杀与EDR对抗的公开研究材料.md)
+- [内存驻留与进程注入及持久化.md](内存驻留与进程注入及持久化.md)
+
+<!-- kb-navigation:end -->

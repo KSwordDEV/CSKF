@@ -26,3 +26,12 @@
 
 - **静态阅读与源码核验**：本专题归档的 Suricata 规则/配置模板与 Zeek/Community ID/JA3 脚本均按固定 Git 提交拉取并完成 SHA-256 校验，行号与符号均经静态核验。
 - **未执行声明**：未在本机抓包或回放真实攻击 PCAP，未部署 Suricata/Zeek 实时旁路传感器。
+
+<!-- kb-navigation:start -->
+
+- [上游原文/](上游原文/README.md)
+- [拆解注释/](拆解注释/README.md)
+- [机制与源码拆解.md](机制与源码拆解.md)
+- [检测映射.md](检测映射.md)
+
+<!-- kb-navigation:end -->

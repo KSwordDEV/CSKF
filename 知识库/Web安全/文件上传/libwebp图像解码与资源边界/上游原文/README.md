@@ -209,3 +209,10 @@
 | --- | ---: | ---: |
 | `tests/fuzzer/animdecoder_fuzzer.cc` | 2519 | 74 |
 | `tests/fuzzer/dec_fuzzer.cc` | 1617 | 49 |
+
+<!-- kb-navigation:start -->
+
+- [libwebp-v1.6.0/](libwebp-v1.6.0/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->

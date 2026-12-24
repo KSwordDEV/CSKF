@@ -37,3 +37,23 @@
 ## 来源与许可
 
 - 各工具许可按上游仓库：kerbrute BSD-3-Clause、medusa GPL-2.0、hydra AGPL-3.0、patator GPL-2.0、crowbar GPL-3.0、nmap/ncat GPL-2.0、socat GPL-2.0、ligolo-ng AGPL-3.0、chisel MIT、proxychains-ng GPL-2.0、sshuttle LGPL-2.1、frp Apache-2.0、gost MIT、iodine ISC、dnscat2 BSD-3-Clause、sslh GPL-2.0、ssh-audit MIT。
+
+<!-- kb-navigation:start -->
+
+- [DNS隧道.md](DNS隧道.md)
+- [Kerbrute.md](Kerbrute.md)
+- [chisel.md](chisel.md)
+- [frp与gost.md](frp与gost.md)
+- [hydra.md](hydra.md)
+- [ligolo-ng.md](ligolo-ng.md)
+- [medusa.md](medusa.md)
+- [netcat.md](netcat.md)
+- [patator与crowbar.md](patator与crowbar.md)
+- [proxychains.md](proxychains.md)
+- [socat.md](socat.md)
+- [ssh-audit.md](ssh-audit.md)
+- [sshuttle与SSH隧道.md](sshuttle与SSH隧道.md)
+- [出口验证.md](出口验证.md)
+- [端口复用.md](端口复用.md)
+
+<!-- kb-navigation:end -->

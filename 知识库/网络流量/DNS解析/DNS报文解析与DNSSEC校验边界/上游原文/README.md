@@ -163,3 +163,10 @@
 - `miekg-dns-v1.1.74/update_test.go` — 4,477 字节 / 152 行
 - `miekg-dns-v1.1.74/version_test.go` — 180 字节 / 10 行
 - `miekg-dns-v1.1.74/xfr_test.go` — 6,059 字节 / 274 行
+
+<!-- kb-navigation:start -->
+
+- [miekg-dns-v1.1.74/](miekg-dns-v1.1.74/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->
