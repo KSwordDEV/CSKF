@@ -12,6 +12,11 @@
 | B-CHK-31 | [DNS与证书.md](DNS与证书.md) | DNS 记录、DNSSEC 验证与区域校验、解析器配置、服务端证书链/SAN/到期与本机证书巡检 | 文档核对 |
 | B-CHK-32 | [网络设备.md](网络设备.md) | Cisco/Junos/华为管理面：管理协议、VTY/SSH/Telnet、AAA、SNMP、日志目标与 NTP 配置检查 | 文档核对 |
 | B-CHK-33 | [流量检测健康.md](流量检测健康.md) | Suricata/Zeek 进程与版本、接口丢包、规则集与配置测试、告警输出与健康指标检查 | 文档核对 |
+| B-DEEP-078 | [设备配置审计与固件基线.md](设备配置审计与固件基线.md) | 固件镜像结构与离线验签、登录/配置变更/命令执行/文件导出日志字段（含 PAN-OS AUDIT 特殊字段释义）与版本/规范化配置哈希基线比对 | 文档核对 |
+| B-DEEP-081 | [AAA与管理面日志检测映射.md](AAA与管理面日志检测映射.md) | Syslog facility/severity、TACACS+ 命令计费、RADIUS 计费属性、配置变更告警规则与等保留存映射 | 文档核对 |
+| B-DEEP-083 | [路由协议变更检测映射.md](路由协议变更检测映射.md) | BGP 邻居/前缀变化、OSPF 邻接与 LSA 刷新、RIB/FIB 与异常下一跳观测及基线规则 | 文档核对 |
+| B-DEEP-085 | [二层与VXLAN观测.md](二层与VXLAN观测.md) | BPDU 异常、MAC 漂移、LLDP/CDP 邻接突变、VTEP/VNI 变更与端口安全基线 | 文档核对 |
+| B-DEEP-087 | [NTP与PTP时间基线检测.md](NTP与PTP时间基线检测.md) | NTPv4/chrony/NTS 与 PTP 字段基线、时钟偏移对 Kerberos/时间线影响与告警方向 | 文档核对 |
 
 ## 使用约定
 

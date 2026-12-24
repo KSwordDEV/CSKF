@@ -302,16 +302,6 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-104 | 管理面协议与 AAA | NETCONF（RFC 6241/6242）、RESTCONF（RFC 8040）、gNMI 0.9/1.0 与 YANG；代码卡：模型片段+只读查询请求与鉴权失败分支；文档核对 | `知识库/网络流量/网络基础设施攻击面/管理面与AAA/NETCONF_RESTCONF_gNMI只读代码卡.md` | 管理端口卡仅列 830/tcp，无协议拆解 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-105 | 管理面协议与 AAA | TACACS+（RFC 8907）、RADIUS（RFC 2865/3579/5080）报文与属性；RFC 摘录+机制长文+FreeRADIUS 3.2/tac_plus 配置拆解；文档核对 | `知识库/网络流量/网络基础设施攻击面/管理面与AAA/TACACS与RADIUS机制及配置拆解.md` | 仅 `VPN与设备会话.md` 提及 AAA 日志名 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-106 | 路由协议与劫持 | BGP-4（RFC 4271）选路与路径属性、MD5（RFC 2385）/TCP-AO（RFC 5925）、前缀劫持与路由泄露隔离复现边界；机制长文+案例边界；文档核对 | `知识库/网络流量/网络基础设施攻击面/路由协议安全/BGP机制与劫持复现边界.md` | 仅通用教材 `15-BGP.html`，无安全机制 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-107 | 路由协议与劫持 | RPKI/ROV（RFC 6480/6811/8218）、IRR/AS-SET 与 Routinator/RIPE Validator 校验配置；上游原文+代码配置拆解+只读命令卡 | `知识库/网络流量/网络基础设施攻击面/路由协议安全/RPKI与ROV校验配置拆解.md` | 扩展章节提及 RPKI，无编号条目 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-108 | 路由协议与劫持 | OSPFv2/v3（RFC 2328/5340）与 IS-IS（RFC 1142/5308）认证、邻接条件与 LSA/LSDB 报文字段；机制长文+报文拆解；静态摘录 | `知识库/网络流量/网络基础设施攻击面/路由协议安全/OSPF与ISIS认证及LSDB机制.md` | B-AUDIT-25 有检测项，缺机制 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-109 | 路由协议与劫持 | VRRP（RFC 5798）与 HSRP 虚拟 IP/MAC、优先级抢占与认证机制、网关漂移条件；机制长文+只读命令卡；文档核对 | `知识库/网络流量/网络基础设施攻击面/路由协议安全/VRRP与HSRP首跳冗余机制.md` | 完全缺失 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-110 | 二层与叠加网络 | VLAN（802.1Q）、STP/RSTP/MSTP（802.1D/802.1w/802.1s）BPDU 与根桥状态机、BPDU Guard/Root Guard/端口安全；机制长文+配置拆解 | `知识库/网络流量/网络基础设施攻击面/二层与叠加/VLAN与STP保护机制.md` | R-AUDIT-36 仅分段绕过，补二层根因 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-111 | 二层与叠加网络 | VXLAN（RFC 7348）与 EVPN（RFC 7432/9136）VNI/VTEP、BGP EVPN 路由类型与 ARP/ND 抑制；RFC 摘录+机制长文+配置拆解；文档核对 | `知识库/网络流量/网络基础设施攻击面/二层与叠加/VXLAN与EVPN控制面机制.md` | 完全缺失 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-112 | 二层与叠加网络 | MPLS（RFC 3031）标签栈/LDP、SRv6（RFC 8986）SID、LACP（802.1AX）、LLDP（802.1AB）/CDP 字段与伪造面；机制长文+抓包字段拆解 | `知识库/网络流量/网络基础设施攻击面/二层与叠加/MPLS_SRv6与链路发现协议.md` | 完全缺失 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-113 | IPv6/ND、DHCP 与 DNS 基础设施 | IPv6 ND/RA/SLAAC（RFC 4861/4862/6106）、DHCPv6（RFC 8415）、RA Guard/ND Snooping 与双栈隔离差异；机制长文+配置拆解 | `知识库/网络流量/网络基础设施攻击面/IPv6与基础服务/IPv6_ND与RA安全机制.md` | 细化 R-AUDIT-36 的 RA/DHCPv6 部分 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-114 | IPv6/ND、DHCP 与 DNS 基础设施 | DHCPv4（RFC 2131/2132）与 Relay/Option 82（RFC 3046）、Rogue DHCP 与 DHCP Snooping/DAI 前提；机制长文+只读抓包与租约命令卡 | `知识库/网络流量/网络基础设施攻击面/IPv6与基础服务/DHCP与中继安全机制.md` | 仅 Zeek `Zeek地址分配/原文.md` 有 dhcp.log | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-115 | IPv6/ND、DHCP 与 DNS 基础设施 | BIND 9.20/nsd/Unbound 的 TSIG 动态更新（RFC 2845/2136）、AXFR/IXFR ACL、缓存投毒与 DNSSEC 验证链；上游 ARM 摘录+代码配置拆解 | `知识库/网络流量/网络基础设施攻击面/IPv6与基础服务/DNS服务器配置与解析边界.md` | 现有 DNS 卡为客户端查询，源码专题为 miekg/dns | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-116 | 企业架构与设备取证 | DMZ/多层分段、NAC/802.1X（IEEE 802.1X-2020、EAP-TLS、动态 VLAN/MAB）与 RADIUS 联动；机制长文+配置拆解；文档核对 | `知识库/网络流量/网络基础设施攻击面/企业架构与AAA/NAC与8021X机制.md` | 完全缺失；OWASP 速查仅原则层 | 认领中（WangWei_CM，2026-12-23） |

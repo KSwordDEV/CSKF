@@ -5,6 +5,7 @@
 | 编号 | 代码卡 | 主题 |
 | --- | --- | --- |
 | R-HW-14 | [嵌入式fuzz.md](嵌入式fuzz.md) | boofuzz 串口/TCP 协议模型与限次嵌入式模糊测试脚本 |
+| R-DEEP-068 | [Unicorn固件片段模拟.md](Unicorn固件片段模拟.md) | Unicorn 2.x Cortex-M 固件片段模拟与 UART MMIO Hook，支持语料与 boofuzz 0.4.x 输入复用并限次限指令预算 |
 
 ## 判读要点
 
