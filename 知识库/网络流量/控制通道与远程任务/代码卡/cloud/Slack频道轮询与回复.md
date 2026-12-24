@@ -1,5 +1,5 @@
 # Slack Web API 频道轮询与回复通道（R-C2X-117）
-语言/运行时：Python 3.11+（仅标准库：`urllib.request`、`http.server`、`json`、`hashlib`、`threading` 等） ｜ 平台与架构：Linux/Windows/macOS（x86_64/arm64，纯 Python 跨平台；回环 mock 只绑定 `127.0.0.1`） ｜ 依赖与版本：Python 3.11+ 标准库，无第三方包 ｜ 前提与权限：仅已授权隔离靶场；Slack 测试工作区与专用测试频道；Slack App bot token 经 `CSKF_SLACK_BOT_TOKEN` 或未入库配置注入；最小 scopes：公开频道 `channels:read` + `channels:history`，私有频道改 `groups:read` + `groups:history`，另加 `chat:write`；只把 `<CHANNEL_ID>` 纳入 bot 可用范围；不授 `chat:write.public`、`admin`、`channels:manage`；出站 TCP/443 到 Slack Web API（离线实验用 `127.0.0.1:<LOCAL_PORT>` 自建 mock）；普通用户权限，对 `<STATE_FILE>` 所在目录可读写 ｜ 动作：启动 `auth.test` 自检 → 轮询 `POST <SLACK_API_BASE>/api/conversations.history`（`Authorization: Bearer <SLACK_BOT_TOKEN>`，表单 `channel=<CHANNEL_ID>`、`oldest=<LAST_TS>`、`limit=20`、`inclusive=false`，按 `response_metadata.next_cursor` 翻页）→ 只处理无 `bot_id`、无 `subtype`、`user == <ALLOWED_USER_ID>`、文本以 `/<TASK_PREFIX>` 开头的消息 → 白名单任务执行 → `POST /api/chat.postMessage`（`channel`、`thread_ts`、`text`；长结果分片）→ 原子持久化已处理 `ts`；`ok=false` 按 `error` 分支（`not_in_channel` 提示邀请 bot、`missing_scope` 拒绝启动、`invalid_auth` 停轮询），429 读 `Retry-After`，网络错误指数退避 ｜ 占位符：`<SLACK_API_BASE>`、`<SLACK_BOT_TOKEN>`、`<CHANNEL_ID>`、`<ALLOWED_USER_ID>`、`<TASK_PREFIX>`、`<LAST_TS>`、`<STATE_FILE>`、`<LOCAL_PORT>`、`<CONFIG_FILE>`、`<LOG_LEVEL>` ｜ 证据状态：文档核对
+语言/运行时：Python 3.11+（仅标准库：`urllib.request`、`http.server`、`json`、`hashlib`、`threading` 等） ｜ 平台与架构：Linux/Windows/macOS（x86_64/arm64，纯 Python 跨平台；回环 mock 只绑定 `127.0.0.1`） ｜ 依赖与版本：Python 3.11+ 标准库，无第三方包 ｜ 前提与权限：仅已授权隔离靶场；Slack 测试工作区与专用测试频道；Slack App bot token 经 `CSKF_SLACK_BOT_TOKEN` 或未入库配置注入；最小 scopes：公开频道 `channels:read` + `channels:history`，私有频道改 `groups:read` + `groups:history`，另加 `chat:write`；只把 `<CHANNEL_ID>` 纳入 bot 可用范围；不授 `chat:write.public`、`admin`、`channels:manage`；出站 TCP/443 到 Slack Web API（离线实验用 `127.0.0.1:<LOCAL_PORT>` 自建 mock）；普通用户权限，对 `<STATE_FILE>` 所在目录可读写 ｜ 动作：启动 `auth.test` 自检 → 轮询 `POST <SLACK_API_BASE>/api/conversations.history`（`Authorization: Bearer <SLACK_BOT_TOKEN>`，表单 `channel=<CHANNEL_ID>`、`oldest=<LAST_TS>`、`limit=20`、`inclusive=false`，按 `response_metadata.next_cursor` 翻页）→ 只处理无 `bot_id`、无 `subtype`、`user == <ALLOWED_USER_ID>`、文本以 `/<TASK_PREFIX>` 开头的消息 → 白名单任务执行 → `POST /api/chat.postMessage`（`channel`、`thread_ts`、`text`；长结果分片）→ 原子持久化已处理 `ts`；`ok=false` 按 `error` 分支（`not_in_channel` 提示邀请 bot、`missing_scope` 拒绝启动、`invalid_auth` 停轮询），429 读 `Retry-After`，网络错误指数退避 ｜ 占位符：`<SLACK_API_BASE>`、`<SLACK_BOT_TOKEN>`、`<CHANNEL_ID>`、`<ALLOWED_USER_ID>`、`<TASK_PREFIX>`、`<LAST_TS>`、`<NEXT_CURSOR>`、`<STATE_FILE>`、`<LOCAL_PORT>`、`<CONFIG_FILE>`、`<LOG_LEVEL>` ｜ 证据状态：文档核对
 
 ## 用途与边界
 
@@ -18,7 +18,7 @@
 ### 调用链关键约定与易错点
 
 1. **`auth.test` 启动自检。** 进入轮询前先 `POST <SLACK_API_BASE>/api/auth.test`（表单为空，仅带 `Authorization: Bearer <SLACK_BOT_TOKEN>`），要求 HTTP 200 且 `ok=true`，并至少返回字符串 `user_id` 与 `team_id`，否则不进入 `conversations.history`。Slack 的业务错误常以 HTTP 200 + `ok=false` 返回，`invalid_auth`/`not_authed`/`account_inactive`/`token_revoked` 直接退出 4（`E_AUTH`）并提示停轮询、轮换测试令牌；`missing_scope` 退出 4（`E_PERM`）并拒绝启动；`auth.test` 响应不校验时，后续每个请求都会带着错误凭据重复失败。
-2. **表单参数与 `Authorization` 头。** `conversations.history` 与 `chat.postMessage` 都以 `application/x-www-form-urlencoded; charset=utf-8` 提交表单，鉴权头为 `Authorization: Bearer <SLACK_BOT_TOKEN>`。`conversations.history` 固定传 `channel=<CHANNEL_ID>`、`oldest=<LAST_TS>`、`limit=20`、`inclusive=false`，翻页时追加 `cursor=<next_cursor>`；`inclusive=false` 使 `oldest` 成为排他下界，与本地 `ts_newer` 比较一致。`chat.postMessage` 只传 `channel`、`thread_ts`、`text` 三个字段：不传 `parse_mode` 避免 Markdown/HTML 解析差异，线程回复用原消息 `ts` 作 `thread_ts`，不使用 `chat:write.public` 向未加入的频道发消息。
+2. **表单参数与 `Authorization` 头。** `conversations.history` 与 `chat.postMessage` 都以 `application/x-www-form-urlencoded; charset=utf-8` 提交表单，鉴权头为 `Authorization: Bearer <SLACK_BOT_TOKEN>`。`conversations.history` 固定传 `channel=<CHANNEL_ID>`、`oldest=<LAST_TS>`、`limit=20`、`inclusive=false`，翻页时追加 `cursor=<NEXT_CURSOR>`；`inclusive=false` 使 `oldest` 成为排他下界，与本地 `ts_newer` 比较一致。`chat.postMessage` 只传 `channel`、`thread_ts`、`text` 三个字段：不传 `parse_mode` 避免 Markdown/HTML 解析差异，线程回复用原消息 `ts` 作 `thread_ts`，不使用 `chat:write.public` 向未加入的频道发消息。
 3. **翻页与「先收集、再升序处理」。** Slack 的 `conversations.history` 返回消息按时间倒序（最新在前），单页大小受 `limit=20` 限制，`has_more` 为真时从 `response_metadata.next_cursor` 取下一页游标。若一边翻页一边把 `last_ts` 推进到第一页最新消息，第二页较旧的消息会被本地 `ts > last_ts` 过滤掉，造成漏任务；本卡固定本轮 `oldest=state.last_ts` 翻完全部页（页数上限 50 防游标自引用死循环），按 `ts` 去重合并后整体升序处理，再逐条推进游标并落盘，保证单调、不漏、可续跑。
 4. **四重过滤与整词前缀。** 只处理同时满足「无 `bot_id`」「无 `subtype`」「`user == <ALLOWED_USER_ID>`」「`text` 以 `/<TASK_PREFIX>` 开头且前缀后为空白或文本结束」的消息。排除 `bot_id` 防止 bot 自己或其它 bot 的回执触发自激循环；排除 `subtype` 跳过 `channel_join` 等频道事件；前缀边界要求整词，避免 `<TASK_PREFIX>=cskf` 时把 `/cskf_extra` 误收为任务；只发 `/<TASK_PREFIX>` 无参数时按 `ping` 处理。被过滤的消息也推进 `last_ts`（不写 `processed_ts`），避免同一段频道闲聊每轮被重复拉取；`processed_ts` 只保留最近 256 条并在状态文件中持久化，用于重放保护。
 5. **执行、分片回复与至少一次语义。** 授权消息的顺序固定为「解析白名单命令 → 执行 → 分片 `chat.postMessage` 全部成功 → 追加 `processed_ts`、推进 `last_ts` → 原子写 `<STATE_FILE>`」。`split_text` 按 `3500-16=3484` 有效宽度切片，发送时加上 `(i/n) ` 序号头，保证每片拼接后 ≤3500 字符、远低于 Slack `chat.postMessage` 的 40000 字符上限；最多 8 片，超出截断并追加 `...[truncated]` 与 `reply.truncated` 告警。若中途网络失败，该消息的 `last_ts` 尚未推进，重启后会重新执行并重复回传已发出的分片——这是用 `chat.postMessage` 无幂等键换「不丢任务」的明确取舍，检测侧可据此解释重复回复。
@@ -35,7 +35,7 @@
 | 占位符 | 类型与默认值 | JSON 字段 | 环境变量 | 命令行参数 | 本卡用途与约束 |
 | --- | --- | --- | --- | --- | --- |
 | `<SLACK_API_BASE>`（本卡新增） | url，默认 `http://127.0.0.1:8080` | `slack_api_base` | `CSKF_SLACK_API_BASE` | 不设 | Web API 基址，末尾不带 `/`、无路径/查询/片段/userinfo；明文 `http` 仅回环，非回环强制 `https` 且限 `*.test`；拼接后路径为 `<base>/api/<method>` |
-| `<SLACK_BOT_TOKEN>`（本卡新增） | secret，无默认（JSON 示例留空） | `slack_bot_token` | `CSKF_SLACK_BOT_TOKEN` | **不提供** | 测试工作区 bot token，16–256 字符 `[A-Za-z0-9._~-]`；空串视为未设置；`--run` 必填，`--mock` 为空时用内存假令牌 `xoxb-lab-mock-token-0001`；日志固定 `***` |
+| `<SLACK_BOT_TOKEN>`（本卡新增） | secret，无默认（JSON 示例留空） | `slack_bot_token` | `CSKF_SLACK_BOT_TOKEN` | **不提供** | 测试工作区 bot token，16–256 字符 `[A-Za-z0-9._~-]`；空串视为未设置；`--run` 必填，`--mock` 为空时用内存假令牌 `lab-mock-bot-token-0001`；日志固定 `***` |
 | `<CHANNEL_ID>`（本卡新增） | string，示例 `C0LAB000001`；`^[CGD][A-Z0-9]{6,24}$` | `channel_id` | `CSKF_CHANNEL_ID` | 不设 | 唯一测试频道 ID（公开 C、私有 G、私聊 D 开头）；用于 `conversations.history` 的 `channel` 与 `chat.postMessage` 的 `channel` |
 | `<ALLOWED_USER_ID>`（本卡新增） | string，示例 `U0LABUSR001`；`^[UW][A-Z0-9]{6,24}$` | `allowed_user_id` | `CSKF_ALLOWED_USER_ID` | 不设 | 唯一允许下发任务的用户 ID，消息 `user` 字段必须精确相等 |
 | `<TASK_PREFIX>`（本卡新增） | string，默认 `cskf`；`^[A-Za-z0-9_-]{1,32}$` | `task_prefix` | `CSKF_TASK_PREFIX` | 不设 | 命令前缀名（不含前导 `/`）；消息文本须以 `/<TASK_PREFIX>` 开头且前缀后为空白或结束 |
@@ -151,7 +151,7 @@ RETRY_AFTER_CAP_SEC = 3600            # Retry-After 单次睡眠上限
 MAX_BODY_BYTES = 1048576              # 配置文件、状态文件与响应体读取上限 1 MiB
 PROCESSED_KEEP = 256                  # 状态文件保留最近已处理 ts 条数
 PAGE_CURSOR_LIMIT = 50                # 单轮翻页页数上限，防止游标自引用死循环
-MOCK_TOKEN = "xoxb-lab-mock-token-0001"  # mock 模式内存假令牌，不是真实凭据
+MOCK_TOKEN = "lab-mock-bot-token-0001"  # mock 模式内存假令牌，不是真实凭据
 TS_RE = re.compile(r"^(?:0|\d{10}\.\d{6})$")         # Slack ts 或初始值 0
 CHANNEL_RE = re.compile(r"^[CGD][A-Z0-9]{6,24}$")    # 公开 C / 私有 G / 私聊 D
 USER_RE = re.compile(r"^[UW][A-Z0-9]{6,24}$")        # 用户 ID 以 U 或 W 开头
@@ -1614,6 +1614,6 @@ if __name__ == "__main__":
 
 ### 许可
 
-本卡文字与 `slack_poll_lab.py` 示例为项目原创内容，采用 MIT 许可，编写日期 2026-12-23。Slack、Slack Web API 与相关方法名称归 Slack Technologies, LLC 所有，本卡只作机制教学与检测说明，未复制 Slack SDK 源码；MITRE ATT&CK 技术编号与名称归 The MITRE Corporation 所有。示例中的 `127.0.0.1`、`8080`、`C0LAB000001`、`U0LABUSR001`、`xoxb-lab-mock-token-0001`、`1710000012.000100`、`T0LAB00001`、`U0LABBOT01`、`B0LABBOT01` 等均为回环或虚构测试值，不含真实域名、公网 IP、令牌、凭据与工作区信息。
+本卡文字与 `slack_poll_lab.py` 示例为项目原创内容，采用 MIT 许可，编写日期 2026-12-23。Slack、Slack Web API 与相关方法名称归 Slack Technologies, LLC 所有，本卡只作机制教学与检测说明，未复制 Slack SDK 源码；MITRE ATT&CK 技术编号与名称归 The MITRE Corporation 所有。示例中的 `127.0.0.1`、`8080`、`C0LAB000001`、`U0LABUSR001`、`lab-mock-bot-token-0001`、`1710000012.000100`、`T0LAB00001`、`U0LABBOT01`、`B0LABBOT01` 等均为回环或虚构测试值，不含真实域名、公网 IP、令牌、凭据与工作区信息。
 
 取得日期：2026-12-23。

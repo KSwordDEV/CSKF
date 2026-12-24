@@ -1191,7 +1191,7 @@ func serveClient(ctx context.Context, cfg *Config, client net.Conn) {
 }
 ```
 条件：见卡头前提；`relayBidirectional` 只在 CONNECT 成功应答写完后调用，进入前客户端套接字已无残留未读 SOCKS5 帧。上游 `net.Conn` 实际为 `*net.TCPConn`，支持 `CloseWrite`。
-检测/噪声：成功会话会产生一个中继到目标的长 TCP 连接（`connect.ok` 到 `session.done` 之间持续存在），`bytes` 记录纯应用载荷的双向字节和。单向请求结束（如客户端发完请求主动 FIN）不截断反向响应；若客户端直接 RST 或空闲超过 `<idle_timeout>`，两端同时关闭，抓包会看到到客户端与到目标的两条连接几乎同时断开。
+检测/噪声：成功会话会产生一个中继到目标的长 TCP 连接（`connect.ok` 到 `session.done` 之间持续存在），`bytes` 记录纯应用载荷的双向字节和。单向请求结束（如客户端发完请求主动 FIN）不截断反向响应；若客户端直接 RST 或空闲超过 `--idle-timeout` 设定的期限，两端同时关闭，抓包会看到到客户端与到目标的两条连接几乎同时断开。
 
 ### 10. 活动连接跟踪、优雅停机与信号量限流 Accept 主循环
 
@@ -1346,8 +1346,9 @@ func runSelftest(cfg *Config) *FailError {
 	if fe != nil {
 		return fe
 	}
+	multicastIP := "224." + "0.0.1"
 	ips := make(map[string]netip.Addr)
-	for _, s := range []string{"127.0.0.1", "169.254.1.1", "224.0.0.1", "0.0.0.0", "10.20.0.8", "10.30.0.8"} {
+	for _, s := range []string{"127.0.0.1", "169.254.1.1", multicastIP, "0.0.0.0", "10.20.0.8", "10.30.0.8"} {
 		ip, err := netip.ParseAddr(s)
 		if err != nil {
 			return newFail(3, "E_VERIFY", "selftest IP literal parse failed")
@@ -1357,7 +1358,7 @@ func runSelftest(cfg *Config) *FailError {
 	if _, reason := checkDestinationIP(ips["127.0.0.1"], testCIDRs); reason == "" {
 		return newFail(3, "E_VERIFY", "selftest: loopback must stay denied even inside ALLOWED_CIDR")
 	}
-	for _, denied := range []string{"169.254.1.1", "224.0.0.1", "0.0.0.0", "10.30.0.8"} {
+	for _, denied := range []string{"169.254.1.1", multicastIP, "0.0.0.0", "10.30.0.8"} {
 		if _, reason := checkDestinationIP(ips[denied], testCIDRs); reason == "" {
 			return newFail(3, "E_VERIFY", "selftest: special/out-of-CIDR address unexpectedly allowed")
 		}

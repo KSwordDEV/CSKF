@@ -18,7 +18,7 @@
 5. **`_wait_for_paw` 去重（L209–213）**。发 `instructions` 前以 `paw` 查，发 `payloads` 前以 `'<paw>-<filename>'` 查；它重新调一次 `_get_slack()`（不删除），检查是否存在 `'{}-{}'.format(comm_type, paw) == message['text'].split(' | ')[0]` 的消息，命中则跳过 POST。检查与 POST 之间没有锁；去重只看首段精确文本，不看内容或时间戳。本卡实验保留已发的 `instructions-<paw>` 消息，直接展示该去重行为。
 6. **上传分片与落盘（`get_uploads` L141–151、`_get_slack_content` L224–231、`handle_uploads` L119–139、`_store_file_chunk` L188–207）**。`_get_slack_content` 取 `files[0]['url_private']` 拉回内容（Base64 文本），并返回 `[内容, text.split(' | ')[1], text.split(' | ')[0]]`；`get_uploads` 对首项 `b64decode`。`handle_uploads` 把第二项按 `:` 拆成至少 5 段（`[1]`=`upload_id`、`[2]`=Base64 文件名、`[3]`=`curr_chunk` 1 起始、`[4]`=`num_chunks`），把第三项按 `-` 拆，`paw_info[1]` 为 paw；故**频道消息首段必须既含子串 `upload` 又让 `-` 拆分的第 2 段为 paw**（本卡用 `upload-<paw>`）。元数据或 paw 段不足时记 ERROR 并直接 `return`，本轮剩余上传全部跳过。`_store_file_chunk` 以 `curr_chunk-1` 写定长槽、重复槽不覆盖；`_submit_uploaded_file` 用 `os.path.normpath('/' + paw).lstrip('/')` 建外带子目录，保存为 `<filename>-<upload_id[:10]>`；上游未校验 paw，本卡用 `PAW_RE` 与路径归一化拒绝越界值。
 7. **REST 封装与 TLS 边界（`api_access` L14–20、L252–303）**。`api_access` 为每次调用新建 `aiohttp.ClientSession(headers=dict(Authorization='Bearer {}'.format(args[0].key)), connector=aiohttp.TCPConnector(verify_ssl=False))`，请求端点固定为 `conversations.history`、`chat.postMessage`、`files.upload`、`chat.delete` 与 `url_private`；全部底层方法用 `session.get`/`session.post` 并 `await response.text()`，**不检查 Slack 响应的 `ok` 字段**。本卡把这些端点映射到 `http://127.0.0.1:<LOCAL_PORT>` 的 mock，保留 `Bearer` 头与每次新建会话，同时补充 HTTP 状态映射、`ok` 字段检查与 `url_private` 本机白名单，避免把测试令牌发往非本机地址。
-8. **agent 侧格式未归档**。库内未收录 Caldera 测试 agent 的 Slack 客户端实现；`beacon`/`results`/`upload` 三类上行消息的 `text` 布局由服务端过滤与解析代码反推：`cskf-beacon-<paw> | <base64 JSON>`、`cskf-results-<paw> | <base64 JSON>`、`upload-<paw> | upload:<upload_id>:<base64 filename>:<curr>:<total>`（附 `files[0].url_private` 指向 Base64 分片内容）。本卡测试桩按此生成并在注释中标注为“由服务端代码推导”，不声称是上游客户端原文；`contact_slack.py` 没有 `stop()`，服务停止时轮询任务随事件循环结束。
+8. **agent 侧格式未归档**。库内未收录 Caldera 测试 agent 的 Slack 客户端实现；`beacon`/`results`/`upload` 三类上行消息的 `text` 布局由服务端过滤与解析代码反推：`cskf-beacon-<paw> | <base64 JSON>`、`cskf-results-<paw> | <base64 JSON>`、`upload-<paw> | upload:<UPLOAD_ID>:<base64 filename>:<curr>:<total>`（附 `files[0].url_private` 指向 Base64 分片内容）。本卡测试桩按此生成并在注释中标注为“由服务端代码推导”，不声称是上游客户端原文；`contact_slack.py` 没有 `stop()`，服务停止时轮询任务随事件循环结束。
 
 ## 配置、占位符与日志
 
@@ -641,8 +641,9 @@ class MockSlackState:
         self.audit.append("chat.delete(channel={},ts={})".format(channel, ts))
         emit_log("INFO", "mock.delete", 0, "message deleted by ts",
                  remote_addr="127.0.0.1:{}".format(self.local_port))
-
-
+```
+```python
+# slack_contact_lab.py 第 5/12 段（续）：MockSlackServer 回环路由服务
 class MockSlackServer:
     """aiohttp 回环 Web API 服务器，接受 Bearer 假令牌并映射上游五个 Slack 端点。"""
 
@@ -1104,7 +1105,7 @@ class Contact:
             return []
 ```
 条件：见卡头前提；`url_private` 必须属于 `http://127.0.0.1:<LOCAL_PORT>/`，否则 `_ApiClient` 以 `E_VERIFY` 拒绝；`chat.delete` 在读完之后逐条发出。
-检测/噪声：一轮内可见 `conversations.history?channel=<测试频道>&oldest=<now-60>`、紧随匹配消息的 `chat.delete` 序列与可选 `/files/<id>` 下载；`slack.filter`/`slack.history`/`slack.delete` 日志与 `state.audit` 可直接对照“60 秒窗口查询 + 消息发送后即时删除”的检测特征。
+检测/噪声：一轮内可见 `conversations.history?channel=<测试频道>&oldest=<NOW_MINUS_60>`、紧随匹配消息的 `chat.delete` 序列与可选 `/files/<id>` 下载；`slack.filter`/`slack.history`/`slack.delete` 日志与 `state.audit` 可直接对照“60 秒窗口查询 + 消息发送后即时删除”的检测特征。
 
 ### 9. 心跳处理与 chat.postMessage / files.upload 下行
 
@@ -1629,7 +1630,7 @@ if __name__ == "__main__":
 
 以下按库内源码与公开资料整理，供授权方在自己的云审计、出站网络与主机日志中核对；本卡未对真实 Slack 服务实测，具体审计事件名、字段与规则名**写卡时回填**，不把未验证的名称写成已确认事实。本卡 `--run` 时观测目标为 `127.0.0.1:<LOCAL_PORT>` 的自建 mock，下列真实服务面用于对照理解和在合法授权测试 workspace 中校验。
 
-- **Slack API 调用序列与 60 秒窗口**：`contact_slack.py` 将端点写死为 `https://slack.com/api/...`，`slack_operation_loop`（L70–75）每 15 秒一轮、固定按 `results → beacon → upload` 处理；`_get_slack`（L243）每类消息各调一次 `GET /api/conversations.history?channel=<channel_id>&oldest=<int(now-60)>`，无分页、无 `latest`；`_wait_for_paw`（L210）在每次 `chat.postMessage` 与 `files.upload` 前又各追加一次 `conversations.history`。匹配消息按 `ts` 逐个 `POST /api/chat.delete`（L273–275），下行用 `POST /api/chat.postMessage`（L270）与 `POST /api/files.upload`（L266），上传文件正文经 `url_private` GET 拉取（L278–279）。可观测特征是“固定 60 秒滑窗的历史查询 → 读取/下载 → 发送后即时删除 → 下行创建消息或文件”，在真实服务中表现为短周期、成对的 `conversations.history` 与 `chat.delete` 计数；单凭周期查询会与正常 Slack 机器人轮询混淆，需结合删除与频道归属判断。
+- **Slack API 调用序列与 60 秒窗口**：`contact_slack.py` 将端点写死为 `https://slack.com/api/...`，`slack_operation_loop`（L70–75）每 15 秒一轮、固定按 `results → beacon → upload` 处理；`_get_slack`（L243）每类消息各调一次 `GET /api/conversations.history?channel=<SLACK_CHANNEL_ID>&oldest=<NOW_MINUS_60>`，无分页、无 `latest`；`_wait_for_paw`（L210）在每次 `chat.postMessage` 与 `files.upload` 前又各追加一次 `conversations.history`。匹配消息按 `ts` 逐个 `POST /api/chat.delete`（L273–275），下行用 `POST /api/chat.postMessage`（L270）与 `POST /api/files.upload`（L266），上传文件正文经 `url_private` GET 拉取（L278–279）。可观测特征是“固定 60 秒滑窗的历史查询 → 读取/下载 → 发送后即时删除 → 下行创建消息或文件”，在真实服务中表现为短周期、成对的 `conversations.history` 与 `chat.delete` 计数；单凭周期查询会与正常 Slack 机器人轮询混淆，需结合删除与频道归属判断。
 - **消息发送后即时删除与文本格式**：上游把读到的 `beacon`/`results`/`upload` 消息在取正文后立即 `chat.delete`；下行 `chat.postMessage` 的 `text` 为 `instructions-<paw> | <Base64(JSON)>`（JSON 内 `instructions` 是字符串化的指令数组，含 `paw`、`sleep`、`watchdog`，可选 `new_contact`），`files.upload` 表单的 `initial_comment` 为 `payloads-<paw>-<filename>`、`content` 为 Base64 载荷。Base64 是编码不是加密，在 TLS 终止点、Slack 服务端或被授权采集的审计/导出中可直接识别竖线分隔符与 `instructions-`/`payloads-` 前缀；上行文本按同一分隔符布局（本卡测试用 `cskf-beacon-<paw> | ...`、`cskf-results-<paw> | ...`、`upload-<paw> | upload:<id>:<b64 filename>:<curr>:<total>`）。消息存活时间短，仅依赖频道内容巡检容易漏检，应以 API 调用审计与出站元数据为主。
 - **请求头与 TLS 边界**：`api_access`（L14–20）每次调用新建 `aiohttp.ClientSession`，设置 `Authorization: Bearer <SLACK_API_KEY>` 与 `TCPConnector(verify_ssl=False)`，无连接复用、无自定义 `User-Agent`（呈现 aiohttp 默认 UA，版本随环境变化）。`verify_ssl=False` 关闭证书校验，使流量可被中间人读取/改写，也意味着受害主机上正常客户端可能出现类似 TLS 行为；判断时应结合令牌归属、请求序列、调用进程（`python`/`server.py`）与频道私有属性，不能只凭证书校验开关定性。
 - **云审计与出站日志**：在授权测试 workspace 的审计日志、API 调用记录与 Bot Token 使用记录中核对机器人主体、来源 IP、时间与 `conversations.history`/`chat.postMessage`/`files.upload`/`chat.delete` 操作，关注私有频道中 `instructions-<paw>`/`payloads-<paw>-...` 消息与文件创建、紧随其后的删除以及分片上传合并（`exfil_dir` 落盘位于 `<paw>/<filename>-<upload_id[:10]>`，见 L200–207）。Slack 具体审计事件名、是否逐条记录某类 API 与保留周期取决于工作区计划与官方实际实现，**写卡时回填**。出站侧可核对代理访问日志、Zeek/Suricata/防火墙与 DNS 日志中的 `slack.com` 访问、SNI、周期、请求次数与响应字节数；HTTPS 下请求路径与正文只在 TLS 终止点可见，单凭域名不构成检测结论。

@@ -79,7 +79,7 @@ Windows 加载图标时先读 `RT_GROUP_ICON` 组目录（`GRPICONDIR` 6 字节�
 | --- | --- | --- | --- | --- | --- | --- |
 | `<TARGET_EXE>` | path | 无（须注入） | 自备/自制 PE 路径，相对路径基于当前工作目录；≤260 字符；不含 `..` 段 | `target_exe` | `CSKF_TARGET_EXE` | `CSKF_TARGET_EXE_DEFAULT` |
 | `mode` | enum | `version` | `version`、`manifest`、`icon` | `mode` | `CSKF_MODE` | `CSKF_MODE_DEFAULT` |
-| `version` | string | `1.0.0.0` | 四段十进制 `a.b.c.d`，每段 0–65535；仅 `version` 模式使用 | `version` | `CSKF_VERSION` | `CSKF_VERSION_DEFAULT` |
+| `version` | string | `10.0.0.0` | 四段十进制 `a.b.c.d`，每段 0–65535；仅 `version` 模式使用 | `version` | `CSKF_VERSION` | `CSKF_VERSION_DEFAULT` |
 | `lang_id` | uint16 | `1033` | 十进制 1–65535（如 `1033`=`0x0409`） | `lang_id`（JSON 数字） | `CSKF_LANG_ID` | `CSKF_LANG_ID_DEFAULT` |
 | `timestamp_utc` | string | `""`（不改时间） | `YYYY-MM-DDTHH:MM:SSZ`，UTC；空串表示不改时间戳 | `timestamp_utc` | `CSKF_TIMESTAMP_UTC` | `CSKF_TIMESTAMP_UTC_DEFAULT` |
 | `manifest_id` | uint16 | `1` | `1`（创建进程清单）或 `2`（隔离感知清单）；仅 `manifest` 模式 | `manifest_id`（JSON 数字） | `CSKF_MANIFEST_ID` | `CSKF_MANIFEST_ID_DEFAULT` |
@@ -94,11 +94,13 @@ JSON 示例（合法 JSON，不含真实地址与凭据；未知字段忽略并�
 {
   "target_exe": "<TARGET_EXE>",
   "mode": "version",
-  "version": "1.0.0.0",
+  "version": "10.0.0.0",
   "lang_id": 1033,
   "timestamp_utc": ""
 }
 ```
+条件：仅作字段与格式示例，示例版本为四段十进制隔离靶场样例值，不含真实主机、地址与凭据；实际使用时按四层优先级注入自备 PE 的参数，用完删除，不提交入库。
+检测/噪声：读取配置文件本身不产生系统遥测；未知字段只在 `WARN` 记一次计数，不打印字段名与字段值。
 
 ### 退出码与错误短码
 
@@ -173,7 +175,7 @@ JSON 示例（合法 JSON，不含真实地址与凭据；未知字段忽略并�
 #define CSKF_MODE_DEFAULT L"version"
 #endif
 #ifndef CSKF_VERSION_DEFAULT
-#define CSKF_VERSION_DEFAULT L"1.0.0.0"
+#define CSKF_VERSION_DEFAULT L"10.0.0.0"
 #endif
 #ifndef CSKF_LANG_ID_DEFAULT
 #define CSKF_LANG_ID_DEFAULT L"1033"
@@ -673,7 +675,7 @@ static std::vector<unsigned char> BuildDefaultManifest() {
     const char* xml =
         "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n"
         "<assembly xmlns=\"urn:schemas-microsoft-com:asm.v1\" manifestVersion=\"1.0\">\r\n"
-        "  <assemblyIdentity version=\"1.0.0.0\" processorArchitecture=\"amd64\""
+        "  <assemblyIdentity version=\"10.0.0.0\" processorArchitecture=\"amd64\""
         " name=\"CSKF.Lab.SelfMade\" type=\"win32\"/>\r\n"
         "  <trustInfo xmlns=\"urn:schemas-microsoft-com:asm.v3\">\r\n"
         "    <security><requestedPrivileges>\r\n"

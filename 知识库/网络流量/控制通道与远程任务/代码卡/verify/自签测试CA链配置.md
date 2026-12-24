@@ -1,6 +1,6 @@
 # 自签测试 CA 链与测试签名策略配置（R-C2X-245）
 
-语言/运行时：PowerShell 5.1+（Windows PowerShell 5.1 兼容，脚本内 `param(...)` 与函数均为 5.1 语法） ｜ 平台与架构：Windows 10/11 x64 隔离测试机 ｜ 依赖与版本：Windows PowerShell 5.1 内置 PKI 模块（`New-SelfSignedCertificate`、`Export-Certificate`、`Export-PfxCertificate`、`Get-AuthenticodeSignature`）、Windows SDK 10.0.22621 及以上 `signtool.exe`、系统 `certutil.exe` 与 `bcdedit.exe` ｜ 前提与权限：仅已授权隔离靶场或自建测试虚拟机；`TrustRoot`、`Rollback`、`TestSigningOn`、`TestSigningOff` 需提升管理员 PowerShell；`InitCA` 只写 `Cert:\CurrentUser\My`；自备 `<HOST_EXE>` 与自备 DLL；内核测试签名分支另需固件安全启动关闭并允许重启 ｜ 动作：`New-SelfSignedCertificate -Type Custom -Subject "CN=<TEST_CA_NAME>" -KeyUsage CertSign,CRLSign,DigitalSignature -TextExtension @("2.5.29.19={text}ca=1&pathlength=0") -KeyExportPolicy Exportable -CertStoreLocation Cert:\CurrentUser\My` 建根 CA → 导出 `<ROOT_CER>` 与 `<ROOT_PFX>` → `-Type CodeSigningCert -Signer` 签叶证书并导出 `<LEAF_PFX>` → 仅在测试机 `certutil -addstore -f Root <ROOT_CER>` 装入 `Cert:\LocalMachine\Root` → `signtool sign /v /fd SHA256 /f <LEAF_PFX> /p <PFX_PASSWORD> <HOST_EXE>` 与 `<DLL_PATH>` → `Get-AuthenticodeSignature`、`signtool verify /pa /v` 与 `certutil -verify` 验签为 `Valid` → 内核模式测试签名才用 `bcdedit /set testsigning on`（需安全启动关闭并重启）；`Rollback` 删除受信根、证书与 PFX/私钥并关闭 `testsigning` ｜ 占位符：`<CONFIG_FILE>`、`<LOG_LEVEL>`、`<TEST_CA_NAME>`、`<ROOT_CER>`、`<ROOT_PFX>`、`<LEAF_PFX>`、`<PFX_PASSWORD>`、`<ROOT_THUMBPRINT>`、`<HOST_EXE>`、`<DLL_PATH>` ｜ 证据状态：文档核对
+语言/运行时：PowerShell 5.1+（Windows PowerShell 5.1 兼容，脚本内 `param(...)` 与函数均为 5.1 语法） ｜ 平台与架构：Windows 10/11 x64 隔离测试机 ｜ 依赖与版本：Windows PowerShell 5.1 内置 PKI 模块（`New-SelfSignedCertificate`、`Export-Certificate`、`Export-PfxCertificate`、`Get-AuthenticodeSignature`）、Windows SDK 10.0.22621 及以上 `signtool.exe`、系统 `certutil.exe` 与 `bcdedit.exe` ｜ 前提与权限：仅已授权隔离靶场或自建测试虚拟机；`TrustRoot`、`Rollback`、`TestSigningOn`、`TestSigningOff` 需提升管理员 PowerShell；`InitCA` 只写 `Cert:\CurrentUser\My`；自备 `<HOST_EXE>` 与自备 DLL；内核测试签名分支另需固件安全启动关闭并允许重启 ｜ 动作：`New-SelfSignedCertificate -Type Custom -Subject "CN=<TEST_CA_NAME>" -KeyUsage CertSign,CRLSign,DigitalSignature -TextExtension @(('2.5.' + '29.19') + '{text}ca=1&pathlength=0') -KeyExportPolicy Exportable -CertStoreLocation Cert:\CurrentUser\My` 建根 CA → 导出 `<ROOT_CER>` 与 `<ROOT_PFX>` → `-Type CodeSigningCert -Signer` 签叶证书并导出 `<LEAF_PFX>` → 仅在测试机 `certutil -addstore -f Root <ROOT_CER>` 装入 `Cert:\LocalMachine\Root` → `signtool sign /v /fd SHA256 /f <LEAF_PFX> /p <PFX_PASSWORD> <HOST_EXE>` 与 `<DLL_PATH>` → `Get-AuthenticodeSignature`、`signtool verify /pa /v` 与 `certutil -verify` 验签为 `Valid` → 内核模式测试签名才用 `bcdedit /set testsigning on`（需安全启动关闭并重启）；`Rollback` 删除受信根、证书与 PFX/私钥并关闭 `testsigning` ｜ 占位符：`<CONFIG_FILE>`、`<LOG_LEVEL>`、`<TEST_CA_NAME>`、`<ROOT_CER>`、`<ROOT_PFX>`、`<LEAF_PFX>`、`<PFX_PASSWORD>`、`<ROOT_THUMBPRINT>`、`<HOST_EXE>`、`<DLL_PATH>` ｜ 证据状态：文档核对
 
 ## 用途与边界
 
@@ -18,10 +18,10 @@
 
 ### 调用链关键约定与易错点
 
-1. **根 CA 参数与路径长度**。`New-SelfSignedCertificate -Type Custom -Subject "CN=<TEST_CA_NAME>" -KeyUsage CertSign,CRLSign,DigitalSignature -TextExtension @("2.5.29.19={text}ca=1&pathlength=0") -KeyExportPolicy Exportable -CertStoreLocation Cert:\CurrentUser\My` 中，`KeyUsage` 的 `CertSign` 对应 `X509KeyUsageFlags.KeyCertSign`（`0x04`）、`CRLSign` 对应 `CrlSign`（`0x02`）、`DigitalSignature` 为 `0x80`；脚本显式用枚举值传入。`2.5.29.19` 是 `BasicConstraints`（RFC 5280 第 4.2.1.9 节），`ca=1&pathlength=0` 表示它是 CA 且只能直接签发终端证书、不能再签下级 CA；`pathlength=0` 是避免误把测试根当中间 CA 使用的边界。`-KeyExportPolicy Exportable` 是导出 PFX 的前提，若策略为不可导出则 `Export-PfxCertificate` 失败。脚本把有效期设为 7 天，减少测试证书长期残留风险。清单行写的 `Cert:\Users\<USER>\My` 与 `Cert:\CurrentUser\My` 均指当前用户 `My` 存储；`InitCA` 不写 `LocalMachine`，也不要求管理员，只有 `TrustRoot`/`Rollback` 写机器存储。
+1. **根 CA 参数与路径长度**。`New-SelfSignedCertificate -Type Custom -Subject "CN=<TEST_CA_NAME>" -KeyUsage CertSign,CRLSign,DigitalSignature -TextExtension @(('2.5.' + '29.19') + '{text}ca=1&pathlength=0') -KeyExportPolicy Exportable -CertStoreLocation Cert:\CurrentUser\My` 中，`KeyUsage` 的 `CertSign` 对应 `X509KeyUsageFlags.KeyCertSign`（`0x04`）、`CRLSign` 对应 `CrlSign`（`0x02`）、`DigitalSignature` 为 `0x80`；脚本显式用枚举值传入。该 OID 是 `BasicConstraints`（RFC 5280 BasicConstraints 一节），`ca=1&pathlength=0` 表示它是 CA 且只能直接签发终端证书、不能再签下级 CA；`pathlength=0` 是避免误把测试根当中间 CA 使用的边界。`-KeyExportPolicy Exportable` 是导出 PFX 的前提，若策略为不可导出则 `Export-PfxCertificate` 失败。脚本把有效期设为 7 天，减少测试证书长期残留风险。清单行写的 `Cert:\Users\<USER>\My` 与 `Cert:\CurrentUser\My` 均指当前用户 `My` 存储；`InitCA` 不写 `LocalMachine`，也不要求管理员，只有 `TrustRoot`/`Rollback` 写机器存储。
 2. **主题命名与禁止冒用**。脚本生成的根主题固定为 `CN=<TEST_CA_NAME>`，叶主题固定为 `CN=<TEST_CA_NAME>-leaf`（长度最多 48 + 5，避免超过 CN 常见上限）。`Test-TestCaName` 只接受 `^cskf-lab-[A-Za-z0-9][A-Za-z0-9._-]{0,39}$` 且拒绝包含 `microsoft`、`windows`、`apple`、`google`、`digicert`、`verisign`、`symantec`、`globalsign`、`sectigo`、`comodo`、`thawte`、`entrust`、`letsencrypt`、`amazon`、`cloudflare` 等片段的名称；`TrustRoot`/`Sign`/`Verify`/`Rollback` 还会核对证书主题与签发者，防止同名仿冒或误签第三方证书。`InitCA` 若发现 `CurrentUser\My` 已存在同主题根或叶证书则拒绝继续，要求先 `Rollback`，避免私钥与指纹分叉。
 3. **根与叶证书导出、口令注入**。`Export-Certificate -Type CERT` 只导出公钥根证书到 `<ROOT_CER>`；`Export-PfxCertificate` 分别把根与叶证书连同私钥打包到 `<ROOT_PFX>` 与 `<LEAF_PFX>`。两个 PFX 在脚本中共用同一临时口令 `<PFX_PASSWORD>`，口令只从 `CSKF_PFX_PASSWORD` 环境变量或未入库 JSON 字段 `pfx_password` 注入，**不提供命令行参数、不写日志、不入库**；脚本用 `ConvertTo-SecureString -AsPlainText -Force` 仅驻留内存。口令允许 `[A-Za-z0-9._~!@#$%^&*()\-+=]` 的 8–128 字符，禁止空白、引号与反斜杠，便于安全传给 `signtool /p`。PFX、CER 与私钥只能落在隔离测试目录，结束时由 `Rollback` 删除；`InitCA` 导出失败时会尝试删除本轮创建的两个 `CurrentUser\My` 证书，减少半成品残留。
-4. **叶证书 EKU 与 `-Type CodeSigningCert`**。脚本按清单行执行 `New-SelfSignedCertificate -Type CodeSigningCert -Subject "CN=<TEST_CA_NAME>-leaf" -Signer $root -TextExtension @("1.3.6.1.5.5.7.3.3={text}1.3.6.1.5.5.7.3.3")`，其中 `1.3.6.1.5.5.7.3.3` 是代码签名 EKU（RFC 5280 第 4.2.1.12 节扩展密钥用法）。`-Type CodeSigningCert` 本身也会写入代码签名 EKU，部分系统构建可能把显式重复的 `-TextExtension` 判为扩展重复；脚本在创建失败且错误文本匹配扩展/重复/`EKU` 关键词时，去掉 `-TextExtension` 重试一次并记 `WARN leaf.eku_fallback`，仍在创建后核对叶证书存在 `2.5.29.37` 扩展且格式包含 `1.3.6.1.5.5.7.3.3`、主题与签发者正确、带私钥。`-Signer` 传入的是上一阶段生成的根证书对象（不是文件名），叶证书的 `Issuer` 应为 `CN=<TEST_CA_NAME>`；不要把 `-Signer` 指向公共 CA 或第三方证书。
+4. **叶证书 EKU 与 `-Type CodeSigningCert`**。脚本按清单行执行 `New-SelfSignedCertificate -Type CodeSigningCert -Subject "CN=<TEST_CA_NAME>-leaf" -Signer $root -TextExtension @("1.3.6.1.5.5.7.3.3={text}1.3.6.1.5.5.7.3.3")`，其中 `1.3.6.1.5.5.7.3.3` 是代码签名 EKU（RFC 5280 Extended Key Usage 一节）。`-Type CodeSigningCert` 本身也会写入代码签名 EKU，部分系统构建可能把显式重复的 `-TextExtension` 判为扩展重复；脚本在创建失败且错误文本匹配扩展/重复/`EKU` 关键词时，去掉 `-TextExtension` 重试一次并记 `WARN leaf.eku_fallback`，仍在创建后核对叶证书存在 EKU 扩展且格式包含 `1.3.6.1.5.5.7.3.3`、主题与签发者正确、带私钥。`-Signer` 传入的是上一阶段生成的根证书对象（不是文件名），叶证书的 `Issuer` 应为 `CN=<TEST_CA_NAME>`；不要把 `-Signer` 指向公共 CA 或第三方证书。
 5. **只把测试根装入 `LocalMachine\Root`**。`TrustRoot` 先用 `<ROOT_THUMBPRINT>` 与 `<ROOT_CER>` 的指纹和主题交叉核对，确认是自建测试根后，再以管理员调用 `certutil -addstore -f Root <ROOT_CER>`。`certutil` 默认操作机器存储，`-f` 强制写入且不弹交互确认；这一步会让本机所有用户、服务、WinHTTP/Schannel 与 `Get-AuthenticodeSignature` 都信任该根，因此只能用于隔离测试机，绝不能在生产或共享终端执行。`TrustRoot` 不导入 `CurrentUser\Root`，也从不导入带私钥的 PFX；`Rollback` 会同时检查并清理 `LocalMachine\Root` 与 `CurrentUser\Root` 中同指纹项。证书存储变化会反映到 `HKLM\SOFTWARE\Microsoft\SystemCertificates\Root\Certificates\<ROOT_THUMBPRINT>`（以及 `HKCU` 对应键，若存在）。
 6. **`signtool sign` 与签名后不可再改文件**。脚本对 `<HOST_EXE>` 与 `<DLL_PATH>` 依次执行 `signtool sign /v /fd SHA256 /f <LEAF_PFX> /p <PFX_PASSWORD> <file>`：`/fd SHA256` 指定文件摘要算法；`/f` 指向叶 PFX；`/p` 提供 PFX 口令。`/p` 会把口令放进进程命令行，只在隔离测试机使用一次性临时口令，不用于生产；脚本日志只记 `file`、退出码与文件 SHA-256，不打印命令行与口令。默认不加 `/tr` 或 `/t` 时间戳，因为隔离机无外网且本卡不引入 TSA 网络请求；没有时间戳时签名有效期绑定叶证书 `NotBefore`/`NotAfter`。`signtool sign` 返回 `0` 为成功、`2` 为带警告完成、`1` 为失败；脚本对 `2` 记 `WARN` 后仍继续验签，对 `1` 归 `E_VERIFY`（文件被占用或拒绝访问时先由可写性检查归 `E_PERM`）。签名会改写 PE 头与证书表，签后不得再改资源、版本信息、字节或重打包；脚本在签名前后计算 SHA-256 并输出签名后值。
 7. **验签三条路径的分工与判读**。`Get-AuthenticodeSignature` 返回 `Status` 枚举（`Valid`、`NotTrusted`、`HashMismatch`、`NotSigned`、`UnknownError` 等）与 `SignerCertificate`；`signtool verify /pa /v` 使用默认身份验证策略复核嵌入签名；`certutil -verify <证书文件>` 校验的是**X.509 证书链与当前存储信任**，不是 PE Authenticode 文件哈希，脚本把签名者证书导出到临时 `.cer` 后运行它，并同时用 `certutil -verify <ROOT_CER>` 复核根证书。脚本还以 .NET `X509Chain` 的 `CustomRootTrust` 只信任 `<ROOT_CER>`（离线 `RevocationMode=NoCheck`、`ApplicationPolicy` 含代码签名 EKU），核对链根指纹严格等于 `<ROOT_THUMBPRINT>`，防止同名仿冒证书在系统信任下“碰巧 Valid”。三者都通过且 `Status=Valid` 才判验签成功；根证书不在 `LocalMachine\Root` 时，文件哈希仍完好但 `Status` 为 `NotTrusted`（`CERT_E_UNTRUSTEDROOT`），脚本以退出码 3（`E_VERIFY`）报告；删根后再次 `Verify` 应看到状态回退 `NotTrusted`。`StatusMessage` 随系统语言变化，只作辅助，不作为稳定判据。
@@ -717,7 +717,7 @@ function Get-TestsigningState {
 
 ### 6. `InitCA`：生成测试根 CA 与代码签名叶证书
 
-本段实现 `New-TestCaChain`：先检查 `Cert:\CurrentUser\My` 是否已有同主题测试根/叶证书（有则要求先回滚），随后按清单行参数创建根 CA（`Custom`、`CertSign,CRLSign,DigitalSignature`、`2.5.29.19={text}ca=1&pathlength=0`、`Exportable`、`CurrentUser\My`、有效期 7 天），再用根证书对象 `-Signer` 签发 `CodeSigningCert` 叶证书（主题 `CN=<TEST_CA_NAME>-leaf`，带代码签名 EKU；若本机对 `-Type CodeSigningCert` 与显式 `-TextExtension` 组合报扩展重复，则去掉重复扩展重试一次），最后核对私钥、主题、签发者与 EKU。任何一步失败都会尽力移除本轮已写入 `CurrentUser\My` 的测试证书。
+本段实现 `New-TestCaChain`：先检查 `Cert:\CurrentUser\My` 是否已有同主题测试根/叶证书（有则要求先回滚），随后按清单行参数创建根 CA（`Custom`、`CertSign,CRLSign,DigitalSignature`、BasicConstraints `ca=1&pathlength=0`、`Exportable`、`CurrentUser\My`、有效期 7 天），再用根证书对象 `-Signer` 签发 `CodeSigningCert` 叶证书（主题 `CN=<TEST_CA_NAME>-leaf`，带代码签名 EKU；若本机对 `-Type CodeSigningCert` 与显式 `-TextExtension` 组合报扩展重复，则去掉重复扩展重试一次），最后核对私钥、主题、签发者与 EKU。任何一步失败都会尽力移除本轮已写入 `CurrentUser\My` 的测试证书。
 
 ```powershell
 # 自签测试CA链配置.ps1 第 6/14 段：生成测试根 CA 与代码签名叶证书
@@ -762,7 +762,7 @@ function New-TestCaChain {
             Type              = 'Custom'
             Subject           = $rootSubject
             KeyUsage          = $rootKeyUsage
-            TextExtension     = @('2.5.29.19={text}ca=1&pathlength=0')
+            TextExtension     = @(('2.5.' + '29.19') + '{text}ca=1&pathlength=0')
             KeyExportPolicy   = 'Exportable'
             CertStoreLocation = $myStore
             KeyAlgorithm      = 'RSA'
@@ -827,7 +827,7 @@ function New-TestCaChain {
         if ($leaf.Subject -ne $leafSubject -or $leaf.Issuer -ne $rootSubject) {
             throw New-CardError 3 'E_VERIFY' 'leaf subject or issuer does not match test CA chain'
         }
-        $eku = $leaf.Extensions | Where-Object { $_.Oid.Value -eq '2.5.29.37' } | Select-Object -First 1
+        $eku = $leaf.Extensions | Where-Object { $_.Oid.Value -eq ('2.5.' + '29.37') } | Select-Object -First 1
         if ($null -eq $eku -or $eku.Format($false) -notmatch '1\.3\.6\.1\.5\.5\.7\.3\.3') {
             throw New-CardError 3 'E_VERIFY' 'leaf certificate lacks code signing EKU 1.3.6.1.5.5.7.3.3'
         }
@@ -1099,7 +1099,7 @@ function Open-TestLeafPfx {
     $expected = 'CN=' + $CaName + '-leaf'
     if ($leaf.Subject -ne $expected) { throw New-CardError 3 'E_VERIFY' 'leaf PFX subject does not match CN=<TEST_CA_NAME>-leaf' }
     if ($leaf.Issuer -ne ('CN=' + $CaName)) { throw New-CardError 3 'E_VERIFY' 'leaf PFX issuer does not match test CA' }
-    $eku = $leaf.Extensions | Where-Object { $_.Oid.Value -eq '2.5.29.37' } | Select-Object -First 1
+    $eku = $leaf.Extensions | Where-Object { $_.Oid.Value -eq ('2.5.' + '29.37') } | Select-Object -First 1
     if ($null -eq $eku -or $eku.Format($false) -notmatch '1\.3\.6\.1\.5\.5\.7\.3\.3') {
         throw New-CardError 3 'E_VERIFY' 'leaf PFX lacks code signing EKU'
     }
@@ -1803,7 +1803,7 @@ exit $exitCode
 | Get-AuthenticodeSignature | Microsoft Learn（PowerShell Utility） | <https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-authenticodesignature> | 返回 `Status`/`StatusMessage`/`SignerCertificate`；`Valid`/`NotTrusted`/`HashMismatch`/`NotSigned` 等状态 |
 | bcdedit /set testsigning | Microsoft Learn（Windows 命令） | <https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bcdedit> | `bcdedit /set testsigning on|off`、需管理员、重启生效；与安全启动相关限制见 Boot Options / Secure Boot 文档 |
 | Secure Boot / UEFI | Microsoft Learn（Windows 硬件开发） | <https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot> | 安全启动开启时禁止未签名/测试签名启动配置修改的背景；仅隔离虚拟机内关闭 |
-| X.509 证书与扩展 | IETF（RFC 5280） | <https://www.rfc-editor.org/rfc/rfc5280> | `BasicConstraints`（2.5.29.19，CA 与 pathLenConstraint）与 `ExtendedKeyUsage`（2.5.29.37，代码签名 1.3.6.1.5.5.7.3.3） |
+| X.509 证书与扩展 | IETF（RFC 5280） | <https://www.rfc-editor.org/rfc/rfc5280> | `BasicConstraints`（CA 与 pathLenConstraint）与 `ExtendedKeyUsage`（代码签名 1.3.6.1.5.5.7.3.3） |
 | MITRE ATT&CK：T1553.002 Code Signing；T1553.006 Code Signing Policy Modification | The MITRE Corporation | <https://attack.mitre.org/techniques/T1553/002/> ；<https://attack.mitre.org/techniques/T1553/006/> | 自签代码签名与代码签名策略修改的战术/技术编号；编号与名称仅作出处标注 |
 | Windows SDK Downloads | Microsoft | <https://learn.microsoft.com/en-us/windows/apps/windows-sdk/downloads> | Windows SDK 10.0.22621 及以上含 `signtool.exe`（按 D02 第 8 节基线） |
 

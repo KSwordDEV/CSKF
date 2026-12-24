@@ -144,6 +144,12 @@ HTTP 状态兜底（响应体无法解析为合法 `error` 信封时）：`400`�
 #define CSKF_CONFIG_DEFAULT "./cskf.json"
 #endif
 // <AUTH_TOKEN> 不设编译期默认宏：只允许从 CSKF_AUTH_TOKEN 环境变量或未入库 JSON 的 auth_token 读取。
+```
+条件：随同一单文件编译；本子块仅包含文件头、头文件引用与编译期默认宏，默认主机为回环 `127.0.0.1`、端口 `8443`，`<AUTH_TOKEN>` 不设编译期默认宏。
+检测/噪声：本子块无运行期行为；只在编译阶段展开宏与包含 Windows SDK 头文件，不访问网络、文件或注册表。
+
+续第 1 个单元：JSON 值类型、转义与 `JsonParser` 字符串解析（仍属同一单文件连续源码）。
+```cpp
 
 // ============================================================================
 // 1. JSON 值、解析器与序列化辅助（不依赖卡内未给出的第三方头文件）
@@ -312,6 +318,12 @@ private:
         }
         fail("unterminated string");
     }
+```
+条件：随同一单文件编译；`JsonParser` 的 `parse_string` 与 `\uXXXX` 转义解码只读取内存文本，遇到非法字符串或转义抛 `JsonError`。
+检测/噪声：本子块无独立系统行为；纯内存字符解析，不产生文件、注册表、进程或网络事件。
+
+续第 1 个单元：`JsonParser` 的数字、数组、对象与值解析，按嵌套深度上限 64 递归。
+```cpp
     Json parse_number() {
         size_t start = pos_;
         if (s_[pos_] == '-') ++pos_;
@@ -448,6 +460,12 @@ private:
         fail("unexpected token");
     }
 };
+```
+条件：随同一单文件编译；`parse_number`/`parse_array`/`parse_object`/`parse_value` 只读取内存文本并按深度限制递归，不执行外部输入。
+检测/噪声：无独立系统行为；纯内存解析，不产生文件、注册表、进程或网络事件。
+
+续第 1 个单元：JSON 序列化与 UTF-8 清洗/截断辅助。
+```cpp
 
 static std::string json_escape(const std::string& in) {
     std::string out;
@@ -584,6 +602,12 @@ static std::string utf8_truncate(const std::string& in, size_t max_bytes) {
     while (n > 0 && (static_cast<unsigned char>(in[n]) & 0xC0) == 0x80) --n;
     return in.substr(0, n);
 }
+```
+条件：随同一单文件编译；`json_escape`/`json_compact` 与 `utf8_clean`/`utf8_truncate` 只在内存中处理字符串，不访问网络、文件或注册表。
+检测/噪声：无独立系统行为；纯内存字符串处理，不产生文件、注册表、进程或网络事件。
+
+续第 1 个单元：公共错误类型、时间函数与 D02 JSON Lines 日志输出（写 stderr）。
+```cpp
 
 // ============================================================================
 // 2. 公共错误、时间、日志（D02 第 4 节 JSON Lines，写 stderr）
@@ -869,6 +893,12 @@ static void parse_cli(int argc, char** argv, CliOptions& c) {
         }
     }
 }
+```
+条件：随同一单文件编译；配置结构、用法与 `parse_cli` 只解析命令行参数并在内存中保存结果，不做网络访问、不写文件；非法参数抛 `E_ARG`。
+检测/噪声：本子块无独立系统行为；命令行解析与校验为纯内存操作，不产生文件、注册表、进程或网络事件。
+
+续第 2 个单元：严格整数/布尔解析、四层取值合并与格式/范围校验辅助。
+```cpp
 
 static bool parse_signed_strict(const std::string& s, long long& out) {
     if (s.empty() || s.size() > 20) return false;
@@ -1052,6 +1082,12 @@ static bool load_config_object(const std::string& path, bool required, Json& roo
     }
     return true;
 }
+```
+条件：随同一单文件编译；`parse_signed_strict`、`env_nonempty`、`pick_*`、`valid_*` 与 `load_config_object` 只在内存中读取环境变量、校验字符串并读取配置 JSON；格式或范围不符由调用方归退出码 1，JSON 语法/编码错误归退出码 3。
+检测/噪声：读取 `./cskf.json` 或 `--config` 指定路径会产生本地文件读取事件（可被 Sysmon 11/EDR 文件遥测观测）；不发起网络连接、不写文件或注册表。
+
+续第 2 个单元：`load_config` 合并四层配置并完成运行参数校验。
+```cpp
 
 static void load_config(const CliOptions& cli, Config& cfg) {
     // 1) 配置路径：--config > CSKF_CONFIG > CSKF_CONFIG_DEFAULT
@@ -1250,6 +1286,12 @@ struct HandleGuard {
     HandleGuard(const HandleGuard&) = delete;
     HandleGuard& operator=(const HandleGuard&) = delete;
 };
+```
+条件：随同一单文件编译；本子块只定义 WinINet 错误码映射、`HttpResponse` 结构与句柄 RAII 守卫，不主动建立连接或发起网络访问。
+检测/噪声：本子块无独立系统行为；`HandleGuard` 仅在析构时调用 `InternetCloseHandle`，不产生文件、注册表或进程事件。
+
+续第 3 个单元：`WinInetSession` 类负责 HTTPS 会话、请求发送、证书标志、响应读取与句柄回收。
+```cpp
 
 class WinInetSession {
 public:
@@ -1628,6 +1670,12 @@ static void log_tls_debug(const HttpResponse& resp, const std::string& sid, cons
     }
     log_json(make_log("DEBUG", event, sid, tid, 0, m));
 }
+```
+条件：随同一单文件编译；协议辅助只处理内存中的 JSON、短码与错误信封，不主动建立网络连接；输入响应体须已通过大小上限校验。
+检测/噪声：本子块无独立系统行为；纯内存字符串解析与状态映射，不产生文件、注册表、进程或网络事件。
+
+续第 4 个单元：注册链路（`/register`）的本地身份派生、请求体构造与响应解析（D04 第 3 节）。
+```cpp
 
 // ---- 注册（D04 第 3 节：独立 JSON 对象，不是信封） ----
 
@@ -1770,6 +1818,12 @@ static void do_register(WinInetSession& session, Config& cfg, SessionState& stat
     log_json(lf);
     log_tls_debug(resp, state.sid, "", "tls.cert");
 }
+```
+条件：随同一单文件编译；注册辅助只在内存中读取本机主机名/用户名并构造请求体，不执行外部命令；响应须为 200 独立注册 JSON，字段不符归 `E_VERIFY`/`E_ARG`。
+检测/噪声：本子块无独立系统行为；主机名/用户名读取为本地查询，不产生网络流量、文件写入或注册表变更。
+
+续第 4 个单元：轮询链路（`/poll`）的 beacon 信封构造、task 信封解析与 204/200 分支（D04 第 4 节）。
+```cpp
 
 // ---- 轮询（D04 第 4 节：/poll 携带 beacon 信封；204 无任务；200 为 task 信封） ----
 
@@ -1900,6 +1954,12 @@ static bool do_poll(WinInetSession& session, const Config& cfg, SessionState& st
     log_tls_debug(resp, state.sid, task.tid, "tls.cert");
     return true;
 }
+```
+条件：随同一单文件编译；轮询辅助只构造与解析内存 JSON，`GlobalMemoryStatusEx` 仅读取本进程负载；task 信封要求 `sid` 匹配当前会话、`seq=0`、`total=1`、`enc=json`。
+检测/噪声：本子块无独立系统行为；只读内存与系统负载查询，不主动发起网络请求，不写文件或注册表。
+
+续第 4 个单元：结果回传链路（`/result`）的 result 信封构造与 ack/error 响应解析（D04 第 6 节）。
+```cpp
 
 // ---- 结果（D04 第 6 节：/result 携带 result 信封；单分片成功应返回 200 + ack 信封） ----
 

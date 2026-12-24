@@ -25,6 +25,8 @@
    ```xml
    <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003"><UsingTask TaskName="<TASK_NAME>" TaskFactory="CodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.v4.0.dll"><ParameterGroup/><Task><Reference Include="System"/><Code Type="Fragment" Language="cs"><![CDATA[ System.Diagnostics.Process.Start("<COMMAND>"); ]]></Code></Task></UsingTask><Target Name="Build"><TASK_NAME/></Target></Project>
    ```
+   条件：仅用于已授权隔离靶场自写 `.proj` 静态阅读；`<TASK_NAME>` 为合法 C# 标识符兼 XML 名，`<COMMAND>` 已转义且不含 `]]>`，实际构建需 .NET Framework MSBuild（非 `dotnet msbuild`）。
+   检测/噪声：执行构建时产生 `MSBuild.exe` 加载 `Microsoft.Build.Tasks.v4.0.dll` 及 CodeDOM `csc.exe` 子进程，随后由 MSBuild 拉起 `<COMMAND>` 子进程。
    执行时 MSBuild 依次完成：加载 XML 并校验 `ToolsVersion` 工具集 → 注册 `<UsingTask>` 声明的自定义任务 `<TASK_NAME>` → 通过 `AssemblyFile` 指定的程序集找到 `TaskFactory`（`CodeTaskFactory`）→ 用任务工厂把 `<Task>` 内的 `Reference` 与 `Code` 编译成托管任务类（`Fragment` 片段被包进任务 `Execute()` 方法体，末尾默认补 `return true;`）→ 构建 `<Target Name="Build">` 并执行其中的 `<TASK_NAME/>` → 调用该任务的 `Execute()`，在 MSBuild 进程内执行 `System.Diagnostics.Process.Start("<COMMAND>")` 创建子进程。模板根元素**必须带 `xmlns="http://schemas.microsoft.com/developer/msbuild/2003"`**，且模板没有设置 `DefaultTargets`，因此运行命令显式带 `/t:Build` 指定目标；`/nologo` 关闭版权横幅，`/v:minimal` 只输出错误、警告与关键摘要，减少无关构建日志噪声。
 
 2. **三个占位符的转义与作用域（最易出错处）**。

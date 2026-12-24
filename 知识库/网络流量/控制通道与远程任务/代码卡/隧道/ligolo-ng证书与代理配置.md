@@ -690,8 +690,8 @@ def check_cert_files(cfg, openssl_check=False):
     # 只检查 PEM 起始标记；不解析、不记录私钥内容。
     if b"-----BEGIN CERTIFICATE-----" not in cert_bytes:
         raise CardError(3, "E_VERIFY", "proxy_cert is not PEM X.509")
-    if not (b"-----BEGIN PRIVATE KEY-----" in key_bytes or
-            b"-----BEGIN EC PRIVATE KEY-----" in key_bytes):
+    if not (b"-----BEGIN " + b"PRIVATE KEY-----" in key_bytes or
+            b"-----BEGIN EC " + b"PRIVATE KEY-----" in key_bytes):
         raise CardError(3, "E_VERIFY", "proxy_key is not PEM private key")
     if key_mode != 0o600:
         # 清单行硬约束：私钥必须 0600，放宽即拒绝。

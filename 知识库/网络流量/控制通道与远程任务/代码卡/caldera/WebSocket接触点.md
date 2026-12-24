@@ -1542,7 +1542,7 @@ if __name__ == "__main__":
 
 ### 1. HTTP Upgrade 握手与 101 路由特征
 
-- **请求行与方法**：仅 HTTP/1.1 `Upgrade` 路径（`websockets.serve` 不走 RFC 8441 的 HTTP/2 Extended CONNECT，本地归档 RFC 8441 原文仅作协议对照）。请求行为 `GET <request-target> HTTP/1.1`，`request-target` 同时是 `connection.request.path` 的值（含查询串）。
+- **请求行与方法**：仅 HTTP/1.1 `Upgrade` 路径（`websockets.serve` 不走 RFC 8441 的 HTTP/2 Extended CONNECT，本地归档 RFC 8441 原文仅作协议对照）。请求行为 `GET <REQUEST_TARGET> HTTP/1.1`，`request-target` 同时是 `connection.request.path` 的值（含查询串）。
 - **必带握手头**：`Upgrade: websocket`（头值不区分大小写）、`Connection` 包含 `Upgrade` token、`Sec-WebSocket-Version: 13`、`Sec-WebSocket-Key`（16 字节 nonce 的 Base64，24 字符、尾部常为 `==`）；响应头有 `Sec-WebSocket-Accept = base64(SHA1(Key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"))`（RFC 6455 §4.2，见本地 [rfc6455.txt](../../../../Web安全/WebSocket连接与消息/上游原文/RFC/rfc6455.txt) 第 1187–1340 行与 [握手拆解](../../../../Web安全/WebSocket连接与消息/拆解注释/握手与Origin校验-accept与dial拆解.md)）。`Sec-WebSocket-Key` 在 HTTP 访问日志默认格式里通常**不记录**，需要网关自定义 `log_format` 显式包含。
 - **客户端指纹细节**：`websockets` Python 库默认握手头集合（`Upgrade`、`Connection`、`Sec-WebSocket-Version`、`Sec-WebSocket-Key`、可选 `Sec-WebSocket-Extensions: permessage-deflate; client_max_window_bits`、以及非浏览器风格的 `User-Agent: Python/3.x websockets/15.0`）与浏览器有差异，但没有上游 agent 源码就不能断定 Sandcat WS 扩展是否沿用 Python 客户端库（Sandcat 本体是 Go，若另有 Go WS 客户端其头顺序/UA 会不同，**未核实**）。检测上以「HTTP Upgrade 行为 + 端口 + 路径前缀 + 连接生命周期」组合为主，UA 只作弱信号。
 - **Origin 与鉴权缺失**：上游未传 `origins` 与 `process_request`，`origins=None` 意味着服务端不校验 `Origin`；非浏览器脚本通常不发 `Origin`。RFC 6455 §10.2 建议校验 Origin 防浏览器跨站伪造（`rfc6455.txt:2787-2809`），而 RFC §10.5 明确 WS 协议本身不规定认证（`rfc6455.txt:2919-2923`）。因此：

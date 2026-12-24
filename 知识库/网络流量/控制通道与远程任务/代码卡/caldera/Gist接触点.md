@@ -1050,7 +1050,7 @@ class Contact:
 
 ### 10. 本机回环模拟 Gist REST 服务
 
-本段实现 `MockGistState` 与 `create_mock_gist_app`：内存保存 gist 元数据、文件原文与审计条目；`GET /gists` 返回 gist 数组（含按当前回环 origin 生成的 `raw_url`），`POST /gists` 创建 gist（记录 `description` 与 `public`），`DELETE /gists/<id>` 删除，`GET /raw/<id>/<name>` 返回原文字符串；所有路由先校验 `Authorization: token <expected_token>`，不匹配返回 401。服务仅由 `run_lab` 绑定 `127.0.0.1`，访问日志关闭，不持久化。
+本段实现 `MockGistState` 与 `create_mock_gist_app`：内存保存 gist 元数据、文件原文与审计条目；`GET /gists` 返回 gist 数组（含按当前回环 origin 生成的 `raw_url`），`POST /gists` 创建 gist（记录 `description` 与 `public`），`DELETE /gists/<id>` 删除，`GET /raw/<id>/<name>` 返回原文字符串；所有路由先校验 `Authorization: token <EXPECTED_TOKEN>`，不匹配返回 401。服务仅由 `run_lab` 绑定 `127.0.0.1`，访问日志关闭，不持久化。
 
 本段代码定义 mock 服务状态与路由处理函数。
 
@@ -1092,7 +1092,7 @@ def create_mock_gist_app(state: MockGistState, aiohttp_mod: Any) -> Any:
     web = aiohttp_mod.web
 
     def check_auth(request: Any) -> bool:
-        """校验 Authorization 头是否精确等于 'token <expected_token>'；不打印头内容。"""
+        """校验 Authorization 头是否精确等于 'token <EXPECTED_TOKEN>'；不打印头内容。"""
         return request.headers.get("Authorization", "") == f"token {state.expected_token}"
 
     async def list_gists(request: Any) -> Any:
@@ -1302,7 +1302,7 @@ async def simulate_agent_round(state: MockGistState, contact: Any, origin: str,
     state.create_gist(f"{prefix}-results-{paw}",
                       {"results": {"content": encode_string(json.dumps(result_profile).encode("utf-8"))}},
                       False, origin)
-    # 上传 gist：2 片；description='upload:<upload_id>:<base64(filename)>:<chunk>:<total>'
+    # 上传 gist：2 片；description='upload:<UPLOAD_ID>:<base64(filename)>:<chunk>:<total>'
     # 文件名 '<prefix>-<paw>' 使 description 之外的文件名按 '-' 切分后第 2 段正好是 paw
     upload_id = "up1deadbeef"
     encoded_name = encode_string(b"lab-upload.txt")
@@ -1544,7 +1544,7 @@ if __name__ == "__main__":
 
 - **上游请求面与域名**：`contact_gist.py` 将服务地址写死为 `https://api.github.com`，调用 `GET /gists`（第 258 行）、`POST /gists`（第 254 行）与 `DELETE /gists/<id>`（第 263 行）；gist 响应中的 `raw_url` 再被 `_fetch_content` 用同一会话读取（通常位于 `gist.githubusercontent.com` 等 raw 主机，以测试账号返回为准）。HTTPS 下请求路径、`Authorization` 头与正文只在 TLS 终止点（代理、GitHub 服务端）可见；出站 DNS、代理 CONNECT 日志、防火墙与 TLS SNI 可看到对 `api.github.com` 与 raw 主机的访问。`api.github.com` 是正常开发与 CI 也大量访问的服务，单凭域名不能定性。
 - **周期与请求序列**：`gist_operation_loop` 固定 15 秒一轮（本卡用 `<POLL_INTERVAL>` 复现，默认 15）；每轮依次触发 `results`、`beacon`、`upload` 三次列表（`_get_gist_data` 各调一次 `_get_gists`），加上下行前的 `_wait_for_paw` 每次再列一次，故单轮可能出现 4 次以上 `GET /gists`；取到匹配 gist 后紧接着对每个文件 `GET raw_url`，随后对匹配 id 逐个 `DELETE /gists/<id>`；有指令/载荷时出现 `POST /gists`。列表无 `since`/`per_page`/`ETag` 条件参数，令牌账号 gist 越多响应越大；若在抓包或审计中看到“短周期列表→raw 读取→删除”且描述模式稳定，优先与日历/CI 对比并核对令牌主体。
-- **gist 描述与内容特征**：下行创建 `description='instructions-<paw>'`、`public=False` 的私有 gist，文件内容为 Base64 的 JSON 文本，解码后含 `paw`、`sleep`、`watchdog`、`instructions`（字符串内是 JSON 数组，元素为字符串化指令对象），可选 `new_contact`、`executor_change`；载荷 gist 描述为 `payloads-<paw>-<filename>`，文件内容为 Base64 载荷字节。上行由服务端接受 `description` 含 `results`/`beacon`/`upload` 子串的 gist（本卡测试用 `cskf-beacon-<paw>`、`cskf-results-<paw>`、`upload:<upload_id>:<b64 filename>:<chunk>:<total>`，对应服务端子串过滤与上传解析）；内容为 Base64 JSON 或 Base64 分片，解码后可见 `paw`、`results`、指令/结果字段。描述与文件内容均为明文（仅 Base64，不是加密），在服务端日志/审计或 TLS 检查中可直接识别；若使用本卡前缀以外的字符串仍以服务端子串匹配为准。
+- **gist 描述与内容特征**：下行创建 `description='instructions-<paw>'`、`public=False` 的私有 gist，文件内容为 Base64 的 JSON 文本，解码后含 `paw`、`sleep`、`watchdog`、`instructions`（字符串内是 JSON 数组，元素为字符串化指令对象），可选 `new_contact`、`executor_change`；载荷 gist 描述为 `payloads-<paw>-<filename>`，文件内容为 Base64 载荷字节。上行由服务端接受 `description` 含 `results`/`beacon`/`upload` 子串的 gist（本卡测试用 `cskf-beacon-<paw>`、`cskf-results-<paw>`、`upload:<UPLOAD_ID>:<b64 filename>:<chunk>:<total>`，对应服务端子串过滤与上传解析）；内容为 Base64 JSON 或 Base64 分片，解码后可见 `paw`、`results`、指令/结果字段。描述与文件内容均为明文（仅 Base64，不是加密），在服务端日志/审计或 TLS 检查中可直接识别；若使用本卡前缀以外的字符串仍以服务端子串匹配为准。
 - **请求头与客户端特征**：每次调用由 `api_access` 新建 `aiohttp.ClientSession`，设置 `Authorization: token <TOKEN>`（注意不是 `Bearer`）与 `TCPConnector(verify_ssl=False)`；源码未自定义 `User-Agent`，真实部署会呈现 aiohttp 默认 UA（版本随环境变化）；连接未复用、无 ETag 条件请求。`verify_ssl=False` 关闭证书校验，使流量可被中间人读取/改写，也意味着受害主机上正常客户端也会出现类似 TLS 行为，判断时应结合令牌归属、请求序列与进程（`python`/`server.py`）。
 - **GitHub 云审计与组织/账号日志**：在测试账号或组织的 audit log、API request logs / log streaming（若计划支持）中核对令牌主体、来源 IP、时间与操作类型，关注自建私有 gist 的创建（`instructions-<paw>`/`payloads-<paw>-...` 描述）、列出与删除（读后删通常紧跟创建与读取）；Gist API 的列表、raw 读取与删除是否逐条进入审计取决于账号计划与 GitHub 实际记录，具体 `action` 名称与字段**写卡时回填**。账号安全页面、令牌使用记录与告警邮件（如新 IP 访问、令牌异常使用）也可作为旁证；不要在验证中打印或提交真实令牌。
 - **出站网络与主机日志**：出站侧可核对代理访问日志、Zeek/Suricata/防火墙与 DNS 日志中的 `api.github.com` 及 raw 主机访问、周期、请求次数与响应字节数；HTTPS 下只能看到 SNI/主机/字节数与时间模式。主机侧可核对运行 Caldera 的 `python server.py` 进程、`contact_gist` 日志（上游为 Python `logging` 文本行：`contact_gist` 启动/格式日志、`contact_svc` 的 `Incoming gist beacon from <paw>`、`First time gist beacon from <paw>`、`Received result for link <id> from agent <paw> via contact gist` 等，DEBUG 级别与部署配置决定是否落盘，**写卡时回填**实际日志采集路径），以及 `exfil_dir` 下落盘的上传文件（`contact_gist.py` 第 206–213 行通过 `file_svc` 写 `<paw>/<filename>-<upload_id[:10]>`）。主机采集前提见 [Sysmon 日志采集](../../../../检测响应/Sysmon日志采集/README.md)、[Windows 日志分析](../../../../检测响应/Windows日志分析/README.md)。

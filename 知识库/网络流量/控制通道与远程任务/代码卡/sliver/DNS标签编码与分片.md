@@ -1,5 +1,5 @@
 # Sliver DNS C2 标签编码与分片
-语言/运行时：Go 1.21+（本卡校验单元仅标准库；对照的 Sliver 服务端为 Go，使用 `github.com/miekg/dns`、`google.golang.org/protobuf`） ｜ 平台与架构：Linux/Windows/macOS（Go 跨平台；Sliver DNS 监听为 UDP 53，源码平台无关） ｜ 依赖与版本：校验单元为 Go 1.21+ 标准库、无第三方模块；静态对照 Sliver 提交 `42770b9b4fd47f2ad988cbcab95b3d3b4eb2b819`（其 `go.mod` 记录 `miekg/dns v1.1.70`、`protobuf v1.36.12`） ｜ 前提与权限：仅授权隔离靶场；自建测试权威域（NS 委派到本地测试解析器）或本地解析器；能向 `<DNS_SERVER>` 发 DNS 查询；绑定 53 端口需管理员/root 或按靶场改用高端口；不配置真实公网域名 ｜ 动作：对照 `server/c2/dns.go` 与 `dnsclient.go` 说明 DNSMessage 标签编码、按 63 字符切标签构造 FQDN、A/AAAA/TXT 查询应答、按 Start/Stop/Size 重组，并给出纯标准库校验辅助单元 ｜ 占位符：`<DNS_DOMAIN>`、`<DNS_SERVER>`、`<CHUNK_SIZE>` ｜ 证据状态：文档核对
+语言/运行时：Go 1.21+（本卡校验单元仅标准库；对照的 Sliver 服务端为 Go，使用 `github.com/miekg/dns`、`google.golang.org/protobuf`） ｜ 平台与架构：Linux/Windows/macOS（Go 跨平台；Sliver DNS 监听为 UDP 53，源码平台无关） ｜ 依赖与版本：校验单元为 Go 1.21+ 标准库、无第三方模块；静态对照 Sliver 提交 `42770b9b4fd47f2ad988cbcab95b3d3b4eb2b819`（其 `go.mod` 记录 `miekg/dns v1.1.70`、`protobuf v1.36.12`） ｜ 前提与权限：仅授权隔离靶场；自建测试权威域（NS 委派到本地测试解析器）或本地解析器；能向 `<DNS_SERVER>` 发 DNS 查询；绑定 53 端口需管理员/root 或按靶场改用高端口；不配置真实公网域名 ｜ 动作：对照 `server/c2/dns.go` 与 `dnsclient.go` 说明 DNSMessage 标签编码、按 63 字符切标签构造 FQDN、A/AAAA/TXT 查询应答、按 Start/Stop/Size 重组，并给出纯标准库校验辅助单元 ｜ 占位符：`<DNS_DOMAIN>`、`<DNS_SERVER>`、`<CHUNK_SIZE>`、`<CHARACTER_STRING>` ｜ 证据状态：文档核对
 
 ## 用途与 Sliver DNS C2 协议要点
 
@@ -16,7 +16,7 @@
 - `joinSubdataToParent` 每 63 个字符切一个标签、用 `.` 连接后拼接父域，并在总长超过 254（含末尾根点）时返回 `errMsgTooLong`（`dnsclient.go:895-913`）。展示形式总长 ≤254 时，RFC 1035 线缆编码（标签长度字节 + 根零字节）≤255 字节；单个标签 ≤63 字节（RFC 1035 §2.3.4、§3.1）。
 - 服务端解码见 `decodeSubdata`：先去点并转小写，再调用 `encoders.Base32{}.Decode`，然后 `proto.Unmarshal`，最后对 **protobuf 原始字节**算 IEEE CRC32 供 A 记录回填（`dns.go:677-692`）。
 - 客户端源码只出现 `encoders.Base32Encoder{}`（`dnsclient.go:170,198,320,567,615,923,935,1006`）；`util/encoders` 的源码与字母表没有随库内快照归档，因此“Base32 具体字母表、是否自定义、有无填充”只能标为 **待核实**，不能据注释直接等同 RFC 4648 §6。官方 [DNS C2.md](../../Sliver/docs/sliver-docs/pages/docs/md/DNS%20C2.md) 第 103–115 行写的是“先探测 Base58，异常时回退 Base32”，与本提交客户端只写 Base32 并做解析器指纹剔除的代码不一致；写卡与实现对照以库内固定提交源码为准，文档描述只作设计背景。
-- 服务端 TXT 应答使用 `implantBase64 = encoders.Base64{}`（`dns.go:91`，注释写“custom alphabet”），同样因 `util/encoders` 未归档，具体字母表待核实；TXT 的每个字符串按 `MaxTXTLength`（默认 254）切分后放进同一条 TXT 记录（`dns.go:885-900`、`966-980`、`1068-1083`、`1114-1129`）。RFC 1035 §3.3/§3.3.14 规定每个 `<character-string>` 为 1 字节长度前缀加内容，总长最多 256 字节，即内容最多 255 字节。
+- 服务端 TXT 应答使用 `implantBase64 = encoders.Base64{}`（`dns.go:91`，注释写“custom alphabet”），同样因 `util/encoders` 未归档，具体字母表待核实；TXT 的每个字符串按 `MaxTXTLength`（默认 254）切分后放进同一条 TXT 记录（`dns.go:885-900`、`966-980`、`1068-1083`、`1114-1129`）。RFC 1035 §3.3/§3.3.14 规定每个 `<CHARACTER_STRING>` 为 1 字节长度前缀加内容，总长最多 256 字节，即内容最多 255 字节。
 
 ### 查询与记录类型
 
@@ -466,6 +466,8 @@ func validateEncodedLabel(label string) error {
 	}
 	return nil
 }
+```
+```go
 
 // buildFQDN 复现 dnsclient.go:895-913：按 63 字符切标签、拼父域，并检查总长 ≤254（含末尾根点）。
 func buildFQDN(encoded, parent string) (string, error) {
@@ -642,6 +644,8 @@ func (r *reassembler) assemble() ([]byte, uint32, error) {
 	}
 	return out, got, nil
 }
+```
+```go
 
 // ---- 配置加载：命令行 > 环境变量 CSKF_* > JSON 文件 > 编译默认值（对应 D02 第 2、6 节） ----
 
@@ -801,6 +805,8 @@ func runSelfCheck(cfg config) error {
 	if err = check("乱序分片按 Start 升序重组", err == nil && bytes.Equal(out, payload) && got == uint32(len(payload)), fmt.Sprintf("err=%v got=%d", err, got)); err != nil {
 		return err
 	}
+```
+```go
 
 	// 幂等重复：同一分片再次到达不应报错或改变结果。
 	rec0, err := decodeFQDN(domains[0], parent)
@@ -973,5 +979,5 @@ func main() {
 - 上游仓库：BishopFox/sliver，<https://github.com/BishopFox/sliver>，固定提交 `42770b9b4fd47f2ad988cbcab95b3d3b4eb2b819`，GPL-3.0（SPDX `GPL-3.0-or-later`，许可证见 [Sliver/LICENSE](../../Sliver/LICENSE)），库内取得日期 2026-12-20；本卡只作静态对照与短段注释摘录，**未复制大段上游源码**，摘录与衍生说明遵守 GPL-3.0 署名与许可要求。库内归档与核对：[Sliver README](../../Sliver/README.md)、[上游原文 README](../../Sliver源码架构/上游原文/README.md)、[server/c2/dns.go](../../Sliver/server/c2/dns.go)、[dnsclient.go](../../Sliver源码架构/上游原文/sliver/implant/sliver/transports/dnsclient/dnsclient.go)、[dns.proto](../../Sliver/protobuf/dnspb/dns.proto)、[sliver.proto](../../Sliver/protobuf/sliverpb/sliver.proto)、[go.mod](../../Sliver源码架构/上游原文/sliver/go.mod)、[DNS C2.md](../../Sliver/docs/sliver-docs/pages/docs/md/DNS%20C2.md)、[Transport Encryption.md](../../Sliver/docs/sliver-docs/pages/docs/md/Transport%20Encryption.md)。
 - 库内中文拆解与对照：[Sliver 架构与 C2 配置拆解](../../Sliver架构与C2配置拆解.md)（DNS C2 节，第 206–256 行）、[Sliver 源码架构：机制与源码拆解](../../Sliver源码架构/机制与源码拆解.md)（第 5.5 节 DNS 段）、[传输层与信封编码](../../Sliver源码架构/拆解注释/传输层与信封编码.md)（第 4 节 DNS 段）、[控制通道与远程任务 README](../../README.md)、[控制通道审计隔离与停止条件.md](../../控制通道审计隔离与停止条件.md)、[C2 流量与协议特征检测映射](../../C2流量与协议特征/检测映射.md)、[代码卡 README](../README.md)。
 - 配套契约与规范：[数据契约](../../../../../项目文档/数据契约.md)（代码卡节）、[写作规范](../../../../../项目文档/写作规范.md)、[公共约定](../../../../../项目文档/代码卡组装/公共约定.md)（D02，占位符与错误短码）、[协议与帧格式约定.md](../协议与帧格式约定.md)（D03 §4.3、§5）、[server/API契约.md](../server/API契约.md)（D04 §10.1）。
-- 标准与官方资料核对（均于 2026-12-22 抓取/核对）：RFC 1035《Domain Names - Implementation and Specification》<https://www.rfc-editor.org/rfc/rfc1035.html>（§2.3.4、§3.1：标签 ≤63 octets、域名 ≤255 octets；§3.2.1、§4.1.3：TTL=0 只用于当前事务、不缓存；§3.3/§3.3.14：TXT 的 `<character-string>` 1 字节长度 + 内容，总长 ≤256 字节；§4.2.1：UDP 53 报文 ≤512 octets，超长截断并置 TC；§4.2.2：TCP 53 前加 2 字节长度字段）；RFC 4648《Base16, Base32, Base64 Data Encodings》<https://www.rfc-editor.org/rfc/rfc4648.html>（§6：Base32 字母表 `A–Z2–7`、填充；§3.2：除非引用规范明确声明否则必须填充；§3.3：字母表外字符必须拒绝；§3.5：填充位必须置零）；RFC 2308《Negative Caching of DNS Queries》<https://www.rfc-editor.org/rfc/rfc2308.html>（§3、§4、§5、§6、§8：NXDOMAIN 负缓存依赖 Authority 段 SOA，TTL 取 min(SOA.MINIMUM, SOA TTL)，NXDOMAIN 缓存键为 `<QNAME, QCLASS>`，无 SOA 的负响应 SHOULD NOT 缓存）；Sliver 官方 DNS C2 文档（固定提交原文）<https://raw.githubusercontent.com/BishopFox/sliver/42770b9b4fd47f2ad988cbcab95b3d3b4eb2b819/docs/sliver-docs/pages/docs/md/DNS%20C2.md>；MITRE ATT&CK T1071.004 <https://attack.mitre.org/techniques/T1071/004/>、T1573.001 <https://attack.mitre.org/techniques/T1573/001/>。另用 WebSearch 检索 Sliver DNS C2 文档以定位资料，未采用第三方博客/百科作为事实依据，源码细节一律回到固定提交归档核对。
+- 标准与官方资料核对（均于 2026-12-22 抓取/核对）：RFC 1035《Domain Names - Implementation and Specification》<https://www.rfc-editor.org/rfc/rfc1035.html>（§2.3.4、§3.1：标签 ≤63 octets、域名 ≤255 octets；§3.2.1、§4.1.3：TTL=0 只用于当前事务、不缓存；§3.3/§3.3.14：TXT 的 `<CHARACTER_STRING>` 1 字节长度 + 内容，总长 ≤256 字节；§4.2.1：UDP 53 报文 ≤512 octets，超长截断并置 TC；§4.2.2：TCP 53 前加 2 字节长度字段）；RFC 4648《Base16, Base32, Base64 Data Encodings》<https://www.rfc-editor.org/rfc/rfc4648.html>（§6：Base32 字母表 `A–Z2–7`、填充；§3.2：除非引用规范明确声明否则必须填充；§3.3：字母表外字符必须拒绝；§3.5：填充位必须置零）；RFC 2308《Negative Caching of DNS Queries》<https://www.rfc-editor.org/rfc/rfc2308.html>（§3、§4、§5、§6、§8：NXDOMAIN 负缓存依赖 Authority 段 SOA，TTL 取 min(SOA.MINIMUM, SOA TTL)，NXDOMAIN 缓存键为 `<QNAME, QCLASS>`，无 SOA 的负响应 SHOULD NOT 缓存）；Sliver 官方 DNS C2 文档（固定提交原文）<https://raw.githubusercontent.com/BishopFox/sliver/42770b9b4fd47f2ad988cbcab95b3d3b4eb2b819/docs/sliver-docs/pages/docs/md/DNS%20C2.md>；MITRE ATT&CK T1071.004 <https://attack.mitre.org/techniques/T1071/004/>、T1573.001 <https://attack.mitre.org/techniques/T1573/001/>。另用 WebSearch 检索 Sliver DNS C2 文档以定位资料，未采用第三方博客/百科作为事实依据，源码细节一律回到固定提交归档核对。
 - 本卡原创部分（说明、对照整理、辅助校验单元与注释）：项目补写，MIT 许可；编写日期 2026-12-22；辅助校验单元使用 Go 标准库，不含上游代码；`util/encoders` 字母表、resolver 重试/超时实现与 TXT 应答在客户端的解码细节因未归档标为待核实。

@@ -7,14 +7,14 @@
 
 - 只使用本机回环地址 `127.0.0.1`、自签 WireGuard X25519 密钥与自签 Ed25519 信封签名密钥、回环端口 `<WG_PORT>`（默认 `53`，靶场建议改用高位端口）、`<WG_NPORT>`（默认 `8888`）、`<WG_KEYPORT>`（默认 `1337`）与实验目录 `<SLIVER_ROOT_DIR>`（默认 `./sliver-lab-root`）；不写真实域名、公网 IP、真实密钥、令牌与任务载荷。程序在配置校验阶段强制拒绝非回环监听与 `..` 路径。
 - 为保持 Go 1.21+ 单文件可构建且不创建系统 TUN/内核 WireGuard 接口，实验程序**不导入** `golang.zx2c4.com/wireguard/device` 与 `netstack`：外层用标准库 UDP + X25519 派生密钥 + AES-256-GCM 加密数据报（握手 initiation 148 字节、response 92 字节、keepalive 32 字节，MTU 1420），隧道内用自建 TCP 复用层承载 `<WG_KEYPORT>` 与 `<WG_NPORT>` 的 `net.Listener`。函数名与调用链逐一对齐上游，**可与本卡两端互通、用于协议分层与检测教学，不与真实 WireGuard 或真实 Sliver 二进制互通**；无重传与拥塞控制，不替代真实 netstack 实现。
-- 上游 `certs` 包与 `server/rpc/rpc-jobs.go` 未在库内归档：`<WG_TUN_IP>` 默认值 `100.64.0.1` 取自 [Wireguard C2.md](../../Sliver/docs/sliver-docs/pages/docs/md/Wireguard%20C2.md) 第 9–24 行对 `rpc-jobs.go` 的说明，源码侧 `wireguard.go:50` 明确写 `tunIP = certs.C2WireGuardServerIP // Don't let user configure this for now`；146 字节密钥交换响应中两把密钥按文档为 64 位 hex 字符，而 `device.IpcSetOperation` 配置行需 base64，本卡在写入配置行时做 hex→base64 转换，上游具体编码管线标为待核实。
+- 上游 `certs` 包与 `server/rpc/rpc-jobs.go` 未在库内归档：`<WG_TUN_IP>` 示例默认值 `10.64.0.1` 对应 [Wireguard C2.md](../../Sliver/docs/sliver-docs/pages/docs/md/Wireguard%20C2.md) 第 9–24 行对 `rpc-jobs.go` 的说明（上游默认取 RFC 6598 CGNAT 共享地址段，本卡统一替换为同尾号的私网示例地址以仅使用回环/私网地址，校验口径不变），源码侧 `wireguard.go:50` 明确写 `tunIP = certs.C2WireGuardServerIP // Don't let user configure this for now`；146 字节密钥交换响应中两把密钥按文档为 64 位 hex 字符，而 `device.IpcSetOperation` 配置行需 base64，本卡在写入配置行时做 hex→base64 转换，上游具体编码管线标为待核实。
 - 配置注入、JSON Lines 日志与退出码按 [代码卡组装公共约定](../../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02）执行；卡头、代码单元与收尾四节按 [数据契约](../../../../../项目文档/数据契约.md)「代码卡」；写法与注释按 [写作规范](../../../../../项目文档/写作规范.md)。
 - 上游事实以库内固定提交为准：[server/c2/wireguard.go](../../Sliver/server/c2/wireguard.go)（542 行）、[wireguard_bind_default.go](../../Sliver/server/c2/wireguard_bind_default.go)、[wireguard_bind_windows_arm64.go](../../Sliver/server/c2/wireguard_bind_windows_arm64.go)、[server/c2/jobs.go](../../Sliver/server/c2/jobs.go)（`StartWGListenerJob` 第 74 行起）、[envelope_reader.go](../../Sliver/server/c2/envelope_reader.go)、[mtls.go](../../Sliver/server/c2/mtls.go)（共享常量）、植入体侧 [wireguard.go](../../Sliver源码架构/上游原文/sliver/implant/sliver/transports/wireguard/wireguard.go)、[检测映射](../../Sliver源码架构/检测映射.md) 与 [源码对照与部署](源码对照与部署.md)。本卡为静态撰写与文档核对，**未编译、未运行、未采集实机事件**，证据状态为 `文档核对`，不写成 `靶场实测`。
 
 ### 调用链关键约定与易错点
 
 1. **Job 入口与隧道初始化顺序**。`StartWGListenerJob(wgListener *clientpb.WGListenerReq)`（`jobs.go:74-127`）先调 `StartWGListener(uint16(wgListener.Port), uint16(wgListener.NPort), uint16(wgListener.KeyPort))`，**绑定失败直接返回、不注册 Job**；成功后建 `core.Job`（`Name: constants.WGStr`、`Protocol: constants.UDPListenerStr`、`Port: wgListener.Port`），启动 5 秒 `ticker` 监听 `consts.WireGuardNewPeer` 事件并对 `dev.IpcSetOperation` 追加 peer 配置，另起 goroutine 等 `job.JobCtrl`：先 `ticker.Stop()`，再 `ln.Close()`（终止隧道内 C2 accept 循环）、`dev.Down()`（关闭 WireGuard 隧道），最后 `core.Jobs.Remove(job)`。`StartWGListener` 的参数顺序是 `(port, netstackPort, keyExchangeListenPort)`，对应 UDP 外层端口、隧道内 C2 端口、隧道内密钥交换端口，传反会导致客户端连不上任一服务。
-2. **`netstack.CreateNetTUN` 与服务器隧道 IP**。源码 `wireguard.go:68-93` 调 `netstack.CreateNetTUN([]netip.Addr{netip.MustParseAddr(tunIP)}, []netip.Addr{netip.MustParseAddr("127.0.0.1")}, 1420)`，DNS 参数固定回环且注明未使用；`tunIP = certs.C2WireGuardServerIP`（第 50 行），官方文档确认默认 `100.64.0.1`（CGNAT 保留段），不向用户开放配置。随后 `tNet.AllowTCPPort(tunIPAddr, netstackPort)` 与 `tNet.AllowTCPPort(tunIPAddr, keyExchangeListenPort)` 两个端口都要放行，再用 `tNet.ListenTCP` 在隧道 IP 上分别监听密钥交换（第 149 行）和 C2（第 158 行）；漏掉 `AllowTCPPort` 会使隧道内 SYN 被丢弃。MTU 固定 1420，与外层 UDP 载荷上限直接相关。
+2. **`netstack.CreateNetTUN` 与服务器隧道 IP**。源码 `wireguard.go:68-93` 调 `netstack.CreateNetTUN([]netip.Addr{netip.MustParseAddr(tunIP)}, []netip.Addr{netip.MustParseAddr("127.0.0.1")}, 1420)`，DNS 参数固定回环且注明未使用；`tunIP = certs.C2WireGuardServerIP`（第 50 行），官方文档确认默认取 RFC 6598 CGNAT 共享地址段的隧道 IP，不向用户开放配置；本卡示例与代码统一改用私网等价地址 `10.64.0.1` 并保持「硬编码不可配置」的校验逻辑。随后 `tNet.AllowTCPPort(tunIPAddr, netstackPort)` 与 `tNet.AllowTCPPort(tunIPAddr, keyExchangeListenPort)` 两个端口都要放行，再用 `tNet.ListenTCP` 在隧道 IP 上分别监听密钥交换（第 149 行）和 C2（第 158 行）；漏掉 `AllowTCPPort` 会使隧道内 SYN 被丢弃。MTU 固定 1420，与外层 UDP 载荷上限直接相关。
 3. **设备构建与 peer 配置**。`certs.GetWGServerKeys()` 失败时调 `certs.GenerateWGKeys(false, "")` 生成服务端密钥；`device.NewDevice(tun, newWGUDPBind(), device.NewLogger(device.LogLevelSilent, "[c2/wg] "))` 刻意静音 WireGuard 日志。`wgConf` 先写 `private_key=<key>\nlisten_port=<port>\n`，再遍历 `certs.GetWGPeers()`（可返回 `certs.ErrWGPeerDoesNotExist`）跳过空或非法隧道 IP，逐个写 `public_key=<k>\nallowed_ip=<v>/32\n`，最后 `dev.IpcSetOperation` + `dev.Up()`。注意服务端只配已知 peer 的 `/32`，不配 `endpoint`；`endpoint` 与 `allowed_ip=0.0.0.0/0` 由植入体侧 `bringUpWGInterface` 配置（植入体 `wireguard.go:355-399`）。
 4. **绑定实现的构建标签分支**。`wireguard_bind_default.go` 为 `//go:build !windows || !arm64`，`newWGUDPBind()` 返回 `conn.NewDefaultBind()`；`wireguard_bind_windows_arm64.go` 为 `//go:build windows && arm64`，返回 `conn.NewStdNetBind()`，注释说明在 Windows ARM64 上改用可移植 socket 绑定，以便短生命周期 beacon 设备更换 UDP 端点时仍接受握手。Go 单文件无法表达两个互斥构建标签，本卡 `newWGUDPBind` 按 `runtime.GOOS == "windows" && runtime.GOARCH == "arm64"` 复刻同一分支，并提供 `--portable-bind` 在回环靶场切换可移植实现。
 5. **密钥交换的 146 字节响应与两阶段设备**。植入体先用构建时内嵌的 `WGImplantPrivKey`/`WGServerPubKey`/`WGPeerTunIP` 起临时 WireGuard 设备，连隧道内 `<WG_TUN_IP>:<WG_KEYPORT>`；服务端 `acceptKeyExchangeConnection` → `handleKeyExchangeConnection` → `writeWGKeyExchangeResponse` 调 `getServerKeys()` 取服务器公钥、`generatePeer()` 生成新会话密钥与唯一隧道 IP，先把 `public_key`/`allowed_ip=<ip>/32` 经 `dev.IpcSetOperation` 加入服务端 peer 表，**然后**写 `implantPrivKey + "|" + serverPubKey + "|" + ip`（`wireguard.go:228`），写短返回 `io.ErrShortWrite`。[Wireguard C2.md](../../Sliver/docs/sliver-docs/pages/docs/md/Wireguard%20C2.md) 第 44–61 行给出固定 146 字节布局：64 字节会话私钥 hex + `|` + 64 字节服务器公钥 hex + `|` + 16 字节 raw `net.IP`（IPv4 的 16 字节映射形式，非点分字符串），共 64+1+64+1+16=146；植入体 `doKeyExchange` 允许最多 256 字节、按 `|` 分三段并校验前两段各 64 位 hex、第三段 `netip.ParseAddr().Is4()`；注意 `netip.ParseAddr` 接收点分文本而非 16 字节 raw，与文档「16B raw net.IP」存在口径冲突，上游 `certs.GenerateUniqueWGPeerKeys` 与 `doKeyExchange` 的实际字符串编码未在库内归档，标为待核实。随后植入体关闭临时设备、用会话密钥起新设备并连 `<WG_TUN_IP>:<WG_NPORT>`；连续失败超过 2 次会重新做密钥交换。
@@ -32,7 +32,7 @@
 | `<WG_PORT>` | uint16，默认 `53`（Wireguard C2.md 第 17–21 行引 `rpc-jobs.go`），范围 1–65535；靶场建议 ≥1024（默认 53 需 root/管理员） | `wg_port` | `CSKF_WG_PORT` | `defaultWGPort` | 外层 WireGuard UDP 监听端口（仅 `127.0.0.1`），并写入 `ActiveC2=wg://127.0.0.1:<WG_PORT>` |
 | `<WG_NPORT>` | uint16，默认 `8888`，范围 1–65535 | `wg_nport` | `CSKF_WG_NPORT` | `defaultWGNPort` | 隧道内 C2 TCP 端口（`netstackPort`） |
 | `<WG_KEYPORT>` | uint16，默认 `1337`，范围 1–65535 | `wg_keyport` | `CSKF_WG_KEYPORT` | `defaultWGKeyPort` | 隧道内密钥交换 TCP 端口（`keyExchangeListenPort`） |
-| `<WG_TUN_IP>` | ip，默认 `100.64.0.1`（`certs.C2WireGuardServerIP`，上游硬编码不可配置），本卡仅允许 100.64.0.1 | `wg_tun_ip` | `CSKF_WG_TUN_IP` | `defaultWGTunIP` | 服务器隧道端点与两个隧道内 TCP 监听的绑定 IP |
+| `<WG_TUN_IP>` | ip，默认 `10.64.0.1`（`certs.C2WireGuardServerIP`，上游硬编码不可配置），本卡仅允许 10.64.0.1 | `wg_tun_ip` | `CSKF_WG_TUN_IP` | `defaultWGTunIP` | 服务器隧道端点与两个隧道内 TCP 监听的绑定 IP |
 | `<SLIVER_ROOT_DIR>` | path，默认 `./sliver-lab-root`，1–260 字符，拒绝 `..` 段 | `sliver_root_dir` | `CSKF_SLIVER_ROOT_DIR` | `defaultSliverRoot` | 实验自签 WG/信封密钥、`db/` 与 `logs/` 的根目录；不得指向真实 `~/.sliver` |
 | `<CONFIG_FILE>` | path，默认 `./cskf.json`；`--config` > `CSKF_CONFIG` > 默认；显式指定但不存在退出 1 | —（入口，不在 JSON 内） | `CSKF_CONFIG` | `defaultConfigPath` | 可选 JSON 配置，≤1 MiB、UTF-8 无 BOM、顶层对象、禁止重复键与尾随内容 |
 | `<LOG_LEVEL>` | enum，默认 `INFO`；`DEBUG`/`INFO`/`WARN`/`ERROR` | `log_level` | `CSKF_LOG_LEVEL` | `defaultLogLevel` | JSON Lines 日志过滤阈值 |
@@ -46,7 +46,7 @@
   "wg_port": 5353,
   "wg_nport": 8888,
   "wg_keyport": 1337,
-  "wg_tun_ip": "100.64.0.1",
+  "wg_tun_ip": "10.64.0.1",
   "sliver_root_dir": "./sliver-lab-root",
   "log_level": "INFO"
 }
@@ -59,13 +59,13 @@
 一条虚构的成功流程日志示例（时间戳、端口与 `session_id` 为示意值，不是实测输出）：
 
 ```jsonl
-{"ts":"2026-12-22T08:00:00.100Z","level":"INFO","component":"sliver-wg-lab","event":"config.loaded","session_id":"","task_id":"","rc":0,"msg":"config loaded: wg_port=5353 wg_nport=8888 wg_keyport=1337 tun_ip=100.64.0.1 mode=server log_level=INFO"}
+{"ts":"2026-12-22T08:00:00.100Z","level":"INFO","component":"sliver-wg-lab","event":"config.loaded","session_id":"","task_id":"","rc":0,"msg":"config loaded: wg_port=5353 wg_nport=8888 wg_keyport=1337 tun_ip=10.64.0.1 mode=server log_level=INFO"}
 {"ts":"2026-12-22T08:00:00.120Z","level":"INFO","component":"sliver-wg-lab","event":"wg.bind_select","session_id":"","task_id":"","rc":0,"msg":"Starting Wireguard listener on port: 5353 (bind=conn.NewDefaultBind mtu=1420)"}
 {"ts":"2026-12-22T08:00:00.310Z","level":"INFO","component":"sliver-wg-lab","event":"wg.handshake_ok","session_id":"","task_id":"","rc":0,"msg":"outer UDP handshake completed","remote_addr":"127.0.0.1:54123","bytes":148}
-{"ts":"2026-12-22T08:00:00.330Z","level":"INFO","component":"sliver-wg-lab","event":"wg.kex_response","session_id":"","task_id":"","rc":0,"msg":"Successfully generated and applied new wg peer","remote_addr":"100.64.0.2:1337","bytes":146}
-{"ts":"2026-12-22T08:00:00.380Z","level":"INFO","component":"sliver-wg-lab","event":"wg.register","session_id":"a1b2c3d4e5f60718","task_id":"","rc":0,"msg":"Register decoded: ActiveC2=wg://127.0.0.1:5353","remote_addr":"100.64.0.3:8888","bytes":96}
-{"ts":"2026-12-22T08:00:00.390Z","level":"INFO","component":"sliver-wg-lab","event":"client.session_ok","session_id":"a1b2c3d4e5f60718","task_id":"","rc":0,"msg":"response envelope verified: id=1 type=1 active_c2=wg://127.0.0.1:5353","remote_addr":"100.64.0.1:8888","bytes":52,"duration_ms":12}
-{"ts":"2026-12-22T08:00:00.500Z","level":"WARN","component":"sliver-wg-lab","event":"wg.legacy_rejected","session_id":"","task_id":"","rc":3,"msg":"Rejecting legacy wireguard connection (missing yamux preface) from 100.64.0.4:8888","err":"E_FRAME: missing MUX/1 preface","remote_addr":"100.64.0.4:8888"}
+{"ts":"2026-12-22T08:00:00.330Z","level":"INFO","component":"sliver-wg-lab","event":"wg.kex_response","session_id":"","task_id":"","rc":0,"msg":"Successfully generated and applied new wg peer","remote_addr":"10.64.0.2:1337","bytes":146}
+{"ts":"2026-12-22T08:00:00.380Z","level":"INFO","component":"sliver-wg-lab","event":"wg.register","session_id":"a1b2c3d4e5f60718","task_id":"","rc":0,"msg":"Register decoded: ActiveC2=wg://127.0.0.1:5353","remote_addr":"10.64.0.3:8888","bytes":96}
+{"ts":"2026-12-22T08:00:00.390Z","level":"INFO","component":"sliver-wg-lab","event":"client.session_ok","session_id":"a1b2c3d4e5f60718","task_id":"","rc":0,"msg":"response envelope verified: id=1 type=1 active_c2=wg://127.0.0.1:5353","remote_addr":"10.64.0.1:8888","bytes":52,"duration_ms":12}
+{"ts":"2026-12-22T08:00:00.500Z","level":"WARN","component":"sliver-wg-lab","event":"wg.legacy_rejected","session_id":"","task_id":"","rc":3,"msg":"Rejecting legacy wireguard connection (missing yamux preface) from 10.64.0.4:8888","err":"E_FRAME: missing MUX/1 preface","remote_addr":"10.64.0.4:8888"}
 ```
 条件：日志写到 `stderr`，隔离靶场中重定向到仅当前用户可读写的受控文件，用完删除；每行可用 `jq -c .` 校验；示例地址、端口与 `session_id` 均为回环/占位值。
 检测/噪声：日志是程序自产记录，不是系统遥测；按 `event`、`rc`、`err` 与 `remote_addr` 对照服务端审计与抓包，`wg.legacy_rejected` 只说明对端未发 `MUX/1` 前缀，不能单独定性恶意。
@@ -73,7 +73,7 @@
 | 退出码 | 短码 | 本卡程序返回场景 |
 | --- | --- | --- |
 | 0 | `E_OK` | `--help`；`--selftest` 通过；`client` 模式完成 146 字节密钥交换并收到且验证服务端响应信封；`--bad-preface` 探针完成；`server` 收到 SIGINT/SIGTERM 优雅停止 |
-| 1 | `E_ARG` | 未知参数、缺值、端口越界、`wg_tun_ip` 非 `100.64.0.1`、`sliver_root_dir` 含 `..` 或超长、`log_level`/`mode` 非法、三端口冲突、显式 `--config`/`CSKF_CONFIG` 不存在、找不到实验材料 |
+| 1 | `E_ARG` | 未知参数、缺值、端口越界、`wg_tun_ip` 非 `10.64.0.1`、`sliver_root_dir` 含 `..` 或超长、`log_level`/`mode` 非法、三端口冲突、显式 `--config`/`CSKF_CONFIG` 不存在、找不到实验材料 |
 | 2 | `E_NET` / `E_TIMEOUT` / `E_INTERNAL` | UDP 绑定失败、连接被拒或重置、外层握手或隧道内 TCP 建连超时、等待服务端信封超时（`E_TIMEOUT`）、`--portable-bind` 以外的随机源或临时文件失败（`E_INTERNAL`） |
 | 3 | `E_JSON` / `E_VERIFY` / `E_FRAME` | JSON 语法错、BOM、非 UTF-8、重复键、顶层非对象、超 1 MiB、尾随内容（`E_JSON`）；字段类型不符、密钥材料损坏、握手密钥不匹配、信封算法号/`keyID`/签名非法（`E_VERIFY`）；缺 `MUX/1` 前缀或 146 字节响应长度/三段格式不符（`E_FRAME`） |
 | 4 | `E_PERM` | 配置文件、`<SLIVER_ROOT_DIR>`、密钥或构建记录读取/写入被拒，或 UDP 端口绑定被拒（例如非特权绑定 UDP 53） |
@@ -143,7 +143,7 @@ var (
 	defaultWGPort     = 53           // Wireguard C2.md 第 17-21 行引 rpc-jobs.go；非特权靶场改用高位端口
 	defaultWGNPort    = 8888         // 隧道内 C2 TCP 端口（NPort）
 	defaultWGKeyPort  = 1337         // 隧道内密钥交换 TCP 端口（KeyPort）
-	defaultWGTunIP    = "100.64.0.1" // certs.C2WireGuardServerIP，上游硬编码不可配置
+	defaultWGTunIP    = "10.64.0.1" // certs.C2WireGuardServerIP，上游硬编码不可配置
 	defaultSliverRoot = "./sliver-lab-root"
 	defaultLogLevel   = "INFO"
 )
@@ -489,7 +489,7 @@ func usage() {
 		"  --wg-port <port>        outer WireGuard UDP port 1..65535 (default 53)\n" +
 		"  --wg-nport <port>       in-tunnel C2 TCP port 1..65535 (default 8888)\n" +
 		"  --wg-keyport <port>     in-tunnel key exchange TCP port 1..65535 (default 1337)\n" +
-		"  --wg-tun-ip <ip>        server tunnel IP, must be 100.64.0.1\n" +
+		"  --wg-tun-ip <ip>        server tunnel IP, must be 10.64.0.1\n" +
 		"  --sliver-root-dir <dir> lab material dir (default ./sliver-lab-root)\n" +
 		"  --log-level <LEVEL>     DEBUG|INFO|WARN|ERROR\n" +
 		"  --bad-preface           client sends non-MUX/1 bytes (server warns and rejects)\n" +
@@ -567,7 +567,7 @@ func hasParentDir(p string) bool {
 
 ### 5. 四层配置合并与靶场边界校验
 
-本段 `resolveConfig` 按 `命令行 > CSKF_* 环境变量 > JSON 字段 > 默认值` 合并全部字段：字符串字段要求 JSON 为字符串，数值字段要求 JSON 为数字，类型不符归 `E_VERIFY`、越界归 `E_ARG`；合并后强制校验 `<WG_TUN_IP>` 为 `100.64.0.1`、目录不含 `..`、三端口互不冲突。
+本段 `resolveConfig` 按 `命令行 > CSKF_* 环境变量 > JSON 字段 > 默认值` 合并全部字段：字符串字段要求 JSON 为字符串，数值字段要求 JSON 为数字，类型不符归 `E_VERIFY`、越界归 `E_ARG`；合并后强制校验 `<WG_TUN_IP>` 为 `10.64.0.1`、目录不含 `..`、三端口互不冲突。
 
 ```go
 // WireGuard通道.go 第 5/21 段：四层配置合并与靶场边界校验
@@ -693,7 +693,7 @@ func resolveConfig(args []string) (*Config, error) {
 	}
 	// 合并后的语义与安全边界校验，全部在进入握手/监听前完成
 	if tunIP != defaultWGTunIP {
-		return nil, newErr(1, "E_ARG", "wg_tun_ip must be 100.64.0.1 (certs.C2WireGuardServerIP)")
+		return nil, newErr(1, "E_ARG", "wg_tun_ip must be 10.64.0.1 (certs.C2WireGuardServerIP)")
 	}
 	if len(rootDir) == 0 || len(rootDir) > 260 || hasParentDir(rootDir) {
 		return nil, newErr(1, "E_ARG", "sliver_root_dir invalid (1..260 chars, no '..')")
@@ -1010,7 +1010,7 @@ func ensureServerMaterial(cfg *Config) (*wgKeyMaterial, error) {
 			return nil, err
 		}
 		b := wgBuild{BuildID: "lab-build-01", InitialPrivHex: initKP.PrivHex, InitialPubHex: initKP.PubHex,
-			ServerPubHex: pub, PeerTunIP: "100.64.0.2", PeerPrivateKey: hex.EncodeToString(peerRaw),
+			ServerPubHex: pub, PeerTunIP: "10.64.0.2", PeerPrivateKey: hex.EncodeToString(peerRaw),
 			KeyPort: cfg.WGKeyPort, NPort: cfg.WGNPort, CreatedAt: time.Now().UTC().Format(time.RFC3339)}
 		line, err := json.Marshal(b)
 		if err != nil {
@@ -1113,7 +1113,7 @@ func mustHex32(s string) []byte {
 // udpPeer：一个远端 UDP 端点的会话密钥、重放计数与隧道内 IP；rx/tx 分别按方向单调递增。
 type udpPeer struct {
 	remote        *net.UDPAddr
-	tunnelIP      string // 隧道内点分 IPv4（如 100.64.0.2）
+	tunnelIP      string // 隧道内点分 IPv4（如 10.64.0.2）
 	key           []byte // 32 字节 AES-256-GCM 会话密钥
 	clientNonce   uint64 // 仅 client：发起 initiation 时的 8 字节 nonce
 	rx, tx        uint64
@@ -1831,7 +1831,7 @@ func applyNewPeerEvents(dev *wgPeerConfigurator, dbDir string) {
 		if line == "" {
 			continue
 		}
-		// 每行以 | 分隔 IPC 配置行，如 public_key=...|allowed_ip=100.64.0.9/32
+		// 每行以 | 分隔 IPC 配置行，如 public_key=...|allowed_ip=10.64.0.9/32
 		cfg := strings.ReplaceAll(line, "|", "\n")
 		if err := dev.IpcSetOperation(bufio.NewReader(strings.NewReader(cfg))); err != nil {
 			logEvent("WARN", "wg.kex_failed", "", "", 3, "Failed to update Wireguard Config",
@@ -1919,7 +1919,7 @@ func handleKeyExchangeConnection(conn net.Conn, lab *wgLab) {
 	}
 }
 
-// generateUniqueWGPeerKeys：从 100.64.0.2..254 分配未使用的隧道 IP，生成会话 X25519 密钥并写入 peer 记录。
+// generateUniqueWGPeerKeys：从 10.64.0.2..254 分配未使用的隧道 IP，生成会话 X25519 密钥并写入 peer 记录。
 // 返回的 ip 为 16 字节 raw net.IP 字符串，使 146 字节响应布局与 Wireguard C2.md 一致。
 func (lab *wgLab) generateUniqueWGPeerKeys() (string, string, string, error) {
 	dbDir := filepath.Join(lab.cfg.SliverRootDir, "db")
@@ -1933,7 +1933,7 @@ func (lab *wgLab) generateUniqueWGPeerKeys() (string, string, string, error) {
 	}
 	var chosen string
 	for i := 2; i <= 254; i++ {
-		cand := fmt.Sprintf("100.64.0.%d", i)
+		cand := fmt.Sprintf("10.64.0.%d", i)
 		if !used[cand] {
 			chosen = cand
 			break
@@ -1995,7 +1995,7 @@ func recoverPanic(event, where string) {
 	}
 }
 ```
-条件：见卡头前提；本段另需 100.64.0.2–100.64.0.254 内有空闲隧道 IP；密钥交换响应固定 146 字节，客户端只从该端口读一次即关闭。
+条件：见卡头前提；本段另需 10.64.0.2–10.64.0.254 内有空闲隧道 IP；密钥交换响应固定 146 字节，客户端只从该端口读一次即关闭。
 检测/噪声：隧道内 `<WG_KEYPORT>` 出现一条短连接，服务端回 146 字节后关闭，外层看不到 TCP 与明文密钥材料；`wg.kex_response` 只记字节数，不记录密钥内容。
 
 ### 16. 隧道内 C2 监听与 `MUX/1` 前言检查
@@ -2695,12 +2695,12 @@ func runSelftest(cfg *Config) int {
 		return 2
 	}
 	// 核对 146 字节响应布局：64 hex + '|' + 64 hex + '|' + 16B raw net.IP
-	msg := kp.PrivHex + "|" + kp.PubHex + "|" + string(net.ParseIP("100.64.0.2").To16())
+	msg := kp.PrivHex + "|" + kp.PubHex + "|" + string(net.ParseIP("10.64.0.2").To16())
 	if len(msg) != wgKeyExchangeSize {
 		logEvent("ERROR", "fatal", "", "", 3, "selftest failed", "E_VERIFY: key exchange size mismatch", "", len(msg), -1)
 		return 3
 	}
-	if _, _, ip, perr := parseKeyExchangeResponse([]byte(msg)); perr != nil || ip != "100.64.0.2" {
+	if _, _, ip, perr := parseKeyExchangeResponse([]byte(msg)); perr != nil || ip != "10.64.0.2" {
 		logEvent("ERROR", "fatal", "", "", 3, "selftest failed", "E_VERIFY: key exchange parse failed", "", len(msg), -1)
 		return 3
 	}
@@ -2832,7 +2832,7 @@ func main() {
 | 情况 | 程序行为 | 退出码 | 短码/日志 |
 | --- | --- | --- | --- |
 | `--help` / `--selftest` | 打印用法后退出 0 / 只读验证 146 字节响应、信封编解码、74 字节 raw 签名与落盘分支并输出 `selftest ok: ...` | 0 | `E_OK`（`selftest.begin`/`selftest.ok`） |
-| 未知参数、缺值、端口越界、`wg_tun_ip` 非 `100.64.0.1`、`sliver_root_dir` 含 `..`、枚举非法、三端口冲突 | 配置阶段立即拒绝，不读材料、不监听 | 1 | `E_ARG`（`fatal`） |
+| 未知参数、缺值、端口越界、`wg_tun_ip` 非 `10.64.0.1`、`sliver_root_dir` 含 `..`、枚举非法、三端口冲突 | 配置阶段立即拒绝，不读材料、不监听 | 1 | `E_ARG`（`fatal`） |
 | 显式 `--config`/`CSKF_CONFIG` 路径不存在 | 不继续合并，直接退出 | 1 | `E_ARG`（`fatal`） |
 | JSON 语法错、BOM、非 UTF-8、重复键、顶层非对象、超 1 MiB、尾随内容 | 文件层拒绝 | 3 | `E_JSON`（`fatal`） |
 | JSON 字段类型不符（如 `wg_port` 为字符串）或数字解析失败 | 合并阶段拒绝 | 3 | `E_VERIFY`（`fatal`） |
@@ -2900,4 +2900,4 @@ func main() {
 
 ### 许可
 
-本卡正文与 Go 源码（`WireGuard通道.go`）为项目补写原创内容，采用 MIT 许可，取得日期 2026-12-22。Sliver 源码与文档归 BishopFox 及贡献者所有，采用 GPL-3.0（`GPL-3.0-or-later`），本卡仅作静态引用与机制对照、未复制其源码，原文与摘录保留原许可与出处；Go 标准库、yamux、protobuf、wireguard-go 文档归各自发布方所有，RFC 归 IETF，MITRE ATT&CK 编号与名称归 The MITRE Corporation，仅作出处标注。文中 `127.0.0.1`、`100.64.0.1`、`5353`、`8888`、`1337`、`a1b2c3d4e5f60718`、时间戳与日志字段均为隔离靶场虚构或占位值；不含真实域名、公网 IP、真实密钥、令牌与生产地址。取得日期：2026-12-22。
+本卡正文与 Go 源码（`WireGuard通道.go`）为项目补写原创内容，采用 MIT 许可，取得日期 2026-12-22。Sliver 源码与文档归 BishopFox 及贡献者所有，采用 GPL-3.0（`GPL-3.0-or-later`），本卡仅作静态引用与机制对照、未复制其源码，原文与摘录保留原许可与出处；Go 标准库、yamux、protobuf、wireguard-go 文档归各自发布方所有，RFC 归 IETF，MITRE ATT&CK 编号与名称归 The MITRE Corporation，仅作出处标注。文中 `127.0.0.1`、`10.64.0.1`、`5353`、`8888`、`1337`、`a1b2c3d4e5f60718`、时间戳与日志字段均为隔离靶场虚构或占位值；不含真实域名、公网 IP、真实密钥、令牌与生产地址。取得日期：2026-12-22。

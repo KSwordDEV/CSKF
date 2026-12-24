@@ -733,7 +733,7 @@ Failure runSelftest(size_t maxPayload) {
     IPAddr ip = 0;
     if (!parseIpv4Literal("127.0.0.1", ip) || ip != static_cast<IPAddr>(127u | (1u << 24)))
         return makeFail(3, "E_VERIFY", "IPv4 literal byte order wrong");
-    if (parseIpv4Literal("256.1.1.1", ip) || parseIpv4Literal("01.2.3.4", ip) || parseIpv4Literal("1.2.3", ip))
+    if (parseIpv4Literal("256.1.1.1", ip) || parseIpv4Literal("192.0.2.01", ip) || parseIpv4Literal("1.2.3", ip))
         return makeFail(3, "E_VERIFY", "invalid IPv4 literal accepted");
     std::printf("selftest ok: crc32_vector=1 roundtrip=1 negative=5 ipv4=1 network_io=0\n");
     emitLog(1, "INFO", "selftest.ok", 0, "offline frame/CRC/IPv4 selftest passed; no IcmpCreateFile called");
@@ -1494,7 +1494,7 @@ func runSelftest(maxPayload int) *failInfo {
 	if fe != nil || dup4 || svc.cursor != 2 || bytes.Equal(r1, r4) {
 		return &failInfo{3, "E_VERIFY", "expired cache should issue new task"}
 	}
-	if !validIPv4Literal("127.0.0.1") || validIPv4Literal("01.2.3.4") || validIPv4Literal("256.0.0.1") {
+	if !validIPv4Literal("127.0.0.1") || validIPv4Literal("192.0.2.01") || validIPv4Literal("256.0.0.1") {
 		return &failInfo{3, "E_VERIFY", "IPv4 literal validation failed"}
 	}
 	fmt.Printf("selftest ok: crc32_vector=1 roundtrip=1 negative=5 dedup_replay=1 dedup_conflict=1 network_io=0\n")

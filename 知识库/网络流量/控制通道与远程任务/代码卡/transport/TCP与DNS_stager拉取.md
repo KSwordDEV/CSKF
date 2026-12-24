@@ -1802,7 +1802,7 @@ func main() {
 | `--help` / `-h` | 打印本卡选项与四层优先级，不读配置、不建立连接、不写文件 | 0 | `E_OK` |
 | `--selftest` | 只读完成四层配置合并与校验、TCP 帧往返、CRC32/SHA-256/超长反例、DNS 分片 base32 往返、缺片拒绝、TXT 报文往返与 `NXDOMAIN` 反例；`stdout` 输出 `selftest ok: ... no_bind=1` | 0 | `E_OK`（`selftest.ok`） |
 | `--role client`，TCP 连接成功 | 在 `<STAGE_CONNECT_TIMEOUT_MS>` 内建连并读 `4B N + 4B CRC32 + 32B SHA-256 + N B body`，校验 CRC32 与 SHA-256 后写入 `<STAGE2_PATH>`（0600，父目录 0700），`stdout` 输出 `stage2 bytes written: N via tcp` | 0 | `E_OK`（`tcp.received`、`stage2.received`） |
-| `--role client`，TCP 失败（被拒/超时/帧或校验错）但 DNS 成功 | 记 `WARN tcp.failed` 后按 `s0..s<total-1>.<STAGE_ZONE>` 查询 TXT，base32 解码按 seq 重组、核对总长与 SHA-256，写入 `<STAGE2_PATH>`，`stdout` 输出 `... via dns` | 0 | `E_OK`（`tcp.failed`、`dns.query`、`dns.retry`、`stage2.received`） |
+| `--role client`，TCP 失败（被拒/超时/帧或校验错）但 DNS 成功 | 记 `WARN tcp.failed` 后按 `s<seq>.<STAGE_ZONE>`（`seq` 从 0 到 `total-1`）查询 TXT，base32 解码按 seq 重组、核对总长与 SHA-256，写入 `<STAGE2_PATH>`，`stdout` 输出 `... via dns` | 0 | `E_OK`（`tcp.failed`、`dns.query`、`dns.retry`、`stage2.received`） |
 | DNS 首轮有缺片（网络类失败） | 每个仍缺的 seq 最多重查 3 轮（每轮一次）；某轮补齐即继续重组，记 `dns.query.failed`/`dns.retry`/`dns.retry.failed` | 成功时 0 | `E_OK` 或 `E_NET` |
 | DNS 重查 3 轮后仍缺片 | 不写 `<STAGE2_PATH>`，记 `ERROR stage2.failed` 并输出 `fatal` | 2 | `E_NET` |
 | TCP 与 DNS 均失败，DNS 为单次查询超时 | 不写 `<STAGE2_PATH>`，`stage2.failed` 保留 DNS 错误类 | 2 | `E_TIMEOUT` |

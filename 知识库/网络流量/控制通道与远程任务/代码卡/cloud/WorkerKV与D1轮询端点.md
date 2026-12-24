@@ -1714,7 +1714,7 @@ curl -sS -i -X POST "http://127.0.0.1:8787/api/v1" -H "Authorization: Bearer $CS
   - 持续 **204 固定周期空轮询**（如每 30–60 秒或固定间隔一次，夜间与周末仍持续，请求体固定 ~25 字节，响应 0 字节）符合心跳特征；与业务 API 的区别在于路径固定、无浏览器特征或 UA 长期单一、请求体为极简 JSON 且不带 Cookie/会话跳转。
   - `400`/`404`/`413` 混杂爆发通常代表客户端协议实现不匹配、探测者枚举方法/路径或测试畸形报文，而非本卡正常客户端行为（正常客户端只会收到 200/204 和极少量因重传/后端故障的 503）。
 - **Workers Logs 与 Logpush 中的自产日志及凭据泄漏风险**：若开启 Workers Logs 或 Workers Trace Events Logpush，可检索 `component = "cfwkvd1"` 的 JSON 行（`task.leased`、`result.stored`、`poll.empty`、`request.rejected`、`worker.backend_error`），字段含 `backend`、`status`、`kv_ops` 与 `bytes`。但要注意两点：① 真实攻击者部署同类 Worker 时可删掉全部 `console.log`，此时业务日志为空而流量照常运行；② Workers Trace Events 的 `Logs` 会收集 `console` 输出，若请求事件详情/请求头被完整记录（取决于日志配置与版本），`Authorization: Bearer` 头可能随之进入日志后端——**防守方开启此类日志或导出证据时应做字段最小化与 `Authorization` 脱敏，严禁把含真实 Bearer 头的原始日志直接入库或提交公开仓库**。库内脱敏原则可参照 [访问日志脱敏与审计](../重定向器/访问日志脱敏与审计.md)。
-- **来源 IP / ASN 突变**：Cloudflare 边缘日志中的 `ClientIP` 与 ASN/地理信息反映真实到达边缘的来源。正常隔离靶场单客户端（或少量固定测试主机）的来源 IP/ASN 集合小且稳定；若同一 `<URI_PREFIX>` 上的合法 200/204 轮询突然从数十个不同 ASN（住宅代理、移动网络、云主机混用）或跨国 IP 发起，且各自携带同一 `<implant_id>` 或不同猜测 ID，提示令牌共享扩散、代理池轮换或多客户端共用同一身份。反之若全部请求来自同一云厂商 ASN 且 UA 非浏览器、周期严格，也属于需要结合出口代理与主机进程进一步排查的形态。注意：经企业代理访问的边缘请求看到的是代理出口 IP；Worker 内部网络无法看到客户端原始 IP 除非读 `CF-Connecting-IP` 头（本卡代码刻意不读取、不记录该头）。
+- **来源 IP / ASN 突变**：Cloudflare 边缘日志中的 `ClientIP` 与 ASN/地理信息反映真实到达边缘的来源。正常隔离靶场单客户端（或少量固定测试主机）的来源 IP/ASN 集合小且稳定；若同一 `<URI_PREFIX>` 上的合法 200/204 轮询突然从数十个不同 ASN（住宅代理、移动网络、云主机混用）或跨国 IP 发起，且各自携带同一 `<IMPLANT_ID>` 或不同猜测 ID，提示令牌共享扩散、代理池轮换或多客户端共用同一身份。反之若全部请求来自同一云厂商 ASN 且 UA 非浏览器、周期严格，也属于需要结合出口代理与主机进程进一步排查的形态。注意：经企业代理访问的边缘请求看到的是代理出口 IP；Worker 内部网络无法看到客户端原始 IP 除非读 `CF-Connecting-IP` 头（本卡代码刻意不读取、不记录该头）。
 
 ### KV、D1 数据面指标与结果留存观测
 

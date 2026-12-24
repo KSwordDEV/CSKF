@@ -211,7 +211,7 @@ profile 决定的都是弱特征与可迁移的结构特征，单条命中不足
 set sample_name "CSKF Lab HTTP Profile";
 set sleeptime "<SLEEP_MS>";
 set jitter "20";
-set useragent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+set useragent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.109 Safari/537.36";
 set data_jitter "64";
 set host_stage "false";
 

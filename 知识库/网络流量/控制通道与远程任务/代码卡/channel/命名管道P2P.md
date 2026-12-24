@@ -55,6 +55,9 @@
 {"ts":"2026-12-22T08:00:00.252Z","level":"INFO","component":"namedpipe","event":"pipe.session.end","session_id":"","task_id":"","rc":0,"msg":"session ended","duration_ms":0}
 ```
 
+条件：日志为服务端 JSON Lines 输出的虚构示例，时间戳、管道名与载荷均为靶场示意值；日志只重定向到仅当前用户可读写的受控文件，用完删除。
+检测/噪声：日志是本程序自产记录，不是系统遥测；排查时按 `event`（如 `pipe.connect`、`frame.recv`、`frame.echo`、`pipe.session.end`）与 `rc` 过滤，`err` 只含短码与简短原因，不写载荷原文。
+
 客户端侧同一轮通信的日志（节选）：
 
 ```jsonl

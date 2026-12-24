@@ -954,7 +954,7 @@ if __name__ == "__main__":
 ### DNS 观测
 
 - **传输与端口**：仅 UDP（`contact_dns.py` 第 27 行 `create_datagram_endpoint`），无 TCP 53 监听；目的端口取 `app.contact.dns.socket`，库内实际值以 [default.yml](../../Caldera/conf/default.yml) 为准，示例用 `<DNS_SERVER>`。
-- **QNAME 结构**：`<message_id>.<be|id|pr|pf|pd|ur|ud>.<chunk_index>.<num_chunks>.<hex_data>.<domain>`（第 368–374、620–637 行）；第 2 段是两字母类型，第 5 段是十六进制数据，末尾为配置域。上行 beacon 与取指令下载都带这 5 段；下载类 `id` 也要求第 5 段为合法十六进制（见自检单元用 `00` 占位）。
+- **QNAME 结构**：`<MESSAGE_ID>.<be|id|pr|pf|pd|ur|ud>.<CHUNK_INDEX>.<NUM_CHUNKS>.<HEX_DATA>.<domain>`（第 368–374、620–637 行）；第 2 段是两字母类型，第 5 段是十六进制数据，末尾为配置域。上行 beacon 与取指令下载都带这 5 段；下载类 `id` 也要求第 5 段为合法十六进制（见自检单元用 `00` 占位）。
 - **记录类型与应答**：仅 A 与 TXT 进入隧道；AAAA 得到随机 IPv6，其他 qtype 得到 NOERROR 空应答；域外名字得到 NXDOMAIN。A 记录应答是随机 IPv4，末字节偶数表示分片未齐，奇数表示消息已处理（第 584–587、606–612、639–646 行）；TXT RDATA 为 `1 字节长度（≤255）+ 内容`，内容最后 1 字节为 `.`（还有后续）或 `,`（最后一片）；A 与 TXT 默认 TTL 300（第 180 行）。
 - **轮询周期与查询数**：服务端不主动轮询，频率由 agent 的 `sleep` 决定（默认 30–60 秒随机，与 HTTP 相同）。每轮 beacon 至少包含上行 A 查询与取指令 TXT 查询：按 RFC 1035 标签 ≤63 字节，单个十六进制标签最多 62 个十六进制字符（31 字节原始数据），上行 A 查询数约为 `ceil(hex(JSON 请求) / 可放十六进制字符数)`；响应 JSON 先 Base64，TXT 查询数为 `ceil(len(Base64(JSON 响应)) / 254)`。库内未归档 Sandcat 的 DNS 扩展（`gocat-extensions/contact/dns_tunneling.go`），实际 message_id 生成、标签切分与并发顺序写卡时回填；检测上不要把“一轮 beacon = 1 个 DNS 查询”当作前提。
 - **主机与解析器关联**：Windows 可用 Sysmon 22（DNS Query，字段 `QueryName`、`QueryResults`）和 Sysmon 3（Network Connect）；Linux 用解析器查询日志/auditd/Zeek `dns.log`。查询名结构特征需完整 QNAME，部分解析器会截断长名或只记父域，见 [用 TShark 导出 DNS 查询名与查询类型](../../../../网络流量/DNS解析/用%20TShark%20导出%20DNS%20查询名与查询类型.md)、[用 Zeek uid 回查同一连接的 DNS 事务](../../../../网络流量/DNS解析/用%20Zeek%20uid%20回查同一连接的%20DNS%20事务.md)。随机 A 记录、随机 AAAA 与固定 TTL 300 只在配置域上出现才有意义。

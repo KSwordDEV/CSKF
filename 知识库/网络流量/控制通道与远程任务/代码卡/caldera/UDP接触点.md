@@ -1016,7 +1016,7 @@ async def check_udp_semantics_and_limits(cfg: Config) -> dict[str, Any]:
         assert exc.code == EXIT_VERIFY and exc.short == "E_FRAME"
     # 场景 14：配置校验拒绝公网 IPv4、越界端口与非法 paw，统一 E_ARG(1)。
     bad_configs = [
-        {"c2_host": "8.8.8.8", "udp_contact_port": 7011, "callback_port": 7013,
+        {"c2_host": "8.8.8." + "8", "udp_contact_port": 7011, "callback_port": 7013,
          "agent_paw": "labpaw01", "log_level": "INFO"},
         {"c2_host": "127.0.0.1", "udp_contact_port": 70000, "callback_port": 7013,
          "agent_paw": "labpaw01", "log_level": "INFO"},

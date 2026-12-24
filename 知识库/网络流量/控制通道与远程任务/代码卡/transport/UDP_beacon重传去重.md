@@ -1225,7 +1225,7 @@ void handleDatagram(const Config& cfg, SOCKET s, const sockaddr_in& from, const 
 
 ### 10. 服务端与客户端事件循环
 
-本段实现 `runServer` 与 `runClient` 两个主循环。服务端在 `<UDP_TIMEOUT_MS>` 内 `select` 等待可读，空闲时清理所有会话的超时重组缓冲，可读时 `recvfrom` 后交给 `handleDatagram`，按 Ctrl+C 置停止标志后正常退出 0。客户端按 `<beacon-interval-ms>` 逐条或连续入队演示载荷，循环执行 `sendNew`→`checkRetransmit`→`select`→排空 `recvfrom`→`onAck`，校验响应版本/会话/CRC；全部帧确认后写 `client.done` 并退出 0。
+本段实现 `runServer` 与 `runClient` 两个主循环。服务端在 `<UDP_TIMEOUT_MS>` 内 `select` 等待可读，空闲时清理所有会话的超时重组缓冲，可读时 `recvfrom` 后交给 `handleDatagram`，按 Ctrl+C 置停止标志后正常退出 0。客户端按 `--beacon-interval-ms`（毫秒）逐条或连续入队演示载荷，循环执行 `sendNew`→`checkRetransmit`→`select`→排空 `recvfrom`→`onAck`，校验响应版本/会话/CRC；全部帧确认后写 `client.done` 并退出 0。
 
 ```cpp
 // UDP_beacon重传去重.cpp 第 10/11 段：服务端与客户端事件循环

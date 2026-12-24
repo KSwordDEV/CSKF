@@ -50,7 +50,7 @@
 条件：仅在隔离靶场临时目录使用；`<FRONT_HOST>` 与 `<HOST_HEADER>` 须由靶场自建并配套测试证书，测试后删除临时配置，不提交真实地址与证书。
 检测/噪声：读取配置本身不产生网络行为；`config.loaded` 只记合并后的日志级别与模式标记，不打印密钥、证书原文或载荷。
 
-`stderr` 输出 D02 第 4 节 JSON Lines（UTF-8 无 BOM、单条 ≤4 KiB、不写 `null` 占位）：固定字段 `ts`（RFC 3339 UTC 毫秒带 `Z`）、`level`、`component`（固定 `domain-front-client`）、`event`、`session_id`（空串）、`task_id`（空串）、`rc`（0–4），可选 `err`、`remote_addr`（`<FRONT_IP>:<front_port>`）、`bytes`、`duration_ms`。事件名：`config.load`、`config.loaded`、`config.unknown_field`、`hosts.pinned`、`hosts.restored`、`hosts.restore_failed`、`ca.loaded`、`winhttp.request_opened`、`http.host_swap`、`http.host_swap_failed`、`tls.verified`、`front.chain_untrusted`、`front.policy_failed`、`front.san_mismatch`、`front.secure_failure`、`winhttp.network_failure`、`http.status_failed`、`http.status_rejected`、`front.unavailable`、`front.echo_ok`、`front.echo_missing`、`front.echo_mismatch`、`front.echo_absent`、`http.read_failed`、`beacon.ok`、`round.retry`、`round.ok`、`run.ok`、`selftest.begin`、`selftest.ok`、`fatal`。
+`stderr` 输出 D02 第 4 节 JSON Lines（UTF-8 无 BOM、单条 ≤4 KiB、不写 `null` 占位）：固定字段 `ts`（RFC 3339 UTC 毫秒带 `Z`）、`level`、`component`（固定 `domain-front-client`）、`event`、`session_id`（空串）、`task_id`（空串）、`rc`（0–4），可选 `err`、`remote_addr`（`<FRONT_IP>` 与 `--front-port` 端口）、`bytes`、`duration_ms`。事件名：`config.load`、`config.loaded`、`config.unknown_field`、`hosts.pinned`、`hosts.restored`、`hosts.restore_failed`、`ca.loaded`、`winhttp.request_opened`、`http.host_swap`、`http.host_swap_failed`、`tls.verified`、`front.chain_untrusted`、`front.policy_failed`、`front.san_mismatch`、`front.secure_failure`、`winhttp.network_failure`、`http.status_failed`、`http.status_rejected`、`front.unavailable`、`front.echo_ok`、`front.echo_missing`、`front.echo_mismatch`、`front.echo_absent`、`http.read_failed`、`beacon.ok`、`round.retry`、`round.ok`、`run.ok`、`selftest.begin`、`selftest.ok`、`fatal`。
 
 虚构的单轮成功日志示例（时间戳与域名为示意值，不是实测输出）：
 
@@ -745,7 +745,7 @@ struct CertChainGuard {
     PCCERT_CHAIN_CONTEXT chain = nullptr;
     ~CertChainGuard() { if (chain) CertFreeCertificateChain(chain); }
 };
-// readSanDns：解码 2.5.29.17 SAN 扩展并收集 DNS 项；无扩展或解码失败返回 false。
+// readSanDns：解码 SAN 扩展并收集 DNS 项；无扩展或解码失败返回 false。
 // CryptDecodeObjectEx 带 CRYPT_DECODE_ALLOC_FLAG 时由 LocalFree 释放 alt。
 bool readSanDns(PCCERT_CONTEXT cert, std::vector<std::string>& dns) {
     if (!cert || !cert->pCertInfo) return false;
@@ -875,7 +875,7 @@ void applyHostHeader(const Cfg& cfg, const std::string& remote, HINTERNET hReq) 
             nullptr, remote.c_str());
 }
 ```
-条件：见卡头前提；`WINHTTP_ACCESS_TYPE_NO_PROXY` 直连 `<FRONT_HOST>:<front_port>`；`--header-flag add` 仅用于靶场对照，可能与 WinHTTP 自动 Host 冲突。
+条件：见卡头前提；`WINHTTP_ACCESS_TYPE_NO_PROXY` 直连 `<FRONT_HOST>` 的 `--front-port` 端口；`--header-flag add` 仅用于靶场对照，可能与 WinHTTP 自动 Host 冲突。
 检测/噪声：Sysmon 3（NetworkConnect，默认禁用需按需开启）、22（DnsQuery，解析 `<FRONT_HOST>` 时）、WinHTTP ETW 与代理日志可见到前置域名的连接；`winhttp.request_opened`/`http.host_swap` 只记靶场占位域名与标志。
 
 ### 9. 发送、状态码判定与实际 Host 回显核对
@@ -1175,7 +1175,7 @@ int main(int argc, char** argv) {
 - hosts 自动与手动复验：程序 `HostsGuard` 析构在成功或异常路径均按原始字节恢复系统 hosts 并截断；若进程被强制终止导致临时行残留，删除 `# CSKF-LAB-FRONT (temporary, auto-removed)` 与其下一行 `<FRONT_IP> <FRONT_HOST>`，或恢复实验前备份的 hosts 文件；随后执行 `ipconfig /flushdns` 清 DNS 客户端缓存，并确认 hosts 与测试前一致、对 `<FRONT_HOST>` 的解析不再指向 `<FRONT_IP>`（除非靶场本就如此）。
 - 删除测试产物：删除 `域前置Host与SNI分离.exe`、`.obj`、重定向的 `stderr` 日志、临时 `cskf.json` 与靶场自建 `./certs/ca.crt` 测试 CA；核对仓库只保留本卡 Markdown，无二进制、日志、私钥或证书残留。
 - 清除环境变量与采集配置：Bash `unset CSKF_FRONT_HOST CSKF_HOST_HEADER CSKF_URI CSKF_FRONT_IP CSKF_TLS_CA CSKF_CONFIG CSKF_LOG_LEVEL`，PowerShell `Remove-Item Env:CSKF_FRONT_HOST,Env:CSKF_HOST_HEADER,Env:CSKF_URI,Env:CSKF_FRONT_IP,Env:CSKF_TLS_CA,Env:CSKF_CONFIG,Env:CSKF_LOG_LEVEL`；若临时启用 Sysmon 3、WinHTTP ETW 或 Zeek 采集，按 [控制通道审计隔离与停止条件](../../控制通道审计隔离与停止条件.md) 停会话并恢复原配置、删除 `.etl`/`.evtx`/`.log` 副本。
-- 恢复前置层：停止自建反向代理或自有 CDN 模拟服务，移除 `$host == <HOST_HEADER>` 回源与 `X-Lab-Observed-Host` 回显配置；复验 `<FRONT_HOST>:<front_port>` 不再监听或恢复原业务配置，`域前置Host与SNI分离.exe --selftest` 只读通过，新开会话 `Get-ChildItem Env:CSKF_*` 为空。
+- 恢复前置层：停止自建反向代理或自有 CDN 模拟服务，移除 `$host == <HOST_HEADER>` 回源与 `X-Lab-Observed-Host` 回显配置；复验 `<FRONT_HOST>` 的 `--front-port` 端口不再监听或恢复原业务配置，`域前置Host与SNI分离.exe --selftest` 只读通过，新开会话 `Get-ChildItem Env:CSKF_*` 为空。
 
 ## 来源与许可
 

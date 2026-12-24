@@ -1221,7 +1221,7 @@ static void runEatHook(const Options& o) {
 
 ### 12. 离线自检：合成 PE 目录覆盖 IAT/EAT/延迟/绑定/转发
 
-本段在 `std::vector<uint8_t>` 中构造一个 16 KiB 的 PE32+ 合成映像，填入导入（含 INT 名字、序号导入与 `OriginalFirstThunk=0` 回退）、导出（含转发导出）、延迟导入（RVA/VA 两种 `grAttrs`）与绑定导入（含转发引用）目录，再调用前 8 段的只读解析器逐项断言。全程不写真实进程内存、不调用 `VirtualProtect`，供 `校验：` 行离线运行。
+本段在 `std::vector<std::uint8_t>` 中构造一个 16 KiB 的 PE32+ 合成映像，填入导入（含 INT 名字、序号导入与 `OriginalFirstThunk=0` 回退）、导出（含转发导出）、延迟导入（RVA/VA 两种 `grAttrs`）与绑定导入（含转发引用）目录，再调用前 8 段的只读解析器逐项断言。全程不写真实进程内存、不调用 `VirtualProtect`，供 `校验：` 行离线运行。
 
 ```cpp
 // IAT与EAT钩子与恢复.cpp 第 12/13 段：合成 PE 目录与离线自检

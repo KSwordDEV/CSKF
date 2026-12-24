@@ -1,5 +1,5 @@
 # Linux cron/at 与 shell 启动脚本持久化（R-C2X-266）
-语言/运行时：Python 3.11+（仅标准库；通过 `subprocess` 调用系统自带 `crontab`、`at`、`atq`、`atrm`、`systemctl`、`diff`、`bash`） ｜ 平台与架构：Linux x86_64/arm64（cronie/Vixie cron 1.5+、at 3.2+、bash 5+；隔离虚拟机） ｜ 依赖与版本：cronie/Vixie cron 1.5+、at 3.2+、bash 5+、Python 3.11+、自备可执行测试程序 `<TEST_BINARY>` ｜ 前提与权限：仅隔离虚拟机自建用户与测试目录；`/etc/cron.d` 与系统 profile 需 root，用户 crontab 与 `~/.bashrc` 需实验用户；改前备份被改文件，不写入生产主机 ｜ 动作：`selftest` 内存校验 → `install` 备份 `crontab -l > <CRONTAB_BACKUP>`（无 crontab 记空标记）与 `~/.bashrc`、按 `channel` 写入用户 crontab（`crontab -` 导入 `* * * * * <TEST_BINARY> >> <LOG_PATH> 2>&1`）或 `/etc/cron.d/<JOB_NAME>`（root:root 644）、`at now + 1 minute` 输入 `<TEST_BINARY>` 并用 `atq` 取 `<AT_JOB_ID>`、向 `~/.bashrc` 或 `/etc/profile.d/<JOB_NAME>.sh` 追加一行调用自备脚本 → `verify` 核对任务、作业、启动文件与 `<LOG_PATH>` → `cleanup` 用 `<CRONTAB_BACKUP>` 还原（或仅对自建 crontab 执行 `crontab -r`）、删 `/etc/cron.d/<JOB_NAME>`、`atrm <AT_JOB_ID>`、用 `<PROFILE_BACKUP>` 还原并 `diff` 校验 ｜ 占位符：`<CRONTAB_BACKUP>`、`<JOB_NAME>`、`<TEST_BINARY>`、`<AT_JOB_ID>`、`<PROFILE_BACKUP>`、`<LOG_PATH>`、`<CONFIG_FILE>`、`<LOG_LEVEL>` ｜ 证据状态：文档核对
+语言/运行时：Python 3.11+（仅标准库；通过 `subprocess` 调用系统自带 `crontab`、`at`、`atq`、`atrm`、`systemctl`、`diff`、`bash`） ｜ 平台与架构：Linux x86_64/arm64（cronie/Vixie cron 1.5+、at 3.2+、bash 5+；隔离虚拟机） ｜ 依赖与版本：cronie/Vixie cron 1.5+、at 3.2+、bash 5+、Python 3.11+、自备可执行测试程序 `<TEST_BINARY>` ｜ 前提与权限：仅隔离虚拟机自建用户与测试目录；`/etc/cron.d` 与系统 profile 需 root，用户 crontab 与 `~/.bashrc` 需实验用户；改前备份被改文件，不写入生产主机 ｜ 动作：`selftest` 内存校验 → `install` 备份 `crontab -l > <CRONTAB_BACKUP>`（无 crontab 记空标记）与 `~/.bashrc`、按 `channel` 写入用户 crontab（`crontab -` 导入 `* * * * * <TEST_BINARY> >> <LOG_PATH> 2>&1`）或 `/etc/cron.d/<JOB_NAME>`（root:root 644）、`at now + 1 minute` 输入 `<TEST_BINARY>` 并用 `atq` 取 `<AT_JOB_ID>`、向 `~/.bashrc` 或 `/etc/profile.d/<JOB_NAME>.sh` 追加一行调用自备脚本 → `verify` 核对任务、作业、启动文件与 `<LOG_PATH>` → `cleanup` 用 `<CRONTAB_BACKUP>` 还原（或仅对自建 crontab 执行 `crontab -r`）、删 `/etc/cron.d/<JOB_NAME>`、`atrm <AT_JOB_ID>`、用 `<PROFILE_BACKUP>` 还原并 `diff` 校验 ｜ 占位符：`<CRONTAB_BACKUP>`、`<JOB_NAME>`、`<RUN_USER>`、`<TEST_BINARY>`、`<AT_JOB_ID>`、`<PROFILE_BACKUP>`、`<LOG_PATH>`、`<CONFIG_FILE>`、`<LOG_LEVEL>` ｜ 证据状态：文档核对
 
 ## 用途与边界
 
@@ -11,7 +11,7 @@
 
 ### 调用链关键约定与易错点
 
-1. **用户 crontab 与 `/etc/cron.d` 的字段差异**。用户 crontab 行是五个时间字段加命令：`* * * * * <TEST_BINARY> >> <LOG_PATH> 2>&1`；`/etc/cron.d/<JOB_NAME>` 是五个时间字段加**运行用户字段**再加命令，本卡按 `run_user` 写入（`* * * * * <run_user> <TEST_BINARY> >> <LOG_PATH> 2>&1`）。`/etc/cron.d` 下的文件名不得含点号（部分 cron 实现会跳过），属主须 `root:root`、权限须 `644`（组或其他用户可写时 cron 直接忽略该文件），文件末尾必须有换行符；用户 crontab 由 `crontab -` 从标准输入整体导入，本卡先读备份再把新行追加到备份内容之后，因此**不清空既有条目**。
+1. **用户 crontab 与 `/etc/cron.d` 的字段差异**。用户 crontab 行是五个时间字段加命令：`* * * * * <TEST_BINARY> >> <LOG_PATH> 2>&1`；`/etc/cron.d/<JOB_NAME>` 是五个时间字段加**运行用户字段**再加命令，本卡按 `run_user` 写入（`* * * * * <RUN_USER> <TEST_BINARY> >> <LOG_PATH> 2>&1`）。`/etc/cron.d` 下的文件名不得含点号（部分 cron 实现会跳过），属主须 `root:root`、权限须 `644`（组或其他用户可写时 cron 直接忽略该文件），文件末尾必须有换行符；用户 crontab 由 `crontab -` 从标准输入整体导入，本卡先读备份再把新行追加到备份内容之后，因此**不清空既有条目**。
 
 2. **备份与空 crontab 的语义**。`crontab -l > <CRONTAB_BACKUP>` 在该用户没有 crontab 时通常返回退出码 1 并输出 `no crontab for <user>` 到 stderr；脚本把这一情形记为 `crontab_existed=false`，向 `<CRONTAB_BACKUP>` 写入空标记行 `# CSKF_R_C2X_266_EMPTY_CRONTAB`，并在状态文件中记录 `crontab_created_by_lab=true`。清理时若 `crontab_existed=true` 则执行 `crontab <CRONTAB_BACKUP>` 还原；若原本为空 crontab，则**只在状态确认 `crontab_created_by_lab=true` 时**执行 `crontab -r`，避免误删实验用户或他人的既有 crontab。直接写 `/var/spool/cron` 下 spool 文件会绕过 `crontab` 的权限与语法校验，本卡不采用。
 
@@ -703,7 +703,7 @@ def install_cron_d(cfg: Config, state: dict[str, Any]) -> None:
              log_level=cfg.log_level)
 ```
 条件：见卡头前提；仅 root 在隔离虚拟机执行；`/etc/cron.d` 需存在且文件名不含点号，`<JOB_NAME>` 不得与既有系统片段冲突。
-检测/噪声：auditd 对 `/etc/cron.d` 的 `-p wa` watch 记录新建与属性变更，`cron` 执行日志出现 `(<run_user>) CMD (...)`；本脚本 `cron_d.written` 记录字节数，不记录条目全文。
+检测/噪声：auditd 对 `/etc/cron.d` 的 `-p wa` watch 记录新建与属性变更，`cron` 执行日志出现 `(<RUN_USER>) CMD (...)`；本脚本 `cron_d.written` 记录字节数，不记录条目全文。
 
 ### 7. `at now + 1 minute` 排队与 `atq` 取 `<AT_JOB_ID>`
 

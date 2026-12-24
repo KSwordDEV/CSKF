@@ -1067,6 +1067,8 @@ def _consume_upload_job(state: ControlState, body: Any) -> UploadJob:
     if job is None:
         raise VerifyError("upload manifest state missing")
     return job
+```
+```python
 
 
 def complete_upload(state: ControlState, body: Any) -> dict[str, Any]:
@@ -1462,6 +1464,8 @@ class ControlHandler(BaseHTTPRequestHandler):
         self._handle_card_error(self.command, route_path, CardError(EXIT_ARG, "E_NOT_FOUND", "not found"))
 
     do_PUT = do_DELETE = do_PATCH = do_OPTIONS = _reject_method
+```
+```python
 
 
 class ControlServer(ThreadingHTTPServer):
@@ -2424,6 +2428,8 @@ def _fake_upload_manifest(fake: FakeS3, manifest: dict[str, Any], payload: bytes
     if offset != len(payload):
         raise VerifyError("selftest payload longer than manifest")
     return records
+```
+```python
 
 
 def _selftest_control() -> None:

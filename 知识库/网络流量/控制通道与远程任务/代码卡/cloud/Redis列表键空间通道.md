@@ -1,5 +1,5 @@
 # Redis List/键空间 C2 通道（认证、TTL、命名空间伪装的测试环境）（R-C2X-126）
-语言/运行时：Python 3.11+（单文件 `redis_list_channel.py`；`--selftest`/`--emit-config` 仅用标准库，`--controller`/`--run` 需 `redis-py` 5.x；服务端为 Redis 7.2+ 测试实例） ｜ 平台与架构：Linux/Windows/macOS（x86_64/arm64，纯 Python 跨平台；生成的 `redis.conf` 与 `users.acl` 供本机或隔离靶场 Redis 7.2+ 使用） ｜ 依赖与版本：Python 3.11+ 标准库；`redis-py` 5.x（PyPI 包名 `redis`，安装 `python3 -m pip install "redis>=5.0,<6"`，离线安装前核对 PyPI 公布的 SHA-256）；Redis 7.2+（`BLMOVE`、`ACL DRYRUN`、TLS/ACL 按 Redis 7.2 官方命令文档核对）；`redis-cli` 7.2+ 与 `openssl` 3.5 LTS（自建测试 CA 与证书） ｜ 前提与权限：仅已授权隔离靶场或本机回环；自建测试 CA、服务端与客户端证书；`redis.conf` 关闭明文端口（`port 0`）、启用 `tls-port <REDIS_TLS_PORT>` 与 `tls-auth-clients yes`、`aclfile /etc/redis/users.acl`、`maxmemory-policy noeviction`；ACL 用户仅获三个键前缀与清单行指定命令，`user default off`；普通用户权限，对 `<CONFIG_FILE>` 与 `--emit-config` 输出目录有读写权限；口令经 `CSKF_REDIS_PASS` 运行时注入，不写入源码与提交文件 ｜ 动作：渲染并校验 `redis.conf` 与 `users.acl` → 用 `redis-cli --tls --cacert <CA_PEM> ACL DRYRUN` 校验授权 → 控制器 `LPUSH <NS>:tasks:<IMPLANT_ID> <TASK_JSON>`、`LTRIM ... 0 <MAX_QUEUE-1>`、`EXPIRE ... <TTL>` → 客户端 `redis.Redis(host, port, ssl=True, ssl_ca_certs=<CA_PEM>, ssl_certfile=<CLIENT_CERT>, ssl_keyfile=<CLIENT_KEY>, username=<REDIS_USER>, password=<REDIS_PASS>)` 循环 `BLMOVE <NS>:tasks:<IMPLANT_ID> <NS>:processing:<IMPLANT_ID> LEFT RIGHT 15` 原子取任务 → 按 `task_id` 幂等执行受限教学任务 → `LREM <NS>:processing:<IMPLANT_ID> 1 <TASK_JSON>`、`RPUSH <NS>:results:<IMPLANT_ID> <RESULT_JSON>` 并 `EXPIRE`；空队列重试、断线退避、测试后 `DEL` 限定键并轮换 ACL 口令 ｜ 占位符：`<REDIS_HOST>`、`<REDIS_TLS_PORT>`、`<NS>`、`<IMPLANT_ID>`、`<REDIS_USER>`、`<REDIS_PASS>`、`<CA_PEM>`、`<SERVER_CERT>`、`<SERVER_KEY>`、`<CLIENT_CERT>`、`<CLIENT_KEY>`、`<TTL>`、`<MAX_QUEUE>`、`<TASK_JSON>`、`<CONFIG_FILE>`、`<LOG_LEVEL>` ｜ 证据状态：文档核对
+语言/运行时：Python 3.11+（单文件 `redis_list_channel.py`；`--selftest`/`--emit-config` 仅用标准库，`--controller`/`--run` 需 `redis-py` 5.x；服务端为 Redis 7.2+ 测试实例） ｜ 平台与架构：Linux/Windows/macOS（x86_64/arm64，纯 Python 跨平台；生成的 `redis.conf` 与 `users.acl` 供本机或隔离靶场 Redis 7.2+ 使用） ｜ 依赖与版本：Python 3.11+ 标准库；`redis-py` 5.x（PyPI 包名 `redis`，安装 `python3 -m pip install "redis>=5.0,<6"`，离线安装前核对 PyPI 公布的 SHA-256）；Redis 7.2+（`BLMOVE`、`ACL DRYRUN`、TLS/ACL 按 Redis 7.2 官方命令文档核对）；`redis-cli` 7.2+ 与 `openssl` 3.5 LTS（自建测试 CA 与证书） ｜ 前提与权限：仅已授权隔离靶场或本机回环；自建测试 CA、服务端与客户端证书；`redis.conf` 关闭明文端口（`port 0`）、启用 `tls-port <REDIS_TLS_PORT>` 与 `tls-auth-clients yes`、`aclfile /etc/redis/users.acl`、`maxmemory-policy noeviction`；ACL 用户仅获三个键前缀与清单行指定命令，`user default off`；普通用户权限，对 `<CONFIG_FILE>` 与 `--emit-config` 输出目录有读写权限；口令经 `CSKF_REDIS_PASS` 运行时注入，不写入源码与提交文件 ｜ 动作：渲染并校验 `redis.conf` 与 `users.acl` → 用 `redis-cli --tls --cacert <CA_PEM> ACL DRYRUN` 校验授权 → 控制器 `LPUSH <NS>:tasks:<IMPLANT_ID> <TASK_JSON>`、`LTRIM ... 0 <MAX_QUEUE_INDEX>`、`EXPIRE ... <TTL>` → 客户端 `redis.Redis(host, port, ssl=True, ssl_ca_certs=<CA_PEM>, ssl_certfile=<CLIENT_CERT>, ssl_keyfile=<CLIENT_KEY>, username=<REDIS_USER>, password=<REDIS_PASS>)` 循环 `BLMOVE <NS>:tasks:<IMPLANT_ID> <NS>:processing:<IMPLANT_ID> LEFT RIGHT 15` 原子取任务 → 按 `task_id` 幂等执行受限教学任务 → `LREM <NS>:processing:<IMPLANT_ID> 1 <TASK_JSON>`、`RPUSH <NS>:results:<IMPLANT_ID> <RESULT_JSON>` 并 `EXPIRE`；空队列重试、断线退避、测试后 `DEL` 限定键并轮换 ACL 口令 ｜ 占位符：`<REDIS_HOST>`、`<REDIS_TLS_PORT>`、`<NS>`、`<IMPLANT_ID>`、`<REDIS_USER>`、`<REDIS_PASS>`、`<CA_PEM>`、`<SERVER_CERT>`、`<SERVER_KEY>`、`<CLIENT_CERT>`、`<CLIENT_KEY>`、`<TTL>`、`<MAX_QUEUE>`、`<MAX_QUEUE_INDEX>`、`<TASK_JSON>`、`<CONFIG_FILE>`、`<LOG_LEVEL>` ｜ 证据状态：文档核对
 
 ## 用途与边界
 
@@ -22,7 +22,7 @@
 2. **ACL 文件方向、键前缀与命令集合。** `user default off` 禁用默认用户；`user <REDIS_USER> on ><REDIS_PASS> ~<NS>:tasks:<IMPLANT_ID>:* ~<NS>:processing:<IMPLANT_ID>:* ~<NS>:results:<IMPLANT_ID>:* +ping +quit +blmove +lrem +lpush +rpush +lrange +ltrim +expire +ttl` 中的 `>` 表示追加口令（Redis 7.2 中以 `>` 开头加密码、`<` 移除，`#` 后为哈希），`~pattern` 是键名 glob 白名单。易错点：`BLMOVE` 的源键与目标键**都**必须通过键模式校验，因此 `tasks` 与 `processing` 两个前缀都要列出；`LTRIM`/`EXPIRE`/`TTL` 作用于具体键名，同样需要对应前缀；`DEL` 未授予客户端，测试后由管理员用 `DEL` 删除限定键。`<NS>` 与 `<IMPLANT_ID>` 只用 `[A-Za-z0-9_-]` 与 16 位小写十六进制，避免 `*`、`?`、`[`、`]`、`\` 等 ACL glob 元字符扩大授权范围。
 3. **`ACL DRYRUN` 的调用者权限与 mTLS 参数。** `redis-cli --tls --cacert <CA_PEM> ACL DRYRUN <REDIS_USER> BLMOVE <KEY> <KEY> LEFT RIGHT 1` 逐条验证「该用户执行该命令是否被允许」，返回 `OK` 或带拒绝原因的错误；`DRYRUN` 不执行命令、不改键空间，但**调用者**必须持有 `+acl`（`default off` 下不能用默认用户调用，需另设仅回环的靶场管理员账号），且因 `tls-auth-clients yes` 必须同时给 `redis-cli` 传 `--cert <CLIENT_CERT> --key <CLIENT_KEY>`。管理员口令经 `REDISCLI_AUTH` 环境变量传入，不放在命令行 argv。本卡 `--controller --acl-dryrun` 会先对 `BLMOVE`、`LPUSH`、`LTRIM`、`EXPIRE`、`RPUSH`、`LREM`、`LRANGE`、`TTL` 逐条做只读 DRYRUN，任一拒绝即退出 4（`E_AUTH`/`E_PERM`），避免半路写入任务。
 4. **`redis-py` 5.x 的 TLS 构造与常见权限坑。** 客户端按清单行使用 `redis.Redis(host=<REDIS_HOST>, port=<REDIS_TLS_PORT>, ssl=True, ssl_ca_certs=<CA_PEM>, ssl_certfile=<CLIENT_CERT>, ssl_keyfile=<CLIENT_KEY>, username=<REDIS_USER>, password=<REDIS_PASS>)`；`redis-py` 5.x 默认 `ssl_cert_reqs="required"`，本卡另显式设 `ssl_check_hostname=True`（服务端证书 SAN 必须匹配 `<REDIS_HOST>`），不提供 `<INSECURE>` 开关。易错点一：`client_name=` 会让 `redis-py` 在连接时发送 `CLIENT SETNAME`，而 `<REDIS_USER>` 未获 `+client|setname`，会直接触发 `NOPERM`；因此本卡**不设置** `client_name`，`CLIENT LIST` 中该连接的 `name` 字段为空，仅能通过 `addr`、`idle`、`cmd=blmove` 与 `lib-name=redis-py` 观察。易错点二：`socket_timeout` 必须大于 `BLMOVE` 的 15 秒阻塞时间（本卡取 25 秒），否则长轮询会被本地读超时切断。
-5. **控制器 `LPUSH` + `LTRIM` + `EXPIRE` 的顺序与语义。** `LPUSH <NS>:tasks:<IMPLANT_ID> <TASK_JSON>` 把新任务插到列表头部，`LTRIM ... 0 <MAX_QUEUE-1>` 截断尾部超出上限的旧任务（列表长度上界为 `<MAX_QUEUE>`），`EXPIRE ... <TTL>` 刷新整个键的过期时间；顺序不能颠倒，否则新任务可能被 `LTRIM` 裁掉或旧 TTL 未刷新。`TTL` 须大于 `BLMOVE` 超时与单次执行耗时之和，本卡要求 `<TTL>` ≥ 20 秒。
+5. **控制器 `LPUSH` + `LTRIM` + `EXPIRE` 的顺序与语义。** `LPUSH <NS>:tasks:<IMPLANT_ID> <TASK_JSON>` 把新任务插到列表头部，`LTRIM ... 0 <MAX_QUEUE_INDEX>` 截断尾部超出上限的旧任务（列表长度上界为 `<MAX_QUEUE>`），`EXPIRE ... <TTL>` 刷新整个键的过期时间；顺序不能颠倒，否则新任务可能被 `LTRIM` 裁掉或旧 TTL 未刷新。`TTL` 须大于 `BLMOVE` 超时与单次执行耗时之和，本卡要求 `<TTL>` ≥ 20 秒。
 6. **`BLMOVE` 原子领取与 `LREM` 精确回执。** `BLMOVE <NS>:tasks:<IMPLANT_ID> <NS>:processing:<IMPLANT_ID> LEFT RIGHT 15` 从 `tasks` 头部弹出并从 `processing` 尾部推入，是原子操作；空队列等待 15 秒后返回 `None`，进入空队列重试（`poll.empty`）。客户端保留 `BLMOVE` 返回的**原始字符串**，执行完成后用 `LREM <NS>:processing:<IMPLANT_ID> 1 <TASK_JSON>` 精确删除一个匹配元素；`LREM` 按序列化字节逐字匹配，若控制器与客户端对 JSON 的空格/键序处理不同则会匹配失败，故本卡全链路只传原始 JSON 字符串，不重新序列化后再 `LREM`。`LREM` 返回 0 记 `ack.missing`（`WARN`）而不使进程退出，因为 `processing` 的 TTL 可能已先一步到期。
 7. **任务 ID 幂等与结果回传。** 每个 `TASK_JSON` 含 16 位小写十六进制 `task_id`；客户端用有界缓存（512 条）记录已处理 ID，重复投递时不再执行 `ping`/`echo`，而是复用缓存结果并记 `task.dedup`。结果用 `RPUSH <NS>:results:<IMPLANT_ID> <RESULT_JSON>` 尾部追加并 `EXPIRE ... <TTL>`；控制器用 `LRANGE <NS>:results:<IMPLANT_ID> 0 -1` 读取后逐条 `LREM ... 1 <RESULT_JSON>` 消费（不用 `LTRIM key 1 0` 整表清空，以免删掉读取期间并发写入的新结果）。`RESULT_JSON` 只含 `v`、`type`、`task_id`、`rc`、`err`、`data`、`ts`，不含凭据、载荷原文或私钥。
 8. **空队列重试、断线退避与错误分类。** `BLMOVE` 返回 `None` 是正常空转，按 `DEBUG` 记 `poll.empty` 并继续下一轮；`redis.exceptions.AuthenticationError` 或 `ResponseError` 含 `NOAUTH`/`WRONGPASS`/`NOPERM` 归 `E_AUTH`/`E_PERM`（4）并终止，不无限重试；`ConnectionError`/`TimeoutError` 按 1→2→4…封顶 120 秒指数退避，连续 8 次失败退出 2（`E_NET`）；`OOM` 归 `E_INTERNAL`（2）；`--max-seconds` 到点或 Ctrl+C 正常退出 0。`--run` 与 `--controller` 四选一模式互斥，未选或多选按 `E_ARG`（1）退出。
@@ -46,7 +46,7 @@
 | `<CLIENT_CERT>`（本卡新增） | path，默认 `./certs/client.crt` | `client_cert` | `CSKF_CLIENT_CERT` | `--client-cert` | 测试客户端证书 PEM，由 `<CA_PEM>` 签发；`ssl_certfile` 与 `redis-cli --cert` 共用 |
 | `<CLIENT_KEY>`（本卡新增） | path，默认 `./certs/client.key` | `client_key` | `CSKF_CLIENT_KEY` | `--client-key` | 测试客户端私钥 PEM，由 `<CA_PEM>` 签发；`ssl_keyfile` 与 `redis-cli --key` 共用，不提交 |
 | `<TTL>`（本卡新增） | uint32 秒，默认 `300`，范围 20–86400 | `ttl` | `CSKF_TTL` | `--ttl` | `EXPIRE` 的键过期秒数；须大于 `BLMOVE` 15 秒超时与单次执行耗时之和 |
-| `<MAX_QUEUE>`（本卡新增） | uint32，默认 `64`，范围 1–10000 | `max_queue` | `CSKF_MAX_QUEUE` | `--max-queue` | `LTRIM ... 0 <MAX_QUEUE-1>` 的 `tasks` 队列长度上限，结果队列回传时亦按此上限截断 |
+| `<MAX_QUEUE>`（本卡新增） | uint32，默认 `64`，范围 1–10000 | `max_queue` | `CSKF_MAX_QUEUE` | `--max-queue` | `LTRIM ... 0 <MAX_QUEUE_INDEX>` 的 `tasks` 队列长度上限，结果队列回传时亦按此上限截断 |
 | `<CONFIG_FILE>`（D02 2.4） | path，默认 `./cskf.json` | —（入口，不在 JSON 内） | `CSKF_CONFIG` | `--config` | 可选 JSON 配置；≤1 MiB、UTF-8 无 BOM、顶层对象、拒绝重复键与 `NaN`/`Infinity`；显式指定但不存在退出 1 |
 | `<LOG_LEVEL>`（D02 2.4） | enum，默认 `INFO` | `log_level` | `CSKF_LOG_LEVEL` | `--log-level` | `DEBUG`/`INFO`/`WARN`/`ERROR`；低于阈值不输出；`poll.empty` 为 `DEBUG` |
 
@@ -93,6 +93,10 @@ aclfile ./lab-redis/users.acl
 maxmemory-policy noeviction
 loglevel notice
 ```
+条件：仅在隔离靶场；`bind` 取 `<REDIS_HOST>`（默认回环），`port 0` 关闭明文端口，跨机测试须在防火墙限定测试客户端网段访问 `<REDIS_TLS_PORT>`；证书路径含空白或 `..` 时配置校验退出 1。
+检测/噪声：`redis.conf` 写盘会被文件完整性监控记录，启动日志出现 `ACL loaded from file` 与 TLS 监听信息；测试前先确认 6380 未被既有实例占用。
+
+ACL 示例由 `--emit-config` 与 `redis.conf` 一同写出，仅授予最小权限账号三个键前缀与十条命令：
 
 ```acl
 user default off
@@ -106,11 +110,16 @@ user cskf-lab-user on ><REDIS_PASS> ~cskf-lab:tasks:a1b2c3d4e5f60718:* ~cskf-lab
 ```json
 {"v":1,"task_id":"0f1e2d3c4b5a6978","command":"ping"}
 ```
+条件：任务只能由持 `LPUSH` 权限的测试操作端或控制器写入；客户端只接受 `ping` 与不超过 8192 字符的 `echo`；`task_id` 必须匹配 `^[0-9a-f]{16}$`，`v` 必须为 1；`LREM` 使用 `BLMOVE` 返回的原始字符串，故任务 JSON 序列化后不再改写。
+检测/噪声：测试实例 `MONITOR` 与 slowlog 可见 `LPUSH` 参数及 `<NS>:tasks:<IMPLANT_ID>` 键前缀；载荷为 UTF-8 JSON 且不含凭据。
+
+对应的结果 JSON 示例（由客户端 `RPUSH` 回传）：
 
 ```json
 {"v":1,"type":"result","task_id":"0f1e2d3c4b5a6978","rc":0,"err":"E_OK","data":"pong","ts":1797984000000}
 ```
-条件：任务只能由持 `LPUSH` 权限的测试操作端或控制器写入；客户端只接受 `ping` 与不超过 8192 字符的 `echo`；`task_id` 必须匹配 `^[0-9a-f]{16}$`，`v` 必须为 1；`LREM` 使用 `BLMOVE` 返回的原始字符串，故任务 JSON 序列化后不再改写。
+条件：客户端执行后用 `LREM` 清理 `processing` 键，再 `RPUSH` 结果并刷新 `<TTL>`；控制器用 `LRANGE 0 -1` 读取后逐条 `LREM` 消费。
+检测/噪声：测试实例 `MONITOR` 与 slowlog 可见 `LREM`/`RPUSH` 及 `<NS>:results:<IMPLANT_ID>` 键前缀；载荷不含凭据，实际场景应视为通道元数据而非敏感数据。
 检测/噪声：测试实例 `MONITOR` 与 slowlog 可见 `LPUSH`/`BLMOVE`/`LREM`/`RPUSH` 的参数及 `<NS>:{tasks,processing,results}:<IMPLANT_ID>` 键前缀；载荷为 UTF-8 JSON，不含凭据；若被用于真实场景应视为通道元数据而非敏感数据。
 
 `stderr` 日志按 D02 第 4 节输出 UTF-8 无 BOM JSON Lines，不新增固定字段：`ts`（RFC 3339 UTC 毫秒带 `Z`）、`level`、`component`（固定 `redisc2`）、`event`、`session_id`（`<IMPLANT_ID>` 或空串）、`task_id`（16 位小写十六进制或 `""`）、`rc`（0–4）、`msg`（单行 ≤256 字符），可选 `err`、`remote_addr`、`bytes`、`duration_ms`；单条 ≤4 KiB。主要事件：`config.loaded`、`config.unknown`、`emit.config`、`emit.acl`、`selftest.begin`、`selftest.ok`、`acl.dryrun`、`controller.enqueue`、`controller.result`、`controller.done`、`connect.attempt`、`connect.ok`、`poll.empty`、`task.recv`、`task.dedup`、`task.rejected`、`task.done`、`ack.missing`、`result.published`、`disconnect`、`reconnect.scheduled`、`run.done`、`fatal`。以下为虚构时间戳与示意数值的日志片段（不是实测输出）：
@@ -993,7 +1002,7 @@ def acl_dryrun_checks(cfg: ChannelConfig, admin_user: str) -> None:
 
 ### 9. 控制器任务下发与结果回收
 
-本段实现 `controller_enqueue`、`controller_drain` 与 `run_controller`：按 `LPUSH → LTRIM 0 <MAX_QUEUE-1> → EXPIRE <TTL>` 顺序下发任务，再按 `LRANGE 0 -1` 与逐条 `LREM ... 1 <RESULT_JSON>` 消费结果；`--controller --acl-dryrun` 在写任务前先做只读授权校验，避免半路写入孤立任务。
+本段实现 `controller_enqueue`、`controller_drain` 与 `run_controller`：按 `LPUSH → LTRIM 0 <MAX_QUEUE_INDEX> → EXPIRE <TTL>` 顺序下发任务，再按 `LRANGE 0 -1` 与逐条 `LREM ... 1 <RESULT_JSON>` 消费结果；`--controller --acl-dryrun` 在写任务前先做只读授权校验，避免半路写入孤立任务。
 
 ```python
 # redis_list_channel.py 第 9/13 段：控制器任务下发与结果回收
@@ -1384,7 +1393,7 @@ if __name__ == "__main__":
 | `--help` | 打印用法，不解析配置、不导入 `redis-py` | 0 | `E_OK` |
 | `--selftest` | 纯标准库内存自检：渲染指令、ACL 白名单、控制器/客户端命令序列、幂等、空队列、错误分类与退避；`stdout` 输出 `self-check ok` | 0 | `E_OK`（`selftest.begin`/`selftest.ok`）；断言失败 3 `E_VERIFY` |
 | `--emit-config <DIR>` | 写出 `redis.conf` 与 0600 权限 `users.acl`，含 `port 0`、`tls-port`、mTLS、ACL 与 `noeviction` | 0 | `E_OK`（`emit.config`/`emit.acl`） |
-| `--controller` 下发与回收 | `LPUSH`→`LTRIM ... 0 <MAX_QUEUE-1>`→`EXPIRE` 下发，`LRANGE 0 -1` + 逐条 `LREM` 回收结果 | 0 | `E_OK`（`controller.enqueue`/`controller.result`/`controller.done`） |
+| `--controller` 下发与回收 | `LPUSH`→`LTRIM ... 0 <MAX_QUEUE_INDEX>`→`EXPIRE` 下发，`LRANGE 0 -1` + 逐条 `LREM` 回收结果 | 0 | `E_OK`（`controller.enqueue`/`controller.result`/`controller.done`） |
 | `--run` 正常长轮询 | 循环 `BLMOVE ... LEFT RIGHT 15`，空队列 `poll.empty` 后重试；领取后 `EXPIRE`、`LREM`、`RPUSH`、`EXPIRE` | 0 | `E_OK`（`poll.empty`/`task.recv`/`result.published`/`run.done`） |
 | 重复 `task_id` 任务 | 缓存命中，跳过执行与结果回传，仅 `LREM` 清理 `processing` | 0 | `E_OK`（`task.dedup`） |
 | `LREM processing` 返回 0 | 记 `ack.missing` 并继续，不使进程退出（TTL 可能已先到期） | 0 | `E_OK`（`ack.missing`） |

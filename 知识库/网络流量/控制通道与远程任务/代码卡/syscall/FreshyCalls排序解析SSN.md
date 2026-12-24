@@ -1209,7 +1209,7 @@ void SaveCacheFile(const std::string& path, const std::string& text) {
 
 ### 12. 内存合成 PE 模型（用于确定性离线自检）
 
-本段定义 `SynthNtdll`：在 `std::vector<uint8_t>` 中构造带合法 DOS/NT/节头与导出目录的合成映像，含 18 个按 `0x20` 等距、SSN 从 0 递增的服务桩、对应的 `Nt*`/`Zw*` 同址别名对、两个非系统调用黑名单导出、`NtdllHelper` 前缀导出与转发导出。该内存缓冲区可直接交给第 7–10 段同一套解析器运行。
+本段定义 `SynthNtdll`：在 `std::vector<std::uint8_t>` 中构造带合法 DOS/NT/节头与导出目录的合成映像，含 18 个按 `0x20` 等距、SSN 从 0 递增的服务桩、对应的 `Nt*`/`Zw*` 同址别名对、两个非系统调用黑名单导出、`NtdllHelper` 前缀导出与转发导出。该内存缓冲区可直接交给第 7–10 段同一套解析器运行。
 
 ```cpp
 // freshycalls_ssn.cpp 第 12/14 段：内存合成 PE 模型（用于确定性离线自检）

@@ -1293,6 +1293,8 @@ func digitsOnly(s string) string {
 	}
 	return b.String()
 }
+```
+```go
 
 // getNoncesFromURL 复现 http.go:389-418：先扫查询参数名长度匹配的 values[0]，再扫每个路径段。
 func getNoncesFromURL(u *url.URL, length int) ([]uint64, error) {
@@ -1460,6 +1462,8 @@ func unmarshalEnvelope(in []byte) (*pbEnvelope, error) {
 	}
 	return e, nil
 }
+```
+```go
 
 type session struct {
 	id    string
@@ -1633,6 +1637,8 @@ func (s *demoServer) pollHandler(w http.ResponseWriter, r *http.Request, sess *s
 		logLine("INFO", "poll.timeout", sess.id, 0, "poll timeout 204", "")
 	}
 }
+```
+```go
 
 // handler 复现 http.go:539-590：先按 Cookie 找会话；命中走认证分支（无有效 nonce 关会话），否则按匿名分支。
 func (s *demoServer) handler(w http.ResponseWriter, r *http.Request) {

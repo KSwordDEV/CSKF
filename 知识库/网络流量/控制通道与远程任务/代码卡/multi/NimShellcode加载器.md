@@ -24,6 +24,9 @@ let h = CreateThread(nil, 0, cast[LPTHREAD_START_ROUTINE](buf), nil, 0, nil)
 discard WaitForSingleObject(h, INFINITE)
 ```
 
+条件：仅在隔离靶场教学对照阅读，`sc` 为已读入内存的非空自备测试字节序列；本段仅示意最小调用顺序，错误处理与页释放见下方分段源码。
+检测/噪声：编译后运行将产生当前进程内 `VirtualAlloc`/`VirtualProtect`（RW→RX）页保护变化与 `CreateThread` 线程创建遥测，不跨进程。
+
 3. **`const sc {.emit? }` 与 `staticRead("<SHELLCODE_BIN>")` 的差别**。Nim 的 `{.emit.}` 编译指示可以把 C 片段直接嵌入生成的 C 代码，`{.emit? }` 形式只在声明被使用时发射；常见写法是把字节数组声明为 `const sc {.emit? }` 或 `const sc: array[...]`，但手写数组要求预先知道长度且难以维护。改用 `staticRead("<SHELLCODE_BIN>")` 时，编译器在编译期读取文件字节并生成字符串字面量，`<SHELLCODE_BIN>` 是构建期替换的路径占位符，不写死真实载荷路径。本卡用 `CSKF_SHELLCODE_BIN` 字符串常量承载该路径（`{.strdefine.}` 可由 `-d:CSKF_SHELLCODE_BIN=...` 覆盖），配合 `-d:cskfEmbed` 启用 `staticRead`；编译期嵌入意味着字节留在最终 PE 的只读/数据段，属于静态可提取特征。未启用 `-d:cskfEmbed` 时走 `<SHELLCODE_FILE>` 运行期读取，便于只分发一份加载器而不把载荷编进镜像。
 4. **`VirtualAlloc` 与 `copyMem` 的顺序依赖**。`MEM_COMMIT or MEM_RESERVE` 一步完成保留与提交，返回 `PAGE_READWRITE` 的私有页；先 `copyMem` 后改保护是因为 RW 页可直接写，若先设 `PAGE_EXECUTE_READ` 再写会触发访问违例。`copyMem` 第三个参数是**字节数**，对 `seq[byte]` 等于 `sc.len`；`unsafeAddr sc[0]` 要求 `sc` 非空，因此 `loadShellcode` 在进入本链前拒绝 0 字节输入。`VirtualAlloc` 返回 `nil` 时按 `GetLastError()` 区分权限错误（4 / `E_PERM`）与内部错误（2 / `E_INTERNAL`），不继续执行 `copyMem`。
 5. **`VirtualProtect` 的旧保护与 `discard` 风险**。清单行中 `discard VirtualProtect(buf, sc.len.csize_t, PAGE_EXECUTE_READ, addr old)` 忽略 `BOOL` 返回值；若页保护因策略（CFG/ACG、EDR 钩子、内存限制）未能切换，随后 `CreateThread` 会在不可执行页上启动并立即抛出 `STATUS_ACCESS_VIOLATION`。教学实现检查返回值，并在失败时记 `mem.protect_failed`、由 `run` 的清理路径释放刚分配的 RW 页。`var old: DWORD` 保存原始保护值，本卡在线程结束后释放整页而非写回 `old`，因为 `VirtualFree(..., MEM_RELEASE)` 直接回收地址空间；若改成常驻内存并恢复保护，才需要把 `old` 传回 `VirtualProtect`。

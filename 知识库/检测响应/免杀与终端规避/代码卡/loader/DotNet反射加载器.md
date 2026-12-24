@@ -67,6 +67,8 @@
   "mode": "entrypoint"
 }
 ```
+条件：仅作字段与格式示例，配置只放回环与靶场路径，不含真实地址、令牌或凭据；实际使用时按四层优先级注入自备无害程序集与本地测试路径，用完删除，不提交入库。
+检测/噪声：读取配置文件本身不产生系统遥测；未知字段只在 `WARN` 记一次计数，不打印字段名与字段值。
 
 退出码取 D02 第 5.1 节分类值 `0`–`4`，进程退出码与日志 `rc` 数值一致，短码用 `err` 字符串传递：
 
@@ -101,6 +103,8 @@
 {"ts":"2026-12-22T08:00:00.123Z","level":"INFO","component":"dotnet-loader","event":"bytes.read","session_id":"","task_id":"","rc":0,"msg":"assembly bytes read from embedded resource","bytes":4096}
 {"ts":"2026-12-22T08:00:00.140Z","level":"INFO","component":"dotnet-loader","event":"assembly.loaded","session_id":"","task_id":"","rc":0,"msg":"Assembly.Load(byte[]) returned metadata: sha256[0:8]=00000000"}
 ```
+条件：仅作格式与字段示例，不写真实主机、路径、地址与运行记录；需要留存时由调用方重定向到受控文件，用完删除，不提交入库。
+检测/噪声：日志是本程序自产记录，不是系统遥测；载荷只记字节数与 SHA-256 前 8 位十六进制，不打印程序集内容。
 
 构建：`csc /nologo /target:exe /define:CSKF_NETFX /out:DotNet反射加载器.exe DotNet反射加载器.cs`（.NET Framework 4.8 `csc` 4.8.x，`mscorlib.dll`/`System.dll` 内置；资源分支追加 `/resource:"CSKF.Embedded.Assembly,<自备无害程序集路径>"`）；或 `dotnet new console -n CskfLoader -f net10.0 && cp DotNet反射加载器.cs CskfLoader/Program.cs && dotnet build CskfLoader -c Release`（.NET SDK 10.0.16，`net10.0`；加 `/p:DefineConstants=CSKF_LEGACY_WEBCLIENT` 可对照 `WebClient.DownloadData`）；编译产物与样例程序集不入库。
 

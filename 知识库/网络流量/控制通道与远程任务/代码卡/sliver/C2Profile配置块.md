@@ -67,7 +67,7 @@
   "c2_host": "127.0.0.1",
   "http_port": 18080,
   "profile_name": "cskf-lab-http",
-  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Safari/537.36",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/10.0.0.0 Safari/537.36",
   "beacon_interval": 60,
   "jitter": 20,
   "log_level": "INFO"

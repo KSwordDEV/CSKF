@@ -97,9 +97,10 @@ WinHTTP 在 `WinHttpOpen`/`WinHttpSendRequest`/`WinHttpReceiveResponse` 内部�
 
 ## 代码单元：完整可编译源码
 
-下面一个代码块是完整自包含的单文件 C++17 源码，保存为 `原始HTTP11_beacon.cpp`（UTF-8 无 BOM），可直接由 MSVC x64 编译，不依赖任何自定义头文件或第三方库；注释逐段说明协议格式、套接字选项、输入来源与错误分支。
+下面按职责分为 6 段连续代码块，按序拼合（去掉各块首行段标注注释）即得完整自包含的单文件 C++17 源码，保存为 `原始HTTP11_beacon.cpp`（UTF-8 无 BOM），可直接由 MSVC x64 编译，不依赖任何自定义头文件或第三方库；注释逐段说明协议格式、套接字选项、输入来源与错误分支。
 
 ```cpp
+// 原始HTTP11_beacon.cpp 第 1/6 段：文件头、编译期默认宏、错误类型与日志辅助
 // 原始HTTP11_beacon.cpp — R-C2X-52 基于 WinSock 的原始 HTTP/1.1 beacon（C++17 / MSVC x64）
 // 输入：命令行 > CSKF_* 环境变量 > JSON 配置文件 > 编译期默认宏（D02 第 3 节）
 // 输出：GET <URI_GET> 拼装请求、可选 POST <URI_POST> 探测体回传、stderr JSON Lines 日志
@@ -231,7 +232,9 @@ void log_line(const char* level, const char* event, int rc, const std::string& m
   line += "}";
   std::fprintf(stderr, "%s\n", line.c_str()); std::fflush(stderr);
 }
-
+```
+```cpp
+// 原始HTTP11_beacon.cpp 第 2/6 段：最小严格 JSON 对象解析器
 // 四、最小严格 JSON 对象解析器：读取 cskf.json，拒绝 BOM、非法 UTF-8、重复键、顶层非对象。
 int hex_digit(char c) {  // 供 \uXXXX 与 chunked 块长共用
   if (c >= '0' && c <= '9') return c - '0';
@@ -326,7 +329,9 @@ class JsonObjParser {  // 最小严格 JSON 对象解析器：拒 BOM、非法 U
     return false;
   }
 };
-
+```
+```cpp
+// 原始HTTP11_beacon.cpp 第 3/6 段：配置结构、命令行、四层合并与 HTTP 请求拼装
 // 五、配置结构、命令行与四层合并（D02 第 3.2 节）
 struct Config {
   std::string config_path = CSKF_CONFIG_DEFAULT;
@@ -475,6 +480,9 @@ std::string build_post_request(const Config& cfg, const std::string& body) {
          "Content-Type: application/json;charset=utf-8\r\nContent-Length: " +
          std::to_string(body.size()) + "\r\n\r\n" + body;
 }
+```
+```cpp
+// 原始HTTP11_beacon.cpp 第 4/6 段：RAII 守卫、非阻塞 connect 与带缓冲的 recv 读取器
 // 七、RAII 守卫：所有错误分支返回都保证 closesocket 与 WSACleanup。
 struct WsaGuard { bool started = false; ~WsaGuard() { if (started) WSACleanup(); } };
 struct SocketGuard {
@@ -591,7 +599,9 @@ class HttpReader {
     else if (pos_ >= 4096) { buf_.erase(0, pos_); pos_ = 0; }
   }
 };
-
+```
+```cpp
+// 原始HTTP11_beacon.cpp 第 5/6 段：HTTP/1.1 状态行、头部与体边界解析
 // 十、HTTP/1.1 状态行、头部与体边界解析（RFC 9110/9112，D03 §4.1）
 struct HttpResponse {
   int status = 0; std::string body;
@@ -700,7 +710,9 @@ Failure classify_status(int status) {
   if (status >= 300 && status <= 399) return make_fail(3, "E_VERIFY", "redirect not followed");
   return make_fail(3, "E_VERIFY", "HTTP 4xx or unexpected status");
 }
-
+```
+```cpp
+// 原始HTTP11_beacon.cpp 第 6/6 段：休眠、jitter、退避与主循环
 // 十一、休眠、jitter 与 1s/2s/4s 指数退避
 void wait_ms(uint64_t ms) {
   while (ms > 0 && !g_stop.load()) { DWORD slice = static_cast<DWORD>(std::min<uint64_t>(ms, kSleepSliceMs)); Sleep(slice); ms -= slice; }

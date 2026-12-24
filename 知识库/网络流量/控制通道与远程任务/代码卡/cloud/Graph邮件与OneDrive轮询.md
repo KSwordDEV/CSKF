@@ -1750,6 +1750,8 @@ def make_mock_handler(state: MockState) -> type:
                 self._json(201, {"name": session["name"], "size": total, "eTag": '"mock-out-etag-1"'})
             else:
                 self._json(202)
+```
+```python
 
         def _dispatch(self, method: str) -> None:
             """分发：令牌/上传端点免 Bearer；Graph 路由先注入故障再校验 Bearer 并匹配路径。"""

@@ -494,6 +494,9 @@ private:
         }
         return false;
     }
+```
+```cpp
+    // WinHTTP系统代理认证链.cpp 第 4/13 段（续）：JSON 数字词法、字面量与顶层对象解析
     // parseNumber：按 RFC 8259 校验数字词法并保存原始文本；禁止前导零、空小数与空指数。
     bool parseNumber(std::string& out) {
         size_t start = p_;

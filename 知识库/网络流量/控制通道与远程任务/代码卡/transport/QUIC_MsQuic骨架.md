@@ -48,9 +48,10 @@ HTTP/3 走 UDP 443，出站需防火墙放行 UDP；服务端须在 UDP 443 监�
 日志按 D02 第 4 节 JSON Lines（UTF-8 无 BOM、单行 ≤4 KiB）写 `stderr`，配置 `<LOG_FILE>` 时同时追加到文件；`component` 固定 `quic-beacon`。固定字段 `ts`（RFC 3339 UTC 毫秒，带 `Z`）、`level`、`component`、`event`、`session_id`、`task_id`、`rc`、`msg`；可选字段 `err`、`remote_addr`（`IP:端口`）、`bytes`、`duration_ms`。退出码与短码按 D02 第 5 节：`0` `E_OK`、`1` `E_ARG`/`E_NOT_FOUND`、`2` `E_NET`/`E_TIMEOUT`/`E_RATE_LIMIT`/`E_INTERNAL`、`3` `E_VERIFY`/`E_FRAME`/`E_JSON`/`E_VERSION`/`E_TYPE`/`E_FRAG`、`4` `E_PERM`/`E_AUTH`。
 ## 代码单元
 
-下面一个代码块是 Go 1.21+ 完整单文件实现，保存为 `quic_beacon.go`（UTF-8 无 BOM），通过 `quic-go` 的 `http3.Transport` 发 GET `<URI>/healthz` 探针与 POST `<URI>/register`、`/poll`、`/result`，含四层配置合并、`--selftest` 只读自检、证书校验与清理；注释按 D03 信封与 D02 退出码写明关键步骤、参数、错误码与失败条件。
+下面按职责分为 4 段连续代码块，按序拼合（去掉各块首行段标注注释）即得 Go 1.21+ 完整单文件实现，保存为 `quic_beacon.go`（UTF-8 无 BOM），通过 `quic-go` 的 `http3.Transport` 发 GET `<URI>/healthz` 探针与 POST `<URI>/register`、`/poll`、`/result`，含四层配置合并、`--selftest` 只读自检、证书校验与清理；注释按 D03 信封与 D02 退出码写明关键步骤、参数、错误码与失败条件。
 
 ```go
+// quic_beacon.go 第 1/4 段：文件头、类型、日志、配置、TLS 与 HTTP/3 客户端构建
 // quic_beacon.go — R-C2X-54 HTTP/3/QUIC beacon 骨架（Go 1.21+，github.com/quic-go/quic-go v0.4x）
 // 调用链：loadConfig → buildTLSConfig → http3.Transport.RoundTrip → GET <URI>/healthz（探针）
 //         → POST <URI>/register（会话为空时）→ POST <URI>/poll（beacon 信封）
@@ -244,6 +245,9 @@ func bindFlags(def *config, args []string) (*config, map[string]bool, error) {
 	cli.BeaconInterval, cli.MaxFrame = uint32(interval), uint32(maxFrame)
 	return &cli, set, nil
 }
+```
+```go
+// quic_beacon.go 第 2/4 段：配置读取与合并、校验、TLS 配置与 HTTP/3 客户端构建
 func envGet(key string) (string, bool) { v, ok := os.LookupEnv(key); return v, ok && v != "" }
 func loadConfigInto(c *config, sink *logSink) error {
 	path := c.ConfigFile
@@ -426,6 +430,9 @@ func doJSON(ctx context.Context, client *http.Client, method, rawURL, token stri
 	if len(limited) > maxFrame { return resp.StatusCode, nil, dur, fail(3, "E_FRAME", "响应体超过 <MAX_FRAME>") }
 	return resp.StatusCode, limited, dur, nil
 }
+```
+```go
+// quic_beacon.go 第 3/4 段：D03 信封、注册、任务处理与单轮 beacon
 // D03 信封。rc 用指针以区分“缺省”与“成功 0”，result/error 必须显式给 rc/err。
 type envelope struct {
 	V int `json:"v"`
@@ -593,6 +600,9 @@ func round(ctx context.Context, c *config, client *http.Client, sink *logSink) e
 	sink.write("INFO", "task.recv", e.SID, e.TID, 0, "task envelope parsed", "", remote, len(body), dur.Milliseconds())
 	return handleTask(ctx, c, client, sink, e)
 }
+```
+```go
+// quic_beacon.go 第 4/4 段：可重试判断、退避、休眠与程序入口
 // isRetryable 只对网络/超时/限流/服务端暂时不可用做退避；证书、ALPN、参数、鉴权错误不重试。
 func isRetryable(err error) bool {
 	if errCode(err) != 2 { return false }

@@ -567,6 +567,8 @@ func hasParentDir(p string) bool {
 	}
 	return false
 }
+```
+```go
 
 // resolveConfig：完成四层配置合并与校验，返回 Config 或带 D02 短码的 cardError。
 func resolveConfig(args []string) (*Config, error) {
@@ -923,6 +925,8 @@ func ensureLeaf(certsDir, base, cn string, caCert *x509.Certificate, caKey *ecds
 	}
 	return pair, nil
 }
+```
+```go
 
 // ensureMaterial：服务端模式创建目录并加载或生成全部证书、服务器签名密钥与自有构建记录。
 // 失败分支：目录/文件权限失败 E_PERM，证书或密钥解析失败 E_VERIFY，随机源失败 E_INTERNAL。
@@ -2385,6 +2389,8 @@ func runOperatorListener(rt *labRuntime, ctx context.Context) (net.Listener, err
 	}()
 	return ln, nil
 }
+```
+```go
 
 // runSelftest：只读自检；验证 Envelope/Register 往返、74 字节 raw 签名与落盘分支，不监听、不联网、不写根目录。
 // 返回 0 表示全部通过，3 表示任一项失败（E_VERIFY/E_FRAME）。
