@@ -65,15 +65,11 @@
 
 | 编号 | 方向/问题 | 需要补的交付物 | 建议落点 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-AUDIT-44 | SaaS 平台专项：Okta、Salesforce、Atlassian、Snowflake | 各平台管理员角色、SAML/SCIM/API 令牌、集成与工作流滥用、审计日志与租户隔离差异 | `知识库/云与容器/云SaaS红队/SaaS平台专项/` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 移动、桌面、二进制与新兴方向
 
 | 编号 | 方向/问题 | 需要补的交付物 | 建议落点 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-AUDIT-45 | iOS 应用包（IPA）、越狱、ATS 与 dylib 注入 | IPA 结构与签名、越狱环境与检测、ATS 配置与证书固定、dylib 注入与 Keychain 访问、MASVS 对照 | `知识库/移动安全/iOS攻击面/应用包与越狱/` | 认领中（WangWei_CM，2026-12-23） |
-| R-AUDIT-46 | Thick client 桌面客户端攻击面 | 本地信任边界、更新与插件加载、IPC/本地服务、反调试与凭据缓存、抓包与协议重放条件 | `知识库/桌面客户端/ThickClient攻击面/` | 认领中（WangWei_CM，2026-12-23） |
-| R-AUDIT-47 | 智能合约安全与 Foundry PoC | Solidity/EVM 常见漏洞类、Foundry 测试与复现结构、链上证据与影响边界、审计与修复核对 | `知识库/安全开发/智能合约与区块链安全/Foundry与合约安全/` | 认领中（WangWei_CM，2026-12-23） |
 | R-AUDIT-66 | Android 无障碍服务滥用、银行木马与移动恶意样本动态行为 | 无障碍服务权限与滥用面、覆盖层/短信/通知拦截、银行木马常见行为链、样本隔离动态分析与检测遥测（逆向与固定绕过见 R-AUDIT-45） | `知识库/移动安全/安卓/恶意行为与检测/` | 认领中（WangWei_CM，2026-12-23） |
 
 ### AI、数据、隐私与密码学
@@ -306,11 +302,6 @@
 | --- | --- | --- | --- | --- | --- |
 | R-DEEP-017 | 电力/变电站 | IEC 61850 Ed.2/2.1（61850-8-1 MMS、9-2 SV、GOOSE）报文栈与 libiec61850 固定版本源码拆解；静态摘录+文档核对 | `知识库/网络流量/IoT与OT安全/电力变电站安全/机制与源码拆解.md`、`上游原文/` | 落实 R-AUDIT-67 的机制层；不重复 OPC UA 专题 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-018 | 电力/变电站 | IEC 61850 只读命令卡：MMS 端点浏览、GOOSE/SV 离线 pcap 解析（`tshark` 过滤与 GOOSE 控制块字段），靶场实测 | `知识库/网络流量/IoT与OT安全/工控协议命令卡/IEC61850.md` | R-AUDIT-67 建议落点；与 `IEC104.md` 并列 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-019 | 工业以太网/现场总线 | PROFINET v2.4 DCP/RT/IRT 帧结构、GSDML 设备描述与工程端口；机制拆解+命令卡，文档核对/靶场实测 | `知识库/网络流量/IoT与OT安全/工业以太网与现场总线/PROFINET机制与识别.md` | 补 R-OT-06 EtherNet/IP 之外的工业以太网 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-020 | 工业以太网/现场总线 | EtherCAT ESC 寄存器、CoE/FoE 邮箱与过程数据帧周期；离线抓包与只读寄存器查看，静态摘录/文档核对 | `知识库/网络流量/IoT与OT安全/工业以太网与现场总线/EtherCAT帧与邮箱.md` | 全库零覆盖；与 PROFINET 并列 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-021 | 工业以太网/现场总线 | PROFIBUS DP（RS-485 帧、GSD）与 Modbus RTU（功能码 01–06/15/16、CRC、广播）串行链路机制与网关边界，文档核对 | `知识库/网络流量/IoT与OT安全/工业以太网与现场总线/PROFIBUS与ModbusRTU.md` | 扩展仅覆盖 Modbus/TCP 的 `Modbus.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-022 | 工业以太网/现场总线 | HART 7 与 WirelessHART（IEEE 802.15.4、TDMA 时隙、会话密钥）及 ISA100.11a 安全机制对照；静态摘录 | `知识库/网络流量/IoT与OT安全/工业以太网与现场总线/HART与工业无线.md` | 全库零覆盖；补仪表层 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-023 | PLC/HMI/SCADA 平台 | Siemens TIA Portal/S7-1500/WinCC：S7comm+ 认证与会话、STEP 7 项目文件与 WinCC 审计日志字段；配置拆解与基线，文档核对 | `知识库/网络流量/IoT与OT安全/PLC与SCADA平台/SiemensTIA与WinCC.md` | 深化通用 `S7comm.md`、`PLC管理面.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-024 | PLC/HMI/SCADA 平台 | Rockwell Studio 5000/Logix 5000 与 FactoryTalk：CIP 会话/身份、FactoryTalk Directory/Audit 日志与项目文件权限，文档核对 | `知识库/网络流量/IoT与OT安全/PLC与SCADA平台/Studio5000与FactoryTalk.md` | 深化 `EtherNetIP.md`，补厂商平台层 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-025 | PLC/HMI/SCADA 平台 | Schneider EcoStruxure/Unity Pro（UMAS）与 Mitsubishi MELSEC（MC 协议、GX Works）工程协议与默认配置拆解，静态摘录/文档核对 | `知识库/网络流量/IoT与OT安全/PLC与SCADA平台/Schneider与MELSEC.md` | 全库零覆盖 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-026 | SIS 安全仪表 | IEC 61508/61511 SIL 分级、SIF 与冗余表决、SIS 与 BPCS 分离机制长文；静态摘录/文档核对 | `知识库/网络流量/IoT与OT安全/SIS安全仪表/SIL与SIS架构机制.md` | 全库零覆盖；与 Triton 案例链 R-DEEP-028 | 认领中（WangWei_CM，2026-12-23） |
