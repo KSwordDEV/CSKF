@@ -22,7 +22,7 @@ OWASP 的 DOM Clobbering 速查表给出背景与两类攻击示例（`DOM_Clobb
 | `:1843-1846` | `nodeType === processingInstruction` | 无条件移除处理指令（不受 `SAFE_FOR_XML` 限制） |
 | `:1848-1855` | `SAFE_FOR_XML && nodeType === comment && COMMENT_UNSAFE.test(data)` | 删除含 `<[/\w]`、`^-?>`、`--!?>`、`<!-$` 的注释（`regexp.ts:29-31`），对应“HTML 序列化写入但解析器提前结束”或内含标记的注释 |
 
-`FALLBACK_TAG_CLOSE`（`regexp.ts:32`）另在 `_sanitizeElements` 中针对 `<noscript>`/`<noembed>`/`<noframes>` 的 `innerHTML` 单独检查（`purify.ts:2071-2080`），防旧浏览器 fallback-tag mXSS；`ALLOW_SELF_CLOSE_IN_ATTR` 默认 `false` 拒绝属性值中的 `/>`（`purify.ts:2464-2471`，`config.ts:53-57`）；`_isUnsafeAttributeValue`（`:2332-2349`）用 `ATTR_VALUE_BREAKOUT`（`regexp.ts:35-37`）拒绝 `((--!?|])>)|</(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)` 一类值，并拒绝 `attributename` 含 `href` 的 SVG 动画属性。
+`FALLBACK_TAG_CLOSE`（`regexp.ts:32`）另在 `_sanitizeElements` 中针对 `<noscript>`/`<noembed>`/`<noframes>` 的 `innerHTML` 单独检查（`purify.ts:2071-2080`），防旧浏览器 fallback-tag mXSS；`ALLOW_SELF_CLOSE_IN_ATTR` **默认 `true`**（`purify.ts:483,767`），仅当调用方显式设为 `false` 时才在 `:2464-2471` 移除属性值中的 `/>`（旧 jQuery 3.0 mXSS 变通，`config.ts:53-57`）；`_isUnsafeAttributeValue`（`:2332-2349`）用 `ATTR_VALUE_BREAKOUT`（`regexp.ts:35-37`）拒绝 `((--!?|])>)|</(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)` 一类值，并拒绝 `attributename` 含 `href` 的 SVG 动画属性。
 
 **关键配置警告**：`SAFE_FOR_XML` 默认 `true`（`purify.ts:769`），`config.ts:199-205` 明确写明“仅当确定只处理 HTML、无 SVG/MathML 时才可设 `false`；从 `true` 改为 `false` 会导致本方式或其他方式的 XSS”。关闭它会同时关闭上面第 1、2、4 项与属性 breakout 检查。
 
@@ -65,3 +65,7 @@ OWASP 的 DOM Clobbering 速查表给出背景与两类攻击示例（`DOM_Clobb
 | 自定义 hook 顺序 | `_isUnsafeNode` 在 `uponSanitizeElement` 之后、`afterSanitizeElements` 之前（`:2032-2094`）；hook 分离节点后 `_handleHookDetachedNode` 会短路，避免继续处理游离节点 |
 
 回到最初的问题：为什么 `_isUnsafeNode` 必须同时检查 `textContent` 和 `innerHTML`？因为只有两者都含标记探针，才说明“文本节点内容里出现了本不该在当前语法状态下出现的标记”——这正是当前 DOM 树与序列化再解析结果不一致的信号；单看其中一个要么误报正常文本，要么漏掉已被实体化/命名空间切换伪装的标记。
+
+---
+
+出处与许可：本页为原创中文拆解（MIT，仓库根 `LICENSE`）；依据本专题 `上游原文/` 归档的固定版本：`cure53/DOMPurify` 提交 `ee0e09626b3cc0ecfec8ea426044fe8ceeb0c58f`（3.5.2，`(MPL-2.0 OR Apache-2.0)`）、`whatwg/dom` `b86566b9cb3a6bd21feaf0ebc9e8c61a78f68111` 与 `whatwg/url` `a08ef586d5425254f5555838ab91ef80445b5843`（CC-BY-4.0，源码 BSD-3-Clause）、`w3c/webappsec-csp` `a204fd8e7dbc8455d5efa43bbffde063aff04e4a` 与 `w3c/webappsec-trusted-types` `afcdd4634f6c85056e9c5f39fc1fe75486ea2bc5`（W3C Software and Document License）、`OWASP/CheatSheetSeries` `43afc3e61edbd454d7ac72597a95602bd13d16f0`（CC-BY-SA-4.0）、`mdn/content` `bf3ae29c839071db41d54ba917e01b5571a809fc`（CC-BY-SA-2.5 等）；取得时间：2026-12-23 UTC；适用条件：静态阅读与源码/规范行号核对，未安装或运行 DOMPurify、未启动浏览器/jsdom、未构造载荷，结论以固定提交为准。

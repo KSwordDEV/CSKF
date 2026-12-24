@@ -47,6 +47,10 @@ OWASP 的 DOM XSS 规则 #1 直接点名危险 HTML 方法（`DOM_based_XSS_Prev
 
 ## 5. 审计落点
 
-- 找 `DOMPurify.sanitize(...)` 的**返回值去向**：若紧接着被赋给 `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`document.write`，属于高风险链路，即便已 sanitize 也应改为 `RETURN_DOM_FRAGMENT` 或 `appendChild`。
+- 找 `DOMPurify.sanitize(...)` 的**返回值去向**：`DOMPurify/README.md:73` 明确允许把未修改的清洗结果写进 `innerHTML` 或 `document.write`；风险出现在清洗**之后**再修改标记、把结果交给会改写 HTML 的库，或换到不兼容的输出上下文（`DOMPurify/README.md:82`）。审计应检查清洗后是否存在二次拼接/改写/换上下文；若需要 DOM 操作，优先 `RETURN_DOM_FRAGMENT` + `appendChild`，但不能把“正常插入未修改的 sanitize 结果”本身直接判为缺陷。
 - 找 `RETURN_DOM`、`IN_PLACE`、`SAFE_FOR_TEMPLATES`、`WHOLE_DOCUMENT` 的组合：任一改变返回形态或允许 `html`/`head`/`body`（`:928-929`）都可能扩大可保留结构。
 - 找自定义 `TrustedTypePolicy.createHTML`：若直接 `return s` 或调用 `DOMPurify.sanitize` 造成递归（源码 `:341-348` 已对 `createScriptURL` 做递归防护提示），策略即失效。
+
+---
+
+出处与许可：本页为原创中文拆解（MIT，仓库根 `LICENSE`）；依据本专题 `上游原文/` 归档的固定版本：`cure53/DOMPurify` 提交 `ee0e09626b3cc0ecfec8ea426044fe8ceeb0c58f`（3.5.2，`(MPL-2.0 OR Apache-2.0)`）、`whatwg/dom` `b86566b9cb3a6bd21feaf0ebc9e8c61a78f68111` 与 `whatwg/url` `a08ef586d5425254f5555838ab91ef80445b5843`（CC-BY-4.0，源码 BSD-3-Clause）、`w3c/webappsec-csp` `a204fd8e7dbc8455d5efa43bbffde063aff04e4a` 与 `w3c/webappsec-trusted-types` `afcdd4634f6c85056e9c5f39fc1fe75486ea2bc5`（W3C Software and Document License）、`OWASP/CheatSheetSeries` `43afc3e61edbd454d7ac72597a95602bd13d16f0`（CC-BY-SA-4.0）、`mdn/content` `bf3ae29c839071db41d54ba917e01b5571a809fc`（CC-BY-SA-2.5 等）；取得时间：2026-12-23 UTC；适用条件：静态阅读与源码/规范行号核对，未安装或运行 DOMPurify、未启动浏览器/jsdom、未构造载荷，结论以固定提交为准。

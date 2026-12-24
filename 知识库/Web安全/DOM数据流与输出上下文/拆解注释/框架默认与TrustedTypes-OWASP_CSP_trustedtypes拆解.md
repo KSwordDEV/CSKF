@@ -58,11 +58,15 @@
 | 安全 DOM API | `textContent`/`createElement`/`appendChild` 不触发 HTML 解析 | `setAttribute('href', ...)` 仍按 URL 解释；`setAttribute('onclick', ...)` 仍会执行 | `dom/dom.bs:4907-4930`；OWASP RULE #2/#5 |
 | DOMPurify | 标签/属性/命名空间白名单、URI 规范化、mXSS 与 Clobbering 防护、hooks | 清洗后再解析、自定义 hook `forceKeepAttr`、业务模板二次解释、CSS 细粒度语义 | `DOMPurify/src/purify.ts:1813-1858`、`:2110-2214`、`:2453-2456`、`:2903` |
 | Trusted Types | sink 类型强制、策略名白名单 | 策略内容正确性、script gadgets、DOM Clobbering 链 | `trusted-types/spec/index.bs:1768-1865`、`:1975-2046` |
-| CSP | 限制内联/远程脚本与 eval、`Report-Only` 观测 | 不清理 HTML 标记；`unsafe-inline` 存在时内联防护基本失效 | `csp/index.bs:642-731`、`:1232-1282`；`Content_Security_Policy_Cheat_Sheet.md:11-67`、`:136-197` |
+| CSP | 限制内联/远程脚本与 eval、`Report-Only` 观测 | 不清理 HTML 标记；`unsafe-inline` 仅在缺少有效 nonce/hash（或旧浏览器不支持 CSP2/3 覆盖行为）时才使内联防护失效 | `csp/index.bs:642-731`、`:1232-1282`、`:4385-4390`、`:5021-5027`；`Content_Security_Policy_Cheat_Sheet.md:11-67`、`:136-197` |
 
 ## 5. 审计落点
 
 1. 在前端代码中先定位「原始 HTML 出口」（`innerHTML`、`outerHTML`、`insertAdjacentHTML`、`dangerouslySetInnerHTML`、`v-html`、`srcdoc`），再往上追溯数据来源与中间是否经过 sanitizer；不要只看模板插值是否默认转义。
 2. 检查 `TrustedTypePolicy` 的 `createHTML` 实现：应调用 sanitizer 且不得递归调用 `DOMPurify.sanitize`（`DOMPurify/src/purify.ts:341-348` 对 `createScriptURL` 的递归问题有明确注释）。
-3. 检查 CSP 是否至少含 `require-trusted-types-for 'script'` 与受限 `trusted-types <policy>`；若仍使用 `script-src 'unsafe-inline'` 且无 nonce/hash，则内联防护不成立。
+3. 检查 CSP 是否至少含 `require-trusted-types-for 'script'` 与受限 `trusted-types <policy>`；若 `script-src` 仍含 `'unsafe-inline'`，确认是否存在有效 `nonce-source` 或 `hash-source`：CSP2/3 中任一匹配的 nonce/hash 会使 `'unsafe-inline'` 被忽略（`csp/index.bs:4385-4390`），兼容策略可同时写出二者（`:5021-5027`）；仅在没有有效 nonce/hash 或浏览器不支持该覆盖行为时内联防护才失效。
 4. 用 `Content-Security-Policy-Report-Only` 与 Trusted Types 违规报告先做观测，再切换强制模式；把违规样本当作“未覆盖的输出上下文”清单回填到审计映射。
+
+---
+
+出处与许可：本页为原创中文拆解（MIT，仓库根 `LICENSE`）；依据本专题 `上游原文/` 归档的固定版本：`cure53/DOMPurify` 提交 `ee0e09626b3cc0ecfec8ea426044fe8ceeb0c58f`（3.5.2，`(MPL-2.0 OR Apache-2.0)`）、`whatwg/dom` `b86566b9cb3a6bd21feaf0ebc9e8c61a78f68111` 与 `whatwg/url` `a08ef586d5425254f5555838ab91ef80445b5843`（CC-BY-4.0，源码 BSD-3-Clause）、`w3c/webappsec-csp` `a204fd8e7dbc8455d5efa43bbffde063aff04e4a` 与 `w3c/webappsec-trusted-types` `afcdd4634f6c85056e9c5f39fc1fe75486ea2bc5`（W3C Software and Document License）、`OWASP/CheatSheetSeries` `43afc3e61edbd454d7ac72597a95602bd13d16f0`（CC-BY-SA-4.0）、`mdn/content` `bf3ae29c839071db41d54ba917e01b5571a809fc`（CC-BY-SA-2.5 等）；取得时间：2026-12-23 UTC；适用条件：静态阅读与源码/规范行号核对，未安装或运行 DOMPurify、未启动浏览器/jsdom、未构造载荷，结论以固定提交为准。

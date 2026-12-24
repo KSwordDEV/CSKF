@@ -14,7 +14,7 @@ DOMPurify 在属性层采用另一条等价但更可审计的路径：**不依�
 | --- | --- | --- |
 | `:3-9` | `MUSTACHE_EXPR`、`ERB_EXPR`、`TMPLIT_EXPR`、`TMPL_MARKER`、`TMPL_MARKER_TRAILING` | `SAFE_FOR_TEMPLATES` 模式用于剥离 `{{ }}`、`<% %>`、`${ }`；`TMPL_MARKER_TRAILING` 处理跨文本节点边界的尾部标记 |
 | `:10-13` | `NON_WHITESPACE`、`NUL`、`DATA_ATTR`、`ARIA_ATTR` | `data-*` 与 `aria-*` 命名规则；NUL 与空白正则供属性值规范化使用 |
-| `:14-16` | `IS_ALLOWED_URI` | 协议白名单正则：绝对路径只允许 `http/https/ftp/ftps/mailto/tel/callto/sms/cid/xmpp/matrix`；相对路径要求首字符非 `[a-z]`，或 scheme 字符后紧跟非 `[a-z+.\-:]` 与结尾，从而拒绝 `javascript:` 等未知 scheme（原式见下方代码块） |
+| `:14-16` | `IS_ALLOWED_URI` | 协议正则：直接列出 `http/https/ftp/ftps/mailto/tel/callto/sms/cid/xmpp/matrix`，并以“首字符非 `[a-z]`”或“scheme 字符后紧跟非 `[a-z+.\-:]` 或行尾”放行相对 URL。该正则**不是穷尽 scheme 白名单**：相对路径分支会接受含数字等字符的 scheme（`custom1:payload` → `custom` + 非 scheme 字符 `1`，正则返回 `true`，而 `new URL('custom1:payload').protocol` 为 `custom1:`），详见下方注意（原式见代码块） |
 | `:17` | `IS_SCRIPT_OR_DATA` | `/^(?:\w+script\|data):/i`：仅用于 `ALLOW_UNKNOWN_PROTOCOLS` 分支，拒绝 `*script:` 与 `data:` |
 
 `regexp.ts:14-16` 原式：
@@ -22,6 +22,8 @@ DOMPurify 在属性层采用另一条等价但更可审计的路径：**不依�
 ```js
 /^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i
 ```
+
+注意：`IS_ALLOWED_URI` 只用于拦截明显的危险/未知协议，不是穷尽 scheme 允许列表。该正则会把 `custom1:payload` 判为匹配（scheme 字符段在数字 `1` 处停止，随后由 `[^a-z+.\-:]` 消耗 `1`），且 `_isValidAttribute` 在 `purify.ts:2185-2188` 直接返回 `true`，早于 `ALLOW_UNKNOWN_PROTOCOLS` 分支（`:2201-2209`）。若应用依赖穷尽协议白名单，必须用 WHATWG URL 解析后的 `protocol` 与显式允许集合比较，或提供严格锚定的 `ALLOWED_URI_REGEXP`。
 
 | `:18-20` | `ATTR_WHITESPACE` | `/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g`：涵盖 C0 控制字符、空格及 Unicode 空白，判定前先从值中全部删除 |
 | `:22` | `CUSTOM_ELEMENT` | `/^[a-z][.\w]*(-[.\w]+)+$/i`：basic custom element 名称判定 |
@@ -50,7 +52,7 @@ DOMPurify 在属性层采用另一条等价但更可审计的路径：**不依�
 2. `SANITIZE_NAMED_PROPS`（`:2431-2444`）对 `id`/`name` 加 `user-content-` 前缀（`:543`），方法是先 `_removeAttribute` 再在写回阶段重建，并精确回退 `DOMPurify.removed` 记录（`:2496-2498`）。
 3. `_isUnsafeAttributeValue`（`:2448-2451`、`:2332-2349`）：`SAFE_FOR_XML` 下用 `ATTR_VALUE_BREAKOUT` 拒绝注释闭合与 raw-text 结束标签；另拒绝 `attributename` 含 `href`（防 SVG 动画 href，`GHSA-c6gr-qvv4-5v3f`）。
 4. `forceKeepAttr`（`:2453-2456`）**直接 `continue`，跳过 `_isValidAttribute` 与后续自闭合检查**；`keepAttr === false`（`:2458-2462`）删除属性。因此任何业务自定义 `uponSanitizeAttribute` 若设置 `forceKeepAttr = true`，等于接管了 URI 校验责任。
-5. `ALLOW_SELF_CLOSE_IN_ATTR`（`:2464-2471`，默认 `false`）拒绝值中的 `/>`（jQuery 3.0 mXSS 变通，`config.ts:53-57`）；`SAFE_FOR_TEMPLATES`（`:2473-2476`）剥离模板表达式。
+5. `ALLOW_SELF_CLOSE_IN_ATTR`（`:483`、`:767`、`:2464-2471`，**默认 `true`**）仅当调用方显式设为 `false` 时才移除值中的 `/>`（jQuery 3.0 mXSS 变通，`config.ts:53-57`）；`SAFE_FOR_TEMPLATES`（`:2473-2476`）剥离模板表达式。
 6. `_isValidAttribute`（`:2478-2482`）通过后，`_applyTrustedTypesToAttribute`（`:2484-2485`、`:2257-2285`）按 `trustedTypes.getAttributeType(lcTag, lcName)` 将值包装成 `TrustedHTML` 或 `TrustedScriptURL`；若值被改动则 `_setAttributeValue` 写回（`:2488-2499`），写回引入 clobbering 会移除元素（`:2287-2299`）。
 7. `afterSanitizeAttributes`（`:2503`）后再次检查节点是否已被 hook 分离（`:2505-2508`）。
 
@@ -61,6 +63,11 @@ DOMPurify 在属性层采用另一条等价但更可审计的路径：**不依�
 | HTML 属性 | OWASP 规则 #2（`:77-112`）：JS 转义并加引号 | `purify.ts:2363-2509`、`:2110-2214` | 检查 `hookEvent.forceKeepAttr`、`ADD_URI_SAFE_ATTR`、`FORBID_ATTR` |
 | URL 属性 | OWASP 规则 #5（`:217-231`）；`url.bs:3234-3248` | `regexp.ts:14-20`、`purify.ts:2185-2209` | 不覆写 `ALLOWED_URI_REGEXP` 为宽松式；不开 `ALLOW_UNKNOWN_PROTOCOLS`；`data:` 仅保留必要 `DATA_URI_TAGS` |
 | 事件处理器 / JS | OWASP 规则 #3（`:113-184`）：不进入执行上下文 | `attrs.ts` 白名单不含 `on*`；`_isValidAttribute` 值检查 | 确认 `ADD_ATTR`/`ALLOWED_ATTR` 未加入 `on*`；Trusted Types 下 `setAttribute` 需匹配 sink 类型 |
-| 属性值重解析 | `regexp.ts:29-37`、`purify.ts:2332-2349` | `ATTR_VALUE_BREAKOUT`、`ALLOW_SELF_CLOSE_IN_ATTR` | 保持 `SAFE_FOR_XML = true` 与 `ALLOW_SELF_CLOSE_IN_ATTR = false` |
+| 属性值重解析 | `regexp.ts:29-37`、`purify.ts:2332-2349` | `ATTR_VALUE_BREAKOUT`、`ALLOW_SELF_CLOSE_IN_ATTR` | 保持 `SAFE_FOR_XML = true`；若下游依赖旧 jQuery 缓和，显式设 `ALLOW_SELF_CLOSE_IN_ATTR = false`（默认 `true`，`:483`、`:767`） |
+| 协议严格白名单 | `regexp.ts:14-16`、`purify.ts:2185-2188` | 默认正则匹配常见 scheme 与相对路径，但 `custom1:` 等含数字 scheme 也会通过 | 需要穷尽协议集合时用 `new URL(value).protocol` 与允许集合比较，或自定义严格 `ALLOWED_URI_REGEXP` |
 
 一个值得追问的点：为什么 `IS_ALLOWED_URI` 用正则白名单而不是“不存在 `javascript:` 就算安全”？因为 `url.bs:3234-3248` 说明 scheme 后的数据语义由消费规范决定，空白、控制字符、实体解码和 `data:`/`javascript:` 的 opaque path 都可能改变最终解释；只有把可接受的 scheme 集合限死，并在规范化之后判定，才能让结论不依赖浏览器对各协议处理器的差异。
+
+---
+
+出处与许可：本页为原创中文拆解（MIT，仓库根 `LICENSE`）；依据本专题 `上游原文/` 归档的固定版本：`cure53/DOMPurify` 提交 `ee0e09626b3cc0ecfec8ea426044fe8ceeb0c58f`（3.5.2，`(MPL-2.0 OR Apache-2.0)`）、`whatwg/dom` `b86566b9cb3a6bd21feaf0ebc9e8c61a78f68111` 与 `whatwg/url` `a08ef586d5425254f5555838ab91ef80445b5843`（CC-BY-4.0，源码 BSD-3-Clause）、`w3c/webappsec-csp` `a204fd8e7dbc8455d5efa43bbffde063aff04e4a` 与 `w3c/webappsec-trusted-types` `afcdd4634f6c85056e9c5f39fc1fe75486ea2bc5`（W3C Software and Document License）、`OWASP/CheatSheetSeries` `43afc3e61edbd454d7ac72597a95602bd13d16f0`（CC-BY-SA-4.0）、`mdn/content` `bf3ae29c839071db41d54ba917e01b5571a809fc`（CC-BY-SA-2.5 等）；取得时间：2026-12-23 UTC；适用条件：静态阅读与源码/规范行号核对，未安装或运行 DOMPurify、未启动浏览器/jsdom、未构造载荷，结论以固定提交为准。
