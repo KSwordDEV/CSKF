@@ -35,9 +35,9 @@
 | 模型 | 源码文件与行 | 原文关键段落/判据 | 参数含义 |
 | --- | --- | --- | --- |
 | k-匿名 | [KAnonymity.java](上游原文/ARX/src/main/org/deidentifier/arx/criteria/KAnonymity.java) `:49-52`、`:69-71`、`:99-101` | `public KAnonymity(int k)`；`getMinimalClassSize() { return k; }`；`getRiskThresholdProsecutor() { return 1d / (double)k; }` | 整数 `k >= 1`，等价类最少 `k` 条；`getRiskThresholdJournalist()`/`:83-85` 与 `getRiskThresholdMarketer()`/`:91-93` 均直接返回 prosecutor 阈值 |
-| ℓ-多样性（基类） | [LDiversity.java](上游原文/ARX/src/main/org/deidentifier/arx/criteria/LDiversity.java) `:30-75` | 记录敏感属性 `attribute` 与阈值 `l`、`minSize`，要求 `ARXConfiguration.REQUIREMENT_DISTRIBUTION` | 不同变体对「well represented」给出不同判据，需连同变体名一起报告 |
+| ℓ-多样性（基类） | [LDiversity.java](上游原文/ARX/src/main/org/deidentifier/arx/criteria/LDiversity.java) `:40-75` | 记录 `minSize = (int) Math.ceil(l)`（`:55`），`getRequirements()` 要求 `ARXConfiguration.REQUIREMENT_DISTRIBUTION` | 非整数 `l` 向上取整为类内最小不同值数；不同变体对「well represented」判据不同，需连同变体名报告 |
 | distinct-ℓ-多样性 | [DistinctLDiversity.java](上游原文/ARX/src/main/org/deidentifier/arx/criteria/DistinctLDiversity.java) `:44-56` | `isAnonymous(...)` 返回 `entry.distributions[index].size() >= minSize` | 只数等价类内不同敏感值个数，不约束频率分布 |
-| recursive-(c, ℓ)-多样性 | [RecursiveCLDiversity.java](上游原文/ARX/src/main/org/deidentifier/arx/criteria/RecursiveCLDiversity.java) `:51-54`、`:73-101` | 先检查 `d.size() < minSize` 返回 false，再对频次升序求和乘以 `c`，要求 `frequencyCopy[length-1] < threshold` | 双参数 `c`（实数）与 `l`（整数），限制最常见敏感值占比；高偏斜数据下可能不可满足 |
+| recursive-(c, ℓ)-多样性 | [RecursiveCLDiversity.java](上游原文/ARX/src/main/org/deidentifier/arx/criteria/RecursiveCLDiversity.java) `:51-54`、`:73-101` | 先检查 `d.size() < minSize` 返回 false（`:78`）；频次升序排序后，对末尾 `l` 个位置之前的低频桶求和（`:95-97`）乘以 `c` 得阈值，要求最高频 `frequencyCopy[length-1] < threshold`（`:101`） | 双参数 `c`（实数）与 `l`（整数），限制最常见敏感值占比；高偏斜数据下可能不可满足 |
 | t-接近性（基类） | `src/main/org/deidentifier/arx/criteria/TCloseness.java` `:45-54`（同固定提交，未复制） | `public TCloseness(String attribute, double t)`，依赖 `ARXConfiguration.REQUIREMENT_DISTRIBUTION` | `t` 为分布距离上界，需指定敏感属性与距离度量 |
 | 等距 EMD t-接近性 | [EqualDistanceTCloseness.java](上游原文/ARX/src/main/org/deidentifier/arx/criteria/EqualDistanceTCloseness.java) `:65-99` | 注释 `:75-86` 给出 `D[P, Q] = 1/2 SUM_{i in Q} (|p_i - q_i|)` 及其变形；判据 `return val <= t;` | `initialize()`/`:59-62` 从 `manager.getDistribution(attribute)` 取全表分布，类内分布与之比较 |
 
