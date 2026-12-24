@@ -302,11 +302,6 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-114 | IPv6/ND、DHCP 与 DNS 基础设施 | DHCPv4（RFC 2131/2132）与 Relay/Option 82（RFC 3046）、Rogue DHCP 与 DHCP Snooping/DAI 前提；机制长文+只读抓包与租约命令卡 | `知识库/网络流量/网络基础设施攻击面/IPv6与基础服务/DHCP与中继安全机制.md` | 仅 Zeek `Zeek地址分配/原文.md` 有 dhcp.log | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-115 | IPv6/ND、DHCP 与 DNS 基础设施 | BIND 9.20/nsd/Unbound 的 TSIG 动态更新（RFC 2845/2136）、AXFR/IXFR ACL、缓存投毒与 DNSSEC 验证链；上游 ARM 摘录+代码配置拆解 | `知识库/网络流量/网络基础设施攻击面/IPv6与基础服务/DNS服务器配置与解析边界.md` | 现有 DNS 卡为客户端查询，源码专题为 miekg/dns | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-116 | 企业架构与设备取证 | DMZ/多层分段、NAC/802.1X（IEEE 802.1X-2020、EAP-TLS、动态 VLAN/MAB）与 RADIUS 联动；机制长文+配置拆解；文档核对 | `知识库/网络流量/网络基础设施攻击面/企业架构与AAA/NAC与8021X机制.md` | 完全缺失；OWASP 速查仅原则层 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-117 | 企业架构与设备取证 | SASE/SD-WAN/ZTNA 架构（NIST SP 800-207、CSA SASE 框架）策略执行点、控制面与隧道/身份绑定；上游原文节选+机制长文；静态摘录 | `知识库/网络流量/网络基础设施攻击面/企业架构与AAA/SASE_SDWAN_ZTNA架构边界.md` | 完全缺失；SPIRE 是工作负载身份非网络接入 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-118 | 企业架构与设备取证 | 堡垒机/PAM 运维路径：会话录制、凭据代填、命令审计、跳机链路与分段绕过条件；机制长文+授权隔离拓扑案例复现边界；文档核对 | `知识库/网络流量/网络基础设施攻击面/企业架构与AAA/堡垒机与PAM运维路径.md` | 完全缺失 | 认领中（WangWei_CM，2026-12-23） |
 
 #### 密码学工程、PKI、后量子与国密（红 21 条）
 
@@ -322,11 +317,6 @@
 | R-DEEP-131 | PQC 标准原语 | FIPS 203 ML-KEM、204 ML-DSA、205 SLH-DSA 参数集与安全强度、NIST IR 8547；上游原文摘要+机制长文+文档核对 | `知识库/安全开发/密码学基础/后量子迁移/算法标准与参数集.md`、`上游原文/` | 将 OWASP 速查与 jwx/WebAuthn 的上游提及转为专题 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-132 | 混合模式与复合证书 | draft-ietf-tls-hybrid-design、X25519MLKEM768、RFC 9880 复合 ML-KEM、IETF composite signature、cert-manager v1.22 `MLDSAPrivateKeys`、OpenSSL 3.5/BoringSSL；代码卡+静态摘录 | `知识库/安全开发/密码学基础/后量子迁移/混合密钥交换与复合证书.md`、`代码卡/混合套件配置.md` | 复用 cert-manager 门控注释与 OWASP TLS 推荐 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-133 | Padding Oracle | RFC 5246 §6.2.3.2、Vaudenay 2002、Bleichenbacher 1998；OpenSSL 1.1.1/3.6 与 python-paddingoracle 响应差异对照；代码卡+靶场复现边界与修复主张 | `知识库/安全开发/密码学基础/攻击与CTF/PaddingOracle与CBC翻转.md`、`代码卡/` | 落实 R-AUDIT-58，补 R-CRY-02 对称加密卡机制层 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-134 | nonce/ECDSA/长度扩展 | RFC 5116/8439、RFC 6979 确定性 k、SHA-1/SHA-2 长度扩展、CVE-2022-21449；对照 libsodium 1.0.23 常量时间实现；代码卡+静态摘录 | `知识库/安全开发/密码学基础/攻击与CTF/nonce重用与ECDSA偏差.md`、`长度扩展.md` | 深化 libsodium 专题与 R-CRY-23 弱随机卡 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-135 | RSA 攻击与降级 | Coppersmith、Wiener、共模/小指数、Bleichenbacher 与 RSA-PSS；RFC 8446 §4.1.3/4.2.1 降级防护；机制长文+CTF 案例复现边界 | `知识库/安全开发/密码学基础/攻击与CTF/RSA攻击族与TLS降级.md` | 补 R-AUDIT-58 与 R-CRY-03 非对称卡的原理 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-136 | 协议 crypto | RFC 4120/6113 Kerberos AES-CTS 与 FAST、IEEE 802.11i WPA3/SAE、GSM A5/1–A5/3、LoRaWAN 1.0.4/1.1 AES-128 CMAC；机制长文+上游原文+检测映射 | `知识库/安全开发/密码学基础/协议密码机制/Kerberos-WPA-GSM-LoRaWAN.md` | 对应 B-IDN-02/B-NET-05/B-RF-03，补协议密码层 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-137 | 零知识证明 | Schnorr/Fiat-Shamir、Groth16、PLONK、Bulletproofs、RFC 9380 hash-to-curve；上游原文+机制长文+证明者与验证者边界 | `知识库/安全开发/密码学基础/隐私增强密码/零知识证明机制.md`、`上游原文/` | 全库空白，与 R-AUDIT-56 隐私攻击形成攻防对照 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-138 | MPC 与阈值签名 | Shamir 门限、GG18/GG20、RFC 9591 FROST、阈值 ECDSA；机制+代码卡（自有测试密钥）+静态核对 | `知识库/安全开发/密码学基础/隐私增强密码/MPC与阈值签名.md`、`代码卡/FROST示例.md` | 与 R-DEEP-126 密钥托管、R-DEEP-125 PKCS#11 互补 | 认领中（WangWei_CM，2026-12-23） |
 
 #### 物理安全、楼宇自控与安防（红 21 条）
 
@@ -901,11 +891,6 @@
 | R-FRM-04 | TLPT 监管框架 | TIBER-EU 2025 版（准备/测试/收尾+TI 与紫队指南）、CBEST、STAR-FS、DORA TLPT 的流程、角色与交付模板 | `方法论/TLPT/` | 认领中（WangWei_CM，2026-12-23） |
 | R-FRM-05 | 应用安全标准目录 | WSTG 12 类、ASVS 5.0 17 章、API Top10 2023、LLM Top10 2025、MASVS 8 组的索引与到本库命令卡的映射 | `方法论/应用标准/` | 认领中（WangWei_CM，2026-12-23） |
 | R-FRM-06 | 认可与人才体系 | NICE 7 类、CSEC2017 8 领域、CISSP 8 域、CREST/SANS 红队课程与认证大纲对照 | `方法论/能力体系/` | 认领中（WangWei_CM，2026-12-23） |
-| R-FRM-07 | 红队运营方法 | Red Team Development and Operations 等公开方法论的流程、团队角色、去冲突与检查表落点 | `方法论/运营/` | 认领中（WangWei_CM，2026-12-23） |
-| R-FRM-08 | 攻击模拟方法 | Atomic Red Team、CALDERA（Apache 孵化）、MITRE Engenuity 计划的使用、覆盖度量与复现记录格式 | `方法论/攻击模拟/` | 认领中（WangWei_CM，2026-12-23） |
-| R-ENG-01 | 客户级 ROE 与授权模板 | 范围/禁止项/时间窗/紧急停止/回滚/数据处置/法律与合规字段，附填写示例 | `方法论/筹划/ROE模板.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-ENG-02 | 情报驱动威胁建模 | CTI→攻击者画像→ATT&CK Navigator layer→关键业务与假设清单 | `方法论/筹划/威胁建模.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-ENG-03 | 测试与风险管理计划 | 里程碑、风险登记、去冲突联系人、回滚计划与沟通节奏 | `方法论/筹划/测试计划.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-ENG-04 | 红队度量与 KPI | 覆盖度、MTTD/MTTR、目标达成、可检测性、复测通过率与统计口径 | `方法论/筹划/度量.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-OPS-01 | C2 基础设施架构 | 重定向器、域名/证书分类、长驻与一次性设施隔离、失败切换与资产清单 | `方法论/基础设施/C2架构.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-OPS-02 | 钓鱼与投递设施 | SPF/DKIM/DMARC、GoPhish、反向代理 AiTM、载荷托管与清理 | `方法论/基础设施/投递设施.md` | 认领中（WangWei_CM，2026-12-23） |
