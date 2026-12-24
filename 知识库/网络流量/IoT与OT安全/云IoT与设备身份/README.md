@@ -4,6 +4,9 @@
 
 <!-- kb-navigation:start -->
 
+- [AWS_IoT身份与策略/](AWS_IoT身份与策略/README.md)
+- [AzureIoT与Tuya身份对比.md](AzureIoT与Tuya身份对比.md)
 - [CoAP与LwM2M/](CoAP与LwM2M/README.md)
+- [设备证书生命周期.md](设备证书生命周期.md)
 
 <!-- kb-navigation:end -->

@@ -212,10 +212,6 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| B-CTF-03 | 常见内存破坏防护 | 栈保护、影子栈、堆保护检查与系统配置 | `利用工具卡/内存保护.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CTF-04 | 逆向工具痕迹与授权 | 分析环境隔离、样本处理规范与工具运行约束 | `利用工具卡/分析环境隔离.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CTF-05 | fuzz 资源与隔离 | fuzz 目标容器隔离、资源限制、崩溃样本留存 | `利用工具卡/fuzz隔离.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CTF-06 | 样本提交与报告要求 | 崩溃复现、最小化样本、环境版本与修复验证记录 | `利用工具卡/崩溃报告.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 二十六、隧道、代理与 Windows 运维工具检测（对照 R-TOOL、R-WTOOL）
 
@@ -223,14 +219,6 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| B-TOOL-01 | 代理与隧道流量特征 | chisel/ligolo-ng/frp/DNS 隧道在端口的协议指纹与流量模式 | `隧道检测卡/流量特征.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-TOOL-02 | 监听端口与外联异常 | 非法监听、多层转发、长连接与时段异常的检测命令 | `隧道检测卡/监听与外联.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-TOOL-03 | SSH 隧道与配置核查 | `ssh` 转发活跃连接、`sshd_config` 限制与 `authorized_keys` 检查 | `隧道检测卡/SSH隧道.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-TOOL-04 | DNS 隧道检测 | 查询量、域名长度与 TXT 异常、解析器日志分析 | `隧道检测卡/DNS隧道.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-TOOL-05 | 口令测试防护检查 | 登录失败事件、锁定策略、速率限制与告警配置核对 | `隧道检测卡/口令测试防护.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WTOOL-01 | Sysinternals 运维基线与留痕 | 工具来源校验、签名与版本清单、在受控运维中的使用记录 | `Windows检查卡/工具基线与留痕.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WTOOL-02 | 启动项与自启动检查 | Autoruns 导出结果核对与异常项判读标准 | `Windows检查卡/启动项检查.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-WTOOL-03 | 进程与网络连接核查 | 进程签名、句柄、监听端口与异常父子关系的判据 | `Windows检查卡/进程网络核查.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ## 2026-12-23 全库审查补充（防守侧缺口）
 
@@ -293,18 +281,6 @@
 | B-DEEP-005 | 配网与本地发现 | UPnP Device Architecture 2.0 §2/§3、MiniUPnPd 2.3.7；M-SEARCH/NOTIFY、XML 描述与端口映射边界；只读命令卡+蓝队映射表变更日志基线（含检测观测、日志字段与规则/基线方向） | `知识库/网络流量/IoT与OT安全/配网与本地发现/SSDP与UPnP/` | 补 Windows SSDP 基线，衔接 B-DEEP-017 | 认领中（WangWei_CM，2026-12-23） |
 | B-DEEP-006 | 配网与本地发现 | BLE Core Spec 5.4 Vol 3 Part C、BlueZ 5.79 `src/agent.c`/`gatt-database.c`、Wi-Fi Easy Connect 与 SoftAP 配网；配网窗口与配对事件日志蓝队检查卡（含检测观测、日志字段与规则/基线方向） | `知识库/网络流量/IoT与OT安全/配网与本地发现/BLE与WiFi配网.md` | 扩 R-RF-05/09、B-RF-05 | 认领中（WangWei_CM，2026-12-23） |
 | B-DEEP-007 | 配网与本地发现 | Matter 1.4 Core Spec §4 Commissioning、Thread 1.4 与 Zigbee 3.0 信任中心入网；connectedhomeip v1.4.x / openthread 上游源码与 DAC/NOC 链拆解；仅静态摘录与入网窗口观测（含检测观测、日志字段与规则/基线方向） | `知识库/网络流量/IoT与OT安全/配网与本地发现/Matter与Thread入网/` | 全新，深化 R-RF-10 单卡 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-008 | 云 IoT 与设备身份 | AWS IoT Core X.509/JITP/策略变量 `iot:Connection.Thing.*` 与 Thing Group；官方白皮书原文+策略配置拆解；蓝队 ConnectAuth/Publish 日志字段与最小权限基线（占位值） | `知识库/网络流量/IoT与OT安全/云IoT与设备身份/AWS_IoT身份与策略/` | 全新，复用 `证书身份与运维` | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-009 | 云 IoT 与设备身份 | Azure IoT Hub/DPS 注册组与 SAS/X.509、Tuya IoT 设备认证模型对照；官方文档静态摘录+设备身份字段表；蓝队设备注册/密钥轮换/异常上线观测 | `知识库/网络流量/IoT与OT安全/云IoT与设备身份/AzureIoT与Tuya身份对比.md` | 全新，衔接 B-DEEP-008/14 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-010 | 云 IoT 与设备身份 | RFC 5280 §4/§6 与 RFC 8555 在设备证书签发、吊销、轮换中的应用；复用已有 RFC 原文并补 CN/SAN 命名、私钥保护与信任库基线 | `知识库/网络流量/IoT与OT安全/云IoT与设备身份/设备证书生命周期.md` | 引用既有 RFC 专题，不重复原文 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-011 | App-设备-云信任链 | Android 证书固定、TrustManager、明文流量限制与深链接入口；补 `移动安全/安卓/网络通信/` 空壳，代码卡（自签测试 CA 链）+蓝队 TLS 失败/异常证书日志字段 | `知识库/移动安全/安卓/网络通信/设备控制App通信与证书校验.md` | 填充空壳，服务 R-DEEP-010 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-012 | App-设备-云信任链 | HomeKit HAP v2 Pair-Setup/Pair-Verify（SRP+HKDF+Ed25519）与 Matter DAC→NOC→ICAC 链；connectedhomeip 上游源码拆解+静态摘录+配对事件检测映射（含检测观测、日志字段与规则/基线方向） | `知识库/网络流量/IoT与OT安全/App设备云信任链/HAP与Matter配对信任链/` | 与 R-DEEP-008/B-DEEP-007 互链，无重复正文 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-013 | App-设备-云信任链 | RFC 8628 设备授权码在 IoT/App 绑定中的轮询与令牌边界；复用既有 01 号注释并补蓝队授权/轮询/令牌签发日志字段与暴露面基线 | `知识库/网络流量/IoT与OT安全/App设备云信任链/设备授权码流程检测.md` | 复用既有 RFC8628 注释 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-014 | 摄像头/NVR | RFC 2326 §10/§11（DESCRIBE/SETUP/PLAY、Basic/Digest）与 Live555/FFmpeg 上游；检测映射（RTSP 方法、Status-Code、User-Agent、码率与会话字段） | `知识库/网络流量/IoT与OT安全/摄像头与NVR/RTSP与RTP流边界/` | 全新，curl 端口表仅列名 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-015 | 摄像头/NVR | 摄像头/NVR 管理口、P2P 中继与云绑定配置基线；蓝队检查卡（默认凭据核查、版本/SBOM、视频与个人数据留存合规字段），不含利用步骤 | `知识库/网络流量/IoT与OT安全/摄像头与NVR/检查卡/设备管理与隐私基线.md` | 对应 B-HW-05/08、B-AUDIT-35 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-016 | 路由器/网关 | OpenWrt 24.10 UCI/rpcd/ubus/LuCI/sysupgrade 配置信任链与包签名校验；上游原文+代码配置拆解+检测映射（配置变更与进程字段）（含检测观测、日志字段与规则/基线方向） | `知识库/网络流量/IoT与OT安全/路由器与网关/OpenWrt管理面与更新校验/` | 全新，细化 B-CHK-32 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-017 | 路由器/网关 | UPnP IGD、NAT-PMP/PCP 与 dnsmasq 2.90 的映射表、DNS/DHCP 配置；只读命令卡+蓝队映射变更/解析异常日志基线 | `知识库/网络流量/IoT与OT安全/路由器与网关/网关映射与本地解析.md` | 与 R-DEEP-006/B-DEEP-005 互补，衔接 B-NET-11 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-018 | 路由器/网关 | SOHO 路由器/网关版本—CVE—前提—补丁—日志字段矩阵（公开公告来源报告）；蓝队暴露面与固件版本基线和告警方向 | `知识库/网络流量/IoT与OT安全/路由器与网关/检查卡/网关CVE与日志基线.md` | 补 R-AUDIT-35 的消费设备侧 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-019 | OTA | MCUboot v2.1.0 swap/rollback、RAUC 1.11 bundle 与 slot、SWUpdate 2025.05；上游原文+机制拆解+签名失败/版本单调性/回滚计数检测字段；隔离测试镜像（含检测观测、日志字段与规则/基线方向） | `知识库/网络流量/IoT与OT安全/OTA与更新信任/设备端更新包与回滚/` | 深化 R-HW-13 与 B-HW-06 | 认领中（WangWei_CM，2026-12-23） |
 | B-DEEP-020 | OTA 分发元数据 | TUF 1.0.35 规范 §5/§6 与 Uptane 2.1.0（Director/Image 双仓库、时间服务器）；复用 python-tuf v7.0.1 专题并补工业 OTA 上游原文与检测映射（含检测观测、日志字段与规则/基线方向） | `知识库/网络流量/IoT与OT安全/OTA与更新信任/Uptane与TUF分发元数据.md` | 复用既有 TUF 专题，不重复源码 | 认领中（WangWei_CM，2026-12-23） |
 | B-DEEP-021 | OTA 合规与基线 | 固件 SBOM、签名证书轮换、更新窗口、回滚审计字段与 ETSI EN 303 645/IEC 62443-3-3 条款映射；蓝队检查卡，只写核验与告警方向 | `知识库/网络流量/IoT与OT安全/OTA与更新信任/检查卡/更新审计与合规基线.md` | 落盘 B-HW-06，衔接 B-HW-01 | 认领中（WangWei_CM，2026-12-23） |
 | B-DEEP-022 | 资产检测 | 公开测绘检索字段与 nmap NSE、tshark 对 mDNS/SSDP/ONVIF 指纹的只读核查；命令卡（限自有资产、无批量扫描）+蓝队暴露面清单与误报对照 | `知识库/网络流量/IoT与OT安全/资产检测与流量观测/命令卡/IoT资产指纹核查.md` | 细化 B-HW-08，避免与 R-AUDIT-03 重复 | 认领中（WangWei_CM，2026-12-23） |

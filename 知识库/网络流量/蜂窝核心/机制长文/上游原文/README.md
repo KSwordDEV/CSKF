@@ -1,6 +1,6 @@
-# 上游原文说明：Open5GS 核心网源码（5GC SBA/N2/N3 与 4G EPC S1AP/S11/S6a）
+# 上游原文说明：Open5GS 核心网源码与 IETF SIGTRAN RFC
 
-本目录归档 `4G5G核心网SBA与N2N3.md`（R-DEEP-038）引用的 Open5GS 上游源码，取得与归档日期均为 **2026-12-24**。所有上游文件按原路径复制到 `open5gs/` 子树，未改动字符；校验和见 [SHA256SUMS.txt](SHA256SUMS.txt)。
+本目录归档 `4G5G核心网SBA与N2N3.md`（R-DEEP-038）引用的 Open5GS 上游源码，以及 `SS7与SIGTRAN信令安全.md`（R-DEEP-044）引用的 IETF SIGTRAN RFC，取得与归档日期均为 **2026-12-24**。所有上游文件按原路径复制，未改动字符；校验和见 [SHA256SUMS.txt](SHA256SUMS.txt)。
 
 ## 来源 1：Open5GS
 

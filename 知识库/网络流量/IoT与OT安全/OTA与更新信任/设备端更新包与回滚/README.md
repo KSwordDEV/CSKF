@@ -89,3 +89,5 @@ slot 回滚计数集中在 [bootchooser.c](上游原文/RAUC-v1.11/src/bootchoos
 - 来源 3：sbabic/swupdate（<https://github.com/sbabic/swupdate>），库内 [上游原文/SWUpdate-2025.05/](上游原文/SWUpdate-2025.05/)；版本 tag `2025.05`，提交 `498de8f1c086fae1eeeb64b045d0f861575b1e66`；取得 2026-12-24；许可 GNU GPL v2（[COPYING](上游原文/SWUpdate-2025.05/COPYING)）。**独立归档，不并入自写 MIT 内容**。
 - 自写正文：项目补写，MIT 许可；适用条件：仅静态摘录用于设备端 OTA 机制学习与检测字段设计，不编译上游、不在真实设备执行更新或回滚；现场槽名、状态键与日志器以设备配置为准。
 - 证据状态：静态摘录。
+
+蓝队检测交付（B-DEEP-019）：[检测映射与检查卡.md](检测映射与检查卡.md)（签名失败、版本单调性与回滚计数的只读检查卡、映射判据与隔离测试镜像核对流程）。

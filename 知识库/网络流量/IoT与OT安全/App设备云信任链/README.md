@@ -6,5 +6,6 @@
 
 - [HAP与Matter配对信任链/](HAP与Matter配对信任链/README.md)
 - [智能家居配网与绑定机制.md](智能家居配网与绑定机制.md)
+- [设备授权码流程检测.md](设备授权码流程检测.md)
 
 <!-- kb-navigation:end -->

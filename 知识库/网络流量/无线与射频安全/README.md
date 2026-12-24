@@ -28,6 +28,8 @@
 
 ## 相关导航
 
+- [专网被动监测与离线回放命令卡](命令卡/无线命令卡/专网被动监测.md)（R-DEEP-050，TETRA/DMR/P25）
+- [专网与定位](../专网与定位/README.md)（TETRA/DMR/P25 机制长文、UWB 定位安全、GNU Radio 流图代码卡）
 - [网络流量总览](../README.md)
 - [IoT 与 OT 安全](../IoT与OT安全/README.md)
 - [Sigma 规则](../../检测响应/Sigma规则/README.md)
