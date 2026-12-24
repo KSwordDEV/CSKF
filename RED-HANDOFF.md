@@ -1127,7 +1127,7 @@
 | --- | --- | --- | --- | --- | --- |
 | R-EXT-01 | 请求走私 Python 原始套接字探测代码卡 | CL.TE/TE.CL 两种模式、无害标记路径、原始响应解析、超时/错误分支；按代码卡规则，不并入命令卡 | `知识库/Web安全/操作命令卡/Web命令卡/代码卡/请求走私探测脚本.md` | 已关闭 PR #10；PR #9 机制专题另行评审 | 候选 |
 | R-EXT-02 | 元数据清理跨工具对照 | ExifTool、mat2、Office 文档检查在 JPEG/PNG/PDF/DOCX 上的清理能力、依赖、可逆性与复核命令 | `知识库/数字取证/开源信息调查/命令卡/OSINT命令卡/元数据清理对照.md` | 补 R-OSINT-13；PR #13 缺口 | 候选 |
-| R-EXT-03 | 客户端更新与配置分发补全 | TUF/Uptane 元数据、MDM、Android/iOS 更新矩阵、配置签名、TTL 与 kill switch 验证 | `知识库/桌面客户端/客户端更新与配置分发/更新与配置矩阵.md` | 扩展研究“客户端更新与配置分发”（PR #18 已建主题）；对应 R-DEEP2-092 | 候选 |
+| R-EXT-03 | 客户端更新与配置分发补全 | TUF/Uptane 元数据、MDM、Android/iOS 更新矩阵、配置签名、TTL 与 kill switch 验证 | `知识库/桌面客户端/客户端更新与配置分发/更新与配置矩阵.md` | 扩展研究“客户端更新与配置分发”（PR #18 待评审）；对应 R-DEEP2-092 | 候选 |
 | R-EXT-04 | 浏览器扩展与原生桥 | Manifest V3、内容脚本/后台、Native Messaging、消息来源与权限校验、检测字段 | `知识库/桌面客户端/浏览器扩展与原生桥/README.md` | 扩展研究“浏览器扩展与原生桥” | 候选 |
 | R-EXT-05 | IaC 与 GitOps 权限 | Terraform state/provider、Argo CD/Flux 控制器身份、漂移、审批、回滚与审计字段 | `知识库/供应链/构建与发布信任链/IaC与GitOps权限/README.md` | 对应 R-DEEP2-112；扩展研究“IaC与GitOps权限” | 候选 |
 | R-EXT-06 | SBOM 与来源证明集成 | SPDX/CycloneDX、SLSA provenance、in-toto/Sigstore、制品摘要与部署对应、缺口与检查表 | `知识库/供应链/构建与发布信任链/SBOM与来源证明集成/README.md` | 对应 R-DEEP2-108..111；扩展研究“SBOM与来源证明集成” | 候选 |
