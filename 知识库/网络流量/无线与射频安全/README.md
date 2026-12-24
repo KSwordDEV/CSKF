@@ -4,7 +4,10 @@
 
 <!-- kb-navigation:start -->
 
+- [代码卡/](代码卡/README.md)
 - [命令卡/](命令卡/README.md)
+- [机制长文/](机制长文/README.md)
+- [案例与复现边界/](案例与复现边界/README.md)
 
 <!-- kb-navigation:end -->
 

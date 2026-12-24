@@ -282,16 +282,11 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-029 | OT 恶意软件/案例 | Pipedream/Incontroller 公开分析与 ATT&CK ICS 技术映射（T0831/T0836/T0840 等）、复现边界：仅靶场桌面推演与离线样本元数据，不执行载荷，来源报告 | `知识库/网络流量/IoT与OT安全/OT恶意软件与案例/Pipedream与ICS映射.md` | 链 R-FRM-01、R-IMP-01 授权边界 | 认领中（WangWei_CM，2026-12-23） |
 
 #### 无线通信、蜂窝、卫星与定位（红 23 条）
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-030 | Wi-Fi 802.11ax/be 与 WPA3 | 上游标准摘录+机制长文：IEEE 802.11ax-2021/802.11be-2024（OFDMA、TWT、MLO、6 GHz）、WPA3-SAE（IEEE 802.11-2020、RFC 7664）握手与公开分析前提；`静态摘录` | `知识库/网络流量/无线与射频安全/机制长文/80211ax_be与WPA3_SAE.md` | 补 R-RF-02/04 中“SAE 无传统握手”的机制出处 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-031 | Wi-Fi 加密与开放认证 | 机制对照：OWE（RFC 8110）、PMF/802.11w-2009（SA Query）、WPA3-Enterprise 192-bit；版本兼容与失败现象；`文档核对` | `知识库/网络流量/无线与射频安全/机制长文/OWE与PMF80211w.md` | 承接 R-RF-03/客户端测试的 PMF 失败分支 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-032 | 802.1X/EAP/EAPOL/RADIUS | 机制+时序拆解：IEEE 802.1X-2020、EAPOL-Key、EAP-TLS（RFC 9190）、TEAP（RFC 7170）、RADIUS（RFC 2865/3579）、RadSec（RFC 6614）；`文档核对` | `知识库/网络流量/无线与射频安全/机制长文/8021X_EAP_EAPOL与RADIUS.md` | 补 B-RF-04 与 RED 二层攻击 802.1X 的无线侧 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-033 | 802.1X 配置拆解 | 代码卡：`hostapd.conf`/`wpa_supplicant.conf` 2.11 与 FreeRADIUS 3.2 `eap.conf`/`clients.conf` 逐段注释，占位符化共享密钥，附 `hostapd -t` 等校验命令；`文档核对` | `知识库/网络流量/无线与射频安全/代码卡/hostapd_FreeRADIUS企业认证配置.md` | 新增配置拆解，链 R-DEEP-032 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-034 | WPA3 能力识别命令卡 | 场景卡：`iw` 6.17、`nmcli` 与 `tshark` 4.6.9 过滤 SAE/PMF/OWE/SA Query 帧，离线核对能力字段，无真实 SSID/MAC；`文档核对` | `知识库/网络流量/无线与射频安全/命令卡/无线命令卡/WPA3与PMF能力识别.md` | 扩展 R-RF-02/04 的 WPA2 前提 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-035 | WIDS/WIPS 与 Rogue AP | 机制长文：Rogue AP/Evil Twin/Karma、传感器布点、WIPS 主动遏制副作用与授权边界、RSSI/TDoA 定位原理；`来源报告` | `知识库/网络流量/无线与射频安全/机制长文/WIDS_WIPS与RogueAP机制.md` | 补 B-RF-01/04 与 R-RF-16 机制出处 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-036 | Wi-Fi 指纹与信道定位 | 命令卡：自有 AP 的 Beacon/Probe 能力字段与厂商标签、信道占用离线统计（`tshark` 字段/统计），仅被动采集并脱敏；`文档核对` | `知识库/网络流量/无线与射频安全/命令卡/无线命令卡/WiFi指纹与信道观测.md` | 扩 R-RF-02 的指纹维度，链 R-DEEP-035 | 认领中（WangWei_CM，2026-12-23） |
@@ -322,11 +317,6 @@
 | R-DEEP-056 | TPM 2.0 与度量启动证明 | TCG TPM 2.0 Library Spec Part 1–3（PCR 扩展、SHA-256 bank、NV Index、EK/AK、TPM2_Quote）；机制长文 + tpm2-tools 5.x/6.x 只读命令卡（`tpm2_getcap`、`tpm2_pcrread`、`tpm2_quote`） | `知识库/二进制/固件与硬件安全/TPM与度量启动/TPM2机制与命令卡.md` | 与 WebAuthn TPM 2.0 证明注释相对链接，避免重复 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-057 | TPM 2.0 与度量启动证明 | 度量启动链（CRTM→UEFI→bootmgr→内核，TCG PC Client PFP、IMA 事件日志）与 BitLocker TPM+PIN/PCR7、远程证明消息结构；代码卡（Python 事件日志与 Quote 校验，逐段注释） | `知识库/二进制/固件与硬件安全/TPM与度量启动/代码卡/度量日志与Quote校验.md` | 补 RED-HANDOFF.md:434/467 两条无编号方向行 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-058 | 平台管理引擎与信任根 | Intel ME/CSME 架构（BUP、HAP、CCA、ME FW 分区）、TXE 与 `me_cleaner` 1.2 支持矩阵/风险；上游文档摘录 + 机制长文（文档核对/来源报告） | `知识库/二进制/固件与硬件安全/平台信任根/IntelME与CSME.md` | 新子方向，链 R-HW-08 固件卷解析 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-059 | 平台管理引擎与信任根 | AMD PSP（AMD-SP/PSP FW、SEV/SEV-SNP 证明链）与 Pluton/Titan 类片上信任根机制对照；注明型号与固件版本边界（来源报告） | `知识库/二进制/固件与硬件安全/平台信任根/AMD-PSP与Pluton.md` | 与 R-DEEP-058 平台对照，链 R-DEEP-057 证明链 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-060 | ARM TrustZone/TEE 与 SE | ARM TrustZone（Secure/Non-secure 状态、SCR_EL3、TZASC/TZPC、SMC 约定、安全启动链）机制长文 + ARM 官方文档摘录（版本/许可） | `知识库/二进制/固件与硬件安全/TrustZone与TEE/TrustZone机制.md` | 与 R-DEEP-055 SMM 隔离对照 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-061 | ARM TrustZone/TEE 与 SE | OP-TEE 3.x 源码与配置拆解（CA/TA、安全世界驱动、共享内存与 RPC 边界）、QEMU virt + optee-qemuv8 构建配置代码卡（校验命令与失败分支） | `知识库/二进制/固件与硬件安全/TrustZone与TEE/代码卡/OP-TEE边界拆解.md` | 关联 R-HW-11 QEMU、R-HW-14 fuzz | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-062 | ARM TrustZone/TEE 与 SE | Secure Element（ISO/IEC 7816、GlobalPlatform、Java Card APDU）与 Apple SEP（Boot ROM、固件、数据保护密钥层级）机制对照，来源报告 + 适用条件 | `知识库/二进制/固件与硬件安全/TrustZone与TEE/SE与Apple-SEP.md` | 与 B-DEEP-055 HSM/硬件钱包互链 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-063 | Android 启动信任链与熔丝 | BootROM→ABL→AVB 2.0（vbmeta 哈希/签名、dm-verity 哈希树、回滚索引、verity/permanent 模式）；机制长文 + AOSP `external/avb` 原文摘录 | `知识库/二进制/固件与硬件安全/Android启动链/AVB与dm-verity.md` | 补 RED-HANDOFF「移动端高级」启动链空白 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-064 | Android 启动信任链与熔丝 | OTP/eFuse 与 Anti-Rollback（高通 SECBOOT、熔丝位、SoC 唯一密钥、回滚计数器）、解锁状态判定与不可逆风险；来源报告 + 案例复现边界 | `知识库/二进制/固件与硬件安全/Android启动链/OTP与熔丝.md` | 补 B-HW-03 熔丝项的机理面 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-065 | 固件更新与反回滚 | UEFI capsule（UEFI Spec 2.10 Capsule Update、ESRT、FwUpdateDxe、CapsuleApp）与 fwupd 2.x/LVFS 元数据签名；机制长文 + `fwupdmgr get-devices/get-updates/verify` 只读命令卡 | `知识库/二进制/固件与硬件安全/固件更新/UEFI-capsule与fwupd.md` | 将 R-HW-13 通用验签深化为标准更新框架 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-066 | 固件更新与反回滚 | A/B 分区与 OTA 签名（Android `update_engine`、bootctrl、slot 元数据、delta OTA、回滚窗口）配置/代码拆解 + 签名验证命令卡（静态摘录） | `知识库/二进制/固件与硬件安全/固件更新/AB分区与OTA签名.md` | 补 R-HW-13 版本比较与 B-HW-06 机理 | 认领中（WangWei_CM，2026-12-23） |
