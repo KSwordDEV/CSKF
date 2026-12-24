@@ -51,18 +51,6 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| B-CHK-20 | Linux 账户与权限检查 | 账户、sudo 配置、SUID、capability、authorized_keys 的检查命令与基线判据 | `Linux/防守检查命令卡/账户与权限.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CHK-21 | Linux 服务与定时任务 | systemd unit、timer、cron、at、tmpfiles 的检查命令 | `Linux/防守检查命令卡/服务与定时任务.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CHK-22 | Linux 进程、模块与网络 | 进程树、内核模块、监听端口、连接、命名空间的检查命令 | `Linux/防守检查命令卡/进程与网络.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CHK-23 | Linux 日志与审计 | auditd 规则与日志、journal 查询、登录记录、文件完整性检查命令 | `Linux/防守检查命令卡/日志与审计.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CHK-24 | 容器与宿主机检查 | 运行容器、特权容器、挂载、capability、运行时 socket 的检查命令 | `Linux/防守检查命令卡/容器检查.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CHK-30 | 防火墙与路由状态 | iptables/nftables、路由表、NAT、VPN 状态检查命令 | `网络流量/防守检查命令卡/防火墙与路由.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CHK-31 | DNS 与证书记录 | DNS 记录、DNSSEC、证书 SAN 与到期时间检查命令 | `网络流量/防守检查命令卡/DNS与证书.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CHK-32 | 网络设备管理面 | 交换机/路由器/防火墙管理口、SNMP、AAA、日志配置检查命令 | `网络流量/防守检查命令卡/网络设备.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CHK-33 | 流量采集与告警检查 | Zeek/Suricata 进程、接口、规则集、告警输出与健康状态检查命令 | `网络流量/防守检查命令卡/流量检测健康.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CHK-40 | Kubernetes 权限与审计 | RBAC、ServiceAccount、审计策略、事件与 API 访问检查命令 | `云与容器/防守检查命令卡/Kubernetes.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CHK-41 | AWS 权限与日志配置 | IAM 策略与角色信任、CloudTrail、GuardDuty、S3 日志桶检查命令 | `云与容器/防守检查命令卡/AWS.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-CHK-42 | Azure/GCP 权限与日志配置 | 角色分配、诊断设置、审计日志、组织政策检查命令 | `云与容器/防守检查命令卡/Azure与GCP.md` | 认领中（WangWei_CM，2026-12-23） |
 | B-CHK-43 | 供应链与构建环境检查 | 工作流权限、Runner 隔离、依赖锁与制品来源检查命令 | `云与容器/防守检查命令卡/构建环境.md` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 三、日志字段、事件与检测映射
