@@ -424,7 +424,7 @@ SecurityEvent
 - 来源：linuxptp 官方项目与文档（https://linuxptp.org/ 或 https://github.com/richardcochran/linuxptp ，`pmc(8)`、`ptp4l(8)`、`phc2sys(8)` 手册）；IEEE Std 1588-2019（PTPv2.1 标准文本版权归 IEEE，https://standards.ieee.org/ ，本文仅按公开字段与常数语义描述 BMCA、clockQuality、TAI/UTC offset 与消息端口，未复制标准原文）。取得时间：2026-12-24。
 - 来源：Zeek 官方手册 `ntp.log` 阅读转换稿，库内 [ntp.md](../网络检测工程/Zeek官方手册/阅读/logs/ntp.md)（原始文件 [logs/ntp.rst](../网络检测工程/Zeek官方手册/上游原文/logs/ntp.rst)，上游提交 `a30a11fb6da620d61a8722d57a7f4ae8a73566f8`），The Zeek Project 版权与许可 **CC BY 4.0**（[LICENSE](../网络检测工程/Zeek官方手册/上游原文/LICENSE)）；本卡引用了其字段结构说明与基于 `id.orig_h`/`id.resp_h` 识别 NTP 客户端/服务器的统计思路（属 CC BY 4.0 允许的注明出处使用），取得了对应许可的说明页链接见该目录说明。取得时间 2026-12-24（上游文档转换稿原取得时间 2026-12-20）。
 - 来源：Microsoft Learn Windows Time Service（W32Time）与 Windows Security Auditing / Kerberos 错误码（`0x25` = KRB_AP_ERR_SKEW）文档（https://learn.microsoft.com/ ），版权归 Microsoft Corporation，许可按 Microsoft Learn 各页版权条款（通常 CC BY 4.0 文本许可，引用代码/命令示例遵守 Microsoft 使用条款）；MIT Kerberos `clockskew` 说明 https://web.mit.edu/kerberos/krb5-latest/doc/ （MIT 许可说明按文档页声明）。取得时间：2026-12-24。
-- 适用条件：仅用于已授权主机、网络设备与 SIEM/Zeek 日志的只读检查；不在非授权网络发送 NTP/PTP 探测或伪造时间报文，不运行 `chronyc makestep`、`w32tm /config` 等写命令。相邻阅读：[NTP 与 DNS 邮件欺骗检测](NTP与DNS邮件欺骗检测.md)、[网络检测与协议日志检测映射](../../../检测响应/检测工程与证据/网络检测与协议日志/检测映射.md)。
+- 适用条件：仅用于已授权主机、网络设备与 SIEM/Zeek 日志的只读检查；不在非授权网络发送 NTP/PTP 探测或伪造时间报文，不运行 `chronyc makestep`、`w32tm /config` 等写命令。相邻阅读：[NTP 与 DNS 邮件欺骗检测](NTP与DNS邮件欺骗检测.md)、[网络检测与协议日志检测映射](../../检测响应/检测工程与证据/网络检测与协议日志/检测映射.md)。
 - 本卡自写脚本、规则与正文为项目原创补写，许可 MIT。示例 IP、偏移量、MAC/EUI 均为占位符或合成值。
 
 ## 证据状态

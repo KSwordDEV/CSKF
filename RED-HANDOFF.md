@@ -317,16 +317,11 @@
 | R-DEEP-156 | 报警/对讲/集成平台 | 入侵报警主机（分区/布撤防/CID 事件码）与楼宇对讲（SIP/RTSP 门口机、室内机）协议与日志机制；上游手册静态摘录+机制长文 | `知识库/物理安全与楼宇安防/报警对讲与集成平台/机制与源码拆解.md` | 新增 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-157 | 报警/对讲/集成平台 | 安防集成平台（VMS/ACS/BA 联动）API、事件总线、权限模型与默认证书/口令；代码配置拆解+来源报告，限自有平台只读审计 | `知识库/物理安全与楼宇安防/报警对讲与集成平台/拆解注释/集成平台权限与联动.md` | 串联 B-DEEP-098/19/22 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-158 | ATM/保险柜/自助终端 | 保险柜机械/电子锁、ATM 出钞模块、自助终端 USB/串口服务面与 HSM/PIN Pad 机制；标准与厂商公开手册静态摘录+机制长文 | `知识库/物理安全与楼宇安防/ATM保险柜与自助终端/机制与源码拆解.md` | 新增 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-159 | ATM/保险柜/自助终端 | 自助终端系统服务加固核对、外设固件版本与默认凭据审计清单；命令卡+配置拆解（文档核对），限自有/书面授权设备，禁止接入生产支付网并保留恢复镜像 | `知识库/物理安全与楼宇安防/ATM保险柜与自助终端/命令卡/终端只读核对.md` | 关联 B-HW-05、B-HW-08 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-160 | 物理安全评估标准与检测 | 物理评估方法：NIST SP 800-115 四阶段、PTES 前期交互与范围、ISO/IEC 27001:2022 附录 A 7.1–7.4 物理控制；上游原文静态摘录+方法论模板，含范围、停止条件、证据分级与恢复要求 | `知识库/物理安全与楼宇安防/评估标准与方法/机制与源码拆解-评估标准.md` | 衔接 PTES/NIST 行与 R-AUDIT-22 | 认领中（WangWei_CM，2026-12-23） |
 
 #### 关键行业与遗留系统（红 18 条）
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-161 | 大型机 z/OS | RACF RACFDB/profile/PERMIT/SETROPTS、KDFAES（hashcat 8500/14200/37500）、ACF2 LOGONID、Top Secret 分区；IBM 手册选章+机制长文+只读核查命令卡；静态摘录/文档核对 | `知识库/关键行业与遗留系统/大型机zOS/身份与访问/RACF与ACF2机制.md`、`命令卡/RACF只读核查.md` | 衔接 hashcat 散列样例，无机制正文 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-162 | 大型机 z/OS | CICS TRANSID/COMMAREA、IMS MPP、DB2 for z/OS 授权与 SYSIBMADM、JCL JOBLIB/STEPLIB/APF、COBOL 调用边界；机制长文+JCL 注释拆解+只读命令卡；文档核对 | `知识库/关键行业与遗留系统/大型机zOS/事务与作业/CICS_IMS_JCL_COBOL.md`、`拆解注释/JCL片段注释.md` | 链接 `SQL Injection/DB2 Injection.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-163 | 大型机 z/OS | VTAM/APPN、TN3270E、AT-TLS、OMVS/FTP、z/OS Connect EE；入口指纹与证书策略只读核查、失败分支与复现边界；命令卡+检测映射；文档核对 | `知识库/关键行业与遗留系统/大型机zOS/命令卡/TN3270与AT-TLS核查.md`、`检测映射/zOS网络观测.md` | 新增，不重复通用网络卡 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-164 | IBM i / AS400 | IBM i 7.4/7.5 对象模型、*PUBLIC/授权列表、adopted authority、QSYS2.QCMDEXC 与 CL 调用前提；机制长文+IBM 文档选章；静态摘录/文档核对 | `知识库/关键行业与遗留系统/IBM-i/对象权限/IBM_i权限与CL执行面.md` | 衔接 `DB2 Injection.md` 中 IBM i 段 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-165 | IBM i / AS400 | TN5250（992/tcp）、Telnet、FTP、ODBC/JDBC、Navigator 与 HTTP 管理口；只读服务与版本核对命令卡、占位符、隔离复现边界；文档核对 | `知识库/关键行业与遗留系统/IBM-i/命令卡/5250与外围入口.md` | 新增，无专用卡 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-166 | 旧 Unix 与旧 Windows | AIX {smd5}/{ssha256}/{ssha512}、/etc/security/passwd、Solaris shadow/crypt、HP-UX trusted system、PAM/NSS；机制长文+上游 hashcat 对照+PAM 配置拆解；静态摘录/文档核对 | `知识库/关键行业与遗留系统/遗留主机/旧Unix/认证与口令机制.md`、`拆解注释/PAM配置注释.md` | 扩展 hashcat 散列样例 | 认领中（WangWei_CM，2026-12-23） |
