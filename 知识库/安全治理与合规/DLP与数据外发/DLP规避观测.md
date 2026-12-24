@@ -74,7 +74,7 @@ Invoke-WebRequest -Uri #{ip_address} -Method POST -Body "#{input_file}" -UseBasi
 - [ ] 核对代理/NDR 是否保留 `http.log` 的 `request_body_len` 与 `orig_filenames`、`files.log` 的 `sha256`，并确认已开启时钟同步与 NAT 映射，避免与端点事件错配。
 - [ ] 核对邮件网关是否对 `.xlsm` 做宏内容提取与附件哈希记录；若只做扩展名分类，应在规则中显式标注该盲区。
 - [ ] 核对不可见字符检测在归一化前后均保存原始字段，且已排除 RGI 旗帜标签豁免。
-- [ ] 所有 ATT&CK ID 写卡时核对；上表未凭记忆回填具体编号，避免与 v19/v20 改号冲突（见 [四矩阵目录](../../../方法论/ATT&CK/四矩阵目录.md)）。
+- [ ] 所有 ATT&CK ID 写卡时核对；上表未凭记忆回填具体编号，避免与 v19/v20 改号冲突（见 [四矩阵目录](../../红队与对抗/方法论/ATT&CK/四矩阵目录.md)）。
 
 ### 2.1 误报与证据边界
 

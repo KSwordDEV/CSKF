@@ -10,7 +10,7 @@
 | Unified Kill Chain | <https://www.unifiedkillchain.com/assets/The-Unified-Kill-Chain.pdf>；站点 <https://www.unifiedkillchain.com/> | 2023-02-23 白皮书（PDF 18 页，SHA-256 AAA0059A…） | 版权归 Paul Pols，未声明开放内容许可；独立归档，不并入自写 MIT 内容 |
 | PTES 原文镜像 `pentest-standard/docs` | <https://github.com/pentest-standard/docs>；原站点 <http://pentest-standard.org> | commit `48d01db07d3c690326d9729f7c5db0bd03bd99b9` | GNU Free Documentation License 1.2（见 `PTES-docs/LICENSE-GFDL-1.2`）；独立归档，不并入自写 MIT 内容 |
 
-ATT&CK 15 战术部分未重复归档，引用库内 `../../../../方法论/ATT&CK/上游原文/`（`mitre-attack/attack-stix-data` 标签 `v20.2`，提交 `1a83e72713353005cd271abcf6a7ff18dae2e80f`，MITRE ATT&CK 许可）。
+ATT&CK 15 战术部分未重复归档，引用库内 `../../ATT&CK/上游原文/`（`mitre-attack/attack-stix-data` 标签 `v20.2`，提交 `1a83e72713353005cd271abcf6a7ff18dae2e80f`，MITRE ATT&CK 许可）。
 
 ## 文件说明
 
