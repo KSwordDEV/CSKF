@@ -43,7 +43,7 @@
 ## 相邻与可复用目录
 
 - [内存与执行环境](../README.md)
-- [进程注入家族 / 上游原文 / donut](../进程注入家族/上游原文/donut/)：相邻专题（README 尚未生成），其归档已包含 Donut 的 loader 主壳、CLR 与外部 DONUT 接口文件。
+- [进程注入家族](../进程注入家族/README.md)：相邻专题导读（R-AUDIT-64 更正：原说明误写“README 尚未生成”，该 README 已生成）；Donut 上游归档说明见 [上游原文/README.md](../进程注入家族/上游原文/README.md)，其 [donut 目录](../进程注入家族/上游原文/donut/) 已包含 Donut 的 loader 主壳、CLR 与外部 DONUT 接口文件。
 - [托管代码执行](../托管代码执行/README.md)
 - [无文件执行与脚本引擎](../无文件执行与脚本引擎/README.md)
 - [内存取证与痕迹](../内存取证与痕迹/README.md)

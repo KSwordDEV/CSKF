@@ -52,7 +52,7 @@
 
 ## 相邻目录
 
-- 上级导航：[红队与对抗](../../README.md)。
+- 上级导航：[Linux 方向总目录](../../README.md)（原标签“红队与对抗”有误，该路径实际指向 `知识库/Linux/README.md`，R-AUDIT-64 更正）；本专题所属目录：[Linux与内核攻防](../README.md)。
 - 同级专题：[Linux 进程注入与内存执行](../Linux进程注入与内存执行/README.md)。
 - 检测专题：[终端检测机制深挖](../../../检测响应/终端检测机制深挖/README.md)。
 - 检测规则入口：[检测响应](../../../检测响应/README.md)、[Sigma 规则](../../../检测响应/Sigma规则/README.md)、[YARA 文件规则](../../../检测响应/YARA文件规则/README.md)、[Suricata 流量检测](../../../检测响应/Suricata流量检测/README.md)。

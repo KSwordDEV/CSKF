@@ -56,7 +56,7 @@
 ## 相邻目录
 
 - [Linux进程注入与内存执行](../Linux进程注入与内存执行/README.md)
-- [红队与对抗总览](../../README.md)
+- [Linux 方向总目录](../../README.md)（原标签“红队与对抗总览”有误，该路径实际指向 `知识库/Linux/README.md`，R-AUDIT-64 更正）；本专题所属目录：[Linux与内核攻防](../README.md)
 - [检测响应总览](../../../检测响应/README.md)
 - [Linux持久化全景（kmod man 归档）](../../../检测响应/持久化与启动链/Linux持久化全景/README.md)
 - [来源说明：内核模块与rootkit分析](../../../参考资料/来源说明/红队与对抗/内核模块与rootkit分析.md)
