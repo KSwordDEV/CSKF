@@ -1090,7 +1090,7 @@
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
 | R-FRM-01 | ATT&CK 四矩阵层级目录 | Enterprise 15 战术（含 Stealth TA0005、Defense Impairment TA0112）、Cloud/ICS/Mobile 战术-技术-平台差异、v19/v20 改号与新旧编号映射、Navigator layer 示例 | `方法论/ATT&CK/四矩阵目录.md` | 候选 |
-| R-FRM-02 | 攻击模型对照表 | Cyber Kill Chain 7 阶段、Unified Kill Chain 18 阶段（Getting In/Hacking Through/Taking It Out）、ATT&CK 15 战术、PTES 7 阶段逐项映射 | `方法论/模型对照/模型映射.md` | 候选 |
+| R-FRM-02 | 攻击模型对照表 | Cyber Kill Chain 7 阶段、Unified Kill Chain 18 阶段（Getting In/Hacking Through/Taking It Out）、ATT&CK 15 战术、PTES 7 阶段逐项映射 | `方法论/模型对照/模型映射.md` | 认领中（tanxiylsl，2026-12-24） |
 | R-FRM-03 | 测试标准原文与要点 | PTES 7 阶段、NIST SP 800-115 四阶段、OSSTMM 5 通道+RAV 的要点、原文出处与适用范围 | `方法论/测试标准/` | 候选 |
 | R-FRM-04 | TLPT 监管框架 | TIBER-EU 2025 版（准备/测试/收尾+TI 与紫队指南）、CBEST、STAR-FS、DORA TLPT 的流程、角色与交付模板 | `方法论/TLPT/` | 候选 |
 | R-FRM-05 | 应用安全标准目录 | WSTG 12 类、ASVS 5.0 17 章、API Top10 2023、LLM Top10 2025、MASVS 8 组的索引与到本库命令卡的映射 | `方法论/应用标准/` | 候选 |
@@ -1103,7 +1103,7 @@
 | R-ENG-04 | 红队度量与 KPI | 覆盖度、MTTD/MTTR、目标达成、可检测性、复测通过率与统计口径 | `方法论/筹划/度量.md` | 候选 |
 | R-OPS-01 | C2 基础设施架构 | 重定向器、域名/证书分类、长驻与一次性设施隔离、失败切换与资产清单 | `方法论/基础设施/C2架构.md` | 候选 |
 | R-OPS-02 | 钓鱼与投递设施 | SPF/DKIM/DMARC、GoPhish、反向代理 AiTM、载荷托管与清理 | `方法论/基础设施/投递设施.md` | 候选 |
-| R-OPS-03 | OPSEC 检查表 | 身份/IP/时区、工具指纹、日志自审、归因控制、禁止动作核对 | `方法论/基础设施/OPSEC检查表.md` | 候选 |
+| R-OPS-03 | OPSEC 检查表 | 身份/IP/时区、工具指纹、日志自审、归因控制、禁止动作核对 | `方法论/基础设施/OPSEC检查表.md` | 认领中（tanxiylsl，2026-12-24） |
 | R-OPS-04 | C2 通道矩阵 | HTTP/S/DNS/SMB/TCP/WS/QUIC/云信道的可用条件、心跳、回退、审计与停机 | `方法论/基础设施/C2通道矩阵.md` | 候选 |
 | R-ACC-01 | 初始访问手段目录 | 钓鱼/有效账号/暴露面/供应链/信任关系/介质，对齐 TA0001 子技术并链到 R-IA | `方法论/进攻链/初始访问.md` | 候选 |
 | R-ACC-02 | 社会工程剧本库 | 邮件/电话/短信/物理 pretext 与合规边界、失败分支与记录 | `方法论/进攻链/社会工程.md` | 候选 |
