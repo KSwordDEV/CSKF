@@ -13,7 +13,7 @@
 | 编号 | 命令卡 | 内容 |
 | --- | --- | --- |
 | R-WEB-04 | [curl代理与TLS.md](curl代理与TLS.md) | `--resolve`、代理请求行、`--http1.0`、限速超时、自签证书与 `--cacert` |
-| R-WEB-05 | [原始HTTP报文.md](原始HTTP报文.md) | 自定义头与重复头、分块请求、`--raw` 观察分块响应 |
+| R-WEB-05 | [原始HTTP报文.md](原始HTTP报文.md) | 自定义头与重复头、分块请求、路径/请求目标、重复 CL/obs-fold、TLS 原始报文、`--raw` 与 trace 边界 |
 | R-WEB-06 | [下载与替代工具.md](下载与替代工具.md) | wget 递归限速下载、httpie GET/POST 与下载保存 |
 | R-WEB-08 | [ffuf主机与参数.md](ffuf主机与参数.md) | Host 虚拟主机枚举、JSON 字段名枚举与 jq 提取 |
 | R-WEB-10 | [feroxbuster.md](feroxbuster.md) | 递归扫描、状态码白名单/黑名单、JSON Lines 结果 |
