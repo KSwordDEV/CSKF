@@ -60,7 +60,7 @@ MDN `files/en-us/web/api/window/postmessage/index.md:19-48` 给出 `postMessage(
 
 `:80-100` 给出两个示例：`<picture>` 产生 `Sec-Fetch-Dest: image` / `Sec-Fetch-Mode: no-cors` / `Sec-Fetch-Site: cross-site`；同源点击导航产生 `Sec-Fetch-Dest: document` / `Sec-Fetch-Mode: navigate` / `Sec-Fetch-Site: same-origin` / `Sec-Fetch-User: ?1`。
 
-**重定向链**（`:310-327`）：`set-site` 遍历 `url list` 全链；任一 URL 与当前 URL 跨站即 `cross-site`，全链同站才 `same-site`，全链同源才 `same-origin`。示例 `:321-327` 展示 `https://example.com` → `https://subdomain.example.com/redirect` → `https://example.net` → 回跳 `https://example.com` 时最终值仍为 `cross-site`。
+**重定向链**（规范算法 `:225-233`，文档示例 `:310-327`）：`set-site` 遍历 `url list`，将每个 URL 与**请求发起者 origin（`request.origin`）**比较：任一 URL 与该 origin 跨站即 `cross-site`，全链同站才 `same-site`，全链同源才 `same-origin`。例如 `https://evil.test` 发起到 `https://victim.test/redirect` 再跳到 `https://victim.test/action`，即使后两个 URL 彼此同源，因与发起页 origin 不同仍为 `cross-site`；`https://example.com` 经 `https://example.net` 回跳 `https://example.com` 也保持 `cross-site`（`:321-327`）。
 
 OWASP `Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md:118-233` 给出部署约束：
 

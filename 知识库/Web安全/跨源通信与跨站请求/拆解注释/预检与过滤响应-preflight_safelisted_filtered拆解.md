@@ -68,7 +68,7 @@ OWASP `CORS_Security_Cheat_Sheet.md:59` 提醒：像 `X-Total-Count` 这类自�
 
 `cross-origin resource policy internal check`（`fetch.bs:4455-4495` 起）：
 
-- `:4464-4472`：取 `Cross-Origin-Resource-Policy`；多条同名头会导致无法匹配任何值而等价拒绝；`same-site, same-origin` 在 `unsafe-none` 下也不匹配。
+- `:4464-4472`：取 `Cross-Origin-Resource-Policy`；无效值（如 `same-site, same-origin` 组合）或多条同名头无法匹配任何合法值，`policy` 被置为 null（`:4474-4475`）。在 `unsafe-none` 下 null 分支直接放行（`:4481-4482` 与 `:4501-4503`），**不是等价拒绝**；在 `credentialless`（响应含凭证或导航）或 `require-corp` 下才转为 `same-origin` 并阻断跨源读取（`:4484-4494`）。
 - `:4474-4475`：非 `same-origin`/`same-site`/`cross-origin` 的值置 null。
 - `:4477-4495`：策略为 null 时按 embedder policy 推导：`unsafe-none` 放行；`credentialless` 在响应 `request-includes-credentials` 为真或 `forNavigation` 为真时置 `same-origin`；`require-corp` 直接置 `same-origin`。
 

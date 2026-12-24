@@ -83,6 +83,7 @@
 - 32 个文件全部按固定提交逐文件下载并校验；`sha256sum -c SHA256SUMS.txt` 在本目录实测 32/32 OK。
 - 版本边界：`fetch/fetch.bs`、`rfc6265bis/draft-ietf-httpbis-rfc6265bis.md`、`fetch-metadata/index.bs`、`csp/index.bs` 均为 Rolling Living Standard / Working Draft / Internet-Draft 的固定提交源文，非已发布快照；OWASP 与 MDN 文档为对应提交日期的正文。
 - `whatwg/html` HEAD `dfb63a41172a0a91253f9165cf6db69cd6a396ca` 的 `source` 单文件为 8,184,422 字节，超过仓库 5 MB 单文件上限，未按原文归档；HTML 中 `postMessage`、site for cookies、sandbox browsing context flag 与 origin 序列化算法在正文中以在线规范锚点引用，并在来源说明中单独列明。
+- 阅读方式：本目录的 `.bs`（Bikeshed 规范源码）为 UTF-8 纯文本，已由 `工具/kb.py` 的 `TEXT_FORMATS` 纳入 `kb.py show` 与 `Library` 阅读/检索（例如 `python 工具/kb.py show 知识库/Web安全/跨源通信与跨站请求/上游原文/fetch/fetch.bs --lines 20`），不需要克隆上游仓库或运行 Bikeshed。
 
 <!-- kb-navigation:start -->
 

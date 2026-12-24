@@ -25,7 +25,7 @@ SHELL_FORMATS = {'.sh', '.bash', '.zsh', '.ps1', '.bat', '.cmd'}
 CONFIG_FORMATS = {'.conf', '.ini', '.toml', '.yaml', '.yml', '.json', '.xml', '.config', '.env'}
 CODE_FORMATS = {'.py', '.js', '.ts', '.tsx', '.jsx', '.c', '.h', '.cpp', '.hpp', '.go',
                 '.rs', '.java', '.cs', '.php', '.rb', '.lua', '.r', '.swift', '.kt', '.rego'}
-TEXT_FORMATS = {'.md', '.mdx', '.txt', '.rst', '.adoc', '.sql', '.kql', '.rules'} | (
+TEXT_FORMATS = {'.md', '.mdx', '.txt', '.rst', '.adoc', '.bs', '.sql', '.kql', '.rules'} | (
     SHELL_FORMATS | CONFIG_FORMATS | CODE_FORMATS | HTML_FORMATS)
 KINDS = ('explanation', 'code', 'shell', 'config', 'query', 'assertion', 'procedure')
 NAV_START, NAV_END = '<!-- kb-navigation:start -->', '<!-- kb-navigation:end -->'
