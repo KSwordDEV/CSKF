@@ -161,35 +161,59 @@ function nameHit(text, name){
   }
   return text.includes(name);
 }
+function parseCommandEntries(lines){
+  const entries=[];let section='',inFence=false;
+  const usable=command=>!/^(?:#{1,6}\s|\||-)/.test(command)&&!(/[\u3400-\u9fff]/.test(command)&&/：/.test(command));
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i].trim();
+    if(/^(`{3,}|~{3,})/.test(line)){inFence=!inFence;continue;}
+    if(inFence)continue;
+    if(/^#{1,6}\s/.test(line)){section=line.replace(/^#{1,6}\s+/,'').trim();continue;}
+    const match=line.match(/^`([^`\n]+)`$/);
+    if(!match||!usable(match[1]))continue;
+    const entry={command:match[1],raw:line,condition:'',purpose:'',section,order:entries.length};
+    for(let j=i+1;j<Math.min(lines.length,i+4);j++){
+      const next=lines[j].trim();
+      if(/^条件[：:]/.test(next))entry.condition=next;
+      else if(/^作用[：:]/.test(next))entry.purpose=next;
+      else if(/^`|^#{1,6}\s|^(`{3,}|~{3,})/.test(next))break;
+    }
+    entries.push(entry);
+  }
+  return entries;
+}
+function stripSnippetBullet(line){return String(line||'').replace(/^\s*(?:[-*+•]|\d+[.)、])\s+/,'').trim();}
 function commandSnippet(body, candidates){
   const lines=String(body||'').split(/\r?\n/);
-  const out=[], seen=new Set();
-  const push=line=>{
-    const t=String(line||'').trim();
-    if(!t||/^#{1,6}\s/.test(t)||seen.has(t)||t.length>220)return false;
-    seen.add(t);out.push(t);return true;
-  };
-  const looksCommand=line=>/^`[^`]+`$/.test(line.trim())||/^(?:\$ |sudo |nmap |masscan |rustscan |smbclient |curl |python|powershell|pwsh |ver\b|wmic |Get-|reg\b|sc\b|net\b|ssh )/i.test(line.trim());
-  for(let i=0;i<lines.length&&out.length<3;i++){
-    const line=lines[i].trim();
-    if(!line||!candidates.some(n=>nameHit(lowerText(line),n)))continue;
-    if(/^#{1,6}\s/.test(line)){
-      for(let j=i+1;j<lines.length&&out.length<3&&!/^#{1,6}\s/.test(lines[j].trim());j++){
-        if(looksCommand(lines[j])||/^(?:条件|作用)[：:]/.test(lines[j].trim()))push(lines[j]);
+  const entries=parseCommandEntries(lines);
+  if(entries.length){
+    const scored=entries.map(entry=>{
+      const command=lowerText(entry.command);
+      const note=lowerText([entry.condition,entry.purpose,entry.section].join('\n'));
+      let score=0;
+      for(const name of candidates){
+        if(nameHit(command,name))score+=12;
+        else if(nameHit(note,name))score+=4;
       }
-    }else if(push(line)){
-      for(let j=i+1;j<Math.min(lines.length,i+3)&&out.length<3;j++){
-        if(/^(?:条件|作用)[：:]/.test(lines[j].trim()))push(lines[j]);
-      }
+      return {entry,score};
+    }).sort((a,b)=>b.score-a.score||a.entry.order-b.entry.order);
+    const picked=(scored[0]?.score>0?scored.filter(x=>x.score>0):scored).slice(0,1);
+    const out=[],seen=new Set();
+    for(const {entry} of picked){
+      const command='`'+entry.command+'`';
+      if(!seen.has(command)){seen.add(command);out.push(command);}
+      if(entry.condition&&!seen.has(entry.condition)){seen.add(entry.condition);out.push(entry.condition);}
+      if(entry.purpose&&!seen.has(entry.purpose)){seen.add(entry.purpose);out.push(entry.purpose);}
     }
+    if(out.length)return out.join('\n');
   }
-  if(!out.length){
-    let inFence=false;
-    for(const raw of lines){
-      const line=raw.trim();
-      if(/^(`{3,}|~{3,})/.test(line)){inFence=!inFence;continue;}
-      if((inFence||looksCommand(line))&&push(line)&&out.length===3)break;
-    }
+  const out=[],seen=new Set();
+  for(const raw of lines){
+    const line=stripSnippetBullet(raw);
+    if(!line||/^(?:#{1,6}\s|\||`[^`\n]+`$|(?:条件|作用)[：:])/.test(line)||line.includes('｜')||seen.has(line)||line.length>220)continue;
+    if(!candidates.some(n=>nameHit(lowerText(line),n)))continue;
+    seen.add(line);out.push(line);
+    if(out.length===1)break;
   }
   return out.join('\n');
 }

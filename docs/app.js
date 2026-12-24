@@ -1,6 +1,6 @@
 import { marked } from './vendor/marked.js';
 
-import { createGuide, searchGuide, searchContent, subjectRows, topicExamples, routeName, parentOf, folderRoute, upRoute, fileDirectory, directoryTarget, expandTree, pretty, stem, articleName, readingBody, isPrivate } from './guide.js?v=6';
+import { createGuide, searchGuide, searchContent, subjectRows, topicExamples, routeName, parentOf, folderRoute, upRoute, fileDirectory, directoryTarget, expandTree, pretty, stem, articleName, readingBody, isPrivate } from './guide.js?v=8';
 
 let REPO, GH, API, RAW;
 function repository(name){
@@ -663,7 +663,8 @@ function loadSearchIndex(){
   if(!searchIndexPromise)searchIndexPromise=json('./data/search.json',{cache:'no-cache'}).catch(()=>null);
   return searchIndexPromise;
 }
-const isCommandCard=h=>!!h.c&&/(?:^|\/)[^/]*命令卡(?:\/|$)/.test(h.p);
+const isCommandCard=h=>/(?:^|\/)[^/]*命令卡(?:\/|$)/.test(h.p);
+const commandCardTitle=t=>String(t||'').replace(/\s*[（(]\s*R-[A-Za-z0-9-]+\s*[）)]\s*$/,'').trim();
 function snippetCommand(line){
   const inline=line.match(/^`([^`\n]+)`$/);
   if(inline)return inline[1];
@@ -674,7 +675,7 @@ function snippetCommand(line){
 function commandSnippetNode(snippet,sha,path){
   const box=el('div','hit-snippet command-snippet');
   for(const raw of String(snippet).split(/\r?\n/)){
-    const line=raw.trim();if(!line)continue;
+    const line=raw.trim().replace(/^\s*(?:[-*+•]|\d+[.)、])\s+/,'');if(!line)continue;
     const command=snippetCommand(line);
     const row=el('div',command?'snippet-line command-row':'snippet-line');
     row.append(renderMarkdown(line,sha,path,'search'));
@@ -692,8 +693,7 @@ function commandCardRow(h,ref){
   const row=el('div','result search-hit command-card');
   const head=el('div','search-hit-head');
   const link=routeLink('',{view:'read',file:h.p,v:ref},'card-link');
-  link.append(el('span','result-title',h.t||h.p.split('/').pop()));
-  link.append(el('small','result-dir',h.p.replace(/^知识库\//,'')));
+  link.append(el('span','result-title',commandCardTitle(h.t||h.p.split('/').pop())||h.p.split('/').pop()));
   head.append(link);
   if(h.c){
     const meta=el('span','card-meta');
