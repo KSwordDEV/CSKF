@@ -78,3 +78,65 @@
 - 复用来源：python-tuf v7.0.1 专题 [TUF元数据验证与更新边界](../../../供应链/构建与发布信任链/TUF元数据验证与更新边界/README.md)，提交 `49eb1da48c58cf0cbb0f2e490f7ad39fbd8c1f15`，Apache-2.0 / MIT 双许可；仅链引用，不重复源码。
 - 自写正文：项目补写，MIT 许可；适用条件：仅静态摘录规范条款用于工业 OTA 分发元数据机制与检测字段核对，不部署仓库、不生成签名密钥、不接真实车辆或设备。
 - 证据状态：静态摘录。
+
+## 5. 检查卡：分发元数据核验与检测规则方向
+
+适用系统与版本：TUF 规范 v1.0.35、Uptane 2.1.0、python-tuf v7.0.1 兼容的 OTA 分发仓库与客户端；`jq` 1.6+、`openssl` 1.1/3.x ｜ 权限与前提：仅读取离线复制的元数据与签名样本，不连接生产 OTA 服务，不生成或导入真实签名密钥 ｜ 完整命令：见下方离线元数据版本、签名结构与目标哈希核对命令 ｜ 预期输出或字段样例：`timestamp`/`snapshot`/`targets` 的 `_type`、`version`、`expires`、`signatures[].keyid`；Director 与 Image 目标 `length`/`hashes`/`release counter` 一致性 ｜ 失败或空结果判据：元数据缺失或 JSON 解析失败不等于攻击；签名数低于 `<THRESHOLD>`、版本回退/相等、`expires` 早于固定更新起始时间、Director 与 Image 声明不一致需分级记录 ｜ 对应事件与日志字段：无统一标准审计事件，记录更新作业号、`<ECU_ID>`、元数据角色与版本、验签错误码、时间源状态，日志占位 `<OTA_LOG>`、`<META_DIR>` ｜ 来源与许可：见第 4 节上游规范与标准条目，自写补写 MIT ｜ 证据状态：文档核对
+
+### 完整命令
+
+以下命令只读取离线目录 `<META_DIR>` 中的元数据副本，输出用于人工核对与规则字段确认；密码学验签仍须由 `python-tuf` 或设备端验证器完成，`jq`/`openssl` 不替代完整客户端流程。
+
+```bash
+# 1) 元数据文件与 JSON 可读性（缺失或截断即视为样本不完整）
+ls -l <META_DIR>/timestamp.json <META_DIR>/snapshot.json <META_DIR>/targets.json <META_DIR>/*.root.json
+jq empty <META_DIR>/timestamp.json <META_DIR>/snapshot.json <META_DIR>/targets.json
+
+# 2) 顶层类型、版本、过期时间与签名数量
+jq -r '[.signed._type, .signed.version, .signed.expires, (.signatures | length)] | @tsv' \
+  <META_DIR>/timestamp.json <META_DIR>/snapshot.json <META_DIR>/targets.json
+
+# 3) 根角色阈值、keyids 与根版本链（字段名以 metadata 规范为准）
+jq -r '.signed.roles | to_entries[] | [.key, .value.threshold, (.value.keyids | join(","))] | @tsv' <META_DIR>/1.root.json
+ls <META_DIR>/*.root.json | sed 's#.*/##' | sort -V
+
+# 4) timestamp 声明的 snapshot 版本，与 snapshot 自身版本对比
+jq -r '.signed.meta["snapshot.json"].version // empty' <META_DIR>/timestamp.json
+jq -r '.signed.version' <META_DIR>/snapshot.json
+
+# 5) top-level targets 目标长度与哈希（Uptane 需再与 Director Targets 对照）
+jq -r '.signed.targets | to_entries[] | [.key, .value.length, (.value.hashes.sha256 // "")] | @tsv' <META_DIR>/targets.json
+
+# 6) 签名 keyid 去重检查（重复 keyid 只计一次，不得满足阈值）
+jq -r '.signatures[].keyid' <META_DIR>/timestamp.json | sort | uniq -c
+```
+
+### 预期输出或字段样例
+
+```text
+timestamp	7	2027-01-01T00:00:00Z	2
+snapshot	41	2027-01-01T00:00:00Z	2
+targets	12	2027-01-01T00:00:00Z	2
+root	3	2028-01-01T00:00:00Z	2
+snapshot.json 40
+41
+```
+
+- 正常序列：`root`、`timestamp`、`snapshot`、`targets` 版本自根向下逐级递增或相等（规范允许相等并正常中止）；`expires` 晚于本次固定更新起始时间；`signatures[].keyid` 去重后数量不小于对应角色阈值。
+- Uptane 双仓库：同一镜像在 Director 与 Image 的 `length`、`hashes` 与 SHALL-match 字段一致，`release counter` 不下降，ECU 版本报告中的 `nonce`/`counter` 不复用。
+
+### 失败或空结果判据
+
+- `jq: error` 或 `No such file`：元数据副本缺失、路径错误或被截断；先补齐样本，不据此判定签名攻击。
+- 签名 keyid 去重数低于 `<THRESHOLD>`，或出现不在可信根内的 keyid：按任意软件攻击方向记录，并与根轮换/密钥发布记录核对。
+- 新 `timestamp` 版本等于或低于可信版本：相等属规范定义的中止，需结合时钟、缓存与回滚攻击区分；`snapshot` 声明版本低于可信 `timestamp` 声明值按回滚攻击记录。
+- `expires` 早于固定更新起始时间：按冻结/时间源异常记录，先核对 NTP/NTS/时间服务器与本地时钟。
+- Director 与 Image 目标哈希、长度或 `release counter` 不一致：记录混合搭配/降级信号，结合加密镜像与自定义字段差异排查。
+- `ls` 为空或无输出：未取得离线元数据样本；本卡不据此给出结论。
+
+### 对应事件与日志字段
+
+- 分发侧：`<OTA_LOG>` 记录作业号、`<ECU_ID>`、目标版本、元数据角色与版本、`signature_ok`、`time_source_status`、`error_code`；设备端错误码对应 python-tuf 的 `UnsignedMetadataError`、`BadVersionNumberError`、`EqualVersionNumberError`、`ExpiredMetadataError`、`LengthOrHashMismatchError`（见既有检测映射）。
+- 时间源侧：NTP/NTS 同步状态、时间跳变、验时失败；不记录真实 VIN/ECU 标识，仅用 `<ECU_ID>`、`<VIN>` 占位。
+- 规则方向：对「签名阈值不满足」「版本下降」「过期早于更新起始时间」「双仓库哈希不一致」「nonce/counter 复用」分别建规则与告警级别，不合并成单一“OTA 失败”；把根轮换与预发布演练纳入白名单。
+- 误报边界：离线调试样本过期、计划内密钥轮换、缓存未刷新、时钟回拨/时区配置错误、客户端非一致快照实现与加密镜像哈希差异需先排除。

@@ -1,6 +1,6 @@
 # Rogue AP 与 WIDS/WIPS 告警字段及规则映射
 
-适用系统与版本：企业 WIDS/WIPS（旁路被动无线 IDS/控制器 WIDS 模块）、开源 Kismet 被动告警与 Wireshark/tshark 离线 802.11 抓包核对；分析主机 Linux（bash、`tshark` 4.x、`awk`、`sort`、`jq`）或 PowerShell（对导出的告警 CSV/JSON 离线处理）｜ 权限与前提：仅被动接收授权频段的无线帧或读取已有 pcap/告警导出文件；不开启 monitor 接口发包、不发送 Deauth/Disassoc、不执行射频 WIPS 主动遏制；捕获的邻近第三方 MAC/SSID 落盘与共享前须最小化或脱敏 ｜ 完整命令：见下文「完整命令」 ｜ 预期输出或字段样例：见下文「预期输出或字段样例」 ｜ 失败或空结果判据：见下文「失败或空结果判据」 ｜ 对应事件与日志字段：见下文「对应事件与日志字段」 ｜ 来源与许可：见文末「来源与许可」 ｜ 证据状态：文档核对
+适用系统与版本：企业 WIDS/WIPS（旁路被动无线 IDS/控制器 WIDS 模块）、开源 Kismet 被动告警与 Wireshark/tshark 离线 802.11 抓包核对；分析主机 Linux（bash、`tshark` 4.x、`awk`、`sort`、`jq`）或 PowerShell（对导出的告警 CSV/JSON 离线处理） ｜ 权限与前提：仅被动接收授权频段的无线帧或读取已有 pcap/告警导出文件；不开启 monitor 接口发包、不发送 Deauth/Disassoc、不执行射频 WIPS 主动遏制；捕获的邻近第三方 MAC/SSID 落盘与共享前须最小化或脱敏 ｜ 完整命令：见下文「完整命令」 ｜ 预期输出或字段样例：见下文「预期输出或字段样例」 ｜ 失败或空结果判据：见下文「失败或空结果判据」 ｜ 对应事件与日志字段：见下文「对应事件与日志字段」 ｜ 来源与许可：见文末「来源与许可」 ｜ 证据状态：文档核对
 
 对应 BLUE-HANDOFF 条目 `B-DEEP-043`，合并落地 B-RF-01（airodump 扫描面）、B-RF-02（监听与信道观测面）与 B-RF-04（RADIUS/EAP 认证侧对照，字段详见 [8021X与RADIUS日志基线](../检测验证卡/8021X与RADIUS日志基线.md)）。机制、Kismet 源码级阈值与误报排除原理见 [WIDS_WIPS与RogueAP机制](../机制长文/WIDS_WIPS与RogueAP机制.md)，帧字段与指纹 IE 拆解见 [WiFi指纹与信道观测](../命令卡/无线命令卡/WiFi指纹与信道观测.md)，离线管理帧过滤模板见 [检测观测](../命令卡/无线命令卡/检测观测.md)。
 
