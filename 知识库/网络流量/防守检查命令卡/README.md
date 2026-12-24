@@ -17,6 +17,10 @@
 | B-DEEP-083 | [路由协议变更检测映射.md](路由协议变更检测映射.md) | BGP 邻居/前缀变化、OSPF 邻接与 LSA 刷新、RIB/FIB 与异常下一跳观测及基线规则 | 文档核对 |
 | B-DEEP-085 | [二层与VXLAN观测.md](二层与VXLAN观测.md) | BPDU 异常、MAC 漂移、LLDP/CDP 邻接突变、VTEP/VNI 变更与端口安全基线 | 文档核对 |
 | B-DEEP-087 | [NTP与PTP时间基线检测.md](NTP与PTP时间基线检测.md) | NTPv4/chrony/NTS 与 PTP 字段基线、时钟偏移对 Kerberos/时间线影响与告警方向 | 文档核对 |
+| B-AUDIT-24 | [边界设备与虚拟化管理面.md](边界设备与虚拟化管理面.md) | ASA/FortiOS/NetScaler/Ivanti/GlobalProtect/SonicWall/F5/vCenter 日志类别、暴露与版本基线及登录配置变更告警 | 文档核对 |
+| B-AUDIT-25 | [路由协议与分段绕过检测.md](路由协议与分段绕过检测.md) | BGP/OSPF 邻居与路由变更、IPv6 双栈与分段旁路观测、设备字段与隔离验证 | 文档核对 |
+| B-AUDIT-26 | [NTP与DNS邮件欺骗检测.md](NTP与DNS邮件欺骗检测.md) | NTP 时间源偏移、DNS rebinding 与 SPF/DKIM/DMARC 邮件头伪造的只读核对 | 文档核对 |
+| B-AUDIT-27 | [OT与IoT协议检测.md](OT与IoT协议检测.md) | Modbus/DNP3/BACnet/S7 与 MQTT/CoAP/OPC UA 被动观测、异常读写与未授权主站规则方向 | 文档核对 |
 
 ## 使用约定
 

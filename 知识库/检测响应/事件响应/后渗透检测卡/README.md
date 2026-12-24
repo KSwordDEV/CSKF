@@ -15,6 +15,7 @@
 | B-POST-05 | [云CLI凭据.md](云CLI凭据.md) | AWS/Azure/GCP 等 CLI 凭据缓存路径元数据、进程与文件遥测、CloudTrail/Activity Log/Entra/GCP 审计查询与字段 | 文档核对 |
 | B-POST-06 | [令牌与特权.md](令牌与特权.md) | 4672/4673/4674/4703 事件字段与过滤、审计子类别前提、令牌调整与敏感特权调用检测方向 | 文档核对 |
 | B-AUDIT-11 | [域持久化专项.md](域持久化专项.md) | AdminSDHolder、SIDHistory、DSRM、DCShadow 的 5136/4662/4928/4929 字段与规则方向 | 文档核对 |
+| B-AUDIT-20 | [Windows提权与远程执行.md](Windows提权与远程执行.md) | UAC 绕过注册表与 4657/4663/Sysmon 13、服务 ACL 与 7045/7040/4697、DCOM/WMI 远程执行字段与误报基线 | 文档核对 |
 
 ## 使用约定
 

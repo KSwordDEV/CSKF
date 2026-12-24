@@ -14,6 +14,7 @@
 | B-CHK-43 | [构建环境.md](构建环境.md) | 供应链与构建环境：GitHub Actions/GCM 令牌权限与策略、Runner 组与自托管隔离、依赖锁文件哈希完整性、制品签名与 SLSA 来源证明核验 | 文档核对 |
 | B-AUDIT-17 | [IAM提权与信任链检测.md](IAM提权与信任链检测.md) | 云 IAM 角色信任策略与权限扩散面、策略模拟、STS/AssumeRole 与跨账号访问检测方向 | 文档核对 |
 | B-AUDIT-18 | [云日志减弱检测.md](云日志减弱检测.md) | StopLogging/DeleteTrail、诊断设置与 Sink 删除、投递状态与静默窗口判据及告警方向 | 文档核对 |
+| B-AUDIT-28 | [K8s控制面审计.md](K8s控制面审计.md) | etcd、kubelet、Dashboard 与 API 审计日志字段、控制面异常事件规则与基线 | 文档核对 |
 
 ## 使用约定
 

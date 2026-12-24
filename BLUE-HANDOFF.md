@@ -238,18 +238,6 @@
 
 | 编号 | 主题 | 任务 | 交付重点 | 建议落点 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| B-AUDIT-20 | Windows UAC 绕过、服务 ACL 与 DCOM/WMI 远程执行检测 | 补充 UAC 绕过、服务权限变更与 DCOM/WMI 远程执行的日志观测 | UAC 相关注册表与事件观测、服务 ACL 变更与 7045 关联、DCOM/WMI 远程执行字段、误报基线（令牌与横向见 B-POST-06/B-POST-12） | `知识库/检测响应/事件响应/后渗透检测卡/Windows提权与远程执行.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-AUDIT-21 | AppLocker/WDAC 事件与策略阻断观测 | 检查 AppLocker 与 WDAC 的审计/阻断事件及策略基线 | AppLocker 8003/8004/8002 与 WDAC 策略事件字段、策略配置基线、仅审计与强制模式差异、隔离验证与证据 | `知识库/Windows/防守检查命令卡/AppLocker与WDAC.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-AUDIT-22 | Linux 内核漏洞利用与容器逃逸检测 | 补充内核异常与容器逃逸的日志和运行时观测 | dmesg 崩溃与 oops、auditd 异常系统调用与权限变更、容器特权/命名空间异常观测、规则方向（逃逸条件见 B-K8S-04） | `知识库/Linux/防守检查命令卡/内核利用与容器逃逸检测.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-AUDIT-23 | macOS 检测与遥测 | 面向签名、entitlements、dylib、Keychain 与 MDM 的检测采集 | 统一日志与安全日志字段、签名/公证/entitlements 异常、dylib 加载与 Keychain 访问观测、MDM 合规基线 | `知识库/桌面客户端/检查卡/macOS检测与遥测.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-AUDIT-24 | 边界 VPN/防火墙与虚拟化管理面日志及 CVE 检测 | 检查边缘设备的日志采集、管理面暴露与版本/CVE 告警 | ASA/FortiOS/NetScaler/Ivanti/GlobalProtect/SonicWall/F5/vCenter 日志类别与字段、暴露与版本基线、登录与配置变更告警、接入清单 | `知识库/网络流量/防守检查命令卡/边界设备与虚拟化管理面.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-AUDIT-25 | 路由协议与网络分段绕过检测 | 面向 BGP/OSPF 异常与 IPv6、分段旁路的检测观测 | BGP/OSPF 邻居与路由变更日志、IPv6 双栈流量基线与未受控路径、分段策略绕过观测、设备日志字段与隔离验证 | `知识库/网络流量/防守检查命令卡/路由协议与分段绕过检测.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-AUDIT-26 | 时间、DNS 与邮件身份欺骗检测 | 检测 NTP 时间源异常、DNS rebinding 与邮件头伪造 | NTP 偏移与时间源日志、DNS 解析序列与 TTL 观测、SPF/DKIM/DMARC 与邮件头字段、规则方向与误报基线 | `知识库/网络流量/防守检查命令卡/NTP与DNS邮件欺骗检测.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-AUDIT-27 | OT/IoT 协议检测观测 | 补充 OT/IoT 协议流量与设备侧异常观测 | Modbus/DNP3/BACnet/S7 等协议字段、异常读写与未授权主站观测、采集边界与规则方向（资产基线见 B-HW-08） | `知识库/网络流量/防守检查命令卡/OT与IoT协议检测.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-AUDIT-28 | 容器/K8s 控制面审计 | 针对 etcd、kubelet、dashboard 的控制面访问与配置审计 | etcd 访问与审计日志、kubelet 端口/证书认证日志、dashboard 暴露与 RBAC、控制面异常事件规则与基线 | `知识库/云与容器/防守检查命令卡/K8s控制面审计.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-AUDIT-29 | 云取证与日志重建 | 云上事件的证据采集、日志重建与时间线核对 | CloudTrail/Activity/Cloud Audit 与 VPC Flow、实例快照与镜像元数据、采集顺序与链式保管、证据缺口说明 | `知识库/数字取证/操作检查卡/云取证重建.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-AUDIT-30 | Android 运行时篡改与证书固定绕过检测 | 面向重打包、调试、root/Frida 与证书固定绕过的检测遥测 | 应用完整性、调试与 root/Frida 检测遥测、证书固定失败与网络异常日志、检测接入点与隐私边界（基线见 B-MOB） | `知识库/移动安全/检查卡/Android运行时篡改检测.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-AUDIT-31 | iOS 检测遥测 | 面向越狱、调试、重签名、描述文件与企业证书的检测采集 | 越狱/调试/重签名检测遥测、描述文件与企业证书异常、MDM 合规上报字段、告警与证据要求（基线见 B-MOB-05） | `知识库/移动安全/检查卡/iOS检测遥测.md` | 认领中（WangWei_CM，2026-12-23） |
 | B-AUDIT-32 | AI 攻击检测日志与规则方向 | 面向越狱、提示注入、Agentic 越权、MCP 工具投毒、OOB 外泄与 DLP 的检测 | 攻击相关日志字段、工具调用与数据外发审计、ASCII smuggling 等编码规避观测、留存与规则方向（防护配置见 B-AI） | `知识库/AI应用/检查卡/AI攻击检测.md` | 认领中（WangWei_CM，2026-12-23） |
 | B-AUDIT-33 | 密码学误用与侧信道攻击检测 | 补充 Padding Oracle、CBC、长度扩展与弱随机的检测观测 | 可区分错误与耗时日志、MAC 与填充校验失败观测、弱随机/令牌异常审计、规则方向与误报基线（审查项见 B-CRY-09/B-CRY-12） | `知识库/安全开发/密码学基础/检查卡/密码学误用检测.md` | 认领中（WangWei_CM，2026-12-23） |
 

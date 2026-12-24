@@ -18,6 +18,7 @@
 | B-CHK-10 | [域账户与特权.md](域账户与特权.md) | 检查特权组成员、SPN、Kerberos 委派与域密码策略 |
 | B-CHK-11 | [ADCS.md](ADCS.md) | 检查 CA 服务、模板登记权限与标志、已签发证书与 CRL 发布点 |
 | B-CHK-12 | [补丁与版本.md](补丁与版本.md) | 检查系统版本、已安装补丁、组件版本与更新安装历史 |
+| B-AUDIT-21 | [AppLocker与WDAC.md](AppLocker与WDAC.md) | 检查 AppLocker 8002/8003/8004 与 WDAC 策略状态、审计/强制模式差异与误报基线 |
 
 ## 相关阅读
 
