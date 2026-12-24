@@ -312,11 +312,6 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-099 | 多厂商设备 OS/配置 | Cisco IOS 15.2/IOS-XE 17.9/NX-OS 10.x 特权级别、AAA、配置寄存器与运行/启动配置差异；厂商配置指南原文摘录+配置拆解；文档核对 | `知识库/网络流量/网络基础设施攻击面/多厂商OS与配置/CiscoIOS与NXOS配置边界.md` | 细化 R-AUDIT-35，补 CVE 矩阵之外的 OS 机制 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-100 | 多厂商设备 OS/配置 | Juniper JunOS 23.4R2、Fortinet FortiOS 7.4/7.6 管理面层级、回滚、admin 权限与 VDOM 边界；上游原文选章+配置拆解；文档核对 | `知识库/网络流量/网络基础设施攻击面/多厂商OS与配置/JunOS与FortiOS管理面边界.md` | 补 R-AUDIT-35 未展开的 Juniper/Fortinet 配置面 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-101 | 多厂商设备 OS/配置 | PAN-OS 11.1、Check Point R81.20、F5 BIG-IP 17.1、Citrix ADC 14.1、SonicWall SonicOS 7.x 策略对象与管理面模型；配置拆解+只读命令卡；文档核对 | `知识库/网络流量/网络基础设施攻击面/多厂商OS与配置/边界设备配置对象与只读命令卡.md` | 与 R-AUDIT-35、B-AUDIT-24 同产品族，下沉至配置对象 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-102 | 多厂商设备 OS/配置 | 华为 VRP 5.20/8.x、华三 Comware 7、锐捷 RGOS 11.x 管理员级别、AAA/配置保存与导出审计；机制长文+配置拆解；文档核对 | `知识库/网络流量/网络基础设施攻击面/多厂商OS与配置/国产设备VRP与Comware配置边界.md` | HANDOFF 完全遗漏 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-103 | 管理面协议与 AAA | SNMPv3 USM/VACM（RFC 3414/3415）、engineID 与防重放、v1/v2c 差异；RFC 摘录+机制长文；静态摘录/文档核对 | `知识库/网络流量/网络基础设施攻击面/管理面与AAA/SNMPv3机制与RFC原文.md` | 现有仅 `SNMP系统信息读取.md` 等读卡 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-104 | 管理面协议与 AAA | NETCONF（RFC 6241/6242）、RESTCONF（RFC 8040）、gNMI 0.9/1.0 与 YANG；代码卡：模型片段+只读查询请求与鉴权失败分支；文档核对 | `知识库/网络流量/网络基础设施攻击面/管理面与AAA/NETCONF_RESTCONF_gNMI只读代码卡.md` | 管理端口卡仅列 830/tcp，无协议拆解 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-105 | 管理面协议与 AAA | TACACS+（RFC 8907）、RADIUS（RFC 2865/3579/5080）报文与属性；RFC 摘录+机制长文+FreeRADIUS 3.2/tac_plus 配置拆解；文档核对 | `知识库/网络流量/网络基础设施攻击面/管理面与AAA/TACACS与RADIUS机制及配置拆解.md` | 仅 `VPN与设备会话.md` 提及 AAA 日志名 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-106 | 路由协议与劫持 | BGP-4（RFC 4271）选路与路径属性、MD5（RFC 2385）/TCP-AO（RFC 5925）、前缀劫持与路由泄露隔离复现边界；机制长文+案例边界；文档核对 | `知识库/网络流量/网络基础设施攻击面/路由协议安全/BGP机制与劫持复现边界.md` | 仅通用教材 `15-BGP.html`，无安全机制 | 认领中（WangWei_CM，2026-12-23） |

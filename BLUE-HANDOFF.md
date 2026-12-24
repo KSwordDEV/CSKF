@@ -374,18 +374,6 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| B-DEEP-128 | 跨境（GDPR） | GDPR 第五章 Art.44–49、EU SCC 2021/914 模块一至四、传输影响评估与补充措施（密钥存放地/加密）；`静态摘录`+条款映射 | `知识库/安全治理与合规/数据出境/GDPR第五章与SCC映射.md` | 补 AWS REGULATORY_CONTEXT 的 GDPR 条目 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-129 | TEE 机密计算 | Intel TDX、AMD SEV-SNP 官方架构与远程证明流程，复用库内 SGX/WAMR 原文；证明度量值、密钥释放条件基线；`文档核对`+检测映射 | `知识库/安全治理与合规/隐私计算/TEE远程证明与审计.md` | 复用 WAMR SGX 上游原文 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-130 | MPC/PSI | 秘密共享、OT 与隐私集合求交机制（SecretFlow/OpenMined 固定版本）；参与方输入/输出日志字段与隐私边界说明；`静态摘录`+机制长文 | `知识库/安全治理与合规/隐私计算/MPC与PSI机制.md` | 独立新方向 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-131 | FHE | CKKS/BFV/BGV 方案与 OpenFHE/SEAL 固定版本安全级别参数、密文膨胀与密钥保管观测；`静态摘录`+配置拆解 | `知识库/安全治理与合规/隐私计算/FHE参数与密钥基线.md` | 与 B-DEEP-129 互补 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-132 | 隐私工程/PBOM | GDPR Art.25 隐私设计与默认隐私、OWASP PBOM/CycloneDX 数据组件清单；设计评审检查卡与字段清单；`文档核对` | `知识库/安全治理与合规/隐私工程/PBOM与隐私设计检查卡.md` | 衔接 B-DEEP-119、B-DEEP-127 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-133 | Secrets 生命周期 | HashiCorp Vault 1.x 固定版本：动态凭据、lease、AppRole/Kubernetes auth、seal/unseal、audit device；KMS 信封加密与轮换事件字段；`文档核对`+代码配置拆解 | `知识库/安全治理与合规/Secrets与日志脱敏/Vault机制与审计事件.md` | 深化 B-CRY-07、B-CRY-08 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-134 | 云原生 Secret | External Secrets Operator、Sealed Secrets、SOPS 固定版本配置拆解；K8s `get/list/secrets` 审计事件与轮换基线；`文档核对`+检查卡 | `知识库/安全治理与合规/Secrets与日志脱敏/云原生Secret轮换与审计.md` | 补 B-K8S-02、B-CRY-07 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-135 | 日志脱敏 | 结构化日志字段白名单、正则/哈希/令牌化掩码规则、Presidio 检测映射复用；日志中凭据命中处置与留存检查卡；`文档核对`+字段表 | `知识库/安全治理与合规/Secrets与日志脱敏/日志脱敏字段与规则.md` | 升级密钥泄露扫描.md，补 B-SUP-02、B-AI-07 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-136 | 国内法规基线 | 网安法第21/42条、数安法第21/27/31/36条、个保法第13/51/55/56/66条、关基条例、密码法；条款→日志/配置映射表；`静态摘录` | `知识库/安全治理与合规/法规与标准/国内法规条款映射.md` | 合并 B-AUDIT-34/35、R-AUDIT-22 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-137 | 等保与密评 | GB/T 22239-2019 三级安全计算环境与安全管理中心、GB/T 39786-2021 密码应用基本要求；复用 OpenSCAP XCCDF/OVAL 建模产出检查卡与证据清单；`静态摘录` | `知识库/安全治理与合规/法规与标准/等保2.0与密评检查项.md` | 承接 B-AUDIT-34、OpenSCAP 专题 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-138 | ISO/NIST 映射 | ISO/IEC 27001:2022 Annex A、27701:2019、27017/27018；NIST CSF 2.0 六功能与 SP 800-53 Rev.5 控制族到本库检查卡的映射索引；`静态摘录` | `知识库/安全治理与合规/法规与标准/ISO与NIST控制映射.md` | 复用 Prowler 框架定义原文 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-139 | SOC 2/PCI DSS | AICPA TSC 2017 CC1–CC9（重点 CC6.1/CC7.2）、PCI DSS v4.0.1 要求 3/4/10/12；审计证据清单、CHD 范围与日志留存检查卡；`静态摘录` | `知识库/安全治理与合规/法规与标准/SOC2与PCIDSS4证据清单.md` | 补 Prowler 框架摘录 | 认领中（WangWei_CM，2026-12-23） |
 | B-DEEP-140 | 国际隐私与韧性法规 | HIPAA Security Rule 164.308/312/314、GDPR Art.5/6/32/33/35、NIS2 Art.21/23、DORA Art.5–15、CRA Art.4/5/10/14；中文核对的通报时限与漏洞处置矩阵；`静态摘录` | `知识库/安全治理与合规/法规与标准/HIPAA-GDPR-NIS2-DORA-CRA.md` | 校核 AWS REGULATORY_CONTEXT、R-FRM-04 | 认领中（WangWei_CM，2026-12-23） |
 | B-DEEP-141 | 风险评估与策略 | GB/T 20984-2022、ISO/IEC 27005、NIST SP 800-30 Rev.1 风险识别/分析/处置流程；策略层级、例外审批与复核记录模板；`静态摘录`+机制长文 | `知识库/安全治理与合规/治理与审计/风险评估与安全策略.md` | 独立治理方向，链 B-DEEP-138 | 认领中（WangWei_CM，2026-12-23） |
 | B-DEEP-142 | 安全度量与审计 | 分类覆盖率、DLP 命中复核率、Secret 轮换率、合规偏离与修复时效度量字典；证据链与日志留存核对检查卡；`文档核对` | `知识库/安全治理与合规/治理与审计/安全度量与合规审计卡.md` | 承接 B-AUDIT-36 缺口台账 | 认领中（WangWei_CM，2026-12-23） |
