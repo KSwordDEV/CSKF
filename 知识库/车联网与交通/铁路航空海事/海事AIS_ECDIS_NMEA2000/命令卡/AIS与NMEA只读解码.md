@@ -91,6 +91,12 @@
 
 校验失败行号、`Message.cpp` 的质量标记（`MESSAGE_QUALITY_CHECKSUM`、`MESSAGE_QUALITY_UNDERSIZED`、`MESSAGE_QUALITY_OVERSIZED`）、`mmsi` 冲突、位置跳变与 NMEA2000 PGN 源地址/序号异常统一送入 [检测映射.md](../检测映射.md)。跨设备时间对齐见 [跨载具日志与时间线.md](../../../检测取证/跨载具日志与时间线.md)。
 
+## BLUE 统一字段索引（检索入口）
+
+适用系统与版本：Linux x86-64/aarch64，AIS-catcher v0.71 / canboat v9.2.0 / pynmea2 1.18.0 ｜ 权限与前提：海上 VHF 接收授权、纯接收 SDR、socketCAN 内核 `listen-only`、串口读权限，严禁 `-I` 注入与外部转发 ｜ 完整命令：见上文「命令单元」与「参数依据与边界说明」 ｜ 预期输出或字段样例：见上文「预期输出与失败分支」（`mmsi` JSON 字段、`xor_bad_count 0`、PGN `127250`/`129026`/`129029` CSV 行）｜ 失败或空结果判据：见上文「预期输出与失败分支」（IQ 非空但无输出、`xor_bad_count > 0`、`ChecksumError`、Fast Packet incomplete、退出码非 0 或 124）｜ 对应事件与日志字段：`mmsi`、`MESSAGE_QUALITY_CHECKSUM`/`UNDERSIZED`/`OVERSIZED`、NMEA 校验和失配行、PGN 源地址与重组错误 ｜ 来源与许可：见下文「来源与许可」（GPL-3.0 / Apache-2.0 / MIT 上游独立归档，补写 MIT）｜ 证据状态：`文档核对`
+
+本卡只做只读接收、离线文件解码与本地校验，不向 AIS 频段或船舶总线注入任何语句或帧；字段到规则的映射见 [检测映射.md](../检测映射.md)。
+
 ## 来源与许可
 
 - AIS-catcher `v0.71`（commit `a3cb3bf8f30b462dff58c9b874dd9d932b45406a`）：参数依据 `Source/Application/Usage.cpp` L49–101，消息质量位与 `mmsi` 字段依据 `Source/Marine/Message.cpp` L187–190、L442–462，NMEA XOR 与 `O/M` 标记依据 `Source/Marine/NMEA.cpp` L324–328、L374、L459–489、L517 与 `Message.cpp` L621–652；GPL-3.0，上游保留 LICENSE 并独立归档（[LICENSE](../上游原文/AIS-catcher/LICENSE)），不并入自写 MIT 内容。

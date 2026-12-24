@@ -1,0 +1,32 @@
+From ac2769f3ae80013f9892fab22d0c5606988e19eb Mon Sep 17 00:00:00 2001
+From: Thomas Watson <twatson52@icloud.com>
+Date: Sat, 28 Mar 2026 20:10:22 -0500
+Subject: [PATCH] GCS_MAVLink: fix buffer overread on invalid SERIAL_CONTROL
+ write
+
+Setting a count in the packet bigger than the data buffer size could
+result in reading past the decoded packet and sending random junk off
+the stack. Fix by capping the size to send at the buffer size, as there
+is no ability for returning failure at this time. The recieve path is
+already protected similarly.
+
+Co-authored-by: quart27219 <nullquart@gmail.com>
+---
+ libraries/GCS_MAVLink/GCS_serial_control.cpp | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/libraries/GCS_MAVLink/GCS_serial_control.cpp b/libraries/GCS_MAVLink/GCS_serial_control.cpp
+index e0a2b3fa093..d6fbebcecd0 100644
+--- a/libraries/GCS_MAVLink/GCS_serial_control.cpp
++++ b/libraries/GCS_MAVLink/GCS_serial_control.cpp
+@@ -116,6 +116,10 @@ void GCS_MAVLINK::handle_serial_control(const mavlink_message_t &msg)
+ 
+     // write the data
+     if (packet.count != 0) {
++        if (packet.count > sizeof(packet.data)) {
++            packet.count = sizeof(packet.data);
++        }
++
+         if ((packet.flags & SERIAL_CONTROL_FLAG_BLOCKING) == 0) {
+             stream->write(packet.data, packet.count);
+         } else {

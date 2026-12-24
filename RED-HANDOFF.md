@@ -297,11 +297,6 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-084 | 车载以太网与车端计算 | IVI/Android Automotive（AOSP 14/15 CarService、Vehicle HAL、车控权限）与 TCU/Telematics（eSIM、TLS/MQTT 后端）；机制+配置拆解+蓝队基线（权限、证书校验、调试端口关闭），静态摘录 | `知识库/车联网与交通/车载以太网与车端计算/IVI_TCU与车端计算/IVI与AAOS机制.md`、`TCU与Telematics机制.md`、`检测映射.md` | 相对链接复用库内 Android 权限与 Mosquitto ACL 章节 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-085 | 钥匙准入与定位 | RKE/PKE 滚动码（Keeloq 类计数器同步窗口）与无钥匙进入/启动中继前提；机制+案例复现边界，静态摘录/来源报告，仅自有设备与屏蔽环境 | `知识库/车联网与交通/钥匙准入与定位/滚动码与RKE/机制与源码拆解.md`、`案例与复现边界.md` | 新增，与 R-RF-08/09 蓝牙扫描卡衔接 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-086 | 钥匙准入与定位 | 防盗应答器（ISO 14443/18092）与 TPMS（315/433 MHz 传感器 ID、低频唤醒）；上游原文+只读解码命令卡+检测映射（认证失败、ID 突现基线），文档核对 | `知识库/车联网与交通/钥匙准入与定位/防盗与TPMS/机制与源码拆解.md`、`命令卡/TPMS与应答器只读观察.md`、`检测映射.md` | 复用 R-RF-11/12/14 Proxmark3 与 SDR 文档核对口径 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-087 | OTA与合规 | Uptane 2.1.0 Standard（Director/Image 仓库、Primary/Secondary ECU、partial verification、冻结更新与 rollback）；上游原文+机制+与 python-tuf v7.0.1 差异对照，静态摘录 | `知识库/车联网与交通/OTA与合规/Uptane与车端OTA/上游原文/`、`机制与源码拆解.md`、`与TUFv7.0.1差异对照.md` | 直接复用现有 TUF 专题并补车端专属角色 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-088 | OTA与合规 | 车端 OTA 验签与防降级代码卡（CMS/ECDSA、版本号、中断恢复）；代码卡+检测映射（验签失败、版本回退、写入窗口日志字段），文档核对 | `知识库/车联网与交通/OTA与合规/代码卡/OTA验签与防降级校验.md`、`检测映射.md` | 扩展 R-HW-13 与 B-HW-06 更新基线 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-094 | 交通专用系统 | 航空 ARINC 429（32-bit 字/奇偶/SSM）、ADS-B（1090 MHz DF17/18 无认证广播）、ACARS；上游原文+只读接收命令卡（`dump1090`/SDR，文档核对）+检测映射（位置跳变、重复 ICAO24、信号强度基线），静态摘录 | `知识库/车联网与交通/铁路航空海事/航空ARINC与ADS-B_ACARS/机制与源码拆解.md`、`上游原文/`、`命令卡/ADS-B与ACARS只读接收.md`、`检测映射.md` | 复用 R-RF-14 SDR 接收卡与 B-RF-08 频谱监测；只读不发射 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-095 | 交通专用系统 | 海事 AIS（161.975/162.025 MHz TDMA）、ECDIS（IEC 61174 海图与航线完整性）、NMEA 0183/2000 PGN；上游原文+只读解码命令卡+检测映射（MMSI 冲突、AIS 跳变、校验和失败），文档核对 | `知识库/车联网与交通/铁路航空海事/海事AIS_ECDIS_NMEA2000/机制与源码拆解.md`、`上游原文/`、`命令卡/AIS与NMEA只读解码.md`、`检测映射.md` | 新增，与 R-RF-14 共用 SDR 前提与脱敏要求 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-096 | 无人机与机器人 | MAVLink 2.0 消息签名、timestamp/生命计数、SERIAL_CONTROL/COMMAND_LONG 边界与 PX4/ArduPilot 公开 CVE 复现边界；上游原文+签名配置代码卡+检测映射（未签名命令、系统 ID 白名单、序号回退），文档核对，仅 SITL | `知识库/车联网与交通/无人机与机器人/MAVLink与飞控/机制与源码拆解.md`、`上游原文/`、`代码卡/MAVLink签名配置与解析.md`、`检测映射.md` | 把 OWASP Drone 英文原文转为库内拆解与 SITL 边界 | 认领中（WangWei_CM，2026-12-23） |

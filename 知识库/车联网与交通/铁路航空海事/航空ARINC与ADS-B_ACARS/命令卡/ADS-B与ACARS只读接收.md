@@ -91,6 +91,12 @@
 
 解码后的 JSONL、`aircraft.json` 与频谱 CSV 字段（`lat`/`lon`、`seen_pos`、`seen`、`messages`、`rssi`、`rc`、`type`；ACARS 的 `freq`/错误计数/时间戳）送入 [检测映射.md](../检测映射.md) 的位置跳变、重复 ICAO24 冲突、信号强度基线与 ACARS 错误率异常规则。频谱层未备案信号先按 [频谱监测.md](../../../../射频检测卡/频谱监测.md) 的噪声底与合规频段白名单核对。
 
+## BLUE 统一字段索引（检索入口）
+
+适用系统与版本：Linux x86-64/aarch64，dump1090 v9.0 / acarsdec acarsdec-3.7 / RTL-SDR ｜ 权限与前提：射频接收书面授权、纯接收 SDR、udev 设备权限、仅绑定 `127.0.0.1` ｜ 完整命令：见上文「命令单元」与「适用版本与参数依据」 ｜ 预期输出或字段样例：见上文「预期输出与失败分支」（`aircraft.json` 的 `now`/`aircraft`/`rssi`/`type`，ACARS `-o 4` JSON 行）｜ 失败或空结果判据：见上文「预期输出与失败分支」（USB 无 `0bda:2832/2838`、IQ 0 字节、`aircraft` 恒空、退出码非 0 或 124）｜ 对应事件与日志字段：`lat`/`lon`/`seen_pos`/`seen`/`messages`/`rssi`/`rc`/`type`、`freq`、奇偶/CRC 错误计数 ｜ 来源与许可：见下文「来源与许可」（GPL-2.0+ / LGPL-2.0 上游独立归档，补写 MIT）｜ 证据状态：`文档核对`
+
+本卡仅做被动接收、本地回环与离线解码，不发射射频、不向外部网络暴露原始帧输入端口；观测字段与规则判据的对应关系见 [检测映射.md](../检测映射.md)。
+
 ## 来源与许可
 
 - 命令参数来源：dump1090 `v9.0`（commit `a80ba8f82a74c90a29619ddbc10909c561198541`）`dump1090.c` L330–416、L343–349、L387–396，`mode_s.c` L282–338、L520–584，`README-json.md` L35–90，许可以及独立归档说明见 [上游原文/dump1090/COPYING](../上游原文/dump1090/COPYING) 与 [上游原文/README.md](../上游原文/README.md)；GPL-2.0-or-later 上游独立归档，不并入自写 MIT 内容。
