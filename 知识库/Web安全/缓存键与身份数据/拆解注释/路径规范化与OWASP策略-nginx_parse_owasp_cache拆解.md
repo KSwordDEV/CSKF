@@ -93,3 +93,7 @@ ngx_http_parse_complex_uri(ngx_http_request_t *r, ngx_uint_t merge_slashes)
 | 主机与转发头 | `cache-keys.mdx:21-29,139-144`；`Web_Cache_Security_Cheat_Sheet.md:56,72-73` | 主机头反射进缓存响应 → 投毒 | 只信任可信代理写入的转发头，拒绝冲突主机信息 |
 | 静态后缀与扩展名 | `cache-deception-armor.mdx:13-29`；`Web_Cache_Security_Cheat_Sheet.md:78-86` | 个性化响应被当静态缓存 → 欺骗 | 动态路由拒绝意外后缀，校验扩展名与 `Content-Type` |
 | 敏感响应指令 | `rfc9111.xml:1979-1983`；`Web_Cache_Security_Cheat_Sheet.md:28-33`；`HTTP_Headers_Cheat_Sheet.md:78-89` | 旧条目或应用缓存泄漏 | `no-store` + 清理旧条目 + 应用级授权复核 |
+
+---
+
+出处与许可：本页为原创中文拆解（MIT，仓库根 `LICENSE`）；依据本专题 `上游原文/` 归档的固定版本：`httpwg/http-core` 提交 `bde37f634681bd5462568b73aa722af9c9a3ef5e`（IETF Trust 文档许可）、`varnishcache/varnish-cache` `0038dd19804fd92cd8bd4bfe92e5a515a57d5e8e` 与 `nginx/nginx` `2c612a9a887329d52f140ff912ddc13fdc4d06b4`（BSD-2-Clause）、`cloudflare/cloudflare-docs` `1a32f045780625361212566fe08c07ca1205bb79`（CC-BY-4.0）、`OWASP/CheatSheetSeries` `43afc3e61edbd454d7ac72597a95602bd13d16f0`（CC-BY-SA-4.0）、`mdn/content` `bf3ae29c839071db41d54ba917e01b5571a809fc`（CC-BY-SA-2.5 等）；取得时间：2026-12-24 UTC；适用条件：静态阅读与源码/规范行号核对，未安装或编译 Varnish/nginx、未配置 Cloudflare、未发送探测请求、未构造载荷或抓包，结论以固定提交为准。

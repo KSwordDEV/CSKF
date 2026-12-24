@@ -97,3 +97,7 @@
 | `Set-Cookie` | 不抑制缓存（`rfc9111.xml:1979-1983`） | 默认行为存在 `Set-Cookie` 不缓存（`default-cache-behavior.mdx:17-19`） | ⚠️ 更保守但不覆盖所有 Cache Rules |
 | 错误响应缓存 | 404/405/410/414/501 可启发式缓存（`rfc9110.xml:8387-8391`） | 可按状态码设置 TTL，示例含 `404: 1`（`configure-cache-status-code.mdx:82-88`） | ⚠️ 需显式策略 |
 | 归一化与回源一致 | 不强制但等价 URI 不应指向不同资源（`rfc9110.xml:1175-1179`） | 建议 URL 归一化同时 Normalize URLs to origin（`cache-keys.mdx:47`、`settings.mdx:225`） | ⚠️ 需实际核对 |
+
+---
+
+出处与许可：本页为原创中文拆解（MIT，仓库根 `LICENSE`）；依据本专题 `上游原文/` 归档的固定版本：`httpwg/http-core` 提交 `bde37f634681bd5462568b73aa722af9c9a3ef5e`（IETF Trust 文档许可）、`varnishcache/varnish-cache` `0038dd19804fd92cd8bd4bfe92e5a515a57d5e8e` 与 `nginx/nginx` `2c612a9a887329d52f140ff912ddc13fdc4d06b4`（BSD-2-Clause）、`cloudflare/cloudflare-docs` `1a32f045780625361212566fe08c07ca1205bb79`（CC-BY-4.0）、`OWASP/CheatSheetSeries` `43afc3e61edbd454d7ac72597a95602bd13d16f0`（CC-BY-SA-4.0）、`mdn/content` `bf3ae29c839071db41d54ba917e01b5571a809fc`（CC-BY-SA-2.5 等）；取得时间：2026-12-24 UTC；适用条件：静态阅读与源码/规范行号核对，未安装或编译 Varnish/nginx、未配置 Cloudflare、未发送探测请求、未构造载荷或抓包，结论以固定提交为准。

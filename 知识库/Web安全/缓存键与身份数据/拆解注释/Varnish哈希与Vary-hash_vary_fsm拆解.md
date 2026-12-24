@@ -102,3 +102,7 @@ HSH_AddString(struct req *req, void *ctx, const char *str)
 | Vary 存储 | 由响应 Vary 头声明 | 编码为 `OA_VARY` 匹配串；解析失败置 `uncacheable` | `cache_vary.c:30-57,80-175`；`cache_fetch.c:182-221` |
 | Vary 匹配 | 空白/合并/语义归一化 | 仅裁首尾空格，不做 `q=foo` 归一化 | `rfc9111.xml:574-593`；`cache_vary.c:39-41,290-371` |
 | 身份隔离 | 授权请求共享缓存默认禁存 | 需 VCL 与响应策略配合，源码本身不强制 | `rfc9111.xml:472-487`；`cache_fetch.c:606-614,1207-1212` |
+
+---
+
+出处与许可：本页为原创中文拆解（MIT，仓库根 `LICENSE`）；依据本专题 `上游原文/` 归档的固定版本：`httpwg/http-core` 提交 `bde37f634681bd5462568b73aa722af9c9a3ef5e`（IETF Trust 文档许可）、`varnishcache/varnish-cache` `0038dd19804fd92cd8bd4bfe92e5a515a57d5e8e` 与 `nginx/nginx` `2c612a9a887329d52f140ff912ddc13fdc4d06b4`（BSD-2-Clause）、`cloudflare/cloudflare-docs` `1a32f045780625361212566fe08c07ca1205bb79`（CC-BY-4.0）、`OWASP/CheatSheetSeries` `43afc3e61edbd454d7ac72597a95602bd13d16f0`（CC-BY-SA-4.0）、`mdn/content` `bf3ae29c839071db41d54ba917e01b5571a809fc`（CC-BY-SA-2.5 等）；取得时间：2026-12-24 UTC；适用条件：静态阅读与源码/规范行号核对，未安装或编译 Varnish/nginx、未配置 Cloudflare、未发送探测请求、未构造载荷或抓包，结论以固定提交为准。
