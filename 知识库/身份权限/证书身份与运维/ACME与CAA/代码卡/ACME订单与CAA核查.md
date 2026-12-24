@@ -40,15 +40,18 @@ def relevant_caa_rrset(fqdn: str, zones: dict[str, list[dict]]) -> list[dict]:
 def caa_allows(rrset: list[dict], ca_identity: str, wildcard: bool) -> tuple[bool, str]:
     """按 RFC 8659 §4.2/4.3 判定 issue/issuewild 是否允许 ca_identity。"""
     ca = ca_identity.lower().rstrip(".")
-    wild = [r for r in rrset if r.get("tag") == "issuewild"]
-    # 存在至少一个 issuewild 时，忽略所有 issue 标签
-    tags = [r.get("tag") for r in wild] if wild else [r.get("tag") for r in rrset if r.get("tag") == "issue"]
-    if not tags:
-        # 仅含 iodef 或未知标签时不限制签发
+    if wildcard:
+        # RFC 8659 §4.3：存在 issuewild 时通配符只看 issuewild，否则回退到 issue
+        has_wild = any(r.get("tag") == "issuewild" for r in rrset)
+        tag = "issuewild" if has_wild else "issue"
+    else:
+        # issuewild 对非通配符名称不施加限制
+        tag = "issue"
+    relevant = [r for r in rrset if r.get("tag") == tag]
+    if not relevant:
+        # 仅含 iodef 或无关标签时不限制签发
         return True, "no-issuance-restriction"
-    for r in rrset:
-        if r.get("tag") not in tags:
-            continue
+    for r in relevant:
         value = r.get("value", "").strip()
         # issue 值可带 ';' 分隔参数，取第一段作 issuer domain name
         issuer = value.split(";", 1)[0].strip().lower().rstrip(".")
@@ -56,8 +59,6 @@ def caa_allows(rrset: list[dict], ca_identity: str, wildcard: bool) -> tuple[boo
             return True, "matched"
         if issuer == "":
             return False, "issue-empty-denies-all"
-        if wildcard and r.get("tag") == "issuewild":
-            continue
     return False, "no-matching-issuer"
 
 
@@ -155,7 +156,7 @@ if __name__ == "__main__":
 ## 预期输出与失败分支
 
 - 无风险分支：仅打印 `ARI_GET=<renewalInfo>/<base64url(AKI)>...` 或 `<ARI_UNSUPPORTED>`，退出码 0。
-- `FINDING=CAA <domain> denies <issuer>: ...`：CAA 相关 RRset 不允许该 CA；先核对 `issue`/`issuewild` 优先级与 `<CA_IDENTITY>` 是否等于目录中的 `caaIdentities`。
+- `FINDING=CAA <DOMAIN> denies <CA_IDENTITY>: ...`：CAA 相关 RRset 不允许该 CA；先核对 `issue`/`issuewild` 优先级与 `<CA_IDENTITY>` 是否等于目录中的 `caaIdentities`。
 - `FINDING=DNS-01 CNAME target ...`：委派目标区域未放行 CA，需在目标区域补 CAA 而不是只在原始域配置。
 - `Order errored` / `Order valid but certificate data empty`：对应 `acmeorders/sync.go` 的失败态与有效态缺证书分支；检查 ACME 服务器返回原因，不要手工改写 `status.url`。
 

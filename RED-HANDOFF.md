@@ -307,11 +307,6 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-119 | PKI 路径与层级 | RFC 5280 §6.1/6.2 路径校验、BasicConstraints/KeyUsage/NameConstraints/PolicyConstraints、交叉签名与信任锚切换；以 rustls 0.23.49 `webpki/verify.rs` 与 mbedTLS 4.3.0 x509 对照；机制与源码拆解+静态摘录 | `知识库/身份权限/证书身份与运维/PKI路径与信任锚/机制与源码拆解.md`（附`上游原文/`与`拆解注释/`） | 补 `证书身份与运维` 仅覆盖 K8s 续期的空白，链 RFC5280 原文 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-120 | 吊销与 CT | RFC 5280 §5 CRL、RFC 6960 OCSP、RFC 6066 §8 stapling/must-staple、RFC 6962/9162 CT；OpenSSL 3.6.5 `crl`/`ocsp`/`verify -crl_check`；上游原文+代码卡+复现边界 | `知识库/身份权限/证书身份与运维/吊销与透明度/机制与源码拆解.md`、`代码卡/OCSP与CRL校验.md` | 深化 R-CRY-08/26 命令卡，对应 B-CRY-04/13 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-121 | ACME/CAA/ARI | RFC 8555、8659、8737/8738、9773；cert-manager v1.22.0 订单与挑战源码对照，明确 CAA 由 CA 侧校验与 DNS-01 委派前提；代码卡+文档核对 | `知识库/身份权限/证书身份与运维/ACME与CAA/代码卡/ACME订单与CAA核查.md` | 复用本目录 6 份 RFC，补 CAA 独立视角 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-122 | mTLS | RFC 8446 §4.4.2/4.4.4 双向认证与客户端证书身份映射；rustls `client_verifier.rs`/`server_verifier.rs` 与 nginx 1.27、Envoy 1.34 配置；机制+代码卡+静态摘录 | `知识库/Web安全/TLS与证书/mTLS双向认证/机制与源码拆解.md`、`代码卡/mTLS网关配置.md` | 链 rustls 专题，补 B-CRY-01 配置基线对应机制 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-123 | DANE/S-MIME/时间戳 | RFC 6698 TLSA、RFC 8551 S/MIME 4.0、RFC 3161 TSA；OpenSSL `ts`/`smime` 与 `dig` TLSA 查询；上游原文+命令卡+机制说明 | `知识库/身份权限/证书身份与运维/DANE与S-MIME/命令卡/TLSA与邮件签名校验.md` | 补 R-CRY-10 GPG 卡之外的邮件与 DNS 信任体系 | 认领中（WangWei_CM，2026-12-23） |
 
 #### 物理安全、楼宇自控与安防（红 21 条）
 
