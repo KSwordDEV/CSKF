@@ -86,6 +86,10 @@ MiniUPnPd [upnpsoap.c](上游原文/miniupnpd-2.3.7/miniupnpd/upnpsoap.c) 第 23
 - [ ] 只读命令不在生产网段执行，不调用任何 SOAP 写入动作。
 - [ ] ATT&CK ID：本页描述发现协议与映射边界，不凭猜测填编号；**写卡时核对**具体行为与最终 ID。
 
+## 蓝队检查卡
+
+- [SSDP与UPnP检查卡.md](SSDP与UPnP检查卡.md)：Windows/Linux SSDP 基线与监听端点只读核对、SSDP/SOAP 抓包字段、端口映射变更日志基线、规则方向与误报边界（B-DEEP-005，文档核对）。
+
 ## 5. 来源与许可
 
 - 上游原文：UPnP Device Architecture Version 2.0（Open Connectivity Foundation，2020-04-17 文件版，<https://openconnectivity.org/upnp-specs/UPnP-arch-DeviceArchitecture-v2.0-20200417.pdf>，© 2015 OCF，按 OCF 条款引用）；MiniUPnPd `miniupnpd_2_3_7`（标签对象 `b9f21a9cfe9d90afbd87dcff290a8dc8c078409b`，<https://github.com/miniupnp/miniupnp>，BSD 3-Clause，[LICENSE](上游原文/miniupnpd-2.3.7/LICENSE)）。均于 2026-12-24 取得并原样保存；非 MIT 上游**独立归档，不并入自写 MIT 内容**。详见 [上游原文/README.md](上游原文/README.md) 与 [SHA256SUMS.txt](上游原文/SHA256SUMS.txt)。

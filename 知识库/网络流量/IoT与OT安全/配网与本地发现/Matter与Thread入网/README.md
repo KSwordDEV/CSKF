@@ -75,6 +75,10 @@ ATT&CK 映射：本页仅描述入网机制与观测字段，不凭猜测填 Tec
 - [ ] 日志不记录 `<PASSCODE>`、`<PSKd>` 或网络密钥明文；证书只保留 SKID、序列号与校验结果。
 - [ ] 所有观测仅限自有授权设备与隔离射频环境；规范条款原文未取得时注明来源缺口。
 
+## 蓝队检查卡
+
+- [Matter与Thread入网检查卡.md](Matter与Thread入网检查卡.md)：Matter 入网窗口、DAC/NOC 证明失败、Thread Joiner 会话与 Zigbee permit-join 的日志导出、离线统计、规则方向与覆盖缺口（B-DEEP-007，文档核对）。
+
 ## 4. 来源与许可
 
 - 上游原文：connectedhomeip `v1.4.2.0`（标签对象 `06523c22640ceb8b89f9a11ff2325a4481a178a3`，<https://github.com/project-chip/connectedhomeip>，Apache-2.0）、OpenThread `thread-reference-20250612`（标签对象 `0a46eb7a0b4230ca9fc7f10609f70da5d6925a7f`，检出提交 `8a19434b8ae56ed5ffbc931d3f1aa212823633c6`，<https://github.com/openthread/openthread>，BSD 3-Clause），均于 2026-12-24 取得并原样保存；Matter 官方页（<https://csa-iot.org/all-solutions/matter/>）与 Thread Group 官方页（<https://www.threadgroup.org/What-is-Thread/Thread-Benefits>）同日抓取 HTML 保存，规范全文未取得。非 MIT 上游**独立归档，不并入自写 MIT 内容**。详见 [上游原文/README.md](上游原文/README.md) 与 [SHA256SUMS.txt](上游原文/SHA256SUMS.txt)。

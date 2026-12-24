@@ -75,6 +75,10 @@ ATT&CK 映射：本页只描述发现协议机制与检测字段，不凭猜测�
 - [ ] 基线按 VLAN/接口分别维护，排除跨网段 mDNS 中继造成的地址误判。
 - [ ] 所有枚举与冲突观测在隔离 VLAN 靶场完成，不向生产网段发包。
 
+## 蓝队检查卡
+
+- [mDNS与DNS-SD检查卡.md](mDNS与DNS-SD检查卡.md)：Avahi 服务枚举、隔离 VLAN 被动抓包、TTL/cache-flush/响应突发字段判据与误报基线（B-DEEP-004，文档核对）。
+
 ## 4. 来源与许可
 
 - 上游原文：RFC 6762 *Multicast DNS*（IETF，2013-02，<https://www.rfc-editor.org/rfc/rfc6762.txt>）与 RFC 6763 *DNS-Based Service Discovery*（IETF，2013-02，<https://www.rfc-editor.org/rfc/rfc6763.txt>），版权归 IETF Trust 与文档作者，按 RFC 发布条款引用；Avahi `v0.8`（标签对象 `f060abee2807c943821d88839c013ce15db17b58`，<https://github.com/avahi/avahi>，LGPL-2.1-or-later，[LICENSE](上游原文/avahi-v0.8/LICENSE)）。均于 2026-12-24 取得并原样保存；非 MIT 上游**独立归档，不并入自写 MIT 内容**。详见 [上游原文/README.md](上游原文/README.md) 与 [SHA256SUMS.txt](上游原文/SHA256SUMS.txt)。
