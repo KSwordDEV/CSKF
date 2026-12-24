@@ -44,7 +44,7 @@
 
 判读：`pg_authid.rolpassword` 的前缀可判断哈希算法，`SCRAM-SHA-256$` 只能离线暴力、不能直接做哈希传递；`trust` 认证的用户在 `pg_authid` 中可能没有口令记录。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `FATAL: password authentication failed for user "..."` → 口令错误；若确认口令正确，检查 `pg_hba.conf` 是否把该来源匹配到了 `trust` 以外的规则（看 `hba_file`）。
 - `FATAL: no pg_hba.conf entry for host "...", user "...", database "...", no encryption` → 来源网段、用户或库不在 `pg_hba` 规则内。

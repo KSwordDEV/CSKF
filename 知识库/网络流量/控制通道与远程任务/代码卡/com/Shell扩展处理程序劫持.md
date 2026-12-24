@@ -2049,7 +2049,7 @@ selftest ok: handler=CSKFLabShellExt clsid={7A5C0010-0000-4000-8000-000000000010
 ### 库内文件
 
 - [数据契约](../../../../../项目文档/数据契约.md)（代码卡格式、写入边界与收尾四节）、[写作规范](../../../../../项目文档/写作规范.md)（写法与详尽注释要求）、[代码卡组装公共约定](../../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02：占位符、四层注入、JSON Lines 字段、退出码 0–4 与依赖基线）、[RED-C2X-HANDOFF.md](../../../../../RED-C2X-HANDOFF.md)（R-C2X-232 需求行与交付约定）。
-- [同目录 TreatAs 类重定向劫持](../../com/TreatAs类重定向劫持.md)（单源文件双构建、注册表事务与日志组织方式的同目录参考）、[代码卡 README](../README.md)（本次按限制只写卡文件，未改 README 与交接表）。
+- [同目录 TreatAs 类重定向劫持](TreatAs类重定向劫持.md)（单源文件双构建、注册表事务与日志组织方式的同目录参考）、[代码卡 README](../README.md)（本次按限制只写卡文件，未改 README 与交接表）。
 - [WMI事件订阅与COM劫持-T1546.003-015.md](../../../../检测响应/持久化与启动链/WMI事件订阅与COM劫持-T1546.003-015.md)、[T1546.015 原子说明](../../../../检测响应/持久化与启动链/AtomicRedTeam/atomics/T1546.015/T1546.015.md)、[T1546.015 YAML](../../../../检测响应/持久化与启动链/AtomicRedTeam/atomics/T1546.015/T1546.015.yaml)：T1546.015 的 `InprocServer32`/`TreatAs` 类劫持片段与清理思路（静态阅读，未执行）。
 - [olafhartong Sysmon shell hijack 规则片段](../../../../检测响应/Sysmon日志采集/模块化Sysmon检测配置-olafhartong/原文/12_13_14_registry_event/include_windows_shell_hijack.xml)、[Sysmon 日志采集 README](../../../../检测响应/Sysmon日志采集/README.md)、[Sigma 规则 README](../../../../检测响应/Sigma规则/README.md)、[YARA 文件规则 README](../../../../检测响应/YARA文件规则/README.md)、[Windows 日志分析](../../../../检测响应/Windows日志分析/README.md)：注册表事件匹配字段、模块加载与文件创建观测面。
 

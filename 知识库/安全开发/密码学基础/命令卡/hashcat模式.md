@@ -1,6 +1,6 @@
 # hashcat 模式选择（R-CRY-12）
 
-- 服务：离线哈希破解（hashcat 模式选择） ｜ 端口：— ｜ 动作：查询哈希模式号与示例、用 `--identify` 反查候选模式 ｜ 工具：`hashcat` ｜ 适用系统与版本：hashcat 7.x（Linux/Windows/macOS） ｜ 前提：只对自有或授权样本破解；哈希值来自已授权证据 ｜ 占位符：`<HASHFILE>` ｜ 证据状态：靶场实测
+- 服务：离线哈希破解（hashcat 模式选择） ｜ 端口：— ｜ 动作：查询哈希模式号与示例、用 `--identify` 反查候选模式 ｜ 工具：`hashcat` ｜ 适用系统与版本：hashcat 7.x（Linux/Windows/macOS） ｜ 前提：只对自有或授权样本破解；哈希值来自已授权证据 ｜ 占位符：`<HASHFILE>`、`<N>` ｜ 证据状态：靶场实测
 
 ## 常用模式号
 

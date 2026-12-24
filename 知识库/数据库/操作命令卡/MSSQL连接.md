@@ -70,7 +70,7 @@
 
 nmap NSE 中与 MSSQL 相关的脚本包括 `ms-sql-info`、`ms-sql-empty-password`、`ms-sql-brute`、`ms-sql-config`、`ms-sql-query`、`ms-sql-tables`、`ms-sql-dump-hashes`、`ms-sql-hasdbaccess`、`ms-sql-xp-cmdshell`、`ms-sql-dac`、`ms-sql-ntlm-info`、`broadcast-ms-sql-discover`。此外 `python3 -c "import impacket; impacket.__version__"` 会报 `AttributeError`（impacket 0.13.x 无 `__version__` 属性），不是安装问题；Kali 下经 `/usr/bin/impacket-mssqlclient` 包装脚本调用即可。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `Login failed for user '...'` → 账号/口令错，或该登录名无权限；换 `-windows-auth` 或哈希。
 - `Cannot open database "<DB>" requested by the login` → 该账号无库访问权；先 `SELECT name FROM sys.databases` 看可用库。

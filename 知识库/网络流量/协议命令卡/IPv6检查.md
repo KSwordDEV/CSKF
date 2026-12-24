@@ -51,7 +51,7 @@
 
 判读：目标有 AAAA 但无 IPv6 路由时，客户端会先尝试 IPv6 再回退（延迟明显）或直接失败；是最常见的「域名能 ping 通、浏览器打不开」原因之一。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `ping6: connect: Network is unreachable` → 无 IPv6 路由（只有存在 `::/0` 才能出网）；检查 `ip -6 route`。
 - `curl: (7) Failed to connect ...` 或 `Address family for hostname not supported` → 仅 IPv6 解析但本机无 IPv6 支持；强制 `-4`。

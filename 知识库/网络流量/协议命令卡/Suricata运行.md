@@ -36,7 +36,7 @@
 
 判读：不设 `HOME_NET` 时 `$HOME_NET` 相关规则不会命中；覆盖后这些规则开始产生告警。规则是否生效看 `suricata.log` 中的 `Loading ... signatures` 行与 `eve.json` 里的 `alert.signature`。
 
-## 常见失败输出与下一分支
+## 预期输出与失败分支
 
 - `E: detect-parse: unknown rule keyword 'tcp.dport'` → 该关键字不合法；Suricata 规则里写 `tcp.dp` 或 `flow:to_server`，不要用 Wireshark 字段名。
 - `W: pcap: ... packets have an invalid checksum` → 加 `-k none`（回环 tcpdump 校验和不修正）。

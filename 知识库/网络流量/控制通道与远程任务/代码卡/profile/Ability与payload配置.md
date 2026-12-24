@@ -3,11 +3,11 @@
 
 ## 用途与边界
 
-本卡对应 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 的需求行 R-C2X-89，面向防守方与学习者，说明 Caldera 4.x + Stockpile 插件中 ability YAML 的键结构、`platforms.<platform>.<executor>` 下 `command`/`cleanup` 文本块的语义、可选键的源码依据，以及 `#{}` 占位符在规划与下发阶段的展开路径。核心对照文件是 [Ragdoll ability](../../Stockpile/data/abilities/command-and-control/0ab383be-b819-41bf-91b9-1bd4404d83bf.yml)、[c_ability.py](../../Caldera/app/objects/c_ability.py)、[stockpile_svc.py](../../Stockpile/app/stockpile_svc.py)、[c_agent.py](../../Caldera/app/objects/c_agent.py)、[planning_svc.py](../../Caldera/app/service/planning_svc.py) 与 [base_planning_svc.py](../../Caldera/app/utility/base_planning_svc.py)。
+本卡对应 [RED-C2X-HANDOFF.md](../../../../../RED-C2X-HANDOFF.md) 的需求行 R-C2X-89，面向防守方与学习者，说明 Caldera 4.x + Stockpile 插件中 ability YAML 的键结构、`platforms.<platform>.<executor>` 下 `command`/`cleanup` 文本块的语义、可选键的源码依据，以及 `#{}` 占位符在规划与下发阶段的展开路径。核心对照文件是 [Ragdoll ability](../../Stockpile/data/abilities/command-and-control/0ab383be-b819-41bf-91b9-1bd4404d83bf.yml)、[c_ability.py](../../Caldera/app/objects/c_ability.py)、[stockpile_svc.py](../../Stockpile/app/stockpile_svc.py)、[c_agent.py](../../Caldera/app/objects/c_agent.py)、[planning_svc.py](../../Caldera/app/service/planning_svc.py) 与 [base_planning_svc.py](../../Caldera/app/utility/base_planning_svc.py)。
 
 卡内示例只使用本机回环地址 `127.0.0.1:8888`、本地自建测试服务路径 `/file/download` 与 `/weather`、测试脚本名和尖括号占位符；不写真实域名、公网 IP、密钥、令牌或外部服务地址。上游 `Ragdoll` 文件含 `pip install requests beautifulsoup4` 等外部依赖安装动作，本卡**不复制其可执行命令到最小示例**，而是用本地测试脚本与 `<PAYLOAD_FILE>` 替代，并明确标注上游原文与项目补写的边界。
 
-交付物是一张配置卡加一个可拼接的单文件 Python 3.10+ 辅助脚本 `ability_check.py`：它只做静态 YAML 子集解析、键与类型校验、最小本地 YAML 渲染、`#{}` 展开模拟和观测量提取，不联网、不执行 ability 命令、不启动 Caldera、不调用 `pkill` 或 `curl`。配置注入、JSON Lines 日志与退出码按 [代码卡组装公共约定](../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02），卡头、代码单元与收尾四节按 [数据契约](../../../../项目文档/数据契约.md)「代码卡」，写法与注释按 [写作规范](../../../../项目文档/写作规范.md)。本机未安装、启动或运行 Caldera、Stockpile 与该辅助脚本，证据状态为 `文档核对`，不写成 `靶场实测`。
+交付物是一张配置卡加一个可拼接的单文件 Python 3.10+ 辅助脚本 `ability_check.py`：它只做静态 YAML 子集解析、键与类型校验、最小本地 YAML 渲染、`#{}` 展开模拟和观测量提取，不联网、不执行 ability 命令、不启动 Caldera、不调用 `pkill` 或 `curl`。配置注入、JSON Lines 日志与退出码按 [代码卡组装公共约定](../../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02），卡头、代码单元与收尾四节按 [数据契约](../../../../../项目文档/数据契约.md)「代码卡」，写法与注释按 [写作规范](../../../../../项目文档/写作规范.md)。本机未安装、启动或运行 Caldera、Stockpile 与该辅助脚本，证据状态为 `文档核对`，不写成 `靶场实测`。
 
 ### 调用链关键约定与易错点
 
@@ -952,11 +952,11 @@ if __name__ == "__main__":
 
 ## 对应检测观测
 
-以下按清单行「ability 执行命令与 `cleanup` 反向动作成对观测、`payloads` 触发的下载 URL 与落盘路径、executor 进程树」整理，并结合 [C2 流量与协议特征检测映射](../../C2流量与协议特征/检测映射.md)、[控制通道审计隔离与停止条件](../../控制通道审计隔离与停止条件.md)、[Sysmon 日志采集 README](../../../检测响应/Sysmon日志采集/README.md) 与 [部署与 contact 对照](../caldera/部署与contact对照.md)。本卡为静态文档核对，未在靶场采集事件，规则名与阈值**写卡时回填**；具体字段以目标系统版本与采集配置为准。
+以下按清单行「ability 执行命令与 `cleanup` 反向动作成对观测、`payloads` 触发的下载 URL 与落盘路径、executor 进程树」整理，并结合 [C2 流量与协议特征检测映射](../../C2流量与协议特征/检测映射.md)、[控制通道审计隔离与停止条件](../../控制通道审计隔离与停止条件.md)、[Sysmon 日志采集 README](../../../../检测响应/Sysmon日志采集/README.md) 与 [部署与 contact 对照](../caldera/部署与contact对照.md)。本卡为静态文档核对，未在靶场采集事件，规则名与阈值**写卡时回填**；具体字段以目标系统版本与采集配置为准。
 
 - **执行与 `cleanup` 成对观测**：同一 `paw`、同一 `ability.id` 的链路先出现 `status=EXECUTE(-3)` 的 `command` link，操作结束或链路清理阶段再出现 `cleanup=1`、`jitter=2` 的反向 link（[planning_svc.py](../../Caldera/app/service/planning_svc.py) 第 380–389 行）。日志侧把 Caldera 服务端 link 记录与主机进程创建/终止事件按 `paw` 与 `ability_id` 关联：例如 `sh` 启动 `curl`/`python` 后，伴随 `pkill -f cskf-lab-agent` 的进程终止，形成「同一测试进程名 + 短时配对」的形态。误报来自正常运维脚本的启动/停止对；判读需结合命令行中的 `file:`/`platform:` 请求头与本地回环地址。对应规则名与阈值**写卡时回填**。
 - **`payloads`/下载 URL 与落盘路径**：上游 `Ragdoll` 与最小示例都触发 `POST #{app.contact.http}/file/download`，带请求头 `file:<PAYLOAD_FILE>` 与 `platform:<platform>`；靶场展开后为 `POST http://127.0.0.1:8888/file/download`，响应体写入当前工作目录下的 `<PAYLOAD_FILE>`（上游 `ragdoll.py`，本卡示例 `cskf-lab-agent.py`）。`stockpile_svc.dynamically_compile` 对 Go 源码还会编译出 `<name>-<platform>` 形式的下载名。Web 访问日志（Zeek `http.log`、Suricata `eve.json` 的 `http` 字段、自建测试服务访问日志）可见固定路径 `/file/download` 与 `file`/`platform` 头；主机侧 Sysmon 事件 ID 11（`FileCreate`）记录落盘文件名与目录，事件 ID 15（`FileStreamDetected`）可补充下载来源信息（Zone.Identifier 仅在经过相应下载路径时产生）。若声明了 executor 层 `payloads`/`uploads`，还要核对 `contact_svc._get_instructions` 下发指令中的 `payloads`/`uploads` 字段与 `#{payload:<uuid>}` 替换后的文件名，以及 `delete_payload` 为真时执行后的载荷删除动作；清理 link 不重复投递载荷。对应规则名与阈值**写卡时回填**。
-- **executor 进程树（sh/powershell/cmd/python）**：`platforms.<platform>.<executor>` 决定落地进程链。`darwin`/`linux` 的 `sh` 常见链为 `agent/sh → curl → python`（上游另含 `pip`）；`windows` 的 `psh` 常见 `powershell.exe →` 子进程，`cmd` 常见 `cmd.exe →` 子进程，`python` executor 直接起 `python.exe`。Sysmon 事件 ID 1（`ProcessCreate`）与安全日志 4688 的 `ParentImage`/`Image`/`CommandLine` 可还原父子关系；事件 ID 3（`NetworkConnect`）把发起 `/file/download` 的 `curl`/`powershell` 进程与 `127.0.0.1:8888` 关联；事件 ID 22（`DnsQuery`）在本地回环场景下通常无外部 DNS 查询，若出现外部域名解析则说明配置已越出本卡边界。字段说明见 [Sysmon 日志采集 README](../../../检测响应/Sysmon日志采集/README.md)。
+- **executor 进程树（sh/powershell/cmd/python）**：`platforms.<platform>.<executor>` 决定落地进程链。`darwin`/`linux` 的 `sh` 常见链为 `agent/sh → curl → python`（上游另含 `pip`）；`windows` 的 `psh` 常见 `powershell.exe →` 子进程，`cmd` 常见 `cmd.exe →` 子进程，`python` executor 直接起 `python.exe`。Sysmon 事件 ID 1（`ProcessCreate`）与安全日志 4688 的 `ParentImage`/`Image`/`CommandLine` 可还原父子关系；事件 ID 3（`NetworkConnect`）把发起 `/file/download` 的 `curl`/`powershell` 进程与 `127.0.0.1:8888` 关联；事件 ID 22（`DnsQuery`）在本地回环场景下通常无外部 DNS 查询，若出现外部域名解析则说明配置已越出本卡边界。字段说明见 [Sysmon 日志采集 README](../../../../检测响应/Sysmon日志采集/README.md)。
 - **接触点轮询节律**：`Ragdoll` 与最小示例在下载后以 `python <PAYLOAD_FILE> -W $server#{app.contact.html}` 访问 HTML 接触点（默认 `/weather`，见 [contact_html.py](../../Caldera/app/contacts/contact_html.py) 与 [HTTP接触点服务](../caldera/HTTP接触点服务.md)）：任意 HTTP 方法访问该路径，响应模板 `weather.html` 内嵌 Base64 编码的 `paw`/`sleep`/`watchdog`/`instructions`；HTTP 接触点另注册 `POST /beacon`（[contact_http.py](../../Caldera/app/contacts/contact_http.py)）。Web 日志可按固定路径 `/weather`、页面内高熵 Base64 串和近似周期轮询识别；与 `/file/download` 同 `paw` 串联可确认下载与上线属同一链路。
 - **ATT&CK 随 `technique.attack_id` 回填**：`Ragdoll` 的 `technique.attack_id: T1071.001`（Application Layer Protocol: Web Protocols，命令与控制战术，<https://attack.mitre.org/techniques/T1071/001/>）在生成 link 时进入 `link.ability.technique_id` 与 `Fact.technique_id`（[c_link.py](../../Caldera/app/objects/secondclass/c_link.py) 第 284–286 行），可在报告与检测映射中直接回填；下载落盘与执行阶段另关联 T1105（Ingress Tool Transfer）、T1059（Command and Scripting Interpreter，按 `sh`/`psh`/`cmd`/`python` 细分）与 T1071.001 的 Web 协议通道，具体编号按实际部署的 ATT&CK 版本核对。库内衔接见 [C2 流量与协议特征检测映射](../../C2流量与协议特征/检测映射.md) 与 [控制通道审计隔离与停止条件](../../控制通道审计隔离与停止条件.md)；本卡专属检测规则名与阈值**写卡时回填**，不编造未入库规则。
 
@@ -972,13 +972,13 @@ if __name__ == "__main__":
 
 ### 库内文件
 
-- [数据契约](../../../../项目文档/数据契约.md)：代码卡卡头、代码单元、收尾四节与写入边界。
-- [写作规范](../../../../项目文档/写作规范.md)：写法与详尽注释要求。
-- [代码卡组装公共约定](../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02）：占位符、四层注入、JSON Lines 字段、退出码 0–4 与依赖基线。
-- [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md)：R-C2X-89 需求行与交付约定。
+- [数据契约](../../../../../项目文档/数据契约.md)：代码卡卡头、代码单元、收尾四节与写入边界。
+- [写作规范](../../../../../项目文档/写作规范.md)：写法与详尽注释要求。
+- [代码卡组装公共约定](../../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02）：占位符、四层注入、JSON Lines 字段、退出码 0–4 与依赖基线。
+- [RED-C2X-HANDOFF.md](../../../../../RED-C2X-HANDOFF.md)：R-C2X-89 需求行与交付约定。
 - [控制通道与远程任务代码卡 README](../README.md)：目录导航与用途说明（本次按任务限制只写目标卡文件，未改 README 与交接清单）。
 - [Caldera 能力链、接触点与 adversary 配置注释](../../Caldera能力链与adversary配置注释.md)：Ragdoll YAML 逐行注释、接触点配置与 link 状态机导读。
-- [C2 流量与协议特征检测映射](../../C2流量与协议特征/检测映射.md)、[控制通道审计隔离与停止条件](../../控制通道审计隔离与停止条件.md)、[Sysmon 日志采集 README](../../../检测响应/Sysmon日志采集/README.md)、[部署与 contact 对照](../caldera/部署与contact对照.md)、[HTTP 接触点服务](../caldera/HTTP接触点服务.md)：检测字段、日志前提与靶场停止条件。
+- [C2 流量与协议特征检测映射](../../C2流量与协议特征/检测映射.md)、[控制通道审计隔离与停止条件](../../控制通道审计隔离与停止条件.md)、[Sysmon 日志采集 README](../../../../检测响应/Sysmon日志采集/README.md)、[部署与 contact 对照](../caldera/部署与contact对照.md)、[HTTP 接触点服务](../caldera/HTTP接触点服务.md)：检测字段、日志前提与靶场停止条件。
 
 ### 上游归档源码与配置（静态摘录，取得日期 2026-12-20）
 

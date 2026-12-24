@@ -1,6 +1,6 @@
 # tshark 读取与统计（R-PROTO-04）
 
-- 服务：tshark 读取与统计 ｜ 端口：— ｜ 动作：按显示过滤器挑包、协议分层统计与会话/端点/HTTP 统计 ｜ 工具：`tshark` ｜ 适用系统与版本：Linux，TShark 4.2–4.6 ｜ 前提：可读的 pcap；读取本身不需要 root，以 root 运行会打印 `Running as user "root" ...` 警告 ｜ 占位符：`<PCAP>`、`<PORT>` ｜ 证据状态：靶场实测
+- 服务：tshark 读取与统计 ｜ 端口：— ｜ 动作：按显示过滤器挑包、协议分层统计与会话/端点/HTTP 统计 ｜ 工具：`tshark` ｜ 适用系统与版本：Linux，TShark 4.2–4.6 ｜ 前提：可读的 pcap；读取本身不需要 root，以 root 运行会打印 `Running as user "root" ...` 警告 ｜ 占位符：`<PCAP>`、`<PORT>`、`<A>`、`<B>`、`<DST>`、`<SRC>` ｜ 证据状态：靶场实测
 
 ## 读取与按显示过滤器挑包
 
@@ -41,7 +41,7 @@
 
 判读：`conv,tcp` 每行形如 `<A>:<port> <-> <B>:<port> N frames M bytes duration T`，可据此挑出异常长连接或大流量会话。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `tshark: The file "..." isn't a capture file in a format TShark understands.` → 文件不是 pcap/pcapng 或已损坏。
 - `-f` 里的表达式报 `Invalid capture filter` → 那是 BPF 语法；`-Y` 才是显示过滤器，两者不要混用。

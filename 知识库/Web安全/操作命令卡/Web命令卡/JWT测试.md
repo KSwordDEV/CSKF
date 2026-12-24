@@ -1,6 +1,6 @@
 # JWT 手动测试与签名校验（R-WEB-42）
 
-- 服务：HTTP/API 鉴权端点 ｜ 端口：`<PORT>` ｜ 动作：获取、解码、篡改与验证 JWT，检查签名与角色校验 ｜ 工具：`curl`、`jq`、Python `PyJWT` ｜ 适用系统与版本：curl 8.x、PyJWT 2.15.1、Python 3.14（Linux） ｜ 前提：获得授权；拥有测试账号和签发的 JWT；不测试第三方真实令牌 ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<TOKEN>` ｜ 证据状态：靶场实测
+- 服务：HTTP/API 鉴权端点 ｜ 端口：`<PORT>` ｜ 动作：获取、解码、篡改与验证 JWT，检查签名与角色校验 ｜ 工具：`curl`、`jq`、Python `PyJWT` ｜ 适用系统与版本：curl 8.x、PyJWT 2.15.1、Python 3.14（Linux） ｜ 前提：获得授权；拥有测试账号和签发的 JWT；不测试第三方真实令牌 ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<TOKEN>`、`<PAYLOAD_B64>` ｜ 证据状态：靶场实测
 
 ## 获取令牌与不安全解码
 

@@ -81,7 +81,7 @@ event zeek_init() {
 
 判读：需要结构化日志（TSV/JSON）时用 `Log::create_stream` + `Log::write`，字段加 `&log` 会在日志头里自动列出。实时告警可发 `Notice::` 事件写入 `notice.log`。
 
-## 调试与失败输出
+## 预期输出与失败分支
 
 `zeek -C -e 'exit(0)' <MY.zeek>`
 条件：只加载脚本做语法检查、不读 pcap 时使用；报错会直接退出。

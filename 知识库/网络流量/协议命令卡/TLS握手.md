@@ -50,7 +50,7 @@
 
 判读：两者都协商成功说明服务端同时支持 TLS 1.2 与 1.3；`-showcerts` 时证书首行形如 `0 s:CN=<SNI>`。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `Verify return code: 18 (self-signed certificate)` → 自签或私有 CA；用 `--cacert` 传入对应 CA 即可通过。
 - `Verify return code: 62` / 浏览器名不匹配 → 证书 SAN 不含实际访问的域名；检查 `-servername` 是否传了正确 SNI。

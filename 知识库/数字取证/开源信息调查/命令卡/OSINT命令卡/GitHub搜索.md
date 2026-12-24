@@ -1,6 +1,6 @@
 # GitHub 代码与仓库搜索（R-OSINT-06）
 
-- 服务：GitHub 代码搜索与 REST API ｜ 端口：HTTPS 443 ｜ 动作：按组织/用户范围搜索代码、仓库和文件路径，提取仓库名、路径与链接 ｜ 工具：curl、jq、gh（分支） ｜ 适用系统与版本：Kali GNU/Linux Rolling（WSL2） ｜ 前提：只搜索公开仓库和授权组织；GitHub API 需要认证且有限速，Token 使用最小权限并避免写入历史命令 ｜ 占位符：`<ORG>`、`<REPO>`、`<QUERY>`、`<GITHUB_TOKEN>` ｜ 证据状态：靶场实测
+- 服务：GitHub 代码搜索与 REST API ｜ 端口：HTTPS 443 ｜ 动作：按组织/用户范围搜索代码、仓库和文件路径，提取仓库名、路径与链接 ｜ 工具：curl、jq、gh（分支） ｜ 适用系统与版本：Kali GNU/Linux Rolling（WSL2） ｜ 前提：只搜索公开仓库和授权组织；GitHub API 需要认证且有限速，Token 使用最小权限并避免写入历史命令 ｜ 占位符：`<ORG>`、`<REPO>`、`<QUERY>`、`<GITHUB_TOKEN>`、`<FILENAME>` ｜ 证据状态：靶场实测
 
 ## REST API 搜索
 

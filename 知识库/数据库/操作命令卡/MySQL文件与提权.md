@@ -36,7 +36,7 @@
 
 判读：走 UDF 需要「对 `plugin_dir` 有写权限（或通过 `INTO DUMPFILE` 把 `.so` 写到该目录）+ `CREATE FUNCTION ... SONAME` 权限 + 库所在 OS 可加载合法 ELF」；若当前账号对插件目录没有写入能力，该路径只是条件判断而非已复现。
 
-## 条件分支与判读
+## 预期输出与失败分支
 
 - `@@secure_file_priv=NULL` → `INTO OUTFILE` 通常报 `ERROR 1290 (HY000): The MySQL server is running with the --secure-file-priv option so it cannot execute this statement`；`LOAD_FILE` 需分别实测。
 - `ERROR 1227 (42000): Access denied; you need (at least one of) the FILE privilege(s)` → 账号缺 `FILE`；找有 `FILE` 权限的账号（查 `SHOW GRANTS`）。

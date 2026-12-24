@@ -1,6 +1,6 @@
 # DNS 区域传送与子域枚举（R-NET-03）
 
-- 服务：DNS 服务器 ｜ 端口：53/udp、53/tcp（或自定义 `<PORT>`） ｜ 动作：尝试 AXFR 区域传送、用字典枚举子域并做 PTR 反查 ｜ 工具：`dig` ｜ 适用系统与版本：BIND 9.20.x dig（核对 9.20.31） ｜ 前提：目标 DNS 服务器授权测试；仅在授权域名/网段执行 ｜ 占位符：`<DNS_SERVER>`、`<PORT>`、`<ZONE>`、`<DOMAIN>`、`<TARGET_IP>`、`<WORD>` ｜ 证据状态：靶场实测
+- 服务：DNS 服务器 ｜ 端口：53/udp、53/tcp（或自定义 `<PORT>`） ｜ 动作：尝试 AXFR 区域传送、用字典枚举子域并做 PTR 反查 ｜ 工具：`dig` ｜ 适用系统与版本：BIND 9.20.x dig（核对 9.20.31） ｜ 前提：目标 DNS 服务器授权测试；仅在授权域名/网段执行 ｜ 占位符：`<DNS_SERVER>`、`<PORT>`、`<ZONE>`、`<DOMAIN>`、`<TARGET_IP>`、`<WORD>`、`<IP>` ｜ 证据状态：靶场实测
 
 ## 区域传送（AXFR）
 

@@ -50,7 +50,7 @@
 
 `mssqlpwner -h` 列出的模块：`enumerate`、`set-chain`、`rev2self`、`get-rev2self-queries`、`get-chain-list`、`get-link-server-list`、`get-adsi-provider-list`、`set-link-server`、`exec`、`ntlm-relay`、`custom-asm`、`inject-custom-asm`、`direct-query`、`retrieve-password`、`interactive`、`brute`。判读：链接服务器是横向移动的跳板——`OPENQUERY` 到下一跳、`EXEC (...) AT <LINKED_SERVER>` 在远程实例上执行 SQL（类似 RPC）；`uses_self_credential=1` 时以当前登录身份出站。
 
-## 失败输出与下一分支（文档核对）
+## 预期输出与失败分支（文档核对）
 
 - `Msg 15281: SQL Server blocked access to ... 'OpenRowset/OpenDatasource'` → 需要 `sp_configure 'Ad Hoc Distributed Queries', 1; RECONFIGURE`。
 - `Msg 4861: Cannot bulk load because the file "..." could not be opened` → 路径错或 SQL Server 服务账户无权读该文件。
@@ -59,7 +59,7 @@
 - `Msg 15247: User does not have permission` → 缺 `sysadmin` 或 `ALTER ANY LINKED SERVER`。
 - `The OLE DB provider "SQLNCLI11" for linked server ... reported an error` → 提供程序未注册或 32/64 位不匹配。
 
-## 检测要点（可执行观测）
+## 对应检测观测（可执行观测）
 
 `SELECT s.server_id, s.name, s.product, s.provider, s.data_source FROM sys.servers s WHERE s.is_linked=1;`
 条件：在 SQL 会话中做基线巡检，确认已配置的链接服务器。

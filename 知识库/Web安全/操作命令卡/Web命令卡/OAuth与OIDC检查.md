@@ -1,6 +1,6 @@
 # OAuth 与 OIDC 配置检查（R-WEB-44）
 
-- 服务：HTTP/OAuth 2.0 与 OIDC 身份提供方 ｜ 端口：`<PORT>` ｜ 动作：发现 OIDC 元数据、检查 JWKS 与授权端点对 redirect_uri、response_type、state 的校验 ｜ 工具：`curl`、`jq` ｜ 适用系统与版本：curl 8.x、jq 1.6+；本地靶场为 Flask OIDC 模拟端点 ｜ 前提：获得授权；拥有测试 client_id 与允许的回调地址；仅测试自有客户端 ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<CLIENT_ID>`、`<REDIRECT_URI>` ｜ 证据状态：靶场实测
+- 服务：HTTP/OAuth 2.0 与 OIDC 身份提供方 ｜ 端口：`<PORT>` ｜ 动作：发现 OIDC 元数据、检查 JWKS 与授权端点对 redirect_uri、response_type、state 的校验 ｜ 工具：`curl`、`jq` ｜ 适用系统与版本：curl 8.x、jq 1.6+；本地靶场为 Flask OIDC 模拟端点 ｜ 前提：获得授权；拥有测试 client_id 与允许的回调地址；仅测试自有客户端 ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<CLIENT_ID>`、`<REDIRECT_URI>`、`<AUTH_CODE>` ｜ 证据状态：靶场实测
 
 ## 发现元数据与 JWKS
 

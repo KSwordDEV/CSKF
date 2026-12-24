@@ -47,7 +47,7 @@
 
 判读：MongoDB 的 `readWrite` 角色不含 `userAdmin`；只有 `root`/`userAdminAnyDatabase` 能建用户。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `Command find requires authentication`（code 13）→ 实例开了 `--auth`；找凭据或在 `admin`/其它库试。
 - `Error: Authentication failed.` → 口令错或 `authSource` 写错；确认用户所在库。

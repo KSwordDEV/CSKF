@@ -61,7 +61,7 @@
 
 判读：`SASL_PLAINTEXT`/`SASL_SSL` 下若没带 `--command-config` 会报认证失败；`PLAIN` 机制即明文口令（只在 TLS 下安全），`SCRAM-SHA-256/512` 在该文件里同样用 `PlainLoginModule` 但服务端存散列；Kerberos 用 `GSSAPI` 并配 `sasl.kerberos.service.name=kafka`。
 
-## 失败输出与下一分支（文档核对）
+## 预期输出与失败分支（文档核对）
 
 - `TimeoutException: Topic ... not present in metadata after ... ms` → topic 不存在或 bootstrap 不可达；先 `--list` 确认。
 - `SaslAuthenticationException: Authentication failed` → 没带 `--command-config` 或口令错。

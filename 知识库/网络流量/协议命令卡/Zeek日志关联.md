@@ -51,7 +51,7 @@
 
 判读：`conn.log` 的 `orig_bytes`/`resp_bytes` 是该连接双向总字节数；`http.log` 的 `request_body_len`/`response_body_len` 是按请求粒度。二者差值可用作隧道流量线索。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `zeek-cut` 报 `too many columns` 或列错位 → 日志被截断或 `#fields` 与内容不一致；直接用 awk 按 `#fields` 解析。
 - `grep uid` 找不到对应记录 → 该协议日志可能未加载对应脚本（默认站点脚本才会记录 http/dns/ssl/smb）。

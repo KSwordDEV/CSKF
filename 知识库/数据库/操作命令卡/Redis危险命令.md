@@ -68,7 +68,7 @@
 条件：验证 `DEBUG` 是否可用；Redis 8 已受限，不能随便用。
 作用：无参调用返回 `ERR wrong number of arguments for 'debug' command`。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `ERR CONFIG SET failed ... can't set protected config` → 目标配置受保护；试 `CONFIG REWRITE`（需可写配置文件），或看启动参数里是否已给该项（用 `CONFIG GET` 确认）。
 - `ERR MODULE command not allowed ...` → 未启用 `enable-module-command`；查 `CONFIG GET enable-module-command`；值若为 `local` 则仅本地连接可执行。

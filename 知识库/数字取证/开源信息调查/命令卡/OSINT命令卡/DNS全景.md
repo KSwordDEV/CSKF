@@ -1,6 +1,6 @@
 # DNS 记录全景查询（R-OSINT-02）
 
-- 服务：DNS 解析与邮件身份记录 ｜ 端口：UDP/TCP 53（可指定非标准 DNS 端口） ｜ 动作：批量查询 A、AAAA、MX、TXT、NS、SOA、CNAME、SPF/DMARC/DKIM 与 PTR 记录，形成域名基础设施视图 ｜ 工具：dig 9.20.31 ｜ 适用系统与版本：Kali GNU/Linux Rolling（WSL2） ｜ 前提：只查询授权域名和公开 DNS；遵循递归服务器限速，避免高频 AXFR/大规模枚举 ｜ 占位符：`<DOMAIN>`、`<SUBDOMAIN>`、`<IP>`、`<DNS_SERVER>`、`<DNS_PORT>` ｜ 证据状态：靶场实测
+- 服务：DNS 解析与邮件身份记录 ｜ 端口：UDP/TCP 53（可指定非标准 DNS 端口） ｜ 动作：批量查询 A、AAAA、MX、TXT、NS、SOA、CNAME、SPF/DMARC/DKIM 与 PTR 记录，形成域名基础设施视图 ｜ 工具：dig 9.20.31 ｜ 适用系统与版本：Kali GNU/Linux Rolling（WSL2） ｜ 前提：只查询授权域名和公开 DNS；遵循递归服务器限速，避免高频 AXFR/大规模枚举 ｜ 占位符：`<DOMAIN>`、`<SUBDOMAIN>`、`<IP>`、`<DNS_SERVER>`、`<DNS_PORT>`、`<SELECTOR>` ｜ 证据状态：靶场实测
 
 ## 基础与邮件记录
 

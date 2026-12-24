@@ -1161,7 +1161,7 @@ int main(int argc, char** argv) {
 
 ## 对应检测观测
 
-以下观测点按库内 [C2 流量与协议特征检测映射](../../C2流量与协议特征/检测映射.md) 第 2.4 节「Host 与 SNI 不一致」、第 2.5 节「域前置与重定向」、第 3.4 节 Zeek 字段落地与第 6 节误报条件整理，字段口径衔接 [Zeek HTTP 请求响应字段](../../../网络流量/Zeek日志/ZeekHTTP请求响应字段/说明.md)、[用 Zeek uid 回查同一连接的 DNS 事务](../../../网络流量/DNS解析/用 Zeek uid 回查同一连接的 DNS 事务.md) 与 [Sysmon 日志采集 README](../../../../检测响应/Sysmon日志采集/README.md)。本卡仅做文档核对，未在实机采集事件或抓包，成品规则名与阈值**写卡时回填**。
+以下观测点按库内 [C2 流量与协议特征检测映射](../../C2流量与协议特征/检测映射.md) 第 2.4 节「Host 与 SNI 不一致」、第 2.5 节「域前置与重定向」、第 3.4 节 Zeek 字段落地与第 6 节误报条件整理，字段口径衔接 [Zeek HTTP 请求响应字段](../../../Zeek日志/ZeekHTTP请求响应字段/说明.md)、[用 Zeek uid 回查同一连接的 DNS 事务](../../../网络流量/DNS解析/用 Zeek uid 回查同一连接的 DNS 事务.md) 与 [Sysmon 日志采集 README](../../../../检测响应/Sysmon日志采集/README.md)。本卡仅做文档核对，未在实机采集事件或抓包，成品规则名与阈值**写卡时回填**。
 
 - **同一 `uid` 上 SNI 与 Host 不一致**：Zeek `ssl.log` 记录 `server_name=<FRONT_HOST>`，`http.log` 记录 `host=<HOST_HEADER>`，两者通过 `conn.log`/`uid` 关联；`ssl.log` 的 `cert_chain_fuids`/证书主体与 `x509.log` 的 `server=` 指向 `<FRONT_HOST>` 前置测试证书，而 `http.log` 的 `host` 指向另一域名。库内检测映射 §2.4、§2.5 与 §3.4 的 `uid` 跨日志关联判据可直接迁移；精确正则与告警阈值**写卡时回填**。误报条件见映射 §6：部分合法 CDN 与共享虚拟主机也会出现 SNI/Host 不一致，须结合资产白名单与「同一主机长期不一致」降噪，不能仅凭单次不一致判定恶意。
 - **证书主体与 Host 分离**：前置层终结 TLS 时，客户端收到的叶证书 SAN 含 `<FRONT_HOST>` 而不含 `<HOST_HEADER>`；代理日志或解密后的 HTTP 日志可见证书为前置域测试证书、请求 `Host` 为其他域。检测映射 §2.5 的「高信誉前置域名 + TLS 证书与 SNI 不符」条目对应此形态；靶场中两域名与 CA 均为自建，生产环境对应特征为公共前置证书与非前置 Host 的长期组合。规则名与阈值**写卡时回填**。
@@ -1187,7 +1187,7 @@ int main(int argc, char** argv) {
 - [RED-C2X-HANDOFF.md](../../../../../RED-C2X-HANDOFF.md)：R-C2X-66 需求行与完成标准。
 - [自签测试CA与校验](自签测试CA与校验.md)：`WINHTTP_OPTION_SERVER_CERT_CONTEXT`、PEM CA 内存链与离线 `CERT_CHAIN_CACHE_ONLY_URL_RETRIEVAL` 校验口径。
 - [头部Cookie隐写通道](头部Cookie隐写通道.md)：同目录 WinHTTP 同步调用、`WinHttpSetTimeouts` 与原始响应头解析写法参照。
-- [C2 流量与协议特征检测映射](../../C2流量与协议特征/检测映射.md)（§2.4、§2.5、§3.4、§6）、[控制通道审计隔离与停止条件](../../控制通道审计隔离与停止条件.md)、[Zeek HTTP 请求响应字段](../../../网络流量/Zeek日志/ZeekHTTP请求响应字段/说明.md)、[用 Zeek uid 回查同一连接的 DNS 事务](../../../网络流量/DNS解析/用 Zeek uid 回查同一连接的 DNS 事务.md)、[Sysmon 日志采集 README](../../../../检测响应/Sysmon日志采集/README.md)：检测观测、清理与相对链接，未复制其正文。
+- [C2 流量与协议特征检测映射](../../C2流量与协议特征/检测映射.md)（§2.4、§2.5、§3.4、§6）、[控制通道审计隔离与停止条件](../../控制通道审计隔离与停止条件.md)、[Zeek HTTP 请求响应字段](../../../Zeek日志/ZeekHTTP请求响应字段/说明.md)、[用 Zeek uid 回查同一连接的 DNS 事务](../../../网络流量/DNS解析/用 Zeek uid 回查同一连接的 DNS 事务.md)、[Sysmon 日志采集 README](../../../../检测响应/Sysmon日志采集/README.md)：检测观测、清理与相对链接，未复制其正文。
 
 ### 官方文档与标准（取得日期 2026-12-23）
 

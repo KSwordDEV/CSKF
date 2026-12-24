@@ -1,6 +1,6 @@
 # dalfox 自动 XSS 探测与结果判读（R-WEB-31）
 
-- 服务：HTTP/Web 应用 ｜ 端口：`<PORT>` ｜ 动作：自动探测反射型与 DOM 型 XSS 并导出 JSON 结果 ｜ 工具：`dalfox`、`jq` ｜ 适用系统与版本：dalfox v3.2.4、jq 1.6+（Linux） ｜ 前提：获得授权；参数会反射或进入 DOM；扫描速率不触发目标限流 ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<OUTPUT_JSON>`、`<PARAM>` ｜ 证据状态：靶场实测
+- 服务：HTTP/Web 应用 ｜ 端口：`<PORT>` ｜ 动作：自动探测反射型与 DOM 型 XSS 并导出 JSON 结果 ｜ 工具：`dalfox`、`jq` ｜ 适用系统与版本：dalfox v3.2.4、jq 1.6+（Linux） ｜ 前提：获得授权；参数会反射或进入 DOM；扫描速率不触发目标限流 ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<OUTPUT_JSON>`、`<PARAM>`、`<AUTH_COOKIE>`、`<TARGET_URL>` ｜ 证据状态：靶场实测
 
 ## 运行扫描与提取结果
 

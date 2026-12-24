@@ -1,6 +1,6 @@
 # GPG 密钥与加解密（R-CRY-10）
 
-- 服务：GnuPG 文件加密与签名（OpenPGP） ｜ 端口：— ｜ 动作：生成/导出密钥、非对称与对称加解密、签名与验签 ｜ 工具：`gpg` ｜ 适用系统与版本：GnuPG 2.4.x（Linux/macOS/Windows） ｜ 前提：使用独立 GNUPGHOME 演练，避免污染本机钥匙串；只对自有数据加密或签名 ｜ 占位符：`<UID>`、`<RECIP>`、`<INFILE>`、`<PASS>` ｜ 证据状态：靶场实测
+- 服务：GnuPG 文件加密与签名（OpenPGP） ｜ 端口：— ｜ 动作：生成/导出密钥、非对称与对称加解密、签名与验签 ｜ 工具：`gpg` ｜ 适用系统与版本：GnuPG 2.4.x（Linux/macOS/Windows） ｜ 前提：使用独立 GNUPGHOME 演练，避免污染本机钥匙串；只对自有数据加密或签名 ｜ 占位符：`<UID>`、`<RECIP>`、`<INFILE>`、`<PASS>`、`<KEY_ID>`、`<SALT>` ｜ 证据状态：靶场实测
 
 ## 生成与查看密钥
 

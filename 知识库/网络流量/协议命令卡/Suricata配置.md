@@ -76,7 +76,7 @@ outputs:
 
 判读：规则头部 `action proto src_ip src_port direction dst_ip dst_port`；`content` 可多个，多个 `content` 是 AND 关系；`tls.sni` 这类 sticky buffer 必须写在 `content` 前面。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `E: detect-parse: unknown rule keyword 'tcp.dport'` → 关键字不存在；端口匹配写在规则头里（`-> any <PORT>`）或用 `tcp.dp`。
 - `E: detect-parse: no terminating ";" found` → 行尾漏 `;` 或括号不闭合；从报错行号开始修。

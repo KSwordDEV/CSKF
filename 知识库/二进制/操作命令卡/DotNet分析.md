@@ -59,7 +59,7 @@
 条件：需要查看嵌入的 zip/PE 等附加数据时使用。
 作用：`7z l` 列出可识别容器中的条目；.NET 样本常在内嵌资源里藏第二段载荷。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `monodis` 报 `not a valid CLR assembly` → 不是 .NET 或文件被截断；先用 `file` 确认。
 - `ikdasm` 管道报 `Write fault on path ...` → 不要用管道接 `head`，改成重定向到文件（`> <OUT>`）再读前几行。

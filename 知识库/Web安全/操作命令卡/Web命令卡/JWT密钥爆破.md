@@ -1,6 +1,6 @@
 # JWT 弱 HS256 密钥字典验证（R-WEB-43）
 
-- 服务：HTTP/API JWT 鉴权 ｜ 端口：`<PORT>` ｜ 动作：对本地捕获的 HS256 JWT 做授权字典验证并确认弱密钥条件 ｜ 工具：`hashcat`、`curl`、`jq` ｜ 适用系统与版本：hashcat 7.1.2（Linux，CPU OpenCL/PoCL 可用） ｜ 前提：获得授权；已拥有测试令牌；仅对自建靶场或明确授权令牌离线验证 ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<TOKEN_FILE>`、`<WORDLIST>`、`<POTFILE>` ｜ 证据状态：靶场实测
+- 服务：HTTP/API JWT 鉴权 ｜ 端口：`<PORT>` ｜ 动作：对本地捕获的 HS256 JWT 做授权字典验证并确认弱密钥条件 ｜ 工具：`hashcat`、`curl`、`jq` ｜ 适用系统与版本：hashcat 7.1.2（Linux，CPU OpenCL/PoCL 可用） ｜ 前提：获得授权；已拥有测试令牌；仅对自建靶场或明确授权令牌离线验证 ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<TOKEN_FILE>`、`<WORDLIST>`、`<POTFILE>`、`<CANDIDATE_SECRET>`、`<TOKEN>` ｜ 证据状态：靶场实测
 
 ## 采集令牌与离线字典验证
 

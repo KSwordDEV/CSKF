@@ -49,7 +49,7 @@
 条件：环境没有 jq、需要按告警标题去重计数时使用。
 作用：用 `collections.Counter` 按 `alert.signature` 聚合，输出每条规则标题的命中次数。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `json.decoder.JSONDecodeError` → `eve.json` 最后一行可能在摘要完成前被截断（进程被杀），逐行 `try/except` 跳过。
 - 字段 `KeyError` → 该协议事件里字段可缺省（例如 dns 的 `rcode` 只有应答才有），用 `.get()`。

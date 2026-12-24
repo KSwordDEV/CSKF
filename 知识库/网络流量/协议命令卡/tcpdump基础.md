@@ -48,7 +48,7 @@
 条件：怀疑过滤表达式写错、需要看解析报错时使用。
 作用：故意给出不完整表达式，`2>&1` 合并 stderr 后用 `tail -2` 查看末尾；输出 `tcpdump: can't parse filter expression: syntax error`。写错表达式时 tcpdump 仍可能以 0 退出，不能只看退出码。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `You don't have permission to perform this capture on that device ... CAP_NET_RAW may be required` → 用 `sudo`，或 `sudo setcap cap_net_raw,cap_net_admin+eip $(command -v tcpdump)`。
 - `tcpdump: can't parse filter expression: syntax error` → 过滤表达式引号被 shell 吃掉或语法错误，先单测 `tcpdump -d '<FILTER>'` 看编译结果；正确写法见 [BPF过滤.md](BPF过滤.md)。

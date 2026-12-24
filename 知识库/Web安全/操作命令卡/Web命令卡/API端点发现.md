@@ -1,6 +1,6 @@
 # API 端点发现与版本探测（R-WEB-21）
 
-- 服务：Web API 端点、版本前缀与文档入口 ｜ 端口：HTTP/HTTPS 目标端口 ｜ 动作：使用 API 词表和版本前缀枚举候选路径，核对状态码、响应长度与 JSON 文档，区分未授权、禁止访问与不存在 ｜ 工具：ffuf 2.3.0、curl 8.x、jq、SecLists api 词表；kiterunner（文档核对） ｜ 适用系统与版本：Kali GNU/Linux Rolling（WSL2），ffuf 2.3.0、jq、curl 8.x、SecLists（`/usr/share/seclists`） ｜ 前提：已获授权的测试 API 或本地隔离服务；只读探测和低频枚举，不提交写操作或批量业务请求 ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<API_PATH>`、`<API_WORDLIST>`、`<VERSIONS_FILE>` ｜ 证据状态：靶场实测
+- 服务：Web API 端点、版本前缀与文档入口 ｜ 端口：HTTP/HTTPS 目标端口 ｜ 动作：使用 API 词表和版本前缀枚举候选路径，核对状态码、响应长度与 JSON 文档，区分未授权、禁止访问与不存在 ｜ 工具：ffuf 2.3.0、curl 8.x、jq、SecLists api 词表；kiterunner（文档核对） ｜ 适用系统与版本：Kali GNU/Linux Rolling（WSL2），ffuf 2.3.0、jq、curl 8.x、SecLists（`/usr/share/seclists`） ｜ 前提：已获授权的测试 API 或本地隔离服务；只读探测和低频枚举，不提交写操作或批量业务请求 ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<API_PATH>`、`<API_WORDLIST>`、`<VERSIONS_FILE>`、`<KITE_WORDLIST>` ｜ 证据状态：靶场实测
 
 ## 词表与端点枚举
 

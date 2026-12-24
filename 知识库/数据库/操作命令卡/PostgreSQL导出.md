@@ -48,7 +48,7 @@
 条件：只要对该表有 `SELECT` 权限即可，用于绕过 `pg_dump` 的元数据要求。
 作用：`\copy` 是客户端侧命令，`TO STDOUT WITH CSV HEADER` 把查询结果以带表头的 CSV 输出到标准输出（可重定向保存）。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `failed to get data for sequence ...; user may lack SELECT privilege` → 给账号授序列权限（`GRANT USAGE/SELECT ON SEQUENCE ...`）或改用 `\copy`。
 - `permission denied for table pg_authid` → `pg_dumpall` 需要 superuser；改逐库 `pg_dump` 或 `\copy`。

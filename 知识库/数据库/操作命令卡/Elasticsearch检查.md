@@ -43,7 +43,7 @@
 条件：已确认索引存在，抽样查看文档内容时使用。
 作用：`_search` 查询，`size=1` 只取一条文档以了解数据结构。
 
-## 常见错误与分支（文档核对）
+## 预期输出与失败分支（文档核对）
 
 - HTTP 401 `security_exception: missing authentication credentials for REST request [/]` → 安全已启用；找凭据（默认 `elastic` 口令或从配置/环境变量里找）。
 - HTTP 403 `action_request_validation_exception` 或 `security_exception: Action [indices:data/read/search] is unauthorized` → 认证通过但角色无权；`_cat/indices` 等需要 `monitor` 等特权。
@@ -52,7 +52,7 @@
 - `Received plaintext http traffic on an https channel`（ES 8 默认开启 TLS）→ 改用 `https://` 并加 `-k` 或 `--cacert`。
 - X-Pack Security 未开（ES 7 及以前默认）→ 任何请求可读可写；写接口 `PUT /<INDEX>/_doc/<DOC_ID>` 可直接投毒，需在授权环境才能做。
 
-## 检测要点（可执行观测）
+## 对应检测观测（可执行观测）
 
 `curl -sSI 'http://<TARGET_IP>:<PORT>/' | grep -iE 'x-elastic-product|www-authenticate|location'`
 条件：需要从响应头识别产品与版本、避免只靠端口判断时使用。

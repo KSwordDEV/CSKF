@@ -51,7 +51,7 @@
 条件：需要粗略判断版本或命令面大小时使用。
 作用：返回服务端命令总数，随版本变化（Redis 7 约 240+，Redis 8 约 265），可作粗略版本侧写。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `NOAUTH Authentication required.` → 设了 `requirepass`；走 [Redis认证.md](Redis认证.md)。
 - `Could not connect to Redis at <TARGET_IP>:<PORT>: Connection refused` → 端口未监听（看 `redis.conf` 的 `bind`/`port`）。

@@ -57,7 +57,7 @@
 条件：确认某域名在区里是否有对应记录时使用。
 作用：按名字前缀检索快照，可看到其 `A` / `AAAA` 行。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `Transfer failed.` → 服务器拒绝 AXFR（`allow-transfer` 限制）；确认源 IP 是否在白名单，或用 `dig @<NS>` 对每个 NS 重试。
 - `communications error to ... timed out` → 服务器监听了但防火墙/中间设备阻断 53/TCP；AXFR 必须 TCP。

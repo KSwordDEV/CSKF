@@ -1,6 +1,6 @@
 # 固件提取与识别命令卡（R-HW-01）
 
-- 服务：本地固件镜像识别与提取 ｜ 端口：不适用 ｜ 动作：扫描签名、确认结构、按偏移提取并整理输出目录 ｜ 工具：`binwalk`、`file`、`strings`、`find` ｜ 适用系统与版本：Linux x86-64；binwalk v2.4.3；配套 unsquashfs、jefferson 等提取工具 ｜ 前提：仅处理授权获取的固件样本；在隔离工作目录写入提取产物，不执行提取出的程序 ｜ 占位符：`<FIRMWARE>`、`<OUT_DIR>`、`<EXTRACTED_IMAGE>` ｜ 证据状态：靶场实测
+- 服务：本地固件镜像识别与提取 ｜ 端口：不适用 ｜ 动作：扫描签名、确认结构、按偏移提取并整理输出目录 ｜ 工具：`binwalk`、`file`、`strings`、`find` ｜ 适用系统与版本：Linux x86-64；binwalk v2.4.3；配套 unsquashfs、jefferson 等提取工具 ｜ 前提：仅处理授权获取的固件样本；在隔离工作目录写入提取产物，不执行提取出的程序 ｜ 占位符：`<FIRMWARE>`、`<OUT_DIR>`、`<EXTRACTED_IMAGE>`、`<SQUASHFS>` ｜ 证据状态：靶场实测
 
 ## 识别与扫描
 

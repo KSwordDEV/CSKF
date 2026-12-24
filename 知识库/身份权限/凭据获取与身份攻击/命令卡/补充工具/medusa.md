@@ -1,6 +1,6 @@
 # medusa 口令测试（R-TOOL-02）
 
-- 服务：SSH / FTP 等远程认证服务 ｜ 端口：ssh `<PORT>`、ftp `<PORT>`（按目标服务） ｜ 动作：单用户多口令、多用户单口令与匿名 FTP 检测，并列出可用模块 ｜ 工具：`medusa` ｜ 适用系统与版本：Linux；medusa 2.3（Kali） ｜ 前提：目标在授权范围内；注意账户锁定阈值与 `-t` 并发组合 ｜ 占位符：`<HOST>`、`<PORT>`、`<USER>`、`<USERS>`、`<PASSWORDS>`、`<PASS>` ｜ 证据状态：靶场实测
+- 服务：SSH / FTP 等远程认证服务 ｜ 端口：ssh `<PORT>`、ftp `<PORT>`（按目标服务） ｜ 动作：单用户多口令、多用户单口令与匿名 FTP 检测，并列出可用模块 ｜ 工具：`medusa` ｜ 适用系统与版本：Linux；medusa 2.3（Kali） ｜ 前提：目标在授权范围内；注意账户锁定阈值与 `-t` 并发组合 ｜ 占位符：`<HOST>`、`<PORT>`、`<USER>`、`<USERS>`、`<PASSWORDS>`、`<PASS>`、`<COMBO>` ｜ 证据状态：靶场实测
 
 ## SSH / FTP 口令测试
 

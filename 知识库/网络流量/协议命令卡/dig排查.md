@@ -49,7 +49,7 @@
 
 判读：`+dnssec` 只出现 `EDNS: flags: do` 而无 RRSIG 说明区未签名；`+trace` 正常应能看到根区 NS 列表与 RRSIG/NSEC 记录。细节见 [DNS校验.md](DNS校验.md)。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `connection refused` → 服务器端口没开或防火墙 RST；确认 `ss -lunp | grep :53`。
 - `communications error ... timed out` → 包被丢；检查路由和防火墙；`dig +time=2 +tries=1` 缩短等待。

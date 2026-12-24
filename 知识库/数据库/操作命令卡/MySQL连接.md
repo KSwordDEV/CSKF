@@ -37,7 +37,7 @@
 条件：验证普通账号能否读取 `mysql.user` 时使用；无权限时会报错。
 作用：查询账号表，普通账号返回 `ERROR 1142 (42000) ... SELECT command denied to user ... for table 'mysql'.'user'` 属正常拒绝。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `ERROR 1045 (28000): Access denied for user ... (using password: YES)` → 口令错或该用户未从该来源主机授权；确认 `user@host` 是 `%` 还是 `localhost`/具体 IP。
 - `ERROR 2003 (HY000): Can't connect to MySQL server on '<TARGET_IP>' (111)` → 端口未监听或被拒；先用 [数据库指纹.md](数据库指纹.md) 确认端口。
