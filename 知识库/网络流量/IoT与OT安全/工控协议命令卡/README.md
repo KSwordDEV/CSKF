@@ -20,6 +20,8 @@
 
 代码卡：[协议fuzz.md](代码卡/协议fuzz.md)（R-OT-10，工控协议 fuzz 实验台）。
 
+补充主题：[IEC61850变电站协议/README.md](IEC61850变电站协议/README.md)（R-AUDIT-67，MMS/GOOSE/SV 机制与只读核查）。
+
 <!-- kb-navigation:start -->
 
 - [代码卡/](代码卡/README.md)

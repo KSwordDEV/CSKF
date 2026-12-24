@@ -14,6 +14,12 @@
 
 表中「依赖」列只列除公共约定 D02 以外的额外前置文档或前置卡；仅需 D02 的写「无」。本页检测观测与 ATT&CK 回填沿用各卡收尾要求，并对照 D15/D16 检测映射文档。
 
+## 检测映射与编号对照
+
+- [检测映射-C2网络.md](检测映射-C2网络.md)：全部 C2 通道卡的网络侧字段、规则写法、ATT&CK 回填与盲区（R-C2X-D15）。
+- [检测映射-主机与内存.md](检测映射-主机与内存.md)：注入、加载、AMSI/ETW、白加黑等主机卡到 Sysmon/ETW/内存页的检测映射（R-C2X-D16）。
+- [ATT&CK新旧编号映射.md](ATT&CK新旧编号映射.md)：ATT&CK v19/v20 Defense Evasion 拆分（Stealth / Defense Impairment）、T1685 子技术与库内 T1684/T1682/T1683/T1686 归档检索结果、既有卡引用写法与批量改旧卡注意事项。
+
 ## `注入/`（R-C2X-14–28、147–166）
 
 **目录用途**：进程注入与执行链：远程线程、APC/Early Bird、Section 映射、Process Hollowing/Ghosting/Doppelganging/Herpaderping、模块踩踏、线程池/无线程/回调表注入、反射加载及来源扩展（全局钩子、Atom 表、窗口过程、异常链、Instrumentation Callback、WOW64、NtContinue、目标探测、清理回滚、验证靶进程等）。
@@ -309,6 +315,7 @@
 - [loader/](loader/README.md)
 - [注入/](注入/README.md)
 - [规避/](规避/README.md)
+- [ATT&CK新旧编号映射.md](ATT&CK新旧编号映射.md)
 - [检测映射-C2网络.md](检测映射-C2网络.md)
 - [检测映射-主机与内存.md](检测映射-主机与内存.md)
 

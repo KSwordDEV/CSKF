@@ -386,6 +386,15 @@
 | R-C2X-275 | 跨平台实验清理与证据快照脚本<br>[跨平台实验清理与证据快照.md](跨平台实验清理与证据快照.md) | 先证据后清理：按 <EXPERIMENT_TAG> 收集本批实验产物（Linux 配置备份与日志、macOS plist 与日志、Windows… | 见卡内前提 | 已交付 |
 | R-C2X-272 | Kubernetes Pod 内 C2 回连与投影令牌读取<br>[Pod回连与令牌读取.md](Pod回连与令牌读取.md) | 自建 kind/k3d/minikube 靶场：kubectl create namespace <NS>、kubectl create ser… | 见卡内前提 | 已交付 |
 
+## 待补齐范围补充交付
+
+以下材料对应 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md)「待补齐范围与后续演化」中「重定向器与钓鱼基础设施生命周期」与「Defense Impairment 端点对抗」两行，手写交付、不占用 R-C2X 编号，不计入上方 237 张计划卡计数：
+
+- [redirector/重定向器生命周期与域名证书分类.md](redirector/重定向器生命周期与域名证书分类.md)：重定向器上线到退役的十状态机、自建测试域名与证书分类清单、隔离靶场预热五维度与多节点容量/失败切换验证步骤（非代码卡说明文档）。
+- [redirector/健康检查与失败切换脚本.md](redirector/健康检查与失败切换脚本.md)：nginx/HAProxy 健康检查模板与 Python 主动探测、自动摘挂后端与回滚脚本，与 [redirector/nginx与iptables规则.md](redirector/nginx与iptables规则.md) 互链。
+- [EDR进程冻结与恢复验证.md](EDR进程冻结与恢复验证.md)：仅针对自备模拟 EDR 服务 `cskf-lab-mock-edr`，对比 `NtSuspendProcess` 挂起与 SCM 服务停止两类冻结的心跳断档、探针延迟补抓/永久漏报与恢复连续性。
+- [内核回调脱钩与遥测断档验证.md](内核回调脱钩与遥测断档验证.md)：自备 WDM 驱动通过受控 IOCTL 门控抑制/注销/重注册进程与线程通知回调（拒绝手工篡改内核回调指针表），对照外部活动真值量化遥测断档，含与 R-C2X-249/252/255 的分工去重说明。
+
 ## 维护约定
 
 - 新卡交付时，在 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 对应行把认领状态改为 `已交付` 并更新目标文件链接；同时在本页对应子目录表中把计划路径改为相对链接、状态改为 `已交付`，核对编号区间与总数。
@@ -432,6 +441,7 @@
 - [BYOVD服务加载与IOCTL调用.md](BYOVD服务加载与IOCTL调用.md)
 - [DYLD注入与dylib劫持.md](DYLD注入与dylib劫持.md)
 - [EDR模块与钩子清单采集.md](EDR模块与钩子清单采集.md)
+- [EDR进程冻结与恢复验证.md](EDR进程冻结与恢复验证.md)
 - [EDR进程服务驱动状态采集.md](EDR进程服务驱动状态采集.md)
 - [ELF构造器注入与修补.md](ELF构造器注入与修补.md)
 - [InstrumentationCallback执行劫持.md](InstrumentationCallback执行劫持.md)
@@ -453,6 +463,7 @@
 - [云审计日志弱化验证.md](云审计日志弱化验证.md)
 - [入口点覆写注入.md](入口点覆写注入.md)
 - [全局钩子注入.md](全局钩子注入.md)
+- [内核回调脱钩与遥测断档验证.md](内核回调脱钩与遥测断档验证.md)
 - [内核进程线程通知回调.md](内核进程线程通知回调.md)
 - [内核通知移除遥测断档验证.md](内核通知移除遥测断档验证.md)
 - [内核驱动实验清理与恢复.md](内核驱动实验清理与恢复.md)

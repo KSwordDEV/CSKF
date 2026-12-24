@@ -1,0 +1,297 @@
+package server
+
+import (
+	"context"
+	"fmt"
+	"net"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/fxamacker/cbor/v2"
+
+	"github.com/jm33-m0/emp3r0r/core/internal/cc/base/agents"
+	"github.com/jm33-m0/emp3r0r/core/internal/def"
+	"github.com/jm33-m0/emp3r0r/core/internal/live"
+	"github.com/jm33-m0/emp3r0r/core/internal/transport"
+	"github.com/jm33-m0/emp3r0r/core/lib/logging"
+	"github.com/jm33-m0/emp3r0r/core/lib/util"
+)
+
+var (
+	// replayNonceCache prevents MsgAuth replay attacks
+	replayNonceCache sync.Map
+	// checkinReadyChannels tracks agents waiting for their first checkin to finish
+	checkinReadyChannels sync.Map
+)
+
+// C2 Route Names are now shared via the def package:
+// def.C2RouteCheckin, def.C2RouteMsg, def.C2RouteFTP, def.C2RouteWWW, def.C2RouteProxy
+
+type c2RouteContext struct {
+	Service   string
+	AgentUUID string
+	StreamID  string
+}
+
+func abs64(n int64) int64 {
+	if n < 0 {
+		return -n
+	}
+	return n
+}
+
+// closeCheckinReadyChannel signals that an agent's first check-in is complete
+func closeCheckinReadyChannel(agentUUID string) {
+	if val, ok := checkinReadyChannels.Load(agentUUID); ok {
+		if ch, ok := val.(chan struct{}); ok {
+			close(ch)
+		}
+		checkinReadyChannels.Delete(agentUUID)
+	}
+}
+
+// normalizeRouteFromMsgAuth validates the single MsgAuth route. Exactly one
+// configured route must be provided; there is no default/fallback route.
+func normalizeRouteFromMsgAuth(msg *def.MsgAuth) (c2RouteContext, error) {
+	if msg == nil {
+		return c2RouteContext{}, fmt.Errorf("msg is nil")
+	}
+	ctx := c2RouteContext{
+		AgentUUID: msg.AgentUUID,
+		StreamID:  msg.StreamID,
+	}
+	route := strings.ToLower(strings.TrimSpace(msg.Route))
+	if route == "" {
+		return ctx, fmt.Errorf("missing route")
+	}
+
+	allowed := map[string]struct{}{
+		live.GetRuntimeConfig().C2Routes.Checkin: {},
+		live.GetRuntimeConfig().C2Routes.Msg:     {},
+		live.GetRuntimeConfig().C2Routes.FTP:     {},
+		live.GetRuntimeConfig().C2Routes.WWW:     {},
+		live.GetRuntimeConfig().C2Routes.Proxy:   {},
+	}
+	if _, ok := allowed[route]; !ok {
+		return ctx, fmt.Errorf("unknown route %q", route)
+	}
+	ctx.Service = route
+	return ctx, nil
+}
+
+// cborProtocolDispatch is the entry point for the pure-CBOR C2 protocol.
+// It performs initial auth, protects against replays, and routes the stream
+// to the appropriate persistent or one-shot handler.
+func cborProtocolDispatch(t transport.StreamTransport) {
+	defer func() {
+		if r := recover(); r != nil {
+			logging.Errorf("cborProtocolDispatch panic: %v\n%s", r, util.CallStack())
+		}
+	}()
+
+	// ── Step ①: CA verification ──────────────────────────────────────────────
+	// The very first CBOR frame MUST be a MsgAuth envelope.
+	// All C2 comms are PSK-encrypted from the start.
+	// Set a timeout for the initial handshake to prevent deadlocks.
+	timer := time.AfterFunc(10*time.Second, func() {
+		_ = t.Close()
+	})
+	defer timer.Stop()
+
+	secureConn := transport.NewSecureConn(t)
+	defer t.Close() // Ensure connection is closed when dispatch or persistent handler returns
+
+	remoteAddr := t.RemoteAddrString()
+	// Read the first frame (MsgAuth envelope)
+	// We use a direct Read from SecureConn instead of a buffered cbor.Decoder
+	// to ensure we don't over-read data intended for the service handlers (e.g. FTP data)
+	authFrame := make([]byte, 8192) // MsgAuth should definitely fit in 8KB
+	n, err := secureConn.Read(authFrame)
+	if err != nil {
+		logging.Warningf("cborProtocolDispatch: first frame read failed from %s: %v", remoteAddr, err)
+		return
+	}
+	var msgAuth def.MsgAuth
+	if err := cbor.Unmarshal(authFrame[:n], &msgAuth); err != nil {
+		logging.Warningf("cborProtocolDispatch: first frame unmarshal failed from %s: %v", remoteAddr, err)
+		return
+	}
+	logging.Debugf("cborProtocolDispatch: decoded MsgAuth from %s: type=%s agent=%s", remoteAddr, msgAuth.Type, util.AgentRef(msgAuth.AgentUUID))
+
+	if err := transport.VerifyMsgAuth(&msgAuth); err != nil {
+		logging.Warningf("cborProtocolDispatch: MsgAuth CA verification failed from %s: %v", remoteAddr, err)
+		return
+	}
+	logging.Debugf("cborProtocolDispatch: MsgAuth CA verified from %s", remoteAddr)
+
+	// ── Dispatch by Route ────────────────────────────────────────────────────
+	routeCtx, routeErr := normalizeRouteFromMsgAuth(&msgAuth)
+	if routeErr != nil {
+		logging.Warningf("cborProtocolDispatch: invalid route for agent %s from %s: %v", util.AgentRef(msgAuth.AgentUUID), remoteAddr, routeErr)
+		return
+	}
+	logging.Debugf("cborProtocolDispatch: normalized route: service=%s agent=%s", routeCtx.Service, util.AgentRef(msgAuth.AgentUUID))
+
+	// ── Step ①.⑤: Pinned Key (TOFU) Verification ────────────────────────────
+	// Security decisions are DB-authoritative. Memory maps are runtime projections only.
+	if agents.AgentDB == nil {
+		logging.Errorf("cborProtocolDispatch: AgentDB unavailable for trust decision from %s", remoteAddr)
+		return
+	}
+	pinnedKey, _, isKnown, err := agents.GetPinnedIdentity(msgAuth.AgentUUID)
+	if err != nil {
+		logging.Errorf("cborProtocolDispatch: AgentDB lookup failed for %s from %s: %v", util.AgentRef(msgAuth.AgentUUID), remoteAddr, err)
+		return
+	}
+
+	// ── Wait for Check-in ────────────────────────────────────────────────────
+	// If the agent is unknown AND the route is NOT Checkin, someone might be
+	// enrolling right now. Wait for completion and re-check DB.
+	isCheckinRoute := routeCtx.Service == live.GetRuntimeConfig().C2Routes.Checkin
+	if !isKnown && !isCheckinRoute {
+		if val, exists := checkinReadyChannels.Load(msgAuth.AgentUUID); exists {
+			if ch, ok := val.(chan struct{}); ok {
+				logging.Debugf("cborProtocolDispatch: waiting for in-progress enrollment of %s", util.AgentRef(msgAuth.AgentUUID))
+				select {
+				case <-ch:
+					// Re-check DB after signal
+					pinnedKey, _, isKnown, err = agents.GetPinnedIdentity(msgAuth.AgentUUID)
+					if err != nil {
+						logging.Errorf("cborProtocolDispatch: secondary AgentDB lookup failed for %s: %v", util.AgentRef(msgAuth.AgentUUID), err)
+						return
+					}
+				case <-time.After(15 * time.Second):
+					logging.Warningf("cborProtocolDispatch: timed out waiting for enrollment of %s", util.AgentRef(msgAuth.AgentUUID))
+				}
+			}
+		}
+	}
+
+	if isKnown {
+		if pinnedKey == "" {
+			logging.Errorf("cborProtocolDispatch: agent %s has empty pinned key in DB", util.AgentRef(msgAuth.AgentUUID))
+			return
+		}
+		if len(msgAuth.AgentProof) == 0 {
+			logging.Warningf("cborProtocolDispatch: agent %s is known but provided no AgentProof from %s", util.AgentRef(msgAuth.AgentUUID), remoteAddr)
+			return
+		}
+		canonical := transport.CanonicalAuthString(msgAuth.AgentUUID, msgAuth.Timestamp, msgAuth.Nonce, msgAuth.Route)
+		ok, err := transport.VerifySignatureWithPEM([]byte(pinnedKey), []byte(canonical), msgAuth.AgentProof)
+		if err != nil || !ok {
+			msg := fmt.Sprintf("cborProtocolDispatch: pinned key verification failed for agent %s from %s (sig_ok=%v, err=%v)", util.AgentRef(msgAuth.AgentUUID), remoteAddr, ok, err)
+			logging.Warningf("%s", msg)
+			return
+		}
+		logging.Debugf("cborProtocolDispatch: pinned key verified for agent %s", util.AgentRef(msgAuth.AgentUUID))
+	} else {
+		// Check-in is the only route allowed for unknown agents; all others require prior TOFU enrollment.
+		if !isCheckinRoute {
+			logging.Warningf("cborProtocolDispatch: rejecting %s route for unknown agent %s from %s", routeCtx.Service, util.AgentRef(msgAuth.AgentUUID), remoteAddr)
+			return
+		}
+		logging.Debugf("cborProtocolDispatch: agent %s has no pinned identity in DB (first enrollment path)", util.AgentRef(msgAuth.AgentUUID))
+	}
+
+	// ── Step ②: Replay protection ────────────────────────────────────────────
+	now := time.Now().Unix()
+	nonceKey := msgAuth.AgentUUID + ":" + msgAuth.Nonce
+	if prev, loaded := replayNonceCache.Load(nonceKey); loaded {
+		if prevTS, ok := prev.(int64); ok && abs64(now-prevTS) <= transport.ReplayWindowSeconds {
+			logging.Warningf("cborProtocolDispatch: replay detected for agent %s from %s", util.AgentRef(msgAuth.AgentUUID), remoteAddr)
+			return
+		}
+	}
+	replayNonceCache.Store(nonceKey, msgAuth.Timestamp)
+	// purge stale entries
+	replayNonceCache.Range(func(k, v any) bool {
+		if cachedTS, ok := v.(int64); ok && abs64(now-cachedTS) > transport.ReplayWindowSeconds {
+			replayNonceCache.Delete(k)
+		}
+		return true
+	})
+
+	// ── Handshake Complete ───────────────────────────────────────────────────
+	// Stop the handshake timer now that we have successfully verified the agent
+	// and are about to transition to a potentially persistent service handler.
+	timer.Stop()
+	// The identity token and pinned key are verified; only now may this
+	// transport's session bypass the connection rate limiters.
+	if m, ok := t.(transport.Authenticatable); ok {
+		m.MarkAuthenticated()
+	}
+	logging.Debugf("cborProtocolDispatch: handshake complete, timer stopped for %s", util.AgentRef(msgAuth.AgentUUID))
+
+	// ── Ephemeral PFS re-key for auxiliary routes ──────────────────────────
+	// The MsgAuth envelope was encrypted with the static per-build PSK. Auxiliary
+	// streams (FTP/WWW/proxy) are sub-operations of an established session: when
+	// the agent already negotiated an ephemeral PFS key on its message tunnel,
+	// every frame after the envelope on this stream switches to that key.
+	maybeRekeyAuxStream(routeCtx.Service, secureConn, msgAuth.AgentUUID)
+
+	// ── Operator presence/idle gate ─────────────────────────────────────────
+	// When no operator is online, or the operator has been idle past the
+	// configured timeout, the C2 behaves as if it is offline: it refuses all
+	// agent connections, including check-in.
+	if !operatorOnline() {
+		logging.Warningf("cborProtocolDispatch: no operator online, rejecting agent %s from %s", util.AgentRef(msgAuth.AgentUUID), remoteAddr)
+		return
+	}
+	if !operatorIsActive() {
+		maybeNotifyOperatorIdle()
+		logging.Warningf("cborProtocolDispatch: operator idle, rejecting agent %s from %s", util.AgentRef(msgAuth.AgentUUID), remoteAddr)
+		return
+	}
+
+	switch routeCtx.Service {
+	case live.GetRuntimeConfig().C2Routes.Checkin:
+		agentUUID := msgAuth.AgentUUID
+		if agentUUID != "" {
+			defer closeCheckinReadyChannel(agentUUID)
+			readyChan := make(chan struct{})
+			checkinReadyChannels.Store(agentUUID, readyChan)
+		}
+		dec := cbor.NewDecoder(secureConn)
+		enc := cbor.NewEncoder(secureConn)
+		if err := handleAgentCheckInStream(dec, enc, &msgAuth, agentUUID, remoteAddr); err != nil {
+			logging.Errorf("cborProtocolDispatch: checkin error for %s: %v", util.AgentRef(agentUUID), err)
+		}
+
+	case live.GetRuntimeConfig().C2Routes.Msg:
+		dec := cbor.NewDecoder(secureConn)
+		handleMessageTunnelStream(secureConn, dec, remoteAddr, context.Background(), msgAuth.AgentUUID)
+
+	case live.GetRuntimeConfig().C2Routes.FTP:
+		// Provide a cancel function to terminate the connection properly
+		ctx, cancel := context.WithCancel(context.Background())
+		handleFileUploadStream(secureConn, msgAuth.AgentUUID, routeCtx.StreamID, remoteAddr, ctx, cancel)
+
+	case live.GetRuntimeConfig().C2Routes.Proxy:
+		_, cancel := context.WithCancel(context.Background())
+		handleProxyRelayStream(secureConn, msgAuth.AgentUUID, routeCtx.StreamID, remoteAddr, cancel)
+
+	case live.GetRuntimeConfig().C2Routes.WWW:
+		handleWWWRelayStream(secureConn, msgAuth.AgentUUID, routeCtx.StreamID, remoteAddr)
+
+	default:
+		logging.Warningf("cborProtocolDispatch: service %q is disabled or unknown for agent %s from %s", routeCtx.Service, util.AgentRef(msgAuth.AgentUUID), remoteAddr)
+	}
+}
+
+// cborStreamAccept is the single HTTP handler for agent connections.
+func cborStreamAccept(t transport.StreamTransport) {
+	remoteAddr := t.RemoteAddrString()
+	ip, _, err := net.SplitHostPort(remoteAddr)
+	if err != nil {
+		ip = remoteAddr
+	}
+
+	if !ipLimiter.getLimiter(ip).Allow() || !globalLimiter.Allow() {
+		logging.Warningf("cborStreamAccept: rate limit exceeded for %s, closing connection", remoteAddr)
+		_ = t.Close()
+		return
+	}
+
+	cborProtocolDispatch(t)
+}

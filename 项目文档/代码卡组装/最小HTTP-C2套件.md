@@ -2,7 +2,7 @@
 
 本文是 [RED-C2X-HANDOFF.md](../../RED-C2X-HANDOFF.md) 中 R-C2X-D08 的组装配方：在已授权的隔离靶场或单机回环中，按 [公共约定](公共约定.md)（R-C2X-D02）、[协议与帧格式约定](../../知识库/网络流量/控制通道与远程任务/代码卡/协议与帧格式约定.md)（R-C2X-D03）和 [server/API契约.md](../../知识库/网络流量/控制通道与远程任务/代码卡/server/API契约.md)（R-C2X-D04）组装自研 HTTP(S) C2 的最小闭环：服务端启动 → 植入体注册 → 空轮询 → 操作端入队 → 植入体取任务 → 结果回传（含分片）→ 操作端查看终态 → 负向分支 → 断网退避重连 → 清理。
 
-配方状态：文档核对（2026-12-22）。关联卡中仅 R-C2X-01 已交付（证据状态为“文档核对”），R-C2X-02 已交付可作可选替换客户端；R-C2X-95、97、100、69、17、35、39、129–131、143–146 均未交付。文中端到端验收断言与命令按 D03/D04 写定，待 R-C2X-95、145、146 交付后在隔离靶场执行并回填“靶场实测”，当前不声称已完成端到端实测。
+配方状态：文档核对（2026-12-24，核对对象与链接见第 3 节；证据状态按各卡卡头均为“文档核对”）。第 3 节核心链路与可选组件的卡文件均已交付：R-C2X-01、02、17、35、39、69、95、96、97、100、129–131、142–146 以及 [协议差异对照与对齐表](../../知识库/网络流量/控制通道与远程任务/代码卡/server/协议差异对照与对齐表.md)、[植入体整合](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/植入体整合.md)、[隔离靶场与证据规范](隔离靶场与证据规范.md)（D17）。但 95/96 服务端与 145 操作端尚未按 D03/D04 完成协议对齐（注册/轮询/入队路径、Bearer 与 `<URI>` 前缀、`lease_seconds`、`max_attempts`、`?wait=`、429、分片重组与 `/operator/*` 的实际差异逐项见对齐表），130/131/143/144 的重复 `main`/`Config`/`JsonParser` 也已由植入体整合胶水卡给出收敛入口但尚未编译联调。本文第 7 节端到端验收断言与 curl 序列是 **D03/D04 目标值：文档核对，未在隔离靶场执行**；未采集任何运行输出，不声称已完成端到端实测或已回填“靶场实测”。
 
 ## 1. 目标、适用范围与安全边界
 
@@ -20,7 +20,7 @@
 - `<AUTH_TOKEN>` 为必填密文值，16–256 字符，仅允许 `[A-Za-z0-9._~-]`；用 `openssl rand -hex 16` 在实验会话中生成 32 字符值，仅经 `CSKF_AUTH_TOKEN` 环境变量或未入库的本地配置文件注入。不写入源码、命令行参数、文档、日志或提交记录；需要排查时只记长度或 `***`。实验结束立即轮换或销毁。
 - 自签 CA、服务端证书与私钥只在隔离靶场目录生成，不提交、不分发 `<TLS_CA>.key` 与 `<TLS_KEY>`，不写进抓包归档；实验结束删除并从测试机信任库移除。
 - `<INSECURE>=true` 或 `curl -k` 只按 D04 第 9.4 节在无法导入 `<TLS_CA>` 的隔离靶场临时使用；启用前确认监听与客户端都在回环或专用隔离网段，启用时记 `tls.insecure` WARN，结束后轮换令牌并删除证书。不得写入生产模板、镜像或默认值。
-- 开始前按 D17 为靶机与网络创建快照，记录系统版本、补丁、信任库条目、防火墙规则与代理设置；信任库、hosts、防火墙或代理的改动在清理时逐项恢复。D17 尚未交付，计划路径为 `项目文档/代码卡组装/隔离靶场与证据规范.md`，其快照、证据留存、脱敏与复验要求交付后以其为准。
+- 开始前按 [隔离靶场与证据规范.md](隔离靶场与证据规范.md)（D17，已交付）为靶机与网络创建快照，记录系统版本、补丁、信任库条目、防火墙规则与代理设置；信任库、hosts、防火墙或代理的改动在清理时逐项恢复，快照、证据留存、脱敏与复验要求以 D17 为准。
 - 可选卡 17、35、39 只针对自备测试进程或合法公开宿主，不针对第三方进程或真实资产；本配方的核心闭环不依赖这三张卡。
 
 ## 2. 拓扑与组件
@@ -62,44 +62,49 @@
 
 | 组件 | 对应卡 | 角色与数据流 | 监听端口或出站目标 | 关键配置 |
 | --- | --- | --- | --- | --- |
-| 靶机植入体 | R-C2X-01（已交付）或 R-C2X-02（已交付，可选） | 出站轮询；先 `/register`，后按 `interval ± jitter` 周期 `/poll`，取到任务后 `/result` | 不监听；出站到 `<C2_HOST>:<C2_PORT>` | `c2_host`、`c2_port`、`uri`、`auth_token`、`beacon_interval`、`jitter`、`max_frame` |
-| 可选重定向器 | R-C2X-97 或 R-C2X-100（待交付） | 97 按 SNI 透传 TLS 到 `<C2_UPSTREAM>`；100 按 Host/路径/UA 过滤并回源，不回显堆栈 | 监听卡内 `<PORT>`（示例 8443）；客户端连接重定向器地址 | 97 用 nginx stream；100 用 Worker 环境变量；不改 D03 信封 |
-| 自研服务端 | R-C2X-95（待交付） | 终止 TLS；处理 `/register`、`/poll`、`/result`、`/operator/*`、`/healthz`；维护会话、任务队列、租约与分片重组 | 监听 `<LISTEN_HOST>:<C2_PORT>`，默认 `127.0.0.1:8443` | `auth_token`、`tls_cert`、`tls_key`、`lease_seconds`、`max_attempts`、`max_frame` |
-| 操作端 CLI | R-C2X-145（待交付） | 通过 `/operator/*` 查看会话、入队任务、查询结果；令牌来自环境变量 | 不监听；出站到 `<C2_HOST>:<C2_PORT>` | 与植入体共用 `<AUTH_TOKEN>`（D04 第 7 节） |
-| 端到端联调脚本 | R-C2X-146（待交付） | 启动服务端/模拟端与植入体，按断言序列验证并清理 | 本机临时回环端口 | 令牌由脚本临时环境注入，日志脱敏 |
+| 靶机植入体 | R-C2X-01（已交付，文档核对）或 R-C2X-02（已交付，可选） | 出站轮询；先 `/register`，后按 `interval ± jitter` 周期 `/poll`，取到任务后 `/result`；多模块整合入口见 R-C2X-147 | 不监听；出站到 `<C2_HOST>:<C2_PORT>` | `c2_host`、`c2_port`、`uri`、`auth_token`、`beacon_interval`、`jitter`、`max_frame` |
+| 可选重定向器 | R-C2X-97 或 R-C2X-100（已交付，文档核对） | 97 按 SNI 透传 TLS 到 `<C2_UPSTREAM>`；100 按 Host/路径/UA 过滤并回源，不回显堆栈 | 监听卡内 `<PORT>`（示例 8443）；客户端连接重定向器地址 | 97 用 nginx stream；100 用 Worker 环境变量；不改 D03 信封 |
+| 自研服务端 | R-C2X-95（已交付，文档核对；当前为简化口径，`POST /register`、`GET /poll`、`POST /task`，无 `<URI>` 前缀、租约、429、分片与 `/operator/*`）与 R-C2X-96（DNS+HTTP 混合，独立简化口径） | 终止 TLS；D04 目标职责为 `/register`、`/poll`、`/result`、`/operator/*`、`/healthz`，维护会话、任务队列、租约与分片重组；实际差异见 [协议差异对照与对齐表](../../知识库/网络流量/控制通道与远程任务/代码卡/server/协议差异对照与对齐表.md) | 监听 `<LISTEN_HOST>:<C2_PORT>`，默认 `127.0.0.1:8443`（96 另监听 DNS 5353） | 95 现用 `operator_token`/`agent_token_seed`/`poll_interval`；D04 目标为 `auth_token`、`tls_cert`、`tls_key`、`lease_seconds`、`max_attempts`、`max_frame` |
+| 操作端 CLI | R-C2X-145（已交付，文档核对；当前 `/api/*` + `OPERATOR_TOKEN`，未对齐 D04 `/operator/*`） | D04 目标：通过 `/operator/*` 查看会话、入队任务、查询结果；现按 `/api/*` 访问本地模拟服务端 | 不监听；出站到 `<C2_HOST>:<C2_PORT>` | D04 目标与植入体共用 `<AUTH_TOKEN>`（第 7 节）；现仅读 `OPERATOR_TOKEN` |
+| 端到端联调脚本 | R-C2X-146（已交付，文档核对） | 启动进程内模拟控制端、`<SERVER_BIN>` 与植入体，按断言序列验证并清理；当前模拟端使用卡内简化端点，不等同完整 D04 服务端 | 本机临时回环端口 | 令牌由脚本临时环境注入，日志脱敏 |
+| 植入体整合胶水卡 | R-C2X-147（已交付，文档核对） | 把 130/131/143/144 独立 `main`/`Config`/`JsonParser` 收敛到统一入口 `run_task_skeleton` → 任务分发 → 命令执行/文件分块 → 睡眠抖动 → 清理 | 不监听；复用 01 出站链路 | `<C2_HOST>`、`<URI>`、`CSKF_AUTH_TOKEN`、各模块卡配置键合入一份 `cskf.json` |
 
 ## 3. 卡清单（按组装顺序）
 
-顺序按依赖排列：先服务端与植入体基线，再任务分发/执行/分片/调度/清理，再操作端与联调；可选卡列在其后。表中“已交付”的卡给出 worktree 内相对链接；“待交付”的卡给出计划路径行内代码，不建链接。
+顺序按依赖排列：先服务端与植入体基线，再协议对齐与整合胶水，再任务分发/执行/分片/调度/清理，再操作端与联调；可选卡列在其后。下列卡文件均已交付（卡头证据状态统一为“文档核对”），直接以相对路径链接；“D04 目标”列表示按 D03/D04 应达到的接口，“实际口径”列标明当前卡内与目标的差异，逐项对照见 [协议差异对照与对齐表](../../知识库/网络流量/控制通道与远程任务/代码卡/server/协议差异对照与对齐表.md)。
 
 核心链路：
 
 | 编号 | 卡名与状态 | 职责 | 依赖与对接点 |
 | --- | --- | --- | --- |
-| R-C2X-95 | 自研 HTTP C2 服务端；待交付：`知识库/网络流量/控制通道与远程任务/代码卡/server/自研HTTPC2服务端.md` | Go 1.22+ 实现 HTTPS 监听、Bearer 鉴权、`/register`、`/poll`、`/result`、`/operator/*`、`/healthz`，任务队列、租约/重投、分片重组、结果保存与优雅退出 | D03 信封字段与分片规则；D04 第 3–9 节：`/register` 独立 JSON、`/poll` 的 `beacon`/`task`、`/result` 的 `result`/`ack`（202/200）、`error` 信封顶层 `rc`/`err`、状态码、操作端接口与 TLS 配置 |
-| R-C2X-01 | HTTP beacon 轮询（WinHTTP）；已交付：[beacon/HTTP轮询WinHTTP.md](../../知识库/网络流量/控制通道与远程任务/代码卡/beacon/HTTP轮询WinHTTP.md) | WinHTTP 同步调用链完成注册、轮询、解析 `task` 信封、回传 `result` 信封、按 `interval ± jitter` 休眠与失败退避；内置 `echo` 骨架，其他命令返回 `rc=1`/`E_ARG` | D03/D04：`POST <URI>/register`、`POST <URI>/poll`、`POST <URI>/result`；`beacon`/`task`/`result`/`ack`/`error`；Bearer 头；系统信任库校验证书；配置字段 `c2_host`、`c2_port`、`uri`、`auth_token`、`beacon_interval`、`jitter`、`max_frame`；版本 `v=1` |
-| R-C2X-129 | 任务分发器与命令路由表；待交付：`知识库/网络流量/控制通道与远程任务/代码卡/implant/任务分发器与命令路由表.md` | 解析植入体进程内的 16 字节头（`magic`、`version`、`opcode`、`flags`、`seq`、`payload_len` + CRC32），校验后按 `opcode` 路由 handler，返回约定错误码 | 进程内封装，不是 D03 的 4 字节长度前缀传输帧；外层仍使用 D03 `task`/`result` 信封，`data` 承载模块消息；与 130、131 等 handler 对接 |
-| R-C2X-130 | 命令执行与管道捕获；待交付：`知识库/网络流量/控制通道与远程任务/代码卡/implant/命令执行与管道捕获.md` | `CreatePipe` + `CreateProcessW` + Job Object 执行命令并合并捕获 stdout/stderr，按 `<timeout_s>` 超时强杀 | 替换 01 卡的 `run_task_skeleton()`；`task.data.command`/`args`/`timeout_s` 来自 D04 第 4.2 节；结果 `{exit_code,stdout,stderr,truncated,timed_out}` 放入 `result.data`（`enc="json"`），外层 `rc` 只取 0–4 分类值，`err` 取 D03/D04 短码 |
-| R-C2X-131 | 文件分块上传下载；待交付：`知识库/网络流量/控制通道与远程任务/代码卡/implant/文件分块上传下载.md` | `.part` 临时文件、分块 `seq`/窗口/ack、SHA-256 校验与完成后原子改名；失败删除 `.part` | 分片映射到 D03/D04 `result` 信封的 `seq`/`total`/`enc="b64"`，未收齐返回 202 + `ack.data={"received_chunks":n,"total":m}`，收齐返回 200 + `ack.data={"received":true,"task_state":"completed"}`；单任务 `total≤1024`、重组载荷 `≤64 MiB`、重组超时 120 秒 |
-| R-C2X-143 | 睡眠与抖动调度器；待交付：`知识库/网络流量/控制通道与远程任务/代码卡/implant/睡眠与抖动调度器.md` | `interval × (1 + jitter%)` 睡眠、`BCryptGenRandom` 抖动、连续失败指数退避、可告警分片等待、killdate 与时间窗 | 替换或配合 01 卡的休眠/重试段；参数取 `<BEACON_INTERVAL>`、`<JITTER>`；退避上限与退出码遵循 D02；与 142 配置热更新、146 联调对接 |
-| R-C2X-144 | 自删除与痕迹清理；待交付：`知识库/网络流量/控制通道与远程任务/代码卡/implant/自删除与痕迹清理.md` | 退出前销毁配置/密钥副本、清理自建临时文件与启动项、按需自删除；失败时保留回滚记录 | 与本章节“清理与回滚”配合；不清理他人文件；不依赖 D03/D04 网络字段 |
-| R-C2X-145 | 操作端命令行；待交付：`知识库/网络流量/控制通道与远程任务/代码卡/implant/操作端命令行.md` | Python 3.11+ `argparse` 子命令：列出会话、入队任务、轮询任务结果；命令行与表格输出，`--json` 输出原样 JSON | 按 D04 第 7 节调用 `GET <URI>/operator/sessions`、`POST <URI>/operator/tasks`、`GET <URI>/operator/tasks/<TASK_ID>`、`GET <URI>/healthz`；`task_id` 与 `tid`、`session_id` 与 `sid` 一一对应；v1 操作端与植入体共用 `<AUTH_TOKEN>` |
-| R-C2X-146 | 端到端联调脚本；待交付：`知识库/网络流量/控制通道与远程任务/代码卡/implant/端到端联调脚本.md` | Python 3.11+ 单脚本启动服务端/模拟端与植入体，断言健康检查、任务下发、回显、错误码、分块哈希与超时，最后清理进程与临时文件 | 断言端点与字段按 D04 第 7 节和本文第 7 节；令牌只从临时环境注入；清理引用 D17 |
+| R-C2X-95 | [自研HTTPC2服务端.md](../../知识库/网络流量/控制通道与远程任务/代码卡/server/自研HTTPC2服务端.md)；已交付（文档核对，简化口径） | Go 1.22+ 实现 HTTPS 监听、Bearer 鉴权、`POST /register`、`GET /poll`、`POST /result`、`POST /task`、`GET /healthz`、内存队列与结果 JSON 落盘 | D04 目标为 `<URI>` 前缀、`POST /poll` 信封、`lease_seconds`/`max_attempts`/429/分片重组与 `/operator/*`；当前实际口径使用 `agent_id`/`session_token`/`<OPERATOR_TOKEN>` 且无租约与分片，详见对齐表第 3 节 |
+| R-C2X-96 | [自研DNS与HTTP混合C2服务端.md](../../知识库/网络流量/控制通道与远程任务/代码卡/server/自研DNS与HTTP混合C2服务端.md)；已交付（文档核对，独立简化口径） | DNS `<seq>.<session>.<domain>` 偏移分片 + HTTPS `POST /result`/`POST /task`/`GET /healthz`，上行按 `Start` 重装并与 HTTP 回传配对 | DNS 标签沿用 `DNSMessage`，无 D04 `/register`/`/poll`/`/operator/*` 与 D03 `seq`/`total` 信封分片；对齐建议见对齐表 |
+| R-C2X-01 | [beacon/HTTP轮询WinHTTP.md](../../知识库/网络流量/控制通道与远程任务/代码卡/beacon/HTTP轮询WinHTTP.md)；已交付（文档核对） | WinHTTP 同步调用链完成注册、轮询、解析 `task` 信封、回传 `result` 信封、按 `interval ± jitter` 休眠与失败退避；内置 `echo` 骨架，其他命令返回 `rc=1`/`E_ARG` | D03/D04：`POST <URI>/register`、`POST <URI>/poll`、`POST <URI>/result`；`beacon`/`task`/`result`/`ack`/`error`；Bearer 头；系统信任库校验证书；配置字段 `c2_host`、`c2_port`、`uri`、`auth_token`、`beacon_interval`、`jitter`、`max_frame`；版本 `v=1`；仅单分片 |
+| 对齐表 | [协议差异对照与对齐表.md](../../知识库/网络流量/控制通道与远程任务/代码卡/server/协议差异对照与对齐表.md)；已交付（文档核对） | 逐项对照 95/96 与 01/145 在注册/轮询/入队路径、Bearer、`<URI>`、`lease_seconds`、`max_attempts`、`?wait=`、429、分片重组、operator `/api/*` 的实际差异，并给出 D03/D04 目标值与修改建议 | 引用各卡文件与行号/字段名；另记 129 的 16 字节二进制信封与 D03/D04 的过渡映射 |
+| R-C2X-147 | [implant/植入体整合.md](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/植入体整合.md)；已交付（文档核对，胶水卡） | 收敛 130/131/143/144 各自独立的 `main`/`Config`/`JsonParser` 为一个 `UnifiedConfig` 与 `main`：`run_task_skeleton` → 任务分发 → 命令执行/文件分块 → 睡眠抖动 → 退出清理 | 复用 01 的 WinHTTP 传输与 D02 配置/JSON 解析；129 的 `0x800x` 映射到 D03 `rc`/`err`；146 作为外部 Python 联调脚本调用，不参与 C++ 链接 |
+| R-C2X-129 | [implant/任务分发器与命令路由表.md](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/任务分发器与命令路由表.md)；已交付（文档核对） | 解析植入体进程内的 16 字节小端头（`magic`、`version`、`opcode`、`flags`、`seq`、`payload_len` + CRC32），校验后按 `opcode` 路由 handler，返回约定错误码 | 进程内封装，不是 D03 的 4 字节长度前缀传输帧；由 R-C2X-147 把 D03 `task.data` 转为 16 字节帧并把 `0x800x` 映射为 `E_*` 短码，见对齐表第 4 节 |
+| R-C2X-130 | [implant/命令执行与管道捕获.md](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/命令执行与管道捕获.md)；已交付（文档核对） | `CreatePipe` + `CreateProcessW` + Job Object 执行命令并合并捕获 stdout/stderr，按 `<timeout_s>` 超时强杀 | 由 R-C2X-147 的 `run_task_skeleton` 调用；`task.data.command`/`args`/`timeout_s` 来自 D04 第 4.2 节；结果 `{exit_code,stdout,stderr,truncated,timed_out}` 放入 `result.data`（`enc="json"`），外层 `rc` 只取 0–4 分类值，`err` 取 D03/D04 短码 |
+| R-C2X-131 | [implant/文件分块上传下载.md](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/文件分块上传下载.md)；已交付（文档核对） | `.part` 临时文件、分块 `seq`/窗口/ack、SHA-256 校验与完成后原子改名；失败删除 `.part` | 卡内自建 4 字节长度前缀 + 24 字节头回环帧只用于状态机演示；接入 R-C2X-147 时映射到 D03/D04 `result` 信封 `seq`/`total`/`enc="b64"`，未收齐 202 + `ack.data={"received_chunks":n,"total":m}`，收齐 200 + `ack.data={"received":true,"task_state":"completed"}`；单任务 `total≤1024`、重组载荷 `≤64 MiB`、重组超时 120 秒 |
+| R-C2X-142 | [implant/配置加载与热更新.md](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/配置加载与热更新.md)；已交付（文档核对，可选） | 配置 TLV/overlay 校验与热更新 | 可作为 R-C2X-147 配置层的运行期更新来源；当前整合卡不直接链接 |
+| R-C2X-143 | [implant/睡眠与抖动调度器.md](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/睡眠与抖动调度器.md)；已交付（文档核对） | `interval × (1 + jitter%)` 睡眠（卡内为正向 `[0, JITTER_PCT]`）、`BCryptGenRandom` 抖动、连续失败指数退避、可告警分片等待、killdate 与时间窗 | 由 R-C2X-147 的 `sched::sleep_jitter` 调用；注意卡内正向抖动与 D02 `interval ± jitter%` 不同，整合时统一按 D02 口径配置；退出码 `10`（`killed_by_date`）由整合卡在清理后转为 D02 分类值 |
+| R-C2X-144 | [implant/自删除与痕迹清理.md](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/自删除与痕迹清理.md)；已交付（文档核对） | 退出前销毁配置/密钥副本、清理自建临时文件与启动项、按需自删除；失败时保留回滚记录 | 由 R-C2X-147 在退出分支调用 `cleanup::scrub`；与本章节“清理与回滚”配合；不清理他人文件 |
+| R-C2X-145 | [implant/操作端命令行.md](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/操作端命令行.md)；已交付（文档核对，未对齐 D04） | Python 3.11+ `argparse` 子命令：列出会话、入队任务、轮询任务结果、导出审计日志 | 当前实际调用 `<SERVER_URL>/api/sessions`、`POST /api/tasks`、`GET /api/tasks/<TASK_ID>`、`GET /api/logs`，令牌只读 `OPERATOR_TOKEN`，`401/403 → rc=3`；D04 目标为 `<URI>/operator/*`、共享 `<AUTH_TOKEN>`、`E_AUTH → rc=4`，详见对齐表第 3.1、3.2、3.9 节 |
+| R-C2X-146 | [implant/端到端联调脚本.md](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/端到端联调脚本.md)；已交付（文档核对） | Python 3.11+ 单脚本启动进程内模拟控制端、`<SERVER_BIN>` 与植入体，断言健康检查、ECHO 往返、未知 opcode、分块哈希与超时，最后清理进程与临时文件 | 模拟端使用 D03 信封但端点为 `/poll`、`/result`、`/task`、`/health`（非完整 D04 `/operator/*`）；`--self-test` 可独立运行，不声称已对 95/96 实测；令牌只从临时环境注入；清理引用 D17 |
 
 可选组件（不改变核心闭环；接入前先完成核心链路直连验收）：
 
 | 编号 | 卡名与状态 | 职责 | 依赖与对接点 |
 | --- | --- | --- | --- |
-| R-C2X-97 | nginx stream ssl_preread SNI 分流与 TLS 透传；待交付：`知识库/网络流量/控制通道与远程任务/代码卡/重定向器/SNI分流与TLS透传.md` | 按 ClientHello 的 SNI 把流量分流到 `<C2_UPSTREAM>` 或诱饵 `<DECOY_UPSTREAM>`，全程不终止 TLS | nginx 1.26+ 且启用 stream、`ssl_preread`、`map`；`nginx -t` 校验；只改承载路径，不改 D03 信封与 D04 端点；客户端可见名（SNI/证书）仍须匹配 `<C2_HOST>` |
-| R-C2X-100 | Cloudflare Worker 重定向器；待交付：`知识库/网络流量/控制通道与远程任务/代码卡/重定向器/Worker重定向与诱饵回退.md` | 按 `Host`、路径前缀、UA 与方法过滤后带 `X-Origin-Key` 回源，否则返回诱饵 404 | 仅自建测试域名/账号；请求/响应体仍按 D04；`/register`、`/poll`、`/result` 路径不得改写；未命中不回显堆栈 |
-| R-C2X-69 | HTTP 分阶段 stager；待交付：`知识库/网络流量/控制通道与远程任务/代码卡/transport/HTTP分阶段stager.md` | WinHTTP 下载 stage2，限制大小、校验 SHA-256 后写入 `<STAGE2_PATH>` 并交给执行单元 | D04 v1 没有 stage2 下载端点；stage2 由独立静态/实验室文件服务提供，和 `/register`/`/poll`/`/result` 分离；只做载荷获取，不承载任务信封 |
-| R-C2X-17 | QueueUserAPC 注入；待交付：`知识库/检测响应/免杀与终端规避/代码卡/注入/QueueUserAPC注入.md` | 向目标进程可告警线程队列写入 APC，使 shellcode 在 `SleepEx`/`NtTestAlert` 等可告警等待时执行 | 仅自建测试进程；占位符 `<TARGET_PID>`、`<TID>`、`<SHELLCODE_FILE>`；与 D03/D04 无接口字段；Sysmon 8/10 等观测见卡内 |
-| R-C2X-35 | ntdll 重映射解除用户态钩子；待交付：`知识库/检测响应/免杀与终端规避/代码卡/规避/hook/ntdll重映射解除钩子.md` | 从 `\KnownDlls\ntdll.dll` 或 System32 映射干净副本，比对并回写目标进程 ntdll 的 `.text` | 仅自建隔离靶场进程；Windows 10/11 x64；与 D03/D04 无接口字段；关注 CFG/CET 与 EDR 对跨进程写入的监控 |
-| R-C2X-39 | 载荷加密外壳与解密桩；待交付：`知识库/检测响应/免杀与终端规避/代码卡/loader/加密载荷外壳.md` | 生成侧用 XOR/RC4/AES 加密 shellcode 并存资源节；运行侧取密钥解密到 `VirtualAlloc` 后改为可执行页并调用 | 仅自备测试载荷；占位符 `<SHELLCODE_FILE>`、`<KEY_SOURCE>`；与 D03/D04 无接口字段；不引入真实恶意样本 |
+| R-C2X-97 | [SNI分流与TLS透传.md](../../知识库/网络流量/控制通道与远程任务/代码卡/重定向器/SNI分流与TLS透传.md)；已交付（文档核对） | 按 ClientHello 的 SNI 把流量分流到 `<C2_UPSTREAM>` 或诱饵 `<DECOY_UPSTREAM>`，全程不终止 TLS | nginx 1.26+ 且启用 stream、`ssl_preread`、`map`；`nginx -t` 校验；只改承载路径，不改 D03 信封与 D04 端点；客户端可见名（SNI/证书）仍须匹配 `<C2_HOST>` |
+| R-C2X-100 | [Worker重定向与诱饵回退.md](../../知识库/网络流量/控制通道与远程任务/代码卡/重定向器/Worker重定向与诱饵回退.md)；已交付（文档核对） | 按 `Host`、路径前缀、UA 与方法过滤后带 `X-Origin-Key` 回源，否则返回诱饵 404 | 仅自建测试域名/账号；请求/响应体仍按 D04；`/register`、`/poll`、`/result` 路径不得改写；未命中不回显堆栈 |
+| R-C2X-69 | [HTTP分阶段stager.md](../../知识库/网络流量/控制通道与远程任务/代码卡/transport/HTTP分阶段stager.md)；已交付（文档核对） | WinHTTP 下载 stage2，限制大小、校验 SHA-256 后写入 `<STAGE2_PATH>` 并交给执行单元 | D04 v1 没有 stage2 下载端点；stage2 由独立静态/实验室文件服务提供，和 `/register`/`/poll`/`/result` 分离；只做载荷获取，不承载任务信封 |
+| R-C2X-17 | [QueueUserAPC注入.md](../../知识库/检测响应/免杀与终端规避/代码卡/注入/QueueUserAPC注入.md)；已交付（文档核对） | 向目标进程可告警线程队列写入 APC，使 shellcode 在 `SleepEx`/`NtTestAlert` 等可告警等待时执行 | 仅自建测试进程；占位符 `<TARGET_PID>`、`<TID>`、`<SHELLCODE_FILE>`；与 D03/D04 无接口字段；Sysmon 8/10 等观测见卡内 |
+| R-C2X-35 | [ntdll重映射解除钩子.md](../../知识库/检测响应/免杀与终端规避/代码卡/规避/hook/ntdll重映射解除钩子.md)；已交付（文档核对） | 从 `\KnownDlls\ntdll.dll` 或 System32 映射干净副本，比对并回写目标进程 ntdll 的 `.text` | 仅自建隔离靶场进程；Windows 10/11 x64；与 D03/D04 无接口字段；关注 CFG/CET 与 EDR 对跨进程写入的监控 |
+| R-C2X-39 | [加密载荷外壳.md](../../知识库/检测响应/免杀与终端规避/代码卡/loader/加密载荷外壳.md)；已交付（文档核对） | 生成侧用 XOR/RC4/AES 加密 shellcode 并存资源节；运行侧取密钥解密到 `VirtualAlloc` 后改为可执行页并调用 | 仅自备测试载荷；占位符 `<SHELLCODE_FILE>`、`<KEY_SOURCE>`；与 D03/D04 无接口字段；不引入真实恶意样本 |
 
 已交付的可选替换客户端：[HTTPS beacon 与会话封装（WinINet）](../../知识库/网络流量/控制通道与远程任务/代码卡/beacon/HTTPS会话WinINet.md)（R-C2X-02）。它支持 `<TLS_CA>` 直接校验与 `--once` 单次验收，但只发送单分片结果；其 `<USER_AGENT>`/`user_agent` 是卡内按 D02 规则扩展的字段，不在 D02 固定表内，01 卡不读取该字段。
 
-目录导航见 [控制通道与远程任务代码卡 README](../../知识库/网络流量/控制通道与远程任务/代码卡/README.md) 与 [控制通道与远程任务 README](../../知识库/网络流量/控制通道与远程任务/README.md)；可选卡目录见 [免杀与终端规避代码卡 README](../../知识库/检测响应/免杀与终端规避/代码卡/README.md)。
+目录导航见 [控制通道与远程任务代码卡 README](../../知识库/网络流量/控制通道与远程任务/代码卡/README.md)、[控制通道与远程任务 README](../../知识库/网络流量/控制通道与远程任务/README.md)、[server README](../../知识库/网络流量/控制通道与远程任务/代码卡/server/README.md)、[implant README](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/README.md)；可选卡目录见 [免杀与终端规避代码卡 README](../../知识库/检测响应/免杀与终端规避/代码卡/README.md)。
 
 ## 4. 占位符取值表
 
@@ -172,6 +177,8 @@
 - **`error` 信封**：所有 4xx/503 响应体为 `error` 信封，字段 `v=1`、`type="error"`、`sid`（已知回显，否则 `""`）、`tid`（已知回显，否则 `""`）、`seq=0`、`total=1`、`enc="utf8"`、`ts`、`rc`（0–4，必填，与 `err` 同分类）、`err`（非 `E_OK` 的大写短码）、`data`（单行 UTF-8 说明字符串，≤256 字符，不含令牌原文与载荷）。不得用 200 承载错误。短码到状态码：`E_ARG`/`E_VERIFY`/`E_VERSION`/`E_TYPE`/`E_JSON` → 400；`E_AUTH`/`E_PERM` → 401（带 `WWW-Authenticate: Bearer realm="cskf"`，有令牌但不匹配时追加 `, error="invalid_token"`）；`E_NOT_FOUND` → 404；`E_FRAG` → 409；`E_TIMEOUT` → 409（仅任务租约过期/重投冲突或迟到结果；分片重组 120 秒超时只清理缓冲并将任务置 `failed`，不单独回 409）；`E_FRAME` → 413（请求体或单帧超过 `<MAX_FRAME>`，并关闭连接）；`E_RATE_LIMIT` → 429（带 `Retry-After`）；`E_INTERNAL` → 503。`E_NET` 只表示客户端本地网络错误，不产生 HTTP 响应。
 - **操作端端点**：`POST <URI>/operator/tasks` 请求体是独立 JSON 对象 `{"sid","command","args","timeout_s"}`，成功 `201` + `Location: <URI>/operator/tasks/<TASK_ID>` + `{"tid","state":"pending"}`；`GET <URI>/operator/sessions` 返回 `200` 与未关闭会话列表；`GET <URI>/operator/tasks/<TASK_ID>` 返回 `200` 与任务字段全集及 `result`（未完成或 `expired` 为 `null`）；`GET <URI>/healthz` 无需鉴权，返回 `200` 与 `{"status":"ok","version":"1.0"}`。操作端 v1 与植入体共用 `<AUTH_TOKEN>`，靠路径前缀区分。
 - **`rc` 与退出码**：`rc` 只取 0–4 分类值，与 D02 进程退出码数值一致：0 成功（`E_OK`）、1 参数错误（`E_ARG`、`E_NOT_FOUND`）、2 网络或远端不可用（`E_NET`、`E_TIMEOUT`、`E_RATE_LIMIT`、`E_INTERNAL`）、3 校验/编码/解析失败（`E_VERIFY`、`E_FRAME`、`E_JSON`、`E_VERSION`、`E_TYPE`、`E_FRAG`）、4 权限不足（`E_PERM`、`E_AUTH`）。不得把 Windows `GetLastError()` 或子进程原始退出码直接写进结果帧 `rc`。
+
+本节的契约对齐要点是 **D03/D04 目标值**；现有实现卡与本目标的差异见 [协议差异对照与对齐表](../../知识库/网络流量/控制通道与远程任务/代码卡/server/协议差异对照与对齐表.md)（第 3 节逐项列出 95/96 与 01/145 的路径、Bearer、`<URI>`、`lease_seconds`、`max_attempts`、`?wait=`、429、分片重组、operator `/api/*` 实际差异，第 4 节说明 129 的 16 字节二进制信封与 D03/D04 的过渡）。植入体侧的统一入口与模块收敛见 [implant/植入体整合.md](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/植入体整合.md)；在完成对齐与隔离靶场联调之前，第 7 节断言仅作文档核对。
 
 ## 6. 构建、启动与自签证书
 
@@ -246,9 +253,9 @@ openssl x509 -in "./certs/server.crt" -noout -fingerprint -sha256 \
 - **02 卡（WinINet）**：可直接设置 `CSKF_TLS_CA=./certs/ca.crt` 做严格校验；仅在隔离靶场且无法导入 CA 时显式使用 `CSKF_INSECURE=true` 或 `--insecure`，启动时记 `tls.insecure` WARN。
 - **指纹固定**：`tls_pin_sha256` 固定服务端叶证书 DER 的 SHA-256；CA 轮换或证书重签后同步更新。与 `tls_ca` 同时配置时两项都必须通过。
 
-### 6.3 自研服务端（R-C2X-95，待交付）与 TLS/healthz 临时探针
+### 6.3 自研服务端（R-C2X-95，已交付但当前为简化口径）与 TLS/healthz 临时探针
 
-R-C2X-95 交付后以其卡内 `构建：` 与启动命令为准（Go 1.22+；若为单包 `main`，常见形式为 `go build -o c2server.exe .`，再以同一 `CSKF_AUTH_TOKEN` 运行 `./c2server.exe`，监听 `https://127.0.0.1:8443` 的 `<URI>` 前缀）。在 95 交付前，下表的临时 Go 探针只用于验证本章节生成的自签证书、TLS 监听和 `/healthz` 200；它不实现 `/register`、`/poll`、`/result`、`/operator/*` 与租约/分片，不能当作服务端使用。
+R-C2X-95 现以 [自研HTTPC2服务端.md](../../知识库/网络流量/控制通道与远程任务/代码卡/server/自研HTTPC2服务端.md) 卡内 `构建：` 为准：`go build -o c2server.exe 自研HTTPC2服务端.go`，再以 `CSKF_OPERATOR_TOKEN` 与 `CSKF_AGENT_TOKEN_SEED` 启动；它监听 `https://127.0.0.1:8443` 的**根路径**（无 `<URI>` 前缀），实现 `POST /register`、`GET /poll`、`POST /result`、`POST /task`、`GET /healthz`，但不实现 D04 的 `POST <URI>/poll` 信封、`<AUTH_TOKEN>` 单一 Bearer、`lease_seconds`/`max_attempts`/429/分片重组与 `/operator/*`，因此**不能直接对接 01 beacon 与第 7 节 curl 断言**（差异见 [协议差异对照与对齐表](../../知识库/网络流量/控制通道与远程任务/代码卡/server/协议差异对照与对齐表.md)）。下表的临时 Go 探针只用于验证本章节生成的自签证书、TLS 监听和 `/api/v1/healthz` 200；它不实现任何业务端点，不能当作服务端使用。
 
 临时文件 `healthz_probe.go`（Go 1.22+，只用标准库；环境变量与默认值按 D02）：
 
@@ -312,7 +319,7 @@ func main() {
 CSKF_TLS_CERT=./certs/server.crt CSKF_TLS_KEY=./certs/server.key go run healthz_probe.go
 ```
 
-预期日志：`healthz probe listening on https://127.0.0.1:8443/api/v1/healthz`；随后章节 7.1 的 healthz curl 返回 200。此时 01 卡对 `/register` 会得到 404 并以退出码 1（`E_NOT_FOUND`）结束，可据此确认 TLS 信任已通过、但 95 尚未就绪；若在 TLS 阶段退出 3（`E_VERIFY`），说明证书未被信任或主机名不匹配。
+预期日志：`healthz probe listening on https://127.0.0.1:8443/api/v1/healthz`；随后章节 7.1 的 healthz curl 返回 200。此时 01 卡对 `/register` 会得到 404 并以退出码 1（`E_NOT_FOUND`）结束，可据此确认 TLS 信任已通过、但仅探针在监听而无业务端点；若在 TLS 阶段退出 3（`E_VERIFY`），说明证书未被信任或主机名不匹配。上述为探针的描述性预期，未在靶场运行。
 
 ### 6.4 植入体（R-C2X-01，已交付）构建与启动
 
@@ -331,23 +338,25 @@ cl /nologo /EHsc /std:c++17 /utf-8 /DUNICODE /D_UNICODE /DCSKF_C2_HOST_DEFAULT=\
 
 预期行为与退出码：
 
-- 与完整 95 服务端联调时：启动或会话失效时 `register.ok`；每轮 `/poll` 为空记 `poll.empty`，有任务记 `task.recv` 并在 `result.ok` 后继续；完成 3 轮 `/poll` 后退出 0。`echo` 任务返回 `rc=0`、`err=E_OK`，其他命令由骨架返回 `rc=1`、`err=E_ARG`。
+- 与符合 D04 目标的服务端联调时（目标值，文档核对，未在隔离靶场执行）：启动或会话失效时 `register.ok`；每轮 `/poll` 为空记 `poll.empty`，有任务记 `task.recv` 并在 `result.ok` 后继续；完成 3 轮 `/poll` 后退出 0。`echo` 任务返回 `rc=0`、`err=E_OK`，其他命令由骨架返回 `rc=1`、`err=E_ARG`。当前 95 简化口径不匹配，直连时 `/register` 虽可返回 200 但 `/poll` 收到 404 或 401（`E_AUTH`），须先按对齐表完成服务端对齐。
 - 仅运行探针时：TLS 通过后 `/register` 得 404，01 按 `E_NOT_FOUND` 立即退出 1；未导入测试 CA 时在 TLS 阶段退出 3（`E_VERIFY`）。
 - 令牌缺失或非法退出 1（`E_ARG`）；服务端 401 退出 4（`E_AUTH`）；连续 5 次网络失败退出 2（`E_NET`/`E_TIMEOUT`）；Ctrl+C 在休眠分片边界退出 0。01 卡不读取 `log_file`/`log_level`，JSON Lines 日志固定写 `stderr`。
 - 可选替换：用 R-C2X-02（WinINet）时，按 02 卡把源码保存为 `beacon_wininet.cpp`，构建 `cl /nologo /std:c++17 /EHsc /W4 /utf-8 /DUNICODE /D_UNICODE beacon_wininet.cpp /link wininet.lib crypt32.lib`，以 `CSKF_AUTH_TOKEN` 与 `CSKF_TLS_CA=./certs/ca.crt` 运行 `./beacon_wininet.exe --once` 做单次验收；02 只发单分片结果。
 
 ### 6.5 可选重定向器与 stager 的接入顺序
 
-先完成 01 直连 95 的核心验收，再接入可选卡。R-C2X-97 与 R-C2X-100 待交付，构建/校验命令以其卡内为准（97 卡用 `nginx -t` 校验 stream 配置；100 卡用其卡内的 `wrangler` 干跑校验）。接入约定：
+先完成 01 直连 D04 兼容服务端的核心验收，再接入可选卡。R-C2X-97 与 R-C2X-100 已交付（文档核对），构建/校验命令以其卡内为准（97 卡用 `nginx -t` 校验 stream 配置；100 卡用其卡内的 `wrangler` 干跑校验）。接入约定：
 
 - 重定向器只过滤或透传，不改变 D03 信封字段与 D04 路径；`/register`、`/poll`、`/result`、`/operator/*`、`/healthz` 均位于 `<URI>` 前缀下。
 - 客户端可见的 `<C2_HOST>` 必须与证书 SAN 及 SNI 一致。使用 97 透传时，97 的 `<C2_UPSTREAM>` 指向 95 的 `<C2_HOST>:<C2_PORT>`，客户端连接 97 的监听地址；实验室可用 hosts 映射或隔离网段 DNS 让 `<C2_HOST>` 指向重定向器，不新增占位符。使用 100 时，其 `ALLOWED_HOST`/`UA_TOKEN`/`URI_PREFIX` 按卡内占位符设置，回源地址为 95 的 HTTPS 监听。
 - 01 卡按 `c2_host`、`c2_port`、`uri` 拼接请求地址，不读取 `<API_BASE>`；支持 `api_base` 的卡在经重定向器时把 `api_base` 设为重定向器地址（D02 第 2.2 节）。
-- R-C2X-69 待交付；其 stage2 下载是独立载荷获取步骤，D04 v1 没有 stage2 端点，需由独立静态文件服务提供并校验 `<EXPECTED_SHA256>`；不要把它并入 `/poll` 或 `/result`。
+- R-C2X-69 已交付（文档核对）；其 stage2 下载是独立载荷获取步骤，D04 v1 没有 stage2 端点，需由独立静态文件服务提供并校验 `<EXPECTED_SHA256>`；不要把它并入 `/poll` 或 `/result`。
 
 ## 7. 验收断言与 curl 自检序列
 
 ### 7.1 验收断言
+
+**证据状态：文档核对，未在隔离靶场执行。** 下表 A1–A17 与 7.2 节的 curl 序列均为按 D03/D04 写定的目标断言；当前 95/96/145 尚未完成协议对齐（见 [协议差异对照与对齐表](../../知识库/网络流量/控制通道与远程任务/代码卡/server/协议差异对照与对齐表.md)），因此不附任何运行时输出、不声称断言已通过。
 
 每条断言同时列出预期 HTTP 状态码、关键字段与进程退出码。`curl` 默认对 4xx/5xx 仍退出 0（需要非零退出时用 `--fail-with-body` 得到 22），因此验收以 `-w '%{http_code}'` 和 `jq -e` 断言为准；01 卡的退出码按 D02 为 0–4。
 
@@ -372,6 +381,8 @@ cl /nologo /EHsc /std:c++17 /utf-8 /DUNICODE /D_UNICODE /DCSKF_C2_HOST_DEFAULT=\
 | A17 | 证书不受信：在导入 01 所需信任库前，用 01 直连自签服务端；用 curl 不提供 `--cacert` 访问；用 02 默认严格模式直连（不使用 `CSKF_TLS_CA` 与 `CSKF_INSECURE`） | 01 退出 3，`E_VERIFY`（`register.error`/`poll.error`，WinHTTP `ERROR_WINHTTP_SECURE_FAILURE`）；curl 退出 60（叶证书不受信；CA 文件不可读为 77，握手错误可能为 35），无 HTTP 状态码；02 退出 3，`E_VERIFY`（WinInet 12045/12038/12037 等），仅显式 `<INSECURE>=true` 时记 `tls.insecure` WARN 并继续 |
 
 ### 7.2 curl 自检序列（占位符与环境变量，不写真实令牌）
+
+**证据状态：文档核对，未在隔离靶场执行。** 以下命令仅为对齐后服务端的待执行自检脚本，未采集实际响应；如与当前 95/96/145 实际卡对接，先按对齐表完成路径、鉴权与信封对齐。
 
 在已导出 `CSKF_AUTH_TOKEN` 且服务端已用同一令牌启动的受控 Bash 中执行；`AUTH` 数组只在内存中保存令牌。不要开启 `set -x`，不要把终端记录或日志提交入库。
 
@@ -522,7 +533,7 @@ echo "curl rc=$?"   # 期望 60（或 35/77），无 HTTP 状态码
 
 ## 9. 清理与回滚
 
-按 D17 的快照与证据规范执行；D17 未交付，计划路径为 `项目文档/代码卡组装/隔离靶场与证据规范.md`。原始输出如需留存，按 D17 的脱敏与证据级别要求处理，不提交证书、私钥、令牌、日志与测试数据。D04 第 16 节的最小清理集合如下：
+按 [隔离靶场与证据规范.md](隔离靶场与证据规范.md)（D17，已交付）的快照与证据规范执行；原始输出如需留存，按 D17 的脱敏与证据级别要求处理，不提交证书、私钥、令牌、日志与测试数据。D04 第 16 节的最小清理集合如下（目标流程，未在隔离靶场执行）：
 
 1. **停止进程与检查端口**：前台运行的 95/探针/01/02/联调脚本用 Ctrl+C 正常停止（01 记 `beacon.stop` 退出 0；02 记 `shutdown` 退出 0）；确认进程已退出，检查 `<C2_PORT>` 与重定向器 `<PORT>` 不再监听或连接：
 
@@ -560,12 +571,15 @@ echo "curl rc=$?"   # 期望 60（或 35/77），无 HTTP 状态码
 - [公共约定](公共约定.md)（R-C2X-D02）：占位符、配置注入、日志字段、退出码与短码。
 - [协议与帧格式约定](../../知识库/网络流量/控制通道与远程任务/代码卡/协议与帧格式约定.md)（R-C2X-D03）：信封字段、编码、分片与非法帧处理。
 - [server/API契约.md](../../知识库/网络流量/控制通道与远程任务/代码卡/server/API契约.md)（R-C2X-D04）：`/register`、`/poll`、`/result`、`/operator/*`、`/healthz`、TLS 与自签证书、curl 自检序列与清理。
+- [协议差异对照与对齐表.md](../../知识库/网络流量/控制通道与远程任务/代码卡/server/协议差异对照与对齐表.md)：95/96 与 01/145 在路径、Bearer、`<URI>`、租约/重投、`?wait=`、429、分片重组、operator `/api/*` 上的逐项差异、D03/D04 目标值与修改建议，以及 129 的 16 字节二进制信封过渡说明；2026-12-24，文档核对。
+- [implant/植入体整合.md](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/植入体整合.md)（R-C2X-147）：把 130/131/143/144 的独立 `main`/`Config`/`JsonParser` 收敛为统一入口的胶水卡；2026-12-24，文档核对。
 - [beacon/HTTP轮询WinHTTP.md](../../知识库/网络流量/控制通道与远程任务/代码卡/beacon/HTTP轮询WinHTTP.md)（R-C2X-01）：WinHTTP 轮询骨架、构建命令、退出码与退避行为。
 - [beacon/HTTPS会话WinINet.md](../../知识库/网络流量/控制通道与远程任务/代码卡/beacon/HTTPS会话WinINet.md)（R-C2X-02）：WinINet HTTPS 会话封装、证书校验与 `--once` 单次验收。
-- [控制通道与远程任务代码卡 README](../../知识库/网络流量/控制通道与远程任务/代码卡/README.md)、[控制通道与远程任务 README](../../知识库/网络流量/控制通道与远程任务/README.md)、[免杀与终端规避代码卡 README](../../知识库/检测响应/免杀与终端规避/代码卡/README.md)：目录导航与未交付卡计划路径。
+- [隔离靶场与证据规范.md](隔离靶场与证据规范.md)（R-C2X-D17）：靶场快照、证据留存、脱敏与恢复要求。
+- [控制通道与远程任务代码卡 README](../../知识库/网络流量/控制通道与远程任务/代码卡/README.md)、[控制通道与远程任务 README](../../知识库/网络流量/控制通道与远程任务/README.md)、[server README](../../知识库/网络流量/控制通道与远程任务/代码卡/server/README.md)、[implant README](../../知识库/网络流量/控制通道与远程任务/代码卡/implant/README.md)、[免杀与终端规避代码卡 README](../../知识库/检测响应/免杀与终端规避/代码卡/README.md)：目录导航。
 - [RED-C2X-HANDOFF.md](../../RED-C2X-HANDOFF.md)：R-C2X-D08 需求行、组装配方表与组装工作流。
 
-未交付文档只写计划路径、不建链接：`知识库/网络流量/控制通道与远程任务/代码卡/server/自研HTTPC2服务端.md`（R-C2X-95）、`知识库/网络流量/控制通道与远程任务/代码卡/implant/操作端命令行.md`（R-C2X-145）、`知识库/网络流量/控制通道与远程任务/代码卡/implant/端到端联调脚本.md`（R-C2X-146）、`项目文档/代码卡组装/隔离靶场与证据规范.md`（R-C2X-D17）及其他第 3 节列出的待交付卡。
+第 3 节列出的核心链路与可选组件卡文件均已交付（证据状态均为“文档核对”），不再有仅存计划路径的待交付卡；其中 95/96/145 与 D03/D04 的协议差异见对齐表，端到端断言仍未在隔离靶场执行。
 
 ### 官方文档与标准（已联网核对，取得日期 2026-12-22）
 
@@ -582,6 +596,6 @@ echo "curl rc=$?"   # 期望 60（或 35/77），无 HTTP 状态码
 
 ### 许可
 
-本文为项目原创内容，采用 MIT 许可，编写日期 2026-12-22。OpenSSL、curl、Go、Windows SDK、MSVC、jq、nginx 等工具名称、版本文档与标准编号归各自发布方所有，仅作出处标注；第三方组件的使用与分发遵守其原许可。示例中的 `sid`、`tid`、主机名、用户名、令牌占位、证书与时间戳均为虚构测试值，文中不含真实 C2 地址、真实域名、令牌、凭据与密钥。
+本文为项目原创内容，采用 MIT 许可，编写日期 2026-12-22，状态与卡清单核对更新 2026-12-24。OpenSSL、curl、Go、Windows SDK、MSVC、jq、nginx 等工具名称、版本文档与标准编号归各自发布方所有，仅作出处标注；第三方组件的使用与分发遵守其原许可。示例中的 `sid`、`tid`、主机名、用户名、令牌占位、证书与时间戳均为虚构测试值，文中不含真实 C2 地址、真实域名、令牌、凭据与密钥。
 
-取得日期：2026-12-22。
+取得日期：2026-12-22；状态核对：2026-12-24。

@@ -7,6 +7,7 @@
 - [Sliver 架构、C2 通信与配置拆解](Sliver架构与C2配置拆解.md)：组件与信任边界、`server.yaml` 与操作员 profile、默认 HTTP C2 配置、nonce/编码器解析、mTLS 帧格式、DNS C2 编码与分片、高级选项、审计记录。
 - [Caldera 能力链、接触点与 adversary 配置注释](Caldera能力链与adversary配置注释.md)：默认接触点配置、HTTP 心跳与指令下发代码、`agents.yml`、ability YAML 字段与 Ragdoll 示例、adversary 的 `atomic_ordering`、atomic planner、link 状态与事实规则。
 - [控制通道的审计、隔离、可停止性与检测关联](控制通道审计隔离与停止条件.md)：两套框架的日志范围、管理面与出站路径、由重试上限/心跳/规划循环/超时状态决定的停止行为，以及与本库检测资料的对应表。
+- [外传通道矩阵](外传通道矩阵.md)：DNS、HTTP/HTTPS、云存储、消息队列/SaaS、USB 与离线介质的「通道 × 观测点 × 可用日志/盲区 × 检测判据」矩阵，含分块、加密、限速、审批、USB 设备控制与离线介质维度，与 D15/D16 检测映射互链；仅限授权靶场与自备数据。
 
 ## 上游原文
 
@@ -47,6 +48,8 @@
 
 - [C2流量与协议特征/](C2流量与协议特征/README.md)
 - [Caldera/](Caldera/README.md)
+- [Emp3r0r源码架构/](Emp3r0r源码架构/README.md)
+- [Merlin源码架构/](Merlin源码架构/README.md)
 - [Sliver/](Sliver/README.md)
 - [Sliver源码架构/](Sliver源码架构/README.md)
 - [Stockpile/](Stockpile/README.md)
@@ -55,6 +58,7 @@
 - [开源C2框架架构/](开源C2框架架构/README.md)
 - [Caldera能力链与adversary配置注释.md](Caldera能力链与adversary配置注释.md)
 - [Sliver架构与C2配置拆解.md](Sliver架构与C2配置拆解.md)
+- [外传通道矩阵.md](外传通道矩阵.md)
 - [控制通道审计隔离与停止条件.md](控制通道审计隔离与停止条件.md)
 
 <!-- kb-navigation:end -->
