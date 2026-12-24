@@ -76,7 +76,6 @@
 
 | 编号 | 方向/问题 | 需要补的交付物 | 建议落点 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-AUDIT-58 | 密码学攻击与 CTF（Padding Oracle、CBC 翻转、长度扩展、弱随机、RSA 共模） | 各类攻击原理与前提、可复现 CTF/PoC 环境、填充与 MAC 校验差异、修复与检测说明 | `知识库/安全开发/密码学基础/攻击与CTF/` | 认领中（WangWei_CM，2026-12-23） |
 
 ### 资料质量与导航（非攻击方向）
 
@@ -84,10 +83,6 @@
 
 | 编号 | 方向/问题 | 需要补的交付物 | 建议落点 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-AUDIT-59 | 33 个一行标题空壳目录补内容 | 逐目录补机制正文、来源与许可、目录导航；无法补内容者登记原因并清理标注 | 对应 33 个空壳目录的 `README.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-AUDIT-60 | 32 个 README、167 处断链修复 | 逐条核对并修复相对链接、目标重命名或删除项，输出核对清单与剩余无法解析项 | 对应 `README.md` 与 `项目文档/` 审查记录 | 认领中（WangWei_CM，2026-12-23） |
-| R-AUDIT-61 | 55 组重复 Markdown 去重 | 按内容哈希与语义分组，保留唯一正文，其余改相对链接或清理暂存副本，不删除唯一原件 | 全库对应重复文件 | 认领中（WangWei_CM，2026-12-23） |
-| R-AUDIT-62 | 33 个空壳目录清理/标注 | 复核空壳目录是否已有材料或应建目录，给出保留/合并/删除标注及维护者确认记录 | 对应目录与 `项目文档/` 审查记录 | 认领中（WangWei_CM，2026-12-23） |
 
 ## 2026-12-23 深度补齐方向清单（11 方向普查，红队）
 
@@ -287,11 +282,6 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-024 | PLC/HMI/SCADA 平台 | Rockwell Studio 5000/Logix 5000 与 FactoryTalk：CIP 会话/身份、FactoryTalk Directory/Audit 日志与项目文件权限，文档核对 | `知识库/网络流量/IoT与OT安全/PLC与SCADA平台/Studio5000与FactoryTalk.md` | 深化 `EtherNetIP.md`，补厂商平台层 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-025 | PLC/HMI/SCADA 平台 | Schneider EcoStruxure/Unity Pro（UMAS）与 Mitsubishi MELSEC（MC 协议、GX Works）工程协议与默认配置拆解，静态摘录/文档核对 | `知识库/网络流量/IoT与OT安全/PLC与SCADA平台/Schneider与MELSEC.md` | 全库零覆盖 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-026 | SIS 安全仪表 | IEC 61508/61511 SIL 分级、SIF 与冗余表决、SIS 与 BPCS 分离机制长文；静态摘录/文档核对 | `知识库/网络流量/IoT与OT安全/SIS安全仪表/SIL与SIS架构机制.md` | 全库零覆盖；与 Triton 案例链 R-DEEP-028 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-027 | OT 恶意软件/案例 | Industroyer/Industroyer2 公开报告复盘：IEC 104/DNP3/Modbus 模块、目标版本前提、影响与来源报告核对（仅离线静态分析） | `知识库/网络流量/IoT与OT安全/OT恶意软件与案例/Industroyer复盘.md` | 关联 `IEC104.md`、`DNP3.md`；证据状态「来源报告」 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-028 | OT 恶意软件/案例 | Triton/TRISIS 公开报告复盘：Triconex 安全控制器、工程站前提、恶意逻辑与检测线索，来源报告+文档核对 | `知识库/网络流量/IoT与OT安全/OT恶意软件与案例/Triton复盘.md` | 链 R-DEEP-026/B-DEEP-031；不作复现执行 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-029 | OT 恶意软件/案例 | Pipedream/Incontroller 公开分析与 ATT&CK ICS 技术映射（T0831/T0836/T0840 等）、复现边界：仅靶场桌面推演与离线样本元数据，不执行载荷，来源报告 | `知识库/网络流量/IoT与OT安全/OT恶意软件与案例/Pipedream与ICS映射.md` | 链 R-FRM-01、R-IMP-01 授权边界 | 认领中（WangWei_CM，2026-12-23） |
 
 #### 无线通信、蜂窝、卫星与定位（红 23 条）
@@ -342,11 +332,6 @@
 | R-DEEP-066 | 固件更新与反回滚 | A/B 分区与 OTA 签名（Android `update_engine`、bootctrl、slot 元数据、delta OTA、回滚窗口）配置/代码拆解 + 签名验证命令卡（静态摘录） | `知识库/二进制/固件与硬件安全/固件更新/AB分区与OTA签名.md` | 补 R-HW-13 版本比较与 B-HW-06 机理 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-067 | 固件成分、提取与仿真 | EMBA 2.x、FACT、binwalk 2.4.3、unblob 26.11.26、avatar 2.x 的提取流程、依赖、权限、误报边界对照；上游 README 摘录与配置拆解（文档核对） | `知识库/二进制/固件与硬件安全/固件分析/提取与仿真工具对照.md` | 汇总并扩展 R-HW-01/02/11 工具边界 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-068 | 固件成分、提取与仿真 | Unicorn 2.x + QEMU 对 Cortex-M/ARM 固件片段做指令级模拟与 MMIO Hook 的代码卡（复用 boofuzz 输入、逐段注释与失败分支） | `知识库/二进制/固件与硬件安全/代码卡/Unicorn固件片段模拟.md` | 关联 R-HW-10/11/14 与 CTF-Wiki Unicorn 页 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-069 | 调试接口与电路观测 | JTAG/SWD 协议与调试认证（IEEE 1149.1 TAP、ARM ADI v6 DP/AP、Secure Debug 解锁）；机制长文 + OpenOCD 0.12.0 目标配置逐段注释 | `知识库/二进制/固件与硬件安全/调试与电路/JTAG-SWD机制与配置.md` | 补 R-HW-05 仅命令卡的机理空白 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-070 | 调试接口与电路观测 | SPI/I2C/UART 电平与时序、CH341A 25xx 引脚与写保护、sigrok-cli 0.7.2 协议解码参数与接线风险；场景命令卡（含失败分支） | `知识库/二进制/固件与硬件安全/命令卡/固件命令卡/板级总线与电平判读.md` | 合并深化 R-HW-04/06/07 的共用电路前提 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-071 | 芯片级攻击与实验 | chip-off 与 PCB 逆向（BGA 拆焊、X-ray/显微检查、飞线、板载总线抓取）流程、前提、损坏风险与复现边界（来源报告，不含真实设备） | `知识库/二进制/固件与硬件安全/芯片级攻击/chip-off与PCB逆向.md` | 补 R-HW-06 离线编程器之外的物理路径 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-072 | 芯片级攻击与实验 | 侧信道 DPA/CPA/TVLA 原理与 ChipWhisperer 5.x（AES-128 功耗迹、相关性系数、迹对齐、固定/随机明文对照）；代码卡与靶场实测边界 | `知识库/二进制/固件与硬件安全/芯片级攻击/代码卡/DPA-CPA与ChipWhisperer.md` | 与 B-AUDIT-33 应用层耗时/填充侧信道区分 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-073 | 芯片级攻击与实验 | 故障注入/电压毛刺（ChipWhisperer Husky、Clock/Voltage glitch、EMFI）机理、成功判据、防护（双轨校验、冗余计算、重试计数）与复现边界 | `知识库/二进制/固件与硬件安全/芯片级攻击/故障注入与防护.md` | 与 R-DEEP-064 熔丝、R-DEEP-069 调试认证构成物理对抗面 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-074 | 外设 DMA 与硬件信任模块 | USB/BadUSB/Facedancer（HID 描述符、Facedancer 固件、按键注入前提、USB 枚举特征）；机制 + 代码卡与授权边界 | `知识库/二进制/固件与硬件安全/外设接口/BadUSB与Facedancer.md` | 补 R-IA-09 未接真实 USB/BadUSB 的空白 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-075 | 外设 DMA 与硬件信任模块 | PCIe/DMA/Thunderbolt 攻击面（IOMMU/VT-d DMA 重映射、中断重映射、Thunderbolt 设备授权与 DMA 防护）；机制长文 + 检测映射链接 | `知识库/二进制/固件与硬件安全/外设接口/PCIe-DMA与Thunderbolt.md` | 深化 IO虚拟化.md IOMMU 理论段，链 R-DEEP-055 SMRR | 认领中（WangWei_CM，2026-12-23） |
 

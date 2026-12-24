@@ -42,12 +42,46 @@
 
 EcoStruxure Control Expert（原 Unity Pro）、GX Works2/GX Works3 的工程文件格式、工程口令、CPU 密码/远程口令设置、默认监听端口与工程站服务账户均为闭源或受限厂商资料，本批未取得可再分发文本；写卡时核对项包括：Modicon 侧 502/tcp 上除标准 Modbus 功能码外是否启用 FC90/UMAS、工程站与 PLC 的预留/解锁策略；MELSEC 侧 MC 协议监听端口、二进制/ASCII 模式、口令锁定与 IP 过滤白名单；GX Works 工程文件的版本与 ACL。以上端口、默认值与事件字段均标「写卡时核对」，不从开源客户端的本地站默认值推断现场配置。
 
+### 2.5 UMAS 会话状态机与日志判读步骤
+
+按 [consts.zeek](上游原文/znpa-umas/scripts/consts.zeek) 与 [README.md](上游原文/znpa-umas/README.md) 的会话键语义，可把一次典型 UMAS 工程交互拆成四段核对：
+
+1. 初始化与识别：`QUERY_GET_COM_INFO`（0x01）→ `GET_PLC_INFO`（0x02）/`READ_PROJECT_INFO`（0x03）/`GET_PLC_STATUS`（0x04），此时 `session_key` 通常为 0；`ECHO`（0x0A）用于同步。
+2. 预留：`TAKE_PLC_RESERVATION`（0x10）请求 PLC 所有权，响应 `RES_OK`（0xFE）后，后续需要预留的消息携带非零 `session_key`；`KEEP_PLC_RESERVATION_ALIVE`（0x12）保活。
+3. 工程操作：内存块/变量/线圈寄存器读写（0x20–0x25、0x70/0x71）与策略传输（0x30→0x31→0x32 下载，0x33→0x34→0x35 上传）；任务启停为 `0x40`/`0x41`，`CSA_REQUESTS`（0x50）直接操作内存。
+4. 释放与异常：`RELEASE_PLC_RESERVATION`（0x11）释放所有权；`RES_ERR`（0xFD）或 Modbus 异常 `0xDA` 表示错误（后者不写入 `modbus_umas.log`）。
+
+判读时以 `uid` 与 `id` 定位连接，用 `tid` 对齐 `modbus.log` 与 `modbus_umas.log`，观察 `session_key` 的出现/消失时点与 `umas_func` 的顺序，而不是只看单条 `WRITE_*` 记录。[main.zeek](上游原文/znpa-umas/scripts/main.zeek) 的 `max_pending = 100` 与 TCP 流缺口丢弃状态的限制也需纳入日志完整性判断。
+
+### 2.6 MC 协议 3E 帧字段逐段对照
+
+按 [station.go](上游原文/go-mcprotocol/mcp/station.go) 与 [client.go](上游原文/go-mcprotocol/mcp/client.go) 的构造与响应检查，3E 帧二进制模式可核对字段如下（源码以十六进制字符串表示小端字节，端口与现场模式另核对）：
+
+| 字段位置 | 来源常量/函数 | 可核对取值与含义 |
+| --- | --- | --- |
+| 子头 | `SUB_HEADER = "5000"` | 3E 帧固定值，二进制小端 `50 00` |
+| 站号四字段 | `NewLocalStation()` | 本地站 `networkNum 00`、`pcNum FF`、`unitIONum FF03`、`unitStationNum 00` |
+| 请求数据长度 | `BuildHealthCheckRequest()` | 按小端 `binary.Write` 取 2 字节，覆盖监视定时器与命令载荷 |
+| 监视定时器 | `MONITORING_TIMER = "1000"` | 源码注释 3 秒 |
+| 命令与子命令 | `READ_COMMAND`/`WRITE_COMMAND`/`HEALTH_CHECK_COMMAND` | 二进制表示 `0104`/`0114`/`1906`（对应 0x0401/0x1401/0x0619）；ASCII 表示为 `0401`/`1401`/`0619` |
+| 软元件与偏移 | `deviceCodes`、`BuildReadRequest()` | `D:A8`、`M:90`、`X:9C`、`Y:9D` 等；Q 系列偏移 3 字节、iQ-R 4 字节小端，点数 2 字节 |
+| 回送测试数据 | `BuildHealthCheckRequest()` / `HealthCheck()` | 请求 `0500`（5 个数据）+ `4142434445`（"ABCDE"）；响应要求 18 字节且 `[11:13]==0500`、`[13:18]==4142434445` |
+| 响应头长度 | `client.go` `Read()`/`Write()` 注释 | 22 字节：子头、网络号、单元 I/O 号、单元站号、响应长度、响应码 |
+
 ## 3. 检测观测与核对清单
 
 - UMAS 网络信号：502/tcp 上 Modbus 功能码 `90 (0x5A)`（`PROGRAM_UNITY`）；`umas_func` 出现 `TAKE_PLC_RESERVATION`、`KEEP_PLC_RESERVATION_ALIVE`、`INITIALIZE_DOWNLOAD`/`DOWNLOAD_BLOCK`/`END_STRATEGY_DOWNLOAD`、`UPLOAD_BLOCK`、`START_TASK`/`STOP_TASK`、`WRITE_MEMORY_BLOCK`/`WRITE_VARIABLES`/`WRITE_COILS_REGISTERS`/`WRITE_IO_OBJECT`；`session_key` 由 0 变为非零后持续保活；`RES_ERR` 密集出现；`unknown-<十进制>` 增长。
 - UMAS 日志字段与口径：`modbus_umas.log` 的 `ts`、`uid`、`id.orig_h`/`id.orig_p`/`id.resp_h`/`id.resp_p`、`is_orig`、`tid`、`unit`、`func`、`request_response`、`umas_func`、`session_key`，与 `modbus.log` 按 `ts` 与 `tid` 对齐；字段说明与限制见 [README.md](上游原文/znpa-umas/README.md) 与 [main.zeek](上游原文/znpa-umas/scripts/main.zeek)。`modbus_umas.log` 属 Zeek 自定义日志，需先部署 `znpa-umas` 包并确认 `tcp_contents` 开销可接受，不能假定现成生产探针已有该字段。
 - MELSEC 网络信号：3E 帧子头 `50 00`（小端 `0x5000`）、命令 `0x0401` 读 / `0x1401` 写 / `0x0619` 回送测试、响应码字节与 `22` 字节响应头；软元件代码 `D:A8`、`M:90`、`X:9C`、`Y:9D` 等；非工程站来源的写命令、跨站号/网络号访问或高频回送测试。端口与帧模式按现场配置核对（写卡时核对）。
 - 误报边界：计划内工程下载的 `0x30→0x31→0x32` 三段式顺序、`TAKE_PLC_RESERVATION`/`RELEASE_PLC_RESERVATION` 成对出现、检修窗口内的任务启停与变量写入属正常；UMAS 未知功能码可能来自新版固件或工程站而非恶意；Zeek TCP 流缺口后的解析中断会造成日志空档；MC 协议回送测试常用于健康巡检，单次非零响应不等于写入。
+| 观测面 | 优先信号 | 字段/日志口径 | 主要误报边界 |
+| --- | --- | --- | --- |
+| UMAS 会话 | `TAKE_PLC_RESERVATION` → `RES_OK` → 非零 `session_key` → `RELEASE_PLC_RESERVATION` | `modbus_umas.log`：`uid`、`id`、`tid`、`request_response`、`umas_func`、`session_key` | 工单内工程连接、预留保活 |
+| UMAS 写与传输 | `WRITE_MEMORY_BLOCK`/`WRITE_VARIABLES`/`WRITE_COILS_REGISTERS`/`WRITE_IO_OBJECT`、`DOWNLOAD_BLOCK`、`STOP_TASK` | 与 `modbus.log` 按 `ts`/`tid` 对齐；`RES_ERR` 与 `unknown-<十进制>` 辅助判断 | 计划内下载、新版固件未知功能码 |
+| UMAS 日志完整性 | 502/tcp 流缺口后 `modbus_umas.log` 空档 | `main.zeek` `max_pending=100` 与流重组限制 | 高流量链路的 `tcp_contents` 开销或丢包 |
+| MELSEC 3E 帧 | 子头 `50 00`、命令 `0x0401`/`0x1401`/`0x0619`、软元件代码 | 现场解析器字段写卡时核对，端口与模式按设备配置核对 | 健康巡检的回送测试、计划内软元件写入 |
+| 工程站侧 | 工程软件进程、工程文件变更与登录 | Windows 审计/EDR 字段写卡时核对 | 版本发布与备份窗口 |
+
 - 核对顺序：先按 `id.orig_h`/`id.resp_h` 与现场工程站清单比对来源，再看 `umas_func`/MC 命令码是否属于写或策略传输类，最后与工单、PLC 运行状态及预留会话的起止时间对齐；`znpa-umas` 不解析载荷，不能仅凭日志判断下载的具体逻辑内容。
 - ATT&CK ID：写卡时核对（本页只提供协议字段与会话语义，不强行绑定 technique ID）。
 

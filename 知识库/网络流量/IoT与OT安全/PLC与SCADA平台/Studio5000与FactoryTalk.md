@@ -50,12 +50,41 @@ Studio 5000 Logix Designer 的 `.ACD` 工程文件保存在 Windows 工程站文
 
 上述 API/权限/日志口径之所以标为「写卡时核对」，是因为 Rockwell Studio 5000、FactoryTalk 与 `.ACD` 均为闭源商业组件，本批未取得可再分发的官方手册或配置导出样本，不伪造文件头、事件 ID 或注册表键值。
 
+### 2.4 典型会话时序与分层授权关系
+
+把 [client.py](上游原文/cpppo/server/enip/client.py) 与 [parser.py](上游原文/cpppo/server/enip/parser.py) 的调用链按发生顺序排开，可得到 Logix 控制器侧可核对的会话时序（只描述顺序，不给出针对真实设备的连接命令）：
+
+1. 发现阶段：`ListIdentity`（0x0063）可通过 UDP 广播或 TCP 发出，无需会话句柄；响应中的 CPF Item `0x000C` 携带 `Vendor ID`、`Product Name`、`Revision`、`Serial Number` 与 `State`。
+2. 会话建立：客户端在 44818/tcp 发 `RegisterSession`（0x0065），载荷为 `protocol_version` 与 `options`；服务端返回 `session_handle` 与 `enip.status`，[client.py](上游原文/cpppo/server/enip/client.py) 第 1353–1360 行以 `status == 0` 且存在 `enip.CIP.register` 作为成功判据。
+3. 显式消息：已注册会话承载 `SendRRData`（0x006f），用于 CIP Get/Set Attribute、Symbol 服务与工程上传/下载等服务；[client.py](上游原文/cpppo/server/enip/client.py) 第 1370–1392 行说明 `sender_context` 在同一会话内唯一，用于把迟到响应与在途请求分离。
+4. 隐式 I/O 连接：需要周期性标签交换时，在已注册 TCP 会话上发 `Forward Open`，[client.py](上游原文/cpppo/server/enip/client.py) 第 1949–1957 行记录同一会话不能并发多个 Forward Open，且需跟踪 `O_T.connection_ID` 避免不同会话冲突。
+5. 会话终止：客户端发 `UnregisterSession`（0x0066）或关闭连接；[client.py](上游原文/cpppo/server/enip/client.py) 第 555–590 行定义客户端主动结束会话的处理分支。
+
+由此，Identity 发现（无认证）、CIP 会话句柄（传输层关联）与 FactoryTalk 授权（目录/产品策略层）是三个独立层面：拿到 `session_handle` 只说明封装会话建立，不代表具备下载 `.ACD` 或在线编辑的权限；反过来，FactoryTalk 策略变更若不落到控制器与网络侧观测，也无法从 44818 端口的会话数直接看出。
+
+### 2.5 平台层材料核对表
+
+| 层次 | 可核对对象 | 可核对依据 | 本页口径 |
+| --- | --- | --- | --- |
+| 协议层 | ENIP 命令码、CPF Identity Item、会话句柄与在途响应匹配 | cpppo `parser.py`/`client.py` 固定提交静态摘录 | 字段与流程逐点引上游文件 |
+| 控制器层 | `Vendor ID`/`Product Name`/`Revision`/`State`、EDS 与固件差异 | [EtherNetIP.md](../工控协议命令卡/EtherNetIP.md) 只读识别思路 + 设备铭牌 | 现场逐台核对，不从默认值推断 |
+| 工程站层 | Studio 5000 进程、`.ACD` 文件 ACL/备份、CIP 项目传输源地址 | Windows 文件与进程审计（写卡时核对字段名） | 与工单及维护窗口对齐 |
+| 目录与审计层 | FactoryTalk Directory 账户/策略、FactoryTalk Audit 变更记录 | 厂商当前版本导出的策略与审计 CSV（写卡时核对事件 ID） | 仅机制分工，不写死事件编号 |
+
 ## 3. 检测观测与核对清单
 
 - 网络信号：44818/tcp 的 `RegisterSession`（0x0065）、`UnregisterSession`（0x0066）、`SendRRData`（0x006f）与 `Forward Open`；44818/udp 或 tcp 的 `ListIdentity`（0x0063）；`enip.status` 非 0 的失败响应；`enip.session_handle` 与 `sender_context` 在同一会话内的单调性；非工程站网段/非工程站主机发起的 CIP 程序下载或文件上传类服务。
 - 可核对字段：`enip.command`、`enip.status`、`enip.session_handle`、`enip.CIP.register.protocol_version`、`enip.CIP.list_identity.CPF.item[0].identity_object.{vendor_id,device_type,product_code,revision,status,serial_number,product_name,state}`；抓包过滤与字段路径见 [EtherNetIP.md](../工控协议命令卡/EtherNetIP.md) 与 [tshark读取](../../协议命令卡/tshark读取.md)，Suricata 侧字段见 [ENIP与CIP字段](../../../检测响应/网络入侵检测/Suricata官方手册/本地阅读/章节/规则语法/ENIP与CIP字段.md)。
 - 主机与目录信号（写卡时核对具体字段名）：FactoryTalk Audit 中策略/账户/权限变更记录；FactoryTalk Directory 的计算机账户与网络账户新增；Windows 安全日志中工程站登录与 `.ACD` 所在目录的写/删除审计；Studio 5000 进程启停与工程文件哈希变化。
 - 误报边界：计划内检修窗口的工程站下载、在线编辑、固件升级与 `ListIdentity` 资产清点会产生同类 CIP 流量；FactoryTalk 目录复制、策略下发与管理员账户变更在变更窗口内属正常；`ListIdentity` 无认证但本身只返回身份信息，不等同于写入或停机；会话异常结束也可能由网络抖动而非攻击造成。
+| 观测面 | 优先信号 | 日志/事件字段口径 | 主要误报边界 |
+| --- | --- | --- | --- |
+| 网络发现 | 44818/udp 或 tcp `ListIdentity`（0x0063） | `enip.command`、`enip.CIP.list_identity.CPF.item[0].identity_object.*` | 资产盘点、网管扫描，只读不写 |
+| 会话与显式消息 | `RegisterSession`（0x0065）后 `SendRRData`（0x006f）非工程站来源 | `enip.status`、`enip.session_handle`、`sender_context` | 正常 HMI/SCADA 轮询、维修笔记本接入 |
+| 隐式 I/O | `Forward Open` 来源与 `O_T.connection_ID` 变化 | 抓包字段按现场解析器核对（写卡时核对） | 控制器重启、网络切换重建连接 |
+| 目录与审计 | 策略/账户/计算机账户变更 | FactoryTalk Audit 事件 ID 与列名写卡时核对 | 变更窗口内的管理员操作 |
+| 工程文件 | `.ACD` 新建/覆盖/版本库提交 | Windows 文件审计与 EDR 事件写卡时核对 | 常规备份、版本归档与工程发布 |
+
 - 核对顺序：先以 `vendor_id`/`product_name`/`revision` 确认设备型号与固件，再核对会话源地址是否属于已登记工程站，最后与工单及 FactoryTalk Audit 时间线对齐；无现场策略导出时不下「未授权下载」结论。
 - ATT&CK ID：写卡时核对（本页只提供机制层字段与日志口径，不强行绑定 technique ID）。
 
