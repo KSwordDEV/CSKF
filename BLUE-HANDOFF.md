@@ -281,23 +281,11 @@
 | B-DEEP-005 | 配网与本地发现 | UPnP Device Architecture 2.0 §2/§3、MiniUPnPd 2.3.7；M-SEARCH/NOTIFY、XML 描述与端口映射边界；只读命令卡+蓝队映射表变更日志基线（含检测观测、日志字段与规则/基线方向） | `知识库/网络流量/IoT与OT安全/配网与本地发现/SSDP与UPnP/` | 补 Windows SSDP 基线，衔接 B-DEEP-017 | 认领中（WangWei_CM，2026-12-23） |
 | B-DEEP-006 | 配网与本地发现 | BLE Core Spec 5.4 Vol 3 Part C、BlueZ 5.79 `src/agent.c`/`gatt-database.c`、Wi-Fi Easy Connect 与 SoftAP 配网；配网窗口与配对事件日志蓝队检查卡（含检测观测、日志字段与规则/基线方向） | `知识库/网络流量/IoT与OT安全/配网与本地发现/BLE与WiFi配网.md` | 扩 R-RF-05/09、B-RF-05 | 认领中（WangWei_CM，2026-12-23） |
 | B-DEEP-007 | 配网与本地发现 | Matter 1.4 Core Spec §4 Commissioning、Thread 1.4 与 Zigbee 3.0 信任中心入网；connectedhomeip v1.4.x / openthread 上游源码与 DAC/NOC 链拆解；仅静态摘录与入网窗口观测（含检测观测、日志字段与规则/基线方向） | `知识库/网络流量/IoT与OT安全/配网与本地发现/Matter与Thread入网/` | 全新，深化 R-RF-10 单卡 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-020 | OTA 分发元数据 | TUF 1.0.35 规范 §5/§6 与 Uptane 2.1.0（Director/Image 双仓库、时间服务器）；复用 python-tuf v7.0.1 专题并补工业 OTA 上游原文与检测映射（含检测观测、日志字段与规则/基线方向） | `知识库/网络流量/IoT与OT安全/OTA与更新信任/Uptane与TUF分发元数据.md` | 复用既有 TUF 专题，不重复源码 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-021 | OTA 合规与基线 | 固件 SBOM、签名证书轮换、更新窗口、回滚审计字段与 ETSI EN 303 645/IEC 62443-3-3 条款映射；蓝队检查卡，只写核验与告警方向 | `知识库/网络流量/IoT与OT安全/OTA与更新信任/检查卡/更新审计与合规基线.md` | 落盘 B-HW-06，衔接 B-HW-01 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-022 | 资产检测 | 公开测绘检索字段与 nmap NSE、tshark 对 mDNS/SSDP/ONVIF 指纹的只读核查；命令卡（限自有资产、无批量扫描）+蓝队暴露面清单与误报对照 | `知识库/网络流量/IoT与OT安全/资产检测与流量观测/命令卡/IoT资产指纹核查.md` | 细化 B-HW-08，避免与 R-AUDIT-03 重复 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-023 | 流量检测映射 | Suricata 8.0.2 与 Zeek 8.0 对 MQTT/CoAP/mDNS/SSDP/RTSP/ONVIF 的解析能力、EVE/日志字段、规则方向与误报基线；纯检测观测，不写利用步骤 | `知识库/网络流量/IoT与OT安全/资产检测与流量观测/消费级IoT协议检测映射.md` | 补 B-AUDIT-27 消费侧，衔接 `OT检测.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-024 | 合规基线 | ETSI EN 303 645、IEC 62443-4-2、NIST IR 8259A 与个保法视频/个人数据条款映射为设备身份、更新、日志留存、默认口令审计项 | `知识库/网络流量/IoT与OT安全/资产检测与流量观测/检查卡/IoT合规条款映射.md` | 补 B-AUDIT-34/35 的设备侧缺口 | 认领中（WangWei_CM，2026-12-23） |
 
 #### OT/ICS 与工控系统（蓝 17 条）
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| B-DEEP-025 | 电力/变电站 | GOOSE/SV/MMS 检测观测：APPID 0x88B8/0x88BA、`stNum`/`sqNum` 跳变、`svID`、MMS 写服务与未授权客户端；字段判据、误报基线、规则方向，文档核对 | `知识库/网络流量/IoT与OT安全/电力变电站安全/检测映射.md` | 补 B-AUDIT-27 未覆盖协议；链 R-DEEP-017 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-026 | 电力/变电站 | IEEE C37.118.2 同步相量帧类型 1–5、CHK 校验、时间源与帧频异常观测；字段基线与规则方向，文档核对 | `知识库/网络流量/IoT与OT安全/电力变电站安全/C37.118相量观测.md` | 补 R-AUDIT-67 遗漏的电力协议 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-027 | 电力/变电站 | IEC 61968/61970 CIM 电力模型语义与 IEC 62351 认证/加密/角色要求条款表；合规核对与配置基线，静态摘录 | `知识库/网络流量/IoT与OT安全/电力变电站安全/CIM与62351基线.md` | 现有库零覆盖；支撑变电站合规审计 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-028 | 工业以太网/现场总线 | CC-Link IE/CC-Link 与 DeviceNet（CIP 对象、CAN 帧 ID）资产识别字段、异常帧频与网段基线，文档核对 | `知识库/网络流量/IoT与OT安全/工业以太网与现场总线/CCLink与DeviceNet基线.md` | 补 B-AUDIT-27 协议范围 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-029 | PLC/HMI/SCADA 平台 | Omron NJ/CX-One（FINS/CIP）与 Ignition 8.1 Gateway 权限模型、Tag provider 配置；日志字段与基线，文档核对 | `知识库/网络流量/IoT与OT安全/PLC与SCADA平台/Omron与Ignition.md` | 全库零覆盖；补 SCADA 运行时观测 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-030 | PLC/HMI/SCADA 平台 | Historian（PI/AVEVA）与工程站备份访问控制基线：采集账号、归档写入、配置变更日志字段与规则方向，文档核对 | `知识库/网络流量/IoT与OT安全/PLC与SCADA平台/Historian与工程站基线.md` | 补 B-HW-08 资产基线的数据层 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-031 | SIS 安全仪表 | SIS 逻辑强制/旁路/在线修改的审计观测：控制器与工程站日志字段、旁路时长基线、告警规则方向，文档核对 | `知识库/网络流量/IoT与OT安全/SIS安全仪表/旁路操作检测观测.md` | 补 B-AUDIT-27 未覆盖的安全层 | 认领中（WangWei_CM，2026-12-23） |
 
 #### 无线通信、蜂窝、卫星与定位（蓝 7 条）
 
