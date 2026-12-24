@@ -18,5 +18,11 @@
 
 - [libsodium密码原语与误用边界/](libsodium密码原语与误用边界/README.md)
 - [命令卡/](命令卡/README.md)
+- [协议密码机制/](协议密码机制/README.md)
+- [隐私增强密码/](隐私增强密码/README.md)
 
 <!-- kb-navigation:end -->
+
+## 防守检查卡
+
+- [密码学误用检测检查卡](检查卡/密码学误用检测.md)：Padding Oracle、长度扩展、弱随机与静态误用的离线检测命令与误报基线。

@@ -92,6 +92,12 @@
 - [ ] RSA：检查 `gcd(N1, N2)` 是否大于 1、是否存在同模多公钥；确认使用 OAEP/PSS 且随机源可靠。
 - [ ] 本地复现仅在回环/自编题目，不向公网服务或真实证书体系发送探测。
 
+## b41 批次新增专题
+
+- [nonce重用与ECDSA偏差.md](nonce重用与ECDSA偏差.md)：AEAD/流密码 nonce 唯一性、libsodium 1.0.23 常量时间与失败清零、RFC 6979 确定性 k 与 CVE-2022-21449。
+- [长度扩展.md](长度扩展.md)：Merkle–Damgård 续算、密钥长度枚举、RFC 2104 HMAC 修复与检测边界。
+- [RSA攻击族与TLS降级.md](RSA攻击族与TLS降级.md)：Coppersmith、Wiener、共模/小指数、Bleichenbacher 与 RFC 8446 §4.1.3/§4.2.1 降级防护。
+
 ## 8. 来源与许可
 
 - **上游项目**：`ctf-wiki/ctf-wiki`（`https://github.com/ctf-wiki/ctf-wiki`），固定提交 `197f49fafc7fc5b22b332f1bd1ce8e2dd27d4027`，提交时间 `2026-12-07T18:42:20+11:00`，取得时间 2026-12-24；库内路径 [上游原文/ctf-wiki/](上游原文/ctf-wiki/)。
@@ -99,3 +105,8 @@
 - **引用依据**：[padding-oracle-attack.md](上游原文/ctf-wiki/docs/zh/docs/crypto/blockcipher/mode/padding-oracle-attack.md)、[cbc.md](上游原文/ctf-wiki/docs/zh/docs/crypto/blockcipher/mode/cbc.md)、[padding.md](上游原文/ctf-wiki/docs/zh/docs/crypto/blockcipher/mode/padding.md)、[rsa_module_attack.md](上游原文/ctf-wiki/docs/zh/docs/crypto/asymmetric/rsa/rsa_module_attack.md)、[attack.md](上游原文/ctf-wiki/docs/zh/docs/crypto/hash/attack.md)、[intro.md](上游原文/ctf-wiki/docs/zh/docs/crypto/streamcipher/prng/intro.md)。
 - **相关库内材料**：[密码学基础/README.md](../README.md)、[libsodium密码原语与误用边界/README.md](../libsodium密码原语与误用边界/README.md)、[口令攻击与凭据复用](../../../身份权限/凭据获取与身份攻击/口令攻击与凭据复用/README.md)、[JWT安全集成](../../../Web安全/JWT安全集成/README.md)。
 - **适用条件与证据状态**：证据状态 **`静态摘录`**；未运行题目脚本、未搭建 padding oracle 服务、未实测检测规则；ATT&CK ID 与日志字段名按目标传感器核对。
+
+## b40 批次新增专题与代码卡（R-DEEP-133）
+
+- [PaddingOracle与CBC翻转.md](PaddingOracle与CBC翻转.md)：RFC 5246 §6.2.3.2 填充与 `bad_record_mac` 规范、Vaudenay 2002 CBC 预言与 Bleichenbacher 1998 RSA PKCS#1 v1.5 预言机制对照、CBC 字节翻转（含上游 `cbc.md` 下标笔误勘误）、OpenSSL 1.1.1w 与 3.6.5 填充/MAC 响应路径对比、`python-paddingoracle` 契约及检测误报边界（R-DEEP-133，补充本文第 1–2 节机制层）。
+- [代码卡/PaddingOracle复现与修复.md](代码卡/PaddingOracle复现与修复.md)（[代码卡目录说明](代码卡/README.md)）：仅在本地内存与 `127.0.0.1` 回环运行的 Python 代码卡，对比易受攻击 CBC、Encrypt-then-MAC 与 AES-GCM 的恢复阻断效果。
