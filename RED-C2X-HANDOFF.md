@@ -547,5 +547,32 @@ C2 与免杀工程
 | 跨平台与云旁路 | macOS 新版本 SIP/TCC/Endpoint Security 变化、Linux LSM/eBPF/auditd 变化、K8s 新鉴权与审计、云审计新服务 | 核对系统与云厂商文档；仅授权测试账号/靶场并附恢复 | `.../代码卡/跨平台/` | 待认领 |
 | ATT&CK 编号演进 | ATT&CK v19/v20 的 Defense Evasion 拆分、Stealth/Defense Impairment 及 T1684/T1682/T1683 等新编号与旧编号映射 | 单独建新旧编号映射表并核对 MITRE 更新页，不凭记忆批量改旧卡 | `.../代码卡/检测映射与ATT&CK对照.md`、D15、D16 | 待认领 |
 | 组装配方与验收缺口 | 新增配方（如纯 DNS C2 套件、SMB P2P 套件、供应链投递演示包）或现有配方无法从零复现的步骤 | 按配方表格式登记；每新增配方须配一份 D 文档与验收断言 | `项目文档/代码卡组装/` | 待认领 |
+| C2 框架源码拆解 | Sliver、Empire、Havoc、Mythic 已有源码静态拆解与上游原文校验；Caldera/Stockpile 仅文档、配置与能力 YAML；缺 Linux 开源 C2 框架 `jm33-m0/emp3r0r`（Go，GPL-3.0，持续更新）及其他新框架源码拆解与可运行代码卡 | 按 tag 固定版本并保存 LICENSE/commit/SHA256SUMS，独立归档、不并入自写 MIT 文件，按模块、传输、植入体/服务端、持久化、规避拆分；可评估 MIT 的 `chvancooten/NimPlant` 或 GPL-3.0 的 `Ne0nd0g/merlin`、`Adaptix-Framework/AdaptixC2`；本方向不占 R-C2X 编号，批准拆卡后再按最大编号续号 | `.../代码卡/framework/`、`知识库/网络流量/控制通道与远程任务/` | 待认领 |
+| C2 代码卡组装与协议对齐 | 95 自研 HTTP 服务端与 01 beacon/145 操作端存在协议差异（注册/轮询/入队路径与 Bearer、`<URI>` 前缀、`lease_seconds`、`max_attempts`、`?wait=`、429、分片重组、operator `/api/*` 接口）；129 任务分发器使用 16 字节二进制信封，与 D03/D04 非同一格式；130/131/143/144/146 各有独立 main/Config/JsonParser，缺《植入体整合》胶水卡；D08 状态表过期且端到端断言未在靶场执行 | 先按 D03/D04 固定信封、鉴权、租约/重试/限流与分片字段，补协议差异对照与《植入体整合》胶水卡（`run_task_skeleton` → 任务分发 → 命令执行/文件分块 → 睡眠抖动），更新 D08 状态并在隔离靶场保存端到端断言输出；需要新卡时按最大编号续号 | `.../代码卡/implant/`、`.../代码卡/server/`、D03/D04/D08 | 待认领 |
+| C2 服务端与操作端补缺 | 已有“C2 服务端与操作端”仅列方向；缺与 D04 契约一致的参考服务端实现卡、operator 身份认证/接口及按会话与令牌限流、多会话并发与重启恢复、存储后端选型及一致性、服务端集群/主备与共享队列、96 DNS+HTTP 同步对齐 D04 | 在 D04 固定接口后补参考实现与契约测试；operator 认证/审计/限流、多会话/存储/集群只做隔离靶场自研服务端；96 与 95 共用 D04 语义并补 DNS/HTTP 交叉验证；不改写已有行 | `.../代码卡/server/`、D04 | 待认领 |
+| 重定向器与钓鱼基础设施生命周期 | 缺重定向器生命周期（上线、健康检查、容量与失败切换、下线）、域名与证书分类（categorized domains：分类/过滤/声誉判读）、钓鱼设施预热（域名、证书、页面、流量与信誉）及多节点容量与失败切换验证 | 只做自建测试域名、自签证书与隔离靶场；先写生命周期状态机与域名证书分类清单，再补健康检查、容量与失败切换脚本卡；不写真实钓鱼投放或第三方域名滥用步骤 | `.../代码卡/redirector/`、`知识库/网络流量/控制通道与远程任务/` | 待认领 |
+| 外传通道矩阵 | 缺 DNS/HTTPS/云存储/USB 等外传通道与 DLP/NDR 观测点矩阵（分块、加密、限速、审批、USB 设备控制与离线介质） | 先写矩阵文档（通道 × 观测点 × 可用日志/盲区 × 检测判据），再按缺口补自研测试卡；仅授权靶场与自备数据，不写真实外传目标；与 D15/D16 对齐 | `知识库/网络流量/控制通道与远程任务/`、D15/D16 | 待认领 |
+| Defense Impairment 端点对抗 | 已有“端点产品与内核”行覆盖 BYOVD 新 CVE 教学与内核回调基础，缺“Defense Impairment”方向下的 EDR 进程/服务冻结、内核回调脱钩专用卡及遥测断档边界；BYOVD 复用 251 与已有行，不重复建卡 | 仅自备隔离虚拟机、自建模拟 EDR 组件与自有测试驱动；先补冻结与脱钩验证流程、遥测对照及恢复，不针对第三方产品实际部署；与 248–261 去重 | `.../代码卡/端点对抗/`、D16 | 待认领 |
 
 维护规则：新增卡使用下一个未占用的 `R-C2X-` 编号，不重用已删除或已改写的旧号；同一条调用链的不同语言实现按「一语言一变体」拆卡；若上游版本变化导致卡内 API 或偏移失效，更新该卡并改证据状态，不另开重复卡；每季度核对一次框架版本、ATT&CK 编号与目录 README，损坏或悬空的相对链接在合并前修复。
+
+## 2026-12-23 审查补充
+
+本节记录 2026-12-23 全库与 C2 部分审查确认、尚未占用 `R-C2X-` 编号的缺口和核对项；不改写上文已有行与编号，拆卡时按最大编号 +1 续号并同步对应章节与 README。
+
+### 框架源码拆解登记（分框架一行）
+
+| 框架 | 语言 / 许可与版本核对 | 缺口与提取范围 | 状态 |
+| --- | --- | --- | --- |
+| `jm33-m0/emp3r0r` | Go，GPL-3.0，默认分支 `v5`，2026-12-22 最新提交 `bc0636028cb9fe8f9a8dadeffc9af8845061b8cd`，版本 5.16.3（提交 `85101e15…`，2026-12-21）；整树 3349 文件约 34.7 MB，含 vendor 与第三方 BOF 需排除 | 建议固定 tag `v5.16.3`，拆约 30 文件：`core/internal/def/{config,modules,agent,opsec}.go`、`core/internal/transport/{c2channel_http,c2channel_quic,malleable,keyexchange,utls,ech,gossip,mesh_transport,smb_pipe_windows}.go`、`core/internal/cc/server/{server_main,dispatcher,handler_checkin,bridge}.go`、`core/internal/agent/base/c2transport/{poll,session_key,file_transfer}.go`、`core/c_agent/src/core/{agent,secureconn,messages,crypto}.c`、`core/c_agent/src/transport/http_poll.c`、`core/modules/stager_linux/mask.h`、`core/lib/memmod`、`docs/CUSTOM_C2.md`、`LICENSE` | 待认领 |
+| `Ne0nd0g/merlin` 等候选 | 候选对比：Merlin（GPL-3.0，Go，HTTP/2+HTTP/3，5658 stars，2026-12-21 推送，体量小最适合）、AdaptixC2（GPL-3.0，C++，4069 stars，2026-11-01）、NimPlant（MIT，Rust，968 stars，2026-03-02）、PoshC2（BSD-3，2026-11-26）；Pupy（2024-03 归档）、Covenant（2024-07 停滞）不建议 | 先拆 Merlin 或 NimPlant 之一；GPL 源码单独归档并保留 LICENSE/commit/SHA256SUMS，不并入自写 MIT 文件，仅行号引用解释 | 待认领 |
+
+库内 Sliver 已有 `Sliver源码架构/`（56 KB 机制与源码拆解、5 篇拆解注释、上游原文 63 文件 1.47 MB，固定提交 `42770b9b…`）；Empire、Havoc、Mythic 已有 `开源C2框架架构/`（25.9 KB 机制拆解、5 篇拆解注释、上游原文 68 文件 1.2 MB，固定提交 `51d6a6a…`/`c84f775…`/`94fc3df…`）；Caldera/Stockpile 以文档、配置与能力 YAML 为主。上述拆解均只做源码静态阅读，未编译运行。
+
+### 协议与组装核对清单
+
+- 协议差异：95 使用 `POST /register`、`GET /poll`、`POST /result`、`POST /task`（operator token），第 10 条自述与 D04 差异；145 使用 `GET /api/sessions`、`POST /api/tasks`、`GET /api/tasks/<TASK_ID>` 与 `logs export`，失败退出码也与 D02 第 5.2 节不同；01 已按 D04 使用 `POST <URI>/register`、`POST <URI>/poll`、`POST <URI>/result` 且全部带 Bearer，并注明 D04 不提供 `GET /poll`；D04 规定 `/register`、`/poll`、`/result`、204、Bearer 鉴权、任务租约与超时重投、分片、TLS 与 curl 自检。需统一 `<URI>` 前缀、bearer/operator 认证、`lease_seconds`、`max_attempts`、`?wait=`、`429/Retry-After`、分片重组与 operator 接口。
+- 信封差异：129 的任务分发器为 16 字节二进制信封（`magic`、`version`、`opcode`、`flags`、`seq`、`payload_len` + CRC32），与 D03 的两层帧及 `v/type/sid/tid/seq/total/enc/ts/data/rc` 信封不同；需补适配层或明确边界。
+- 组装缺卡：130/131/143/144/146 各自带 main/Config/JsonParser，缺《植入体整合》胶水卡，把 `run_task_skeleton` 与任务分发、命令执行、文件分块和睡眠抖动连接起来。
+- 验收状态：D08 状态表与当前卡清单需复核，D08 的端到端断言尚未见隔离靶场执行记录；补齐后保存原始输出与证据标签。
+- DNS/HTTP 服务端：96 仅显式定义 HTTP `POST /result` 与 DNS 分片，未覆盖 `/register`、`/poll`、租约、operator 接口与 D04 鉴权语义，需与 95 同步对齐 D04。
