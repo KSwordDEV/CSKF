@@ -12,6 +12,7 @@
 
 <!-- kb-navigation:start -->
 
+- [侦察与资产发现/](侦察与资产发现/README.md)
 - [横向移动机制/](横向移动机制/README.md)
 
 <!-- kb-navigation:end -->
