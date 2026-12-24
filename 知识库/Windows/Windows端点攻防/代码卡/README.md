@@ -2,7 +2,7 @@
 
 本页是「Windows / Windows 端点攻防」的代码卡目录与导航，覆盖 [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第四节与第十四节：R-C2X-43–51、226–247，共 31 张卡，全部位于 `白加黑/` 并细分为 `sideload/`、`com/`、`persist/`、`verify/`、`pack/`。规划中的卡文件按下方各节计划路径落盘；编号只用于认领与交接，不写进文件名。本批卡仅使用自备程序或可公开获取的合法宿主演示加载链，签名相关只写自签测试证书与校验判读。
 
-当前交付状态：已交付 9 张（R-C2X-43–51，表中路径为相对链接、状态为「已交付」），其余 22 张待交付；配套文档 D07 宿主清单与触发点已交付（见下方）。新卡交付时按「维护约定」将计划路径改为相对链接。
+当前交付状态：共 31 张，均已交付（R-C2X-43–51、226–247，表中路径为相对链接、状态为「已交付」）；配套文档 D07 宿主清单与触发点已交付（见下方）。新卡交付时按「维护约定」将计划路径改为相对链接。
 
 相邻代码卡根目录：[控制通道与远程任务代码卡](../../../网络流量/控制通道与远程任务/代码卡/README.md)、[免杀与终端规避代码卡](../../../检测响应/免杀与终端规避/代码卡/README.md)；本主题父目录：[Windows 端点攻防](../README.md)。
 
@@ -41,10 +41,10 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-226 | `.local` 文件 DLL 重定向<br>`白加黑/sideload/本地目录重定向配置.md` | 在自备宿主旁创建 .local 文件/目录放置同名 DLL 触发加载器优先重定向，说明 KnownDLLs 例外 | D07 | 待交付 |
-| R-C2X-227 | 清单与激活上下文 DLL 重定向<br>`白加黑/sideload/清单激活上下文重定向.md` | 用宿主清单声明私有依赖程序集并配合激活上下文/SxS 加载私有 DLL，处理 SideBySide 失败事件 | D07 | 待交付 |
-| R-C2X-228 | App Paths 与 PATH 环境变量侧加载<br>`白加黑/sideload/AppPaths与PATH侧加载.md` | 写 HKCU App Paths 与用户 PATH 使宿主非全路径启动并从可写 PATH 目录侧加载依赖 DLL | D07 | 待交付 |
-| R-C2X-229 | DLL 导出转发器自动生成器<br>`白加黑/sideload/导出转发器生成.md` | 解析原 DLL 导出表或 dumpbin 输出，生成 .def 转发代理并编译、校验全部为 Forwarder | D07、44 | 待交付 |
+| R-C2X-226 | `.local` 文件 DLL 重定向<br>[../../../网络流量/控制通道与远程任务/代码卡/sideload/本地目录重定向配置.md](../../../网络流量/控制通道与远程任务/代码卡/sideload/本地目录重定向配置.md)| 在自备宿主旁创建 .local 文件/目录放置同名 DLL 触发加载器优先重定向，说明 KnownDLLs 例外 | D07 | 已交付 |
+| R-C2X-227 | 清单与激活上下文 DLL 重定向<br>[../../../网络流量/控制通道与远程任务/代码卡/sideload/清单激活上下文重定向.md](../../../网络流量/控制通道与远程任务/代码卡/sideload/清单激活上下文重定向.md)| 用宿主清单声明私有依赖程序集并配合激活上下文/SxS 加载私有 DLL，处理 SideBySide 失败事件 | D07 | 已交付 |
+| R-C2X-228 | App Paths 与 PATH 环境变量侧加载<br>[../../../网络流量/控制通道与远程任务/代码卡/sideload/AppPaths与PATH侧加载.md](../../../网络流量/控制通道与远程任务/代码卡/sideload/AppPaths与PATH侧加载.md)| 写 HKCU App Paths 与用户 PATH 使宿主非全路径启动并从可写 PATH 目录侧加载依赖 DLL | D07 | 已交付 |
+| R-C2X-229 | DLL 导出转发器自动生成器<br>[../../../网络流量/控制通道与远程任务/代码卡/sideload/导出转发器生成.md](../../../网络流量/控制通道与远程任务/代码卡/sideload/导出转发器生成.md)| 解析原 DLL 导出表或 dumpbin 输出，生成 .def 转发代理并编译、校验全部为 Forwarder | D07、44 | 已交付 |
 
 ## `白加黑/com/`（R-C2X-230–232）
 
@@ -54,9 +54,9 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-230 | COM TreatAs 类重定向劫持<br>`白加黑/com/TreatAs类重定向劫持.md` | 写 HKCU CLSID TreatAs 与实现类 InprocServer32，使 CoCreateInstance 按 TreatAs 加载自备 DLL | D07、46 | 待交付 |
-| R-C2X-231 | 计划任务 COM 类覆盖劫持<br>`白加黑/com/计划任务类COM覆盖.md` | 备份后写 HKCU Schedule.Service CLSID InprocServer32，由非提权 COM 调用加载自备 DLL 并恢复 | D07、46 | 待交付 |
-| R-C2X-232 | Shell 扩展处理程序劫持<br>`白加黑/com/Shell扩展处理程序劫持.md` | 注册 HKCU 上下文菜单/图标处理程序 CLSID 与 InprocServer32，触发 explorer 加载自备 DLL 并清理 | D07、46 | 待交付 |
+| R-C2X-230 | COM TreatAs 类重定向劫持<br>[../../../网络流量/控制通道与远程任务/代码卡/com/TreatAs类重定向劫持.md](../../../网络流量/控制通道与远程任务/代码卡/com/TreatAs类重定向劫持.md)| 写 HKCU CLSID TreatAs 与实现类 InprocServer32，使 CoCreateInstance 按 TreatAs 加载自备 DLL | D07、46 | 已交付 |
+| R-C2X-231 | 计划任务 COM 类覆盖劫持<br>[../../../网络流量/控制通道与远程任务/代码卡/com/计划任务类COM覆盖.md](../../../网络流量/控制通道与远程任务/代码卡/com/计划任务类COM覆盖.md)| 备份后写 HKCU Schedule.Service CLSID InprocServer32，由非提权 COM 调用加载自备 DLL 并恢复 | D07、46 | 已交付 |
+| R-C2X-232 | Shell 扩展处理程序劫持<br>[../../../网络流量/控制通道与远程任务/代码卡/com/Shell扩展处理程序劫持.md](../../../网络流量/控制通道与远程任务/代码卡/com/Shell扩展处理程序劫持.md)| 注册 HKCU 上下文菜单/图标处理程序 CLSID 与 InprocServer32，触发 explorer 加载自备 DLL 并清理 | D07、46 | 已交付 |
 
 ## `白加黑/persist/`（R-C2X-233–241）
 
@@ -66,15 +66,15 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-233 | WMI 事件订阅持久化<br>`白加黑/persist/WMI事件订阅持久化.md` | 管理员用 Set-WmiInstance 创建 __EventFilter/CommandLineEventConsumer/绑定触发宿主并按序清理 | D07 | 待交付 |
-| R-C2X-234 | Run 键与启动文件夹启动链<br>`白加黑/persist/Run键与启动文件夹.md` | 写 HKCU Run 键并在启动文件夹创建 LNK 快捷方式指向自备宿主，附删除与残留核对 | D07 | 待交付 |
-| R-C2X-235 | IFEO Debugger 劫持<br>`白加黑/persist/IFEO调试器劫持.md` | 备份后设置 HKLM IFEO Debugger 指向自备调试器并启动自备宿主，附删除与恢复 | D07 | 待交付 |
-| R-C2X-236 | Winlogon Shell 与 Userinit 劫持<br>`白加黑/persist/Winlogon启动项修改.md` | 快照并备份后修改 Winlogon Userinit/Shell 追加自备宿主，附离线/注册表恢复 | D07 | 待交付 |
-| R-C2X-237 | 计划任务 COM 接口创建<br>`白加黑/persist/计划任务COM接口注册.md` | 用 ITaskService COM 接口创建登录/定时触发计划任务执行自备宿主，附 DeleteTask 清理 | D07 | 待交付 |
-| R-C2X-238 | 服务创建与自启动宿主组合<br>`白加黑/persist/服务创建与自启动宿主.md` | CreateService 创建自动服务指向自备宿主并上报服务状态，宿主启动后侧加载 DLL，附停止删除恢复 | D07、47 | 待交付 |
-| R-C2X-239 | BITS 任务通知命令持久化<br>`白加黑/persist/BITS任务通知命令.md` | 创建 BITS 下载作业并设置完成/错误通知命令行，由 BITS 服务在条件满足时拉起宿主并清理作业 | D07 | 待交付 |
-| R-C2X-240 | 打印处理器与监视器 DLL 白利用<br>`白加黑/persist/打印处理器与监视器DLL.md` | 在隔离机注册打印处理器/监视器 DLL 并重启 Spooler 触发 spoolsv 加载自备 DLL，附回滚 | D07 | 待交付 |
-| R-C2X-241 | AppInit_DLLs 与 AppCertDlls 测试卡<br>`白加黑/persist/AppInit与AppCert测试.md` | 在旧系统/关闭安全启动的隔离机设置 AppInit_DLLs 与 AppCertDlls 并启动 user32 进程验证加载与清理 | D07 | 待交付 |
+| R-C2X-233 | WMI 事件订阅持久化<br>[../../../网络流量/控制通道与远程任务/代码卡/persist/WMI事件订阅持久化.md](../../../网络流量/控制通道与远程任务/代码卡/persist/WMI事件订阅持久化.md)| 管理员用 Set-WmiInstance 创建 __EventFilter/CommandLineEventConsumer/绑定触发宿主并按序清理 | D07 | 已交付 |
+| R-C2X-234 | Run 键与启动文件夹启动链<br>[../../../网络流量/控制通道与远程任务/代码卡/persist/Run键与启动文件夹.md](../../../网络流量/控制通道与远程任务/代码卡/persist/Run键与启动文件夹.md)| 写 HKCU Run 键并在启动文件夹创建 LNK 快捷方式指向自备宿主，附删除与残留核对 | D07 | 已交付 |
+| R-C2X-235 | IFEO Debugger 劫持<br>[../../../网络流量/控制通道与远程任务/代码卡/persist/IFEO调试器劫持.md](../../../网络流量/控制通道与远程任务/代码卡/persist/IFEO调试器劫持.md)| 备份后设置 HKLM IFEO Debugger 指向自备调试器并启动自备宿主，附删除与恢复 | D07 | 已交付 |
+| R-C2X-236 | Winlogon Shell 与 Userinit 劫持<br>[../../../网络流量/控制通道与远程任务/代码卡/persist/Winlogon启动项修改.md](../../../网络流量/控制通道与远程任务/代码卡/persist/Winlogon启动项修改.md)| 快照并备份后修改 Winlogon Userinit/Shell 追加自备宿主，附离线/注册表恢复 | D07 | 已交付 |
+| R-C2X-237 | 计划任务 COM 接口创建<br>[../../../网络流量/控制通道与远程任务/代码卡/persist/计划任务COM接口注册.md](../../../网络流量/控制通道与远程任务/代码卡/persist/计划任务COM接口注册.md)| 用 ITaskService COM 接口创建登录/定时触发计划任务执行自备宿主，附 DeleteTask 清理 | D07 | 已交付 |
+| R-C2X-238 | 服务创建与自启动宿主组合<br>[../../../网络流量/控制通道与远程任务/代码卡/persist/服务创建与自启动宿主.md](../../../网络流量/控制通道与远程任务/代码卡/persist/服务创建与自启动宿主.md)| CreateService 创建自动服务指向自备宿主并上报服务状态，宿主启动后侧加载 DLL，附停止删除恢复 | D07、47 | 已交付 |
+| R-C2X-239 | BITS 任务通知命令持久化<br>[../../../网络流量/控制通道与远程任务/代码卡/persist/BITS任务通知命令.md](../../../网络流量/控制通道与远程任务/代码卡/persist/BITS任务通知命令.md)| 创建 BITS 下载作业并设置完成/错误通知命令行，由 BITS 服务在条件满足时拉起宿主并清理作业 | D07 | 已交付 |
+| R-C2X-240 | 打印处理器与监视器 DLL 白利用<br>[../../../网络流量/控制通道与远程任务/代码卡/persist/打印处理器与监视器DLL.md](../../../网络流量/控制通道与远程任务/代码卡/persist/打印处理器与监视器DLL.md)| 在隔离机注册打印处理器/监视器 DLL 并重启 Spooler 触发 spoolsv 加载自备 DLL，附回滚 | D07 | 已交付 |
+| R-C2X-241 | AppInit_DLLs 与 AppCertDlls 测试卡<br>[../../../网络流量/控制通道与远程任务/代码卡/persist/AppInit与AppCert测试.md](../../../网络流量/控制通道与远程任务/代码卡/persist/AppInit与AppCert测试.md)| 在旧系统/关闭安全启动的隔离机设置 AppInit_DLLs 与 AppCertDlls 并启动 user32 进程验证加载与清理 | D07 | 已交付 |
 
 ## `白加黑/verify/`（R-C2X-242–245、247）
 
@@ -84,11 +84,11 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-242 | 白加黑宿主选择核对脚本<br>`白加黑/verify/宿主选择核对脚本.md` | 只读扫描候选目录中 EXE 的签名、导入缺失 DLL、目录 ACL 与安全搜索配置，输出候选清单 CSV | D07 | 待交付 |
-| R-C2X-243 | 侧加载触发验证脚本<br>`白加黑/verify/侧加载触发验证.md` | 启动自备宿主并读取 Sysmon 7/11 事件判定 DLL 是否侧加载，按结果返回不同退出码 | D07、43 | 待交付 |
-| R-C2X-244 | 批量签名校验脚本<br>`白加黑/verify/批量签名校验.md` | 递归枚举目录样本并调用 Get-AuthenticodeSignature/WinVerifyTrust 分类签名状态、输出 CSV 与统计 | 无 | 待交付 |
-| R-C2X-245 | 自签测试 CA 链与测试签名策略配置<br>`白加黑/verify/自签测试CA链配置.md` | 生成自建根 CA 与代码签名叶证书，装入测试机 Root、签名程序并说明 testsigning 与回滚 | 无 | 待交付 |
-| R-C2X-247 | 白加黑演示环境清理与回滚脚本<br>`白加黑/verify/演示环境清理回滚.md` | 按清理清单逐项停止删除服务、任务、WMI、BITS、注册表与自备文件并输出校验日志 | 226–246 | 待交付 |
+| R-C2X-242 | 白加黑宿主选择核对脚本<br>[../../../网络流量/控制通道与远程任务/代码卡/verify/宿主选择核对脚本.md](../../../网络流量/控制通道与远程任务/代码卡/verify/宿主选择核对脚本.md)| 只读扫描候选目录中 EXE 的签名、导入缺失 DLL、目录 ACL 与安全搜索配置，输出候选清单 CSV | D07 | 已交付 |
+| R-C2X-243 | 侧加载触发验证脚本<br>[../../../网络流量/控制通道与远程任务/代码卡/verify/侧加载触发验证.md](../../../网络流量/控制通道与远程任务/代码卡/verify/侧加载触发验证.md)| 启动自备宿主并读取 Sysmon 7/11 事件判定 DLL 是否侧加载，按结果返回不同退出码 | D07、43 | 已交付 |
+| R-C2X-244 | 批量签名校验脚本<br>[../../../网络流量/控制通道与远程任务/代码卡/verify/批量签名校验.md](../../../网络流量/控制通道与远程任务/代码卡/verify/批量签名校验.md)| 递归枚举目录样本并调用 Get-AuthenticodeSignature/WinVerifyTrust 分类签名状态、输出 CSV 与统计 | 无 | 已交付 |
+| R-C2X-245 | 自签测试 CA 链与测试签名策略配置<br>[../../../网络流量/控制通道与远程任务/代码卡/verify/自签测试CA链配置.md](../../../网络流量/控制通道与远程任务/代码卡/verify/自签测试CA链配置.md)| 生成自建根 CA 与代码签名叶证书，装入测试机 Root、签名程序并说明 testsigning 与回滚 | 无 | 已交付 |
+| R-C2X-247 | 白加黑演示环境清理与回滚脚本<br>[../../../网络流量/控制通道与远程任务/代码卡/verify/演示环境清理回滚.md](../../../网络流量/控制通道与远程任务/代码卡/verify/演示环境清理回滚.md)| 按清理清单逐项停止删除服务、任务、WMI、BITS、注册表与自备文件并输出校验日志 | 226–246 | 已交付 |
 
 ## `白加黑/pack/`（R-C2X-246）
 
@@ -98,7 +98,7 @@
 
 | 编号 | 卡名与计划/实际相对路径 | 一句话用途 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-C2X-246 | 白加黑投递包构建脚本<br>`白加黑/pack/投递包构建脚本.md` | 按自备宿主与同名 DLL 目录布局生成 LNK、ZIP/ISO、SHA-256 与 manifest 证据清单 | D07、49 | 待交付 |
+| R-C2X-246 | 白加黑投递包构建脚本<br>[../../../网络流量/控制通道与远程任务/代码卡/pack/投递包构建脚本.md](../../../网络流量/控制通道与远程任务/代码卡/pack/投递包构建脚本.md)| 按自备宿主与同名 DLL 目录布局生成 LNK、ZIP/ISO、SHA-256 与 manifest 证据清单 | D07、49 | 已交付 |
 
 
 ## 维护约定

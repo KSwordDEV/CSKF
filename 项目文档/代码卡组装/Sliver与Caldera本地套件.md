@@ -13,7 +13,7 @@
 - 仅用于已授权隔离靶场或单机回环；不执行真实攻击，不连接真实目标；不写真实地址、真实域名、真实令牌与密钥。文中的 `127.0.0.1`、`8888`、`8080`、`8443`、`lab.test`、`<...>` 均为靶场示例或占位符。
 - 上游配置里的演示口令、API key 与 `encryption_key` 不是部署值；实验时改用本次临时生成的值，不提交、不入库、不写日志。
 - 库内 `Sliver/`、`Caldera/`、`Stockpile/` 是选定文件的静态归档（389 个文件，见 [校验清单.sha256](../../知识库/网络流量/控制通道与远程任务/校验清单.sha256)），不是完整可运行树：Sliver 归档缺 `implant/`、`Makefile` 等；Caldera 归档缺 `server.py`、`plugins/`、`app/api` 等。实际部署需按固定提交从上游取得完整源码或发行包，再用校验清单核对已归档文件。
-- 本文是文档核对与操作顺序说明，不是靶场实测记录；靶场执行后的原始输出按 [公共约定.md](公共约定.md)（D02）和 D17（`项目文档/代码卡组装/隔离靶场与证据规范.md`，待交付）留存，不写回本文件。
+- 本文是文档核对与操作顺序说明，不是靶场实测记录；靶场执行后的原始输出按 [公共约定.md](公共约定.md)（D02）和 D17（[隔离靶场与证据规范.md](隔离靶场与证据规范.md)，已交付）留存，不写回本文件。
 
 ## 一、对比总览
 
@@ -96,14 +96,14 @@
 | --- | --- | --- | --- |
 | R-C2X-03 | [Sliver HTTP C2 会话与信封编解码](../../知识库/网络流量/控制通道与远程任务/代码卡/sliver/HTTP会话与信封.md) | 已交付 | HTTP 监听会话识别、nonce 与编码器、请求体解码解密、protobuf 信封与响应写入的源码对照；其自检单元只做本机回环离线校验 |
 | R-C2X-04 | [Sliver DNS C2 标签编码与分片](../../知识库/网络流量/控制通道与远程任务/代码卡/sliver/DNS标签编码与分片.md) | 已交付 | DNSMessage 字段、Base32 标签切分、A/AAAA/TXT 应答、Start/Stop 偏移重组与 TTL 影响 |
-| R-C2X-75 | `sliver/mTLS会话与证书.md` | 待交付 | mTLS 监听、TLS 1.3 双向证书、`MUX/1` 前缀、yamux 与 74 字节签名信封 |
-| R-C2X-76 | `sliver/WireGuard通道.md` | 待交付 | WireGuard 监听、NetTUN 与隧道内信封收发 |
-| R-C2X-77 | `sliver/TCP分阶段载荷投递.md` | 待交付 | TCP stager 接入后写出 stage2 并关闭的流程与失败分支 |
-| R-C2X-78 | `sliver/C2Profile配置块.md` | 待交付 | `http-c2.json`、`server.yaml`、`c2profiles` 与 `generate` 选项；决定本配方第 4 步的 profile 取值 |
-| R-C2X-79 | `sliver/流量编码器与压缩.md` | 待交付 | 编码器编号、nonce 取模、gzip/base64 等形态变化 |
-| R-C2X-80 | `sliver/Protobuf信封与会话帧.md` | 待交付 | `Envelope`、`Register`/`Beacon`/`DNSMessage` 字段与消息类型 |
-| R-C2X-97 | `重定向器/SNI分流与TLS透传.md` | 待交付 | 可选的 nginx `stream` SNI 分流前置；只预读 SNI、不终止 TLS，适合给 Sliver HTTPS/mTLS 监听做本地入口对照 |
-| R-C2X-D05 | `知识库/网络流量/控制通道与远程任务/代码卡/sliver/源码对照与部署.md` | 待交付（认领中） | 固定提交的源码入口与本地部署说明；落盘后作为本节的部署依据 |
+| R-C2X-75 | [mTLS会话与证书.md](../../知识库/网络流量/控制通道与远程任务/代码卡/sliver/mTLS会话与证书.md) | 已交付 | mTLS 监听、TLS 1.3 双向证书、`MUX/1` 前缀、yamux 与 74 字节签名信封 |
+| R-C2X-76 | [WireGuard通道.md](../../知识库/网络流量/控制通道与远程任务/代码卡/sliver/WireGuard通道.md) | 已交付 | WireGuard 监听、NetTUN 与隧道内信封收发 |
+| R-C2X-77 | [TCP分阶段载荷投递.md](../../知识库/网络流量/控制通道与远程任务/代码卡/sliver/TCP分阶段载荷投递.md) | 已交付 | TCP stager 接入后写出 stage2 并关闭的流程与失败分支 |
+| R-C2X-78 | [C2Profile配置块.md](../../知识库/网络流量/控制通道与远程任务/代码卡/sliver/C2Profile配置块.md) | 已交付 | `http-c2.json`、`server.yaml`、`c2profiles` 与 `generate` 选项；决定本配方第 4 步的 profile 取值 |
+| R-C2X-79 | [流量编码器与压缩.md](../../知识库/网络流量/控制通道与远程任务/代码卡/sliver/流量编码器与压缩.md) | 已交付 | 编码器编号、nonce 取模、gzip/base64 等形态变化 |
+| R-C2X-80 | [Protobuf信封与会话帧.md](../../知识库/网络流量/控制通道与远程任务/代码卡/sliver/Protobuf信封与会话帧.md) | 已交付 | `Envelope`、`Register`/`Beacon`/`DNSMessage` 字段与消息类型 |
+| R-C2X-97 | [SNI分流与TLS透传.md](../../知识库/网络流量/控制通道与远程任务/代码卡/重定向器/SNI分流与TLS透传.md) | 已交付 | 可选的 nginx `stream` SNI 分流前置；只预读 SNI、不终止 TLS，适合给 Sliver HTTPS/mTLS 监听做本地入口对照 |
+| R-C2X-D05 | [源码对照与部署.md](../../知识库/网络流量/控制通道与远程任务/代码卡/sliver/源码对照与部署.md) | 已交付 | 固定提交的源码入口与本地部署说明；落盘后作为本节的部署依据 |
 
 ### 2.4 与自研 D03/D04 的不兼容点及适配方式
 
@@ -193,16 +193,16 @@
 | 编号 | 卡名与路径 | 状态 | 在本配方中的用途 |
 | --- | --- | --- | --- |
 | R-C2X-05 | [Caldera HTTP/DNS 接触点服务](../../知识库/网络流量/控制通道与远程任务/代码卡/caldera/HTTP接触点服务.md) | 已交付 | `contact_http.py` 的 `/beacon` Base64 JSON 心跳、`contact_dns.py` 的 QNAME/TXT 分片、`sleep` 与 `jitter`/`encryption` 字段辨析，以及标准库自检单元 |
-| R-C2X-81 | `caldera/TCP接触点.md` | 待交付 | 可选接触点对照：TCP 行 JSON 握手与 20 秒探活（本配方默认只开 HTTP/DNS） |
-| R-C2X-82 | `caldera/UDP接触点.md` | 待交付 | 可选接触点对照：UDP 数据报 JSON 与 `roger` 回执 |
-| R-C2X-83 | `caldera/WebSocket接触点.md` | 待交付 | 可选接触点对照：WebSocket 升级与路径前缀 |
-| R-C2X-84 | `caldera/FTP接触点.md` | 待交付 | 可选接触点对照：FTP 文件约定与心跳 |
-| R-C2X-85 | `caldera/Gist接触点.md` | 待交付 | 可选接触点对照：GitHub Gist 轮询（需测试租户，不在本地默认实验内） |
-| R-C2X-86 | `caldera/Slack接触点.md` | 待交付 | 可选接触点对照：Slack 轮询与删除（需测试租户，不在本地默认实验内） |
-| R-C2X-87 | `caldera/HTML接触点.md` | 待交付 | 可选接触点对照：`/weather` 页面模板与 base64 JSON 往返 |
-| R-C2X-88 | `caldera/Agent心跳与指令协议.md` | 待交付 | 首次注册、`sleep`/`watchdog`、`instructions` 与 `results` 字段对照；编写最小测试 agent 时以此为准 |
-| R-C2X-89 | `profile/Ability与payload配置.md` | 待交付 | ability YAML 字段、`cleanup`、`payloads` 与 `#{}` 变量替换；第 6 步自建 ability 的字段依据 |
-| R-C2X-D06 | `知识库/网络流量/控制通道与远程任务/代码卡/caldera/部署与contact对照.md` | 待交付（认领中） | 固定版本部署、各 `contact_*.py` 入口与配置键对照；落盘后作为本节的部署依据 |
+| R-C2X-81 | [TCP接触点.md](../../知识库/网络流量/控制通道与远程任务/代码卡/caldera/TCP接触点.md) | 已交付 | 可选接触点对照：TCP 行 JSON 握手与 20 秒探活（本配方默认只开 HTTP/DNS） |
+| R-C2X-82 | [UDP接触点.md](../../知识库/网络流量/控制通道与远程任务/代码卡/caldera/UDP接触点.md) | 已交付 | 可选接触点对照：UDP 数据报 JSON 与 `roger` 回执 |
+| R-C2X-83 | [WebSocket接触点.md](../../知识库/网络流量/控制通道与远程任务/代码卡/caldera/WebSocket接触点.md) | 已交付 | 可选接触点对照：WebSocket 升级与路径前缀 |
+| R-C2X-84 | [FTP接触点.md](../../知识库/网络流量/控制通道与远程任务/代码卡/caldera/FTP接触点.md) | 已交付 | 可选接触点对照：FTP 文件约定与心跳 |
+| R-C2X-85 | [Gist接触点.md](../../知识库/网络流量/控制通道与远程任务/代码卡/caldera/Gist接触点.md) | 已交付 | 可选接触点对照：GitHub Gist 轮询（需测试租户，不在本地默认实验内） |
+| R-C2X-86 | [Slack接触点.md](../../知识库/网络流量/控制通道与远程任务/代码卡/caldera/Slack接触点.md) | 已交付 | 可选接触点对照：Slack 轮询与删除（需测试租户，不在本地默认实验内） |
+| R-C2X-87 | [HTML接触点.md](../../知识库/网络流量/控制通道与远程任务/代码卡/caldera/HTML接触点.md) | 已交付 | 可选接触点对照：`/weather` 页面模板与 base64 JSON 往返 |
+| R-C2X-88 | [Agent心跳与指令协议.md](../../知识库/网络流量/控制通道与远程任务/代码卡/caldera/Agent心跳与指令协议.md) | 已交付 | 首次注册、`sleep`/`watchdog`、`instructions` 与 `results` 字段对照；编写最小测试 agent 时以此为准 |
+| R-C2X-89 | [Ability与payload配置.md](../../知识库/网络流量/控制通道与远程任务/代码卡/profile/Ability与payload配置.md) | 已交付 | ability YAML 字段、`cleanup`、`payloads` 与 `#{}` 变量替换；第 6 步自建 ability 的字段依据 |
+| R-C2X-D06 | [部署与contact对照.md](../../知识库/网络流量/控制通道与远程任务/代码卡/caldera/部署与contact对照.md) | 已交付 | 固定版本部署、各 `contact_*.py` 入口与配置键对照；落盘后作为本节的部署依据 |
 
 ### 3.4 与自研 D03/D04 的不兼容点及适配方式
 
