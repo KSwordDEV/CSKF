@@ -841,11 +841,6 @@
 
 | 编号 | 任务 | 交付重点 | 目标位置 | 状态 |
 | --- | --- | --- | --- | --- |
-| R-FRM-02 | 攻击模型对照表 | Cyber Kill Chain 7 阶段、Unified Kill Chain 18 阶段（Getting In/Hacking Through/Taking It Out）、ATT&CK 15 战术、PTES 7 阶段逐项映射 | `方法论/模型对照/模型映射.md` | 认领中（WangWei_CM，2026-12-23） |
-| R-FRM-03 | 测试标准原文与要点 | PTES 7 阶段、NIST SP 800-115 四阶段、OSSTMM 5 通道+RAV 的要点、原文出处与适用范围 | `方法论/测试标准/` | 认领中（WangWei_CM，2026-12-23） |
-| R-FRM-04 | TLPT 监管框架 | TIBER-EU 2025 版（准备/测试/收尾+TI 与紫队指南）、CBEST、STAR-FS、DORA TLPT 的流程、角色与交付模板 | `方法论/TLPT/` | 认领中（WangWei_CM，2026-12-23） |
-| R-FRM-05 | 应用安全标准目录 | WSTG 12 类、ASVS 5.0 17 章、API Top10 2023、LLM Top10 2025、MASVS 8 组的索引与到本库命令卡的映射 | `方法论/应用标准/` | 认领中（WangWei_CM，2026-12-23） |
-| R-FRM-06 | 认可与人才体系 | NICE 7 类、CSEC2017 8 领域、CISSP 8 域、CREST/SANS 红队课程与认证大纲对照 | `方法论/能力体系/` | 认领中（WangWei_CM，2026-12-23） |
 | R-ENG-04 | 红队度量与 KPI | 覆盖度、MTTD/MTTR、目标达成、可检测性、复测通过率与统计口径 | `方法论/筹划/度量.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-OPS-01 | C2 基础设施架构 | 重定向器、域名/证书分类、长驻与一次性设施隔离、失败切换与资产清单 | `方法论/基础设施/C2架构.md` | 认领中（WangWei_CM，2026-12-23） |
 | R-OPS-02 | 钓鱼与投递设施 | SPF/DKIM/DMARC、GoPhish、反向代理 AiTM、载荷托管与清理 | `方法论/基础设施/投递设施.md` | 认领中（WangWei_CM，2026-12-23） |
