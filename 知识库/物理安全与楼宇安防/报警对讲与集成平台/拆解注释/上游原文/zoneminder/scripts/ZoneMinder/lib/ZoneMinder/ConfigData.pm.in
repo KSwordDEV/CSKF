@@ -1,0 +1,4499 @@
+# ==========================================================================
+#
+# ZoneMinder Config Data Module
+# Copyright (C) 2001-2008  Philip Coombes
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+#
+# ==========================================================================
+#
+# This module contains the debug definitions and functions used by the rest
+# of the ZoneMinder scripts
+#
+package ZoneMinder::ConfigData;
+
+use 5.006;
+use strict;
+use warnings;
+
+require Exporter;
+require ZoneMinder::Base;
+
+our @ISA = qw(Exporter ZoneMinder::Base);
+
+# Items to export into callers namespace by default. Note: do not export
+# names by default without a very good reason. Use EXPORT_OK instead.
+# Do not simply export all your public functions/methods/constants.
+
+# This allows declaration   use ZoneMinder ':all';
+# If you do not need this, moving things directly into @EXPORT or @EXPORT_OK
+# will save memory.
+our %EXPORT_TAGS = (
+    data => [ qw(
+      %types
+      @options
+      %options_hash
+      dbValue
+      booleanValue
+      extendAuthHashSecret
+      ) ]
+    );
+push( @{$EXPORT_TAGS{all}}, @{$EXPORT_TAGS{$_}} ) foreach keys %EXPORT_TAGS;
+
+our @EXPORT_OK = ( @{ $EXPORT_TAGS{data} } );
+
+our @EXPORT = qw();
+
+our $VERSION = $ZoneMinder::Base::VERSION;
+
+# ==========================================================================
+#
+# Configuration Data
+#
+# ==========================================================================
+
+use Carp;
+
+our $configInitialised = 0;
+
+# Types
+our %types = (
+  string => {
+    db_type     => 'string',
+    hint        => 'string',
+    pattern     => qr|^(.+)$|,
+    format      => q( $1 )
+  },
+  alphanum => {
+    db_type     => 'string',
+    hint        => 'alphanumeric',
+    pattern     => qr|^([a-zA-Z0-9-_]+)$|,
+    format      => q( $1 )
+  },
+  text => {
+    db_type     => 'text',
+    hint        => 'free text',
+    pattern     => qr|^(.+)$|,
+    format      => q( $1 )
+  },
+  boolean => {
+    db_type     => 'boolean',
+    hint        => '1|0',
+    pattern     => qr|^([01])|,
+    check       => q( $1 ),
+    format      => q( $1 ? 1 : 0 )
+  },
+  integer => {
+    db_type     => 'integer',
+    hint        => 'integer',
+    pattern     => qr|^(\d+)$|,
+    format      => q( $1 )
+  },
+  decimal => {
+    db_type     => 'decimal',
+    hint        => 'decimal',
+    pattern     => qr|^(\d+(?:\.\d+)?)$|,
+    format      => q( $1 )
+  },
+  hexadecimal => {
+    db_type     => 'hexadecimal',
+    hint        => 'hexadecimal',
+    pattern     => qr|^(?:0x)?([0-9a-f]{1,8})$|,
+    format      => q( '0x'.$1 )
+  },
+  tristate => {
+    db_type     => 'string',
+    hint        => 'auto|yes|no',
+    pattern     => qr|^([ayn])|i, check=>q( $1 ),
+    format      => q( ($1 =~ /^y/) ? 'yes' : ($1 =~ /^n/ ? 'no' : 'auto' ) )
+  },
+  abs_path => {
+    db_type     => 'string',
+    hint        => '/absolute/path/to/somewhere',
+    pattern     => qr|^((?:/[^/]*)+?)/?$|,
+    format      => q( $1 )
+  },
+  rel_path => {
+    db_type     => 'string',
+    hint        => 'relative/path/to/somewhere',
+    pattern     => qr|^((?:[^/].*)?)/?$|,
+    format      => q( $1 )
+  },
+  directory => {
+    db_type     => 'string',
+    hint        => 'directory',
+    pattern     => qr|^([a-zA-Z0-9-_.]+)$|,
+    format      => q( $1 )
+  },
+  file => {
+    db_type     => 'string',
+    hint        => 'filename',
+    pattern     => qr|^([a-zA-Z0-9-_.]+)$|,
+    format      => q( $1 )
+  },
+  hostname => {
+    db_type     => 'string',
+    hint        => 'host.your.domain',
+    pattern     => qr|^([a-zA-Z0-9_.-]+)$|,
+    format      => q( $1 )
+  },
+  url => {
+    db_type     => 'string',
+    hint        => 'http://host.your.domain/',
+    pattern     => qr|^(?:http://)?(.+)$|,
+    format      => q( 'http://'.$1 )
+  },
+  email => {
+    db_type     => 'string',
+    hint        => 'your.name@your.domain',
+    pattern     => qr|^([a-zA-Z0-9_.-]+)\@([a-zA-Z0-9_.-]+)$|,
+    format      => q( $1\@$2 )
+  },
+  password => {
+    db_type     => 'password',
+    hint        => 'password',
+    pattern      => qr|^(.+)$|,
+    format      => q($1)
+  },
+  timezone => {
+    db_type     => 'string',
+    hint        => 'America/Toronto',
+    pattern      => qr|^(.+)$|,
+    format      => q($1)
+  }
+);
+
+our @options = (
+  {
+    name        => 'ZM_SKIN_DEFAULT',
+    default     => 'classic',
+    description => 'Default skin used by web interface',
+
+    help        => q`
+      ZoneMinder allows the use of many different web interfaces.
+      This option allows you to set the default skin used by the
+      website. Users can change their skin later, this merely sets
+      the default.
+      `,
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_CSS_DEFAULT',
+    default     => 'base',
+    description => 'Default set of css files used by web interface',
+    help        => q`
+      ZoneMinder allows the use of many different web interfaces, and
+      some skins allow the use of different set of CSS files to
+      control the appearance. This option allows you to set the
+      default set of css files used by the website.  Users can change
+      their css later, this merely sets the default.
+      `,
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_BANDWIDTH_DEFAULT',
+    default     => 'high',
+    description => 'Default setting for bandwidth profile used by web interface',
+    help        => q`The classic skin for ZoneMinder has different
+      profiles to use for low, medium, or high bandwidth connections.
+      `,
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_LANG_DEFAULT',
+    default     => 'en_gb',
+    description => 'Default language used by web interface',
+    help        => q`
+      ZoneMinder allows the web interface to use languages other than
+      English if the appropriate language file has been created and
+      is present. This option allows you to change the default
+      language that is used from the shipped language, British
+      English, to another language
+      `,
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_LOCALE_DEFAULT',
+    default     => '',
+    description => 'Default locale used when formatting date/time strings',
+    help        => q`ZoneMinder will default to the system set locale. This
+      option allows to override it. The locale is used to determine the format
+      string used when formatting dates and times.
+      `,
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_DATE_FORMAT_PATTERN',
+    default     => '',
+    description => 'Date format override',
+    help        => q`Pattern to use to override the format string used for dates.
+      Leave it empty to use the defaults for the set locale.
+      See [unicode-org](https://unicode-org.github.io/icu/userguide/format_parse/datetime/) for values.
+      `,
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_TIME_FORMAT_PATTERN',
+    default     => '',
+    description => 'Time format override',
+    help        => q`Pattern to use to override the format string used for times without dates.
+      Leave it empty to use the defaults for the set locale.
+      See [unicode-org](https://unicode-org.github.io/icu/userguide/format_parse/datetime/) for values.
+      `,
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_DATETIME_FORMAT_PATTERN',
+    default     => '',
+    description => 'Date/time format override',
+    help        => q`Pattern to use to override the format string used for dates
+      and times. Leave it empty to use the defaults for the set locale.
+      See [unicode-org](https://unicode-org.github.io/icu/userguide/format_parse/datetime/) for values.
+      `,
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_OPT_USE_AUTH',
+    default     => '1',
+    description => 'Authenticate user logins to ZoneMinder',
+    help        => q`
+      ZoneMinder can run in two modes. The default mode enables user
+      accounts with varying sets of permissions. Users must login or
+      authenticate to access ZoneMinder and are limited by their
+      defined permissions. The other is an entirely unauthenticated
+      mode where anyone who can reach ZoneMinder, including any web
+      page opened in a browser on the same network, can perform all
+      tasks. Only turn this off where access to the web server is
+      limited in other ways.
+      `,
+    type        => $types{boolean},
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_PASSWORD_MIN_LENGTH',
+    default     => '8',
+    description => 'Minimum length of a new password',
+    help        => q`
+      A password set from now on, on the user page, through the API or
+      at login, must have at least this many characters. Existing
+      passwords keep working. Length does more for a password than
+      rules about character classes, which lead people to predictable
+      variations, so there is no setting for those. 0 turns the check
+      off; the password admin is refused whatever this says.
+      `,
+    type        => $types{integer},
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_AUTH_TYPE',
+    default     => 'builtin',
+    description => 'What is used to authenticate ZoneMinder users',
+    help        => q`
+      ZoneMinder can use two methods to authenticate users when
+      running in authenticated mode. The first is a builtin method
+      where ZoneMinder provides facilities for users to log in and
+      maintains track of their identity. The second method allows
+      interworking with other methods such as http basic
+      authentication which passes an independently authentication
+      'remote' user via http. In this case ZoneMinder would use the
+      supplied user without additional authentication provided such a
+      user is configured in ZoneMinder.
+      `,
+    requires    => [ { name=>'ZM_OPT_USE_AUTH', value=>'1' } ],
+    type        => {
+      db_type     => 'string',
+      hint        => 'builtin|remote',
+      pattern     => qr|^([br])|i,
+      format      => q( $1 =~ /^b/ ? 'builtin' : 'remote' )
+    },
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_CASE_INSENSITIVE_USERNAMES',
+    default     => '0',
+    description => 'Case insensitive username authentication',
+    help        => q`
+      This option makes usernames case insensitive when
+      authenticating.
+      `,
+    requires    => [ { name=>'ZM_OPT_USE_AUTH', value=>'1' } ],
+    type        => $types{boolean},
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_AUTH_RELAY',
+    default     => 'hashed',
+    description => 'Method used to relay authentication information (plain is deprecated)',
+    help        => q`
+      When ZoneMinder is running in authenticated mode it can pass
+      user details between the web pages and the back end processes.
+      There are two methods for doing this. This first is to use a
+      time limited hashed string which contains no direct username or
+      password details, the second method is to pass the username and
+      passwords around in plaintext. You can also switch off
+      authentication relaying if your system is isolated in other ways.
+      The plain method is deprecated: it keeps the user's password in
+      the web session and puts it in every stream, video and
+      multi-server URL. Use hashed, with ZM_AUTH_HASH_SECRET set to a
+      unique value. Multi-server installs that use plain must move to
+      hashed.
+      `,
+    requires    => [ { name=>'ZM_OPT_USE_AUTH', value=>'1' } ],
+    type        => {
+      db_type     => 'string',
+      hint        => 'hashed|plain|none',
+      pattern     => qr|^([hpn])|i,
+      format      => q( ($1 =~ /^h/) ? 'hashed' : ($1 =~ /^p/ ? 'plain' : 'none' ) )
+    },
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_AUTH_HASH_SECRET',
+    default     => '...Change me to something unique...',
+    description => 'Secret for encoding hashed authentication information',
+    help        => q`
+      When ZoneMinder is running in hashed authenticated mode it is
+      necessary to generate hashed strings containing encrypted
+      sensitive information such as usernames and password. Although
+      these string are reasonably secure the addition of a random
+      secret increases security substantially. It is also the key
+      for API tokens, so it must be at least 32 characters long.
+      `,
+    requires    => [
+      { name=>'ZM_OPT_USE_AUTH', value=>'1' },
+      { name=>'ZM_AUTH_RELAY', value=>'hashed' }
+    ],
+    type        => $types{string},
+    private     => 1,
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_AUTH_HASH_IPS',
+    default     => '0',
+    description => 'Include IP addresses in the authentication hash',
+    help        => q`
+      When ZoneMinder is running in hashed authenticated mode it can
+      optionally include the requesting IP address in the resultant
+      hash. This adds an extra level of security as only requests
+      from that address may use that authentication key. However in
+      some circumstances, such as access over mobile networks, the
+      requesting address can change for each request which will cause
+      most requests to fail. This option allows you to control
+      whether IP addresses are included in the authentication hash on
+      your system. If you experience intermittent problems with
+      authentication, switching this option off may help.
+      `,
+    requires    => [
+      { name=>'ZM_OPT_USE_AUTH', value=>'1' },
+      { name=>'ZM_AUTH_RELAY', value=>'hashed' }
+    ],
+    type        => $types{boolean},
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_AUTH_TRUSTED_PROXIES',
+    default     => '',
+    description => 'Reverse proxy addresses whose X-Forwarded-For header is trusted',
+    help        => q`
+      A comma or space separated list of the exact IP addresses of
+      reverse proxies in front of ZoneMinder, for example 127.0.0.1.
+      X-Forwarded-For is only used to determine the client address,
+      as bound into the authentication hash by ZM_AUTH_HASH_IPS, when
+      the request arrives directly from one of these addresses. The
+      header is then read from the right, skipping any listed proxies,
+      so values a client adds itself are not used. When empty, the
+      default, the header is ignored and the connecting address is
+      always used; a client could otherwise choose the address its
+      hash is bound to. If ZM_AUTH_HASH_IPS is on behind a reverse
+      proxy, list the proxy here or every client will appear to come
+      from the proxy address.
+      `,
+    type        => $types{string},
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_AUTH_HASH_TTL',
+    default     => '2',
+    description => 'The number of hours that an authentication hash is valid for.',
+    help        => q`
+      The default has traditionally been 2 hours. A new hash will
+      automatically be regenerated at half this value.
+      `,
+    requires    => [
+      { name=>'ZM_OPT_USE_AUTH', value=>'1' },
+      { name=>'ZM_AUTH_RELAY', value=>'hashed' }
+    ],
+    type        => $types{integer},
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_AUTH_HASH_LOGINS',
+    default     => '1',
+    description => 'Allow login by authentication hash',
+    help        => q`
+      The normal process for logging into ZoneMinder is via the login
+      screen with username and password. In some circumstances it may
+      be desirable to allow access directly to one or more pages, for
+      instance from a third party application. If this option is
+      enabled then adding an 'auth' parameter to any request will
+      include a shortcut login bypassing the login screen, if not
+      already logged in. As authentication hashes are time and,
+      optionally, IP limited this can allow short-term access to
+      ZoneMinder screens from other web pages etc. In order to use
+      this the calling application will have to generate the
+      authentication hash itself and ensure it is valid. If you use
+      this option you should ensure that you have modified the
+      ZM_AUTH_HASH_SECRET to something unique to your system.
+      `,
+    requires    => [
+      { name=>'ZM_OPT_USE_AUTH', value=>'1' },
+      { name=>'ZM_AUTH_RELAY', value=>'hashed' }
+    ],
+    type        => $types{boolean},
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_RTSP2WEB_PATH',
+    default     => '',
+    description => 'URL for RTSP2Web port.',
+    help        => q`This value points to the location of the RTSP2Web
+      install, including username and password. If left blank, this
+      will default to demo:demo@127.0.0.1:8083
+      port 8083.
+      `,
+    type        => $types{string},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_GO2RTC_PATH',
+    default     => '',
+    description => 'URL for Go2RTC API.',
+    help        => q`This value points to the location of the Go2RTC API
+    install, including username and password, for example
+    http://localhost:1984. Go2RTC serves its API under /api; that suffix
+    may be included or left off. zmc uses the username and password;
+    browsers get the URL without them. To check ZoneMinder's per-monitor
+    permissions on live streams, serve go2rtc through the web server as
+    described in the installation guide's go2rtc page.
+    `,
+    type        => $types{string},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_JANUS_SECRET',
+    default     => '',
+    description => 'Password for Janus streaming administration.',
+    help        => q`This value should be set to a secure password,
+      and match the admin_key value in janus.plugin.streaming.config.
+      `,
+    type        => $types{string},
+    private     => 1,
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_JANUS_PATH',
+    default     => '',
+    description => 'URL for Janus HTTP/S port',
+    help        => q`Janus requires HTTP/S communication to administer
+      and initiate h.264 streams. If left blank, this will default to
+      the ZM hostname, port 8088/janus. This setting is particularly
+      useful for putting janus behind a reverse proxy.
+      `,
+    type        => $types{string},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_ENABLE_CSRF_MAGIC',
+    default     => '1',
+    description => 'Enable csrf-magic library',
+    help        => q`
+      CSRF stands for Cross-Site Request Forgery which, under specific
+      circumstances, can allow an attacker to perform any task your
+      ZoneMinder user account has permission to perform. To accomplish
+      this, the attacker must write a very specific web page and get
+      you to navigate to it, while you are logged into the ZoneMinder
+      web console at the same time. Enabling ZM_ENABLE_CSRF_MAGIC will
+      help mitigate these kinds of attacks.
+      `,
+    type        => $types{boolean},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_OPT_USE_API',
+    default     => '1',
+    description => 'Enable ZoneMinder APIs',
+    help        => q`
+      ZoneMinder now features a new API using which 3rd party
+      applications can interact with ZoneMinder data. It is
+      STRONGLY recommended that you enable authentication along
+      with APIs. Note that the APIs return sensitive data like
+      Monitor access details which are configured as JSON objects.
+      Which is why we recommend you enabling authentication, especially
+      if you are exposing your ZM instance on the Internet.
+      `,
+    type        => $types{boolean},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_OPT_USE_LEGACY_API_AUTH',
+    default     => '1',
+    description => 'Enable legacy API authentication',
+    help        => q`
+      Starting version 1.34.0, ZoneMinder uses a more secure 
+      Authentication mechanism using JWT tokens. Older versions used a less secure MD5 based auth hash. It is recommended you turn this off after you are sure you don't need it. If you are using a 3rd party app that relies on the older API auth mechanisms, you will have to update that app if you turn this off. Note that zmNinja 1.3.057 onwards supports the new token system
+      `,
+    type        => $types{boolean},
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_OPT_USE_EVENTNOTIFICATION',
+    default     => '0',
+    description => 'Enable 3rd party Event Notification Server',
+    help        => q`
+      zmeventnotification is a 3rd party event notification server
+      that is used to get notifications for alarms detected by ZoneMinder
+      in real time. zmNinja requires this server for push notifications to
+      mobile phones. This option only enables the server if its already installed.
+      Please visit the [zmeventserver project site](https://github.com/pliablepixels/zmeventserver)
+      for installation instructions.
+      `,
+    type        => $types{boolean},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_OPT_USE_REMEMBER_ME',
+    default     => 'None',
+    description => 'Show a "Remember Me" option on the login page',
+    help        => q`
+      Controls whether a "Remember Me" checkbox appears on the login page.
+      None: No checkbox is shown. Sessions always persist for ZM_COOKIE_LIFETIME.
+      Yes: Checkbox is shown and checked by default. Users may uncheck it for a session-only cookie.
+      No: Checkbox is shown and unchecked by default. Users may check it to persist the session.
+      `,
+    requires    => [ { name=>'ZM_OPT_USE_AUTH', value=>'1' } ],
+    type        => {
+      db_type     => 'string',
+      hint        => 'None|Yes|No',
+      pattern     => qr|^([YyNn])|i,
+      format      => q( $1 )
+    },
+    category    => 'auth',
+  },
+  # Google reCaptcha settings
+  {
+    name        => 'ZM_OPT_USE_GOOG_RECAPTCHA',
+    default     => '0',
+    description => 'Add Google reCaptcha to login page',
+    help        => q`
+      This option allows you to include a google
+      reCaptcha validation at login. This means in addition to providing
+      a valid usernane and password, you will also have to
+      pass the reCaptcha test. Please note that enabling this
+      option results in the zoneminder login page reach out
+      to google servers for captcha validation. Also please note
+      that enabling this option will break 3rd party clients
+      like zmNinja and zmView as they also need to login to ZoneMinder
+      and they will fail the reCaptcha test.
+      `,
+    requires    => [
+                     {name=>'ZM_OPT_USE_AUTH', value=>'1'}
+                   ],
+    type        => $types{boolean},
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_OPT_GOOG_RECAPTCHA_SITEKEY',
+    description => 'Your recaptcha site-key',
+    help        => q`You need to generate your keys from
+      the Google reCaptcha website.
+      Please refer to the [recaptcha project site](https://www.google.com/recaptcha/)
+      for more details.
+      `,
+    requires    => [
+                     {name=>'ZM_OPT_USE_GOOG_RECAPTCHA', value=>'1'}
+                   ],
+    type        => $types{string},
+    private     => 1,
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_OPT_GOOG_RECAPTCHA_SECRETKEY',
+    default     => '...Insert your recaptcha secret-key here...',
+    description => 'Your recaptcha secret-key',
+    help        => q`You need to generate your keys from
+      the Google reCaptcha website.
+      Please refer to the [recaptcha project site](https://www.google.com/recaptcha/)
+      for more details.
+      `,
+    requires    => [
+                     {name=>'ZM_OPT_USE_GOOG_RECAPTCHA', value=>'1'}
+                   ],
+    type        => $types{string},
+    private     => 1,
+    category    => 'auth',
+  },
+  {
+    name        =>  'ZM_OPT_USE_GEOLOCATION',
+    description =>  'Add geolocation features to ZoneMinder.',
+    help        =>  'Whether or not to enable Latitude/Longitude settings on Monitors and enable mapping options.',
+    type        =>  $types{boolean},
+    category    =>  'system',
+  },
+  {
+    name        =>  'ZM_OPT_GEOLOCATION_TILE_PROVIDER',
+    description =>  'Tile provider to use for maps.',
+    help        =>  'OpenStreetMaps does not itself provide the images to use in the map. There are many to choose from.  Mapbox.com is one example that offers free tiles and has been tested during development of this feature.',
+    requires    =>  [
+                     {name=>'ZM_OPT_USE_GEOLOCATION', value=>'1'}
+                   ],
+    type        => $types{string},
+    category    => 'system',
+  },
+  {
+    name        =>  'ZM_OPT_GEOLOCATION_ACCESS_TOKEN',
+    description =>  'Access Token for the tile provider used for maps.',
+    help        =>  'OpenStreetMaps does not itself provide the images to use in the map. There are many to choose from.  Mapbox.com is one example that offers free tiles and has been tested during development of this feature. You must go to mapbox.com and sign up and get an access token and cutnpaste it here.',
+    requires    =>  [
+                     {name=>'ZM_OPT_USE_GEOLOCATION', value=>'1'}
+                   ],
+    type        => $types{string},
+    category    => 'system',
+  },
+  {
+    name        =>  'ZM_SYSTEM_SHUTDOWN',
+    default     =>  '0',
+    description =>  'Allow Admin users to power off or restart the system from the ZoneMinder UI.',
+    help        =>  'The system will need to have sudo installed and the following added to /etc/sudoers~~
+    ~~
+    @ZM_WEB_USER@ ALL=NOPASSWD: /sbin/shutdown~~
+    ~~
+      to perform the shutdown or reboot',
+    type      =>  $types{boolean},
+    category  =>  'system',
+  },
+  {
+    name        =>  'ZM_FEATURES_SNAPSHOTS',
+    default     =>  '0',
+    description =>  'Enable snapshot functionality.',
+    help        =>  'Snapshots are a collection of events.  They can be created using the snapshot button in montage view.  All visible monitors will have a short event created, archived and added to the Snapshot.',
+    type      =>  $types{boolean},
+    category  =>  'web',
+  },
+  {
+    name        => 'ZM_USE_DEEP_STORAGE',
+    default     => '1',
+    description => 'Use a deep filesystem hierarchy for events',
+    help        => q`
+      This option is now the default for new ZoneMinder systems and
+      should not be changed. Previous versions of ZoneMinder stored
+      all events for a monitor under one folder. Enabling
+      USE_DEEP_STORAGE causes ZoneMinder to store events under a
+      folder structure that follows year/month/day/hour/min/second.
+      Storing events this way avoids the limitation of storing more
+      than 32k files in a single folder inherent in some filesystems.
+      It is important to note that you cannot simply change this
+      option. You must stop zoneminder, enable USE_DEEP_STORAGE, and
+      then run "sudo zmupdate.pl --migrate-events". FAILURE TO DO
+      SO WILL RESULT IN LOSS OF YOUR DATA! Consult the ZoneMinder
+      WiKi for further details.
+      `,
+    type        => $types{boolean},
+    category    => 'hidden',
+  },
+  {
+    name        => 'ZM_COLOUR_JPEG_FILES',
+    default     => '0',
+    description => 'Colourise greyscale JPEG files',
+    help        => q`
+      Cameras that capture in greyscale can write their captured
+      images to jpeg files with a corresponding greyscale colour
+      space. This saves a small amount of disk space over colour
+      ones. However some tools such as ffmpeg either fail to work
+      with this colour space or have to convert it beforehand.
+      Setting this option to yes uses up a little more space but
+      makes creation of MPEG files much faster.
+      `,
+    type        => $types{boolean},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_ADD_JPEG_COMMENTS',
+    default     => '0',
+    description => 'Add jpeg timestamp annotations as file header comments',
+    help        => q`
+      JPEG files may have a number of extra fields added to the file
+      header. The comment field may have any kind of text added. This
+      options allows you to have the same text that is used to
+      annotate the image additionally included as a file header
+      comment. If you archive event images to other locations this
+      may help you locate images for particular events or times if
+      you use software that can read comment headers.
+      `,
+    type        => $types{boolean},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_JPEG_FILE_QUALITY',
+    default     => '70',
+    description => 'Set the JPEG quality setting for the saved event files (1-100)',
+    help        => q`
+      When ZoneMinder detects an event it will save the images
+      associated with that event to files. These files are in the
+      JPEG format and can be viewed or streamed later. This option
+      specifies what image quality should be used to save these
+      files. A higher number means better quality but less
+      compression so will take up more disk space and take longer to
+      view over a slow connection. By contrast a low number means
+      smaller, quicker to view, files but at the price of lower
+      quality images. This setting applies to all images written
+      except if the capture image has caused an alarm and the alarm
+      file quality option is set at a higher value when that is used
+      instead.
+      `,
+    type        => $types{integer},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_JPEG_ALARM_FILE_QUALITY',
+    default     => '0',
+    description => 'Set the JPEG quality setting for the saved event files during an alarm (1-100)',
+    help        => q`
+      This value is equivalent to the regular jpeg file quality
+      setting above except that it only applies to images saved while
+      in an alarm state and then only if this value is set to a
+      higher quality setting than the ordinary file setting. If set
+      to a lower value then it is ignored. Thus leaving it at the
+      default of 0 effectively means to use the regular file quality
+      setting for all saved images. This is to prevent accidentally
+      saving important images at a worse quality setting.
+      `,
+    type        => $types{integer},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_JPEG_STREAM_QUALITY',
+    default     => '70',
+    description => q`Set the JPEG quality setting for the streamed 'live' images (1-100)`,
+    help        => q`
+      When viewing a 'live' stream for a monitor ZoneMinder will grab
+      an image from the buffer and encode it into JPEG format before
+      sending it. This option specifies what image quality should be
+      used to encode these images. A higher number means better
+      quality but less compression so will take longer to view over a
+      slow connection. By contrast a low number means quicker to view
+      images but at the price of lower quality images. This option
+      does not apply when viewing events or still images as these are
+      usually just read from disk and so will be encoded at the
+      quality specified by the previous options.
+      `,
+    type        => $types{integer},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_MPEG_TIMED_FRAMES',
+    default     => '1',
+    description => 'Tag video frames with a timestamp for more realistic streaming',
+    help        => q`
+      When using streamed MPEG based video, either for live monitor
+      streams or events, ZoneMinder can send the streams in two ways.
+      If this option is selected then the timestamp for each frame,
+      taken from it's capture time, is included in the stream. This
+      means that where the frame rate varies, for instance around an
+      alarm, the stream will still maintain it's 'real' timing. If
+      this option is not selected then an approximate frame rate is
+      calculated and that is used to schedule frames instead. This
+      option should be selected unless you encounter problems with
+      your preferred streaming method.
+      `,
+    type        => $types{boolean},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_MPEG_LIVE_FORMAT',
+    default     => 'swf',
+    description => q`What format 'live' video streams are played in`,
+    help        => q`
+      When using MPEG mode ZoneMinder can output live video. However
+      what formats are handled by the browser varies greatly between
+      machines. This option allows you to specify a video format
+      using a file extension format, so you would just enter the
+      extension of the file type you would like and the rest is
+      determined from that. The default of 'asf' works well under
+      Windows with Windows Media Player but I'm currently not sure
+      what, if anything, works on a Linux platform. If you find out
+      please let me know! If this option is left blank then live
+      streams will revert to being in motion jpeg format
+      `,
+    type        => $types{string},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_MPEG_REPLAY_FORMAT',
+    default     => 'swf',
+    description => q`What format 'replay' video streams are played in`,
+    help        => q`
+      When using MPEG mode ZoneMinder can replay events in encoded
+      video format. However what formats are handled by the browser
+      varies greatly between machines. This option allows you to
+      specify a video format using a file extension format, so you
+      would just enter the extension of the file type you would like
+      and the rest is determined from that. The default of 'asf'
+      works well under Windows with Windows Media Player and 'mpg',
+      or 'avi' etc should work under Linux. If you know any more then
+      please let me know! If this option is left blank then live
+      streams will revert to being in motion jpeg format
+      `,
+    type        => $types{string},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_RAND_STREAM',
+    default     => '1',
+    description => 'Add a random string to prevent caching of streams',
+    help        => q`
+      Some browsers can cache the streams used by ZoneMinder. In
+      order to prevent this a harmless random string can be appended
+      to the url to make each invocation of the stream appear unique.
+      `,
+    type        => $types{boolean},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_TIMESTAMP_ON_CAPTURE',
+    default     => '1',
+    description => 'Timestamp images as soon as they are captured',
+    help        => q`
+      ZoneMinder can add a timestamp to images in two ways. The
+      default method, when this option is set, is that each image is
+      timestamped immediately when captured and so the image held in
+      memory is marked right away. The second method does not
+      timestamp the images until they are either saved as part of an
+      event or accessed over the web. The timestamp used in both
+      methods will contain the same time as this is preserved along
+      with the image. The first method ensures that an image is
+      timestamped regardless of any other circumstances but will
+      result in all images being timestamped even those never saved
+      or viewed. The second method necessitates that saved images are
+      copied before being saved otherwise two timestamps perhaps at
+      different scales may be applied. This has the (perhaps)
+      desirable side effect that the timestamp is always applied at
+      the same resolution so an image that has scaling applied will
+      still have a legible and correctly scaled timestamp.
+      `,
+    type        => $types{boolean},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_TIMESTAMP_CODE_CHAR',
+    default     => '%',
+    description => 'Character to used to identify timestamp codes',
+    help        => q`
+      There are a few codes one can use to tell ZoneMinder to insert
+      data into the timestamp of each image. Traditionally, the
+      percent (%) character has been used to identify these codes since
+      the current character codes do not conflict with the strftime
+      codes, which can also be used in the timestamp. While this works
+      well for Linux, this does not work well for BSD operating systems.
+      Changing the default character to something else, such as an
+      exclamation point (!), resolves the issue. Note this only affects
+      the timestamp codes built into ZoneMinder. It has no effect on
+      the family of strftime codes one can use.
+      `,
+    type        => $types{string},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_TIMEZONE',
+    default     =>  '',
+    description => 'The timezone that php should use.',
+    help        => q`
+      This should be set equal to the system timezone of the mysql server`,
+    type  =>  $types{timezone},
+    category => 'system',
+  },
+  {
+    name        => 'ZM_CPU_EXTENSIONS',
+    default     => '1',
+    description => 'Use advanced CPU extensions to increase performance',
+    help        => q`
+      When advanced processor extensions such as SSE2 or SSSE3 are
+      available, ZoneMinder can use them, which should increase
+      performance and reduce system load. Enabling this option on
+      processors that do not support the advanced processors
+      extensions used by ZoneMinder is harmless and will have no
+      effect.
+      `,
+    type        => $types{boolean},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_FAST_IMAGE_BLENDS',
+    default     => '1',
+    description => 'Use a fast algorithm to blend the reference image',
+    help        => q`
+      To detect alarms ZoneMinder needs to blend the captured image
+      with the stored reference image to update it for comparison
+      with the next image. The reference blend percentage specified
+      for the monitor controls how much the new image affects the
+      reference image. There are two methods that are available for
+      this. If this option is set then fast calculation which does
+      not use any multiplication or division is used. This
+      calculation is extremely fast, however it limits the possible
+      blend percentages to 50%, 25%, 12.5%, 6.25%, 3.25% and 1.5%.
+      Any other blend percentage will be rounded to the nearest
+      possible one. The alternative is to switch this option off
+      and use standard blending instead, which is slower.
+      `,
+    type        => $types{boolean},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_OPT_ADAPTIVE_SKIP',
+    default     => '1',
+    description => 'Should frame analysis try and be efficient in skipping frames',
+    help        => q`
+      In previous versions of ZoneMinder the analysis daemon would
+      attempt to keep up with the capture daemon by processing the
+      last captured frame on each pass. This would sometimes have the
+      undesirable side-effect of missing a chunk of the initial
+      activity that caused the alarm because the pre-alarm frames
+      would all have to be written to disk and the database before
+      processing the next frame, leading to some delay between the
+      first and second event frames. Setting this option enables a
+      newer adaptive algorithm where the analysis daemon attempts to
+      process as many captured frames as possible, only skipping
+      frames when in danger of the capture daemon overwriting yet to
+      be processed frames. This skip is variable depending on the
+      size of the ring buffer and the amount of space left in it.
+      Enabling this option will give you much better coverage of the
+      beginning of alarms whilst biasing out any skipped frames
+      towards the middle or end of the event. However you should be
+      aware that this will have the effect of making the analysis
+      daemon run somewhat behind the capture daemon during events and
+      for particularly fast rates of capture it is possible for the
+      adaptive algorithm to be overwhelmed and not have time to react
+      to a rapid build up of pending frames and thus for a buffer
+      overrun condition to occur.
+      `,
+    type        => $types{boolean},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_MAX_SUSPEND_TIME',
+    default     => '30',
+    description => 'Maximum time that a monitor may have motion detection suspended',
+    help        => q`
+      ZoneMinder allows monitors to have motion detection to be
+      suspended, for instance while panning a camera. Ordinarily this
+      relies on the operator resuming motion detection afterwards as
+      failure to do so can leave a monitor in a permanently suspended
+      state. This setting allows you to set a maximum time which a
+      camera may be suspended for before it automatically resumes
+      motion detection. This time can be extended by subsequent
+      suspend indications after the first so continuous camera
+      movement will also occur while the monitor is suspended.
+      `,
+    type        => $types{integer},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_HTTP_VERSION',
+    default     => '1.0',
+    description => 'The version of HTTP that ZoneMinder will use to connect',
+    help        => q`
+      ZoneMinder can communicate with network cameras using either of
+      the HTTP/1.1 or HTTP/1.0 standard. A server will normally fall
+      back to the version it supports with no problem so this should
+      usually by left at the default. However it can be changed to
+      HTTP/1.0 if necessary to resolve particular issues.
+      `,
+    type        => {
+      db_type     => 'string',
+      hint        => '1.1|1.0',
+      pattern     => qr|^(1\.[01])$|,
+      format      => q( $1?$1:'' )
+    },
+    category    => 'network',
+  },
+  {
+    name        => 'ZM_HTTP_UA',
+    default     => 'ZoneMinder',
+    description => 'The user agent that ZoneMinder uses to identify itself',
+    help        => q`
+      When ZoneMinder communicates with remote cameras it will
+      identify itself using this string and it's version number. This
+      is normally sufficient, however if a particular cameras expects
+      only to communicate with certain browsers then this can be
+      changed to a different string identifying ZoneMinder as
+      Internet Explorer or Netscape etc.
+      `,
+    type        => $types{string},
+    category    => 'network',
+  },
+  {
+    name        => 'ZM_HTTP_TIMEOUT',
+    default     => '2500',
+    description => 'How long ZoneMinder waits before giving up on images (milliseconds)',
+    help        => q`
+      When retrieving remote images ZoneMinder will wait for this
+      length of time before deciding that an image is not going to
+      arrive and taking steps to retry. This timeout is in
+      milliseconds (1000 per second) and will apply to each part of
+      an image if it is not sent in one whole chunk.
+      `,
+    type        => $types{integer},
+    category    => 'network',
+  },
+  {
+    name        =>  'ZM_MIN_STREAMING_PORT',
+    default     =>  '',
+    description =>  'Alternate port range to contact for streaming video.',
+    help        =>  q`
+    Due to browsers only wanting to open 6 connections, if you have more
+    than 6 monitors, you can have trouble viewing more than 6.  This setting
+    specified the beginning of a port range that will be used to contact ZM
+    on.  Each monitor will use this value plus the Monitor Id to stream
+    content.  So a value of 2000 here will cause a stream for Monitor 1 to
+    hit port 2001.  Please ensure that you configure apache appropriately
+    to respond on these ports.`,
+    type  =>  $types{integer},
+    category  => 'network',
+  },
+  {
+    name        =>  'ZM_MIN_RTSP_PORT',
+    default     =>  '',
+    description =>  'Port used for RTSP streaming video.',
+    help        =>  q`
+      The port that will be used to offer
+      RTSP streaming of live captured video.
+      Each camera to be streamed must be enabled
+      under its misc tab.`,
+    type  =>  $types{integer},
+    category  => 'network',
+  },
+  {
+    name        =>  'ZM_NEOLINK_PORT',
+    default     =>  '8654',
+    description =>  'First port neolink serves Baichuan cameras on, on this server only',
+    help        =>  q`
+      Some Reolink cameras have no RTSP or ONVIF and speak only the
+      vendor's Baichuan protocol on TCP port 9000. A monitor with a
+      Source Path of neolink://host is read through neolink, which
+      ZoneMinder runs itself, one for each such monitor, when
+      neolink is installed at ZM_PATH_NEOLINK. Each serves its camera as RTSP on
+      127.0.0.1, at this port plus the monitor's Id. Change it only
+      if something else on the server uses ports in that range.`,
+    type  =>  $types{integer},
+    category  => 'network',
+  },
+  {
+    name        => 'ZM_MIN_RTP_PORT',
+    default     => '40200',
+    description => 'Minimum port that ZoneMinder will listen for RTP traffic on',
+    help        => q`
+      When ZoneMinder communicates with MPEG4 capable cameras using
+      RTP with the unicast method it must open ports for the camera
+      to connect back to for control and streaming purposes. This
+      setting specifies the minimum port number that ZoneMinder will
+      use. Ordinarily two adjacent ports are used for each camera,
+      one for control packets and one for data packets. This port
+      should be set to an even number, you may also need to open up a
+      hole in your firewall to allow cameras to connect back if you
+      wish to use unicasting.
+      `,
+    type        => $types{integer},
+    category    => 'network',
+  },
+  {
+    name        => 'ZM_MAX_RTP_PORT',
+    default     => '40499',
+    description => 'Maximum port that ZoneMinder will listen for RTP traffic on',
+    help        => q`
+      When ZoneMinder communicates with MPEG4 capable cameras using
+      RTP with the unicast method it must open ports for the camera
+      to connect back to for control and streaming purposes. This
+      setting specifies the maximum port number that ZoneMinder will
+      use. Ordinarily two adjacent ports are used for each camera,
+      one for control packets and one for data packets. This port
+      should be set to an even number, you may also need to open up a
+      hole in your firewall to allow cameras to connect back if you
+      wish to use unicasting. You should also ensure that you have
+      opened up at least two ports for each monitor that will be
+      connecting to unicasting network cameras.
+      `,
+    type        => $types{integer},
+    category    => 'network',
+  },
+  {
+    name        => 'ZM_OPT_FFMPEG',
+    default     => '@OPT_FFMPEG@',
+    description => 'Is the ffmpeg video encoder/decoder installed',
+    help        => q`
+      ZoneMinder can optionally encode a series of video images into
+      an MPEG encoded movie file for viewing, downloading or storage.
+      This option allows you to specify whether you have the ffmpeg
+      tools installed. Note that creating MPEG files can be fairly
+      CPU and disk intensive and is not a required option as events
+      can still be reviewed as video streams without it.
+      `,
+    type        => $types{boolean},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_PATH_FFMPEG',
+    default     => '@PATH_FFMPEG@',
+    description => 'Path to (optional) ffmpeg mpeg encoder',
+    help        => 'This path should point to where ffmpeg has been installed.~~
+~~
+      Please note this cannot be edited through the Web UI or API.~~
+      It can only be changed through .conf files in @ZM_CONFIG_SUBDIR@~~
+    ',
+    requires    => [ { name=>'ZM_OPT_FFMPEG', value=>'1' } ],
+    type        => $types{abs_path},
+    category    => 'images',
+    system      => 1,
+  },
+  {
+    name        => 'ZM_PATH_NEOLINK',
+    default     => '@ZM_PATH_NEOLINK@',
+    description => 'Path to (optional) neolink, for Reolink cameras that only speak Baichuan',
+    help        => 'Some Reolink cameras have no RTSP or ONVIF and speak only the
+      vendor\'s Baichuan protocol on TCP port 9000. When neolink
+      (https://github.com/QuantumEntangledAndy/neolink) is installed
+      at this path, ZoneMinder runs one for every monitor whose Source
+      Path is neolink://host[:port][/main|/sub|/extern][?channel=N],
+      writes its configuration from the monitor and restarts it when
+      it stops serving the camera. The file is looked for each time
+      ZoneMinder starts; without it nothing is run. An empty value
+      turns this off.~~
+~~
+      Please note this cannot be edited through the Web UI or API.~~
+      It can only be changed through .conf files in @ZM_CONFIG_SUBDIR@~~
+    ',
+    type        => $types{abs_path},
+    category    => 'images',
+    system      => 1,
+  },
+  {
+    name        => 'ZM_FFMPEG_INPUT_OPTIONS',
+    default     => '',
+    description => 'Additional input options to ffmpeg',
+    help        => q`
+      Ffmpeg can take many options on the command line to control the
+      quality of video produced. This option allows you to specify
+      your own set that apply to the input to ffmpeg (options that
+      are given before the -i option). Check the ffmpeg documentation
+      for a full list of options which may be used here.
+      `,
+    requires    => [ { name=>'ZM_OPT_FFMPEG', value=>'1' } ],
+    type        => $types{string},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_FFMPEG_OUTPUT_OPTIONS',
+    default     => '-r 25',
+    description => 'Additional output options to ffmpeg',
+    help        => q`
+      Ffmpeg can take many options on the command line to control the
+      quality of video produced. This option allows you to specify
+      your own set that apply to the output from ffmpeg (options that
+      are given after the -i option). Check the ffmpeg documentation
+      for a full list of options which may be used here. The most
+      common one will often be to force an output frame rate
+      supported by the video encoder.
+      `,
+    requires    => [ { name=>'ZM_OPT_FFMPEG', value=>'1' } ],
+    type        => $types{string},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_FFMPEG_FORMATS',
+    default     => 'mp4* mpg mpeg wmv asf avi mov swf 3gp**',
+    description => 'Formats to allow for ffmpeg video generation',
+    help        => q`
+      Ffmpeg can generate video in many different formats. This
+      option allows you to list the ones you want to be able to
+      select. As new formats are supported by ffmpeg you can add them
+      here and be able to use them immediately. Adding a '*' after a
+      format indicates that this will be the default format used for
+      web video, adding '**' defines the default format for phone
+      video.
+      `,
+    requires    => [ { name=>'ZM_OPT_FFMPEG', value=>'1' } ],
+    type        => $types{string},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_FFMPEG_OPEN_TIMEOUT',
+    default     => '10',
+    description => 'Timeout in seconds when opening a stream.',
+    help        => q`
+      When Ffmpeg is opening a stream, it can take a long time before
+      failing; certain circumstances even seem to be able to lock
+      indefinitely. This option allows you to set a maximum time in
+      seconds to pass before closing the stream and trying to reopen
+      it again.
+      `,
+    requires    => [ { name=>'ZM_OPT_FFMPEG', value=>'1' } ],
+    type        => $types{integer},
+    category    => 'images',
+  },
+  {
+    name        => 'ZM_LOG_LEVEL_SYSLOG',
+    default     => '-1',
+    description => 'Save logging output to the system log',
+    help        => q`
+      ZoneMinder logging is now more integrated between
+      components and allows you to specify the destination for
+      logging output and the individual levels for each. This option
+      lets you control the level of logging output that goes to the
+      system log. ZoneMinder binaries have always logged to the
+      system log but script and web logging is now included. To
+      preserve the previous behaviour you should ensure this value is
+      set to Info or Warning. This option controls the maximum level
+      of logging that will be written, so Info includes Warnings and
+      Errors etc. To disable entirely, set this option to None. You
+      should use caution when setting this option to Debug as it can
+      affect severely affect system performance. If you want debug
+      you will also need to set a level and component below
+      `,
+    type        => {
+      db_type     => 'integer',
+      hint        => 'None=-6|Audit=-5|Panic=-4|Fatal=-3|Error=-2|Warning=-1|Info=0|Debug=1',
+      pattern     => qr|^(-?\d+)$|,
+      format      => q( $1 )
+    },
+    category    => 'logging',
+  },
+   {
+    name        => 'ZM_LOG_LEVEL_TERM',
+    default     => '-1',
+    description => 'Save logging output to stdout',
+    help        => q`
+      ZoneMinder logging is now more integrated between
+      components and allows you to specify the destination for
+      logging output and the individual levels for each. This option
+      lets you control the level of logging output that goes to the
+      terminal stdout. This really only affects ZoneMinder binaries,
+      not so much the web php scripts. This is generally only useful
+      for debugging purposes.
+      This option controls the maximum level
+      of logging that will be written, so Info includes Warnings and
+      Errors etc. To disable entirely, set this option to None.
+      If you want debug
+      you will also need to set a level and component below
+      `,
+    type        => {
+      db_type     => 'integer',
+      hint        => 'None=-6|Audit=-5|Panic=-4|Fatal=-3|Error=-2|Warning=-1|Info=0|Debug=1',
+      pattern     => qr|^(-?\d+)$|,
+      format      => q( $1 )
+    },
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_LEVEL_FILE',
+    default     => '1',
+    description => 'Save logging output to component files',
+    help        => q`
+      ZoneMinder logging is now more integrated between
+      components and allows you to specify the destination for
+      logging output and the individual levels for each. This option
+      lets you control the level of logging output that goes to
+      individual log files written by specific components. This is
+      how logging worked previously and although useful for tracking
+      down issues in specific components it also resulted in many
+      disparate log files. To preserve this behaviour you should
+      ensure this value is set to Info or Warning. This option
+      controls the maximum level of logging that will be written, so
+      Info includes Warnings and Errors etc. To disable entirely, set
+      this option to None. You should use caution when setting this
+      option to Debug as it can affect severely affect system
+      performance though file output has less impact than the other
+      options. If you want debug you will also need to set a level
+      and component below
+      `,
+    type        => {
+      db_type     => 'integer',
+      hint        => 'None=-6|Audit=-5|Panic=-4|Fatal=-3|Error=-2|Warning=-1|Info=0|Debug=1',
+      pattern     => qr|^(-?\d+)$|,
+      format      => q( $1 )
+    },
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_LEVEL_WEBLOG',
+    default     => '-6',
+    description => 'Save logging output to the weblog',
+    help        => q`
+      ZoneMinder logging is now more integrated between
+      components and allows you to specify the destination for
+      logging output and the individual levels for each. This option
+      lets you control the level of logging output from the web
+      interface that goes to the httpd error log. Note that only web
+      logging from PHP and JavaScript files is included and so this
+      option is really only useful for investigating specific issues
+      with those components. This option controls the maximum level
+      of logging that will be written, so Info includes Warnings and
+      Errors etc. To disable entirely, set this option to None. You
+      should use caution when setting this option to Debug as it can
+      affect severely affect system performance. If you want debug
+      you will also need to set a level and component below
+      `,
+    type        => {
+      db_type     => 'integer',
+      hint        => 'None=-6|Audit=-5|Panic=-4|Fatal=-3|Error=-2|Warning=-1|Info=0|Debug=1',
+      pattern     => qr|^(-?\d+)$|,
+      format      => q( $1 )
+    },
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_LEVEL_DATABASE',
+    default     => '0',
+    description => 'Save logging output to the database',
+    help        => q`
+      ZoneMinder logging is now more integrated between
+      components and allows you to specify the destination for
+      logging output and the individual levels for each. This option
+      lets you control the level of logging output that is written to
+      the database. This is a new option which can make viewing
+      logging output easier and more intuitive and also makes it
+      easier to get an overall impression of how the system is
+      performing. If you have a large or very busy system then it is
+      possible that use of this option may slow your system down if
+      the table becomes very large. Ensure you use the
+      LOG_DATABASE_LIMIT option to keep the table to a manageable
+      size. This option controls the maximum level of logging that
+      will be written, so Info includes Warnings and Errors etc. To
+      disable entirely, set this option to None. You should use
+      caution when setting this option to Debug as it can affect
+      severely affect system performance. If you want debug you will
+      also need to set a level and component below
+      `,
+    type        => {
+      db_type     => 'integer',
+      hint        => 'None=-6|Audit=-5|Panic=-4|Fatal=-3|Error=-2|Warning=-1|Info=0|Debug=1',
+      pattern     => qr|^(-?\d+)$|,
+      format      => q( $1 )
+    },
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_DATABASE_LIMIT',
+    default     => '7 day',
+    description => 'Maximum number of log entries to retain',
+    help        => q`
+      If you are using database logging then it is possible to
+      quickly build up a large number of entries in the Logs table.
+      This option allows you to specify how many of these entries are
+      kept. If you set this option to a number greater than zero then
+      that number is used to determine the maximum number of rows,
+      less than or equal to zero indicates no limit and is not
+      recommended. You can also set this value to time values such as
+      '<n> day' which will limit the log entries to those newer than
+      that time. You can specify 'hour', 'day', 'week', 'month' and
+      'year', note that the values should be singular (no 's' at the
+      end). The Logs table is pruned periodically so it is possible
+      for more than the expected number of rows to be present briefly
+      in the meantime.
+      `,
+    type        => $types{string},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_AUDIT_DATABASE_LIMIT',
+    default     => '1 year',
+    description => 'Maximum retention period for audit log entries',
+    help        => q`
+      Audit log entries record administrative changes such as monitor
+      configuration, user management, filter changes, and system settings.
+      These entries are typically retained longer than regular log entries
+      for compliance and troubleshooting. Set to a row count (integer) or
+      time interval such as '1 year', '6 month', '90 day'. Set to empty
+      to retain audit logs indefinitely.
+      `,
+    type        => $types{string},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_FFMPEG',
+    default     => '1',
+    description => 'Log FFMPEG messages',
+    help        => q`
+       When enabled (default is on), this option will log FFMPEG messages.
+       FFMPEG messages can be useful when debugging streaming issues. However,
+       depending on your distro and FFMPEG version, this may also result in
+       more logs than you'd typically like to see. If all your streams are working
+       well, you may choose to turn this off.
+      `,
+    type        => $types{boolean},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_INJECT',
+    default     => '0',
+    description => 'Allow log injection via API by unprivileged users.',
+    help        => q`
+       When enabled (default is off), this option will allow users without System:Edit
+       permissions to inject javascript console or other messages into the ZoneMinder log.
+       Before 1.36.27 Users were able to abuse this functionality to create a denial of service by
+       filling up the logs. This feature is useful in debugging and detecting errors
+       experienced by end users, but requires trust of users and monitoring of resources.
+      `,
+    type        => $types{boolean},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_BROWSER_EXTENSIONS',
+    default     => '0',
+    description => 'Log Javascript errors and CSP violations from browser extensions',
+    help        => q`
+       Browser extensions (ad blockers, password managers, etc.) inject scripts into
+       every page. Their Javascript errors and Content-Security-Policy violations are
+       not ZoneMinder's code and normally just spam the web_js log, so by default they
+       are ignored. Enable this if you want to see when a browser extension is touching
+       the ZoneMinder tab, at the cost of noisier logs.
+      `,
+    type        => $types{boolean},
+    category    => 'logging',
+  },
+{
+    name        => 'ZM_LOG_DEBUG',
+    default     => '0',
+    description => 'Switch debugging on',
+    help        => q`
+      ZoneMinder components usually support debug logging available
+      to help with diagnosing problems. Binary components have
+      several levels of debug whereas more other components have only
+      one. Normally this is disabled to minimize performance
+      penalties and avoid filling logs too quickly. This option lets
+      you switch on other options that allow you to configure
+      additional debug information to be output. Components will pick
+      up this instruction when they are restarted.
+      `,
+    type        => $types{boolean},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_DEBUG_TARGET',
+    default     => '',
+    description => 'What components should have extra debug enabled',
+    help        => q`
+      There are three scopes of debug available. Leaving this option
+      blank means that all components will use extra debug (not
+      recommended). Setting this option to '_<component>', e.g. _zmc,
+      will limit extra debug to that component only. Setting this
+      option to '_<component>_<identity>', e.g. '_zmc_m1' will limit
+      extra debug to that instance of the component only. This is
+      ordinarily what you probably want to do. To debug scripts use
+      their names without the .pl extension, e.g. '_zmvideo' and to
+      debug issues with the web interface use '_web'. You can specify
+      multiple targets by separating them with '|' characters.
+      `,
+    requires    => [ { name => 'ZM_LOG_DEBUG', value => '1' } ],
+    type        => $types{string},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_DEBUG_LEVEL',
+    default     => 1,
+    description => 'What level of extra debug should be enabled',
+    help        => q`
+      There are 9 levels of debug available, with higher numbers
+      being more debug and level 0 being no debug. However not all
+      levels are used by all components. Also if there is debug at a
+      high level it is usually likely to be output at such a volume
+      that it may obstruct normal operation. For this reason you
+      should set the level carefully and cautiously until the degree
+      of debug you wish to see is present. Scripts and the web
+      interface only have one level so this is an on/off type option
+      for them.
+      `,
+    requires    => [ { name => 'ZM_LOG_DEBUG', value => '1' } ],
+    type        => {
+      db_type     => 'integer',
+      hint        => '1|2|3|4|5|6|7|8|9',
+      pattern     => qr|^(\d+)$|,
+      format      => q( $1 )
+    },
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_DEBUG_FILE',
+    default     => '',
+    description => 'Where extra debug is output to',
+    help        => q`
+      This option allows you to specify a different target for debug
+      output. All components have a default log file which will
+      normally be in /var/log and this is where debug will be
+      written to if this value is empty. Adding a path here will
+      temporarily redirect debug, and other logging output, to this
+      file. This option is a simple filename and you are debugging
+      several components then they will all try and write to the same
+      file with undesirable consequences. Appending a '+' to the
+      filename will cause the file to be created with a '.<pid>'
+      suffix containing your process id. In this way debug from each
+      run of a component is kept separate. This is the recommended
+      setting as it will also prevent subsequent runs from
+      overwriting the same log. 
+      `,
+    requires    => [ { name => 'ZM_LOG_DEBUG', value => '1' } ],
+    type        => $types{string},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_CHECK_PERIOD',
+    default     => '900',
+    description => 'Time period used when calculating overall system health',
+    help        => q`
+      When ZoneMinder is logging events to the database it can
+      retrospectively examine the number of warnings and errors that
+      have occurred to calculate an overall state of system health.
+      This option allows you to indicate what period of historical
+      events are used in this calculation. This value is expressed in
+      seconds and is ignored if LOG_LEVEL_DATABASE is set to None.
+      `,
+    type        => $types{integer},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_ALERT_WAR_COUNT',
+    default     => '1',
+    description => 'Number of warnings indicating system alert state',
+    help        => q`
+      When ZoneMinder is logging events to the database it can
+      retrospectively examine the number of warnings and errors that
+      have occurred to calculate an overall state of system health.
+      This option allows you to specify how many warnings must have
+      occurred within the defined time period to generate an overall
+      system alert state. A value of zero means warnings are not
+      considered. This value is ignored if LOG_LEVEL_DATABASE is set
+      to None.
+      `,
+    type        => $types{integer},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_ALERT_ERR_COUNT',
+    default     => '1',
+    description => 'Number of errors indicating system alert state',
+    help        => q`
+      When ZoneMinder is logging events to the database it can
+      retrospectively examine the number of warnings and errors that
+      have occurred to calculate an overall state of system health.
+      This option allows you to specify how many errors must have
+      occurred within the defined time period to generate an overall
+      system alert state. A value of zero means errors are not
+      considered. This value is ignored if LOG_LEVEL_DATABASE is set
+      to None.
+      `,
+    type        => $types{integer},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_ALERT_FAT_COUNT',
+    default     => '0',
+    description => 'Number of fatal error indicating system alert state',
+    help        => q`
+      When ZoneMinder is logging events to the database it can
+      retrospectively examine the number of warnings and errors that
+      have occurred to calculate an overall state of system health.
+      This option allows you to specify how many fatal errors
+      (including panics) must have occurred within the defined time
+      period to generate an overall system alert state. A value of
+      zero means fatal errors are not considered. This value is
+      ignored if LOG_LEVEL_DATABASE is set to None.
+      `,
+    type        => $types{integer},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_ALARM_WAR_COUNT',
+    default     => '100',
+    description => 'Number of warnings indicating system alarm state',
+    help        => q`
+      When ZoneMinder is logging events to the database it can
+      retrospectively examine the number of warnings and errors that
+      have occurred to calculate an overall state of system health.
+      This option allows you to specify how many warnings must have
+      occurred within the defined time period to generate an overall
+      system alarm state. A value of zero means warnings are not
+      considered. This value is ignored if LOG_LEVEL_DATABASE is set
+      to None.
+      `,
+    type        => $types{integer},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_ALARM_ERR_COUNT',
+    default     => '10',
+    description => 'Number of errors indicating system alarm state',
+    help        => q`
+      When ZoneMinder is logging events to the database it can
+      retrospectively examine the number of warnings and errors that
+      have occurred to calculate an overall state of system health.
+      This option allows you to specify how many errors must have
+      occurred within the defined time period to generate an overall
+      system alarm state. A value of zero means errors are not
+      considered. This value is ignored if LOG_LEVEL_DATABASE is set
+      to None.
+      `,
+    type        => $types{integer},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_LOG_ALARM_FAT_COUNT',
+    default     => '1',
+    description => 'Number of fatal error indicating system alarm state',
+    help        => q`
+      When ZoneMinder is logging events to the database it can
+      retrospectively examine the number of warnings and errors that
+      have occurred to calculate an overall state of system health.
+      This option allows you to specify how many fatal errors
+      (including panics) must have occurred within the defined time
+      period to generate an overall system alarm state. A value of
+      zero means fatal errors are not considered. This value is
+      ignored if LOG_LEVEL_DATABASE is set to None.
+      `,
+    type        => $types{integer},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_RECORD_EVENT_STATS',
+    default     => '1',
+    description => 'Record event statistical information, switch off if too slow',
+    help        => q`
+      This version of ZoneMinder records detailed information about
+      events in the Stats table. This can help in profiling what the
+      optimum settings are for Zones though this is tricky at
+      present. However in future releases this will be done more
+      easily and intuitively, especially with a large sample of
+      events. It is enabled by default, which allows this information
+      to be collected now in readiness for this, but if you are concerned
+      about performance you can switch this off in which case no
+      Stats information will be saved.
+      `,
+    type        => $types{boolean},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_RECORD_DIAG_IMAGES',
+    default     => '0',
+    description => 'Record intermediate alarm diagnostic images, can be very slow',
+    help        => q`
+      In addition to recording event statistics you can also record
+      the intermediate diagnostic images that display the results of
+      the various checks and processing that occur when trying to
+      determine if an alarm event has taken place. There are several
+      of these images generated for each frame and zone for each
+      alarm or alert frame so this can have a massive impact on
+      performance. Only switch this setting on for debug or analysis
+      purposes and remember to switch it off again once no longer
+      required.
+      `,
+    type        => $types{boolean},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_DUMP_CORES',
+    default     => '0',
+    description => 'Create core files on unexpected process failure.',
+    help        => q`
+      When an unrecoverable error occurs in a ZoneMinder binary
+      process is has traditionally been trapped and the details
+      written to logs to aid in remote analysis. However in some
+      cases it is easier to diagnose the error if a core file, which
+      is a memory dump of the process at the time of the error, is
+      created. This can be interactively analysed in the debugger and
+      may reveal more or better information than that available from
+      the logs. This option is recommended for advanced users only
+      otherwise leave at the default. Note using this option to
+      trigger core files will mean that there will be no indication
+      in the binary logs that a process has died, they will just
+      stop, however the zmdc log will still contain an entry. Also
+      note that you may have to explicitly enable core file creation
+      on your system via the 'ulimit -c' command or other means
+      otherwise no file will be created regardless of the value of
+      this option.
+      `,
+    type        => $types{boolean},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_WEB_HOMEVIEW',
+    default     => 'console',
+    description => 'Default destination after login.',
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_NAVBAR_TYPE',
+    default     => 'normal',
+    description => 'Style of the web console navigation bar',
+    help        => q`
+      Choose between different navigation bar styles for the web
+      console. The "normal" style has a menu across the top, which
+      collapses to a pull down menu on small screens. The "collapsed"
+      style is collapsed all the time. Instead of a menu across the
+      top, menu items are accessed from the drop down menu on the
+      right.
+      `,
+    type        => {
+      db_type     => 'string',
+      hint        => 'normal|collapsed|left',
+      pattern     => qr|^([ncl])|i,
+      format      => q( ($1 =~ /^n/) ? 'normal' : 'collapsed' )
+    },
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_NAVBAR_LINKS',
+    default     => '',
+    description => 'Additional Links to put in navbar.  Should be a comma separated list of HTML a tags.',
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name          => 'ZM_WEB_NAVBAR_STICKY',
+    default       => '1',
+    description   => 'Are navbars and button bars sticky?',
+    help          => 'Do navbars and button bars remain fixed in place or scroll with the page content? Please note that this will only affect large browsers.  Due to our responsive layout on narrow screens everything will become unsticky.',
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_TITLE',
+    default     => 'ZoneMinder',
+    description => 'The title displayed wherever the site references itself.',
+    help        => q`
+      If you want the site to identify as something other than ZoneMinder, change this here.
+      It can be used to more accurately identify this installation from others.
+      `,
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_TITLE_PREFIX',
+    default     => 'ZM',
+    description => 'The title prefix displayed on each window',
+    help        => q`
+      If you have more than one installation of ZoneMinder it can be
+      helpful to display different titles for each one. Changing this
+      option allows you to customise the window titles to include
+      further information to aid identification.
+      `,
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_HOME_URL',
+    default     => 'https://zoneminder.com',
+    description => 'The url used in the home/logo area of the navigation bar.',
+    help        => q`
+      By default this takes you to the zoneminder.com website,
+      but perhaps you would prefer it to take you somewhere else.
+      `,
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_HOME_CONTENT',
+    default     => 'ZoneMinder',
+    description => 'The content of the home button.',
+    help        => q`
+      You may wish to set this to empty if you are using css to put a background image on it.
+      `,
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_HOME_ABOUT',
+    default     => '1',
+    description => 'Whether to enable the ZoneMinder About menu.',
+    help        => q`
+      When enabled, the ZoneMinder logo in the top left corner of the
+      navigation bar becomes a menu with links to: the ZoneMinder
+      website, ZoneMinder Documentation, and the ZoneMinder forum.
+      End users wishing to rebrand their system may want to disable this
+      as the menu items are currently hard coded.
+      `,
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_CONSOLE_BANNER',
+    default     => '',
+    description => 'Arbitrary text message near the top of the console',
+    help        => q`
+      Allows the administrator to place an arbitrary text message
+      near the top of the web console. This is useful for the developers
+      to display a message which indicates the running instance of
+      ZoneMinder is a development snapshot, but it can also be used for
+      any other purpose as well.
+      `,
+    type        => $types{string},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_EVENT_DISK_SPACE',
+    default     => '1',
+    description => 'Whether to show disk space used by each event.',
+    help        => q`
+      Adds another column to the listing of events
+      showing the disk space used by the event.  This will impart a small
+      overhead as it will call du on the event directory.  In practice
+      this overhead is fairly small but may be noticeable on IO-constrained
+      systems.
+      `,
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_ID_ON_CONSOLE',
+    default     => '1',
+    description => 'Should the console list the monitor id',
+    help        => q`
+      Some find it useful to have the id always visible
+      on the console. This option will add a column listing it.
+      `,
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_ID_ON_FILTER',
+    default     => '1',
+    description => 'Should the filter view list the filter id',
+    help        => q`
+      Some find it useful to have the id included in the dropdown before the name.
+      `,
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_OPT_EXPORT_TIMESTAMP_TRACK',
+    default     => '0',
+    description => 'Embed a per-second wall-clock timestamp subtitle track in exported MP4s',
+    help        => q`
+      When exporting (concatenating) events to an MP4 file, write a
+      WebVTT subtitle track containing one cue per second of footage,
+      where each cue text is the wall-clock date/time of that second,
+      with its UTC offset, taken from the source event's StartDateTime.
+      When events with differing video streams are exported as separate
+      files, each file gets its own track. The track is muxed into the
+      output as a mov_text subtitle stream. This lets tools
+      recover the original capture time per frame without OCRing the
+      burned-in OSD timestamp. Players that ignore subtitle tracks
+      will play the file unchanged.
+      `,
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_POPUP_ON_ALARM',
+    default     => '1',
+    description => 'Should the monitor window jump to the top if an alarm occurs',
+    help        => q`
+      When viewing a live monitor stream you can specify whether you
+      want the window to pop to the front if an alarm occurs when the
+      window is minimised or behind another window. This is most
+      useful if your monitors are over doors for example when they
+      can pop up if someone comes to the doorway.
+      `,
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_OPT_X10',
+    default     => '0',
+    description => 'Support interfacing with X10 devices',
+    help        => q`
+      If you have an X10 Home Automation setup in your home you can
+      use ZoneMinder to initiate or react to X10 signals if your
+      computer has the appropriate interface controller. This option
+      indicates whether X10 options will be available in the browser
+      client.
+      `,
+    type        => $types{boolean},
+    category    => 'x10',
+  },
+  {
+    name        => 'ZM_X10_DEVICE',
+    default     => '/dev/ttyS0',
+    description => 'What device is your X10 controller connected on',
+    requires    => [ { name => 'ZM_OPT_X10', value => '1' } ],
+    help        => q`
+      If you have an X10 controller device (e.g. XM10U) connected to
+      your computer this option details which port it is connected on,
+      the default of /dev/ttyS0 maps to serial or com port 1.
+      `,
+    type        => $types{abs_path},
+    category    => 'x10',
+  },
+  {
+    name        => 'ZM_X10_HOUSE_CODE',
+    default     => 'A',
+    description => 'What X10 house code should be used',
+    requires    => [ { name => 'ZM_OPT_X10', value => '1' } ],
+    help        => q`
+      X10 devices are grouped together by identifying them as all
+      belonging to one House Code. This option details what that is.
+      It should be a single letter between A and P.
+      `,
+    type        => { db_type=>'string', hint=>'A-P', pattern=>qr|^([A-P])|i, format=>q( uc($1) ) },
+    category    => 'x10',
+  },
+  {
+    name        => 'ZM_X10_DB_RELOAD_INTERVAL',
+    default     => '60',
+    description => 'How often (in seconds) the X10 daemon reloads the monitors from the database',
+    requires    => [ { name => 'ZM_OPT_X10', value => '1' } ],
+    help        => q`
+      The zmx10 daemon periodically checks the database to find out
+      what X10 events trigger, or result from, alarms. This option
+      determines how frequently this check occurs, unless you change
+      this area frequently this can be a fairly large value.
+      `,
+    type        => $types{integer},
+    category    => 'x10',
+  },
+  {
+    name        => 'ZM_WEB_SOUND_ON_ALARM',
+    default     => '0',
+    description => 'Should the monitor window play a sound if an alarm occurs',
+    help        => q`
+      When viewing a live monitor stream you can specify whether you
+      want the window to play a sound to alert you if an alarm
+      occurs.
+      `,
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_ALARM_SOUND',
+    default     => 'snap.ogg',
+    description => 'The sound to play on alarm, put this in the sounds directory',
+    help        => q`
+      You can specify a sound file to play if an alarm occurs whilst
+      you are watching a live monitor stream. So long as your browser
+      understands the format it does not need to be any particular
+      type. This file should be placed in the sounds directory
+      defined earlier.
+      `,
+    type        => $types{file},
+    requires    => [ { name => 'ZM_WEB_SOUND_ON_ALARM', value => '1' } ],
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_COMPACT_MONTAGE',
+    default     => '0',
+    description => 'Compact the montage view by removing extra detail',
+    help        => q`
+      The montage view shows the output of all of your active
+      monitors in one window. This include a small menu and status
+      information for each one. This can increase the web traffic and
+      make the window larger than may be desired. Setting this option
+      on removes all this extraneous information and just displays
+      the images.
+      `,
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_STRICT_VIDEO_CONFIG',
+    default     => '1',
+    description => 'Allow errors in setting video config to be fatal',
+    help        => q`
+      With some video devices errors can be reported in setting the
+      various video attributes when in fact the operation was
+      successful. Switching this option off will still allow these
+      errors to be reported but will not cause them to kill the video
+      capture daemon. Note however that doing this will cause all
+      errors to be ignored including those which are genuine and
+      which may cause the video capture to not function correctly.
+      Use this option with caution.
+      `,
+    type        => $types{boolean},
+    category    => 'config',
+  },
+  {
+    name          =>  'ZM_LD_PRELOAD',
+    default       =>  '',
+    description   =>  "Path to library to preload before launching daemons",
+    help          => q`
+      Some older cameras require the use of the v4l1 compat
+      library. This setting allows the setting of the path
+      to the library, so that it can be loaded by zmdc.pl
+      before launching zmc.
+      `,
+    type          =>  $types{abs_path},
+    category      =>  'config',
+  },
+  {
+    name        => 'ZM_V4L_MULTI_BUFFER',
+    default     => '1',
+    description => 'Use more than one buffer for Video 4 Linux devices',
+    help        => q`
+      Performance when using Video 4 Linux devices is usually best if
+      multiple buffers are used allowing the next image to be
+      captured while the previous one is being processed. If you have
+      multiple devices on a card sharing one input that requires
+      switching then this approach can sometimes cause frames from
+      one source to be mixed up with frames from another. Switching
+      this option off prevents multi buffering resulting in slower
+      but more stable image capture. This option is ignored for
+      non-local cameras or if only one input is present on a capture
+      chip. This option addresses a similar problem to the
+      ZM_CAPTURES_PER_FRAME option and you should normally change the
+      value of only one of the options at a time.  If you have
+      different capture cards that need different values you can
+      override them in each individual monitor on the source page.
+      `,
+    type        => $types{boolean},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_CAPTURES_PER_FRAME',
+    default     => '1',
+    description => 'How many images are captured per returned frame, for shared local cameras',
+    help        => q`
+      If you are using cameras attached to a video capture card which
+      forces multiple inputs to share one capture chip, it can
+      sometimes produce images with interlaced frames reversed
+      resulting in poor image quality and a distinctive comb edge
+      appearance. Increasing this setting allows you to force
+      additional image captures before one is selected as the
+      captured frame. This allows the capture hardware to 'settle
+      down' and produce better quality images at the price of lesser
+      capture rates. This option has no effect on (a) network
+      cameras, or (b) where multiple inputs do not share a capture
+      chip. This option addresses a similar problem to the
+      ZM_V4L_MULTI_BUFFER option and you should normally change the
+      value of only one of the options at a time.  If you have
+      different capture cards that need different values you can
+      override them in each individual monitor on the source page.
+      `,
+    type        => $types{integer},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_FILTER_RELOAD_DELAY',
+    default     => '300',
+    description => 'How often (in seconds) filters are reloaded in zmfilter',
+    help        => q`
+      ZoneMinder allows you to save filters to the database which
+      allow events that match certain criteria to be emailed, deleted
+      or uploaded to a remote machine etc. The zmfilter daemon loads
+      these and does the actual operation. This option determines how
+      often the filters are reloaded from the database to get the
+      latest versions or new filters. If you don't change filters
+      very often this value can be set to a large value.
+      `,
+    type        => $types{integer},
+    category    => 'system',
+  },
+  # ZM_FILTER_EXECUTE_INTERVAL removed: each filter now has its own ExecuteInterval
+  {
+    name        => 'ZM_OPT_UPLOAD',
+    default     => '0',
+    description => 'Should ZoneMinder support uploading events from filters',
+    help        => q`
+      In ZoneMinder you can create event filters that specify whether
+      events that match certain criteria should be uploaded to a
+      remote server for archiving. This option specifies whether this
+      functionality should be available
+      `,
+    type        => $types{boolean},
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_ARCH_FORMAT',
+    default     => 'tar',
+    description => 'What format the uploaded events should be created in.',
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    help        => q`
+      Uploaded events may be stored in either .tar or .zip format,
+      this option specifies which. Note that to use this you will
+      need to have the Archive::Tar and/or Archive::Zip perl modules
+      installed.
+      `,
+    type        => {
+      db_type     =>'string',
+      hint        =>'tar|zip',
+      pattern     =>qr|^([tz])|i,
+      format      =>q( $1 =~ /^t/ ? 'tar' : 'zip' )
+    },
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_ARCH_COMPRESS',
+    default     => '0',
+    description => 'Should archive files be compressed',
+    help        => q`
+      When the archive files are created they can be compressed.
+      However in general since the images are compressed already this
+      saves only a minimal amount of space versus utilising more CPU
+      in their creation. Only enable if you have CPU to waste and are
+      limited in disk space on your remote server or bandwidth.
+      `,
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    type        => $types{boolean},
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_ARCH_ANALYSE',
+    default     => '0',
+    description => 'Include the analysis files in the archive',
+    help        => q`
+      When the archive files are created they can contain either just
+      the captured frames or both the captured frames and, for frames
+      that caused an alarm, the analysed image with the changed area
+      highlighted. This option controls files are included. Only
+      include analysed frames if you have a high bandwidth connection
+      to the remote server or if you need help in figuring out what
+      caused an alarm in the first place as archives with these files
+      in can be considerably larger.
+      `,
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    type        => $types{boolean},
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_PROTOCOL',
+    default     => 'ftp',
+    description => 'What protocol to use to upload events',
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    help        => q`
+      ZoneMinder can upload events to a remote server using either
+      FTP or SFTP. Regular FTP is widely supported but not
+      necessarily very secure whereas SFTP (Secure FTP) runs over an
+      ssh connection and so is encrypted and uses regular ssh ports.
+      Note that to use this you will need to have the appropriate
+      perl module, either Net::FTP or Net::SFTP installed depending
+      on your choice.
+      `,
+    type        => {
+      db_type     =>'string',
+      hint        =>'ftp|sftp',
+      pattern     =>qr|^([fs])|i,
+      format      =>q( $1 =~ /^f/ ? 'ftp' : 'sftp' )
+    },
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_HOST',
+    default     => '',
+    description => 'The remote server to upload events to',
+    help        => q`
+      You can use filters to instruct ZoneMinder to upload events to
+      a remote server. This option indicates the name, or ip address,
+      of the server to use.
+      `,
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    type        => $types{hostname},
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_PORT',
+    default     => '',
+    description => 'The port on the remote upload server, if not the default (SFTP only)',
+    help        => q`
+      You can use filters to instruct ZoneMinder to upload events to
+      a remote server. If you are using the SFTP protocol then this
+      option allows you to specify a particular port to use for
+      connection. If this option is left blank then the default, port
+      22, is used. This option is ignored for FTP uploads.
+      `,
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    type        => $types{integer},
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_USER',
+    default     => '',
+    description => 'Remote server username',
+    help        => q`
+      You can use filters to instruct ZoneMinder to upload events to
+      a remote server. This option indicates the username that
+      ZoneMinder should use to log in for transfer.
+      `,
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    type        => $types{alphanum},
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_PASS',
+    default     => '',
+    description => 'Remote server password',
+    help        => q`
+      You can use filters to instruct ZoneMinder to upload events to
+      a remote server. This option indicates the password that
+      ZoneMinder should use to log in for transfer. If you are using
+      certificate based logins for SFTP servers you can leave this
+      option blank.
+      `,
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    type        => $types{string},
+    private     => 1,
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_LOC_DIR',
+    default     => '@ZM_TMPDIR@',
+    description => 'The local directory in which to create upload files',
+    help        => q`
+      You can use filters to instruct ZoneMinder to upload events to
+      a remote server. This option indicates the local directory that
+      ZoneMinder should use for temporary upload files. These are
+      files that are created from events, uploaded and then deleted.
+      `,
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    type        => $types{abs_path},
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_REM_DIR',
+    default     => '',
+    description => 'The remote directory to upload to',
+    help        => q`
+      You can use filters to instruct ZoneMinder to upload events to
+      a remote server. This option indicates the remote directory
+      that ZoneMinder should use to upload event files to.
+      `,
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    type        => $types{rel_path},
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_TIMEOUT',
+    default     => '120',
+    description => 'How long to allow the transfer to take for each file',
+    help        => q`
+      You can use filters to instruct ZoneMinder to upload events to
+      a remote server. This option indicates the maximum inactivity
+      timeout (in seconds) that should be tolerated before ZoneMinder
+      determines that the transfer has failed and closes down the
+      connection.
+      `,
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    type        => $types{integer},
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_STRICT',
+    default     => '0',
+    description => 'Require strict host key checking for SFTP uploads',
+    help        => q`
+      You can require SFTP uploads to verify the host key of the remote server
+      for protection against man-in-the-middle attacks. You will need to add the
+      server's key to the known_hosts file. On most systems, this will be
+      ~/.ssh/known_hosts, where ~ is the home directory of the web server running
+      ZoneMinder.
+      `,
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    type        => $types{boolean},
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_FTP_PASSIVE',
+    default     => '1',
+    description => 'Use passive ftp when uploading',
+    help        => q`
+      You can use filters to instruct ZoneMinder to upload events to
+      a remote ftp server. This option indicates that ftp transfers
+      should be done in passive mode. This uses a single connection
+      for all ftp activity and, whilst slower than active transfers,
+      is more robust and likely to work from behind firewalls. This
+      option is ignored for SFTP transfers.
+      `,
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    help        => q`
+      If your computer is behind a firewall or proxy you may need to
+      set FTP to passive mode. In fact for simple transfers it makes
+      little sense to do otherwise anyway but you can set this to
+      'No' if you wish.
+      `,
+    type        => $types{boolean},
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_UPLOAD_DEBUG',
+    default     => '0',
+    description => 'Switch upload debugging on',
+    help        => q`
+      You can use filters to instruct ZoneMinder to upload events to
+      a remote server. If you are having (or expecting) troubles with
+      uploading events then enabling this permits additional
+      information to be generated by the underlying transfer modules
+      and included in the logs.
+      `,
+    requires    => [ { name => 'ZM_OPT_UPLOAD', value => '1' } ],
+    type        => $types{boolean},
+    category    => 'upload',
+  },
+  {
+    name        => 'ZM_OPT_EMAIL',
+    default     => '0',
+    description => 'Should ZoneMinder email you details of events that match corresponding filters',
+    help        => q`
+      In ZoneMinder you can create event filters that specify whether
+      events that match certain criteria should have their details
+      emailed to you at a designated email address. This will allow
+      you to be notified of events as soon as they occur and also to
+      quickly view the events directly. This option specifies whether
+      this functionality should be available. The email created with
+      this option can be any size and is intended to be sent to a
+      regular email reader rather than a mobile device.
+      `,
+    type        => $types{boolean},
+    category    => 'mail',
+  },
+  {
+    name        => 'ZM_OPT_MESSAGE',
+    default     => '0',
+    description => 'Should ZoneMinder message you with details of events that match corresponding filters',
+    help        => q`
+      In ZoneMinder you can create event filters that specify whether
+      events that match certain criteria should have their details
+      sent to you at a designated short message email address. This
+      will allow you to be notified of events as soon as they occur.
+      This option specifies whether this functionality should be
+      available. The email created by this option will be brief and
+      is intended to be sent to an SMS gateway or a minimal mail
+      reader such as a mobile device or phone rather than a regular
+      email reader.
+      `,
+    type        => $types{boolean},
+    category    => 'mail',
+  },
+  {
+    name        => 'ZM_MESSAGE_ADDRESS',
+    default     => '',
+    description => 'The email address to send matching event details to',
+    requires    => [ { name => 'ZM_OPT_MESSAGE', value => '1' } ],
+    help        => q`
+      This option is used to define the short message email address
+      that any events that match the appropriate filters will be sent
+      to.
+      `,
+    type        => $types{email},
+    category    => 'mail',
+  },
+  {
+    name        => 'ZM_MESSAGE_SUBJECT',
+    default     => 'ZoneMinder: Alarm - %MN%-%EI%',
+    description => 'The subject of the message used to send matching event details',
+    requires    => [ { name => 'ZM_OPT_MESSAGE', value => '1' } ],
+    help        => q`
+      This option is used to define the subject of the message that
+      is sent for any events that match the appropriate filters.
+      `,
+    type        => $types{string},
+    category    => 'mail',
+  },
+  {
+    name        => 'ZM_MESSAGE_BODY',
+    default     => 'ZM alarm detected - %EL% secs, %EF%/%EFA% frames, t%EST%/m%ESM%/a%ESA% score.',
+    description => 'The body of the message used to send matching event details',
+    requires    => [ { name => 'ZM_OPT_MESSAGE', value => '1' } ],
+    help        => q`
+      This option is used to define the content of the message that
+      is sent for any events that match the appropriate filters.
+      `,
+    type        => $types{text},
+    category    => 'mail',
+  },
+  {
+    name        => 'ZM_NEW_MAIL_MODULES',
+    default     => '0',
+    description => 'Use a newer perl method to send emails',
+    requires    => [
+    { name => 'ZM_OPT_EMAIL', value => '1' },
+    { name => 'ZM_OPT_MESSAGE', value => '1' }
+    ],
+    help        => q`
+      Traditionally ZoneMinder has used the MIME::Entity perl module
+      to construct and send notification emails and messages. Some
+      people have reported problems with this module not being
+      present at all or flexible enough for their needs. If you are
+      one of those people this option allows you to select a new
+      mailing method using MIME::Lite and Net::SMTP instead. This
+      method was contributed by Ross Melin and should work for
+      everyone but has not been extensively tested so currently is
+      not selected by default.
+      `,
+    type        => $types{boolean},
+    category    => 'mail',
+  },
+  {
+    name        => 'ZM_EMAIL_HOST',
+    default     => 'localhost',
+    description => 'The host address of your SMTP mail server',
+    requires    => [
+    { name => 'ZM_OPT_EMAIL', value => '1' },
+    { name => 'ZM_OPT_MESSAGE', value => '1' }
+    ],
+    help        => q`
+      If you have chosen SMTP as the method by which to send
+      notification emails or messages then this option allows you to
+      choose which SMTP server to use to send them. The default of
+      localhost may work if you have the sendmail, exim or a similar
+      daemon running however you may wish to enter your ISP's SMTP
+      mail server here.
+      `,
+    type        => $types{hostname},
+    category    => 'mail',
+  },
+  {
+    name        => 'ZM_FROM_EMAIL',
+    default     => '',
+    description => 'The email address you wish your event notifications to originate from',
+    requires    => [
+    { name => 'ZM_OPT_EMAIL', value => '1' },
+    { name => 'ZM_OPT_MESSAGE', value => '1' }
+    ],
+    help        => q`
+      The emails or messages that will be sent to you informing you
+      of events can appear to come from a designated email address to
+      help you with mail filtering etc. An address of something like
+      ZoneMinder\@your.domain is recommended.
+      `,
+    type        => $types{email},
+    category    => 'mail',
+  },
+  {
+    name        => 'ZM_URL',
+    default     => '',
+    description => 'The URL of your ZoneMinder installation',
+    requires    => [
+    { name => 'ZM_OPT_EMAIL', value => '1' },
+    { name => 'ZM_OPT_MESSAGE', value => '1' }
+    ],
+    help        => q`
+      The emails or messages that will be sent to you informing you
+      of events can include a link to the events themselves for easy
+      viewing. If you intend to use this feature then set this option
+      to the url of your installation as it would appear from where
+      you read your email, e.g. http://host.your.domain/zm.php.
+      `,
+    type        => $types{url},
+    category    => 'mail',
+  },
+  {
+    name        => 'ZM_MAX_RESTART_DELAY',
+    default     => '30',
+    description => 'Maximum delay (in seconds) for daemon restart attempts.',
+    help        => q`
+      The zmdc (zm daemon control) process controls when processeses
+      are started or stopped and will attempt to restart any that
+      fail. If a daemon fails frequently then a delay is introduced
+      between each restart attempt. If the daemon stills fails then
+      this delay is increased to prevent extra load being placed on
+      the system by continual restarts. This option controls what
+      this maximum delay is.
+      `,
+    type        => $types{integer},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_FILTER_LOCK_TIMEOUT',
+    default     => '3600',
+    description => 'How long (in seconds) a filter may hold an event before other filters may take it',
+    help        => q`
+      Filters with Lock Rows set claim each event in the Events_Lock
+      table before working on it, so that two filters do not act on the
+      same event at the same time. The claim is released when the filter
+      is done with the event, but a filter that is killed part way
+      through cannot release anything, so claims also expire. This is
+      how long they last. It needs to be comfortably longer than the
+      slowest thing a filter does to a single event - generating a video
+      or uploading a large event can take a while - because once a claim
+      expires another filter is free to take the event, even though the
+      first one may still be working on it. Set it too long and events
+      that a crashed filter had claimed are skipped by every other
+      filter until the claim expires.
+      `,
+    type        => $types{integer},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_STATS_UPDATE_INTERVAL',
+    default     => '60',
+    description => 'How often to update the database statistics',
+    help        => q`
+      The zmstats daemon performs various db queries that may take
+      a long time in the background.
+      `,
+    type        => $types{integer},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_WATCH_CHECK_INTERVAL',
+    default     => '10',
+    description => 'How often to check the capture daemons have not locked up',
+    help        => q`
+      The zmwatch daemon checks the image capture performance of the
+      capture daemons to ensure that they have not locked up (rarely
+      a sync error may occur which blocks indefinitely). This option
+      determines how often the daemons are checked.
+      `,
+    type        => $types{integer},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_WATCH_MAX_DELAY',
+    default     => '45',
+    description => 'The maximum delay allowed since the last captured image',
+    help        => q`
+      The zmwatch daemon checks the image capture performance of the
+      capture daemons to ensure that they have not locked up (rarely
+      a sync error may occur which blocks indefinitely). This option
+      determines the maximum delay to allow since the last captured
+      frame. The daemon will be restarted if it has not captured any
+      images after this period though the actual restart may take
+      slightly longer in conjunction with the check interval value
+      above.
+      `,
+    type        => $types{decimal},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_RUN_AUDIT',
+    default     => '0',
+    description => 'Run zmaudit to check data consistency',
+    help        => q`
+      The zmaudit daemon exists to check that the saved information
+      in the database and on the filesystem match and are consistent
+      with each other. If an error occurs it may be that database
+      records are deleted but files remain. In this case, and similar, zmaudit will remove
+      redundant information to synchronise the two data stores. This
+      option controls whether zmaudit is run in the background and
+      performs these checks and fixes continuously. This is
+      recommended for most systems however if you have a very large
+      number of events the process of scanning the database and
+      filesystem may take a long time and impact performance. In this
+      case you may prefer to not have zmaudit running unconditionally
+      and schedule occasional checks at other, more convenient,
+      times.
+      `,
+    type        => $types{boolean},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_AUDIT_CHECK_INTERVAL',
+    default     => '900',
+    description => 'How often to check database and filesystem consistency',
+    help        => q`
+      The zmaudit daemon exists to check that the saved information
+      in the database and on the filesystem match and are consistent
+      with each other. If an error occurs it may be that database
+      records are deleted but files remain. In this case, and similar, zmaudit will remove
+      redundant information to synchronise the two data stores. The
+      default check interval of 900 seconds (15 minutes) is fine for
+      most systems however if you have a very large number of events
+      the process of scanning the database and filesystem may take a
+      long time and impact performance. In this case you may prefer
+      to make this interval much larger to reduce the impact on your
+      system. This option determines how often these checks are
+      performed.
+      `,
+    type        => $types{integer},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_AUDIT_MIN_AGE',
+    default     => '86400',
+    description => 'The minimum age in seconds event data must be in order to be deleted.',
+    help        => q`
+      The zmaudit daemon exists to check that the saved information
+      in the database and on the filesystem match and are consistent
+      with each other. Event files or db records that are younger than
+      this setting will not be deleted and a warning will be given.
+      `,
+    type        => $types{integer},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_FORCED_ALARM_SCORE',
+    default     => '255',
+    description => 'Score to give forced alarms',
+    help        => q`
+      The 'zmu' utility can be used to force an alarm on a monitor
+      rather than rely on the motion detection algorithms. This
+      option determines what score to give these alarms to
+      distinguish them from regular ones. It must be 255 or less.
+      `,
+    type        => $types{integer},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_BULK_FRAME_INTERVAL',
+    default     => '100',
+    description => 'How often a bulk frame should be written to the database',
+    help        => q`
+      Traditionally ZoneMinder writes an entry into the Frames
+      database table for each frame that is captured and saved. This
+      works well in motion detection scenarios but when in a DVR
+      situation ('Record' or 'Mocord' mode) this results in a huge
+      number of frame writes and a lot of database and disk bandwidth
+      for very little additional information. Setting this to a
+      non-zero value will enabled ZoneMinder to group these non-alarm
+      frames into one 'bulk' frame entry which saves a lot of
+      bandwidth and space. The only disadvantage of this is that
+      timing information for individual frames is lost but in
+      constant frame rate situations this is usually not significant.
+      This setting is ignored in Modect mode and individual frames
+      are still written if an alarm occurs in Mocord mode also.
+      `,
+    type        => $types{integer},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_EVENT_CLOSE_MODE',
+    default     => 'idle',
+    description => 'When continuous events are closed.',
+    help        => q`
+      When a monitor is running in a continuous recording mode
+      (Recording=Always) events are usually closed after a fixed
+      period of time (the section length). However when doing motion
+      detection it is possible that an alarm may occur near the end of a
+      section. This option controls what happens in this situation.~~
+      ~~
+      The 'time' setting means that the event will be
+      closed when the time is an even multiple of the section length 
+      regardless of alarm activity. So if the section length is 600 (10 minutes)
+      and the time is 12:05, then the event will be closed at 12:10~~
+      ~~
+      The 'duration' setting means that the event will be
+      closed when the event has reached its section length, regardless of the
+      current time or alarm activity. If the section length is 600 (10 minutes)
+      and the event started at 12:03, then the event will end at 12:13.
+      ~~
+      The 'idle' setting means that the event will be closed at the
+      end of the section if there is no alarm activity occurring at
+      the time otherwise it will be closed once the alarm is over
+      meaning the event may end up being longer than the normal
+      section length.~~
+      ~~
+      The 'alarm' setting means that if an alarm
+      occurs during the event, the event will be closed and a new one
+     will be opened.  So events will only be alarmed or continuous.
+     This has the
+      effect of limiting the number of alarms to one per event and
+      the events may be shorter than the section length if an alarm
+      has occurred.
+      `,
+    type        => {
+      db_type     =>'string',
+      hint        =>'time|duration|idle|alarm',
+      pattern     =>qr/^(time|duration|idle|alarm)/,
+    },
+    category    => 'config',
+  },
+# Deprecated, superseded by event close mode
+  {
+    name        => 'ZM_WEIGHTED_ALARM_CENTRES',
+    default     => '0',
+    description => 'Use a weighted algorithm to calculate the centre of an alarm',
+    help        => q`
+      ZoneMinder will always calculate the centre point of an alarm
+      in a zone to give some indication of where on the screen it is.
+      This can be used by the experimental motion tracking feature or
+      your own custom extensions. In the alarmed or filtered pixels
+      mode this is a simple midpoint between the extents of the
+      detected pixels. However in the blob method this can instead be
+      calculated using weighted pixel locations to give more accurate
+      positioning for irregularly shaped blobs. This method, while
+      more precise is also slower and so is turned off by default.
+      `,
+    type        => $types{boolean},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_EVENT_IMAGE_DIGITS',
+    default     => '5',
+    description => 'How many significant digits are used in event image numbering',
+    help        => q`
+      As event images are captured they are stored to the filesystem
+      with a numerical index. By default this index has three digits
+      so the numbers start 001, 002 etc. This works for most
+      scenarios as events with more than 999 frames are rarely
+      captured. However if you have extremely long events and use
+      external applications then you may wish to increase this to
+      ensure correct sorting of images in listings etc. Warning,
+      increasing this value on a live system may render existing
+      events unviewable as the event will have been saved with the
+      previous scheme. Decreasing this value should have no ill
+      effects.
+      `,
+    type        => $types{integer},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_DEFAULT_ASPECT_RATIO',
+    default     => '4:3',
+    description => 'The default width:height aspect ratio used in monitors',
+    help        => q`
+      When specifying the dimensions of monitors you can click a
+      checkbox to ensure that the width stays in the correct ratio to
+      the height, or vice versa. This setting allows you to indicate
+      what the ratio of these settings should be. This should be
+      specified in the format <width value>:<height value> and the
+      default of 4:3 normally be acceptable but 11:9 is another
+      common setting. If the checkbox is not clicked when specifying
+      monitor dimensions this setting has no effect.
+      `,
+    type        => $types{string},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_USER_SELF_EDIT',
+    default     => '0',
+    description => 'Allow unprivileged users to change their details',
+    help        => q`
+      Ordinarily only users with system edit privilege are able to
+      change users details. Switching this option on allows ordinary
+      users to change their passwords and their language settings
+      `,
+    type        => $types{boolean},
+    category    => 'auth',
+  },
+  {
+    name        => 'ZM_ALLOWED_COMMANDS',
+    default     => '',
+    description => 'Programs that filters and scheduled tasks are allowed to run',
+    help        => q`
+      Filters with "Execute command" and the scheduled tasks under
+      Options/Scheduled Tasks both run a command as the web user, which is
+      close to shell access on the server. This setting narrows that to a
+      list you choose.
+
+      Give a comma separated list of the programs you are willing to have
+      run, written exactly as they will be invoked, for example:
+      /usr/local/bin/backup.sh,/usr/bin/zmaudit.pl
+
+      Only the program is matched, so arguments may still be given and may
+      differ from run to run; a command whose first word is not on the list is
+      refused. While the list is in force a command may also not contain the
+      characters that would let it start a second program -- semicolon, pipe,
+      ampersand, backtick and dollar-paren -- because the program being on the
+      list would otherwise say nothing about what else ran alongside it.
+
+      Leave this empty, which is the default, to place no restriction and keep
+      the behaviour ZoneMinder has always had.
+      `,
+    type        => $types{string},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_OPT_CONTROL',
+    default     => '1',
+    description => 'Support controllable (e.g. PTZ) cameras',
+    help        => q`
+      ZoneMinder includes limited support for controllable cameras. A
+      number of sample protocols are included and others can easily
+      be added. If you wish to control your cameras via ZoneMinder
+      then select this option otherwise if you only have static
+      cameras or use other control methods then leave this option
+      off.
+      `,
+    type        => $types{boolean},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_OPT_TRIGGERS',
+    default     => '0',
+    description => 'Interface external event triggers via socket or device files',
+    help        => q`
+      ZoneMinder can interact with external systems which prompt or
+      cancel alarms. This is done via the zmtrigger.pl script. This
+      option indicates whether you want to use these external
+      triggers. Most people will say no here.
+      `,
+    type        => $types{boolean},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_CHECK_FOR_UPDATES',
+    default     => '1',
+    description => 'Check with zoneminder.com for updated versions',
+    help        => q`
+      From ZoneMinder version 1.17.0 onwards new versions are
+      expected to be more frequent. To save checking manually for
+      each new version ZoneMinder can check with the zoneminder.com
+      website to determine the most recent release. These checks are
+      infrequent, about once per week, and no personal or system
+      information is transmitted other than your current version
+      number. If you do not wish these checks to take place or your
+      ZoneMinder system has no internet access you can switch these
+      check off with this configuration variable
+      `,
+    type        => $types{boolean},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_CSP_REPORT_URI',
+    default     =>  '',
+    description =>  'URI to report unsafe inline javascript violations to',
+    help        =>  q`
+    See https://en.wikipedia.org/wiki/Content_Security_Policy for more information.  When the browser detects unsafe inline javascript it will report it to this url, which may warn you of malicious attacks on your ZoneMinder install.`,
+    type        =>  $types{url},
+    category    =>  'system',
+  },
+  {
+    name        => 'ZM_TELEMETRY_DATA',
+    default     => '0',
+    description => 'Send usage information to ZoneMinder',
+    help        => q`
+      Enable collection of usage information of the local system and send
+      it to the ZoneMinder development team. This data will be used to
+      determine things like who and where our customers are, how big their
+      systems are, the underlying hardware and operating system, etc.
+      This is being done for the sole purpose of creating a better
+      product for our target audience. This script is intended to be
+      completely transparent to the end user, and can be disabled from
+      the web console under Options. For more details on what information
+      we collect, please refer to our [privacy](?view=privacy) statement.
+      `,
+    type        => $types{boolean},
+    category    => 'telemetry',
+  },
+  {
+    name        => 'ZM_TELEMETRY_UUID',
+    default     => '',
+    description => 'Unique identifier for ZoneMinder telemetry',
+    help        => q`
+      This variable is auto-generated once by the system and is used to
+      uniquely identify it among all other ZoneMinder systems in
+      existence.
+      `,
+    type        => $types{string},
+    category    => 'telemetry',
+  },
+  {
+    name        => 'ZM_TELEMETRY_LAST_UPLOAD',
+    default     => '',
+    description => 'When the last ZoneMinder telemetry upload occurred',
+    help        => '',
+    type        => $types{integer},
+    readonly    => 1,
+    category    => 'telemetry',
+  },
+  {
+    name        => 'ZM_TELEMETRY_INTERVAL',
+    default     => '14*24*60*60',
+    description => 'Interval in seconds between telemetry updates.',
+    help        => 'This value can be expressed as a mathematical expression for ease.',
+    type        => $types{string},
+    category    => 'telemetry',
+  },
+  {
+    name        => 'ZM_TELEMETRY_SERVER_ENDPOINT',
+    default     => 'https://telemetry.zoneminder.com/index.php',
+    description => 'URL that ZoneMinder will send usage data to',
+    help        => '',
+    type        => $types{url},
+    category    => 'hidden',
+  },
+  {
+    name        => 'ZM_UPDATE_CHECK_PROXY',
+    default     => '',
+    description => 'Proxy url if required to access zoneminder.com',
+    help        => q`
+      If you use a proxy to access the internet then ZoneMinder needs
+      to know so it can access zoneminder.com to check for updates.
+      If you do use a proxy enter the full proxy url here in the form
+      of http://<proxy host>:<proxy port>/
+      `,
+    type        => $types{string},
+    category    => 'version',
+  },
+  {
+    name        => 'ZM_SHM_KEY',
+    default     => '0x7a6d0000',
+    description => 'Shared memory root key to use',
+    help        => q`
+      ZoneMinder uses shared memory to speed up communication between
+      modules. To identify the right area to use shared memory keys
+      are used. This option controls what the base key is, each
+      monitor will have it's Id or'ed with this to get the actual key
+      used. You will not normally need to change this value unless it
+      clashes with another instance of ZoneMinder on the same
+      machine. Only the first four hex digits are used, the lower
+      four will be masked out and ignored.
+      `,
+    type        => $types{hexadecimal},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_WEB_EVENT_SORT_FIELD',
+    default     => 'StartDateTime',
+    description => 'Default field the event lists are sorted by',
+    help        => q`
+      Events in lists can be initially ordered in any way you want.
+      This option controls what field is used to sort them. You can
+      modify this ordering from filters or by clicking on headings in
+      the lists themselves. Bear in mind however that the 'Prev' and
+      'Next' links, when scrolling through events, relate to the
+      ordering in the lists and so not always to time based ordering.
+      `,
+    type        => {
+      db_type     =>'string',
+      hint        =>'Id|Name|Cause|DiskSpace|MonitorName|StartDateTime|Length|Frames|AlarmFrames|TotScore|AvgScore|MaxScore',
+      pattern     =>qr|.|,
+      format      =>q( $1 )
+    },
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_EVENT_SORT_ORDER',
+    default     => 'asc',
+    description => 'Default order the event lists are sorted by',
+    help        => q`
+      Events in lists can be initially ordered in any way you want.
+      This option controls what order (ascending or descending) is
+      used to sort them. You can modify this ordering from filters or
+      by clicking on headings in the lists themselves. Bear in mind
+      however that the 'Prev' and 'Next' links, when scrolling
+      through events, relate to the ordering in the lists and so not
+      always to time based ordering.
+      `,
+    type        => {
+      db_type     =>'string',
+      hint        =>'asc|desc',
+      pattern     =>qr|^([ad])|i,
+      format      =>q( $1 =~ /^a/i ? 'asc' : 'desc' )
+    },
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_EVENTS_PER_PAGE',
+    default     => '25',
+    description => 'How many events to list per page in paged mode',
+    help        => q`
+      In the event list view you can either list all events or just a
+      page at a time. This option controls how many events are listed
+      per page in paged mode and how often to repeat the column
+      headers in non-paged mode.
+      `,
+    type        => $types{integer},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_LIST_THUMBS',
+    default     => '1',
+    description => 'Display mini-thumbnails of event images in event lists and on console',
+    help        => q`
+      Originally the event lists and console just displayed text details of the
+      events and monitors to save space and time. By switching this option on you
+      can also display small thumbnails to help you identify events or cameras
+      of interest. The size of these thumbnails is controlled by the
+      following two options.
+      `,
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_LIST_THUMB_WIDTH',
+    default     => '48',
+    description => 'The width of the thumbnails that appear in the event lists and on console',
+    help        => q`
+      This options controls the width of the thumbnail images that
+      appear in the event lists and on the console. It should be fairly small to fit in
+      with the rest of the table. If you prefer you can specify a
+      height instead in the next option but you should only use one
+      of the width or height and the other option should be set to
+      zero. If both width and height are specified then width will be
+      used and height ignored.
+      `,
+    type        => $types{integer},
+    requires    => [ { name => 'ZM_WEB_LIST_THUMBS', value => '1' } ],
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_LIST_THUMB_HEIGHT',
+    default     => '0',
+    description => 'The height of the thumbnails that appear in the event lists',
+    help        => q`
+      This options controls the height of the thumbnail images that
+      appear in the event lists. It should be fairly small to fit in
+      with the rest of the table. If you prefer you can specify a
+      width instead in the previous option but you should only use
+      one of the width or height and the other option should be set
+      to zero. If both width and height are specified then width will
+      be used and height ignored.
+      `,
+    type        => $types{integer},
+    requires    => [ { name => 'ZM_WEB_LIST_THUMBS', value => '1' } ],
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_ANIMATE_THUMBS',
+    default     => '1',
+    description => 'Enlarge and show the live stream when a thumbnail is hovered over',
+    help        => q`
+      Enabling this option causes the static thumbnail, shown on certain
+      views, to enlarge and show the live stream, when the thumbnail is
+      hovered over by the mouse.
+      `,
+    type        => $types{boolean},
+    requires    => [ { name => 'ZM_WEB_LIST_THUMBS', value => '1' } ],
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_ANIMATIONS',
+    default     => '1',
+    description => 'Use various animations when rendering the web UI.',
+    help        => q`
+      Animations include content roll up when changing views etc.
+      `,
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_XFRAME_WARN',
+    default     => '1',
+    description => 'Warn when website X-Frame-Options is set to sameorigin',
+    help        => q`
+      When creating a Web Site monitor, if the target web site has
+      X-Frame-Options set to sameorigin in the header, the site will
+      not display in ZoneMinder. This is a design feature in most modern
+      browsers. When this condition occurs, ZoneMinder will write a
+      warning to the log file. To get around this, one can install a browser
+      plugin or extension to ignore X-Frame headers, and then the page will
+      display properly. Once the plugin or extension has ben installed,
+      the end user may choose to turn this warning off.
+      `,
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_FILTER_SOURCE',
+    default     => 'Hostname',
+    description => 'How to filter information in the source column.',
+    help        => q`
+      This option only affects monitors with a source type of Ffmpeg
+      or WebSite. This setting controls what information is
+      displayed in the Source column on the console. Selecting 'None'
+      will not filter anything. The entire source string will be
+      displayed, which may contain sensitive information. Selecting
+      'NoCredentials' will strip out usernames and passwords from the
+      string. If there are any port numbers in the string and they are
+      common (80, 554, etc) then those will be removed as well.
+      Selecting 'Hostname' will filter out all information except for
+      the hostname or ip address. When in doubt, stay with the default
+      'Hostname'. This feature uses the php function 'url_parts' to
+      identify the various pieces of the url. If the url in question
+      is unusual or not standard in some way, then filtering may not
+      produce the desired results.
+      `,
+    type        => {
+      db_type     =>'string',
+      hint        =>'None|Hostname|NoCredentials',
+      pattern     =>qr/^(None|Hostname|NoCredentials)$/i,
+      format      =>q( ($1 =~ /^None$/i)
+          ? 'None'
+          : ($1 =~ /^Hostname$/i ? 'Hostname' : 'NoCredentials' )
+          )
+    },
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_FILTER_SETTINGS_POSITION',
+    default     => 'sidebar',
+    description => 'Where to position the monitor filter settings panel on views.',
+    help        => q`
+      Controls how the monitor filter settings panel is displayed on
+      views that support it (Console, Watch, Montage, Montage Review).
+      When set to 'sidebar' (default), the filter
+      panel is moved into the left sidebar extruder. This option only
+      takes effect when ZM_WEB_NAVBAR_TYPE is set to 'left'. When
+      the navbar is not on the left, filters use the standard
+      toggle icon regardless of this setting.
+      Setting this to 'inline' makes the filter panel always visible
+      at the top of the page.
+      `,
+    type        => {
+      db_type     => 'string',
+      hint        => 'sidebar|inline',
+      pattern     => qr|^([sEiI])|i,
+      format      => q( ($1 =~ /^i/i) ? 'inline' : 'sidebar' )
+    },
+    requires    => [ { name=>'ZM_WEB_NAVBAR_TYPE', value=>'left' } ],
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_BUTTON_STYLE',
+    default     => 'icons+text',
+    description => 'How to display toolbar buttons throughout the interface.',
+    help        => q`
+      Controls the display of toolbar buttons across the web interface.
+      Icons + Text: Show both icon and label (default).
+      Icons Only: Show only the icon; labels are hidden.
+      Text Only: Show only the label; icons are hidden on buttons that have labels.
+      `,
+    type        => {
+      db_type     => 'string',
+      hint        => 'icons+text|icons|text',
+      pattern     => qr|^([it])|i,
+      format      => q( $1 )
+    },
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_SHOW_SERVER_STATS',
+    default     => '1',
+    description => 'Show server statistics in the navigation bar.',
+    help        => q`
+      Controls whether the server statistics (system load, CPU usage,
+      database connections, storage, and RAM) are displayed in the
+      navigation bar header. Disabling this can reduce visual clutter
+      and the overhead of polling these stats.
+      `,
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_LOGIN_MESSAGE',
+    default     => '',
+    description => 'Message to display above the login form.',
+    help        => q`
+      Text shown on the login page, between the title and the username
+      and password fields. Useful for a site notice, an acceptable use
+      or legal warning, or a note identifying which installation this
+      is when you run more than one.
+
+      Leave empty to show nothing, which is the default.
+
+      The text is displayed exactly as entered: HTML is escaped rather
+      than interpreted, because the login page is served before anyone
+      has authenticated. Line breaks are preserved, so a multi-line
+      message renders as multiple lines.
+      `,
+    type        => $types{text},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_SHOW_NAV_BUTTONS',
+    default     => '1',
+    description => 'Show Back and Refresh buttons at the top of views.',
+    help        => q`
+      Controls whether the Back and Refresh navigation buttons are
+      displayed in the top-left corner of most views. If disabled,
+      the buttons are hidden to save screen space. You can still use
+      your browser's back and refresh functions.
+      `,
+    type        => $types{boolean},
+    category    => 'web',
+  },
+  {
+    name        => 'ZM_WEB_H_REFRESH_MAIN',
+    default     => '240',
+    introduction => q`
+      There are now a number of options that are grouped into
+      bandwidth categories, this allows you to configure the
+      ZoneMinder client to work optimally over the various access
+      methods you might to access the client.\n\nThe next few options
+      control what happens when the client is running in 'high'
+      bandwidth mode. You should set these options for when accessing
+      the ZoneMinder client over a local network or high speed link.
+      In most cases the default values will be suitable as a starting
+      point.
+      `,
+    description => 'How often (in seconds) the main console window should refresh itself',
+    help        => q`
+      The main console window lists a general status and the event
+      totals for all monitors. This is not a trivial task and should
+      not be repeated too frequently or it may affect the performance
+      of the rest of the system.
+      `,
+    type        => $types{integer},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_VIEWING_TIMEOUT',
+    default     => '',
+    description => 'If the user does not interact with the ZM UI in this many seconds, streaming will be paused.',
+    help        => q`
+      This setting is to prevent unintentional bandwidth use if the user has live view up but isn't actually watching. If the user does not interact with the UI in this many seconds, streams will be paused and a popup asking if they are still watching will occur. Streaming will resume when the user clicks Ok. 
+      `,
+    type        => $types{integer},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_REFRESH_NAVBAR',
+    default     => '60',
+    description => 'How often (in seconds) the navigation header should refresh itself',
+    help        => q`
+      The navigation header contains the general status information about server load and storage space.
+      `,
+    type        => $types{integer},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_REFRESH_CYCLE',
+    default     => '10',
+    description => 'How often (in seconds) the cycle watch window swaps to the next monitor',
+    help        => q`
+      The cycle watch window is a method of continuously cycling
+      between images from all of your monitors. This option
+      determines how often to refresh with a new image.
+      `,
+    type        => $types{integer},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_REFRESH_IMAGE',
+    default     => '3',
+    description => 'How often (in seconds) the watched image is refreshed (if not streaming)',
+    help        => q`
+      The live images from a monitor can be viewed in either streamed
+      or stills mode. This option determines how often a stills image
+      is refreshed, it has no effect if streaming is selected.
+      `,
+    type        => $types{integer},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_REFRESH_STATUS',
+    default     => '1',
+    description => 'How often (in seconds) the status refreshes itself in the watch window',
+    help        => q`
+      The monitor window is actually made from several frames. The
+      one in the middle merely contains a monitor status which needs
+      to refresh fairly frequently to give a true indication. This
+      option determines that frequency.
+      `,
+    type        => $types{integer},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_REFRESH_EVENTS',
+    default     => '5',
+    description => 'How often (in seconds) the event listing is refreshed in the watch window',
+    help        => q`
+      The monitor window is actually made from several frames. The
+      lower frame contains a listing of the last few events for easy
+      access. This option determines how often this is refreshed.
+      `,
+    type        => $types{integer},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_REFRESH_LOGS',
+    default     => '30',
+    description => 'How often (in seconds) the listing is refreshed in the log window',
+    help        => q`
+      This option determines how often the list in the log window is refreshed.
+      0 - completely disables refreshing.
+      `,
+    type        => $types{integer},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_CAN_STREAM',
+    default     => 'auto',
+    description => 'Override the automatic detection of browser streaming capability',
+    help        => q`
+      If you know that your browser can handle image streams of the
+      type 'multipart/x-mixed-replace' but ZoneMinder does not detect
+      this correctly you can set this option to ensure that the
+      stream is delivered with or without the use of the Cambozola
+      plugin. Selecting 'yes' will tell ZoneMinder that your browser
+      can handle the streams natively, 'no' means that it can't and
+      so the plugin will be used while 'auto' lets ZoneMinder decide.
+      `,
+    type        => $types{tristate},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_STREAM_METHOD',
+    default     => 'jpeg',
+    description => 'Which method should be used to send video streams to your browser.',
+    help        => q`
+      ZoneMinder can be configured to use either mpeg encoded video
+      or a series or still jpeg images when sending video streams.
+      This option defines which is used. If you choose mpeg you
+      should ensure that you have the appropriate plugins available
+      on your browser whereas choosing jpeg will work natively on
+      Mozilla and related browsers and with a Java applet on Internet
+      Explorer
+      `,
+    type        => {
+      db_type     =>'string',
+      hint        =>'mpeg|jpeg',
+      pattern     =>qr|^([mj])|i,
+      format      =>q( $1 =~ /^m/ ? 'mpeg' : 'jpeg' )
+    },
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_DEFAULT_SCALE',
+    default     => '100',
+    description => 'What the default scaling factor applied to \'live\' or \'event\' views is (%)',
+    help        => q`
+      Normally ZoneMinder will display 'live' or 'event' streams in
+      their native size. However if you have monitors with large
+      dimensions or a slow link you may prefer to reduce this size,
+      alternatively for small monitors you can enlarge it. This
+      options lets you specify what the default scaling factor will
+      be. It is expressed as a percentage so 100 is normal size, 200
+      is double size etc.
+      `,
+    type        => {
+      db_type     =>'integer',
+      hint        =>'25|33|50|75|100|150|200|300|400',
+      pattern     =>qr|^(\d+)$|,
+      format      =>q( $1 )
+    },
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_DEFAULT_RATE',
+    default     => '100',
+    description => 'What the default replay rate factor applied to \'event\' views is (%)',
+    help        => q`
+      Normally ZoneMinder will display 'event' streams at their
+      native rate, i.e. as close to real-time as possible. However if
+      you have long events it is often convenient to replay them at a
+      faster rate for review. This option lets you specify what the
+      default replay rate will be. It is expressed as a percentage so
+      100 is normal rate, 200 is double speed etc.
+      `,
+    type        => {
+      db_type     =>'integer',
+      hint        =>'25|50|100|150|200|400|1000|2500|5000|10000',
+      pattern     =>qr|^(\d+)$|,
+      format      =>q( $1 )
+    },
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_VIDEO_BITRATE',
+    default     => '150000',
+    description => 'What the bitrate of the video encoded stream should be set to',
+    help        => q`
+      When encoding real video via the ffmpeg library a bit rate can
+      be specified which roughly corresponds to the available
+      bandwidth used for the stream. This setting effectively
+      corresponds to a 'quality' setting for the video. A low value
+      will result in a blocky image whereas a high value will produce
+      a clearer view. Note that this setting does not control the
+      frame rate of the video however the quality of the video
+      produced is affected both by this setting and the frame rate
+      that the video is produced at. A higher frame rate at a
+      particular bit rate result in individual frames being at a
+      lower quality.
+      `,
+    type        => $types{integer},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_VIDEO_MAXFPS',
+    default     => '30',
+    description => 'What the maximum frame rate for streamed video should be',
+    help        => q`
+      When using streamed video the main control is the bitrate which
+      determines how much data can be transmitted. However a lower
+      bitrate at high frame rates results in a lower quality image.
+      This option allows you to limit the maximum frame rate to
+      ensure that video quality is maintained. An additional
+      advantage is that encoding video at high frame rates is a
+      processor intensive task when for the most part a very high
+      frame rate offers little perceptible improvement over one that
+      has a more manageable resource requirement. Note, this option
+      is implemented as a cap beyond which binary reduction takes
+      place. So if you have a device capturing at 15fps and set this
+      option to 10fps then the video is not produced at 10fps, but
+      rather at 7.5fps (15 divided by 2) as the final frame rate must
+      be the original divided by a power of 2.
+      `,
+    type        => $types{integer},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_SCALE_THUMBS',
+    default     => '0',
+    description => 'Scale thumbnails in events, bandwidth versus CPU in rescaling',
+    help        => q`
+      If unset, this option sends the whole image to the browser
+      which resizes it in the window. If set the image is scaled down
+      on the server before sending a reduced size image to the
+      browser to conserve bandwidth at the cost of CPU on the server.
+      Note that ZM can only perform the resizing if the appropriate
+      PHP graphics functionality is installed. This is usually
+      available in the php-gd package.
+      `,
+    type        => $types{boolean},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_EVENTS_VIEW',
+    default     => 'events',
+    description => 'What the default view of multiple events should be.',
+    help        => q`
+      Stored events can be viewed in either an events list format or
+      in a timeline based one. This option sets the default view that
+      will be used. Choosing one view here does not prevent the other
+      view being used as it will always be selectable from whichever
+      view is currently being used.
+      `,
+    type        => {
+      db_type     =>'string',
+      hint        =>'events|timeline',
+      pattern     =>qr|^([et])|i,
+      format      =>q( $1 =~ /^e/ ? 'events' : 'timeline' )
+    },
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_SHOW_PROGRESS',
+    default     => '1',
+    description => 'Show the progress of replay in event view.',
+    help        => q`
+      When viewing events an event navigation panel and progress bar
+      is shown below the event itself. This allows you to jump to
+      specific points in the event, but can also dynamically
+      update to display the current progress of the event replay
+      itself. This progress is calculated from the actual event
+      duration and is not directly linked to the replay itself, so on
+      limited bandwidth connections may be out of step with the
+      replay. This option allows you to turn off the progress
+      display, whilst still keeping the navigation aspect, where
+      bandwidth prevents it functioning effectively.
+      `,
+    type        => $types{boolean},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_H_AJAX_TIMEOUT',
+    default     => '10000',
+    description => 'How long to wait for Ajax request responses (ms)',
+    help        => q`
+      The newer versions of the live feed and event views use Ajax to
+      request information from the server and populate the views
+      dynamically. This option allows you to specify a timeout if
+      required after which requests are abandoned. A timeout may be
+      necessary if requests would overwise hang such as on a slow
+      connection. This would tend to consume a lot of browser memory
+      and make the interface unresponsive. Ordinarily no requests
+      should timeout so this setting should be set to a value greater
+      than the slowest expected response. This value is in
+      milliseconds but if set to zero then no timeout will be used.
+      `,
+    type        => $types{integer},
+    category    => 'highband',
+  },
+  {
+    name        => 'ZM_WEB_M_REFRESH_MAIN',
+    default     => '300',
+    description => 'How often (in seconds) the main console window should refresh itself',
+    help        => q`
+      The main console window lists a general status and the event
+      totals for all monitors. This is not a trivial task and should
+      not be repeated too frequently or it may affect the performance
+      of the rest of the system.
+      `,
+    type        => $types{integer},
+    introduction => q`
+      The next few options control what happens when the client is
+      running in 'medium' bandwidth mode. You should set these
+      options for when accessing the ZoneMinder client over a slower
+      cable or DSL link. In most cases the default values will be
+      suitable as a starting point.
+      `,
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_REFRESH_NAVBAR',
+    default     => '120',
+    description => 'How often (in seconds) the navigation header should refresh itself',
+    help        => q`
+      The navigation header contains the general status information about server load and storage space.
+      `,
+    type        => $types{integer},
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_VIEWING_TIMEOUT',
+    default     => '',
+    description => 'If the user does not interact with the ZM UI in this many seconds, streaming will be paused.',
+    help        => q`
+      This setting is to prevent unintentional bandwidth use if the user has live view up but isn't actually watching. If the user does not interact with the UI in this many seconds, streams will be paused and a popup asking if they are still watching will occur. Streaming will resume when the user clicks Ok. 
+      `,
+    type        => $types{integer},
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_REFRESH_CYCLE',
+    default     => '20',
+    description => 'How often (in seconds) the cycle watch window swaps to the next monitor',
+    help        => q`
+      The cycle watch window is a method of continuously cycling
+      between images from all of your monitors. This option
+      determines how often to refresh with a new image.
+      `,
+    type        => $types{integer},
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_REFRESH_IMAGE',
+    default     => '10',
+    description => 'How often (in seconds) the watched image is refreshed (if not streaming)',
+    help        => q`
+      The live images from a monitor can be viewed in either streamed
+      or stills mode. This option determines how often a stills image
+      is refreshed, it has no effect if streaming is selected.
+      `,
+    type        => $types{integer},
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_REFRESH_STATUS',
+    default     => '5',
+    description => 'How often (in seconds) the status refreshes itself in the watch window',
+    help        => q`
+      The monitor window is actually made from several frames. The
+      one in the middle merely contains a monitor status which needs
+      to refresh fairly frequently to give a true indication. This
+      option determines that frequency.
+      `,
+    type        => $types{integer},
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_REFRESH_EVENTS',
+    default     => '60',
+    description => 'How often (in seconds) the event listing is refreshed in the watch window',
+    help        => q`
+      The monitor window is actually made from several frames. The
+      lower frame contains a listing of the last few events for easy
+      access. This option determines how often this is refreshed.
+      `,
+    type        => $types{integer},
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_REFRESH_LOGS',
+    default     => '60',
+    description => 'How often (in seconds) the listing is refreshed in the log window',
+    help        => q`
+      This option determines how often the list in the log window is refreshed.
+      0 - completely disables refreshing.
+      `,
+    type        => $types{integer},
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_CAN_STREAM',
+    default     => 'auto',
+    description => 'Override the automatic detection of browser streaming capability',
+    help        => q`
+      If you know that your browser can handle image streams of the
+      type 'multipart/x-mixed-replace' but ZoneMinder does not detect
+      this correctly you can set this option to ensure that the
+      stream is delivered with or without the use of the Cambozola
+      plugin. Selecting 'yes' will tell ZoneMinder that your browser
+      can handle the streams natively, 'no' means that it can't and
+      so the plugin will be used while 'auto' lets ZoneMinder decide.
+      `,
+    type        => $types{tristate},
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_STREAM_METHOD',
+    default     => 'jpeg',
+    description => 'Which method should be used to send video streams to your browser.',
+    help        => q`
+      ZoneMinder can be configured to use either mpeg encoded video
+      or a series or still jpeg images when sending video streams.
+      This option defines which is used. If you choose mpeg you
+      should ensure that you have the appropriate plugins available
+      on your browser whereas choosing jpeg will work natively on
+      Mozilla and related browsers and with a Java applet on Internet
+      Explorer
+      `,
+    type        => {
+      db_type     =>'string',
+      hint        =>'mpeg|jpeg',
+      pattern     =>qr|^([mj])|i,
+      format      =>q( $1 =~ /^m/ ? 'mpeg' : 'jpeg' )
+    },
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_DEFAULT_SCALE',
+    default     => '100',
+    description => q`What the default scaling factor applied to 'live' or 'event' views is (%)`,
+    help        => q`
+      Normally ZoneMinder will display 'live' or 'event' streams in
+      their native size. However if you have monitors with large
+      dimensions or a slow link you may prefer to reduce this size,
+      alternatively for small monitors you can enlarge it. This
+      options lets you specify what the default scaling factor will
+      be. It is expressed as a percentage so 100 is normal size, 200
+      is double size etc.
+      `,
+    type        => {
+      db_type     =>'integer',
+      hint        =>'25|33|50|75|100|150|200|300|400',
+      pattern     =>qr|^(\d+)$|,
+      format      =>q( $1 )
+    },
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_DEFAULT_RATE',
+    default     => '100',
+    description => q`What the default replay rate factor applied to 'event' views is (%)`,
+    help        => q`
+      Normally ZoneMinder will display 'event' streams at their
+      native rate, i.e. as close to real-time as possible. However if
+      you have long events it is often convenient to replay them at a
+      faster rate for review. This option lets you specify what the
+      default replay rate will be. It is expressed as a percentage so
+      100 is normal rate, 200 is double speed etc.
+      `,
+    type        => {
+      db_type     =>'integer',
+      hint        =>'25|50|100|150|200|400|1000|2500|5000|10000',
+      pattern     =>qr|^(\d+)$|,
+      format      =>q( $1 )
+    },
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_VIDEO_BITRATE',
+    default     => '75000',
+    description => 'What the bitrate of the video encoded stream should be set to',
+    help        => q`
+      When encoding real video via the ffmpeg library a bit rate can
+      be specified which roughly corresponds to the available
+      bandwidth used for the stream. This setting effectively
+      corresponds to a 'quality' setting for the video. A low value
+      will result in a blocky image whereas a high value will produce
+      a clearer view. Note that this setting does not control the
+      frame rate of the video however the quality of the video
+      produced is affected both by this setting and the frame rate
+      that the video is produced at. A higher frame rate at a
+      particular bit rate result in individual frames being at a
+      lower quality.
+      `,
+    type        => $types{integer},
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_VIDEO_MAXFPS',
+    default     => '10',
+    description => 'What the maximum frame rate for streamed video should be',
+    help        => q`
+      When using streamed video the main control is the bitrate which
+      determines how much data can be transmitted. However a lower
+      bitrate at high frame rates results in a lower quality image.
+      This option allows you to limit the maximum frame rate to
+      ensure that video quality is maintained. An additional
+      advantage is that encoding video at high frame rates is a
+      processor intensive task when for the most part a very high
+      frame rate offers little perceptible improvement over one that
+      has a more manageable resource requirement. Note, this option
+      is implemented as a cap beyond which binary reduction takes
+      place. So if you have a device capturing at 15fps and set this
+      option to 10fps then the video is not produced at 10fps, but
+      rather at 7.5fps (15 divided by 2) as the final frame rate must
+      be the original divided by a power of 2.
+      `,
+    type        => $types{integer},
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_SCALE_THUMBS',
+    default     => '1',
+    description => 'Scale thumbnails in events, bandwidth versus CPU in rescaling',
+    help        => q`
+      If unset, this option sends the whole image to the browser
+      which resizes it in the window. If set the image is scaled down
+      on the server before sending a reduced size image to the
+      browser to conserve bandwidth at the cost of CPU on the server.
+      Note that ZM can only perform the resizing if the appropriate
+      PHP graphics functionality is installed. This is usually
+      available in the php-gd package.
+      `,
+    type        => $types{boolean},
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_EVENTS_VIEW',
+    default     => 'events',
+    description => 'What the default view of multiple events should be.',
+    help        => q`
+      Stored events can be viewed in either an events list format or
+      in a timeline based one. This option sets the default view that
+      will be used. Choosing one view here does not prevent the other
+      view being used as it will always be selectable from whichever
+      view is currently being used.
+      `,
+    type        => {
+      db_type     =>'string',
+      hint        =>'events|timeline',
+      pattern     =>qr|^([et])|i,
+      format      =>q( $1 =~ /^e/ ? 'events' : 'timeline' )
+    },
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_SHOW_PROGRESS',
+    default     => '1',
+    description => 'Show the progress of replay in event view.',
+    help        => q`
+      When viewing events an event navigation panel and progress bar
+      is shown below the event itself. This allows you to jump to
+      specific points in the event, but can also dynamically
+      update to display the current progress of the event replay
+      itself. This progress is calculated from the actual event
+      duration and is not directly linked to the replay itself, so on
+      limited bandwidth connections may be out of step with the
+      replay. This option allows you to turn off the progress
+      display, whilst still keeping the navigation aspect, where
+      bandwidth prevents it functioning effectively.
+      `,
+    type        => $types{boolean},
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_M_AJAX_TIMEOUT',
+    default     => '5000',
+    description => 'How long to wait for Ajax request responses (ms)',
+    help        => q`
+      The newer versions of the live feed and event views use Ajax to
+      request information from the server and populate the views
+      dynamically. This option allows you to specify a timeout if
+      required after which requests are abandoned. A timeout may be
+      necessary if requests would overwise hang such as on a slow
+      connection. This would tend to consume a lot of browser memory
+      and make the interface unresponsive. Ordinarily no requests
+      should timeout so this setting should be set to a value greater
+      than the slowest expected response. This value is in
+      milliseconds but if set to zero then no timeout will be used.
+      `,
+    type        => $types{integer},
+    category    => 'medband',
+  },
+  {
+    name        => 'ZM_WEB_L_REFRESH_MAIN',
+    default     => '300',
+    description => 'How often (in seconds) the main console window should refresh itself',
+    introduction => q`
+      The next few options control what happens when the client is
+      running in 'low' bandwidth mode. You should set these options
+      for when accessing the ZoneMinder client over a modem or slow
+      link. In most cases the default values will be suitable as a
+      starting point.
+      `,
+    help        => q`
+      The main console window lists a general status and the event
+      totals for all monitors. This is not a trivial task and should
+      not be repeated too frequently or it may affect the performance
+      of the rest of the system.
+      `,
+    type        => $types{integer},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_REFRESH_NAVBAR',
+    default     => '180',
+    description => 'How often (in seconds) the navigation header should refresh itself',
+    help        => q`
+      The navigation header contains the general status information about server load and storage space.
+      `,
+    type        => $types{integer},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_VIEWING_TIMEOUT',
+    default     => '',
+    description => 'If the user does not interact with the ZM UI in this many seconds, streaming will be paused.',
+    help        => q`
+      This setting is to prevent unintentional bandwidth use if the user has live view up but isn't actually watching. If the user does not interact with the UI in this many seconds, streams will be paused and a popup asking if they are still watching will occur. Streaming will resume when the user clicks Ok. 
+      `,
+    type        => $types{integer},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_REFRESH_CYCLE',
+    default     => '30',
+    description => 'How often (in seconds) the cycle watch window swaps to the next monitor',
+    help        => q`
+      The cycle watch window is a method of continuously cycling
+      between images from all of your monitors. This option
+      determines how often to refresh with a new image.
+      `,
+    type        => $types{integer},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_REFRESH_IMAGE',
+    default     => '15',
+    description => 'How often (in seconds) the watched image is refreshed (if not streaming)',
+    help        => q`
+      The live images from a monitor can be viewed in either streamed
+      or stills mode. This option determines how often a stills image
+      is refreshed, it has no effect if streaming is selected.
+      `,
+    type        => $types{integer},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_REFRESH_STATUS',
+    default     => '10',
+    description => 'How often (in seconds) the status refreshes itself in the watch window',
+    help        => q`
+      The monitor window is actually made from several frames. The
+      one in the middle merely contains a monitor status which needs
+      to refresh fairly frequently to give a true indication. This
+      option determines that frequency.
+      `,
+    type        => $types{integer},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_REFRESH_EVENTS',
+    default     => '180',
+    description => 'How often (in seconds) the event listing is refreshed in the watch window',
+    help        => q`
+      The monitor window is actually made from several frames. The
+      lower frame contains a listing of the last few events for easy
+      access. This option determines how often this is refreshed.
+      `,
+    type        => $types{integer},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_REFRESH_LOGS',
+    default     => '120',
+    description => 'How often (in seconds) the listing is refreshed in the log window',
+    help        => q`
+      This option determines how often the list in the log window is refreshed.
+      0 - completely disables refreshing.
+      `,
+    type        => $types{integer},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_CAN_STREAM',
+    default     => 'auto',
+    description => 'Override the automatic detection of browser streaming capability',
+    help        => q`
+      If you know that your browser can handle image streams of the
+      type 'multipart/x-mixed-replace' but ZoneMinder does not detect
+      this correctly you can set this option to ensure that the
+      stream is delivered with or without the use of the Cambozola
+      plugin. Selecting 'yes' will tell ZoneMinder that your browser
+      can handle the streams natively, 'no' means that it can't and
+      so the plugin will be used while 'auto' lets ZoneMinder decide.
+      `,
+    type        => $types{tristate},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_STREAM_METHOD',
+    default     => 'jpeg',
+    description => 'Which method should be used to send video streams to your browser.',
+    help        => q`
+      ZoneMinder can be configured to use either mpeg encoded video
+      or a series or still jpeg images when sending video streams.
+      This option defines which is used. If you choose mpeg you
+      should ensure that you have the appropriate plugins available
+      on your browser whereas choosing jpeg will work natively on
+      Mozilla and related browsers and with a Java applet on Internet
+      Explorer
+      `,
+    type        => {
+      db_type     =>'string',
+      hint        =>'mpeg|jpeg',
+      pattern     =>qr|^([mj])|i,
+      format      =>q( $1 =~ /^m/ ? 'mpeg' : 'jpeg' )
+    },
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_DEFAULT_SCALE',
+    default     => '100',
+    description => q`What the default scaling factor applied to 'live' or 'event' views is (%)`,
+    help        => q`
+      Normally ZoneMinder will display 'live' or 'event' streams in
+      their native size. However if you have monitors with large
+      dimensions or a slow link you may prefer to reduce this size,
+      alternatively for small monitors you can enlarge it. This
+      options lets you specify what the default scaling factor will
+      be. It is expressed as a percentage so 100 is normal size, 200
+      is double size etc.
+      `,
+    type        => {
+      db_type     =>'integer',
+      hint        =>'25|33|50|75|100|150|200|300|400',
+      pattern     =>qr|^(\d+)$|,
+      format      =>q( $1 )
+    },
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_DEFAULT_RATE',
+    default     => '100',
+    description => q`What the default replay rate factor applied to 'event' views is (%)`,
+    help        => q`
+      Normally ZoneMinder will display 'event' streams at their
+      native rate, i.e. as close to real-time as possible. However if
+      you have long events it is often convenient to replay them at a
+      faster rate for review. This option lets you specify what the
+      default replay rate will be. It is expressed as a percentage so
+      100 is normal rate, 200 is double speed etc.
+      `,
+    type        => {
+      db_type     =>'integer',
+      hint        =>'25|50|100|150|200|400|1000|2500|5000|10000',
+      pattern     =>qr|^(\d+)$|, format=>q( $1 )
+    },
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_VIDEO_BITRATE',
+    default     => '25000',
+    description => 'What the bitrate of the video encoded stream should be set to',
+    help        => q`
+      When encoding real video via the ffmpeg library a bit rate can
+      be specified which roughly corresponds to the available
+      bandwidth used for the stream. This setting effectively
+      corresponds to a 'quality' setting for the video. A low value
+      will result in a blocky image whereas a high value will produce
+      a clearer view. Note that this setting does not control the
+      frame rate of the video however the quality of the video
+      produced is affected both by this setting and the frame rate
+      that the video is produced at. A higher frame rate at a
+      particular bit rate result in individual frames being at a
+      lower quality.
+      `,
+    type        => $types{integer},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_VIDEO_MAXFPS',
+    default     => '5',
+    description => 'What the maximum frame rate for streamed video should be',
+    help        => q`
+      When using streamed video the main control is the bitrate which
+      determines how much data can be transmitted. However a lower
+      bitrate at high frame rates results in a lower quality image.
+      This option allows you to limit the maximum frame rate to
+      ensure that video quality is maintained. An additional
+      advantage is that encoding video at high frame rates is a
+      processor intensive task when for the most part a very high
+      frame rate offers little perceptible improvement over one that
+      has a more manageable resource requirement. Note, this option
+      is implemented as a cap beyond which binary reduction takes
+      place. So if you have a device capturing at 15fps and set this
+      option to 10fps then the video is not produced at 10fps, but
+      rather at 7.5fps (15 divided by 2) as the final frame rate must
+      be the original divided by a power of 2.
+      `,
+    type        => $types{integer},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_SCALE_THUMBS',
+    default     => '1',
+    description => 'Scale thumbnails in events, bandwidth versus CPU in rescaling',
+    help        => q`
+      If unset, this option sends the whole image to the browser
+      which resizes it in the window. If set the image is scaled down
+      on the server before sending a reduced size image to the
+      browser to conserve bandwidth at the cost of CPU on the server.
+      Note that ZM can only perform the resizing if the appropriate
+      PHP graphics functionality is installed. This is usually
+      available in the php-gd package.
+      `,
+    type        => $types{boolean},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_EVENTS_VIEW',
+    default     => 'events',
+    description => 'What the default view of multiple events should be.',
+    help        => q`
+      Stored events can be viewed in either an events list format or
+      in a timeline based one. This option sets the default view that
+      will be used. Choosing one view here does not prevent the other
+      view being used as it will always be selectable from whichever
+      view is currently being used.
+      `,
+    type        => {
+      db_type     =>'string',
+      hint        =>'events|timeline',
+      pattern     =>qr|^([et])|i,
+      format      =>q( $1 =~ /^e/ ? 'events' : 'timeline' )
+    },
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_SHOW_PROGRESS',
+    default     => '0',
+    description => 'Show the progress of replay in event view.',
+    help        => q`
+      When viewing events an event navigation panel and progress bar
+      is shown below the event itself. This allows you to jump to
+      specific points in the event, but can also dynamically
+      update to display the current progress of the event replay
+      itself. This progress is calculated from the actual event
+      duration and is not directly linked to the replay itself, so on
+      limited bandwidth connections may be out of step with the
+      replay. This option allows you to turn off the progress
+      display, whilst still keeping the navigation aspect, where
+      bandwidth prevents it functioning effectively.
+      `,
+    type        => $types{boolean},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_WEB_L_AJAX_TIMEOUT',
+    default     => '10000',
+    description => 'How long to wait for Ajax request responses (ms)',
+    help        => q`
+      The newer versions of the live feed and event views use Ajax to
+      request information from the server and populate the views
+      dynamically. This option allows you to specify a timeout if
+      required after which requests are abandoned. A timeout may be
+      necessary if requests would overwise hang such as on a slow
+      connection. This would tend to consume a lot of browser memory
+      and make the interface unresponsive. Ordinarily no requests
+      should timeout so this setting should be set to a value greater
+      than the slowest expected response. This value is in
+      milliseconds but if set to zero then no timeout will be used.
+      `,
+    type        => $types{integer},
+    category    => 'lowband',
+  },
+  {
+    name        => 'ZM_DYN_LAST_VERSION',
+    default     => '',
+    description => 'What the last version of ZoneMinder recorded from zoneminder.com is',
+    help        => '',
+    type        => $types{string},
+    readonly    => 1,
+    category    => 'version',
+  },
+  {
+    name        => 'ZM_DYN_CURR_VERSION',
+    default     => '@VERSION@',
+    description => q`
+      What the effective current version of ZoneMinder is, might be
+      different from actual if versions ignored
+      `,
+    help        => '',
+    type        => $types{string},
+    readonly    => 1,
+    category    => 'version',
+  },
+  {
+    name        => 'ZM_DYN_DB_VERSION',
+    default     => '@VERSION@',
+    description => 'What the version of the database is, from zmupdate',
+    help        => '',
+    type        => $types{string},
+    readonly    => 1,
+    category    => 'version',
+  },
+  {
+    name        => 'ZM_DYN_LAST_CHECK',
+    default     => '',
+    description => 'When the last check for version from zoneminder.com was',
+    help        => '',
+    type        => $types{integer},
+    readonly    => 1,
+    category    => 'version',
+  },
+  {
+    name        => 'ZM_DYN_NEXT_REMINDER',
+    default     => '',
+    description => 'When the earliest time to remind about versions will be',
+    help        => '',
+    type        => $types{string},
+    readonly    => 1,
+    category    => 'version',
+  },
+  {
+    name        => 'ZM_DYN_DONATE_REMINDER_TIME',
+    default     => 0,
+    description => 'When the earliest time to remind about donations will be',
+    help        => '',
+    type        => $types{integer},
+    readonly    => 1,
+    category    => 'dynamic',
+  },
+  {
+    name        => 'ZM_DYN_SHOW_DONATE_REMINDER',
+    default     => '1',
+    description => 'Remind about donations or not',
+    help        => '',
+    type        => $types{boolean},
+    readonly    => 1,
+    category    => 'dynamic',
+  },
+  {
+    name        => 'ZM_SHOW_PRIVACY',
+    default     => '1',
+    description => 'Present the privacy statment',
+    help        => '',
+    type        => $types{boolean},
+    readonly    => 1,
+    category    => 'dynamic',
+  },
+  {
+    name        => 'ZM_SSMTP_MAIL',
+    default     => '0',
+    description =>  q`
+      Use a SSMTP mail server if available.
+      NEW_MAIL_MODULES must be enabled
+      `,
+    requires    => [
+      { name => 'ZM_OPT_EMAIL', value => '1' },
+      { name => 'ZM_OPT_MESSAGE', value => '1' },
+      { name => 'ZM_NEW_MAIL_MODULES', value => '1' }
+    ],
+    help        => q`
+      SSMTP is a lightweight and efficient method to send email.
+      The SSMTP application is not installed by default.
+      NEW_MAIL_MODULES must also be enabled.
+      Please visit the ZoneMinder [SSMTP Wiki page](https://wiki.zoneminder.com/How_to_get_ssmtp_working_with_Zoneminder)
+      for setup and configuration help.
+      `,
+    type        => $types{boolean},
+    category    => 'mail',
+  },
+  {
+    name        => 'ZM_SSMTP_PATH',
+    default     => '',
+    description => 'SSMTP executable path',
+    requires    => [{ name => 'ZM_SSMTP_MAIL', value => '1' }],
+    help        => q`
+      Recommend setting the path to the SSMTP application.
+      If path is not defined. Zoneminder will try to determine
+      the path via shell command. Example path: /usr/sbin/ssmtp.
+      `,
+    type        => $types{string},
+    category    => 'mail',
+  },
+  {
+    name  =>  'ZM_COOKIE_LIFETIME',
+    default =>  '3600',
+    description => q`The maximum life of a COOKIE used when setting up PHP's session handler.`,
+  help          => q`This will affect how long a session will be valid for since the last request.  Keeping this short helps prevent session hijacking.  Keeping it long allows you to stay logged in longer without refreshing the view.`,
+    type        =>  $types{integer},
+    category    =>  'system',
+  },
+  {
+    name        => 'ZM_RECORD_DIAG_IMAGES_FIFO',
+    default     => '0',
+    description => ' Recording intermediate alarm diagnostic use fifo instead of files (faster)',
+    help        => 'This tries to lessen the load of recording diag images by sending them to a memory FIFO pipe instead of creating each file.',
+    type        => $types{boolean},
+    category    => 'logging',
+  },
+  {
+    name        => 'ZM_FONT_FILE_LOCATION',
+    default     => '@ZM_FONTDIR@/default.zmfnt',
+    description => 'Font file location',
+    help        => 'This font is used for timestamp labels.',
+    type        => $types{string},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_MQTT_HOSTNAME',
+    default     => 'mqtt.zoneminder.com',
+    description => 'MQTT broker hostname',
+    help        => 'MQTT uses a central server to send/receive messages. This is the hostname or ip address of the server you wish to use.',
+    type        => $types{hostname},
+    category    => 'MQTT',
+  },
+  {
+    name        => 'ZM_MQTT_PORT',
+    default     => '1883',
+    description => 'MQTT broker port',
+    help        => 'MQTT uses a central server to send/receive messages. This is the port to connect to.',
+    type        => $types{integer},
+    category    => 'MQTT',
+  },
+  {
+    name        => 'ZM_MQTT_USERNAME',
+    default     => '',
+    description => 'MQTT broker username',
+    help        => 'MQTT uses a central server to send/receive messages. This is the username to authenticate with.',
+    type        => $types{string},
+    category    => 'MQTT',
+  },
+  {
+    name        => 'ZM_MQTT_PASSWORD',
+    default     => '',
+    description => 'MQTT broker password',
+    help        => 'MQTT uses a central server to send/receive messages. This is the password to authenticate with.',
+    type        => $types{password},
+    private     => 1,
+    category    => 'MQTT',
+  },
+  {
+    name        => 'ZM_MQTT_TOPIC_PREFIX',
+    default     => 'ZoneMinder',
+    description => 'MQTT topic prefix',
+    help        => 'MQTT each message generated by ZoneMinder will start with this. For example /ZoneMinder/available.',
+    type        => $types{string},
+    category    => 'MQTT',
+  },
+# Add options for Alarm Server
+  {
+    name        => 'ZM_OPT_USE_ALARMSERVER',
+    default     => '0',
+    description => 'Enable NETSurveillance WEB Camera ALARM SERVER',
+    help        => q`
+      Alarm Server that works with cameras that use Netsurveillance Web Server, 
+      and has the Alarm Server option it receives alarms sent by this cameras 
+      (once enabled), and pass to Zoneminder the events. 
+      It requires pyzm installed, visit https://pyzm.readthedocs.io/en/latest/
+      for installation instructions.
+      `,
+    type        => $types{boolean},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_OPT_ALS_LOGENTRY',
+    default     => '0',
+    description => 'Makes ALARM SERVER create a log entry in ZoneMinder on Human Detected',
+    help        => '',
+    type        => $types{boolean},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_OPT_ALS_ALARM',
+    default     => '0',
+    description => 'Send the Human Detected alarm from ALARM SERVER to ZoneMinder, It does not work along with OPT_ALS_TRIGGEREVENT',
+    help        => '',
+    type        => $types{boolean},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_OPT_ALS_TRIGGEREVENT',
+    default     => '0',
+    description => 'Trigger an event on Human Detected alarm from ALARM SERVER to ZoneMinder. Requires the zmTrigger option Enabled',
+    help        => '',
+    type        => $types{boolean},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_OPT_ALS_PORT',
+    default     => '15002',
+    description => 'Port Number to receive alarms from Alarm Server',
+    help        => '',
+    type        => $types{integer},
+    category    => 'system',
+  },
+  {
+    name        => 'ZM_OPT_TRAINING',
+    default     => '0',
+    description => 'Enable custom model training features',
+    help        => q`
+      Enable annotation tools on the event view for correcting
+      object detection results. Corrected annotations are saved
+      in YOLO format for training custom models via pyzm.
+      `,
+    type        => $types{boolean},
+    category    => 'config',
+  },
+  {
+    name        => 'ZM_TRAINING_DATA_DIR',
+    default     => '@ZM_CONTENTDIR@/training',
+    description => 'Training data directory',
+    help        => q`
+      Filesystem path where corrected annotation images and YOLO
+      label files are stored. The directory will be created
+      automatically if it does not exist. Uses Roboflow-compatible
+      YOLO directory layout (images/all/, labels/all/, data.yaml).
+      If left empty, defaults to a training folder alongside your events storage.
+      `,
+    type        => $types{string},
+    category    => 'config',
+    requires    => [ { name => 'ZM_OPT_TRAINING', value => '1' } ],
+  },
+  {
+    name        => 'ZM_TRAINING_DETECT_SCRIPT',
+    default     => '',
+    description => 'Object detection script location',
+    help        => q`
+      Full path to the object detection script (e.g.
+      /var/lib/zmeventnotification/bin/zm_detect.py). When set,
+      a Detect button appears in the annotation editor that runs
+      detection on the current frame. The script is called as:
+        <script> -f <image> -m <monitor_id>
+      and its output is parsed for bounding boxes.
+      Leave empty to disable automatic detection.
+      `,
+    type        => $types{string},
+    category    => 'config',
+    requires    => [ { name => 'ZM_OPT_TRAINING', value => '1' } ],
+  },
+);
+
+our %options_hash = map { ( $_->{name}, $_ ) } @options;
+
+# Runs once, when the module is loaded (see the end of the module). Calling it
+# again does nothing.
+sub initialiseConfig {
+  return if $configInitialised;
+
+# Do some initial data munging to finish the data structures
+# Create option ids
+  my $option_id = 0;
+  foreach my $option ( @options ) {
+    if ( defined($option->{default}) ) {
+      $option->{value} = $option->{default}
+    } else {
+      $option->{value} = '';
+    }
+    $option->{id} = $option_id++;
+  }
+  $configInitialised = 1;
+}
+
+# The form a value takes in the Config table. Booleans are stored as 1/0, so
+# an option with no default is false, matching the empty string initialiseConfig
+# gives it above; every other type is stored as written.
+#
+# Both writers of the table go through this - saveConfigToDB for an existing
+# install, zmconfgen for the zm_create.sql of a fresh one - and each writes
+# Value and DefaultValue through it. They have to agree: the C++ config loader
+# reads back only the rows where the two differ and takes compiled-in defaults
+# for the rest, so a column written in a different form would make an unchanged
+# row look changed.
+sub dbValue {
+  my ($db_type, $value) = @_;
+  return booleanValue($value) if $db_type eq 'boolean';
+  return defined($value) ? $value : '';
+}
+
+# A boolean may be written yes/no, true/false or on/off, the same words
+# ConfigFileValue() accepts in src/zm_config.cpp. Older Config rows and
+# zmeditconfigdata.sh can hold them, so read a false word as false instead of
+# letting Perl treat any non-empty string as true.
+sub booleanValue {
+  my $value = shift;
+  my $word = defined($value) ? lc($value) : '';
+  $word =~ s/^\s+|\s+$//g;
+  return '0' if $word eq 'no' or $word eq 'false' or $word eq 'off';
+  return '1' if $word eq 'yes' or $word eq 'true' or $word eq 'on';
+  return $value ? '1' : '0';
+}
+
+# ZM_AUTH_HASH_SECRET is the HS256 token key, and php-jwt refuses one shorter than
+# 32 bytes. Repeat a shorter secret until it is long enough, so an upgrade keeps
+# the secret the user chose. Whole copies only, so a multibyte character is never
+# split. An empty value is left for generateAuthHashSecret() to replace.
+sub extendAuthHashSecret {
+  my $value = shift;
+  my $min = 32;
+  return $value if !length($value) or length($value) >= $min;
+  return $value x int(($min + length($value) - 1) / length($value));
+}
+
+# At load time rather than in an INIT block: ZoneMinder::Config requires this
+# module at run time, after Perl has run its INIT blocks, and Perl then warns
+# "Too late to run INIT block" and skips it.
+initialiseConfig();
+
+1;
+__END__
+
+=head1 NAME
+
+ZoneMinder::ConfigData - ZoneMinder Configuration Data module
+
+=head1 SYNOPSIS
+
+use ZoneMinder::ConfigData;
+use ZoneMinder::ConfigData qw(:all);
+
+loadConfigFromDB();
+saveConfigToDB();
+
+=head1 DESCRIPTION
+
+The ZoneMinder:ConfigData module contains the master definition of the
+ZoneMinder configuration options as well as helper methods. This module is
+intended for specialist configuration management and would not normally be
+used by end users.
+
+The configuration held in this module, which was previously in zmconfig.pl,
+includes the name, default value, description, help text, type and category
+for each option, as well as a number of additional fields in a small number
+of cases.
+
+=head1 METHODS
+
+=over 4
+
+=item loadConfigFromDB ();
+
+Loads existing configuration from the database (if any) and merges it with
+the definitions held in this module. This results in the merging of any new
+configuration and the removal of any deprecated configuration while
+preserving the existing values of every else.
+
+=item saveConfigToDB ();
+
+Saves configuration held in memory to the database. The act of loading and
+saving configuration is a convenient way to ensure that the configuration
+held in the database corresponds with the most recent definitions and that
+all components are using the same set of configuration.
+
+=back
+
+=head2 EXPORT
+
+None by default.
+The :data tag will export the various configuration data structures
+The :functions tag will export the helper functions.
+The :all tag will export all above symbols.
+
+
+=head1 SEE ALSO
+
+http://www.zoneminder.com
+
+=head1 AUTHOR
+
+Philip Coombes, E<lt>philip.coombes@zoneminder.comE<gt>
+
+=head1 COPYRIGHT AND LICENSE
+
+Copyright (C) 2001-2008  Philip Coombes
+
+Licensed under the GNU General Public License v2 or later; see the COPYING
+file distributed with ZoneMinder for the full text.
+
+
+=cut

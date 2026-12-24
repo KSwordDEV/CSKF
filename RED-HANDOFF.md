@@ -292,11 +292,6 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-064 | Android 启动信任链与熔丝 | OTP/eFuse 与 Anti-Rollback（高通 SECBOOT、熔丝位、SoC 唯一密钥、回滚计数器）、解锁状态判定与不可逆风险；来源报告 + 案例复现边界 | `知识库/二进制/固件与硬件安全/Android启动链/OTP与熔丝.md` | 补 B-HW-03 熔丝项的机理面 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-065 | 固件更新与反回滚 | UEFI capsule（UEFI Spec 2.10 Capsule Update、ESRT、FwUpdateDxe、CapsuleApp）与 fwupd 2.x/LVFS 元数据签名；机制长文 + `fwupdmgr get-devices/get-updates/verify` 只读命令卡 | `知识库/二进制/固件与硬件安全/固件更新/UEFI-capsule与fwupd.md` | 将 R-HW-13 通用验签深化为标准更新框架 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-066 | 固件更新与反回滚 | A/B 分区与 OTA 签名（Android `update_engine`、bootctrl、slot 元数据、delta OTA、回滚窗口）配置/代码拆解 + 签名验证命令卡（静态摘录） | `知识库/二进制/固件与硬件安全/固件更新/AB分区与OTA签名.md` | 补 R-HW-13 版本比较与 B-HW-06 机理 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-067 | 固件成分、提取与仿真 | EMBA 2.x、FACT、binwalk 2.4.3、unblob 26.11.26、avatar 2.x 的提取流程、依赖、权限、误报边界对照；上游 README 摘录与配置拆解（文档核对） | `知识库/二进制/固件与硬件安全/固件分析/提取与仿真工具对照.md` | 汇总并扩展 R-HW-01/02/11 工具边界 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-068 | 固件成分、提取与仿真 | Unicorn 2.x + QEMU 对 Cortex-M/ARM 固件片段做指令级模拟与 MMIO Hook 的代码卡（复用 boofuzz 输入、逐段注释与失败分支） | `知识库/二进制/固件与硬件安全/代码卡/Unicorn固件片段模拟.md` | 关联 R-HW-10/11/14 与 CTF-Wiki Unicorn 页 | 认领中（WangWei_CM，2026-12-23） |
 
 #### 车联网、交通与无人系统（红 23 条）
 
@@ -362,26 +357,16 @@
 | R-DEEP-136 | 协议 crypto | RFC 4120/6113 Kerberos AES-CTS 与 FAST、IEEE 802.11i WPA3/SAE、GSM A5/1–A5/3、LoRaWAN 1.0.4/1.1 AES-128 CMAC；机制长文+上游原文+检测映射 | `知识库/安全开发/密码学基础/协议密码机制/Kerberos-WPA-GSM-LoRaWAN.md` | 对应 B-IDN-02/B-NET-05/B-RF-03，补协议密码层 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-137 | 零知识证明 | Schnorr/Fiat-Shamir、Groth16、PLONK、Bulletproofs、RFC 9380 hash-to-curve；上游原文+机制长文+证明者与验证者边界 | `知识库/安全开发/密码学基础/隐私增强密码/零知识证明机制.md`、`上游原文/` | 全库空白，与 R-AUDIT-56 隐私攻击形成攻防对照 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-138 | MPC 与阈值签名 | Shamir 门限、GG18/GG20、RFC 9591 FROST、阈值 ECDSA；机制+代码卡（自有测试密钥）+静态核对 | `知识库/安全开发/密码学基础/隐私增强密码/MPC与阈值签名.md`、`代码卡/FROST示例.md` | 与 R-DEEP-126 密钥托管、R-DEEP-125 PKCS#11 互补 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-139 | FHE 与匿名凭证 | BFV/CKKS/TFHE 与 Zama TFHE-rs 1.x、Idemix/CL 签名、W3C VC 选择性披露、ISO/IEC 18013-5 mdoc；上游原文+机制长文+文档核对 | `知识库/安全开发/密码学基础/隐私增强密码/FHE与匿名凭证.md`、`上游原文/` | 补隐私计算与可验证凭证方向空白 | 认领中（WangWei_CM，2026-12-23） |
 
 #### 物理安全、楼宇自控与安防（红 21 条）
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-140 | 门禁与智能锁 | HID Prox 125kHz、HID 26/37-bit Wiegand、AWID/EM410x 编码与 Facility Code 字段；机制长文+上游协议静态摘录，文档核对；仅自有卡片 | `知识库/物理安全与楼宇安防/门禁与智能锁/机制与源码拆解.md` | 补 R-RF-12 机制层 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-141 | 门禁与智能锁 | iClass Legacy/Standard（hashcat 36900/36901）与 Seos 认证/密钥派生；Proxmark3 Iceman 稳定版 `hf iclass` 拆解；上游原文+拆解注释+命令卡，限授权卡并写明读卡器恢复 | `知识库/物理安全与楼宇安防/门禁与智能锁/拆解注释/01-iClass与Seos.md`、`知识库/物理安全与楼宇安防/命令卡/iClass只读识别.md` | 复用 hashcat-example-hashes 静态摘录 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-142 | 门禁与智能锁 | MIFARE Classic Crypto1（nested/hardnested 前提）与 DESFire EV1/EV2/EV3 AES 认证及安全等级对照；机制长文+来源报告，仅自有标签 | `知识库/物理安全与楼宇安防/门禁与智能锁/机制与源码拆解-MIFARE与DESFire.md` | 深化 R-RF-11、R-RF-13 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-143 | 门禁与智能锁 | BLE 智能锁配对/GATT 特征值、密码锁键盘时序与机械锁芯等级（ANSI/BHMA A156）；命令卡+配置拆解，限自有锁具并写明恢复原凭据与机械复位 | `知识库/物理安全与楼宇安防/门禁与智能锁/命令卡/BLE锁与密码锁.md` | 衔接 R-RF-09 BLE分析 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-144 | 证件 | ICAO 9303 Part 11 eMRTD：BAC/EAC/PACE、EF/DG 结构、CSCA/DSC 信任链；上游规范静态摘录+机制长文 | `知识库/物理安全与楼宇安防/证件/上游原文/ICAO9303-Part11/`、`知识库/物理安全与楼宇安防/证件/机制与源码拆解.md` | 全新增补 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-145 | 证件 | PIV/CAC（FIPS 201-2、SP 800-73/78）CHUID/CERT 数据对象、PC/SC 与 PIV 槽位只读枚举；拆解注释+命令卡，文档核对、限自有测试卡 | `知识库/物理安全与楼宇安防/证件/拆解注释/PIV与CAC数据对象.md`、`知识库/物理安全与楼宇安防/命令卡/PIV只读枚举.md` | 关联 Cosign PIV 签名路径，补证件侧 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-146 | 生物识别 | 指纹/人脸/虹膜/语音采集与 ISO/IEC 19794 模板格式、ISO/IEC 30107 PAD 等级；上游标准静态摘录+机制长文 | `知识库/物理安全与楼宇安防/生物识别/机制与源码拆解.md` | 全新增补 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-147 | 生物识别 | 活体检测与深伪呈现边界、Windows Hello 生物识别与 TPM 绑定、WebAuthn UV 标志信任关系；拆解注释+来源报告，限自有设备 | `知识库/物理安全与楼宇安防/生物识别/拆解注释/活体与UV信任链.md` | 链接 WebAuthn 与 Windows Hello 方向行 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-148 | 物理渗透 | 尾随/伪装/角色 pretext 与反折返、访客流程的授权演练剧本与失败分支；方法论模板+来源报告，仅书面授权自有场地、明确时间窗与现场恢复/告知要求 | `知识库/物理安全与楼宇安防/物理渗透/方法论/尾随与伪装演练边界.md` | 衔接 R-AUDIT-65、R-ACC-02 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-149 | 物理渗透 | USB drop/BadUSB（HID 描述符、大容量存储）与 315/433 MHz 遥控滚动码重放边界；命令卡+配置拆解，文档核对，限自有设备与隔离终端并写明设备移除与策略恢复 | `知识库/物理安全与楼宇安防/物理渗透/命令卡/USB与遥控入口.md` | 衔接 R-IA-09 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-150 | 楼宇自控 | KNX/KNXnet/IP（3671）与 KNX IP Secure 报文结构、Device Authentication Code（hashcat 25900）；上游规范静态摘录+机制长文 | `知识库/物理安全与楼宇安防/楼宇自控/机制与源码拆解-KNX.md` | 复用 hashcat 25900 条目 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-151 | 楼宇自控 | LonWorks（LonTalk/FTT-10、Neuron ID、LNS）与 DALI/DALI-2 照明总线寻址/命令帧；机制长文+来源报告，仅仿真或自有设备 | `知识库/物理安全与楼宇安防/楼宇自控/机制与源码拆解-LonWorks与DALI.md` | 新增 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-152 | 楼宇自控 | BACnet/IP 与 BACnet/SC（BVLC/NPDU/APDU、Who-Is、ReadProperty、COV、WriteProperty 权限）；上游规范静态摘录+只读命令卡，限授权仿真台、禁止生产写入 | `知识库/物理安全与楼宇安防/楼宇自控/机制与源码拆解-BACnet.md`、`知识库/物理安全与楼宇安防/命令卡/BACnet只读发现.md` | 深化 R-OT-07 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-153 | 楼宇自控 | 门禁控制器与 HVAC/BA 集成点映射（BACnet 对象到门/空调、BACnet–Modbus 网关、默认凭据与固件版本）；代码配置拆解+文档核对 | `知识库/物理安全与楼宇安防/楼宇自控/拆解注释/门禁控制器与HVAC映射.md` | 连接 B-DEEP-098 与 R-OT-01 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-154 | CCTV/视频监控 | ONVIF Profile S/T（GetCapabilities/GetStreamUri、WS-Security UsernameToken）与 RTSP 554 Basic/Digest 认证；上游规范静态摘录+机制长文 | `知识库/物理安全与楼宇安防/CCTV与视频监控/机制与源码拆解-ONVIF与RTSP.md` | 新增，curl 仅列端口 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-155 | CCTV/视频监控 | Dahua/Hikvision 设备与 NVR/P2P 云公开版本差异、默认凭据与固件更新边界；来源报告+只读命令卡，限自有设备、不连生产视频网、测试后恢复账户与网络设置 | `知识库/物理安全与楼宇安防/CCTV与视频监控/命令卡/设备与NVR只读核对.md` | 新增 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-156 | 报警/对讲/集成平台 | 入侵报警主机（分区/布撤防/CID 事件码）与楼宇对讲（SIP/RTSP 门口机、室内机）协议与日志机制；上游手册静态摘录+机制长文 | `知识库/物理安全与楼宇安防/报警对讲与集成平台/机制与源码拆解.md` | 新增 | 认领中（WangWei_CM，2026-12-23） |
