@@ -18,7 +18,7 @@
 | R-OSINT-10 | [Maltego](Maltego.md) | 安装版本、实体与 Transform 使用边界 | 文档核对 |
 | R-OSINT-11 | [recon-ng](recon-ng.md) | 工作区、资源文件与模块化流程 | 文档核对 |
 | R-OSINT-12 | [账号探测](账号探测.md) | Sherlock 与 holehe 参数及复核 | 文档核对 |
-| R-OSINT-13 | [元数据提取](元数据提取.md) | exiftool/JQ 读取、批量筛选与清除副本 | 靶场实测 |
+| R-OSINT-13 | [元数据提取](元数据提取.md) | exiftool/JQ 读取、Office XML、批量筛选与清除副本；Archive::Zip/DOCX/PDF 清理限制 | 靶场实测 |
 | R-OSINT-14 | [公开文件](公开文件.md) | 公开目录文件链接、下载、类型与哈希 | 靶场实测 |
 | R-OSINT-15 | [IP与ASN](IP与ASN.md) | WHOIS/RDAP IP、ASN、PTR 与归属补充 | 靶场实测 |
 | R-OSINT-16 | [泄漏查询](泄漏查询.md) | Pwned Passwords k-anonymity 与 HIBP API | 靶场实测 |
