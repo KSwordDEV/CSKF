@@ -1,6 +1,6 @@
 # OpenVPN 配置与连通性检查（R-NET-02）
 
-- 服务：OpenVPN ｜ 端口：UDP/TCP 1194（可自定义） ｜ 动作：生成静态密钥、启动服务端/客户端配置并确认握手与配置错误 ｜ 工具：`openvpn` ｜ 适用系统与版本：OpenVPN 2.6–2.7（核对 2.7.8，OpenSSL 3.6.5） ｜ 前提：本机可运行 OpenVPN；静态密钥模式仅用于授权靶场，生产应使用 TLS 模式 ｜ 占位符：`<SERVER_CONF>`、`<CLIENT_CONF>`、`<TLS_CLIENT_CONF>` ｜ 证据状态：靶场实测
+- 服务：OpenVPN ｜ 端口：UDP/TCP 1194（可自定义） ｜ 动作：生成静态密钥、启动服务端/客户端配置并确认握手与配置错误 ｜ 工具：`openvpn` ｜ 适用系统与版本：OpenVPN 2.6–2.7（核对 2.7.8，OpenSSL 3.6.5） ｜ 前提：本机可运行 OpenVPN；静态密钥模式仅用于授权靶场，生产应使用 TLS 模式 ｜ 占位符：`<SERVER_CONF>`、`<CLIENT_CONF>`、`<TLS_CLIENT_CONF>`、`<PEER_IP>`、`<PORT>` ｜ 证据状态：靶场实测
 
 ## 静态密钥与启动
 

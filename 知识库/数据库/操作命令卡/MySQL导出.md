@@ -42,7 +42,7 @@
 条件：导出文件需要压缩留档并计算校验值时使用。
 作用：`gzip -9` 最高压缩比压缩并替换原文件，`&&` 成功后 `sha256sum` 计算哈希。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `Got error: 1044 ... when doing LOCK TABLES` → 加 `--single-transaction` 或 `--skip-lock-tables`（授权范围见 [MySQL连接.md](MySQL连接.md) 的 `SHOW GRANTS`）。
 - `Got error: 1044 ... when selecting the database` → 该账号无目标库任何权限。

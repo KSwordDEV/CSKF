@@ -1,6 +1,6 @@
 # UART 串口连接命令卡（R-HW-04）
 
-- 服务：本地/授权设备 UART 串口观察与连接 ｜ 端口：串口设备节点（常见 `/dev/ttyUSB0`、`/dev/ttyACM0`），非 TCP 端口 ｜ 动作：确认串口设备、设置波特率与帧格式、用 screen/minicom/picocom 连接并记录日志 ｜ 工具：`screen`、`minicom`、`picocom`、`socat`、`stty`、`ls`、`dmesg` ｜ 适用系统与版本：Linux x86-64；screen 5.0.2、minicom 2.11.1、socat 1.8.1.3；picocom 本机未安装 ｜ 前提：对自有或明确授权的设备操作；确认逻辑电平与引脚，避免 5V 接入 3.3V 设备；隔离记录敏感输出 ｜ 占位符：`<SERIAL_DEV>`、`<BAUD>`、`<LOG_FILE>`、`<SESSION>`、`<PTY_A>`、`<PTY_B>` ｜ 证据状态：靶场实测
+- 服务：本地/授权设备 UART 串口观察与连接 ｜ 端口：串口设备节点（常见 `/dev/ttyUSB0`、`/dev/ttyACM0`），非 TCP 端口 ｜ 动作：确认串口设备、设置波特率与帧格式、用 screen/minicom/picocom 连接并记录日志 ｜ 工具：`screen`、`minicom`、`picocom`、`socat`、`stty`、`ls`、`dmesg` ｜ 适用系统与版本：Linux x86-64；screen 5.0.2、minicom 2.11.1、socat 1.8.1.3；picocom 本机未安装 ｜ 前提：对自有或明确授权的设备操作；确认逻辑电平与引脚，避免 5V 接入 3.3V 设备；隔离记录敏感输出 ｜ 占位符：`<SERIAL_DEV>`、`<BAUD>`、`<LOG_FILE>`、`<SESSION>`、`<PTY_A>`、`<PTY_B>`、`<SCREEN_DIR>` ｜ 证据状态：靶场实测
 
 ## 确认设备与串口参数
 

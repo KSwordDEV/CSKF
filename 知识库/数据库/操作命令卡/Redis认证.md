@@ -79,7 +79,7 @@
 - Redis 7+：`dir`/`dbfilename` 等成为 protected config，`MODULE LOAD` 受 `enable-module-command` 控制，`ACL` 更完善。
 - Redis 8：新增 `vectorset` 等内置模块（`MODULE LIST` 可见）。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `NOAUTH Authentication required.` → 实例有口令；用 `-a` 或 `AUTH`。
 - `AUTH failed: WRONGPASS ...` → 口令错或是 ACL 用户未启用（`off`）。

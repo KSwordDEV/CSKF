@@ -1,6 +1,6 @@
 # NoSQL 操作符注入测试（R-WEB-30）
 
-- 服务：HTTP/JSON 接口 ｜ 端口：`<PORT>` ｜ 动作：验证 JSON 中的 MongoDB 操作符与类型差异是否改变认证或查询结果 ｜ 工具：`curl`、`jq`、可选 `mongosh` ｜ 适用系统与版本：curl 8.x、jq 1.6+；本地靶场为模拟 MongoDB 操作符解析的 Flask 接口 ｜ 前提：获得授权；应用将 JSON 字段直接合并到查询过滤器且未做类型校验 ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<USER>`、`<WRONG_PASS>`、`<PREFIX>`、`<MONGO_URI>` ｜ 证据状态：靶场实测
+- 服务：HTTP/JSON 接口 ｜ 端口：`<PORT>` ｜ 动作：验证 JSON 中的 MongoDB 操作符与类型差异是否改变认证或查询结果 ｜ 工具：`curl`、`jq`、可选 `mongosh` ｜ 适用系统与版本：curl 8.x、jq 1.6+；本地靶场为模拟 MongoDB 操作符解析的 Flask 接口 ｜ 前提：获得授权；应用将 JSON 字段直接合并到查询过滤器且未做类型校验 ｜ 占位符：`<TARGET_IP>`、`<PORT>`、`<USER>`、`<WRONG_PASS>`、`<PREFIX>`、`<MONGO_URI>`、`<PAYLOAD_JSON>` ｜ 证据状态：靶场实测
 
 ## 基线与操作符注入
 

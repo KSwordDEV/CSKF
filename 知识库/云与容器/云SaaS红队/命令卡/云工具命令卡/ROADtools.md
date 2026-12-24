@@ -1,6 +1,6 @@
 # ROADtools 令牌认证与 Entra ID 查询（R-CLD2-07）
 
-- 服务：Microsoft Entra ID、Microsoft Graph ｜ 端口：443/tcp（或本地模拟端点 `<TARGET_IP>:<PORT>`） ｜ 动作：解析令牌、设备码/令牌文件认证、查询 Graph 与采集 ROADrecon 数据库 ｜ 工具：`roadtx`、`roadrecon` ｜ 适用系统与版本：Python 3.x；ROADtools（核对帮助输出：`roadtx`、`roadrecon`） ｜ 前提：目标租户已授权；令牌或凭据仅用于授权测试；Graph 查询遵循最小权限 ｜ 占位符：`<TOKEN_FILE>`、`<CLIENT_ID>`、`<TENANT_ID>`、`<RESOURCE>`、`<OUTPUT_DB>`、`<GRAPH_URL>` ｜ 证据状态：文档核对
+- 服务：Microsoft Entra ID、Microsoft Graph ｜ 端口：443/tcp（或本地模拟端点 `<TARGET_IP>:<PORT>`） ｜ 动作：解析令牌、设备码/令牌文件认证、查询 Graph 与采集 ROADrecon 数据库 ｜ 工具：`roadtx`、`roadrecon` ｜ 适用系统与版本：Python 3.x；ROADtools（核对帮助输出：`roadtx`、`roadrecon`） ｜ 前提：目标租户已授权；令牌或凭据仅用于授权测试；Graph 查询遵循最小权限 ｜ 占位符：`<TOKEN_FILE>`、`<CLIENT_ID>`、`<TENANT_ID>`、`<RESOURCE>`、`<OUTPUT_DB>`、`<GRAPH_URL>`、`<DISPLAY_NAME>` ｜ 证据状态：文档核对
 
 ## 令牌解析与设备码认证
 

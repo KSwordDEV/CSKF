@@ -1,6 +1,6 @@
 # IP、ASN 与网络归属查询（R-OSINT-15）
 
-- 服务：RDAP/WHOIS IP、ASN 与地理/网络归属查询 ｜ 端口：HTTPS 443、WHOIS 43、UDP/TCP 53 ｜ 动作：从 IP 或 ASN 查询注册归属、地址段、路由机构、PTR 和可选地理信息，用于资产归属与报告证据 ｜ 工具：whois 5.6.6、dig 9.20.31、curl 8.22.0、jq ｜ 适用系统与版本：Kali GNU/Linux Rolling（WSL2） ｜ 前提：仅查询公开注册信息；GeoIP/主机名结果有误差，不能单独作为个人定位依据 ｜ 占位符：`<IP>`、`<ASN>`、`<DOMAIN>`、`<RDAP_BASE>`、`<IPINFO_BASE>`、`<IPINFO_TOKEN>` ｜ 证据状态：靶场实测
+- 服务：RDAP/WHOIS IP、ASN 与地理/网络归属查询 ｜ 端口：HTTPS 443、WHOIS 43、UDP/TCP 53 ｜ 动作：从 IP 或 ASN 查询注册归属、地址段、路由机构、PTR 和可选地理信息，用于资产归属与报告证据 ｜ 工具：whois 5.6.6、dig 9.20.31、curl 8.22.0、jq ｜ 适用系统与版本：Kali GNU/Linux Rolling（WSL2） ｜ 前提：仅查询公开注册信息；GeoIP/主机名结果有误差，不能单独作为个人定位依据 ｜ 占位符：`<IP>`、`<ASN>`、`<DOMAIN>`、`<RDAP_BASE>`、`<IPINFO_BASE>`、`<IPINFO_TOKEN>`、`<WHOIS_SERVER>` ｜ 证据状态：靶场实测
 
 ## IP/ASN 注册信息与反查
 

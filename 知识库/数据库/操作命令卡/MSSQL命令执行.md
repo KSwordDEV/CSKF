@@ -44,7 +44,7 @@
 - `sp_configure` 的改动留在 `sys.configurations`（`value_in_use`）里，`xp_cmdshell=1` 本身就是持久化线索；关闭操作也会变更该值。
 - 执行账户是 SQL Server 服务账户；服务身份可用 `whoami /all`（在 `xp_cmdshell` 里运行）或服务管理器确认。
 
-## 失败输出与下一分支（文档核对）
+## 预期输出与失败分支（文档核对）
 
 - `Msg 15281, Level 16, State 1: SQL Server blocked access to procedure 'sys.xp_cmdshell' ...` → 还没开 `xp_cmdshell`；按上面的开关链打开。
 - `Msg 5808 / Msg 15123: The configuration option 'xp_cmdshell' does not exist` → `show advanced options` 没开，`xp_cmdshell` 选项尚不可见/不可改。
@@ -52,7 +52,7 @@
 - `Msg 15247: User does not have permission to perform this action` → 需要 `sysadmin` 或 `ALTER SETTINGS` 服务器权限。
 - `xp_cmdshell` 返回 NULL 或无输出 → 命令执行成功但无 stdout，或服务账户无权限访问目标路径。
 
-## 检测要点（可执行观测）
+## 对应检测观测（可执行观测）
 
 `SELECT name, value, value_in_use FROM sys.configurations WHERE name IN ('xp_cmdshell','show advanced options','Ole Automation Procedures','clr enabled');`
 条件：在 SQL 会话中执行，作为基线巡检确认这几个高危配置项是否被打开。

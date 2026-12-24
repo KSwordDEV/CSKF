@@ -55,7 +55,7 @@
 
 判读：`weird.log` 记录协议异常（如长度不符、数据未消费），扫描检测会写入 `notice.log`；`conn.log` 的 `conn_state`（SF 正常关闭、S0 无应答、REJ 被拒）是判断扫描/连接失败的核心列。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `zeek: command not found` → 未安装；apt 有候选但可能与系统 `libc6` 版本要求冲突装不上，改用容器镜像或源码/二进制包。
 - 运行时报 `bad module ...` 或 `not a zeek file` → 脚本路径不对，用 `zeek-config --zeekpath` 找内置脚本目录。

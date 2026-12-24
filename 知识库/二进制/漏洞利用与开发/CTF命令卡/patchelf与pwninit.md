@@ -1,6 +1,6 @@
 # patchelf 与 pwninit 运行环境准备命令卡（R-CTF-06）
 
-- 服务：本地 ELF 动态链接环境准备 ｜ 端口：不适用 ｜ 动作：读取解释器、修改副本 RPATH、准备匹配的 libc/ld 并生成利用脚本 ｜ 工具：`patchelf`、`pwninit`、`ldd` ｜ 适用系统与版本：Linux x86-64；patchelf 0.19.3、pwninit 上游当前版本（本机下载副本异常，未执行） ｜ 前提：目标 ELF 可读；修改的是副本并保留原件；目标 libc 与 ld 架构相符 ｜ 占位符：`<BINARY>`、`<COPY_BINARY>`、`<LIBC>`、`<LD>`、`<LIB_DIR>`、`<PROJECT_DIR>` ｜ 证据状态：靶场实测
+- 服务：本地 ELF 动态链接环境准备 ｜ 端口：不适用 ｜ 动作：读取解释器、修改副本 RPATH、准备匹配的 libc/ld 并生成利用脚本 ｜ 工具：`patchelf`、`pwninit`、`ldd` ｜ 适用系统与版本：Linux x86-64；patchelf 0.19.3、pwninit 上游当前版本（本机下载副本异常，未执行） ｜ 前提：目标 ELF 可读；修改的是副本并保留原件；目标 libc 与 ld 架构相符 ｜ 占位符：`<BINARY>`、`<COPY_BINARY>`、`<LIBC>`、`<LD>`、`<LIB_DIR>`、`<PROJECT_DIR>`、`<PID>` ｜ 证据状态：靶场实测
 
 ## patchelf 检查与修改
 

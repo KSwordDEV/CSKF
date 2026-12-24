@@ -11,8 +11,8 @@
 - 凭据 `<PROXY_USER>`/`<PROXY_PASS>` 只能从环境变量 `CSKF_PROXY_USER`/`CSKF_PROXY_PASS` 读取：两者皆空进入无认证 `05 00` 模式（仅限隔离靶场且位于控制通道之后）；两者都非空（各 1–255 字节）进入 RFC 1929 `05 02` 模式；只设一项或 JSON/命令行出现凭据一律退出 1。服务端绝不从 `05 02` 回退到 `05 00`，日志不输出凭据，比较后立即清零暂存缓冲。
 - 只处理 `CMD=1` CONNECT。`CMD=2` BIND、`CMD=3` UDP ASSOCIATE 及任意非 `CONNECT` 命令立即回 `REP=0x07` 并关闭连接；未知 `ATYP` 回 `0x08` 并关闭；不打开 UDP 套接字、不监听第二个端口。
 - 程序不改系统代理、注册表、服务、计划任务或防火墙，只绑定一个回环 TCP 监听口并向授权靶场目标发起 TCP 出站连接。卡内示例只用 `127.0.0.1`、`lab.test` 保留测试域名、自建测试服务与占位符，不含真实域名、公网 IP、真实凭据、令牌或密钥。
-- 每连接上下文含 `client`/`upstream` fd、状态机状态与单调分配的 `streamId`（中转流 ID）；`streamId` 写入每条日志的 `msg`，供与 [操作端 SOCKS5 中继卡](代理链/SOCKS5中继握手与转发.md)（R-C2X-108）按流 ID 对接记录。两卡代码互不依赖，本卡不实现控制通道复用本身。
-- 配置注入、JSON Lines 日志、退出码与短码按 [代码卡组装公共约定](../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02）；卡头、代码单元与收尾四节按 [数据契约](../../../../项目文档/数据契约.md)「代码卡」；写法按 [写作规范](../../../../项目文档/写作规范.md)。本卡为静态编写并核对 RFC 1928/1929、Winsock 文档与 D02 约定，**未编译、未运行、未做回环实测与抓包**，证据状态为 `文档核对`，不写成 `靶场实测`。
+- 每连接上下文含 `client`/`upstream` fd、状态机状态与单调分配的 `streamId`（中转流 ID）；`streamId` 写入每条日志的 `msg`，供与 [操作端 SOCKS5 中继卡](../代理链/SOCKS5中继握手与转发.md)（R-C2X-108）按流 ID 对接记录。两卡代码互不依赖，本卡不实现控制通道复用本身。
+- 配置注入、JSON Lines 日志、退出码与短码按 [代码卡组装公共约定](../../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02）；卡头、代码单元与收尾四节按 [数据契约](../../../../../项目文档/数据契约.md)「代码卡」；写法按 [写作规范](../../../../../项目文档/写作规范.md)。本卡为静态编写并核对 RFC 1928/1929、Winsock 文档与 D02 约定，**未编译、未运行、未做回环实测与抓包**，证据状态为 `文档核对`，不写成 `靶场实测`。
 
 ### 调用链关键约定与易错点
 
@@ -27,7 +27,7 @@
 
 ## 配置、占位符与日志
 
-占位符按 [公共约定](../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02）第 2 节命名与四层注入 `命令行 > CSKF_* 环境变量 > JSON 字段 > 编译期默认宏`；下表只列本卡用到的 6 项。`<SOCKS_HOST>`、`<SOCKS_PORT>`、`<PROXY_USER>`、`<PROXY_PASS>` 来自清单行 R-C2X-137，尚未登记进 D02 固定占位符表，本卡按 D02 命名规则在卡内声明（跨卡复用前应先登记并同步术语表）；凭据两项按 D02 secret 规则禁止 JSON 非空值、命令行与编译宏。
+占位符按 [公共约定](../../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02）第 2 节命名与四层注入 `命令行 > CSKF_* 环境变量 > JSON 字段 > 编译期默认宏`；下表只列本卡用到的 6 项。`<SOCKS_HOST>`、`<SOCKS_PORT>`、`<PROXY_USER>`、`<PROXY_PASS>` 来自清单行 R-C2X-137，尚未登记进 D02 固定占位符表，本卡按 D02 命名规则在卡内声明（跨卡复用前应先登记并同步术语表）；凭据两项按 D02 secret 规则禁止 JSON 非空值、命令行与编译宏。
 
 | 占位符 | 类型与默认值 | JSON 字段 | 环境变量 | 编译期宏 | 命令行 | 本卡用途与约束 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -81,7 +81,7 @@
 
 ## 代码单元
 
-源码按职责分为 13 段，下方每段依次给出解析、代码块与紧邻的 `条件：`、`检测/噪声：` 两行；各段按源码顺序拼合（去掉各块首行的 `// 内嵌SOCKS5代理.cpp 第 n/13 段` 标注注释）即得可由 `构建：`/`校验：` 命令处理的单文件程序 `内嵌SOCKS5代理.cpp`，保存为 UTF-8 无 BOM。段边界落在函数或类型边界；注释按 [写作规范](../../../../项目文档/写作规范.md)「详尽注释」与 D02 第 7.1 节编写，只写用途、约束、字节偏移与失败走向。
+源码按职责分为 13 段，下方每段依次给出解析、代码块与紧邻的 `条件：`、`检测/噪声：` 两行；各段按源码顺序拼合（去掉各块首行的 `// 内嵌SOCKS5代理.cpp 第 n/13 段` 标注注释）即得可由 `构建：`/`校验：` 命令处理的单文件程序 `内嵌SOCKS5代理.cpp`，保存为 UTF-8 无 BOM。段边界落在函数或类型边界；注释按 [写作规范](../../../../../项目文档/写作规范.md)「详尽注释」与 D02 第 7.1 节编写，只写用途、约束、字节偏移与失败走向。
 
 ### 1. 文件头、编译期默认值、协议常量与连接上下文
 
@@ -1677,7 +1677,7 @@ int main(int argc, char** argv) {
 
 1. **离线自检**：按「校验：」行运行 `内嵌SOCKS5代理.exe --selftest`。期望 stdout 打印 `selftest ok: reply=ok rep_map=ok method=ok request_header=ok domain=ok auth_cmp=ok network_io=0`，`stderr` 一条 `selftest.ok`，退出码 0；全程不监听、不联网。
 2. **无认证模式启动**：临时目录保留上文 `cskf.json`，确认当前 shell 未设置 `CSKF_PROXY_USER`/`CSKF_PROXY_PASS`，运行 `内嵌SOCKS5代理.exe --config cskf.json`。`stderr` 依次出现 `wsa.ready`、`config.loaded`（`method=0x00 creds=none`）、`listen.ok`；`Get-NetTCPConnection -State Listen -LocalPort 1080` 应显示 `LocalAddress=127.0.0.1` 及本次进程 PID。
-3. **认证模式与会话成功链**：在当前 shell 临时设置 `CSKF_PROXY_USER='<PROXY_USER>'`、`CSKF_PROXY_PASS='<PROXY_PASS>'` 后以同一配置启动，`config.loaded` 记 `method=0x02 creds=env:***`。用 [SOCKS5 CONNECT 客户端](transport/SOCKS5_CONNECT客户端.md)（R-C2X-73，凭据同样从其 `CSKF_SOCKS_USER`/`CSKF_SOCKS_PASS` 环境变量读取）或自建测试客户端指向 `127.0.0.1:1080`，目标为本机自建测试 TCP 服务（例如 `127.0.0.1:8080`，或解析到回环的 `lab.test`）。预期依次看到 `05 02`、`01 00`、`05 01 00 <ATYP> <目标> <端口>`、`05 00 00 01 <BND.ADDR> <BND.PORT>`，随后 `connect.ok` 与双向转发；客户端半关闭后上游收到 FIN，对端回包结束后本端向客户端半关闭，`session.done` 记 `reason=relay finished`、`rc=0` 与双向 `bytes`。
+3. **认证模式与会话成功链**：在当前 shell 临时设置 `CSKF_PROXY_USER='<PROXY_USER>'`、`CSKF_PROXY_PASS='<PROXY_PASS>'` 后以同一配置启动，`config.loaded` 记 `method=0x02 creds=env:***`。用 [SOCKS5 CONNECT 客户端](../transport/SOCKS5_CONNECT客户端.md)（R-C2X-73，凭据同样从其 `CSKF_SOCKS_USER`/`CSKF_SOCKS_PASS` 环境变量读取）或自建测试客户端指向 `127.0.0.1:1080`，目标为本机自建测试 TCP 服务（例如 `127.0.0.1:8080`，或解析到回环的 `lab.test`）。预期依次看到 `05 02`、`01 00`、`05 01 00 <ATYP> <目标> <端口>`、`05 00 00 01 <BND.ADDR> <BND.PORT>`，随后 `connect.ok` 与双向转发；客户端半关闭后上游收到 FIN，对端回包结束后本端向客户端半关闭，`session.done` 记 `reason=relay finished`、`rc=0` 与双向 `bytes`。
 4. **拒绝分支**：客户端完成握手后发送 `05 03 00 01 ...`（UDP ASSOCIATE）或 `05 02 00 01 ...`（BIND），应收 `05 07 00 01 00 00 00 00 00 00` 并断开；发送 `ATYP=0x09` 的请求收 `05 08`；认证模式下只声明 `0x00` 的方法列表收 `05 FF`；访问未监听的目标端口（自建测试服务未启动）收 `05 05`。上述均只结束该会话，服务继续监听。
 5. **停止**：在运行窗口按 Ctrl+C，期望活动会话逐个记 `session.done`（`reason=server stopping`），最后一条 `server.stop`，退出码 0，重查端口无监听。
 
@@ -1711,15 +1711,15 @@ int main(int argc, char** argv) {
 
 以下按清单行、RFC 1928/1929 字节布局与库内资料静态整理；本卡未加载 Sigma/Suricata/Zeek 规则实测，规则文件名、阈值与窗口**写卡时回填**。
 
-- **本机监听端口与非预期进程**：在 Windows 用 `Get-NetTCPConnection -State Listen -LocalPort <SOCKS_PORT> | Select-Object LocalAddress,LocalPort,OwningProcess` 查监听项，再用 `Get-CimInstance Win32_Process -Filter "ProcessId=<pid>"` 核对 `ExecutablePath`、`CommandLine`、`ParentProcessId`；重点看「**回环地址（127.0.0.1/::1）上的非标准高位端口监听**」与**进程路径在用户临时目录、名称与业务无关、父进程是控制通道/植入体进程**的组合。进程启动可见 Sysmon 1 `ProcessCreate`（`Image`、`CommandLine`、`ParentImage`、`Hashes`）；因凭据只走环境变量，`CommandLine` 不含口令，但 `--config` 路径会留下。Sysmon 3 `NetworkConnect` 默认关闭，需在靶场开启后记录出站连接（`Image`、`ProcessGuid`、`DestinationIp`、`DestinationPort`）；回环连接在 Sysmon 3 与部分 ETW 提供程序中的记录随版本变化，需用 `Microsoft-Windows-Kernel-Network`（`TcpIp`）ETW 或主机回环抓包补齐。字段与启用方式见 [Sysmon 日志采集 README](../../../检测响应/Sysmon日志采集/README.md)。
-- **经控制通道的多路复用流量与连接图**：该服务端通常不直接暴露给外部，而是操作端把多条内层 SOCKS 会话复用到控制通道（见 [操作端 SOCKS5 中继卡](代理链/SOCKS5中继握手与转发.md)与 [SOCKS5 CONNECT 客户端](transport/SOCKS5_CONNECT客户端.md)），在目标主机上表现为「控制通道进程/线程向 `127.0.0.1:<SOCKS_PORT>` 新建多条客户端连接，随后**同一进程**向多个内网目标发起出站 TCP」。检测重点不是孤立的一条内网连接，而是同一 PID/`ProcessGuid` 在会话窗口内先建立回环入站连接、再向多个 `DestinationIp`/端口扇出，且出站连接时长与入站会话时间窗口嵌套、字节量近似镜像（入站上行 ≈ 下一跳出站字节，目标回包 ≈ 回环下行）。在 Zeek `conn.log`、NetFlow/IPFIX 或探针中可把回环会话与下一跳出站会话按时间与字节配对；跨主机的完整路径需结合控制通道流量（如 HTTPS/WebSocket 隧道）观测，并对应 `T1572`。代理链两侧的流 ID（本卡 `stream=<n>` 日志、中继卡会话标识）只在各自日志中出现，需用时间戳与目标地址关联。
+- **本机监听端口与非预期进程**：在 Windows 用 `Get-NetTCPConnection -State Listen -LocalPort <SOCKS_PORT> | Select-Object LocalAddress,LocalPort,OwningProcess` 查监听项，再用 `Get-CimInstance Win32_Process -Filter "ProcessId=<pid>"` 核对 `ExecutablePath`、`CommandLine`、`ParentProcessId`；重点看「**回环地址（127.0.0.1/::1）上的非标准高位端口监听**」与**进程路径在用户临时目录、名称与业务无关、父进程是控制通道/植入体进程**的组合。进程启动可见 Sysmon 1 `ProcessCreate`（`Image`、`CommandLine`、`ParentImage`、`Hashes`）；因凭据只走环境变量，`CommandLine` 不含口令，但 `--config` 路径会留下。Sysmon 3 `NetworkConnect` 默认关闭，需在靶场开启后记录出站连接（`Image`、`ProcessGuid`、`DestinationIp`、`DestinationPort`）；回环连接在 Sysmon 3 与部分 ETW 提供程序中的记录随版本变化，需用 `Microsoft-Windows-Kernel-Network`（`TcpIp`）ETW 或主机回环抓包补齐。字段与启用方式见 [Sysmon 日志采集 README](../../../../检测响应/Sysmon日志采集/README.md)。
+- **经控制通道的多路复用流量与连接图**：该服务端通常不直接暴露给外部，而是操作端把多条内层 SOCKS 会话复用到控制通道（见 [操作端 SOCKS5 中继卡](../代理链/SOCKS5中继握手与转发.md)与 [SOCKS5 CONNECT 客户端](../transport/SOCKS5_CONNECT客户端.md)），在目标主机上表现为「控制通道进程/线程向 `127.0.0.1:<SOCKS_PORT>` 新建多条客户端连接，随后**同一进程**向多个内网目标发起出站 TCP」。检测重点不是孤立的一条内网连接，而是同一 PID/`ProcessGuid` 在会话窗口内先建立回环入站连接、再向多个 `DestinationIp`/端口扇出，且出站连接时长与入站会话时间窗口嵌套、字节量近似镜像（入站上行 ≈ 下一跳出站字节，目标回包 ≈ 回环下行）。在 Zeek `conn.log`、NetFlow/IPFIX 或探针中可把回环会话与下一跳出站会话按时间与字节配对；跨主机的完整路径需结合控制通道流量（如 HTTPS/WebSocket 隧道）观测，并对应 `T1572`。代理链两侧的流 ID（本卡 `stream=<n>` 日志、中继卡会话标识）只在各自日志中出现，需用时间戳与目标地址关联。
 - **明文 SOCKS5 协议线索**：回环接口抓包或流重组后可读明文协商字节。方法协商为 `05 <NMETHODS> <METHODS...>`，服务端回 `05 00`（无认证）或 `05 02`（用户名口令）或 `05 FF`；`05 02` 之后是 RFC 1929 子协商 `01 <ULEN> <USER> <PLEN> <PASS>` 与 `01 00`/`01 01`，凭据在回环流上同样是明文，属高价值敏感数据，抓包证据须按脱敏规则隔离。请求头为 `05 01 00 <ATYP>` 后跟目标地址与 2 字节大端端口（`ATYP=1` 4 字节 IPv4、`3` 域名、`4` 16 字节 IPv6）；应答为 `05 <REP> 00 <ATYP> <BND>`。按流提取「`05 01 00` + 目标 + 紧随 `05 00/01/03/04/05/07/08`」可区分正常代理使用、越权探测（大量 `05 07`/`05 08`）与认证失败/猜测（`01 01` 后紧跟 FIN/RST）。不要仅凭单个数据包首字节 `0x05` 告警（分段与合包噪声高）；HTTP 明文代理的 ASCII `CONNECT host:port HTTP/1.1` 与 SOCKS5 二进制帧不要混写规则。
 - **日志与主机遥测交叉印证**：本卡自产 JSONL 中 `connect.ok`/`session.done`/`request.rejected`/`auth.failed`/`timeout` 带 `stream`、`remote_addr`、`bytes`、`duration_ms`，可与套接字表、ETW TCP 事件、DNS 查询（`getaddrinfo` 由代理进程发起，域名模式在代理侧解析器可见）对照；自产日志可能被关闭或重定向，必须与独立遥测交叉验证。内网目标看到的源地址是运行本卡的主机接口地址，原始客户端身份只存在于控制通道会话侧与中继卡日志中。
 - **认证失败、探测与误报基线**：企业内网常见的合规 `ssh -D` 本地动态转发、浏览器/开发调试代理、漏洞扫描器与经批准的 SOCKS5 跳板同样产生 `0x05` 首包、回环监听与连接扇出。判定应组合：监听仅回环但进程路径不在白名单、非工作时间启动、与已知控制通道进程同源、认证失败后立即成功、短时间跨多个内网网段/端口扇出；不要仅凭监听 1080 端口或出现 SOCKS 字节一刀切封禁。本卡无认证模式更应视为高危部署配置（仅限受控实验），可作为配置基线检查项。
 - **ATT&CK 映射与库内链接**：
   - **T1090.001（Proxy: Internal Proxy）**，<https://attack.mitre.org/techniques/T1090/001/>：在已控制主机上以内嵌代理代表操作端访问内网其他主机，正对应本卡的内部代理语义；若经外部多级代理扩展涉及 `T1090.003`，本卡不以此为主编号。
   - **T1572（Protocol Tunneling）**，<https://attack.mitre.org/techniques/T1572/>：SOCKS5 会话承载在控制通道（或再包一层 TLS）内穿过边界，观测面包括隧道入口、回环 SOCKS 端口与目标扇出三段。
-  - 库内衔接：[C2 流量与协议特征检测映射](../C2流量与协议特征/检测映射.md)（代理/隧道流量层次与连接关联）、[代理出口检查](../../协议命令卡/代理出口检查.md)（`socks5`/`socks5h` 首字节与代理日志观测）、[控制通道审计隔离与停止条件](../控制通道审计隔离与停止条件.md)（隔离运行与证据边界）、[SOCKS5 CONNECT 客户端](transport/SOCKS5_CONNECT客户端.md)（客户端侧字节流与 DNS/Sysmon 视角）、[SOCKS5 中继握手与转发](代理链/SOCKS5中继握手与转发.md)（操作端中继侧观测与流 ID 对接）。本卡专属成品 Sigma/Suricata 规则 ID、文件名与阈值：**写卡时回填**。
+  - 库内衔接：[C2 流量与协议特征检测映射](../../C2流量与协议特征/检测映射.md)（代理/隧道流量层次与连接关联）、[代理出口检查](../../../协议命令卡/代理出口检查.md)（`socks5`/`socks5h` 首字节与代理日志观测）、[控制通道审计隔离与停止条件](../../控制通道审计隔离与停止条件.md)（隔离运行与证据边界）、[SOCKS5 CONNECT 客户端](../transport/SOCKS5_CONNECT客户端.md)（客户端侧字节流与 DNS/Sysmon 视角）、[SOCKS5 中继握手与转发](../代理链/SOCKS5中继握手与转发.md)（操作端中继侧观测与流 ID 对接）。本卡专属成品 Sigma/Suricata 规则 ID、文件名与阈值：**写卡时回填**。
 
 ## 清理与回滚
 
@@ -1733,11 +1733,11 @@ int main(int argc, char** argv) {
 
 ### 库内文件
 
-- [数据契约](../../../../项目文档/数据契约.md)「代码卡」与 [写作规范](../../../../项目文档/写作规范.md)：7 字段卡头、按职责分段与详尽注释、收尾四节与写入边界。
-- [代码卡组装公共约定](../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02）：四层配置优先级、C++ 编译宏注入、JSON Lines 固定字段与脱敏、退出码 0–4 与 `E_*` 短码、Windows SDK/MSVC 依赖基线。清单行的 4 个专用占位符尚未登记进 D02 第 2 节固定表，本卡在占位符表标明来源，未修改公共约定文件。
-- [RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md) 第 343 行 R-C2X-137 清单行（本次按任务限制只写目标 Markdown，未运行 git、未改清单或 README；认领行仍为原状态，由协调方按交接流程处理）、[控制通道代码卡 README](README.md)（目录定位阅读）。
-- [SOCKS5 CONNECT 客户端](transport/SOCKS5_CONNECT客户端.md)（R-C2X-73）与 [SOCKS5 中继握手与转发](代理链/SOCKS5中继握手与转发.md)（R-C2X-108）：客户端侧与操作端中继侧的 SOCKS5 字节流、RFC 1929 认证、`REP` 映射、流 ID 对接与 Sysmon/DNS 观测口径；本卡为同协议的内嵌服务端实现。
-- [C2 流量与协议特征检测映射](../C2流量与协议特征/检测映射.md)、[代理出口检查](../../协议命令卡/代理出口检查.md)、[控制通道审计隔离与停止条件](../控制通道审计隔离与停止条件.md)、[Sysmon 日志采集 README](../../../检测响应/Sysmon日志采集/README.md)：代理流量观测层次、Sysmon 事件字段与靶场停止条件（均为静态阅读核对）。
+- [数据契约](../../../../../项目文档/数据契约.md)「代码卡」与 [写作规范](../../../../../项目文档/写作规范.md)：7 字段卡头、按职责分段与详尽注释、收尾四节与写入边界。
+- [代码卡组装公共约定](../../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02）：四层配置优先级、C++ 编译宏注入、JSON Lines 固定字段与脱敏、退出码 0–4 与 `E_*` 短码、Windows SDK/MSVC 依赖基线。清单行的 4 个专用占位符尚未登记进 D02 第 2 节固定表，本卡在占位符表标明来源，未修改公共约定文件。
+- [RED-C2X-HANDOFF.md](../../../../../RED-C2X-HANDOFF.md) 第 343 行 R-C2X-137 清单行（本次按任务限制只写目标 Markdown，未运行 git、未改清单或 README；认领行仍为原状态，由协调方按交接流程处理）、[控制通道代码卡 README](README.md)（目录定位阅读）。
+- [SOCKS5 CONNECT 客户端](../transport/SOCKS5_CONNECT客户端.md)（R-C2X-73）与 [SOCKS5 中继握手与转发](../代理链/SOCKS5中继握手与转发.md)（R-C2X-108）：客户端侧与操作端中继侧的 SOCKS5 字节流、RFC 1929 认证、`REP` 映射、流 ID 对接与 Sysmon/DNS 观测口径；本卡为同协议的内嵌服务端实现。
+- [C2 流量与协议特征检测映射](../../C2流量与协议特征/检测映射.md)、[代理出口检查](../../../协议命令卡/代理出口检查.md)、[控制通道审计隔离与停止条件](../../控制通道审计隔离与停止条件.md)、[Sysmon 日志采集 README](../../../../检测响应/Sysmon日志采集/README.md)：代理流量观测层次、Sysmon 事件字段与靶场停止条件（均为静态阅读核对）。
 
 ### 标准与官方文档（离线核对编号与 API 语义，未实时抓取网页；核对日期 2026-12-23）
 

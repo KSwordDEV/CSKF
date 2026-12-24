@@ -1,6 +1,6 @@
 # Web CTF 本地验证命令卡（R-CTF-21）
 
-- 服务：本地 Flask/PHP Web 靶场 ｜ 端口：本地回环测试端口（示例使用 `<PORT>`） ｜ 动作：验证参数反射、SSTI、会话签名伪造、PHP 文件包含与 filter chain 生成 ｜ 工具：`python3`、Flask、`curl`、`php`、`php_filter_chain_generator.py` ｜ 适用系统与版本：Linux x86-64；Python 3、Flask 3.1.3、PHP 8.4.27；仅本地回环靶场 ｜ 前提：已启动授权靶场；知道 Flask 测试应用 secret 或 PHP include 点；输出仅用于 CTF 验证 ｜ 占位符：`<BASE_URL>`、`<PORT>`、`<PHP_ROOT>`、`<SECRET>`、`<COOKIE>`、`<PHP_FILTER_CHAIN_GENERATOR>`、`<CHAIN_PAYLOAD>` ｜ 证据状态：靶场实测
+- 服务：本地 Flask/PHP Web 靶场 ｜ 端口：本地回环测试端口（示例使用 `<PORT>`） ｜ 动作：验证参数反射、SSTI、会话签名伪造、PHP 文件包含与 filter chain 生成 ｜ 工具：`python3`、Flask、`curl`、`php`、`php_filter_chain_generator.py` ｜ 适用系统与版本：Linux x86-64；Python 3、Flask 3.1.3、PHP 8.4.27；仅本地回环靶场 ｜ 前提：已启动授权靶场；知道 Flask 测试应用 secret 或 PHP include 点；输出仅用于 CTF 验证 ｜ 占位符：`<BASE_URL>`、`<PORT>`、`<PHP_ROOT>`、`<SECRET>`、`<COOKIE>`、`<PHP_FILTER_CHAIN_GENERATOR>`、`<CHAIN_PAYLOAD>`、`<NAME>` ｜ 证据状态：靶场实测
 
 ## Flask 参数与 SSTI
 

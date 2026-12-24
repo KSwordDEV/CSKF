@@ -41,7 +41,7 @@
 
 判读：SECURITY DEFINER 函数与 `COPY TO PROGRAM` 都是条件路径——没有对应函数或无 superuser/内置角色时不可用。服务端配置（`data_directory`、`hba_file`、`config_file`、`ssl`、`listen_addresses`）可在 `pg_settings` 中查到，用于判断能否经配置文件继续利用。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `permission denied to create extension "..."` + `HINT: Must be superuser` → 该扩展非 trusted；改找 trusted 扩展或其它路径。
 - `permission denied for function ...` → 缺对应内置角色；查 `pg_roles`/`pg_auth_members` 确认是否有可利用的成员关系。

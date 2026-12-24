@@ -1,6 +1,6 @@
 # Pacu 基础会话与 IAM 枚举（R-CLD2-01）
 
-- 服务：AWS IAM/STS、S3、EC2 等（Pacu 模块） ｜ 端口：443/tcp（或本地模拟端点 `<TARGET_IP>:<PORT>`） ｜ 动作：创建会话、导入或设置凭据、列出模块并执行枚举、读取会话结果 ｜ 工具：`pacu` ｜ 适用系统与版本：Python 3.x；Pacu 1.7.0（`pacu --version`） ｜ 前提：在已授权的 AWS 账号或隔离靶场中运行；当前身份需具备模块所需的 List/Get 权限 ｜ 占位符：`<SESSION_NAME>`、`<KEY_ALIAS>`、`<ACCESS_KEY_ID>`、`<SECRET_ACCESS_KEY>`、`<REGION>`、`<MODULE_NAME>` ｜ 证据状态：靶场实测
+- 服务：AWS IAM/STS、S3、EC2 等（Pacu 模块） ｜ 端口：443/tcp（或本地模拟端点 `<TARGET_IP>:<PORT>`） ｜ 动作：创建会话、导入或设置凭据、列出模块并执行枚举、读取会话结果 ｜ 工具：`pacu` ｜ 适用系统与版本：Python 3.x；Pacu 1.7.0（`pacu --version`） ｜ 前提：在已授权的 AWS 账号或隔离靶场中运行；当前身份需具备模块所需的 List/Get 权限 ｜ 占位符：`<SESSION_NAME>`、`<KEY_ALIAS>`、`<ACCESS_KEY_ID>`、`<SECRET_ACCESS_KEY>`、`<REGION>`、`<MODULE_NAME>`、`<PROFILE>` ｜ 证据状态：靶场实测
 
 ## 会话与凭据
 

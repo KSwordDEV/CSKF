@@ -7,7 +7,7 @@
 
 本卡只加载自备教学驱动 `<DRIVER_SYS>`，通过 `fltmc load <SERVICE_NAME>` / `fltmc unload <FILTER_NAME>` / `fltmc filters` 验证挂接与卸载；`<ALTITUDE>` 由 INF 写入服务键的 `Instances\<instance>\Altitude`，**必须避开第三方安全产品过滤驱动栈的 altitude，不挂接或干扰任何第三方 EDR/AV 过滤器**。`<SNAPSHOT_NAME>` 是加载前必须创建的虚拟机快照名；驱动不做持久化（仅按需启动）、不做拦截、不联网、不读取凭据、不包含真实恶意功能。
 
-配置注入、JSON Lines 日志与错误码按 [代码卡组装公共约定](../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02）；卡头、代码单元、构建/校验与收尾四节按 [数据契约](../../../../项目文档/数据契约.md)「代码卡」；写法按 [写作规范](../../../../项目文档/写作规范.md)。机制与接口核对依据库内 [内核回调与驱动检测·机制与源码拆解](../../检测响应/终端检测机制深挖/内核回调与驱动检测/机制与源码拆解.md)、[拆解注释 03：minispy 微过滤器注册与回调](../../检测响应/终端检测机制深挖/内核回调与驱动检测/拆解注释/03-minispy-微过滤器注册与回调.md)、[检测映射](../../检测响应/终端检测机制深挖/内核回调与驱动检测/检测映射.md) 及 WDK 归档头文件说明。本卡为静态撰写与文档核对，**未编译、未加载驱动、未采集实机事件**，证据状态为 `文档核对`，不写成 `靶场实测`。
+配置注入、JSON Lines 日志与错误码按 [代码卡组装公共约定](../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02）；卡头、代码单元、构建/校验与收尾四节按 [数据契约](../../../../项目文档/数据契约.md)「代码卡」；写法按 [写作规范](../../../../项目文档/写作规范.md)。机制与接口核对依据库内 [内核回调与驱动检测·机制与源码拆解](../../../检测响应/终端检测机制深挖/内核回调与驱动检测/机制与源码拆解.md)、[拆解注释 03：minispy 微过滤器注册与回调](../../../检测响应/终端检测机制深挖/内核回调与驱动检测/拆解注释/03-minispy-微过滤器注册与回调.md)、[检测映射](../../../检测响应/终端检测机制深挖/内核回调与驱动检测/检测映射.md) 及 WDK 归档头文件说明。本卡为静态撰写与文档核对，**未编译、未加载驱动、未采集实机事件**，证据状态为 `文档核对`，不写成 `靶场实测`。
 
 ### 调用链关键约定与易错点
 
@@ -1218,7 +1218,7 @@ NTSTATUS DriverEntry(PDRIVER_OBJECT DriverObject, PUNICODE_STRING RegistryPath) 
 
 ## 对应检测观测
 
-以下观测点按库内 [检测映射：内核回调与驱动检测](../../检测响应/终端检测机制深挖/内核回调与驱动检测/检测映射.md) 第 2.1、2.3、3、4 节与 [检测映射：终端篡改与驱动滥用](../../检测响应/终端检测机制深挖/终端篡改与驱动滥用/检测映射.md) 第 3.2 节整理；本卡只做文档核对，未在实机采集事件，事件号与字段名以目标 Windows 版本 manifest、Sysmon 配置与采集器归一化为**写卡时回填**，不编造规则名与阈值。
+以下观测点按库内 [检测映射：内核回调与驱动检测](../../../检测响应/终端检测机制深挖/内核回调与驱动检测/检测映射.md) 第 2.1、2.3、3、4 节与 [检测映射：终端篡改与驱动滥用](../../../检测响应/终端检测机制深挖/终端篡改与驱动滥用/检测映射.md) 第 3.2 节整理；本卡只做文档核对，未在实机采集事件，事件号与字段名以目标 Windows 版本 manifest、Sysmon 配置与采集器归一化为**写卡时回填**，不编造规则名与阈值。
 
 - **驱动加载与服务安装**：Sysmon 事件 ID 6（`Driver Loaded`：`ImageLoaded`、`Hashes`、`Signed`、`Signature`、`SignatureStatus`）记录 `<DRIVER_SYS>` 的加载与测试签名状态；System 日志 7045（服务安装，含服务名、内核驱动类型与 `ImagePath`）、7036（状态变化）、7000/7023（启动失败）、Sysmon 12/13（`HKLM\SYSTEM\CurrentControlSet\Services\<SERVICE_NAME>` 下 `ImagePath`、`Type`、`Start`、`Instances\DefaultInstance\Altitude` 写入）、安全日志 4697（需启用审计）与 Sysmon 1 / 4688（`fltmc load <SERVICE_NAME>`、`sc create` 命令行）。Code Integrity Operational 日志可记录测试签名驱动的校验结果，字段随版本变化。
 - **微过滤器挂接状态**：`fltmc filters` 输出新增 `<FILTER_NAME>` 与 `<ALTITUDE>`，`fltmc instances` 显示附加卷与实例名，`driverquery /v`、`sc query <SERVICE_NAME>` 与注册表 `...\Services\<SERVICE_NAME>\Instances\DefaultInstance\Altitude` 可交叉验证；内核调试器（仅隔离实验）用 `!fltkd.filters`、`!drvobj` 查看过滤栈顺序。安装日志只说明“装过”，运行态查询才说明“正在挂接”；`FltRegisterFilter` 成功但 `FltStartFiltering` 失败不会在 7045 中体现为独立事件。
@@ -1240,8 +1240,8 @@ NTSTATUS DriverEntry(PDRIVER_OBJECT DriverObject, PUNICODE_STRING RegistryPath) 
 
 - [数据契约](../../../../项目文档/数据契约.md)（卡头、代码单元、构建/校验与收尾四节）、[写作规范](../../../../项目文档/写作规范.md)（写法与详尽注释要求）。
 - [代码卡组装公共约定](../../../../项目文档/代码卡组装/公共约定.md)（R-C2X-D02：占位符、四层注入、JSON Lines 字段、退出码与依赖基线）、[RED-C2X-HANDOFF.md](../../../../RED-C2X-HANDOFF.md)（R-C2X-250 需求行与交付约定）。
-- [内核回调与驱动检测·机制与源码拆解](../../检测响应/终端检测机制深挖/内核回调与驱动检测/机制与源码拆解.md)、[拆解注释 03：minispy 微过滤器注册与回调](../../检测响应/终端检测机制深挖/内核回调与驱动检测/拆解注释/03-minispy-微过滤器注册与回调.md)、[检测映射](../../检测响应/终端检测机制深挖/内核回调与驱动检测/检测映射.md)、[检测映射：终端篡改与驱动滥用](../../检测响应/终端检测机制深挖/终端篡改与驱动滥用/检测映射.md)：FltMgr 注册/卸载语义、altitude 来源、pre 回调 IRQL 与观测盲区（均为静态阅读，未实机验证）。
-- WDK 归档文档：[_FLT_REGISTRATION structure](../../检测响应/终端检测机制深挖/内核回调与驱动检测/上游原文/MicrosoftDocs-windows-driver-docs-ddi/wdk-ddi-src/content/fltkernel/ns-fltkernel-_flt_registration.md)、[PFLT_FILTER_UNLOAD_CALLBACK](../../检测响应/终端检测机制深挖/内核回调与驱动检测/上游原文/MicrosoftDocs-windows-driver-docs-ddi/wdk-ddi-src/content/fltkernel/nc-fltkernel-pflt_filter_unload_callback.md)、[FltUnregisterFilter](../../检测响应/终端检测机制深挖/内核回调与驱动检测/上游原文/MicrosoftDocs-windows-driver-docs-ddi/wdk-ddi-src/content/fltkernel/nf-fltkernel-fltunregisterfilter.md)、[RegistrationData.c](../../检测响应/终端检测机制深挖/内核回调与驱动检测/上游原文/Windows-driver-samples/filesys/miniFilter/minispy/filter/RegistrationData.c)、[minispy.c](../../检测响应/终端检测机制深挖/内核回调与驱动检测/上游原文/Windows-driver-samples/filesys/miniFilter/minispy/filter/minispy.c)。
+- [内核回调与驱动检测·机制与源码拆解](../../../检测响应/终端检测机制深挖/内核回调与驱动检测/机制与源码拆解.md)、[拆解注释 03：minispy 微过滤器注册与回调](../../../检测响应/终端检测机制深挖/内核回调与驱动检测/拆解注释/03-minispy-微过滤器注册与回调.md)、[检测映射](../../../检测响应/终端检测机制深挖/内核回调与驱动检测/检测映射.md)、[检测映射：终端篡改与驱动滥用](../../../检测响应/终端检测机制深挖/终端篡改与驱动滥用/检测映射.md)：FltMgr 注册/卸载语义、altitude 来源、pre 回调 IRQL 与观测盲区（均为静态阅读，未实机验证）。
+- WDK 归档文档：[_FLT_REGISTRATION structure](../../../检测响应/终端检测机制深挖/内核回调与驱动检测/上游原文/MicrosoftDocs-windows-driver-docs-ddi/wdk-ddi-src/content/fltkernel/ns-fltkernel-_flt_registration.md)、[PFLT_FILTER_UNLOAD_CALLBACK](../../../检测响应/终端检测机制深挖/内核回调与驱动检测/上游原文/MicrosoftDocs-windows-driver-docs-ddi/wdk-ddi-src/content/fltkernel/nc-fltkernel-pflt_filter_unload_callback.md)、[FltUnregisterFilter](../../../检测响应/终端检测机制深挖/内核回调与驱动检测/上游原文/MicrosoftDocs-windows-driver-docs-ddi/wdk-ddi-src/content/fltkernel/nf-fltkernel-fltunregisterfilter.md)、[RegistrationData.c](../../../检测响应/终端检测机制深挖/内核回调与驱动检测/上游原文/Windows-driver-samples/filesys/miniFilter/minispy/filter/RegistrationData.c)、[minispy.c](../../../检测响应/终端检测机制深挖/内核回调与驱动检测/上游原文/Windows-driver-samples/filesys/miniFilter/minispy/filter/minispy.c)。
 
 ### 官方文档与上游出处（取得日期 2026-12-23）
 

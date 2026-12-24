@@ -1,6 +1,6 @@
 # radare2 与 rizin 反汇编命令卡（R-CTF-10）
 
-- 服务：本地 ELF 静态分析 ｜ 端口：不适用 ｜ 动作：分析函数、查找字符串、反汇编主函数并对比 rizin 语法 ｜ 工具：`radare2`、`rizin` ｜ 适用系统与版本：Linux x86-64；radare2 6.0.5、rizin 0.9.1 ｜ 前提：目标 ELF 可读；静态分析无需执行样本；仅在授权范围内使用 ｜ 占位符：`<BINARY>`、`<STRING>`、`<FUNCTION>` ｜ 证据状态：靶场实测
+- 服务：本地 ELF 静态分析 ｜ 端口：不适用 ｜ 动作：分析函数、查找字符串、反汇编主函数并对比 rizin 语法 ｜ 工具：`radare2`、`rizin` ｜ 适用系统与版本：Linux x86-64；radare2 6.0.5、rizin 0.9.1 ｜ 前提：目标 ELF 可读；静态分析无需执行样本；仅在授权范围内使用 ｜ 占位符：`<BINARY>`、`<STRING>`、`<FUNCTION>`、`<ADDR>` ｜ 证据状态：靶场实测
 
 ## radare2 基本分析
 

@@ -44,7 +44,7 @@
 条件：需要机器可读时间戳时使用。
 作用：`frame.time_epoch` 为 Unix epoch（秒+纳秒），跨时区对齐时优先用 epoch/UTC。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - 输出整列为空 → 该包没有这个字段（例如未发 SNI 或不是 HTTP），先用 `-Y` 收窄再提。
 - `tshark: ... is not a valid display filter` 或字段名报错 → 用 `tshark -G fields` 过滤关键字确认字段全名。

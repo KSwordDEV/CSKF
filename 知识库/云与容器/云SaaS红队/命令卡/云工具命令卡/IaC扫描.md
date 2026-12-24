@@ -1,6 +1,6 @@
 # IaC 配置与安全扫描（R-CLD2-10）
 
-- 服务：本地 IaC 目录（Terraform、Kubernetes 清单、容器配置） ｜ 端口：无（工具联网更新规则/策略时使用 443/tcp） ｜ 动作：使用 tfsec、Checkov、Trivy config、Terrascan 扫描公开存储、通配权限、网络开放与容器配置问题 ｜ 工具：`tfsec`、`checkov`、`trivy`、`terrascan` ｜ 适用系统与版本：tfsec v1.28.14；Checkov 3.4.15；Trivy dev；Terrascan v1.19.9 ｜ 前提：本地可读待扫描目录；规则/策略离线可用或允许访问更新源；扫描只做静态分析，不执行 IaC 代码 ｜ 占位符：`<IAC_DIR>`、`<IMAGE_TAR>`、`<POLICY_PATH>` ｜ 证据状态：靶场实测
+- 服务：本地 IaC 目录（Terraform、Kubernetes 清单、容器配置） ｜ 端口：无（工具联网更新规则/策略时使用 443/tcp） ｜ 动作：使用 tfsec、Checkov、Trivy config、Terrascan 扫描公开存储、通配权限、网络开放与容器配置问题 ｜ 工具：`tfsec`、`checkov`、`trivy`、`terrascan` ｜ 适用系统与版本：tfsec v1.28.14；Checkov 3.4.15；Trivy dev；Terrascan v1.19.9 ｜ 前提：本地可读待扫描目录；规则/策略离线可用或允许访问更新源；扫描只做静态分析，不执行 IaC 代码 ｜ 占位符：`<IAC_DIR>`、`<IMAGE_TAR>`、`<POLICY_PATH>`、`<OUTPUT_JSON>` ｜ 证据状态：靶场实测
 
 ## tfsec 与 Checkov
 

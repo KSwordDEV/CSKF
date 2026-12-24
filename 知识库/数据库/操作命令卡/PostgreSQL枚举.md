@@ -51,7 +51,7 @@
 条件：以 superuser 连接，验证可向服务器文件系统写入。
 作用：`COPY ... TO` 成功时返回 `COPY 1` 并在目标路径生成文件。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `permission denied for schema public` → 该角色无 `CREATE`；找 `pg_database_owner` 成员或有 `CREATE` 授权的角色。
 - `permission denied for function pg_read_file` → 无 `pg_read_server_files` 或 superuser；可试 `pg_ls_dir`、`pg_stat_file` 看是否有同样拒绝。

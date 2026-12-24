@@ -1,6 +1,6 @@
 # seccomp 过滤规则观察命令卡（R-CTF-05）
 
-- 服务：本地 ELF 沙箱与 seccomp-BPF 观察 ｜ 端口：不适用 ｜ 动作：检查保护、反汇编 seccomp 过滤器并观察被拒绝的系统调用 ｜ 工具：`checksec`、`seccomp-tools`、`strace` ｜ 适用系统与版本：Linux x86-64；checksec 2.6.0、seccomp-tools 1.7.1、strace 当前版本 ｜ 前提：样本可执行且已获得运行许可；`seccomp-tools` 通过 Ruby gem 安装；不要在没有授权的进程上调试 ｜ 占位符：`<BINARY>`、`<ARGS>` ｜ 证据状态：靶场实测
+- 服务：本地 ELF 沙箱与 seccomp-BPF 观察 ｜ 端口：不适用 ｜ 动作：检查保护、反汇编 seccomp 过滤器并观察被拒绝的系统调用 ｜ 工具：`checksec`、`seccomp-tools`、`strace` ｜ 适用系统与版本：Linux x86-64；checksec 2.6.0、seccomp-tools 1.7.1、strace 当前版本 ｜ 前提：样本可执行且已获得运行许可；`seccomp-tools` 通过 Ruby gem 安装；不要在没有授权的进程上调试 ｜ 占位符：`<BINARY>`、`<ARGS>`、`<TRACE_FILE>` ｜ 证据状态：靶场实测
 
 ## 检查与反汇编过滤器
 

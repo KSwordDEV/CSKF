@@ -1,6 +1,6 @@
 # Linux 持久化排查（R-DFIR-17）
 
-- 服务：Linux 主机持久化机制（systemd、cron、动态链接器、SSH 密钥、账户与 WebShell） ｜ 端口：— ｜ 动作：只读枚举开机自启、计划任务、注入点、账户、日志与审计状态 ｜ 工具：`systemctl`、`crontab`、`lsmod`、`find`、`getent`、`awk`、`grep` ｜ 适用系统与版本：Linux（systemd 环境，Kali Rolling 2026.3 实测） ｜ 前提：只读查看无需 root，`~/.ssh`、`/etc` 多数文件普通用户可读；`systemctl cat`、修改服务或停用单元需 root ｜ 占位符：— ｜ 证据状态：靶场实测
+- 服务：Linux 主机持久化机制（systemd、cron、动态链接器、SSH 密钥、账户与 WebShell） ｜ 端口：— ｜ 动作：只读枚举开机自启、计划任务、注入点、账户、日志与审计状态 ｜ 工具：`systemctl`、`crontab`、`lsmod`、`find`、`getent`、`awk`、`grep` ｜ 适用系统与版本：Linux（systemd 环境，Kali Rolling 2026.3 实测） ｜ 前提：只读查看无需 root，`~/.ssh`、`/etc` 多数文件普通用户可读；`systemctl cat`、修改服务或停用单元需 root ｜ 占位符：`<USER>` ｜ 证据状态：靶场实测
 
 ## systemd 服务与定时器
 

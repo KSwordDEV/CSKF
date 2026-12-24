@@ -1,6 +1,6 @@
 # IAM 角色、策略与求值分析（R-CLD2-03）
 
-- 服务：AWS IAM/STS ｜ 端口：443/tcp（或本地模拟端点 `<TARGET_IP>:<PORT>`） ｜ 动作：枚举角色、用户、托管/内联策略与信任策略，使用模拟求值判断动作是否允许 ｜ 工具：`aws`、`aws-enumerator` ｜ 适用系统与版本：AWS CLI 2.x（核对 2.36.17）；`aws-enumerator` 以本机安装版本为准 ｜ 前提：当前身份具备 `iam:List*`、`iam:Get*`、`iam:SimulatePrincipalPolicy` 等只读权限；模拟求值不会执行实际变更 ｜ 占位符：`<ACCOUNT_ID>`、`<PRINCIPAL_ARN>`、`<ROLE_NAME>`、`<USER_NAME>`、`<POLICY_ARN>`、`<INLINE_POLICY_NAME>`、`<ACTION>`、`<RESOURCE_ARN>`、`<REGION>` ｜ 证据状态：靶场实测
+- 服务：AWS IAM/STS ｜ 端口：443/tcp（或本地模拟端点 `<TARGET_IP>:<PORT>`） ｜ 动作：枚举角色、用户、托管/内联策略与信任策略，使用模拟求值判断动作是否允许 ｜ 工具：`aws`、`aws-enumerator` ｜ 适用系统与版本：AWS CLI 2.x（核对 2.36.17）；`aws-enumerator` 以本机安装版本为准 ｜ 前提：当前身份具备 `iam:List*`、`iam:Get*`、`iam:SimulatePrincipalPolicy` 等只读权限；模拟求值不会执行实际变更 ｜ 占位符：`<ACCOUNT_ID>`、`<PRINCIPAL_ARN>`、`<ROLE_NAME>`、`<USER_NAME>`、`<POLICY_ARN>`、`<INLINE_POLICY_NAME>`、`<ACTION>`、`<RESOURCE_ARN>`、`<REGION>`、`<SERVICE>` ｜ 证据状态：靶场实测
 
 ## IAM 对象枚举
 

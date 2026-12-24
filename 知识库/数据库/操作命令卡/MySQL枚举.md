@@ -52,7 +52,7 @@
 
 判读：`secure_file_priv=NULL` 表示 `LOAD_FILE`/`INTO OUTFILE` 全部禁用（与 MySQL 5.6+ 默认行为一致）；非 NULL 时还要看是具体目录还是空串（空串=全局可写）。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `ERROR 1044 (42000): Access denied ... to database 'x'` → 无该库权限；用 `SHOW DATABASES` 看可用列表。
 - `ERROR 1046 (3D000): No database selected` → 用了不带库名的表名；加 `<DB>.` 前缀或补 `-D <DB>`。

@@ -60,7 +60,7 @@
 
 判读：认证成功后 `$where` 与 `$regex` 是否可用取决于服务端 `security.javascriptEnabled`（7.0 默认 true，8.0 起有变化）；以上只是查询层面的注入面。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `Command find requires authentication` → 需认证；走 [MongoDB连接.md](MongoDB连接.md)。
 - `unauthorized` / `not authorized on <DB>` → 角色范围不够。

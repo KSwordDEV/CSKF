@@ -1,6 +1,6 @@
 # libc 匹配与 one_gadget 命令卡（R-CTF-04）
 
-- 服务：本地 ELF/libc 版本识别与偏移核对 ｜ 端口：不适用 ｜ 动作：读取符号偏移与 Build ID、查找 one-gadget、用泄漏地址查询 libc 候选 ｜ 工具：`readelf`、`ldd`、`one_gadget`、`LibcSearcher`、`libc-database` ｜ 适用系统与版本：Linux x86-64；one_gadget 2.1.1、LibcSearcher 1.1.5、readelf/ldd 随 binutils/glibc ｜ 前提：已取得目标进程的 libc 文件或至少两个函数泄漏地址；联网查询仅访问可信 libc.rip API 或在隔离环境使用本地数据库 ｜ 占位符：`<BINARY>`、`<LIBC>`、`<LEAK_ADDR>`、`<SYMBOL>` ｜ 证据状态：靶场实测
+- 服务：本地 ELF/libc 版本识别与偏移核对 ｜ 端口：不适用 ｜ 动作：读取符号偏移与 Build ID、查找 one-gadget、用泄漏地址查询 libc 候选 ｜ 工具：`readelf`、`ldd`、`one_gadget`、`LibcSearcher`、`libc-database` ｜ 适用系统与版本：Linux x86-64；one_gadget 2.1.1、LibcSearcher 1.1.5、readelf/ldd 随 binutils/glibc ｜ 前提：已取得目标进程的 libc 文件或至少两个函数泄漏地址；联网查询仅访问可信 libc.rip API 或在隔离环境使用本地数据库 ｜ 占位符：`<BINARY>`、`<LIBC>`、`<LEAK_ADDR>`、`<SYMBOL>`、`<ADDR>`、`<LIBC_ID>`、`<PID>`、`<SECOND_LEAK_ADDR>` ｜ 证据状态：靶场实测
 
 ## 读取符号与 one-gadget
 

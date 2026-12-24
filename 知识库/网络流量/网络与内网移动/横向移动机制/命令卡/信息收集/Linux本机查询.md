@@ -1,6 +1,6 @@
 # Linux 主机基础信息查询（R-REC-11）
 
-- 服务：本机 Linux 主机（本地枚举） ｜ 端口：— ｜ 动作：采集系统、账户与权限、服务进程、挂载、网络与监听信息 ｜ 工具：`uname`、`cat`、`who`、`date`、`id`、`grep`、`sudo`、`systemctl`、`ps`、`findmnt`、`df`、`ip`、`ss` ｜ 适用系统与版本：Linux（Kali GNU/Linux Rolling 2026.x，内核 6.x，systemd 环境） ｜ 前提：本机普通用户权限；`sudo` 需口令时只记录，不尝试提权 ｜ 占位符：无（本机执行） ｜ 证据状态：靶场实测
+- 服务：本机 Linux 主机（本地枚举） ｜ 端口：— ｜ 动作：采集系统、账户与权限、服务进程、挂载、网络与监听信息 ｜ 工具：`uname`、`cat`、`who`、`date`、`id`、`grep`、`sudo`、`systemctl`、`ps`、`findmnt`、`df`、`ip`、`ss` ｜ 适用系统与版本：Linux（Kali GNU/Linux Rolling 2026.x，内核 6.x，systemd 环境） ｜ 前提：本机普通用户权限；`sudo` 需口令时只记录，不尝试提权 ｜ 占位符：`<PID>` ｜ 证据状态：靶场实测
 
 ## 系统、内核与启动时间
 

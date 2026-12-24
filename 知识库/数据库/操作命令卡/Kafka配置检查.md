@@ -65,7 +65,7 @@
 条件：需要查看 broker 级动态配置时使用。
 作用：`--entity-type brokers --entity-name` 指定 broker id 查询其动态配置。
 
-## 失败输出与下一分支（文档核对）
+## 预期输出与失败分支（文档核对）
 
 - `org.apache.kafka.common.errors.SecurityDisabledException: No Authorizer is configured on the broker` → broker 没开授权器（`authorizer.class.name` 为空），`kafka-acls.sh --list` 不可用；这本身就是「无授权」现状。
 - `ClusterAuthorizationException: Cluster authorization failed` → 当前主体无 `Describe`/`Admin` 集群权限；换有权限主体或先授权。

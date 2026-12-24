@@ -1,6 +1,6 @@
 # GCP 项目、角色与服务账号枚举（R-CLD2-08）
 
-- 服务：Google Cloud Resource Manager、IAM、Cloud Logging ｜ 端口：443/tcp（或本地模拟端点 `<TARGET_IP>:<PORT>`） ｜ 动作：列出项目、服务账号、项目级角色、IAM 策略与审计日志 ｜ 工具：`gcloud` ｜ 适用系统与版本：Google Cloud SDK 596.0.1（核对 `gcloud version`） ｜ 前提：持有 GCP 访问令牌或已登录配置；`--access-token-file` 只携带令牌，不生成持续账号；目标项目已授权只读枚举 ｜ 占位符：`<CONFIG_NAME>`、`<TOKEN_FILE>`、`<PROJECT_ID>`、`<LOG_FILTER>` ｜ 证据状态：靶场实测
+- 服务：Google Cloud Resource Manager、IAM、Cloud Logging ｜ 端口：443/tcp（或本地模拟端点 `<TARGET_IP>:<PORT>`） ｜ 动作：列出项目、服务账号、项目级角色、IAM 策略与审计日志 ｜ 工具：`gcloud` ｜ 适用系统与版本：Google Cloud SDK 596.0.1（核对 `gcloud version`） ｜ 前提：持有 GCP 访问令牌或已登录配置；`--access-token-file` 只携带令牌，不生成持续账号；目标项目已授权只读枚举 ｜ 占位符：`<CONFIG_NAME>`、`<TOKEN_FILE>`、`<PROJECT_ID>`、`<LOG_FILTER>`、`<SERVICE_ACCOUNT_EMAIL>` ｜ 证据状态：靶场实测
 
 ## 身份与项目
 

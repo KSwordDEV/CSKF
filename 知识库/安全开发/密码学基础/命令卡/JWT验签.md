@@ -1,6 +1,6 @@
 # JWT 签名验证（R-CRY-22）
 
-- 服务：JWT 签名验证（HS256/RS256） ｜ 端口：— ｜ 动作：手工生成并验证 JWT 签名、验证算法混淆缺陷 ｜ 工具：`python3`、`openssl` ｜ 适用系统与版本：Python 3.x、OpenSSL 3.x（Linux/macOS） ｜ 前提：只对自己的测试 JWT 或授权目标签发的 token 验签；不要把口令和私钥写进仓库 ｜ 占位符：`<SECRET>`、`<USER>`、`<HEADER_B64>`、`<PAYLOAD_B64>` ｜ 证据状态：靶场实测
+- 服务：JWT 签名验证（HS256/RS256） ｜ 端口：— ｜ 动作：手工生成并验证 JWT 签名、验证算法混淆缺陷 ｜ 工具：`python3`、`openssl` ｜ 适用系统与版本：Python 3.x、OpenSSL 3.x（Linux/macOS） ｜ 前提：只对自己的测试 JWT 或授权目标签发的 token 验签；不要把口令和私钥写进仓库 ｜ 占位符：`<SECRET>`、`<USER>`、`<HEADER_B64>`、`<PAYLOAD_B64>`、`<SIG>` ｜ 证据状态：靶场实测
 
 JWT 由 `base64url(header).base64url(payload).base64url(signature)` 三段组成，各段去掉 `=` 填充：
 

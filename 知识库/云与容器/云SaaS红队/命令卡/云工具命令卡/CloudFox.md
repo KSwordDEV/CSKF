@@ -1,6 +1,6 @@
 # CloudFox 多云枚举与分析（R-CLD2-02）
 
-- 服务：AWS IAM/S3/EC2/EKS/Lambda 等、Microsoft Entra ID 与 Azure ARM ｜ 端口：443/tcp（或本地模拟端点 `<TARGET_IP>:<PORT>`） ｜ 动作：列出模块、按 profile/租户运行 AWS 与 Azure 枚举模块并导出表格/文件 ｜ 工具：`cloudfox` ｜ 适用系统与版本：Linux/macOS/Windows；CloudFox 2.0.5（核对 `cloudfox --help`） ｜ 前提：目标账号/租户已授权；AWS 使用已配置的只读 profile，Azure 使用 `az login` 或等价凭据；模块会调用大量只读 API ｜ 占位符：`<AWS_PROFILE>`、`<TENANT_ID>`、`<OUTPUT_DIR>` ｜ 证据状态：文档核对
+- 服务：AWS IAM/S3/EC2/EKS/Lambda 等、Microsoft Entra ID 与 Azure ARM ｜ 端口：443/tcp（或本地模拟端点 `<TARGET_IP>:<PORT>`） ｜ 动作：列出模块、按 profile/租户运行 AWS 与 Azure 枚举模块并导出表格/文件 ｜ 工具：`cloudfox` ｜ 适用系统与版本：Linux/macOS/Windows；CloudFox 2.0.5（核对 `cloudfox --help`） ｜ 前提：目标账号/租户已授权；AWS 使用已配置的只读 profile，Azure 使用 `az login` 或等价凭据；模块会调用大量只读 API ｜ 占位符：`<AWS_PROFILE>`、`<TENANT_ID>`、`<OUTPUT_DIR>`、`<ACCOUNT_ID>`、`<USER_NAME>` ｜ 证据状态：文档核对
 
 ## 版本与模块确认
 

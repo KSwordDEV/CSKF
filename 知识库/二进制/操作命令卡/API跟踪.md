@@ -58,7 +58,7 @@
 
 判读：`getenv` 拿到的值若流向下游 `strcpy`/`system`，就是配置注入线索；`strcmp`/`strncmp` 拿的是用户输入时，多和校验逻辑相关。Windows 侧用 API Monitor 的调用树看“哪个模块调用了 `VirtualAlloc`/`WriteProcessMemory`”（文档核对）。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `ltrace` 无输出 → 静态链接的二进制没有库调用，改用 `strace`；或检查符号是否被 `strip`。
 - GDB 在 `getenv` 断点停不下来 → PLT 被优化成 GOT 直调；改断 `getenv@plt`，或用 `catch syscall`。

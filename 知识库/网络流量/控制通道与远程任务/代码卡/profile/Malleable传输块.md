@@ -1214,7 +1214,7 @@ if __name__ == "__main__":
 - [协议与帧格式约定](../协议与帧格式约定.md)（R-C2X-D03）、[自研 HTTP(S) C2 服务端 API 契约](../server/API契约.md)（R-C2X-D04）：自研 C2 信封与 API，与 Malleable C2 不兼容，仅作差异对照。
 - [控制通道与远程任务代码卡 README](../README.md)：目录导航与 R-C2X-91 的用途、依赖说明。
 - [C2 流量与协议特征检测映射](../../C2流量与协议特征/检测映射.md)、[机制与源码拆解](../../C2流量与协议特征/机制与源码拆解.md)、[Malleable-C2-jQuery-profile注释](../../C2流量与协议特征/拆解注释/Malleable-C2-jQuery-profile注释.md)、[控制通道审计隔离与停止条件](../../控制通道审计隔离与停止条件.md)、[Sysmon 日志采集 README](../../../../检测响应/Sysmon日志采集/README.md)。
-- 库内归档的上游原文：[MalleableExplained.md](../../C2流量与协议特征/上游原文/malleable-c2-threatexpress/MalleableExplained.md)、[jquery-c2.4.9.profile](../../C2流量与协议特征/上游原文/malleable-c2-threatexpress/jquery-c2.4.9.profile)（threatexpress/malleable-c2，commit `a08f7b2c0e9ad70fc5bdbda5acac97b1152d54b8`，GPL-3.0；仅作语法、键名与行号对照，未复制其内容到本卡示例）；[Empire malleable profile.py](../../网络流量/控制通道与远程任务/开源C2框架架构/上游原文/Empire/empire/server/common/malleable/profile.py) 仅用于说明第三方解析器与 Cobalt Strike 块归属不同。
+- 库内归档的上游原文：[MalleableExplained.md](../../C2流量与协议特征/上游原文/malleable-c2-threatexpress/MalleableExplained.md)、[jquery-c2.4.9.profile](../../C2流量与协议特征/上游原文/malleable-c2-threatexpress/jquery-c2.4.9.profile)（threatexpress/malleable-c2，commit `a08f7b2c0e9ad70fc5bdbda5acac97b1152d54b8`，GPL-3.0；仅作语法、键名与行号对照，未复制其内容到本卡示例）；[Empire malleable profile.py](../../开源C2框架架构/上游原文/Empire/empire/server/common/malleable/profile.py) 仅用于说明第三方解析器与 Cobalt Strike 块归属不同。
 - [RED-C2X-HANDOFF.md](../../../../../RED-C2X-HANDOFF.md)：R-C2X-91 需求行、使用说明与完成标准。
 
 ### 公开文档与页面（取得日期 2026-12-22；库内规范 2026-12-23）

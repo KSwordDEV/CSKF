@@ -1,6 +1,6 @@
 # qemu-user 跨架构模拟命令卡（R-HW-10）
 
-- 服务：本地跨架构 ELF 的 qemu-user 执行与 gdb-multiarch 调试 ｜ 端口：不适用（调试时可监听本地 gdbstub 端口） ｜ 动作：确认 ELF 架构、用对应 qemu 模拟执行、用 strace 观察系统调用并连接 gdb-multiarch ｜ 工具：`qemu-arm`、`qemu-aarch64`、`qemu-mipsel`、`qemu-mips`、`file`、`readelf`、`gdb-multiarch` ｜ 适用系统与版本：Linux x86-64；QEMU 11.1.2（user-mode）、gdb-multiarch 18.1、clang 21.1.8 + ld.lld 21.1.8 用于构造测试样本 ｜ 前提：只对授权固件中的程序或自建样本做模拟；qemu-user 模拟用户态程序，不模拟完整硬件外设 ｜ 占位符：`<ELF_FILE>`、`<ROOTFS_DIR>`、`<QEMU_ARCH>`、`<GDB_PORT>` ｜ 证据状态：靶场实测
+- 服务：本地跨架构 ELF 的 qemu-user 执行与 gdb-multiarch 调试 ｜ 端口：不适用（调试时可监听本地 gdbstub 端口） ｜ 动作：确认 ELF 架构、用对应 qemu 模拟执行、用 strace 观察系统调用并连接 gdb-multiarch ｜ 工具：`qemu-arm`、`qemu-aarch64`、`qemu-mipsel`、`qemu-mips`、`file`、`readelf`、`gdb-multiarch` ｜ 适用系统与版本：Linux x86-64；QEMU 11.1.2（user-mode）、gdb-multiarch 18.1、clang 21.1.8 + ld.lld 21.1.8 用于构造测试样本 ｜ 前提：只对授权固件中的程序或自建样本做模拟；qemu-user 模拟用户态程序，不模拟完整硬件外设 ｜ 占位符：`<ELF_FILE>`、`<ROOTFS_DIR>`、`<QEMU_ARCH>`、`<GDB_PORT>`、`<GDB_ARCH>` ｜ 证据状态：靶场实测
 
 ## 确认架构与基础执行
 

@@ -47,7 +47,7 @@
 
 判读：`smb2.cmd=3` 且 `smb2.tree=srvsvc` 是对 IPC$ 上 srvsvc 服务的 DCE-RPC 调用；层次统计中 `nbss` 下挂 `smb`/`smb2`/`dcerpc` 是 SMB 承载在 NetBIOS 会话服务上的正常层次。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `NT_STATUS_CONNECTION_DISCONNECTED` / `failed to connect` → 445 未开或仅允许特定子网；用 [端口连通性.md](端口连通性.md) 确认。
 - `NT_STATUS_BAD_NETWORK_NAME` → 共享名不存在（或对匿名会话不可见）；用 `smbmap -H <TARGET_IP> -u '' -p ''` 枚举。

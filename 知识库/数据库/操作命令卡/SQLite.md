@@ -53,7 +53,7 @@
 
 判读：`strings` 按页读取，相邻记录的字符串可能被拼接在一起，因此片段顺序与真实行不一定一一对应；取证第一步先用 `file` 确认文件头，再用 `strings` 快速定位，最后用 `sqlite3` 核对。
 
-## 失败输出与下一分支
+## 预期输出与失败分支
 
 - `Error: file is not a database` → 文件头不对或已加密（SQLCipher）；用 `file` / `xxd -l 32` 确认，加密库需要口令。
 - `Error: unable to open database file` → 路径或权限问题；检查目录可写（SQLite 打开时可能尝试建 journal）。
