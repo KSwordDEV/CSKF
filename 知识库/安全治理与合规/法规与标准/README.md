@@ -10,6 +10,7 @@
 | [等保2.0与密评检查项.md](等保2.0与密评检查项.md) | GB/T 22239-2019 三级安全计算环境与安全管理中心、GB/T 39786-2021 密评检查项，复用 OpenSCAP XCCDF/OVAL 建模与证据清单 | B-DEEP-137 | 静态摘录 |
 | [ISO与NIST控制映射.md](ISO与NIST控制映射.md) | ISO/IEC 27001:2022 Annex A、27701/27017/27018、NIST CSF 2.0 与 SP 800-53 Rev.5 到本库卡片映射、Prowler 框架定义解析 | B-DEEP-138 | 静态摘录 |
 | [SOC2与PCIDSS4证据清单.md](SOC2与PCIDSS4证据清单.md) | AICPA TSC 2017 CC1–CC9（CC6.1/CC7.2）、PCI DSS v4.0.1 要求 3/4/10/12 证据清单、CHD/SAD 范围与日志 12/3 留存检查 | B-DEEP-139 | 静态摘录 |
+| [HIPAA-GDPR-NIS2-DORA-CRA.md](HIPAA-GDPR-NIS2-DORA-CRA.md) | HIPAA/GDPR/NIS2/DORA/CRA 条款与控制映射、中文通报时限与漏洞处置矩阵、离线 SLA 台账核对脚本；校核 AWS 法规上下文 | B-DEEP-140 | 静态摘录 |
 
 ## 相关入口
 

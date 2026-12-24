@@ -314,23 +314,11 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| B-DEEP-140 | 国际隐私与韧性法规 | HIPAA Security Rule 164.308/312/314、GDPR Art.5/6/32/33/35、NIS2 Art.21/23、DORA Art.5–15、CRA Art.4/5/10/14；中文核对的通报时限与漏洞处置矩阵；`静态摘录` | `知识库/安全治理与合规/法规与标准/HIPAA-GDPR-NIS2-DORA-CRA.md` | 校核 AWS REGULATORY_CONTEXT、R-FRM-04 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-141 | 风险评估与策略 | GB/T 20984-2022、ISO/IEC 27005、NIST SP 800-30 Rev.1 风险识别/分析/处置流程；策略层级、例外审批与复核记录模板；`静态摘录`+机制长文 | `知识库/安全治理与合规/治理与审计/风险评估与安全策略.md` | 独立治理方向，链 B-DEEP-138 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-142 | 安全度量与审计 | 分类覆盖率、DLP 命中复核率、Secret 轮换率、合规偏离与修复时效度量字典；证据链与日志留存核对检查卡；`文档核对` | `知识库/安全治理与合规/治理与审计/安全度量与合规审计卡.md` | 承接 B-AUDIT-36 缺口台账 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-143 | BCP/DR 与演练 | ISO 22301/27031、NIST SP 800-34 Rev.1、RTO/RPO 与备份有效性验证；桌面/恢复演练检查表与证据状态要求；`文档核对`+检查卡 | `知识库/安全治理与合规/治理与审计/BCP灾备与演练检查卡.md` | 复用 Velero v1.19.0，补 B-DB-11、B-ENG-07 | 认领中（WangWei_CM，2026-12-23） |
 
 #### 威胁情报、安全运营与安全架构（蓝 28 条）
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| B-DEEP-144 | CTI 流程与需求规划 | NIST SP 800-150 收集/处理/分析/分发/反馈、TLP 2.0 与置信度分级；机制长文+上游原文+需求登记表模板（静态摘录） | `知识库/检测响应/威胁情报/CTI流程与需求规划/情报流程与分级.md` | 链接 `威胁狩猎/情报运营/`，补其未覆盖的 PIRC 需求侧 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-145 | STIX 2.1 数据模型 | OASIS STIX 2.1（CS01/当前版）SDO/SRO/Relationship/Collection/Marking Definition、Indicator/Observed Data 语法与版本字段；规范原文+机制长文 | `知识库/检测响应/威胁情报/STIX与TAXII/STIX2.1数据模型.md` | 复用 `云身份与OAuth滥用/上游原文/attack-stix-data/` 子集，补规范机制 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-146 | STIX 2.1 规则转换 | STIX Patterning → Sigma/YARA/Suricata 字段映射、bundle 结构与校验脚本片段、合成 fixture；代码/配置拆解+检测映射（文档核对） | `知识库/检测响应/威胁情报/STIX与TAXII/STIX2.1检测转换配置拆解.md` | 链 `检测工程与证据/Sigma与YARA规则拆解/`、`B-RUL-01` | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-147 | TAXII 2.1 传输 | OASIS TAXII 2.1 Discovery/Collection Information/Objects/Manifest API、Collection/Channel/Subscription、分页与 HTTP 状态；规范原文+机制长文 | `知识库/检测响应/威胁情报/STIX与TAXII/TAXII2.1传输机制.md` | 与 B-DEEP-145 配套，补 MISP 同步之外的标准化传输 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-148 | TAXII 客户端工程 | 固定版本客户端配置片段、轮询/增量/去重、认证失败与断连日志字段、告警规则方向与检查卡（静态摘录/文档核对） | `知识库/检测响应/威胁情报/STIX与TAXII/TAXII客户端配置与检测映射.md` | 衔接 `情报运营/05-同步审计与检测导出注释.md` | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-149 | OpenCTI 平台 | 固定 tag 上游原文、实体/关系模型、connector 导入导出与任务队列、RBAC 与审计日志字段；机制+代码配置拆解+检测映射 | `知识库/检测响应/威胁情报/OpenCTI与案件协同/机制与配置拆解.md` | 与 MISP 专题对照，补情报生产与图谱侧 | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-150 | theHive/Cortex 协同 | Case/Alert/Observable/Task 状态机、Analyzer/Responder 配置、权限与审计日志字段、告警分诊观测面（静态摘录） | `知识库/检测响应/威胁情报/TheHive与Cortex/案件协同与检测映射.md` | 衔接 B-DEEP-159 告警分诊与 B-DEEP-160 SOAR | 认领中（WangWei_CM，2026-12-23） |
-| B-DEEP-151 | IOC 生命周期 | 置信度/首次末次观测/过期/撤回/误报治理、`to_ids` 与 Sighting 衰减基线、TLP 与去重规则方向；检查卡+检测映射 | `知识库/检测响应/威胁情报/IOC管理与生命周期/指标生命周期与检测映射.md` | 复用 `情报运营/检测映射.md` 字段表，不复制 MISP 机制文 | 认领中（WangWei_CM，2026-12-23） |
 | B-DEEP-152 | 漏洞情报 | NVD CVE 字段、CISA KEV 已知利用、EPSS 概率与 SSVC 决策树；资产匹配、优先级基线与缺口检测规则方向（来源报告/文档核对） | `知识库/检测响应/威胁情报/漏洞情报/CVE_KEV_EPSS消费.md` | 链接 `B-SCN-04` 结果复核、`B-ENG-04` 依赖检查 | 认领中（WangWei_CM，2026-12-23） |
 | B-DEEP-153 | 暗网泄露与共享合规 | 泄露情报合法来源与授权边界、凭据泄露告警字段与响应流程、TLP 2.0/共享组审批与导出审计日志；合规检查卡（静态摘录） | `知识库/检测响应/威胁情报/共享合规与泄露情报/泄露响应与共享合规.md` | 链接 `情报运营/01-共享组与分发权限注释.md`、`B-OSINT-05` | 认领中（WangWei_CM，2026-12-23） |
 | B-DEEP-154 | Diamond Model 蓝队视角 | Intruder/Infrastructure/Victim/Capability 四元与事件聚类、置信度分级、到日志字段与 ATT&CK 的映射（机制长文+检测映射） | `知识库/检测响应/威胁情报/攻击模型与归因/DiamondModel蓝队映射.md` | 与 `R-FRM-02` 攻防模型对照互补，不重复建模条目 | 认领中（WangWei_CM，2026-12-23） |
