@@ -1,10 +1,11 @@
 # 移动端代码卡
 
-本目录收录移动端运行时分析与插桩脚本代码卡，与 [移动端命令卡](../移动命令卡/README.md) 并列。当前仅 R-MOB-08 一项，证据状态为 `文档核对`：脚本在本机用 Node.js 做语法核对，未在真实 Android 设备或目标应用上注入。
+本目录收录移动端运行时分析、证书固定配置与插桩脚本代码卡，与 [移动端命令卡](../移动命令卡/README.md) 并列。代码卡证据状态以各卡头为准，未在真实 Android 设备或目标应用上注入的标为 `文档核对`。
 
 | 编号 | 代码卡 | 主题 | 证据状态 |
 | --- | --- | --- | --- |
 | R-MOB-08 | [Android 运行时动态分析（Frida）](./Frida使用.md) | Frida 脚本注入、日志/Activity/SharedPreferences/文件流 Hook、进程内事件与 RPC 查询 | 文档核对 |
+| R-DEEP-130 | [证书固定配置代码卡](./证书固定配置.md) | Android NSC `pin-set`、OkHttp 4.12 `CertificatePinner`、iOS ATS 与 TrustKit 配置及回滚；上游原件见 [上游原文/](上游原文/README.md) | 文档核对 |
 
 判读要点：
 
@@ -18,5 +19,6 @@
 <!-- kb-navigation:start -->
 
 - [Frida使用.md](Frida使用.md)
+- [证书固定配置.md](证书固定配置.md)
 
 <!-- kb-navigation:end -->

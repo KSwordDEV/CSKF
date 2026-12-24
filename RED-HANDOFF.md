@@ -312,11 +312,6 @@
 | R-DEEP-121 | ACME/CAA/ARI | RFC 8555、8659、8737/8738、9773；cert-manager v1.22.0 订单与挑战源码对照，明确 CAA 由 CA 侧校验与 DNS-01 委派前提；代码卡+文档核对 | `知识库/身份权限/证书身份与运维/ACME与CAA/代码卡/ACME订单与CAA核查.md` | 复用本目录 6 份 RFC，补 CAA 独立视角 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-122 | mTLS | RFC 8446 §4.4.2/4.4.4 双向认证与客户端证书身份映射；rustls `client_verifier.rs`/`server_verifier.rs` 与 nginx 1.27、Envoy 1.34 配置；机制+代码卡+静态摘录 | `知识库/Web安全/TLS与证书/mTLS双向认证/机制与源码拆解.md`、`代码卡/mTLS网关配置.md` | 链 rustls 专题，补 B-CRY-01 配置基线对应机制 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-123 | DANE/S-MIME/时间戳 | RFC 6698 TLSA、RFC 8551 S/MIME 4.0、RFC 3161 TSA；OpenSSL `ts`/`smime` 与 `dig` TLSA 查询；上游原文+命令卡+机制说明 | `知识库/身份权限/证书身份与运维/DANE与S-MIME/命令卡/TLSA与邮件签名校验.md` | 补 R-CRY-10 GPG 卡之外的邮件与 DNS 信任体系 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-129 | ECH 与 TLS 指纹 | draft-ietf-tls-esni 当前草案、RFC 8446 §4.1.2、JA3/JA4/JARM 与 QUIC 初始包填充；上游原文+机制+检测映射，证据状态标静态摘录/文档核对 | `知识库/Web安全/TLS与证书/ECH与TLS指纹/机制与源码拆解.md`、`检测映射.md` | 补「流量与设施指纹」与 R-C2X 传输指纹的机制依据 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-130 | 证书固定 | RFC 7469 HPKP 废弃说明；Android NSC `network_security_config`、iOS ATS/TrustKit、OkHttp 4.12 CertificatePinner；代码卡+隔离复现边界与回滚 | `知识库/移动安全/操作命令卡/移动命令卡/证书固定.md` 增链 `代码卡/证书固定配置.md` | 将单卡扩为配置代码卡，对应 B-MOB-04/B-AUDIT-30 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-131 | PQC 标准原语 | FIPS 203 ML-KEM、204 ML-DSA、205 SLH-DSA 参数集与安全强度、NIST IR 8547；上游原文摘要+机制长文+文档核对 | `知识库/安全开发/密码学基础/后量子迁移/算法标准与参数集.md`、`上游原文/` | 将 OWASP 速查与 jwx/WebAuthn 的上游提及转为专题 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-132 | 混合模式与复合证书 | draft-ietf-tls-hybrid-design、X25519MLKEM768、RFC 9880 复合 ML-KEM、IETF composite signature、cert-manager v1.22 `MLDSAPrivateKeys`、OpenSSL 3.5/BoringSSL；代码卡+静态摘录 | `知识库/安全开发/密码学基础/后量子迁移/混合密钥交换与复合证书.md`、`代码卡/混合套件配置.md` | 复用 cert-manager 门控注释与 OWASP TLS 推荐 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-133 | Padding Oracle | RFC 5246 §6.2.3.2、Vaudenay 2002、Bleichenbacher 1998；OpenSSL 1.1.1/3.6 与 python-paddingoracle 响应差异对照；代码卡+靶场复现边界与修复主张 | `知识库/安全开发/密码学基础/攻击与CTF/PaddingOracle与CBC翻转.md`、`代码卡/` | 落实 R-AUDIT-58，补 R-CRY-02 对称加密卡机制层 | 认领中（WangWei_CM，2026-12-23） |
 
 #### 物理安全、楼宇自控与安防（红 21 条）
 
