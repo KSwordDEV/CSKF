@@ -46,12 +46,12 @@ HSH_AddString(struct req *req, void *ctx, const char *str)
 
 - `:94-96`：`beresp` 无 `Vary` 头则返回 0（无变体）。
 - `:106-119`：按空格与逗号切分头名，头名长度超过 `INT8_MAX`（127）记录 `Vary header name length exceeded` 并置 `error = 1`。
-- `:121-126`：用 `VSB_printf(sbh, "%c%.*s:%c", (char)(1 + (q - p)), (int)(q - p), p, 0)` 构造头名匹配片段，再 `CAST_HDR(hdr, VSB_data(sbh))` 得到 Varnish 头字典 ID。
+- `:121-127`：用 `VSB_printf(sbh, "%c%.*s:%c", (char)(1 + (q - p)), (int)(q - p), p, 0)` 按响应 `Vary` 中的字段名**动态构造**头名匹配片段（首字节 `头名长度 + 1`，随后是原文头名与 `:`），再 `CAST_HDR(hdr, VSB_data(sbh))` 把该字节串视作 `hdr_t` 交给 `http_GetHdr` 做前缀匹配；这不是把字段名转换成 Varnish 头字典里的枚举 ID。
 - `:128-150`：用 `http_GetHdr(bo->bereq, hdr, &h)` 从**原始后端请求**取该头值，仅裁尾空格（`:130-133`）；长度超过 `0xffff - 1` 报错；头缺失时置 `l = 0xffff`（`:142-145`）；随后写入长度与值。
 - `:152-162`：跳过空格、期望逗号，否则记录 `Malformed Vary header` 并置错。
 - `:164-175`：有错销毁 buffer 返回 -1；无错追加 `0xff 0xff \0` 结束符并返回长度。
 
-`varnish/include/tbl/http_headers.h` 是上述 `H_Vary`、`H_Cookie`、`H_Authorization` 等头 ID 的字典定义表；`http_GetHdr` 通过字典 ID 取头，因此 Vary 头名必须是 Varnish 已知头（未在本文归档的 `http.c` 中进一步核对未知头处理）。
+`varnish/include/tbl/http_headers.h` 只是内置请求头的静态定义表（`H_Vary`、`H_Cookie`、`H_Authorization` 等），供其他内部代码复用；`VRY_Create` 的变体匹配并不依赖该表，也不要求头名出现在其中。`hdr` 是按响应 `Vary` 字段名现场生成的「长度前缀 + 头名 + `:`」匹配串（见 `:30-57` 的格式注释与 `:121-127` 的构造），所以 `Vary: X-Tenant-ID` 这类自定义头同样会参与变体匹配；`VRY_Match` 侧用 `vry_cmp`（`:194-220`、`:308-351`）按同一串格式与请求头逐个比对。
 
 ## 4. 后端响应取回：`vbf_beresp2obj`
 
@@ -91,7 +91,7 @@ HSH_AddString(struct req *req, void *ctx, const char *str)
 - `:352-359`：`i == 0` 双指针前进；`i == 2` 直接返回 0（不匹配）。
 - `:361-371`：若工作区溢出，把当前请求 `vsp` 写成终止符并返回 0；否则返回 1（匹配）。
 
-**与 RFC 9111 的对照**：`rfc9111.xml:574-593` 允许空白增删、多行合并与语义等价归一化；Varnish 只做首尾空格裁剪。因此语义等价但字节不同的头（如 `Accept-Language: en,fr;q=0.9` 与 `en;q=0.9,fr`，或大小写不同的不敏感值）在 Varnish 中会分裂为不同变体，降低命中率；反过来，Varnish 也不会把语义不同的头误合并。这与 Cloudflare 的 `normalize` 动作形成直接对照。
+**与 RFC 9111 的对照**：`rfc9111.xml:574-593` 允许空白增删、多行合并与语义等价归一化；Varnish 只做首尾空格裁剪。因此语义等价但字节不同的头（如 `Accept-Language: en;q=0.9,fr;q=0.8` 与 `Accept-Language: fr;q=0.8,en;q=0.9`——仅重排条目、语言与 q 值的对应关系不变，或大小写不同的不敏感值）在 Varnish 中会分裂为不同变体，降低命中率；反过来，Varnish 也不会把语义不同的头误合并。这与 Cloudflare 的 `normalize` 动作形成直接对照。
 
 ## 7. 规范与实现对照表
 

@@ -48,7 +48,7 @@ ngx_http_parse_complex_uri(ngx_http_request_t *r, ngx_uint_t merge_slashes)
 
 `nginx/src/http/ngx_http_core_module.c:269-274` 定义 `merge_slashes` 指令及其配置偏移；`:3602` 初始化为 `NGX_CONF_UNSET`；`:3648` 通过 `ngx_conf_merge_value(conf->merge_slashes, prev->merge_slashes, 1)` 给出**默认开启**。
 
-**审计含义**：`/a/../b`、`/a//b`、`/%61/b` 在 nginx 默认配置下会归约为同一 `r->uri`，而 CDN 若按未归一化原始路径入键，或源站不同 location 对原始路径与归一化路径有不同鉴权逻辑，就会形成「键不同但资源同」或「键同但资源不同」的失配。OWASP 因此要求「在 CDN、反向代理与源站应用相同的 URL 归一化与参数处理」（`Web_Cache_Security_Cheat_Sheet.md:55,95`），Cloudflare 也明确建议启用 URL 归一化时同步 Normalize URLs to origin（`cache-keys.mdx:47`、`cache-rules/settings.mdx:225`）。
+**审计含义**：`/a/./b`、`/a//b`、`/%61/b` 在 nginx 默认配置（单点段归约、`merge_slashes on`、`%xx` 解码）下都会归约为同一 `r->uri`（`/a/b`），而 `/a/../b` 会归约为 `/b`——它与 `/b` 等价，并不属于 `/a/b` 这一组，设计等价断言时不能混在一起。若 CDN 按未归一化原始路径入键，或源站不同 location 对原始路径与归一化路径有不同鉴权逻辑，就会出现「键不同但资源同」或「键同但资源不同」的失配。OWASP 因此要求「在 CDN、反向代理与源站应用相同的 URL 归一化与参数处理」（`Web_Cache_Security_Cheat_Sheet.md:55,95`），Cloudflare 也明确建议启用 URL 归一化时同步 Normalize URLs to origin（`cache-keys.mdx:47`、`cache-rules/settings.mdx:225`）。
 
 ## 3. OWASP Web Cache Security 速查表逐节拆解
 
