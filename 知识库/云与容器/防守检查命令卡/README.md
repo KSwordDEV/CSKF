@@ -12,6 +12,8 @@
 | B-CHK-41 | [AWS.md](AWS.md) | IAM 用户/策略/角色信任、Access Analyzer、CloudTrail 配置与事件查询、GuardDuty、S3 日志桶配置检查 | 文档核对 |
 | B-CHK-42 | [Azure与GCP.md](Azure与GCP.md) | Azure 角色分配、活动日志、诊断设置、Entra 登录/审核日志、Policy 合规；GCP IAM、服务账号密钥、组织政策、Logging Sink 与审计日志 | 文档核对 |
 | B-CHK-43 | [构建环境.md](构建环境.md) | 供应链与构建环境：GitHub Actions/GCM 令牌权限与策略、Runner 组与自托管隔离、依赖锁文件哈希完整性、制品签名与 SLSA 来源证明核验 | 文档核对 |
+| B-AUDIT-17 | [IAM提权与信任链检测.md](IAM提权与信任链检测.md) | 云 IAM 角色信任策略与权限扩散面、策略模拟、STS/AssumeRole 与跨账号访问检测方向 | 文档核对 |
+| B-AUDIT-18 | [云日志减弱检测.md](云日志减弱检测.md) | StopLogging/DeleteTrail、诊断设置与 Sink 删除、投递状态与静默窗口判据及告警方向 | 文档核对 |
 
 ## 使用约定
 

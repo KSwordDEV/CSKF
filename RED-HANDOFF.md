@@ -287,21 +287,6 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-034 | WPA3 能力识别命令卡 | 场景卡：`iw` 6.17、`nmcli` 与 `tshark` 4.6.9 过滤 SAE/PMF/OWE/SA Query 帧，离线核对能力字段，无真实 SSID/MAC；`文档核对` | `知识库/网络流量/无线与射频安全/命令卡/无线命令卡/WPA3与PMF能力识别.md` | 扩展 R-RF-02/04 的 WPA2 前提 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-035 | WIDS/WIPS 与 Rogue AP | 机制长文：Rogue AP/Evil Twin/Karma、传感器布点、WIPS 主动遏制副作用与授权边界、RSSI/TDoA 定位原理；`来源报告` | `知识库/网络流量/无线与射频安全/机制长文/WIDS_WIPS与RogueAP机制.md` | 补 B-RF-01/04 与 R-RF-16 机制出处 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-036 | Wi-Fi 指纹与信道定位 | 命令卡：自有 AP 的 Beacon/Probe 能力字段与厂商标签、信道占用离线统计（`tshark` 字段/统计），仅被动采集并脱敏；`文档核对` | `知识库/网络流量/无线与射频安全/命令卡/无线命令卡/WiFi指纹与信道观测.md` | 扩 R-RF-02 的指纹维度，链 R-DEEP-035 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-037 | Wi-Fi 案例复现边界 | 案例对照：公开 WPA2/WPA3/WPS 分析报告按版本、前提、影响、授权边界与恢复办法整理，不含真实凭据；`来源报告` | `知识库/网络流量/无线与射频安全/案例与复现边界/WiFi公开案例对照.md` | 汇总 R-RF-04/05 失败分支 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-038 | 4G/5G 核心网 | 上游标准摘录+机制长文：3GPP TS 23.501/23.502（Rel-17/18）SBA、N2/NGAP、N3/GTP-U、AMF/SMF/UPF/UDM，4G EPC S1AP/S11/Diameter S6a 信任边界；`静态摘录` | `知识库/网络流量/蜂窝核心/机制长文/4G5G核心网SBA与N2N3.md` | 全新增，HANDOFF 未立项 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-039 | 蜂窝用户面协议 | 报文字段拆解：GTPv1-U（TS 29.281）、GTPv2-C（TS 29.274）、PFCP（TS 29.244，N4）的 TEID/SEID 与会话流程，附 `tshark` 过滤字段；`文档核对` | `知识库/网络流量/蜂窝核心/机制长文/PFCP与GTP报文拆解.md` | 复用库内协议拆解体例，链 R-DEEP-038 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-040 | 蜂窝身份与鉴权 | 机制+复现边界：SUCI/ECIES（TS 33.501 Rel-16/17）、5G AKA/EPS-AKA、IMSI catcher 原理，仅屏蔽室与授权合规前提；`静态摘录` | `知识库/网络流量/蜂窝核心/机制长文/SUCI_ECIES与IMSI_catcher机制.md` | 新增，明确不接真实公网 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-041 | 5G 核心配置拆解 | 代码卡：Open5GS 2.7.x `amf.yaml`/`smf.yaml`/`upf.yaml` 的 PLMN、切片、证书与 N4/N6 字段注释及配置校验命令，全占位符；`文档核对` | `知识库/网络流量/蜂窝核心/代码卡/Open5GS核心网配置拆解.md` | 配置拆解形态，链 R-DEEP-038/12 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-042 | 网络切片与 O-RAN | 机制长文：S-NSSAI/NSI 隔离、O-RAN 近实时 RIC（E2AP）与 F1/NG 开放接口攻击面；`静态摘录` | `知识库/网络流量/蜂窝核心/机制长文/网络切片与ORAN安全边界.md` | 与 R-DEEP-038 并列，不重复核心网基础 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-043 | SIM/eSIM/RSP/OTA | 机制长文：ISO/IEC 7816-4、USIM/ISIM、GSMA SGP.02/SGP.22/SGP.32（RSP）、OTA SMS-SB/APDU 与 SIM 交换流程；`静态摘录` | `知识库/网络流量/蜂窝核心/机制长文/SIM_eSIM_RSP与OTA机制.md` | 补 R-AUDIT-10 手机号绑定项底层原理 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-044 | SS7/SIGTRAN | 机制+案例前提：ITU-T Q.7xx MAP/ISUP/CAP、SIGTRAN M3UA/SCTP（RFC 4666/3868）信任链与公开报告影响条件；`来源报告` | `知识库/网络流量/蜂窝核心/机制长文/SS7与SIGTRAN信令安全.md` | 与 R-DEEP-038 的 5G SBA 区分 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-045 | IMS/VoLTE/SIP | 机制长文：3GPP TS 23.228/24.229、RFC 3261 SIP、VoLTE QCI/5QI 与 AMR、RCS（GSMA RCC.07）、IMS AKA 与 SRTP/DTLS；`静态摘录` | `知识库/网络流量/语音与消息/机制长文/IMS_VoLTE与SIP注册呼叫.md` | 补 Zeek `analyzer.md` 仅 SIP 异常示例的空白 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-046 | WebRTC/PBX 配置 | 代码卡：RFC 8445/5764 ICE/DTLS-SRTP 与 Asterisk 18/20 `pjsip.conf` 认证、拨号计划字段注释及 `asterisk -C <FILE> -t` 校验；`文档核对` | `知识库/网络流量/语音与消息/代码卡/Asterisk_PJSIP与WebRTC媒体配置.md` | 新增语音配置拆解，链 R-DEEP-045 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-047 | 卫星通信链路 | 上游标准摘录+机制长文：DVB-S2/S2X（ETSI EN 302 307-1/-2）、VSAT 拓扑、Iridium/Inmarsat/Starlink 终端协议栈、CCSDS 131.0-B/132.0-B；`静态摘录` | `知识库/网络流量/卫星与定位/机制长文/卫星链路协议与终端栈.md` | 全新子方向 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-048 | 卫星接收流图拆解 | 上游原文+代码卡：GNU Radio 3.10/3.11 `gr-dvbs2rx`/`gr-ccsds` 流图与 IQ 输入参数逐段注释，固定版本与许可，仅授权频段被动接收；`静态摘录` | `知识库/网络流量/卫星与定位/代码卡/卫星接收流图与CCSDS配置拆解.md` | 由 R-RF-14 SDR接收.md 的 IQ 采集延伸 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-049 | GNSS 干扰与欺骗 | 机制+案例边界：GPS L1 C/A、Galileo E1 OS、BeiDou B1C/B1I 信号与导航电文，Jamming/Spoofing/Meaconing 前提与影响，仅屏蔽室/仿真器；`来源报告` | `知识库/网络流量/卫星与定位/机制长文/GNSS信号与干扰欺骗机制.md` | 补 RED 扩展二 GNSS 单行与 OWASP Drone GPS spoofing 项 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-050 | TETRA/DMR/P25 专网 | 机制长文+命令卡：ETSI TETRA（TEA1/2/3）、DMR Tier II/III、P25 Phase 1/2 加密与鉴权，授权频段被动监测与离线回放（`multimon-ng`/`trunk-recorder`）；`来源报告` | `知识库/网络流量/专网与定位/机制长文/TETRA_DMR_P25专网安全.md`；`知识库/网络流量/无线与射频安全/命令卡/无线命令卡/专网被动监测.md` | 新增，与 R-RF-14 并列 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-051 | UWB 与定位 | 机制长文：IEEE 802.15.4z HRPP/IR-UWB、FiRa MAC、ToF/TDoA/AoA 与中继/测距放大前提；`静态摘录` | `知识库/网络流量/专网与定位/机制长文/UWB测距与定位安全.md` | 补 BLE/Zigbee/Matter 之外定位物理层 | 认领中（WangWei_CM，2026-12-23） |
@@ -312,26 +297,16 @@
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
 | R-DEEP-053 | UEFI 启动链与固件防护 | UEFI Spec 2.10/2.11 安全启动与 Authenticated Variables（PK/KEK/db/dbx、EFI_SIGNATURE_LIST、ESRT）；机制长文 + 规范原文摘录（版本/许可/取得时间） | `知识库/二进制/固件与硬件安全/UEFI安全启动/机制与源码拆解.md`、`上游原文/` | 深化 R-HW-08，补 Windows启动链全景 UEFI 缺口 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-054 | UEFI 启动链与固件防护 | BlackLotus（CVE-2022-21894）、dbx 撤销与 KB5025885 更新边界：影响版本、前提、ESP/bootmgfw 持久化条件、影响与恢复；来源报告 + 案例复现边界（不含真实样本） | `知识库/二进制/固件与硬件安全/UEFI安全启动/案例/BlackLotus与dbx撤销.md` | 链 R-HW-08 与 Windows启动链全景检测映射盲区 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-055 | UEFI 启动链与固件防护 | Intel Boot Guard（FIT/BPM/ACM/KeyManifest，Verified/Measured Boot）与 SMM/SMRR/DMA 隔离；CHIPSEC 1.13.16 模块判读与失败分支；机制 + 场景命令卡 | `知识库/二进制/固件与硬件安全/UEFI安全启动/BootGuard与SMM.md`、`命令卡/固件命令卡/CHIPSEC平台检查.md` | 承接 R-HW-08 `common.bios_wp`/`spi_lock`/`secureboot.variables` | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-056 | TPM 2.0 与度量启动证明 | TCG TPM 2.0 Library Spec Part 1–3（PCR 扩展、SHA-256 bank、NV Index、EK/AK、TPM2_Quote）；机制长文 + tpm2-tools 5.x/6.x 只读命令卡（`tpm2_getcap`、`tpm2_pcrread`、`tpm2_quote`） | `知识库/二进制/固件与硬件安全/TPM与度量启动/TPM2机制与命令卡.md` | 与 WebAuthn TPM 2.0 证明注释相对链接，避免重复 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-057 | TPM 2.0 与度量启动证明 | 度量启动链（CRTM→UEFI→bootmgr→内核，TCG PC Client PFP、IMA 事件日志）与 BitLocker TPM+PIN/PCR7、远程证明消息结构；代码卡（Python 事件日志与 Quote 校验，逐段注释） | `知识库/二进制/固件与硬件安全/TPM与度量启动/代码卡/度量日志与Quote校验.md` | 补 RED-HANDOFF.md:434/467 两条无编号方向行 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-058 | 平台管理引擎与信任根 | Intel ME/CSME 架构（BUP、HAP、CCA、ME FW 分区）、TXE 与 `me_cleaner` 1.2 支持矩阵/风险；上游文档摘录 + 机制长文（文档核对/来源报告） | `知识库/二进制/固件与硬件安全/平台信任根/IntelME与CSME.md` | 新子方向，链 R-HW-08 固件卷解析 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-064 | Android 启动信任链与熔丝 | OTP/eFuse 与 Anti-Rollback（高通 SECBOOT、熔丝位、SoC 唯一密钥、回滚计数器）、解锁状态判定与不可逆风险；来源报告 + 案例复现边界 | `知识库/二进制/固件与硬件安全/Android启动链/OTP与熔丝.md` | 补 B-HW-03 熔丝项的机理面 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-065 | 固件更新与反回滚 | UEFI capsule（UEFI Spec 2.10 Capsule Update、ESRT、FwUpdateDxe、CapsuleApp）与 fwupd 2.x/LVFS 元数据签名；机制长文 + `fwupdmgr get-devices/get-updates/verify` 只读命令卡 | `知识库/二进制/固件与硬件安全/固件更新/UEFI-capsule与fwupd.md` | 将 R-HW-13 通用验签深化为标准更新框架 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-066 | 固件更新与反回滚 | A/B 分区与 OTA 签名（Android `update_engine`、bootctrl、slot 元数据、delta OTA、回滚窗口）配置/代码拆解 + 签名验证命令卡（静态摘录） | `知识库/二进制/固件与硬件安全/固件更新/AB分区与OTA签名.md` | 补 R-HW-13 版本比较与 B-HW-06 机理 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-067 | 固件成分、提取与仿真 | EMBA 2.x、FACT、binwalk 2.4.3、unblob 26.11.26、avatar 2.x 的提取流程、依赖、权限、误报边界对照；上游 README 摘录与配置拆解（文档核对） | `知识库/二进制/固件与硬件安全/固件分析/提取与仿真工具对照.md` | 汇总并扩展 R-HW-01/02/11 工具边界 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-068 | 固件成分、提取与仿真 | Unicorn 2.x + QEMU 对 Cortex-M/ARM 固件片段做指令级模拟与 MMIO Hook 的代码卡（复用 boofuzz 输入、逐段注释与失败分支） | `知识库/二进制/固件与硬件安全/代码卡/Unicorn固件片段模拟.md` | 关联 R-HW-10/11/14 与 CTF-Wiki Unicorn 页 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-074 | 外设 DMA 与硬件信任模块 | USB/BadUSB/Facedancer（HID 描述符、Facedancer 固件、按键注入前提、USB 枚举特征）；机制 + 代码卡与授权边界 | `知识库/二进制/固件与硬件安全/外设接口/BadUSB与Facedancer.md` | 补 R-IA-09 未接真实 USB/BadUSB 的空白 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-075 | 外设 DMA 与硬件信任模块 | PCIe/DMA/Thunderbolt 攻击面（IOMMU/VT-d DMA 重映射、中断重映射、Thunderbolt 设备授权与 DMA 防护）；机制长文 + 检测映射链接 | `知识库/二进制/固件与硬件安全/外设接口/PCIe-DMA与Thunderbolt.md` | 深化 IO虚拟化.md IOMMU 理论段，链 R-DEEP-055 SMRR | 认领中（WangWei_CM，2026-12-23） |
 
 #### 车联网、交通与无人系统（红 23 条）
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-076 | 车载总线与诊断 | CAN 2.0B/CAN-FD（ISO 11898-1:2015/-2:2016）帧格式、BRS/ESI、位定时、错误帧与 BusOff；`can-utils` 2023.03、SavvyCAN 上游文档；机制+上游原文+命令卡，文档核对 | `知识库/车联网与交通/车载总线与诊断/CAN与CANFD/机制与源码拆解.md`、`上游原文/`、`命令卡/CANFD帧捕获与基线.md` | 扩展 R-RF-15（仅经典 CAN vcan 收发） | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-077 | 车载总线与诊断 | LIN 2.2A/ISO 17987 调度表、同步间隔场、增强校验和与诊断；上游原文+配置拆解+只读命令卡，文档核对 | `知识库/车联网与交通/车载总线与诊断/LIN总线/机制与源码拆解.md`、`上游原文/`、`命令卡/LIN调度表只读观察.md` | 补 R-RF-15 未覆盖总线，链 R-HW-07 逻辑分析仪卡 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-078 | 车载总线与诊断 | FlexRay 3.1.1 静态/动态段、双通道冗余与时钟同步；机制长文+台架只读复现边界，静态摘录 | `知识库/车联网与交通/车载总线与诊断/FlexRay机制/机制与源码拆解.md`、`案例与复现边界.md` | 全新增补，与 R-DEEP-076 并列 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-079 | 车载总线与诊断 | AUTOSAR CP R25-11 SecOC（Freshness Value、MAC、Secured I-PDU）与信任域隔离；上游原文+配置拆解+检测映射（新鲜度/MAC 失败、网关允许列表），静态摘录 | `知识库/车联网与交通/车载总线与诊断/AUTOSAR与SecOC/机制与源码拆解.md`、`上游原文/`、`检测映射.md` | 补 OWASP Automotive 原文提及但无拆解的条目 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-080 | 车载总线与诊断 | UDS ISO 14229-1:2020（0x10/0x22/0x27/0x31/0x34–0x37）、ISO-TP 15765-2、OBD-II 15031-5；`udsoncan` 1.x 源码拆解+台架只读代码卡+检测映射（会话切换、安全访问失败计数、DTC 字段），文档核对，禁道路车辆 | `知识库/车联网与交通/车载总线与诊断/UDS与OBD诊断/机制与源码拆解.md`、`代码卡/UDS只读诊断脚本.md`、`检测映射.md` | 展开 R-RF-15 提及的 UDS，支撑 B-RF-07 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-081 | 车载总线与诊断 | SavvyCAN 上游脚本/DBC 加载与 `vcan` 确定性变异代码卡（参照 R-OT-10 结构）；上游原文+代码卡+案例复现边界，文档核对，仅隔离台架 | `知识库/车联网与交通/车载总线与诊断/CANfuzz与SavvyCAN/上游原文/`、`代码卡/CAN确定性变异实验台.md`、`案例与复现边界.md` | 复用 R-OT-10 代码卡体例，补 R-RF-15 未实测部分 | 认领中（WangWei_CM，2026-12-23） |

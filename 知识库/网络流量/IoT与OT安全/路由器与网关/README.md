@@ -5,5 +5,7 @@
 <!-- kb-navigation:start -->
 
 - [OpenWrt管理面与更新校验/](OpenWrt管理面与更新校验/README.md)
+- [网关映射与本地解析.md](网关映射与本地解析.md)
+- [检查卡/](检查卡/README.md)
 
 <!-- kb-navigation:end -->

@@ -14,7 +14,8 @@
 - [命令卡交叉索引.md](命令卡交叉索引.md)
 - [Sigma规则结构.md](Sigma规则结构.md)
 - [Sigma模板.md](Sigma模板.md)
+- [ModSecurity与CRS.md](ModSecurity与CRS.md)
 
 <!-- kb-navigation:end -->
 
-补充卡片用途：[Sigma规则结构.md](Sigma规则结构.md) 讲规则顶层字段、选择段与条件运算符、v2.1.0 修饰符、后端字段映射与常见写法错误；[Sigma模板.md](Sigma模板.md) 提供按 Windows/Linux/PowerShell/DNS/CloudTrail 与 correlation 时间窗聚合分类的模板及正负测试样例。
+补充卡片用途：[Sigma规则结构.md](Sigma规则结构.md) 讲规则顶层字段、选择段与条件运算符、v2.1.0 修饰符、后端字段映射与常见写法错误；[Sigma模板.md](Sigma模板.md) 提供按 Windows/Linux/PowerShell/DNS/CloudTrail 与 correlation 时间窗聚合分类的模板及正负测试样例；[ModSecurity与CRS.md](ModSecurity与CRS.md)（B-AUDIT-04）讲 ModSecurity SecRule 语法与阶段、CRS 版本/异常评分/阈值与排除、日志字段、误报定位与正负回归验证。
