@@ -152,6 +152,7 @@ def check_doc(d, idx):
 for i, doc in enumerate(docs, 1):
     check_doc(doc, i)
 print("static lint finished")
+PY
 ```
 
 代码说明：依赖 PyYAML（`pip install pyyaml`；若装 `pysigma` 环境通常已带 `yaml` 模块）。脚本只读文件不执行 YAML 中的任何代码（用 `yaml.safe_load_all` 不用 `yaml.load`），能提前抓到规范里最典型的几类错误（`|all` 用在标量、`condition` 引用不存在名字、correlation `timespan` 格式写错或漏 `group-by`）。

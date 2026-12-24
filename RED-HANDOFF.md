@@ -282,21 +282,11 @@
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-009 | 云 IoT 与设备身份 | RFC 7252 §9（CoAP/DTLS）、LwM2M 1.1 §6 引导与 §7 安全模式；Eclipse Californium 3.12 / wakaama 上游原文+机制拆解+只读命令卡；隔离仿真端点 | `知识库/网络流量/IoT与OT安全/云IoT与设备身份/CoAP与LwM2M/` | 全新，平行于已有 MQTT 专题 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-010 | App-设备-云信任链 | 智能家居 App 登录令牌→云端下发本地控制密钥→LAN 控制链路与设备解绑；公开协议文档静态摘录+来源报告；仅用虚构占位符，不写真实账号/设备操作 | `知识库/网络流量/IoT与OT安全/App设备云信任链/智能家居配网与绑定机制.md` | 全新，连接 R-DEEP-007/B-DEEP-006/12 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-011 | App-设备-云信任链 | HomeKit HAP v2 Pair-Setup/Pair-Verify（SRP+HKDF+Ed25519）与 Matter DAC→NOC→ICAC 链；connectedhomeip 上游源码拆解+静态摘录+配对事件检测映射 | `知识库/网络流量/IoT与OT安全/App设备云信任链/HAP与Matter配对信任链/` | 与 R-DEEP-008/B-DEEP-007 互链，无重复正文 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-012 | 摄像头/NVR | ONVIF Core Spec 2.12/2.13（WS-Security UsernameToken、GetDeviceInformation/GetStreamUri、Profile T/S/G）与 gsoap 上游；只读命令卡+机制拆解+静态摘录 | `知识库/网络流量/IoT与OT安全/摄像头与NVR/ONVIF服务与鉴权/` | 全新，补 B-HW-08 资产字段 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-013 | 路由器/网关 | OpenWrt 24.10 UCI/rpcd/ubus/LuCI/sysupgrade 配置信任链与包签名校验；上游原文+代码配置拆解+检测映射（配置变更与进程字段） | `知识库/网络流量/IoT与OT安全/路由器与网关/OpenWrt管理面与更新校验/` | 全新，细化 B-CHK-32 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-014 | OTA | MCUboot v2.1.0 swap/rollback、RAUC 1.11 bundle 与 slot、SWUpdate 2025.05；上游原文+机制拆解+签名失败/版本单调性/回滚计数检测字段；隔离测试镜像 | `知识库/网络流量/IoT与OT安全/OTA与更新信任/设备端更新包与回滚/` | 深化 R-HW-13 与 B-HW-06 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-015 | OTA 分发元数据 | TUF 1.0.35 规范 §5/§6 与 Uptane 2.1.0（Director/Image 双仓库、时间服务器）；复用 python-tuf v7.0.1 专题并补工业 OTA 上游原文与检测映射 | `知识库/网络流量/IoT与OT安全/OTA与更新信任/Uptane与TUF分发元数据.md` | 复用既有 TUF 专题，不重复源码 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-016 | 测试框架 | boofuzz 0.3.2 扩展 CoAP/MQTT/ONVIF 报文模型、AFLNet、FIRM-AFL；代码卡+靶场隔离/限次/崩溃判据与证据状态 | `知识库/二进制/固件与硬件安全/代码卡/IoT协议模糊测试模型.md` | 扩 R-HW-14 与 R-OT-10 | 认领中（WangWei_CM，2026-12-23） |
 
 #### OT/ICS 与工控系统（红 13 条）
 
 | 编号 | 子方向 | 交付重点 | 建议落点 | 与现有条目关系 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R-DEEP-017 | 电力/变电站 | IEC 61850 Ed.2/2.1（61850-8-1 MMS、9-2 SV、GOOSE）报文栈与 libiec61850 固定版本源码拆解；静态摘录+文档核对 | `知识库/网络流量/IoT与OT安全/电力变电站安全/机制与源码拆解.md`、`上游原文/` | 落实 R-AUDIT-67 的机制层；不重复 OPC UA 专题 | 认领中（WangWei_CM，2026-12-23） |
-| R-DEEP-018 | 电力/变电站 | IEC 61850 只读命令卡：MMS 端点浏览、GOOSE/SV 离线 pcap 解析（`tshark` 过滤与 GOOSE 控制块字段），靶场实测 | `知识库/网络流量/IoT与OT安全/工控协议命令卡/IEC61850.md` | R-AUDIT-67 建议落点；与 `IEC104.md` 并列 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-024 | PLC/HMI/SCADA 平台 | Rockwell Studio 5000/Logix 5000 与 FactoryTalk：CIP 会话/身份、FactoryTalk Directory/Audit 日志与项目文件权限，文档核对 | `知识库/网络流量/IoT与OT安全/PLC与SCADA平台/Studio5000与FactoryTalk.md` | 深化 `EtherNetIP.md`，补厂商平台层 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-025 | PLC/HMI/SCADA 平台 | Schneider EcoStruxure/Unity Pro（UMAS）与 Mitsubishi MELSEC（MC 协议、GX Works）工程协议与默认配置拆解，静态摘录/文档核对 | `知识库/网络流量/IoT与OT安全/PLC与SCADA平台/Schneider与MELSEC.md` | 全库零覆盖 | 认领中（WangWei_CM，2026-12-23） |
 | R-DEEP-026 | SIS 安全仪表 | IEC 61508/61511 SIL 分级、SIF 与冗余表决、SIS 与 BPCS 分离机制长文；静态摘录/文档核对 | `知识库/网络流量/IoT与OT安全/SIS安全仪表/SIL与SIS架构机制.md` | 全库零覆盖；与 Triton 案例链 R-DEEP-028 | 认领中（WangWei_CM，2026-12-23） |

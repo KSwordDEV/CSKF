@@ -103,9 +103,6 @@ detection:
             - '\powershell.exe'
             - '\pwsh.exe'
         CommandLine|contains|windash: '-enc'
-    filter_explicit_lab_only:
-        # 仅在需要收窄到特定测试标记时启用，正常生产模板可去掉 filter 与 and not filter_explicit_lab_only
-        CommandLine|contains: '<SYNTH_MARKER>'
     condition: selection
 fields:
     - Image
@@ -432,7 +429,7 @@ level: informational
 title: Lab Failed Network Logon Burst By Source IP
 id: 1000000a-0000-4000-8000-00000000000a
 status: experimental
-description: Correlation: >=20 failed type-3 logons from the same source IP within 5 minutes
+description: 'Correlation event_count: >=20 failed type-3 logons from the same source IP within 5 minutes'
 author: '<AUTHOR>'
 date: 2026-12-24
 license: MIT
@@ -489,7 +486,7 @@ detection:
 title: Lab Password Spraying Many Distinct Users Template
 id: 1000000c-0000-4000-8000-00000000000c
 status: experimental
-description: Correlation: >=10 distinct TargetUserName values in failed logons from one IpAddress in 10m
+description: 'Correlation value_count: >=10 distinct TargetUserName values in failed logons from one IpAddress in 10m'
 author: '<AUTHOR>'
 date: 2026-12-24
 license: MIT
@@ -547,7 +544,7 @@ detection:
 title: Lab Failed Logons Then Success Ordered Template
 id: 1000000f-0000-4000-8000-00000000000f
 status: experimental
-description: Correlation: failed logon rule match followed by successful logon rule match within 30m on same host and target user
+description: 'Correlation temporal_ordered: failed logon rule match followed by successful logon rule match within 30m on same host and target user'
 author: '<AUTHOR>'
 date: 2026-12-24
 license: MIT
@@ -600,7 +597,7 @@ tags:
 
 ## 来源与许可
 
-- 来源：SigmaHQ Sigma Rules Specification v2.1.0 与 Correlation Rules Specification（SigmaHQ），上游仓库 `https://github.com/SigmaHQ/sigma-specification`（提交 `ba9251aa834b11a70dbf80836b453dba99c5159e`，Public Domain）；库内原文 [sigma-rules-specification.md](../Sigma与YARA规则拆解/上游原文/sigma-specification/sigma-rules-specification.md) 与 [sigma-correlation-rules-specification.md](../Sigma与YARA规则拆解/上游原文/sigma-correlation-rules-specification.md)；Modifiers Appendix v2.1.0 库内 [sigma-appendix-modifiers.md](../Sigma与YARA规则拆解/上游原文/sigma-specification/sigma-appendix-modifiers.md)；核对/取得日期 2026-12-24。
+- 来源：SigmaHQ Sigma Rules Specification v2.1.0 与 Correlation Rules Specification（SigmaHQ），上游仓库 `https://github.com/SigmaHQ/sigma-specification`（提交 `ba9251aa834b11a70dbf80836b453dba99c5159e`，Public Domain）；库内原文 [sigma-rules-specification.md](../Sigma与YARA规则拆解/上游原文/sigma-specification/sigma-rules-specification.md) 与 [sigma-correlation-rules-specification.md](../Sigma与YARA规则拆解/上游原文/sigma-specification/sigma-correlation-rules-specification.md)；Modifiers Appendix v2.1.0 库内 [sigma-appendix-modifiers.md](../Sigma与YARA规则拆解/上游原文/sigma-specification/sigma-appendix-modifiers.md)；核对/取得日期 2026-12-24。
 - 来源：pySigma 文档与源码（SigmaHQ），`https://github.com/SigmaHQ/pySigma`；版本 pySigma 0.x（归档参考提交 `becabfe1816500ae67230c756578f86c995b6e0e`，源码 LGPL-2.1）；CLI 转换参数以目标环境 `sigma convert --help` 为准；核对日期 2026-12-24。
 - 字段参考（对应日志源的官方事件字段说明，许可见各字段表文末）：
   * [Windows 安全事件字段表](../字段与事件/Windows安全事件.md)、[Windows 系统与应用事件字段表](../字段与事件/Windows系统事件.md)、[Sysmon 事件类型表](../字段与事件/Sysmon事件.md)（Microsoft 文档 CC BY 4.0 及项目补写）；
