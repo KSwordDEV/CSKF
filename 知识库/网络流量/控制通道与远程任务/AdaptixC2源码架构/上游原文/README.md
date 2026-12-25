@@ -50,3 +50,10 @@
 - `SHA256SUMS.txt` 使用 LF 换行与两个空格分隔符，路径形如 `AdaptixC2/AdaptixServer/...`（正斜杠，相对 `上游原文/`），共 58 条；已用 GNU `sha256sum -c` 复验 **58/58 OK**，并用 `git check-ignore` 确认 58 个上游文件均未被 `.gitignore` 忽略。
 - 58 个上游文件合计 539,145 字节；单文件最大为 `AdaptixC2/AdaptixServer/extenders/beacon_agent/pl_main.go`（70,795 字节），远低于 5 MB 上限。
 - 全部文件仅作静态保存与阅读，未编译、未加载 `.so` 插件、未启动服务端/监听器/载荷。
+
+<!-- kb-navigation:start -->
+
+- [AdaptixC2/](AdaptixC2/README.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+
+<!-- kb-navigation:end -->
