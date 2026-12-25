@@ -2723,6 +2723,43 @@
 | R-KALI-689 | 侦察与 URL 采集链 subfinder / httpx / katana / dnsx / naabu / masscan 深挖 | masscan网卡与路由参数核对.md | masscan -p <PORT> --rate 100 --adapter-ip <SOURCE_IP> --adapter-mac <SOURCE_MAC> --router-mac <ROUTER_MAC> --echo | 知识库/Web安全/扫描与结果判读/masscan.md | 新建 | [RCN-37] 快照 `--help` 给出三项适配器手工参数用于自动探测失败场景，现卡仅记录 `-e lo` 报错；先以 `--echo` 核对生效配置，MAC 须从本机授权接口获取，不得凭猜测填写；未加 `--rate` 会采用工具默认高速率；补写；关联原条目：R-SCN-08 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 候选 |
 | R-KALI-690 | 侦察与 URL 采集链 subfinder / httpx / katana / dnsx / naabu / masscan 深挖 | naabu被动端口与外发控制.md | `naabu -hc`；`naabu -host <TARGET_IP> -passive -silent -o <OUT>/passive.txt`；`naabu -host <TARGET_IP> -rev-ptr -silent -o <OUT>/ptr.txt` | 知识库/Web安全/扫描与结果判读/naabu被动端口与外发控制.md | 新建 | [RCN-38] 现卡无 `-hc/-passive/-rev-ptr/-resume/-stream/-mp`；`-passive` 走 shodan internetdb 被动 API、`-rev-ptr` 反查 PTR，均属外部数据源，不等同实测开放端口；`-pd/-dashboard/-auth` 会上传 PDCP，离线库卡片须显式禁用；新增；关联原条目：R-SCN-09 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 候选 |
 
+## 未完成任务与扩充计划（2026-12-25 复核）
+
+本节在 2026-12-24 版基础上按最新 `main` 复核：只保留仍未交付的补口任务；已由 `main` 覆盖的条目改为链接与去重说明，不重复列候选。新增表状态均为 `候选`；认领时按顶部规则改为 `认领中（<名字>，YYYY-MM-DD）` 并单独提交。
+
+### 仍未完成（新增候选）
+
+| 编号 | 任务 | 交付重点 | 目标位置 | 对应/来源 | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| R-EXT-02 | 元数据清理跨工具对照 | ExifTool、mat2、Office 文档检查在 JPEG/PNG/PDF/DOCX 上的清理能力、依赖、可逆性与复核命令 | `知识库/数字取证/开源信息调查/命令卡/OSINT命令卡/元数据清理对照.md` | 补 R-OSINT-13；PR #13 缺口 | 候选 |
+| R-EXT-03 | 客户端更新与配置分发补全 | TUF/Uptane 元数据、MDM、Android/iOS 更新矩阵、配置签名、TTL 与 kill switch 验证 | `知识库/桌面客户端/客户端更新与配置分发/更新与配置矩阵.md` | 对应 R-DEEP2-092；PR #18 已合并主题 | 候选 |
+| R-EXT-07 | 更新配置 kill switch 验证代码卡 | 签名配置、回滚、灰度、离线缓存的最小验证脚本与证据格式 | `知识库/桌面客户端/客户端更新与配置分发/代码卡/配置回滚与killswitch验证.md` | 补 R-EXT-03；需先确定 R-EXT-03 范围 | 候选 |
+
+### 已由 main 覆盖 / 并入
+
+| 原编号 | 去向 | 说明 |
+| --- | --- | --- |
+| R-EXT-01 | `R-DEEP3-031` | 请求走私变体代码卡已覆盖；PR #10 的 Python 脚本可作为该任务输入，不另立候选 |
+| R-EXT-04 | [浏览器扩展与原生桥](知识库/桌面客户端/浏览器扩展与原生桥/README.md) | 已存在，文档核对 |
+| R-EXT-05 | [IaC 与 GitOps 权限](知识库/供应链/构建与发布信任链/IaC与GitOps权限/README.md) | 已存在 |
+| R-EXT-06 | [SBOM 与来源证明集成](知识库/供应链/构建与发布信任链/SBOM与来源证明集成/README.md) | 已存在 |
+| R-FRM-02 | [模型映射](知识库/红队与对抗/方法论/模型对照/模型映射.md) | 已存在，已交付 |
+| R-OPS-03 | [OPSEC 检查表](知识库/红队与对抗/方法论/基础设施/OPSEC检查表.md) | 已存在，已交付 |
+
+### 状态说明（已完成、进行中与阻塞）
+
+- PR #9、#18、#19 已合并（`92f8cf30`、`d39f0779`、`afa82c6e`）。
+- PR #10、#12、#13 已关闭；#12/#13 的互补内容通过 #19 进入 main；#10 的 Python 脚本并入 `R-DEEP3-031` 的输入，不单列。
+- R-FRM-02/R-OPS-03 的目标文件已在 main 存在，不再列阻塞；本节不覆盖其正文。
+- 当前仍有候选的 `R-DEEP2`/`R-DEEP3` 任务以各自表格为准，本节不改变其状态。
+
+### 优先级与去重
+
+1. P0：R-EXT-02；P1：R-EXT-03，R-EXT-07（依赖 R-EXT-03 的范围）。
+2. R-EXT-03 若与 `R-DEEP2-092` 同时认领，并入该行；R-EXT-07 只作为其代码卡子项。
+3. R-EXT-01 不再单独认领；`R-DEEP3-031` 认领时把 PR #10 的 Python 脚本作为输入之一。
+4. 本节不新增全局预算，只做补口/挂靠；`R-DEEP2`/`R-DEEP3` 的预算与状态以各自表格为准。
+
 ## 社区提案格式
 
 提案用 Markdown 说明以下内容，相关资料用相对链接关联：
