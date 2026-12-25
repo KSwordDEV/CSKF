@@ -1,6 +1,6 @@
 # Task @[网安研发&资料归档]
 Repo=https://github.com/KSwordDEV/CSKF.git (旧WangWei-CM/CyberSecurityKnowledgeFramework仍可推)
-基准日=2026-12-21
+基准日=2026-12-25
 
 #0 Read
 AGENTS.md·项目文档/{建设目标,写作规范,数据契约,新增资料,版本管理}.md·RED-HANDOFF.md·RED-C2X-HANDOFF.md·BLUE-HANDOFF.md
@@ -25,8 +25,8 @@ AGENTS.md·项目文档/{建设目标,写作规范,数据契约,新增资料,版
 - 先RED-HANDOFF.md: 专题表/操作层表 状态=候选 或 认领列为空 → 优先认领
 - C2·免杀·白加黑代码卡: 在 RED-C2X-HANDOFF.md 按 R-C2X-xx 认领(一条函数调用链/一个变体=一张代码卡)
 - 仅RED无可认领(全被认领/已完成/需环境无法做)→转BLUE-HANDOFF.md
-- 认领: RED/RED-C2X 改状态列·BLUE改「认领情况」列 → `认领中（<名字>，YYYY-MM-DD）`; 一次想认领几个都行; 只改这张清单的目标行并单独commit+push main, 推送成功后才开工; 旧写法(`WangWei_CM认领`)有效·不迁移
-- 无main权限: 不自行提交·不开新分支/占位PR; 由维护者开写权限或代占代交; 冲突由有main写权限者自行fetch整合解决
+- 认领: RED/RED-C2X 改状态列·BLUE改「认领情况」列 → `认领中（<名字>，YYYY-MM-DD）`; 一次想认领几个都行; 有main写权限: 只改这张清单的目标行并单独commit+push main, 推送成功后才开工; 无main写权限: 见下条先开占位PR再开工; 旧写法(`WangWei_CM认领`)有效·不迁移
+- 无main权限(先开占位PR再做): fork 后在独立分支把目标行改为 `认领中（<名字>，YYYY-MM-DD）`→commit+push 到自己的 fork 分支→向上游 main 开占位PR(标题 `[占位] <任务ID> <名称>`·正文: 任务ID·认领者·计划交付路径·预计环境)→开工前 `gh pr list --state open` 扫同任务占位PR, 已有→放弃/改选; 后续交付提交追加到同一分支/PR; 由有main写权限者审阅合并, 不绕保护; 冲突由维护者fetch整合解决
 - 跳已认领行; 不改他人认领行; 目录已有部分→核缺补齐·不重写
 - 完→删该行+在交接记录写明交付物&证据状态
 
@@ -55,7 +55,7 @@ GitHub|GitLab·官方文档&仓库·RFC|规范·厂商文档·安全会议·看�
 - 中文平实事实&操作; 原文与补写分开; 无禁收清单
 
 #5 Git
-- 直接push main·无分支/PR/worktree; 认领与每次提交前 `git fetch origin`·`git merge --ff-only origin/main`(工作区不净先协调)
+- 有push权限: 直接push main·无分支/PR/worktree; 认领与每次提交前 `git fetch origin`·`git merge --ff-only origin/main`(工作区不净先协调)
 - 小批频繁: 每完成1独立小节/文件 → commit+push; 只 `git add -- <自己路径>`·无`git add -A`
 - 共享文件冲突以origin/main为准再重应用自己1行; 有main写权限者自行fetch/整合/解决; 自己目录保留自己版; push前远端前进→重复; 不强推·不改写已发布历史
-- 无push权限: 不自行提交·不开分支/占位PR; 由维护者开写权限或代提交; 不绕保护
+- 无push权限: fork + 独立分支 + 占位PR保持可合并; 认领先开占位PR再开工, 交付追加到同分支/PR; 由维护者合并; 不绕保护
