@@ -16,7 +16,7 @@
 
 - 主线顺序按表中 1 → 2 → 3 → 4 → 5 即可从网络入口反推到配置载荷，再进任务协议主循环，最后补齐服务端插件/持久化与脚本钩子两层支撑面。
 - 若读者更关心「操作员敲一条命令后发生了什么」，可按 5（命令解析与钩子改写）→ 3（`PackTasks` 小端打包与 `MainAgent` 收发）→ 1（`processRequest` 与 `TsAgentProcessData`）的顺序交叉阅读。
-- 各篇正文出现的未归档上游文件（如 `src_beacon/beacon/Commander.cpp`、`core/axscript/bridge_ax.go`、`extenders/beacon_agent/ConnectorDNS.cpp` 等）只用反引号行内代码标路径与已核实的行号，不生成指向不存在文件的 Markdown 链接。
+- 各篇正文出现的未归档上游文件（如 `src_beacon/beacon/Commander.cpp`、`core/axscript/bridge_ax.go`、`src_beacon/beacon/ConnectorDNS.cpp` 等）只用反引号行内代码标路径与已核实的行号，不生成指向不存在文件的 Markdown 链接。
 
 ## 许可与出处
 
