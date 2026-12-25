@@ -889,7 +889,7 @@ func (t *TransportHTTP) generateSelfSignedCert(certFile, keyFile string) error {
 补写注释：
 
 - RSA 2048 位、序列号 128 位随机数、有效期自当前时间起 365 天，KeyUsage 为数字签名+密钥加密、ExtKeyUsage 为 ServerAuth，BasicConstraintsValid 为真（未在摘录段内但紧随其后的 PEM 编码把证书与私钥落盘）。
-- 模板未设置 DNSNames/IPAddresses SAN；客户端 `ConnectorHTTP` 在 `SetProfile`/`SendData` 中设置了忽略未知 CA、CN 不匹配、过期与吊销检查的标志（见第 3 篇），所以自签证书无 SAN 不影响默认 Beacon 连通，但若换成严格校验证书的第三方客户端直连则会握手/校验失败。
+- 模板本身（461–469 行）未填写 `Subject`（CN 为空，自签后 Issuer 与 Subject 均为空 DN），但紧随其后的 471–479 行会按 `HostBind` 设置 SAN：绑定为空/`0.0.0.0`/`::` 时 SAN 为 `localhost` 与 `127.0.0.1`、`::1`；绑定具体 IP 时写 IP SAN；绑定域名时写 `DNSNames` SAN。自签证书与私钥在 492、504 行以 `0644` 权限写盘（不同于用户提供证书分支的 `0600`）。客户端 `ConnectorHTTP` 在 `SendData` 中设置了忽略未知 CA、CN 不匹配、过期、吊销与错误用途的标志（`ConnectorHTTP.cpp:238`），所以自签证书不受信不影响默认 Beacon 连通；若换成严格校验证书链与主机名的第三方客户端直连则会校验失败。
 
 ### pageError：固定 404（`AdaptixServer/extenders/beacon_listener_http/pl_transport.go` 第 512–516 行）
 
