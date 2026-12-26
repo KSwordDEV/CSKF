@@ -25,6 +25,7 @@
 | R-DEEP-034 | [WPA3与PMF能力识别](WPA3与PMF能力识别.md) | `iw`/`nmcli`/`tshark` 离线识别 SAE、OWE、PMF 与 SA Query 帧（扩展 R-RF-02/04 前提） | 文档核对 |
 | R-DEEP-036 | [WiFi指纹与信道观测](WiFi指纹与信道观测.md) | 被动 Beacon/Probe 能力字段、厂商标签与信道占用统计、OUI 聚合（脱敏扩展 R-RF-02） | 文档核对 |
 | R-DEEP-050 | [专网被动监测](专网被动监测.md) | TETRA/DMR/P25 授权频段被动监测与离线回放（`multimon-ng`/`dsd`/`trunk-recorder`/`tetra-rx`，与 R-RF-14 并列） | 来源报告 |
+| R-KALI-106 | [HackRF与USRP采集](HackRF与USRP采集.md) | `hackrf_info`/`hackrf_transfer`、`uhd_find_devices`、`SoapySDRUtil` 枚举与 IQ 录制/授权回放 | 文档核对 |
 
 ## 判读要点
 
@@ -47,6 +48,7 @@
 
 - [BLE分析.md](BLE分析.md)
 - [CAN总线.md](CAN总线.md)
+- [HackRF与USRP采集.md](HackRF与USRP采集.md)
 - [NFC与MIFARE.md](NFC与MIFARE.md)
 - [RFID低频.md](RFID低频.md)
 - [RFID高频.md](RFID高频.md)
