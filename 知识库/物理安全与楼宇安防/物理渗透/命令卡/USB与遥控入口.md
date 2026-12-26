@@ -1,10 +1,10 @@
-# USB 与 315/433 MHz 遥控入口核对（R-DEEP-149）
+# USB 与 315/433 MHz 遥控入口核对（R-DEEP-149，含 R-KALI-253 补写）
 
-服务：USB HID/大容量存储与 315/433 MHz 无线遥控（本地外设与 RF 旁路） ｜ 端口：本地 USB 总线；RF 接收 315/433.92 MHz（无网络端口，SDR 输入） ｜ 动作：只读枚举 HID 报告描述符与大容量存储接口、离线解码遥控帧并核对滚动码重放边界 ｜ 工具：`lsusb`、`usbhid-dump`、`usbmon`、`lsblk`、`blkid`、`findmnt`、`rtl_433`、`Get-PnpDevice`、`pnputil` ｜ 适用系统与版本：Linux（usbutils、usbhid-dump、usbmon、rtl_433 25.12）；Windows 10/11（PowerShell 5.1+） ｜ 前提：仅限自有设备、书面授权与隔离终端；不插入未知 USB，不对第三方遥控/门禁/车辆发射；测试前记录主机基线、离网与恢复步骤 ｜ 占位符：`<VID>`、`<PID>`、`<BUS>`、`<DEV>`、`<DEVICE_NODE>`、`<MOUNT_POINT>`、`<RF_CAPTURE_FILE>`、`<CAPTURE_SECONDS>`、`<DECODER_ID>` ｜ 证据状态：文档核对
+服务：USB HID/大容量存储与 315/433 MHz 无线遥控（本地外设与 RF 旁路） ｜ 端口：本地 USB 总线；RF 接收 315/433.92 MHz（无网络端口，SDR 输入） ｜ 动作：只读枚举 HID 报告描述符与大容量存储接口、usbmon 抓包与 usbrip 历史审计、离线解码遥控帧并核对滚动码重放边界 ｜ 工具：`lsusb`、`usbhid-dump`、`usbmon`、`usbrip`、`lsblk`、`blkid`、`findmnt`、`rtl_433`、`Get-PnpDevice`、`pnputil` ｜ 适用系统与版本：Linux（usbutils、usbhid-dump、usbmon、usbrip 2.2.2、rtl_433 25.12）；Windows 10/11（PowerShell 5.1+） ｜ 前提：仅限自有设备、书面授权与隔离终端；不插入未知 USB，不对第三方遥控/门禁/车辆发射；测试前记录主机基线、离网与恢复步骤；usbmon/usbrip 数据含本机 USB 设备与使用痕迹，按敏感材料处理 ｜ 占位符：`<VID>`、`<PID>`、`<BUS>`、`<DEV>`、`<DEVICE_NODE>`、`<MOUNT_POINT>`、`<RF_CAPTURE_FILE>`、`<CAPTURE_SECONDS>`、`<DECODER_ID>`、`<AUTH_JSON>` ｜ 证据状态：文档核对
 
 ## 1. 标题与范围
 
-本卡对应 `RED-HANDOFF.md` 的 R-DEEP-149，补齐 [USB与物理媒介.md](../../../安全开发/公开漏洞分析/初始访问与多阶段利用/命令卡/初始访问命令卡/USB与物理媒介.md)（R-IA-09，仅卷/镜像/策略演练）未触及物理 USB 入口的空白；HID 描述符与按键注入的进一步机制见 [BadUSB与Facedancer.md](../../../二进制/固件与硬件安全/外设接口/BadUSB与Facedancer.md)（R-DEEP-074，`静态摘录`）。本卡覆盖三类入口的**只读核对**：USB HID 描述符（报告长度、修饰键与按键数组）、USB 大容量存储（MSC/BOT 接口与 SCSI 命令面）、315/433 MHz 固定码/滚动码遥控帧（仅离线解码与理论重放边界）。不提供面向第三方终端的投递脚本、自动按键或实际发射步骤。证据状态：**文档核对**。
+本卡对应 `RED-HANDOFF.md` 的 R-DEEP-149，补齐 [USB与物理媒介.md](../../../安全开发/公开漏洞分析/初始访问与多阶段利用/命令卡/初始访问命令卡/USB与物理媒介.md)（R-IA-09，仅卷/镜像/策略演练）未触及物理 USB 入口的空白；HID 描述符与按键注入的进一步机制见 [BadUSB与Facedancer.md](../../../二进制/固件与硬件安全/外设接口/BadUSB与Facedancer.md)（R-DEEP-074，`静态摘录`）。本卡覆盖三类入口的**只读核对**：USB HID 描述符（报告长度、修饰键与按键数组）、USB 大容量存储（MSC/BOT 接口与 SCSI 命令面）、315/433 MHz 固定码/滚动码遥控帧（仅离线解码与理论重放边界）；R-KALI-253 补写 `usbmon` 抓包与 `usbrip` 日志审计命令见第 3 节末尾。不提供面向第三方终端的投递脚本、自动按键或实际发射步骤。证据状态：**文档核对**。
 
 ## 2. 机制与材料拆解
 
@@ -93,12 +93,37 @@ convert si
 条件：只需核对已安装驱动包线索；只读命令，不安装/删除驱动。
 作用：`/enum-drivers` 枚举已发布驱动包，配合设备实例判断是否有异常驱动残留。
 
+### usbmon 抓包与 usbrip 历史审计（R-KALI-253 补写）
+
+usbmon 是 Linux 内核 USB 总线跟踪设施，通过 debugfs 的文本接口读取 URB 事件；usbrip 分析 Linux 系统日志或 `journalctl` 输出，构建 USB 事件历史并按可信设备基线查找未列入的事件。两者只观察本机 USB 活动，不阻断设备接入，也不替代终端白名单；日志和抓包包含本机设备与使用痕迹，需按敏感数据保护。
+
+`sudo modprobe usbmon`
+条件：确认内核 usbmon 模块未加载且需要抓取 USB 总线文本事件时使用；若 usbmon 已内置则可跳过，`ls /sys/kernel/debug/usb/usbmon` 应出现 `0u`/`<BUS>u` 等文件。
+作用：加载内核 usbmon 模块并在 debugfs 下创建总线事件文件；需 debugfs 已挂载（必要时 `sudo mount -t debugfs none_debugs /sys/kernel/debug`），读取事件需要 root 权限。
+`sudo cat /sys/kernel/debug/usb/usbmon/<BUS>u | head -n 40`
+条件：需要查看指定 USB 总线（或用 `0u` 查看全部总线）的原始 URB 文本事件且只保留前 40 行时使用；`<BUS>` 可从 `/sys/kernel/debug/usb/devices` 的 `T: Bus=` 行或 `lsusb` 获取。
+作用：`cat` 持续读取 `<BUS>u` 文本流，`head -n 40` 达到 40 行后关闭管道并结束；每行含 URB tag、微秒时间戳、事件类型（S/C/E）、地址（类型方向:总线:设备:端点）、状态/长度与十六进制数据；长时间抓包应改用重定向与 `timeout`，避免无限输出。
+`sudo usbrip events history -q -t -f /var/log/syslog*`
+条件：需要从 Linux 系统日志（或默认 `journalctl`）构建 USB 连接/断开历史表时使用；仅在已授权主机上读取日志，结果含设备序列号等敏感信息。
+作用：`events history` 解析 USB 事件历史，`-q` 抑制横幅/提示/交互，`-t` 输出表格，`-f` 指定日志文件（支持多个文件或通配符展开）；不传 `-f` 时按工具逻辑优先使用 `journalctl` 或 `/var/log/syslog*`/`messages*`。`-c` 是列选择，不是 CSV 输出文件。
+`sudo usbrip events genauth <AUTH_JSON> -a vid pid serial`
+条件：需要把已核对的可信 USB 设备属性导出为基线文件时使用；`<AUTH_JSON>` 放在受控目录并限制访问；先确认历史日志未受污染。
+作用：`events genauth` 生成可信设备列表，`-a vid pid serial` 指定比对属性（可按实际需求增减）；结果写入 `<AUTH_JSON>` 供 `events violations` 使用。
+`sudo usbrip events violations <AUTH_JSON> -t -q`
+条件：需要按可信设备基线筛选历史日志中未列入 `<AUTH_JSON>` 的 USB 事件时使用；只读日志，不阻断设备接入。
+作用：`events violations` 读取基线并按属性比较历史事件，`-t` 输出表格、`-q` 抑制横幅/提示；未列入基线的正常测试设备也会被报出，需人工复核。
+`usbrip ids search --vid <VID> --pid <PID>`
+条件：需要按 VID/PID 查询 USB 设备厂商与产品描述补充识别时使用；可离线使用本地 usb.ids 数据库。
+作用：`ids search` 查询本地 USB ID 数据库；数据库缺失或过期时执行 `usbrip ids download`（会联网下载）或在离线环境部署授权副本。
+
 ## 4. 预期输出与失败分支
 
 - `lsusb -d` 显示设备描述符、`bInterfaceClass`（HID 为 3、Mass Storage 为 8）与端点；`usbhid-dump` 输出原始报告描述符字节，若内核已绑定 `usbhid` 可能返回 `LIBUSB_ERROR_ACCESS`，需要停止占用或在隔离机核对，不应强行卸载生产键盘/存储驱动。
 - `blkid`/`lsblk` 无新增行说明设备未枚举或未绑定块设备驱动；出现 `TYPE=iso9660`/`vfat` 且带挂载点说明主机已自动挂载，应立刻按第 6 节卸载并检查自动播放策略。
 - `rtl_433` 无输出可能是频点/调制/解码器不匹配、天线未接、抓取窗口太短或遥控电池不足；输出中的 `mic` 为 `CHECKSUM`/`CRC` 时说明校验通过，不代表帧一定来自合法/授权遥控器。`rtl_433` 不能靠输出证明“滚动码可重放”，需要核对计数器与接收端配对状态。
 - 若检出 `HID` 报告包含键盘 Usage 且非本机已知键盘，仅列为异常线索；正常 KVM、扩展坞、带 HID 的 U 盘/加密狗、虚拟化管理卡都会出现类似枚举。
+- `usbmon` 模块未加载或 debugfs 未挂载时 `/sys/kernel/debug/usb/usbmon` 不存在，先按第 3 节加载/挂载；`cat` 不会自动结束，长时间抓包会生成大量文本并可能含键盘输入等敏感数据，需用 `head`/`timeout` 限时并限权保存。usbmon 记录的是 HCD 看到的 URB，HCD 自身缺陷时与实际总线事务可能有差异；文本接口自 2.6.35 起标记为弃用但仍可用，新工具应核对二进制接口或 `tshark` 的 usbmon 支持。
+- `usbrip` 只分析已有 Linux 日志或 `journalctl`，不抓包、不阻断 USB；日志缺失、轮转、传统 syslog 缺年份、非 root 无法读取或序列号重复都会造成漏报/误并；`genauth` 生成的基线若包含未核实设备，`violations` 会把其当作可信。候选行里的 `usbrip events history -q /var/log/syslog* -c OUT_CSV` 与 `events violations -j <AUTH_JSON>` 语法不适用于 2.2.2：日志用 `-f`，`-c` 是列选择，`violations` 的认证文件为位置参数且未见 `-j`；以 `usbrip -h`/子命令 `-h` 与本机版本为准。
 
 ## 5. 检测观测与核对清单
 
@@ -109,6 +134,7 @@ convert si
 | 大容量存储自动挂载/SCSI 枚举 | `blkid`、`findmnt`、`lsblk`、`/var/log/kern.log` 块设备行；Windows 存储/驱动事件与 `Microsoft-Windows-UserPnp` | 正常 U 盘、读卡器、光驱、虚拟磁盘与备份盘；需按设备来源与是否允许可移动存储判断 | 写卡时核对 |
 | 遥控帧重复/异常节奏 | `rtl_433 -F json` 输出 `model`、`id`、`cmd`、`mic`（CHECKSUM/CRC）、`somfy_rts` 的地址与控制字段；SDR IQ 文件时间戳 | 邻近住宅/同频段车库门、气象站、无线门铃、轮胎传感器均会出现在 315/433 MHz；必须先在屏蔽/隔离台架确认信号源 | 写卡时核对 |
 | 策略/审计缺口 | Windows `NoDriveTypeAutoRun`、组策略/USB 外设控制日志；Linux `udev` 规则与服务日志 | 策略未启用不代表攻击成功；正常维护插拔也会记录 | 写卡时核对 |
+| usbrip 历史/违规审计 | `usbrip events history`/`violations` 输出的 Connected、Disconnected、VID、PID、Serial、Port 列；`auth.json` 基线；`journalctl`/syslog 的 USB 行 | 正常新设备或未纳入基线的测试介质会报违规；日志缺失、年份格式与序列号重复会漏报或误并，需结合授权设备台账 | 写卡时核对 |
 
 核对清单：只使用自有键盘/U 盘/遥控器与隔离接收器；记录 `<VID>:<PID>`、序列号、HID 报告描述符十六进制、MSC 接口三元组、RF 频点/调制/解码器与保存文件的 SHA-256；核对 USB 外设控制、自动播放、文件系统自动挂载与终端白名单是否开启；遥控测试只解码不发射，若确需自测重放，仅对自有接收器并在屏蔽/低功率条件下进行，禁止针对第三方设备。
 
@@ -124,5 +150,7 @@ convert si
 
 - 来源项目：greatscottgadgets/facedancer，<https://github.com/greatscottgadgets/facedancer>；固定提交 `98790aa1b70785b235bfb2a39344c128a7c24ba9`；取得时间 2026-12-24；许可 BSD-3-Clause（[facedancer/LICENSE](../上游原文/facedancer/LICENSE)）。
 - 来源项目：merbanan/rtl_433，<https://github.com/merbanan/rtl_433>；固定标签 `25.12`，提交 `ea7d504877df751a202432d47dbb0c425ab0a93c`；取得时间 2026-12-24；许可 GPL-2.0-or-later（[rtl_433/COPYING](../上游原文/rtl_433/COPYING)）。
+- 来源：Linux 内核文档 `usbmon`，<https://docs.kernel.org/usb/usbmon.html>；取得 2026-12-26；仅核对 debugfs 文本接口、总线选择、事件格式与权限说明，未复制正文；许可 GPL-2.0（内核文档）。
+- 来源项目：snovvcrash/usbrip，<https://github.com/snovvcrash/usbrip>，固定提交 `5093c84b2c6c0e7c6ce7f2235b6a32d5cb094ed3`；README 标注版本 2.2.2；取得 2026-12-26；许可 GPL-3.0（仅核对 `events`/`ids` 用法与限制，未复制代码）。
 - 上游原文说明与校验：[上游原文/README.md](../上游原文/README.md)、[上游原文/SHA256SUMS.txt](../上游原文/SHA256SUMS.txt)。第三方材料独立归档，不并入自写 MIT 内容；本卡自写部分采用 MIT 许可（见 [本项目自写片段](../../../参考资料/来源说明/本项目自写片段.md)）。
 - 适用条件：仅限自有设备、书面授权的隔离终端与自有 RF 台架；不提供真实投递、发射或绕过步骤，不含真实设备序列号、凭据或第三人目标；315/433 MHz 发射须遵守当地无线电法规并在测试前另行确认。证据状态：**文档核对**（仅对照固定提交源码、工具帮助与既有命令卡核对，未在本机插入真实 BadUSB/RF 硬件）。
