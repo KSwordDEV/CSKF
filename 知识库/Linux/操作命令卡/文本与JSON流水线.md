@@ -1,6 +1,6 @@
-# 文本与 JSON 流水线（R-LDIAG-09）
+# 文本与 JSON 流水线（R-LDIAG-09，含 R-KALI-274 补写）
 
-- 服务：日志文本与 JSON/JSONL 处理流水线 ｜ 端口：— ｜ 动作：过滤计数、字段提取聚合、替换截取与 jq 解析重组 ｜ 工具：`grep`、`awk`、`sed`、`cut`、`tr`、`sort`、`uniq`、`jq` ｜ 适用系统与版本：Linux GNU grep/sed/awk、coreutils；jq 1.6–1.8（核对版本 1.8.2） ｜ 前提：有本地文本日志或 JSONL（每行一个 JSON 对象）文件；所有命令只读输入 ｜ 占位符：`<LOG>`、`<JSONL>`、`<PATTERN>` ｜ 证据状态：靶场实测
+- 服务：日志文本与 JSON/JSONL 处理流水线 ｜ 端口：— ｜ 动作：过滤计数、字段提取聚合、替换截取、jq 解析重组与二进制头部预览 ｜ 工具：`grep`、`awk`、`sed`、`cut`、`tr`、`sort`、`uniq`、`jq`、`hexdump` ｜ 适用系统与版本：Linux GNU grep/sed/awk、coreutils、util-linux hexdump；jq 1.6–1.8（核对版本 1.8.2） ｜ 前提：有本地文本日志、JSON/JSONL 或待检查字节文件；所有命令只读输入 ｜ 占位符：`<LOG>`、`<JSONL>`、`<JSON>`、`<FILE>`、`<DIR>`、`<PATTERN>` ｜ 证据状态：靶场实测（既有卡）/文档核对（R-KALI-274 补写）
 
 ## 过滤与计数：grep
 
@@ -71,19 +71,47 @@
 条件：需要把字段输出为 CSV 行（带引号）时使用。
 作用：数组用 `@csv` 输出，字符串自动加双引号。
 
+## 补写：二进制预览、数组/对象 jq 与递归 grep（R-KALI-274）
+
+以下命令按 util-linux `hexdump`、jq 1.8 手册与 GNU grep 手册核对，未在本机重新执行（文档核对）；只读输入文件与目录，不执行其中内容。
+
+`hexdump -C <FILE> | head -20`
+条件：需要查看未知文本或二进制文件头部字节、换行与不可打印字符时使用；只输出前 20 行，避免大文件刷屏。
+作用：`hexdump -C` 以十六进制与 ASCII 对照显示（偏移 + 16 字节分组），`| head -20` 限制约前 320 字节；适合排查 BOM、CRLF、编码或伪装成文本的二进制日志，不替代 `file`/`xxd`。
+`jq '.[0] | keys' <JSON>`
+条件：输入是 JSON 数组，需要查看首个元素的字段名集合时使用；若输入是单个对象，应改用 `jq 'keys' <JSON>`。
+作用：`.[0]` 取数组第一个元素，`keys` 输出键名数组；用于探索数组结构，不修改文件；空数组或非数组输入会得到错误/空结果，先用 `jq 'type' <JSON>` 核对类型。
+`jq -r '.[] | select(.level=="error") | .msg' <JSON>`
+条件：输入是 JSON 数组（元素含 `level` 与 `msg` 字段），需要筛选 error 级消息时使用；若输入是 JSONL（每行一个对象），改用下一条无 `.[]` 的写法。
+作用：`.[]` 遍历数组元素，`select(.level=="error")` 过滤，`.msg` 取消息文本，`-r` 输出不带引号的原始字符串；候选行把该写法直接配在 `<JSONL>` 上会导致逐字段遍历，已更正。
+`jq -r 'select(.level=="error") | .msg' <JSONL>`
+条件：输入是 JSONL（每行一个独立 JSON 对象）时使用；jq 会逐行解析并筛选 error 级对象的 `msg`。
+作用：省略 `.[]`，对每个输入对象直接 `select` 并取 `.msg`，`-r` 原始输出；坏行会触发 parse error，按第 4 节方法先定位。
+`jq -r 'to_entries[] | [.key,.value] | @tsv' <JSON>`
+条件：输入是 JSON 对象，需要把顶层键值对输出为两列 TSV 时使用；值本身是对象/数组时按 JSON 文本输出。
+作用：`to_entries` 把对象转为 `{key,value}` 数组，`to_entries[]` 展开，`[.key,.value] | @tsv` 以制表符连接，`-r` 不带外层引号。
+`grep -rnI '<PATTERN>' <DIR>`
+条件：需要在目录中递归查找文本线索并跳过二进制文件时使用；只读目录，按当前用户可读范围搜索。
+作用：`-r` 递归、`-n` 输出行号、`-I` 跳过二进制文件；`<PATTERN>` 含空格或 shell 特殊字符时用单引号引用，结果多时用 `--include`/`--exclude-dir` 限定范围。
+
 ## 预期输出与失败分支
 
 - `jq: parse error: Invalid numeric literal at line 1, column 5`：输入不是合法 JSON（可能是带 syslog 前缀的日志文本或截断行）。先 `head -1 <JSONL>` 看格式；若每行带前缀，先用 `sed` 去掉前缀或用 `jq -R 'fromjson?'` 过滤坏行。
 - `awk` 结果为空：列号与分隔符不匹配。先 `head -1 <LOG> | cat -A` 看真实分隔（tab、多个空格）；多空格分隔改用 `awk -F'[[:space:]]+'`（gawk 亦可用 `-F'\\s+'`）。
 - `sort | uniq -c` 顺序乱：未接 `sort` 或 locale 排序不同；计数后接 `sort -rn` 实现数值降序。
 - `grep` 匹配到自身或二进制：加 `-I` 跳过二进制，或用 `grep -F` 固定串。
+- `hexdump: <FILE>: No such file or directory` 或权限不足：先核对路径、属主与读取权限；`head` 提前关闭管道时可能触发 SIGPIPE，属正常终止，不代表文件损坏。
+- jq 报 `Cannot index object with number`/`Cannot iterate over null`：通常是把单对象当数组用 `.[0]`/`.[]`，或把 JSONL 当数组用；先执行 `jq 'type' <JSON>` 或 `head -1 <JSONL>` 判断输入形态。`parse error` 表示非法 JSON 或 JSONL 中混入非 JSON 行。
+- `grep -r` 出现 `Permission denied` 时续扫其他目录，但有无结果不能证明线索不存在；避免对 `/proc`、`/sys` 或不可读挂载区做无效递归，必要时改用明确授权目录。
 
 ## 对应检测观测
 
 - 日志统计流水线常用于构造检测输入；分析结论（如单 IP 多次 401）背后要看完整时间线而不是只看聚合数。
 - 汇聚结果可以作为 [日志分析](../../检测响应/日志分析/README.md) 和 [检测工程与证据](../../检测响应/检测工程与证据/遥测覆盖与盲区/README.md) 的验证数据。
+- 补写的 `hexdump`/单对象与数组 jq/`grep -r` 只用于字段探查与日志预处理，不改变检测结论；输出中的真实主机名、用户名、令牌或地址需按敏感数据脱敏。
 
 ## 来源与许可
 
 - 命令来自 grep、sed、awk、coreutils、jq 1.8.2 与隔离靶场实测；各工具许可按上游（GNU GPL / MIT）。
+- 来源：util-linux `hexdump(1)` 手册，<https://man7.org/linux/man-pages/man1/hexdump.1.html>；jq 手册，<https://jqlang.org/manual/>；GNU grep 手册，<https://www.gnu.org/software/grep/manual/grep.html>；取得 2026-12-26；R-KALI-274 补写命令为文档核对，仅核对选项与语义，未复制正文。
 - 项目补写部分采用 MIT 许可。
