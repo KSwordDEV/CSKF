@@ -1,6 +1,6 @@
 # AiTM 演练环境与会话核对（R-IA-03，含 R-KALI-266 补写）
 
-- 服务：TLS 反向代理演练环境、上游登录页与 evilginx2 本地配置 ｜ 端口：`<HTTPS_PORT>`、`<UPSTREAM_PORT>`、`<DNS_PORT>`（仅隔离测试） ｜ 动作：检查 nginx 反向代理配置、验证测试登录与会话重定向、核对代理捕获日志、加载自定义 phishlet 并创建 lure ｜ 工具：`nginx`、`curl`、`openssl`、`evilginx2` 3.3.0 Community Edition ｜ 适用系统与版本：WSL2 Kali GNU/Linux Rolling；nginx 1.30.4、curl 8.x、OpenSSL 3.x、evilginx2 3.3.0 本机 CLI 实测 ｜ 前提：仅在本地隔离环境或书面授权测试域进行；不向真实用户发送链接、不收集真实凭据、不把测试 phishlet 或 lure 部署到公网；测试结束停止代理、删除 lure/证书/日志与临时配置 ｜ 占位符：`<TEST_DOMAIN>`、`<TEST_HOST>`、`<TEST_USER>`、`<TEST_VALUE>`、`<LOOPBACK_IP>`、`<HTTPS_PORT>`、`<UPSTREAM_PORT>`、`<CERT_FILE>`、`<KEY_FILE>`、`<NGINX_CONF>`、`<LAB_DIR>`、`<COOKIE_JAR>`、`<CAPTURE_LOG>`、`<HEADER_FILE>`、`<PHISHLET_NAME>`、`<PHISHLET_DIR>`、`<EG_CONFIG_DIR>`、`<LURE_ID>`、`<SESSION_ID>` ｜ 证据状态：靶场实测（既有卡）/文档核对（R-KALI-266 补写）
+- 服务：TLS 反向代理演练环境、上游登录页与 evilginx2 本地配置 ｜ 端口：`<HTTPS_PORT>`、`<UPSTREAM_PORT>`、`<DNS_PORT>`（仅隔离测试） ｜ 动作：检查 nginx 反向代理配置、验证测试登录与会话重定向、核对代理捕获日志、加载自定义 phishlet 并创建 lure ｜ 工具：`nginx`、`curl`、`openssl`、`evilginx2` 3.3.0 Community Edition ｜ 适用系统与版本：WSL2 Kali GNU/Linux Rolling；nginx 1.30.4、curl 8.x、OpenSSL 3.x、evilginx2 3.3.0 本机 CLI 实测 ｜ 前提：仅在本地隔离环境或书面授权测试域进行；不向真实用户发送链接、不收集真实凭据、不把测试 phishlet 或 lure 部署到公网；测试结束停止代理、删除 lure/证书/日志与临时配置 ｜ 占位符：`<TEST_DOMAIN>`、`<TEST_HOST>`、`<TEST_USER>`、`<TEST_VALUE>`、`<LOOPBACK_IP>`、`<HTTPS_PORT>`、`<UPSTREAM_PORT>`、`<DNS_PORT>`、`<CERT_FILE>`、`<KEY_FILE>`、`<NGINX_CONF>`、`<LAB_DIR>`、`<COOKIE_JAR>`、`<CAPTURE_LOG>`、`<HEADER_FILE>`、`<PHISHLET_NAME>`、`<PHISHLET_DIR>`、`<EG_CONFIG_DIR>`、`<LURE_ID>`、`<SESSION_ID>` ｜ 证据状态：靶场实测（既有卡）/文档核对（R-KALI-266 补写）
 
 ## 本地 TLS 反向代理闭环
 
@@ -49,13 +49,13 @@
 作用：`sessions` 列出已保存会话；`sessions <SESSION_ID>` 查看单条会话的 landing url、user-agent 与创建/更新时间；空库时提示 `no saved sessions found`。
 `printf 'sessions <SESSION_ID>\nexit\n' | timeout 5 evilginx2 -c <EG_CONFIG_DIR> -p <PHISHLET_DIR> -developer`
 条件：需要核对某条本地测试会话的落地页、User-Agent、来源地址与时间字段时使用；`<SESSION_ID>` 取自上一条 `sessions` 输出；不得对真实用户会话执行。
-作用：`sessions <id>` 输出该会话的 id、phishlet、username、password、tokens、landing url、user-agent、remote ip、create time、update time 等字段；用于确认测试会话是否完成捕获，不能证明真实 AiTM 对真实身份提供商有效。
+作用：`sessions <SESSION_ID>` 输出该会话的 id、phishlet、username、password、tokens、landing url、user-agent、remote ip、create time、update time 等字段；用于确认测试会话是否完成捕获，不能证明真实 AiTM 对真实身份提供商有效。
 `printf 'phishlets disable <PHISHLET_NAME>\nexit\n' | timeout 5 evilginx2 -c <EG_CONFIG_DIR> -p <PHISHLET_DIR> -developer`
 条件：本地演练结束或需要停用测试 phishlet 时使用；`<PHISHLET_NAME>` 为自定义测试 phishlet 名称。
-作用：`phishlets disable <phishlet>` 禁用指定 phishlet；`phishlets`/`phishlets <phishlet>` 查看状态与详情；`phishlets enable` 的既有命令见上文。
+作用：`phishlets disable <PHISHLET_NAME>` 禁用指定 phishlet；`phishlets`/`phishlets <PHISHLET_NAME>` 查看状态与详情；`phishlets enable` 的既有命令见上文。
 `printf 'phishlets get-hosts <PHISHLET_NAME>\nexit\n' | timeout 5 evilginx2 -c <EG_CONFIG_DIR> -p <PHISHLET_DIR> -developer`
 条件：本地测试需要生成 hosts 条目把测试域指向回环地址时使用；只打印条目，不自动修改系统 `/etc/hosts`，测试后手工移除。
-作用：`phishlets get-hosts <phishlet>` 生成 hosts 文件条目用于 localhost 测试；evilginx2 3.3.0 中生成 lure 链接使用 `lures get-url <LURE_ID>`，没有 `phishlets get-urls` 子命令。
+作用：`phishlets get-hosts <PHISHLET_NAME>` 生成 hosts 文件条目用于 localhost 测试；evilginx2 3.3.0 中生成 lure 链接使用 `lures get-url <LURE_ID>`，没有 `phishlets get-urls` 子命令。
 `printf 'sessions delete all\nexit\n' | timeout 5 evilginx2 -c <EG_CONFIG_DIR> -p <PHISHLET_DIR> -developer`
 条件：仅在演练结束后清理本地测试会话库时使用；确认配置目录指向隔离实例，操作不可恢复地删除本地会话记录。
 作用：`sessions delete all` 删除所有已记录会话；也可在 `sessions` 会话中按编号删除，但清理前先核对不影响需保留的演练审计记录。
@@ -69,7 +69,7 @@
 - 任意命令出现真实凭据、真实用户或真实目标指标时应立即停止并移出报告；本地 mock 的成功不能作为真实 AiTM 有效性的结论。
 - `sessions` 空库输出 `no saved sessions found`；`sessions <SESSION_ID>` 的测试输出含 username/password/tokens 等敏感字段，仅用于本地核对，不得复制到报告或公开渠道；`sessions delete all` 会删除本地会话库记录，执行前确认不影响需保留的审计证据。
 - `config` 输出包含全部配置变量（包括 gophish `api_key`、domain、ipv4、autocert 等），共享前应脱敏；`phishlets get-hosts` 只生成 hosts 条目，不会自动写入系统 hosts 文件；`phishlets disable` 后需重新核对监听端口与证书状态。
-- 候选行中提到的 `sites` 与 `phishlets get-urls` 在 evilginx2 3.3.0 `core/terminal.go` 命令定义中不存在；对应能力由 `lures`/`lures get-url` 与 `phishlets get-hosts` 提供，不要照搬无效命令。
+- evilginx2 3.3.0 中没有 `sites` 与 `phishlets get-urls` 命令；对应能力由 `lures`/`lures get-url` 与 `phishlets get-hosts` 提供，不要照搬无效命令。
 
 ## 对应检测观测
 
