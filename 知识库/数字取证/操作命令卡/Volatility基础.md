@@ -27,15 +27,12 @@
 `vol -f <MEM> -o <OUTDIR> -r pretty windows.pslist`
 条件：需要把插件生成的转储文件放到指定目录并用对齐表格查看结果时执行；`<OUTDIR>` 必须已存在且可写，不存在时 `vol` 在解析阶段报错退出。
 作用：`-o/--output-dir` 只决定插件生成文件（如 dump 类插件的输出文件）写到哪里，普通表格仍打印到终端；未指定时默认当前工作目录。`-r/--renderer` 选择渲染器，`pretty` 在结束时按列宽对齐输出；可选 `quick`（默认、逐行输出）、`csv`、`json`、`jsonl` 等，以 `vol --help` 当前渲染器列表为准。`json`/`jsonl` 等结构化输出的版本横幅改写到 stderr，可与 `-q` 配合。
-
 `vol -f <MEM> --offline -s <SYMBOL_DIR> windows.info.Info`
 条件：分析机断网或要求禁止自动联网下载符号表时执行；`<SYMBOL_DIR>` 放有与镜像内核匹配的符号表（ISF/符号包）。
 作用：`--offline` 禁止联网查找 JSON 文件、Windows 符号表与 Linux/macOS banner；`--offline` 与 `-u/--remote-isf-url` 互斥，不能同时指定。`-s/--symbol-dirs` 接受分号分隔的多个符号路径，追加到内置符号搜索路径之前；`windows.info.Info` 输出操作系统版本、内核基址与符号信息，适合先确认镜像与符号是否匹配。
-
 `vol --parallelism processes -f <MEM> windows.pslist`
 条件：镜像较大、需要启用框架并行加速时执行；并行目前仍属实验性功能，结果与内存占用需按主机资源评估，排查异常时改回 `off` 或省略该参数。
-作用：`--parallelism` 的可选值只有 `processes`（多进程，可吃多核）、`threads`（多线程，受 GIL 限制基本只用单核）、`off`（关闭）；不写值而只写 `--parallelism` 时默认 `processes`。候选行里的 `--parallelism 4` 不成立：该选项不接受数字，传 `4` 会被 argparse 判为非法选择并退出。
-
+作用：`--parallelism` 的可选值只有 `processes`（多进程，可吃多核）、`threads`（多线程，受 GIL 限制基本只用单核）、`off`（关闭）；不写值而只写 `--parallelism` 时默认 `processes`。该选项不接受数字参数，写 `--parallelism 4` 会被 argparse 判为非法选择并退出。
 `vol -f <MEM> --cache-path <CACHE> windows.pstree`
 条件：默认缓存目录（Linux 为 `~/.cache/volatility3`）不可写、需要把缓存放到独立分析目录或隔离盘时执行；`<CACHE>` 指向专用目录，不要指向证据镜像或原始证据目录。
 作用：`--cache-path` 修改本次运行的缓存根路径（替换默认 `constants.CACHE_PATH`），解析过程中的短期缓存与符号缓存写入该目录；配合 `--clear-cache` 可清空短期缓存项，缓存目录需可写且空间充足。注意缓存可能包含来自镜像的符号或数据，按证据敏感度管理并纳入清理/归档范围。
@@ -51,7 +48,7 @@
 - `windows.registry.hashdump`：从内存 SAM 提取口令哈希（旧版插件名为 `windows.hashdump`）。
 - `windows.registry.hivelist`：列内存中的注册表 hive。
 
-判读：插件名在不同小版本间有改名（例如 `hashdump` 迁到 `registry.hashdump`），以 `vol <plugin> --help` 和实际 `plugins/` 目录为准，不要照抄旧教程写死。
+判读：插件名在不同小版本间有改名（例如 `hashdump` 迁到 `registry.hashdump`），以 `vol --help`、具体插件 `--help` 和实际 `plugins/` 目录为准，不要照抄旧教程写死。
 
 ## 预期输出与失败分支
 
