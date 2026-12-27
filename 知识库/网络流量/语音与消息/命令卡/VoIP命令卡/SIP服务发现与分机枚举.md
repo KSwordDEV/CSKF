@@ -39,8 +39,8 @@
 
 ## 判读要点
 
-- 候选待办行里的 `svmap -m <CIDR>` 写法有误：`-m` 是 SIP 请求方法，目标 `<CIDR>` 应作为位置参数；`svwar` 的 `-m` 同样是请求方法（默认 REGISTER，可选 OPTIONS、INVITE），不是扫描模式，候选行误把它当作模式参数。
-- SIPVicious 0.3.3 的 Kali 包提供 `svmap`、`svwar`、`svcrack`、`svreport`、`svcrash` 五个工具；候选行提到的 `siparmyknife` 不在当前版本工具列表或本机帮助中，本卡不写入该命令。
+- `svmap`/`svwar` 的 `-m` 是 SIP 请求方法（默认 REGISTER，可选 OPTIONS、INVITE），目标 `<CIDR>` 或 `<TARGET_IP>` 作为位置参数；不要把 `-m` 当作扫描模式参数。
+- SIPVicious 0.3.3 的 Kali 包提供 `svmap`、`svwar`、`svcrack`、`svreport`、`svcrash` 五个工具；`siparmyknife` 不在当前版本工具列表或本机帮助中，本卡不写入该命令。
 - `svmap` 默认使用 OPTIONS 发现服务器；`svwar` 默认 REGISTER 枚举分机，部分 PBX 对 REGISTER 与 OPTIONS 的响应不同。`svwar` 接受 `-p <PORT> <TARGET_IP>`，也支持 `udp://<TARGET_IP>:<PORT>` URI 形式；`svmap` 的 IPv6 需用 `-6` 与 `-p`，不要套用 URI 语法。
 - 主动枚举会产生真实 SIP 信令与日志；先确认授权范围、并发与时长，观察 PBX 锁定策略，发现异常立即停止。被动抓包与离线 tshark 核对不向网络发包。
 
