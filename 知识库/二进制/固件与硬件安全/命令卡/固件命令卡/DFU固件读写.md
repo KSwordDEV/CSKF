@@ -36,7 +36,7 @@
 作用：`erase [--force]` 擦除 Flash；若芯片已是空片，程序提示 `Chip already blank, to force erase use --force.`，确认已备份后再使用 `--force`。
 `dfu-programmer <MCU> flash <HEX_FILE>`
 条件：仅在授权隔离设备上用 Intel HEX（ihex）固件刷写时使用；先执行 `erase`，核对固件来源、版本与哈希。
-作用：`flash [--force] [--user|--eeprom] [--validate-first] <file>` 将 ihex 文件写入 Flash，写入后默认回读校验；输入须为 ihex 格式（或 stdin），不是任意 raw bin；`--validate-first` 可先校验当前内容是否已一致。
+作用：`flash [--force] [--user|--eeprom] [--validate-first] <HEX_FILE>` 将 ihex 文件写入 Flash，写入后默认回读校验；输入须为 ihex 格式（或 stdin），不是任意 raw bin；`--validate-first` 可先校验当前内容是否已一致。
 `dfu-programmer <MCU> launch`
 条件：擦除、刷写和校验完成后，需要复位启动应用时使用；旧文档中的 `start` 命令自 0.7.0 起由 `launch` 取代。
 作用：`launch` 复位芯片并启动应用；`--no-reset` 可不经复位直接跳转至程序起始地址。
@@ -53,7 +53,7 @@
 ## 判读要点
 
 - `dfu-util` 面向通用 USB DFU 与 DfuSe 设备，支持列表、上传备份、原始二进制按地址下载及 `.dfu` 文件下载；`dfu-programmer` 面向 Atmel AVR/XMEGA/AVR32/8051，一次只执行一个命令，通常先 `erase` 再 `flash`，写入为 Intel HEX。
-- 候选待办行中的 `dfu-programmer <MCU> get` 缺寄存器名，`get` 也不是读取固件的命令；`dfu-programmer ... start` 已过时，现代文档使用 `launch`。`dfu-util -U` 在 DfuSe 设备上应通过 `-s <ADDR>:<LENGTH>` 指定上传范围，`-D <DFU_FILE>` 下载 `.dfu` 文件时不要加 `-s`。
+- 读取配置信息使用 `dfu-programmer <MCU> get <REGISTER>`（`get` 不是读取整片固件）；`dfu-programmer ... start` 已过时，现代文档使用 `launch`。`dfu-util -U` 在 DfuSe 设备上应通过 `-s <ADDR>:<LENGTH>` 指定上传范围，`-D <DFU_FILE>` 下载 `.dfu` 文件时不要加 `-s`。
 - 先备份再刷写：确认设备当前固件可恢复、记录 Bootloader/版本与保护状态；禁止刷写来源不明或未核对哈希的固件。若设备启用了安全/读保护，`dump` 可能失败，不能把“无法读取”当作“无固件”。
 - 刷写与擦除属于高风险维护操作，仅在自有隔离设备或有授权且可恢复的实验台执行；结束后核对启动、版本与哈希，并清理工作文件中的敏感固件副本。
 
