@@ -1,6 +1,6 @@
 # USB 与 315/433 MHz 遥控入口核对（R-DEEP-149，含 R-KALI-253 补写）
 
-服务：USB HID/大容量存储与 315/433 MHz 无线遥控（本地外设与 RF 旁路） ｜ 端口：本地 USB 总线；RF 接收 315/433.92 MHz（无网络端口，SDR 输入） ｜ 动作：只读枚举 HID 报告描述符与大容量存储接口、usbmon 抓包与 usbrip 历史审计、离线解码遥控帧并核对滚动码重放边界 ｜ 工具：`lsusb`、`usbhid-dump`、`usbmon`、`usbrip`、`lsblk`、`blkid`、`findmnt`、`rtl_433`、`Get-PnpDevice`、`pnputil` ｜ 适用系统与版本：Linux（usbutils、usbhid-dump、usbmon、usbrip 2.2.2、rtl_433 25.12）；Windows 10/11（PowerShell 5.1+） ｜ 前提：仅限自有设备、书面授权与隔离终端；不插入未知 USB，不对第三方遥控/门禁/车辆发射；测试前记录主机基线、离网与恢复步骤；usbmon/usbrip 数据含本机 USB 设备与使用痕迹，按敏感材料处理 ｜ 占位符：`<VID>`、`<PID>`、`<BUS>`、`<DEV>`、`<DEVICE_NODE>`、`<MOUNT_POINT>`、`<RF_CAPTURE_FILE>`、`<CAPTURE_SECONDS>`、`<DECODER_ID>`、`<AUTH_JSON>` ｜ 证据状态：文档核对
+服务：USB HID/大容量存储与 315/433 MHz 无线遥控（本地外设与 RF 旁路） ｜ 端口：本地 USB 总线；RF 接收 315/433.92 MHz（无网络端口，SDR 输入） ｜ 动作：只读枚举 HID 报告描述符与大容量存储接口、usbmon 抓包与 usbrip 历史审计、离线解码遥控帧并核对滚动码重放边界 ｜ 工具：`lsusb`、`usbhid-dump`、`usbmon`、`usbrip`、`lsblk`、`blkid`、`findmnt`、`rtl_433`、`Get-PnpDevice`、`pnputil` ｜ 适用系统与版本：Linux（usbutils、usbhid-dump、usbmon、usbrip 2.2.2、rtl_433 25.12）；Windows 10/11（PowerShell 5.1+） ｜ 前提：仅限自有设备、书面授权与隔离终端；不插入未知 USB，不对第三方遥控/门禁/车辆发射；测试前记录主机基线、离网与恢复步骤；usbmon/usbrip 数据含本机 USB 设备与使用痕迹，按敏感材料处理 ｜ 占位符：`<VID>`、`<PID>`、`<BUS>`、`<DEV>`、`<DEVICE_NODE>`、`<MOUNT_POINT>`、`<RF_CAPTURE_FILE>`、`<CAPTURE_SECONDS>`、`<DECODER_ID>`、`<AUTH_JSON>`、`<LAB_CONF>` ｜ 证据状态：文档核对
 
 ## 1. 标题与范围
 
@@ -123,7 +123,7 @@ usbmon 是 Linux 内核 USB 总线跟踪设施，通过 debugfs 的文本接口�
 - `rtl_433` 无输出可能是频点/调制/解码器不匹配、天线未接、抓取窗口太短或遥控电池不足；输出中的 `mic` 为 `CHECKSUM`/`CRC` 时说明校验通过，不代表帧一定来自合法/授权遥控器。`rtl_433` 不能靠输出证明“滚动码可重放”，需要核对计数器与接收端配对状态。
 - 若检出 `HID` 报告包含键盘 Usage 且非本机已知键盘，仅列为异常线索；正常 KVM、扩展坞、带 HID 的 U 盘/加密狗、虚拟化管理卡都会出现类似枚举。
 - `usbmon` 模块未加载或 debugfs 未挂载时 `/sys/kernel/debug/usb/usbmon` 不存在，先按第 3 节加载/挂载；`cat` 不会自动结束，长时间抓包会生成大量文本并可能含键盘输入等敏感数据，需用 `head`/`timeout` 限时并限权保存。usbmon 记录的是 HCD 看到的 URB，HCD 自身缺陷时与实际总线事务可能有差异；文本接口自 2.6.35 起标记为弃用但仍可用，新工具应核对二进制接口或 `tshark` 的 usbmon 支持。
-- `usbrip` 只分析已有 Linux 日志或 `journalctl`，不抓包、不阻断 USB；日志缺失、轮转、传统 syslog 缺年份、非 root 无法读取或序列号重复都会造成漏报/误并；`genauth` 生成的基线若包含未核实设备，`violations` 会把其当作可信。候选行里的 `usbrip events history -q /var/log/syslog* -c OUT_CSV` 与 `events violations -j <AUTH_JSON>` 语法不适用于 2.2.2：日志用 `-f`，`-c` 是列选择，`violations` 的认证文件为位置参数且未见 `-j`；以 `usbrip -h`/子命令 `-h` 与本机版本为准。
+- `usbrip` 只分析已有 Linux 日志或 `journalctl`，不抓包、不阻断 USB；日志缺失、轮转、传统 syslog 缺年份、非 root 无法读取或序列号重复都会造成漏报/误并；`genauth` 生成的基线若包含未核实设备，`violations` 会把其当作可信。`usbrip events history` 2.2.2 的日志文件用 `-f`，`-c` 是列选择而非 CSV 输出文件；`events violations` 的认证文件为位置参数，使用 `-j` 不一定受支持；以 `usbrip -h`/子命令 `-h` 与本机版本为准。
 
 ## 5. 检测观测与核对清单
 
