@@ -22,6 +22,7 @@
 | R-TOOL-14 | [ssh-audit.md](ssh-audit.md) | 算法/密钥/指纹、`-j` JSON、`--lookup`、PerSourcePenalties 现象 | 靶场实测 |
 | R-TOOL-15 | [出口验证.md](出口验证.md) | `cdn-cgi/trace`、`ifconfig.me`、DNS 解析器、延迟、路由 | 靶场实测 |
 | R-KALI-075 | [ncrack.md](ncrack.md) | RDP/SSH/FTP/Telnet/HTTP 口令测试、`-p` 服务列表、`-m` 服务选项、`--connection-limit` 与 `-oN` 输出 | 文档核对 |
+| R-KALI-079 | [SNMP与LDAP口令测试.md](SNMP与LDAP口令测试.md) | SNMP community（hydra/medusa，READ/写边界）与 LDAPv2/v3 简单绑定（hydra，`ldap3`/`ldap2`） | 文档核对 |
 
 ## 实测环境与证据
 
@@ -43,6 +44,7 @@
 
 - [DNS隧道.md](DNS隧道.md)
 - [Kerbrute.md](Kerbrute.md)
+- [SNMP与LDAP口令测试.md](SNMP与LDAP口令测试.md)
 - [chisel.md](chisel.md)
 - [frp与gost.md](frp与gost.md)
 - [hydra.md](hydra.md)
