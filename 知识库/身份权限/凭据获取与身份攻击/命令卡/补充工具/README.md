@@ -21,6 +21,7 @@
 | R-TOOL-13 | [端口复用.md](端口复用.md) | `sslh --ssh/--http`、`iptables -t nat -A OUTPUT -j REDIRECT` | 靶场实测（回环需 OUTPUT 链） |
 | R-TOOL-14 | [ssh-audit.md](ssh-audit.md) | 算法/密钥/指纹、`-j` JSON、`--lookup`、PerSourcePenalties 现象 | 靶场实测 |
 | R-TOOL-15 | [出口验证.md](出口验证.md) | `cdn-cgi/trace`、`ifconfig.me`、DNS 解析器、延迟、路由 | 靶场实测 |
+| R-KALI-075 | [ncrack.md](ncrack.md) | RDP/SSH/FTP/Telnet/HTTP 口令测试、`-p` 服务列表、`-m` 服务选项、`--connection-limit` 与 `-oN` 输出 | 文档核对 |
 
 ## 实测环境与证据
 
@@ -47,6 +48,7 @@
 - [hydra.md](hydra.md)
 - [ligolo-ng.md](ligolo-ng.md)
 - [medusa.md](medusa.md)
+- [ncrack.md](ncrack.md)
 - [netcat.md](netcat.md)
 - [patator与crowbar.md](patator与crowbar.md)
 - [proxychains.md](proxychains.md)
