@@ -22,6 +22,7 @@
 | R-TOOL-14 | [ssh-audit.md](ssh-audit.md) | 算法/密钥/指纹、`-j` JSON、`--lookup`、PerSourcePenalties 现象 | 靶场实测 |
 | R-TOOL-15 | [出口验证.md](出口验证.md) | `cdn-cgi/trace`、`ifconfig.me`、DNS 解析器、延迟、路由 | 靶场实测 |
 | R-KALI-075 | [ncrack.md](ncrack.md) | RDP/SSH/FTP/Telnet/HTTP 口令测试、`-p` 服务列表、`-m` 服务选项、`--connection-limit` 与 `-oN` 输出 | 文档核对 |
+| R-KALI-078 | [数据库口令测试.md](数据库口令测试.md) | MySQL/MSSQL/PostgreSQL/Redis 口令字典测试、hydra/medusa/patator 模块与认证边界 | 文档核对 |
 
 ## 实测环境与证据
 
@@ -56,6 +57,7 @@
 - [ssh-audit.md](ssh-audit.md)
 - [sshuttle与SSH隧道.md](sshuttle与SSH隧道.md)
 - [出口验证.md](出口验证.md)
+- [数据库口令测试.md](数据库口令测试.md)
 - [端口复用.md](端口复用.md)
 
 <!-- kb-navigation:end -->
