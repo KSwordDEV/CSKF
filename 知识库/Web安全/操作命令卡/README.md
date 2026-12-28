@@ -43,6 +43,7 @@
 | R-WEB-57 | [登录口测试.md](登录口测试.md) | hydra `http-post-form`、失败字符串、401 提示 |
 | R-WEB-62 | [实测清单.md](实测清单.md) | 本批实测命令与未实测项清单 |
 | R-ENT-11 | [场景入口/Web利用链.md](场景入口/Web利用链.md) | 从指纹到漏洞类型分支的入口页 |
+| R-KALI-081 | [HTTP认证口令测试.md](HTTP认证口令测试.md) | Basic/Digest/NTLM 头认证与 GET 表单、curl 基线、hydra `http-get`/`http-get-form` |
 
 ## 链接与来源
 
@@ -57,6 +58,7 @@
 - [场景入口/](场景入口/README.md)
 - [CORS测试.md](CORS测试.md)
 - [HTTP方法枚举.md](HTTP方法枚举.md)
+- [HTTP认证口令测试.md](HTTP认证口令测试.md)
 - [curl基础.md](curl基础.md)
 - [curl数据提交.md](curl数据提交.md)
 - [curl认证与Cookie.md](curl认证与Cookie.md)
