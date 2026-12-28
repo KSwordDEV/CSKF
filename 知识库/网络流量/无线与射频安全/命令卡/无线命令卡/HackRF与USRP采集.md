@@ -33,7 +33,7 @@
 作用：`-B` 额外输出 buffer 统计（M0/M4 字节数、overrun/underrun 次数与最长短缺）；接收时若持续出现 overrun，应降低采样率或检查 USB 总线。
 `hackrf_transfer -w -f <FREQ_HZ> -s <SAMPLE_RATE_HZ> -n <SAMPLES> -d <SERIAL>`
 条件：需要生成带 WAV 头、供 SDR# 兼容工具读取的 IQ 文件时使用；多台 HackRF 用 `-d` 选择序列号。
-作用：`-w` 写入 WAV 头并自动生成 `HackRF_<时间>Z_<频率kHz>_IQ.wav` 文件名；源码说明该格式面向 SDR# 兼容，不保证其他软件可读。
+作用：`-w` 写入 WAV 头并自动生成以 `HackRF_` 开头、包含 UTC 时间戳与 kHz 频率的 `_IQ.wav` 文件名；源码说明该格式面向 SDR# 兼容，不保证其他软件可读。
 
 ## 授权隔离环境下的回放与 CW 发射
 
