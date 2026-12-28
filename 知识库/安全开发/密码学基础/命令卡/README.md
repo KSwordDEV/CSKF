@@ -58,6 +58,7 @@
 | R-CRY-27 | [STARTTLS检查.md](STARTTLS检查.md) | `s_client -starttls`（LDAP/SMTP/IMAP）、失败码判读 | LDAP 靶场实测；其余文档核对 |
 | R-CRY-28 | [签名验证流程.md](签名验证流程.md) | GPG detached/clearsign、`openssl dgst` 验签、发布包核对顺序 | 靶场实测 |
 | R-CRY-29 | [授权与证据.md](授权与证据.md) | 授权边界、证据等级、耗时与上报 | 流程说明 |
+| R-KALI-083 | [候选词预处理.md](候选词预处理.md) | hashcat-utils `combinator.bin`/`generate-rules.bin`、`sort -u`、pipal 统计 | 文档核对 |
 
 ## 失败输出与判读
 
@@ -96,6 +97,7 @@
 - [hashcat攻击方式.md](hashcat攻击方式.md)
 - [hashcat模式.md](hashcat模式.md)
 - [hashcat运行管理.md](hashcat运行管理.md)
+- [候选词预处理.md](候选词预处理.md)
 - [口令存储格式.md](口令存储格式.md)
 - [吊销检查.md](吊销检查.md)
 - [哈希与校验.md](哈希与校验.md)
