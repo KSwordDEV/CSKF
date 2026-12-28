@@ -1,6 +1,6 @@
-# WPA/WPA2 离线测试（R-RF-04）
+# WPA/WPA2 离线测试（R-RF-04，含 R-KALI-074 补写）
 
-- 服务：WPA/WPA2/WPA3 无线链路帧采集与离线口令强度核对 ｜ 端口：无固定 IP 端口（监听无线接口；离线破解不产生网络流量） ｜ 动作：采集 pcapng、转换 hashcat 22000 哈希、离线字典/规则测试与结果核对 ｜ 工具：`hcxdumptool` 7.1.2、`hcxpcapngtool` 7.1.2、`hashcat` 7.1.2、`tshark` ｜ 适用系统与版本：Linux + 支持 monitor 模式的无线接口；hcxdumptool/hcxtools 7.1.2 在 WSL Kali 帮助已核对，hashcat 7.1.2 已核对模式；本机无无线 PHY ｜ 前提：仅限书面授权的自有 AP 与自有客户端；无线抓包会改变接口 MAC/模式/信道并发送管理帧；离线破解是计算消耗，不接触生产网络；WPA3 SAE、802.1X/EAP 和 PMF 场景需单独评估 ｜ 占位符：`<MON_IFACE>`、`<CAPTURE_FILE>`、`<HASH_FILE>`、`<WORDLIST>`、`<CHANNEL_SPEC>`、`<TIMEOUT_MIN>`、`<ESSID_FILE>` ｜ 证据状态：文档核对
+- 服务：WPA/WPA2/WPA3 无线链路帧采集与离线口令强度核对 ｜ 端口：无固定 IP 端口（监听无线接口；离线破解不产生网络流量） ｜ 动作：采集 pcapng、转换 hashcat 22000 哈希、核对与历史转换格式边界、使用独立 potfile 离线字典/规则测试与结果核对 ｜ 工具：`hcxdumptool` 7.1.2、`hcxpcapngtool` 7.1.2、`hashcat` 7.1.2、`tshark`、`cap2hccapx.bin`（历史对照） ｜ 适用系统与版本：Linux + 支持 monitor 模式的无线接口；hcxdumptool/hcxtools 7.1.2 在 WSL Kali 帮助已核对，hashcat 7.1.2 已核对模式；hashcat-utils 1.10（Kali 包 `/usr/lib/hashcat-utils/cap2hccapx.bin`，文档核对）；本机无无线 PHY ｜ 前提：仅限书面授权的自有 AP 与自有客户端；无线抓包会改变接口 MAC/模式/信道并发送管理帧；离线破解是计算消耗，不接触生产网络；WPA3 SAE、802.1X/EAP 和 PMF 场景需单独评估；potfile 与哈希文件按敏感材料管理 ｜ 占位符：`<MON_IFACE>`、`<CAPTURE_FILE>`、`<HASH_FILE>`、`<WORDLIST>`、`<CHANNEL_SPEC>`、`<TIMEOUT_MIN>`、`<ESSID_FILE>`、`<HCCAPX_FILE>`、`<POT>` ｜ 证据状态：文档核对（含 R-KALI-074 补写）
 
 ## 采集与接口核对
 
@@ -28,12 +28,25 @@
 `hashcat -m 22000 -a 0 <HASH_FILE> <WORDLIST>`
 条件：已确认哈希文件非空、已获得授权字典并准备离线强度核对时使用。
 作用：以字典模式测试 WPA/WPA2 口令；不发送任何无线帧，CPU/GPU 资源消耗高，需记录哈希文件名与测试时间。
-`hashcat -m 22000 <HASH_FILE> <WORDLIST> --show`
-条件：需要读取默认 potfile 中已恢复的口令时使用。
+`hashcat -m 22000 <HASH_FILE> --show`
+条件：需要读取默认 potfile 中已恢复的口令时使用；`--show` 只需哈希文件，不要再附加字典参数。
 作用：显示已恢复结果；结果包含真实口令，按敏感数据保存，不得写入仓库或公开报告。
 `tshark -r <CAPTURE_FILE> -Y "eapol" -c 10`
 条件：哈希转换结果为 0 或需要确认抓包是否包含 EAPOL 四次握手时使用。
 作用：离线列出 EAPOL 帧；若没有 EAPOL，检查目标是否只产生 PMKID、是否使用 WPA3 SAE 或 PMF、是否抓到了正确 BSSID/信道。
+
+## 模式边界与历史转换（R-KALI-074 补写）
+
+以下命令与模式号按 hashcat 官方 WPA 文档、模式表、hashcat-utils 文档与 Kali 包路径核对，未在本机重新执行（文档核对）；只处理授权自有网络的抓包，`.hccapx`、哈希文件与 potfile 按敏感材料保存。
+
+`/usr/lib/hashcat-utils/cap2hccapx.bin <CAPTURE_FILE> <HCCAPX_FILE>`
+条件：仅用于核对历史 `.cap -> .hccapx` 流程或兼容旧资料时使用；hashcat-utils 包（Kali 1.10）把该二进制放在 `/usr/lib/hashcat-utils/cap2hccapx.bin`，默认不在 `PATH`；新测试直接用 `hcxpcapngtool -o <HASH_FILE>` 生成 22000 文本哈希。
+作用：把旧 `.cap/.pcap` 转换为二进制 HCPX 的 `.hccapx`，供已弃用的 2500/2501/16800/16801 模式使用；当前 hashcat 拒绝这些旧模式并提示改用 22000；`.hccapx` 不能直接转换为 22000 输入，旧抓包应回到原始 `.cap/.pcapng` 用 `hcxpcapngtool` 转换，不要用 `--deprecated-check-disable` 作为新流程。
+`hashcat -m 22000 -a 0 <HASH_FILE> <WORDLIST> --potfile-path <POT>`
+条件：需要把本次 WPA 口令恢复结果写入独立 potfile、避免与其它 hashcat 任务混用时使用；`<POT>` 路径所在目录须可读写。
+作用：`-m 22000` 为 WPA-PBKDF2-PMKID+EAPOL（测试 WPA/WPA2 PSK，8–63 字符），是 2500（EAPOL）与 16800（PMKID）的统一替代；`-a 0` 字典模式读取 `<WORDLIST>`；`--potfile-path <POT>` 覆盖默认 potfile，后续查询须带同一路径；命中结果包含真实口令，按敏感数据保护。
+
+## 预期输出与失败分支
 
 ## 预期输出与失败分支
 
@@ -46,6 +59,10 @@ hcxdumptool 会主动改变接口模式、虚拟 MAC 并发送帧以促成握手
 - `hashcat` 提示设备/OpenCL/CUDA 不可用或 `No devices found`：未配置计算后端或虚拟机无 GPU 直通；改用 CPU/opencl 后端或只记录为文档核对分支。
 - `Exhausted`/未恢复：字典未覆盖或口令非该字典范围；不要据此断言口令一定强，也不要扩大字典到无关真实泄露数据。
 - 抓到明文口令或哈希：按授权要求脱敏后保存测试记录，禁止将真实 ESSID、MAC、PMKID、EAPOL、口令写入知识库仓库。
+- `cap2hccapx.bin: No such file or directory`：先核对 `hashcat-utils` 是否安装（`ls /usr/lib/hashcat-utils/cap2hccapx.bin`），该二进制默认位于此目录而非 `PATH`；需要时安装 `hashcat-utils` 或写绝对路径；旧 `.hccapx` 仅作历史对照，不用于 22000。
+- `-m 2500`/`-m 16800` 被 hashcat 拒绝并提示改用 22000：当前 hashcat 已弃用旧模式；回到原始抓包用 `hcxpcapngtool -o <HASH_FILE>` 生成 WPA* 文本哈希后再用 `-m 22000`；`.hccapx` 不能直接转成 22000，`--deprecated-check-disable` 不能解决格式升级。
+- 模式号辨析：`-m 2200` 是 **EncFS (AES)**，不是 WPA 也不是 bcrypt；`-m 3200` 是 bcrypt；`-m 22000` 是 WPA-PBKDF2-PMKID+EAPOL，`-m 22001` 是 WPA-PMK-PMKID+EAPOL（候选为 64 位十六进制 PMK）。把 WPA 哈希喂给 `-m 2200` 会导致格式不匹配/无法加载，不要沿用旧资料里的错误编号。
+- `--potfile-path <POT>` 报无法创建/读取或无命中：确认 `<POT>` 目录存在且可写、路径没有拼错；破解与 `--show` 查询必须使用同一个 `--potfile-path`，否则默认 potfile 中看不到独立 pot 的结果；`--show` 只跟哈希文件，不需要再加 `<WORDLIST>`。
 
 ## 对应检测观测
 
@@ -53,10 +70,11 @@ hcxdumptool 会主动改变接口模式、虚拟 MAC 并发送帧以促成握手
 - WIDS/WIPS 与频谱：短时间大量 Probe/Association/Deauth、MAC 变化、固定信道驻留异常；离线 hashcat 阶段没有射频与网络流量，只能由端点 CPU/GPU 与命令审计观察。
 - 端点审计：`hcxdumptool`/`hcxpcapngtool`/`hashcat` 进程、命令行、pcapng/hash 文件创建、USB 无线网卡热插拔；EDR/审计日志可关联起止时间。
 - 网络流量检测：无线控制器与 AP 日志比 RADIUS/有线交换日志更直接；若同时存在有线抓包，可关联测试机管理接口的异常。
-- 数据保护：pcapng、<HASH_FILE>、<ESSID_FILE> 与 potfile 可能含真实 ESSID/MAC/口令；按最小化保存、限制访问并在测试后清理。
+- 数据保护：pcapng、`<HASH_FILE>`、`<ESSID_FILE>`、`<HCCAPX_FILE>`、`<POT>` 与 potfile 可能含真实 ESSID/MAC/口令；按最小化保存、限制访问并在测试后清理。`cap2hccapx.bin` 与 `hcxpcapngtool` 均只读取本地抓包，不接触无线网络；`--potfile-path` 指定的独立 pot 含恢复出的明文，应按敏感结果保护。
 
 ## 来源与许可
 
 - 本机工具核对：`hcxdumptool 7.1.2 -h`（`-L`、`-I`、`-w`、`-c` 带 band 的取值、`--tot`、`--exitoneapol` 等）、`hcxpcapngtool 7.1.2 -h`（`-o`、`-E`、`--all`、`--nonce-error-corrections` 等）、`hashcat 7.1.2 --example-hashes` 中 mode `22000`。（2026-12-23，WSL Kali 无无线 PHY）
 - 来源文档：hcxdumptool/hcxtools 项目文档与帮助、hashcat WPA/WPA2 mode 22000 文档、IEEE 802.11i/WPA3 公开资料。
 - 许可：hcxdumptool/hcxtools 按其上游仓库许可；hashcat 按其上游仓库许可；本卡文字与组织采用 MIT。仅用于授权自有无线网络与隔离靶场。
+- 来源（R-KALI-074 补写）：hashcat wiki `Cracking WPA/WPA2 with hashcat`（22000/22001 与旧模式弃用说明），<https://hashcat.net/wiki/doku.php?id=cracking_wpawpa2>；hashcat wiki `hashcat_utils`（`cap2hccapx` 语法与弃用说明），<https://hashcat.net/wiki/doku.php?id=hashcat_utils>；hashcat example hashes（`2200` EncFS (AES)、`3200` bcrypt、`11600` 7-Zip 等模式表），<https://hashcat.net/wiki/doku.php?id=example_hashes>；Kali `hashcat-utils` 工具页与包文件列表（`/usr/lib/hashcat-utils/cap2hccapx.bin`），<https://www.kali.org/tools/hashcat-utils/>；取得 2026-12-28；补写命令为文档核对，仅核对参数与模式号，未复制源码；各工具许可按上游/发行版。
