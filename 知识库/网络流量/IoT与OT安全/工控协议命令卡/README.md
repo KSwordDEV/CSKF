@@ -7,7 +7,7 @@
 | 编号 | 场景卡 | 服务与动作 | 证据状态 |
 | --- | --- | --- | --- |
 | R-OT-01 | [Modbus.md](Modbus.md) | Modbus/TCP 版本与单元标识读取 | 靶场实测 |
-| R-OT-02 | [S7comm.md](S7comm.md) | S7comm 设备识别 | 靶场实测 |
+| R-OT-02 | [S7comm.md](S7comm.md) | S7comm 设备识别；补写 `s7scan`/`plcscan` 与 `s7-info` 参数边界 | 靶场实测（原卡）；文档核对（R-KALI-258 补写） |
 | R-OT-03 | [DNP3.md](DNP3.md) | DNP3 链路与 Class 0 只读 | 靶场实测 |
 | R-OT-04 | [IEC104.md](IEC104.md) | IEC 60870-5-104 识别与只读总召 | 靶场实测 |
 | R-OT-05 | [OPCUA.md](OPCUA.md) | OPC UA 端点发现与节点浏览 | 靶场实测 |
