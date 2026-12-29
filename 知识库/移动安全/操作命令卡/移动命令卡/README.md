@@ -7,7 +7,7 @@
 | R-MOB-01 | [ADB 基础与设备连接](./ADB基础.md) | adb 版本、设备授权、无线调试配对/连接、logcat/bugreport、pull/push |
 | R-MOB-02 | [应用包信息与安装](./应用包管理.md) | pm/dumpsys/cmd package/am 查看包、版本、入口及安装/卸载测试 |
 | R-MOB-03 | [APK 解包与清单分析](./APK分析.md) | file/unzip/aapt/apktool/jadx 读取包信息、权限、组件与入口 |
-| R-MOB-04 | [反编译与字符串提取](./反编译与字符串.md) | jadx、smali、dex 字符串与 dex2jar 搜索敏感常量 |
+| R-MOB-04 | [反编译与字符串提取](./反编译与字符串.md) | jadx、smali、dex 字符串与 dex2jar 搜索敏感常量；补写 `--deobf`/JOBF 映射与 `--show-bad-code` 边界（补写部分文档核对） |
 | R-MOB-05 | [APK 签名与重打包](./APK签名.md) | keytool/apksigner/jarsigner/zipalign，v1/v2/v3、篡改与重签 |
 | R-MOB-06 | [组件导出与权限清单检查](./组件与权限.md) | 权限、导出组件、备份与明文流量、网络安全配置 |
 | R-MOB-07 | [证书固定检查](./证书固定.md) | network_security_config、信任锚、PIN 常量与动态验证说明 |
