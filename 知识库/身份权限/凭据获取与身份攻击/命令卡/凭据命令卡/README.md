@@ -11,6 +11,7 @@
 | R-CRD-03 | [DPAPI与浏览器.md](DPAPI与浏览器.md) | Protect 目录、Credentials 列表、vaultcmd/cmdkey、Edge Login Data 复制、ProtectedData 往返 | 靶场实测（未解密浏览器密码） |
 | R-CRD-04 | [Kerberos票据文件.md](Kerberos票据文件.md) | `klist` 空缓存、kirbi 搜索、ktutil keytab 生成与识别 | 靶场实测（无域，ccache 转换未测） |
 | R-CRD-05 | [Linux本地凭据.md](Linux本地凭据.md) | `/etc/shadow` 权限、SSH 目录、私钥查找、impacket 包与脚本入口差异 | 靶场实测 |
+| R-KALI-087 | [本地口令离线处置.md](本地口令离线处置.md) | chntpw 查看/交互式处置 SAM、ophcrack 彩虹表命令与表目录、johnny GUI 边界 | 文档核对 |
 
 ## 实测环境与证据
 
@@ -36,5 +37,6 @@
 - [LSASS转储.md](LSASS转储.md)
 - [Linux本地凭据.md](Linux本地凭据.md)
 - [SAM与LSA.md](SAM与LSA.md)
+- [本地口令离线处置.md](本地口令离线处置.md)
 
 <!-- kb-navigation:end -->
