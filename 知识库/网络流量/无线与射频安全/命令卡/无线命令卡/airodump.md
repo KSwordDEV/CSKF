@@ -29,7 +29,7 @@
 条件：监听接口支持 5GHz 且已在授权窗口内，需要遍历 5GHz 信道并保存 pcap/csv 对照时使用；`--band a` 表示 5GHz（`b`/`g` 为 2.4GHz），实际可用信道受监管域与 `iw phy` 限制。
 作用：让 `airodump-ng` 在 5GHz 信道间跳频并写入 `<PREFIX>-01.cap` 与同名 `.csv`；`--output-format pcap,csv` 只保留 pcap 与 csv，未指定 `--output-format` 时 1.7 默认还会生成 kismet/netxml 等辅助文件；不要同时加 `--channel`，官方手册明确二者不兼容。
 `airodump-ng --channel <CHANNELS> -w <PREFIX> --output-format pcap,csv <MON_IFACE>`
-条件：已从 `iw phy`/监管域核对目标 5GHz 信道，需要只在指定信道（逗号分隔，可用 `a-b` 范围）跳频并保存 pcap/csv 时使用；本命令替代 `--band a`，不要与其同用。
+条件：已从 `iw phy`/监管域核对目标 5GHz 信道，需要只在指定信道（逗号分隔，支持数字范围）跳频并保存 pcap/csv 时使用；本命令替代 `--band a`，不要与其同用。
 作用：`-c/--channel` 只扫描指定信道列表；aircrack-ng 1.7 源码中 `--channel` 会覆盖先给的 `--band` 设置，`--band` 在 `--channel` 之后出现则被忽略（可能提示 `Notice: Channel range already given`）；保存文件仍从 `<PREFIX>-01.cap` 起，同前缀已有文件时序号递增。
 `airodump-ng --bssid <BSSID> -c <CHANNEL> --ivs -w <PREFIX> <MON_IFACE>`
 条件：仅限授权的 WEP 目标或 WEP 固件实验，已知 BSSID 与其单一信道，需要只采集 IVS2 格式的 IV 数据供 aircrack-ng 离线核对时使用；WEP 已过时，不用于生产网络。
