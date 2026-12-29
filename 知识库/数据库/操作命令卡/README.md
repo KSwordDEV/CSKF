@@ -1,12 +1,13 @@
 # 数据库操作命令卡
 
-靶场实测的命令卡，按数据库类型编排。实测环境：Kali GNU/Linux Rolling 2026.3（WSL2 内核 6.18.33.2-microsoft-standard-WSL2），全部服务只绑 `127.0.0.1` 高端口、用户态实例，不使用系统服务。
+本目录命令卡按数据库类型编排（卡头或要点标注“文档核对”的卡未在本靶场运行，其余为靶场实测卡）。实测环境：Kali GNU/Linux Rolling 2026.3（WSL2 内核 6.18.33.2-microsoft-standard-WSL2），全部服务只绑 `127.0.0.1` 高端口、用户态实例，不使用系统服务。
 
 ## 索引
 
 | 命令卡 | 覆盖任务 | 要点 |
 | --- | --- | --- |
 | [MySQL连接.md](MySQL连接.md) | R-DB-01 | `mariadb -h/-P/-u/-p`、`status`、`VERSION()`、`CURRENT_USER()`、`SHOW GRANTS` |
+| [Oracle监听与SID探测.md](Oracle监听与SID探测.md) | R-KALI-166 | TNS 版本/端口核对、`oracle-sid-brute` 与 `sidguess` SID 字典、oscanner 口令插件与参数边界（文档核对） |
 | [MySQL枚举.md](MySQL枚举.md) | R-DB-02 | `SHOW DATABASES/TABLES/COLUMNS`、`information_schema`、拒绝后的报错文本 |
 | [MySQL文件与提权.md](MySQL文件与提权.md) | R-DB-03 | `@@secure_file_priv`、`LOAD_FILE`、`INTO OUTFILE`、`@@plugin_dir`、`mysql.func` |
 | [MySQL导出.md](MySQL导出.md) | R-DB-04 | `mysqldump --all-databases`、单表导出、app 用户缺 `LOCK TABLES` 的绕法 |
@@ -66,6 +67,7 @@
 - [MySQL文件与提权.md](MySQL文件与提权.md)
 - [MySQL枚举.md](MySQL枚举.md)
 - [MySQL连接.md](MySQL连接.md)
+- [Oracle监听与SID探测.md](Oracle监听与SID探测.md)
 - [PostgreSQL导出.md](PostgreSQL导出.md)
 - [PostgreSQL提权.md](PostgreSQL提权.md)
 - [PostgreSQL枚举.md](PostgreSQL枚举.md)
