@@ -1,6 +1,6 @@
 # BLE 与 GATT 分析（R-RF-09，含 R-KALI-095 补写）
 
-- 服务：Bluetooth Low Energy 广播/连接、GATT 服务枚举与授权读写 ｜ 端口：无 IP 端口（BLE 广播与 ATT/GATT over L2CAP） ｜ 动作：BLE 扫描与信息查询、连接/断开、bluetoothctl GATT 菜单枚举/选中/读取与授权写入、gatttool Primary Service/Characteristic 枚举与读写 ｜ 工具：`bluetoothctl`（BlueZ 5.87/5.88，含 GATT 子菜单）、`gatttool`（BlueZ 5.87，已弃用但可用）、`btlejack`（文档核对） ｜ 适用系统与版本：Linux + BlueZ 5.87/5.88（原 `gatttool` 条目按 5.87；GATT 菜单按 5.87/5.88 文档/源码核对）；本地 WSL2 无蓝牙/SDR 嗅探适配器，本机 `bluetoothctl` 5.72 无 `bluetoothd`；`gatttool --help` 与原 `bluetoothctl` 帮助已核对 ｜ 前提：仅限授权自有 BLE 外设；GATT 写操作或 WriteValue 可能改变设备状态或写入持久配置，先读后写、备份原值并确认可回滚；`bluetoothctl` GATT 选中状态只在当前交互进程有效；`btlejack` 需 micro:bit 等受支持嗅探硬件，禁止未授权 jam/hijack ｜ 占位符：`<TIMEOUT_SEC>`、`<DEVICE_MAC>`、`<ADAPTER>`、`<ADDR_TYPE>`、`<HANDLE>`、`<HEX_VALUE>`、`<ATTRIBUTE_PATH>`、`<UUID>` ｜ 证据状态：文档核对（含 R-KALI-095 补写）
+- 服务：Bluetooth Low Energy 广播/连接、GATT 服务枚举与授权读写 ｜ 端口：无 IP 端口（BLE 广播与 ATT/GATT over L2CAP） ｜ 动作：BLE 扫描与信息查询、连接/断开、bluetoothctl GATT 菜单枚举/选中/读取与授权写入、gatttool Primary Service/Characteristic 枚举与读写 ｜ 工具：`bluetoothctl`（BlueZ 5.87/5.88，含 GATT 子菜单）、`gatttool`（BlueZ 5.87，已弃用但可用）、`btlejack`（文档核对） ｜ 适用系统与版本：Linux + BlueZ 5.87/5.88（原 `gatttool` 条目按 5.87；GATT 菜单按 5.87/5.88 文档/源码核对）；本地 WSL2 无蓝牙/SDR 嗅探适配器，本机 `bluetoothctl` 5.72 且 `bluetoothd` 未运行；`gatttool --help` 与原 `bluetoothctl` 帮助已核对 ｜ 前提：仅限授权自有 BLE 外设；GATT 写操作或 WriteValue 可能改变设备状态或写入持久配置，先读后写、备份原值并确认可回滚；`bluetoothctl` GATT 选中状态只在当前交互进程有效；`btlejack` 需 micro:bit 等受支持嗅探硬件，禁止未授权 jam/hijack ｜ 占位符：`<TIMEOUT_SEC>`、`<DEVICE_MAC>`、`<ADAPTER>`、`<ADDR_TYPE>`、`<HANDLE>`、`<HEX_VALUE>`、`<ATTRIBUTE_PATH>`、`<UUID>` ｜ 证据状态：文档核对（含 R-KALI-095 补写）
 
 ## BLE 扫描与连接
 
@@ -130,7 +130,7 @@ BLE 设备常使用随机地址与广播地址类型（public/random），同一
 
 ## 来源与许可
 
-- 本机工具核对（2026-12-23 原卡记录）：`bluetoothctl --version/--help`、`gatttool --help`（BlueZ 5.87：`-i`、`-b`、`-t`、`-I` 与 GATT 参数）；本机 WSL2 无蓝牙适配器。2026-12-29 复核本机 WSL2 `bluetoothctl --version` 为 5.72、缺 `bluetoothd`（交互停在 `Waiting to connect to bluetoothd...`）。
+- 本机工具核对（2026-12-23 原卡记录）：`bluetoothctl --version/--help`、`gatttool --help`（BlueZ 5.87：`-i`、`-b`、`-t`、`-I` 与 GATT 参数）；本机 WSL2 无蓝牙适配器。2026-12-29 复核本机 WSL2 `bluetoothctl --version` 为 5.72、`bluetoothd` 未运行（交互停在 `Waiting to connect to bluetoothd...`）。
 - 来源文档：BlueZ 5.87 `gatttool`/`bluetoothctl` 文档、btlejack 上游项目文档、Bluetooth SIG GATT/ATT 规范公开说明。
 - 来源（R-KALI-095 补写）：BlueZ 5.87/5.88 `doc/bluetoothctl-gatt.rst`（GATT 子菜单命令、参数与示例）、`doc/bluetoothctl.rst`（`--timeout` 非交互模式与菜单入口）、`client/main.c`（`gatt_menu` 命令表、`cmd_list_attributes`/`cmd_select_attribute`/`cmd_attribute_info`/`cmd_read`/`cmd_write` 及错误串）、`client/gatt.c`（属性列表格式、`gatt_select_attribute` 匹配、`str2bytearray` 字节解析、ReadValue/WriteValue 回调）、`src/shared/shell.c`（`menu` 与 `gatt.` 前缀子菜单调度、`--timeout` 行为），<https://github.com/bluez/bluez/tree/5.88>、<https://github.com/bluez/bluez/blob/5.88/client/gatt.c>；取得 2026-12-29；补写为文档/源码核对，未执行 GATT 读写。
 - 许可：BlueZ 工具源码为 GPL-2.0-or-later（`client/main.c`/`client/gatt.c`），`src/shared/shell.c` 为 LGPL-2.1-or-later，手册为 LGPL；btlejack 按其上游仓库许可；本卡文字与组织采用 MIT。仅用于授权自有 BLE 设备与隔离靶场。
