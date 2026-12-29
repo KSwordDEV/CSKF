@@ -52,7 +52,7 @@
 
 `aircrack-ng -w <WORDLIST> -b <BSSID> -e <SSID> -l <KEY_FILE> <CAPTURE_FILE>`
 条件：授权 WPA/WPA2 PSK 抓包（`.cap/.pcap`、旧 `.ivs` 或 `.hccapx`）含完整 EAPOL 握手或 PMKID，需要字典离线核对时使用；`-b <BSSID>` 按 AP MAC 定向、`-e <SSID>` 按网络名定向（WPA 隐藏 SSID 时必须给 `-e`，含空格/引号/特殊字符按官方 FAQ 引用）；先确认抓包为 802.11 链路层；`-l <KEY_FILE>` 会覆盖已有文件，使用新路径；`.pcapng` 先 tshark 转 `.pcap`，`.hc22000` 改用上方 `hashcat -m 22000`。
-作用：`-w <WORDLIST>` 指定字典（多个文件逗号分隔，`-` 从 stdin 读入）；`-b`/`-e` 选择目标 AP/ESSID；`-a 2` 可强制 WPA-PSK 模式；`-l <KEY_FILE>` 把找到的密钥写入文件（覆盖同名文件）；`-q` 静默、`-p` CPU 数、`-N`/`-R` 后接会话文件名新建/恢复会话、`-r` 后接 airolib-ng 数据库路径（不能与 `-w` 同用）；命中输出 `KEY FOUND! [ ... ]`，未命中不证明口令强；`-I` 后接的 PMKID 字符串仅用于 hashcat -m 16800 格式，不是 22000 文件输入；结果含真实口令，按敏感材料保护。
+作用：`-w <WORDLIST>` 指定字典（多个文件逗号分隔，`-` 从 stdin 读入）；`-b`/`-e` 选择目标 AP/ESSID；`-a 2` 可强制 WPA-PSK 模式；`-l <KEY_FILE>` 把找到的密钥写入文件（覆盖同名文件）；`-q` 静默、`-p` CPU 数、`-N`/`-R` 后接会话文件名新建/恢复会话、`-r` 后接 airolib-ng 数据库路径（需编译启用 `HAVE_SQLITE`，不能与 `-w` 同用，也不能配合 `-N`/`-R` 会话保存/恢复）；命中输出 `KEY FOUND! [ ... ]`，未命中不证明口令强；`-I` 后接的 PMKID 字符串仅用于 hashcat -m 16800 格式，不是 22000 文件输入；结果含真实口令，按敏感材料保护。
 `tshark -F pcap -r <CAPTURE_FILE> -w <PCAP_FILE>`
 条件：`<CAPTURE_FILE>` 为 `.pcapng`（如 hcxdumptool 采集输出）且 aircrack-ng 1.7 报 `Unsupported file format (not a pcap or IVs file).` 时使用；先转成 `.pcap` 再交 aircrack-ng；若输入实际是 `.hc22000` 文本哈希，不要用本命令，直接用 `hashcat -m 22000` 或回到原始抓包；转换后核对抓包仍含目标 BSSID/ESSID 与 EAPOL/PMKID。
 作用：`-F pcap` 指定输出 pcap 格式（tshark 默认 pcapng）、`-r <CAPTURE_FILE>` 读入、`-w <PCAP_FILE>` 写出；只做本地格式转换，不接触无线网络；保留 802.11/Radiotap 链路层但可能丢失 pcapng 注释/接口元数据；可用 `tshark -r <PCAP_FILE> -Y "eapol" -c 10` 复核。
