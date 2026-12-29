@@ -18,7 +18,7 @@
 | R-RF-10 | [Zigbee](Zigbee.md) | KillerBee 适配器、抓包、PAN/信道与 beacon 注入 | 文档核对 |
 | R-RF-11 | [RFID高频](RFID高频.md) | Proxmark3 HF 扫描、ISO14443A 与 MIFARE 信息 | 文档核对 |
 | R-RF-12 | [RFID低频](RFID低频.md) | Proxmark3 LF 扫描、HID/AWID/Indala/EM/T55xx | 文档核对 |
-| R-RF-13 | [NFC与MIFARE](NFC与MIFARE.md) | `mfoc`/`mfcuk` 默认密钥测试、`nfcpy` 与写保护 | 文档核对 |
+| R-RF-13 | [NFC与MIFARE](NFC与MIFARE.md) | libnfc/PN532 入口、`nfc-mfclassic` 读取、`nfc-poll`、`mfoc`/`mfcuk` 与写保护边界 | 文档核对 |
 | R-RF-14 | [SDR接收](SDR接收.md) | `rtl_sdr` 录制、GQRX/GNU Radio 配置与频谱观察 | 文档核对 |
 | R-RF-15 | [CAN总线](CAN总线.md) | `can-utils`、虚拟 `vcan` 收发/回放与硬件前提 | 靶场实测 |
 | R-RF-16 | [检测观测](检测观测.md) | AP/WIDS/端点/频谱/总线证据与时间窗对齐 | 文档核对 |
