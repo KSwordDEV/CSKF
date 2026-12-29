@@ -9,7 +9,7 @@
 作用：`-sS` 静默但显示错误、`-D -` 把响应头写到 stdout、`-o /dev/null` 丢弃正文、`--max-time 10` 设超时；401 响应应带 `WWW-Authenticate: Basic`/`Digest`/`NTLM` 与 realm，据此选择 hydra `http-get` 的 `A=BASIC|MD5|NTLM`，或确认是否 GET 表单。
 `curl -sS -o /dev/null -w '%{http_code}\n' -u '<USER>:<PASS>' --max-time 10 http://<TARGET_IP>:<PORT>/<PATH>`
 条件：已有授权测试凭据，需要核对 Basic 认证成功/失败基线时使用；只在 HTTPS 或授权靶场发送，避免口令明文过网；`-u` 默认直接发送 Basic（Digest 加 `--digest`、NTLM 加 `--ntlm`），用户名不能含冒号；不带 `--fail` 时 401 的 curl 退出码仍可能是 0，判断要看 `%{http_code}` 而不是只看退出状态。
-作用：`-u` 生成 Authorization 头（`-u user:pass` 会按服务器要求发送 Basic，或配合 `--digest`/`--ntlm` 走对应握手）；`-o /dev/null` 丢弃正文；`-w '%{http_code}\n'` 只打印 HTTP 状态码；2xx 表示认证通过，401 表示失败/需要认证，403 可能是认证通过但无权限（不能直接当口令错误），302 需看是否跳转登录页；用错误与正确凭据对比状态后再运行 hydra。
+作用：`-u` 生成 Authorization 头（`-u user:pass` 默认按 Basic 预发；Digest/NTLM 需显式加 `--digest`/`--ntlm`，或加 `--anyauth` 由服务器质询选择）；`-o /dev/null` 丢弃正文；`-w '%{http_code}\n'` 只打印 HTTP 状态码；2xx 表示认证通过，401 表示失败/需要认证，403 可能是认证通过但无权限（不能直接当口令错误），302 需看是否跳转登录页；用错误与正确凭据对比状态后再运行 hydra。
 
 ## hydra 头认证与 GET 表单
 
