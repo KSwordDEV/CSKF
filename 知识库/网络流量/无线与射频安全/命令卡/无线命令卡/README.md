@@ -6,7 +6,7 @@
 
 | 编号 | 卡片 | 主题 | 证据状态 |
 | --- | --- | --- | --- |
-| R-RF-01 | [无线网卡与监听](无线网卡与监听.md) | `iw`、`airmon-ng` 查询/启停监听模式与恢复托管 | 文档核对 |
+| R-RF-01 | [无线网卡与监听](无线网卡与监听.md) | `iw`、`airmon-ng`、`rfkill`、`macchanger`、`iwconfig`、`nmcli` 接口/MAC/射频核对与监听启停恢复 | 文档核对 |
 | R-RF-02 | [airodump](airodump.md) | 扫描、BSSID/信道过滤、主从表与捕获文件 | 文档核对 |
 | R-RF-03 | [aireplay](aireplay.md) | 注入测试、fakeauth、deauth、ARP 重放边界 | 文档核对 |
 | R-RF-04 | [WPA离线测试](WPA离线测试.md) | `hcxdumptool` 采集、`hcxpcapngtool` 转换、`hashcat -m 22000` | 文档核对 |
