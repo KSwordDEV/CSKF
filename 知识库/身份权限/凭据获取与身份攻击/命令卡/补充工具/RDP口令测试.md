@@ -11,8 +11,8 @@
 条件：账户属于 Windows 域、需要明确传入域时使用；也可用 `-m <DOMAIN>` 传同一模块参数；域/本地账号格式先用单组无效口令核对。
 作用：目标 URL 中 `/<DOMAIN>` 作为 RDP 模块参数传给 FreeRDP 的 Domain 字段（`hydra -U rdp` 的示例也是 `rdp://主机/域名` 形式）；`-s <PORT>` 仍控制端口，其余参数同上；不要把域写进 `-l` 用户名。
 `ncrack --user <USER> -P <PASSWORDS> --connection-limit 1 -vv -oN <OUT> rdp://<TARGET_IP>:<PORT>`
-条件：授权 RDP/NLA 目标，需要用 ncrack 做单用户/小字典低并发验证时使用；RDP 模块握手慢，保持 `--connection-limit 1`，可再加 `-m rdp:CL=1,to=30m` 限制 RDP 并发与超时；`<PORT>` 为 3389 时可省略。
-作用：`--user` 单用户（多用户可用 `-U <USERS>`）、`-P` 口令字典、`--connection-limit 1` 总并发上限、`-vv` 详细日志、`-oN <OUT>` 保存文本结果；`rdp://` 选择 RDP per-host 服务，命中输出 `Discovered credentials for rdp on <TARGET_IP> <PORT>/tcp:` 与账号口令；`-p` 是服务列表（如 `rdp`、`ftp:3500`），端口优先写在 URL 的 `:<PORT>`。
+条件：授权 RDP/NLA 目标，需要用 ncrack 做单用户/小字典低并发验证时使用；RDP 模块握手慢，保持 `--connection-limit 1`，可再加 `-m rdp:CL=1,to=30m` 限制 RDP 并发与最大破解时长（`to` 是服务最大破解时间，不是单次连接超时）；`<PORT>` 为 3389 时可省略。
+作用：`--user` 逗号分隔用户名列表（单用户即一个用户名；多用户文件用 `-U <USERS>`）、`-P` 口令字典、`--connection-limit 1` 总并发上限、`-vv` 详细日志、`-oN <OUT>` 保存文本结果；`rdp://` 选择 RDP per-host 服务，命中输出 `Discovered credentials for rdp on <TARGET_IP> <PORT>/tcp:` 与账号口令；`-p` 是服务列表（如 `rdp`、`ftp:3500`），端口优先写在 URL 的 `:<PORT>`。
 `medusa -h <TARGET_IP> -n <PORT> -u <USER> -P <PASSWORDS> -M rdp -t 2 -O <OUT>`
 条件：授权 RDP 目标、使用 medusa 2.3 的 FreeRDP3 `rdp` 模块做小规模字典验证时使用；域账户追加 `-m DOMAIN:<DOMAIN>`；模块不支持 Windows 2003/XP 及更早版本，注意锁号与连接开销。
 作用：`-h` 单目标、`-n` 端口（默认 3389）、`-u` 单用户、`-P` 口令字典、`-M rdp` 选择 RDP 模块、`-t 2` 低并发、`-O <OUT>` 追加日志；命中输出 `ACCOUNT FOUND: [rdp] ...`；模块还支持 `-m PASS:HASH` 哈希传递，见 [medusa.md](medusa.md)。
@@ -30,13 +30,13 @@
 - Crowbar 将 `alert internal error` 标为 `RDP-SUCCESS (ACCOUNT_LOCKED_OR_PASSWORD_EXPIRED)`、将 `insufficient access privileges` 标为 `RDP-SUCCESS (INSUFFICIENT PRIVILEGES)`；这些不是正常口令命中，出现后立即停止测试并检查账号状态。`Please check $DISPLAY...` 或 `Host isn't up` 是环境/连通性问题，分别检查图形会话与 3389 端口。
 - `xfreerdp` 缺失或路径不符：crowbar 固定检查 `/usr/bin/xfreerdp`，patator 通过 `which('xfreerdp')` 检查；安装 FreeRDP 3 并确认图形环境（crowbar 需要 `$DISPLAY`）。端口不通时先核对 3389/tcp 与防火墙，不要继续尝试口令。
 - 账户锁定或大量失败：立即降低并发/停止；先检查 Windows 账户锁定策略与已失败次数；`-t 1`、`--connection-limit 1`、`--threads=1`、`-n 1` 只是低并发，不代表不会锁号。双因素认证、智能卡等交互式/MFA 登录无法用本类字典测试得出弱口令结论。
-- `ncrack -p 3389` 语义：`-p` 是服务列表（可带服务端口，如 `ftp:3500`），不是单独的端口参数；per-host 写法中端口直接放在 `rdp://<TARGET_IP>:<PORT>`，`-m rdp:CL=1,to=30m` 与 `-g` 的选项键值需按 Nmap 参考手册核对。
+- `ncrack -p 3389` 语义：`-p` 是服务列表（可带服务端口，如 `ftp:3500`），不是单独的端口参数；per-host 写法中端口直接放在 `rdp://<TARGET_IP>:<PORT>`，`-m rdp:CL=1,to=30m` 中 `CL` 为连接并发上限、`to` 为服务最大破解时长，`-g` 与其余键值需按 Nmap 参考手册核对。
 - `patator` 把每次尝试都打印/计数时不要误判全部为命中：先跑一条错误口令，观察 `mesg` 中是否含 `err:`，再用 `-x ignore:fgrep=...`（或 `ignore:code=...`）过滤；不同 FreeRDP 版本的成功/失败字符串可能变化，需结合实际输出核对。
 - 所有输出文件（`-o <OUT>`、`-oN <OUT>`、`-O <OUT>`、`crowbar.out`、`crowbar.log`、patator 日志）以及命令行中的用户名/口令都可能泄露凭据，测试结束后按敏感材料限权保存或清理。
 
 ## 对应检测观测
 
-- Windows 安全日志：Security 4625（登录类型 10 的失败交互登录）、4776（NTLM 认证失败）、4740（账户锁定）以及登录成功后 4624（类型 10）/终端服务 Operational 事件 1149；大量失败来自同一源 IP 或在短时间内针对多个账号出现是口令字典测试的典型特征。
+- Windows 安全日志：Security 4625（登录类型 10 的失败交互登录；经 NLA 预认证时也可记录为类型 3）、4776（NTLM 认证失败）、4740（账户锁定）以及登录成功后 4624（类型 10）/终端服务 Operational 事件 1149；大量失败来自同一源 IP 或在短时间内针对多个账号出现是口令字典测试的典型特征。
 - 会话/连接层：网络侧可见 3389/tcp 突发新建连接、TLS/X.224/NLA 协商与重连；RDP 模块握手开销大，低并发下仍会出现比正常用户更密集的连接与认证失败周期；结合来源 IP、时间窗、`-T`/超时设置对照授权测试窗口。
 - 端点与产物：客户端/测试机出现 `hydra`、`ncrack`、`medusa`、`crowbar`、`xfreerdp`、`patator` 进程及高 CPU/网络连接；命中输出文件、`crowbar.out`/`crowbar.log`、patator 日志与 shell 历史含真实账号口令，属于敏感证据。
 - 机制与连接控制见 [RDP.md](../../../../网络流量/网络与内网移动/横向移动机制/命令卡/Windows横向/RDP.md)；工具细节见 [hydra.md](hydra.md)、[ncrack.md](ncrack.md)、[medusa.md](medusa.md)、[patator与crowbar.md](patator与crowbar.md)。
