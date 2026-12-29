@@ -2056,7 +2056,7 @@
 | R-KALI-124 | Metasploit/ExploitDB/逆向 | ELF 动态符号、重定位与字节转储 | `nm -D <ELF>`、`objdump -R <ELF>`、`objdump -s -j <SECTION> <ELF>`、`hexdump -C <FILE>` | 知识库/二进制/操作命令卡/反汇编基础.md | 补写 | [TMP-K13] `nm -D`/`objdump -R` 仅见于蓝队检查卡，`objdump -s`/`hexdump` 仅机制文与手册 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P1 | 红 | 候选 |
 | R-KALI-125 | Metasploit/ExploitDB/逆向 | CTF 常用 Python 一行式与 Sage 入口 | `python3 -c "from pwn import *; ..."`（`p64`/`u64`/`flat`）、`python3 -c "import struct; ..."`、`sage <SCRIPT>.sage`（是否在 Kali 默认源需核对） | 知识库/二进制/漏洞利用与开发/CTF命令卡/Python与Sage脚本边界.md | 新建 | [TMP-K14] Python 一行式散见于多卡但无场景入口；`sage` 仅在 CTF-Wiki 上游出现 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 候选 |
 | R-KALI-126 | Metasploit/ExploitDB/逆向 | qemu-user GDB stub 远程附加 | `qemu-<ARCH> -g <GDB_PORT> ./<BINARY>`、`gdb-multiarch -q -ex "set architecture <ARCH>" -ex "target remote :<GDB_PORT>"` | 知识库/二进制/漏洞利用与开发/CTF命令卡/跨架构.md | 补写 | [TMP-K15] `target remote :<GDB_PORT>` 仅在失败分支散文提到；固件卡 `qemu-user.md` 有类似命令但非 CTF 卡 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 候选 |
-| R-KALI-127 | Metasploit/ExploitDB/逆向 | jadx 反混淆与错误代码显示 | `jadx -d <JADX_OUT> --deobf --show-bad-code <APK_FILE>`（参数需以 `jadx --help` 核对） | 知识库/移动安全/操作命令卡/移动命令卡/反编译与字符串.md | 补写 | [TMP-K16] 现有仅 `jadx -d ... --no-res`，缺 `--deobf`/`--show-bad-code`；完整细节按约定归 K12 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 候选 |
+| R-KALI-127 | Metasploit/ExploitDB/逆向 | jadx 反混淆与错误代码显示 | `jadx -d <JADX_OUT> --deobf --show-bad-code <APK_FILE>`（参数需以 `jadx --help` 核对） | 知识库/移动安全/操作命令卡/移动命令卡/反编译与字符串.md | 补写 | [TMP-K16] 现有仅 `jadx -d ... --no-res`，缺 `--deobf`/`--show-bad-code`；完整细节按约定归 K12 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 认领中（tanxiylsl，2026-12-29） |
 
 ### K07 嗅探、MITM、隧道与代理（18 项）
 
