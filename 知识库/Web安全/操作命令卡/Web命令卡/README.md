@@ -18,7 +18,7 @@
 | R-WEB-08 | [ffuf主机与参数.md](ffuf主机与参数.md) | Host 虚拟主机枚举、JSON 字段名枚举与 jq 提取 |
 | R-WEB-10 | [feroxbuster.md](feroxbuster.md) | 递归扫描、状态码白名单/黑名单、JSON Lines 结果 |
 | R-WEB-12 | [字典选择.md](字典选择.md) | SecLists raft 分类与计数、按长度裁剪、ffuf 扩展名与 JSON 结果 |
-| R-WEB-15 | [WAF识别.md](WAF识别.md) | wafw00f 通用检测、路径探测与请求计数 |
+| R-WEB-15 | [WAF识别.md](WAF识别.md) | wafw00f 通用检测、路径探测与请求计数；补写 `-a` 多签名、`-i` 批量输入与 `-o`/`-f` 导出（补写部分文档核对） |
 | R-WEB-17 | [nuclei模板.md](nuclei模板.md) | 自定义 YAML 模板、JSONL 输出与 matcher/extractor 判读 |
 | R-WEB-19 | [CMS扫描.md](CMS扫描.md) | whatweb/curl 指纹、joomscan Joomla 枚举、droopescan/CMSmap 文档用法 |
 | R-WEB-20 | [wpscan.md](wpscan.md) | wpscan 版本与数据库依赖、WordPress 生成器/REST/插件线索、枚举参数与缺库失败 |
