@@ -12,7 +12,7 @@
 | R-REC-04 | [Web指纹.md](Web指纹.md) | 响应头指纹、whatweb、ffuf/gobuster/dirsearch 目录枚举 | 靶场实测 |
 | R-REC-05 | [SMB枚举.md](SMB枚举.md) | `smbclient`、`smbmap`、`rpcclient`、nxc、enum4linux、NetBIOS 工具 | 靶场实测 |
 | R-REC-06 / R-IDN-01 | [LDAP查询.md](LDAP查询.md) | `ldapsearch` 根 DSE、匿名与绑定、base/scope/filter、证书与组查询 | 靶场实测 |
-| R-REC-08 | [SNMP与时间.md](SNMP与时间.md) | `snmpwalk`/`snmpget` 数字 OID、MIB 缺失、onesixtyone、时间查询 | 靶场实测；NTP 两条为文档核对 |
+| R-REC-08 | [SNMP与时间.md](SNMP与时间.md) | `snmpwalk`/`snmpget` 数字 OID、MIB 缺失、onesixtyone 列表/输出、braa 只读批量查询（补写）、时间查询 | 靶场实测；NTP 与 R-KALI-151 补写为文档核对 |
 | R-REC-07 | [远程管理端口.md](远程管理端口.md) | 135/139/445/3389/5985/5986 探测、`filtered` 与超时判读、端口归属与 RDP 配置 | 靶场实测 |
 | R-REC-09 | [邻接主机.md](邻接主机.md) | `ip route`/`ip neigh`/`arp -a`、网关与 NAT 网段推断、小范围邻居发现 | 靶场实测 |
 | R-REC-10 | [Windows本机查询.md](Windows本机查询.md) | `ver`/`wmic os`/`whoami /all`/`Get-HotFix`/服务/共享/会话/端口 | 靶场实测 |
