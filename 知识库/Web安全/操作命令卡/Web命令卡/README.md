@@ -42,7 +42,7 @@
 | R-WEB-41 | [PHP反序列化.md](PHP反序列化.md) | phpggc 链与版本、serialized/base64/URL/phar 输出、`phar.readonly` 与良性类触发 |
 | R-WEB-42 | [JWT测试.md](JWT测试.md) | 获取/解码令牌、篡改声明、`alg: none` 与角色端点校验 |
 | R-WEB-43 | [JWT密钥爆破.md](JWT密钥爆破.md) | hashcat 16500 字典验证、`--show`、Python HMAC 复核与 OpenCL 失败分支 |
-| R-WEB-44 | [OAuth与OIDC检查.md](OAuth与OIDC检查.md) | OIDC 元数据、JWKS、授权跳转及 redirect_uri/response_type/state 校验 |
+| R-WEB-44 | [OAuth与OIDC检查.md](OAuth与OIDC检查.md) | discovery/JWKS、`/authorize` 参数校验；`/token` 授权码兑换、PKCE verifier 与 redirect_uri 绑定 | 靶场实测；令牌兑换/PKCE 为文档核对 |
 | R-WEB-45 | [SAML检查.md](SAML检查.md) | SAML 元数据、证书、断言解码、有效期/受众/属性与 Signature 位置检查 |
 | R-WEB-46 | [GraphQL探测.md](GraphQL探测.md) | GraphQL 内省、类型字段、只读查询、别名批量与非法字段错误 |
 | R-WEB-47 | [WebSocket测试.md](WebSocket测试.md) | WebSocket 握手 401/403/101、Origin/Cookie 校验、Python 客户端收发与 websocat 连接收发核对 |
