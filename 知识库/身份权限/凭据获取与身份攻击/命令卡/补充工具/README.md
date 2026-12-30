@@ -10,7 +10,7 @@
 | R-TOOL-02 | [medusa.md](medusa.md) | `-M ssh/ftp`、`-t`/`-f`、`-e n`、`-d` 模块列表、`-C` 报错 | 靶场实测 |
 | R-TOOL-03 | [hydra.md](hydra.md) | ssh/ftp/http-post-form、401 报错、`S=`/`F=` 判据、restore 文件 | 靶场实测 |
 | R-TOOL-04 | [patator与crowbar.md](patator与crowbar.md) | `-x ignore`、`FILE0`、403/401 字数差、crowbar CIDR 与 sshkey | 靶场实测 |
-| R-TOOL-05 | [netcat.md](netcat.md) | `nc -l -p`、`-w`、`-c` vs `-e`、ncat `--exec`、`-z` 限制 | 靶场实测 |
+| R-TOOL-05 | [netcat.md](netcat.md) | `nc -l -p`/`-lvnp`、`-c` vs `-e`、ncat `--ssl`/`--ssl-verify`/`--exec`/`--sh-exec`、`-z` 差异 | 靶场实测；ncat TLS 与实现差异为文档核对 |
 | R-TOOL-06 | [socat.md](socat.md) | TCP/UDP、`OPENSSL-LISTEN`、`EXEC`/pty、`OPEN` 写文件 | 靶场实测 |
 | R-TOOL-07 | [ligolo-ng.md](ligolo-ng.md) | proxy/agent、`session`/`ifcreate`/`route_add`/`tunnel_start`、stdin 保持 | 靶场实测 |
 | R-TOOL-08 | [chisel.md](chisel.md) | `--socks5` + `11081:socks`、`--auth`、端口转发、`R:` 反连 | 靶场实测 |
