@@ -10,7 +10,7 @@
 | [文件结构.md](文件结构.md) | R-BIN-02 | ELF 头/节表/程序头、PE 头与导入表、`pefile` 与 LIEF |
 | [字符串分析.md](字符串分析.md) | R-BIN-03 | `strings` 偏移/宽字符、BASE64/XOR/ROT13 线索解码 |
 | [安全缓解.md](安全缓解.md) | R-BIN-04 | `checksec`、JSON 输出、RELRO/NX/PIE/Canary 读法与 PE 误报 |
-| [反汇编基础.md](反汇编基础.md) | R-BIN-05 | `nm`/`objdump -d`/`objdump -S`、GDB 反汇编、r2 函数与 xref |
+| [反汇编基础.md](反汇编基础.md) | R-BIN-05 | `nm`/`nm -D`/`objdump -R`/`objdump -s -j`/`hexdump -C` 字节转储、`objdump -d`/`objdump -S`、GDB 反汇编、r2 函数与 xref |
 | [GDB调试.md](GDB调试.md) | R-BIN-06 | 断点、回溯、寄存器、栈与内存查看、观察点 |
 | [Windows调试.md](Windows调试.md) | R-BIN-07 | x64dbg/WinDbg 命令形态；本机无调试器，标文档核对 |
 | [动态行为观察.md](动态行为观察.md) | R-BIN-08 | `strace`/`ltrace` 与 Procmon 等 Windows 工具对照 |
