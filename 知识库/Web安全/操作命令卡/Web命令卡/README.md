@@ -24,7 +24,7 @@
 | R-WEB-20 | [wpscan.md](wpscan.md) | wpscan 版本与数据库依赖、WordPress 生成器/REST/插件线索、枚举参数与缺库失败 |
 | R-WEB-21 | [API端点发现.md](API端点发现.md) | API 词表枚举、版本前缀、401/403/404 区分与 Swagger JSON 核对 |
 | R-WEB-22 | [参数枚举.md](参数枚举.md) | arjun 的 GET、POST、JSON 隐藏参数发现 |
-| R-WEB-35 | [文件包含.md](文件包含.md) | PHP 本地文件包含、目录遍历、`php://filter` 与日志包含 |
+| R-WEB-35 | [文件包含.md](文件包含.md) | PHP LFI/遍历、`php://filter`、日志包含；ffuf 批量遍历/封装器、`-fs` 基线、`-request`/`-enc` | 靶场实测；ffuf 批量为文档核对 |
 | R-WEB-49 | [主机与转发头.md](主机与转发头.md) | Host、X-Forwarded-Host、Forwarded、X-Forwarded-For 回显 |
 | R-WEB-52 | [CRLF注入.md](CRLF注入.md) | 响应头 CRLF 注入、双重编码与框架拒绝行为 |
 | R-WEB-54 | [路径规范化.md](路径规范化.md) | 默认规范化、`--path-as-is`、双斜杠、`;` 参数与编码点段 |
