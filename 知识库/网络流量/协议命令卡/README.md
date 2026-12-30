@@ -18,7 +18,7 @@
 | [抓包轮转.md](抓包轮转.md) | R-PROTO-03 | `-C`/`-G`/`-W`/`-z`、SSH 远程抓包、editcap/mergecap |
 | [tshark读取.md](tshark读取.md) | R-PROTO-04 | `-r`、`-Y`、`-q -z io,phs/conv/endpoints/http` |
 | [tshark字段提取.md](tshark字段提取.md) | R-PROTO-05 | HTTP/DNS/TLS/SMB 字段、CSV、JSON/EK、时间格式 |
-| [流跟踪与重组.md](流跟踪与重组.md) | R-PROTO-06 | `follow,tcp`、导出 HTTP 对象、WebSocket、tcpflow、TLS 解密前提 |
+| [流跟踪与重组.md](流跟踪与重组.md) | R-PROTO-06 | `follow,tcp` 流号与协议、导出 HTTP 对象、WebSocket、tcpflow、`tls.keylog_file` 解密流程 |
 | [显示过滤器.md](显示过滤器.md) | R-PROTO-07 | 比较/正则/组合速查与常见字段 |
 | [协议还原.md](协议还原.md) | R-PROTO-08 | HTTP/2、WebSocket、压缩、TLS SNI、JA3 |
 | [Zeek运行.md](Zeek运行.md) | R-PROTO-09 | 离线/实时运行、日志与 `zeek-cut`（文档核对） |
