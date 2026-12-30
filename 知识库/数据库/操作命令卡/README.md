@@ -16,7 +16,7 @@
 | [PostgreSQL提权.md](PostgreSQL提权.md) | R-DB-07 | 角色属性、`pg_available_extensions`、`CREATE EXTENSION dblink`、`SECURITY DEFINER` |
 | [PostgreSQL导出.md](PostgreSQL导出.md) | R-DB-08 | `pg_dump`（plain/custom/`--schema-only`）、`pg_restore -l`、`pg_dumpall`、app 用户失败原因 |
 | [Redis探查.md](Redis探查.md) | R-DB-09 | `redis-cli -h -p`、`PING`/`INFO`/`CONFIG GET`/`ACL LIST`、未授权判断 |
-| [Redis危险命令.md](Redis危险命令.md) | R-DB-10 | `KEYS`/`SCAN`/`TYPE`/`GET`、`EVAL`、`MODULE LOAD`/`CONFIG SET` 的实际拒绝文本 |
+| [Redis危险命令.md](Redis危险命令.md) | R-DB-10 | `KEYS`/`SCAN`/`TYPE`/`GET`、`EVAL`、`MODULE LOAD`/`CONFIG SET` 的拒绝文本与 MONITOR 可见范围、`--scan`/`--raw` 与 `-e` 退出码 |
 | [Redis认证.md](Redis认证.md) | R-DB-11 | 无 `requirepass` 与带 `requirepass` 的对比、`AUTH`、`--user`/ACL 用户、`NOAUTH`/`WRONGPASS` |
 | [MongoDB连接.md](MongoDB连接.md) | R-DB-12 | `mongo`/`mongosh` URI、`authSource`、`show dbs`、`db.getCollectionNames()`、`--auth` 前后差异 |
 | [MongoDB查询.md](MongoDB查询.md) | R-DB-13 | `find` 投影、`$ne`/`$gt`/`$regex`/`$where`、聚合、认证后的权限边界 |
