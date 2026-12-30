@@ -1,6 +1,6 @@
-# WPA/WPA2 离线测试（R-RF-04，含 R-KALI-074 补写）
+# WPA/WPA2 离线测试（R-RF-04，含 R-KALI-074、R-KALI-089 补写）
 
-- 服务：WPA/WPA2/WPA3 无线链路帧采集与离线口令强度核对 ｜ 端口：无固定 IP 端口（监听无线接口；离线破解不产生网络流量） ｜ 动作：采集 pcapng、转换 hashcat 22000 哈希、核对与历史转换格式边界、使用独立 potfile 离线字典/规则测试与结果核对 ｜ 工具：`hcxdumptool` 7.1.2、`hcxpcapngtool` 7.1.2、`hashcat` 7.1.2、`tshark`、`cap2hccapx.bin`（历史对照） ｜ 适用系统与版本：Linux + 支持 monitor 模式的无线接口；hcxdumptool/hcxtools 7.1.2 在 WSL Kali 帮助已核对，hashcat 7.1.2 已核对模式；hashcat-utils 1.10（Kali 包 `/usr/lib/hashcat-utils/cap2hccapx.bin`，文档核对）；本机无无线 PHY ｜ 前提：仅限书面授权的自有 AP 与自有客户端；无线抓包会改变接口 MAC/模式/信道并发送管理帧；离线破解是计算消耗，不接触生产网络；WPA3 SAE、802.1X/EAP 和 PMF 场景需单独评估；potfile 与哈希文件按敏感材料管理 ｜ 占位符：`<MON_IFACE>`、`<CAPTURE_FILE>`、`<HASH_FILE>`、`<WORDLIST>`、`<CHANNEL_SPEC>`、`<TIMEOUT_MIN>`、`<ESSID_FILE>`、`<HCCAPX_FILE>`、`<POT>` ｜ 证据状态：文档核对（含 R-KALI-074 补写）
+- 服务：WPA/WPA2/WPA3 无线链路帧采集与离线口令强度核对 ｜ 端口：无固定 IP 端口（监听无线接口；离线破解不产生网络流量） ｜ 动作：采集 pcapng、转换 hashcat 22000 哈希、aircrack-ng 主入口与 pcapng 转换、核对历史格式边界、使用独立 potfile 离线字典/规则测试与结果核对 ｜ 工具：`hcxdumptool` 7.1.2、`hcxpcapngtool` 7.1.2、`aircrack-ng` 1.7、`hashcat` 7.1.2、`tshark`、`cap2hccapx.bin`（历史对照） ｜ 适用系统与版本：Linux + 支持 monitor 模式的无线接口；hcxdumptool/hcxtools 7.1.2 在 WSL Kali 帮助已核对，hashcat 7.1.2 已核对模式；aircrack-ng 1.7（Kali 1:1.7+git20230807.4bf83f1a-5，帮助/manpage/源码文档核对）；hashcat-utils 1.10（Kali 包 `/usr/lib/hashcat-utils/cap2hccapx.bin`，文档核对）；本机无无线 PHY ｜ 前提：仅限书面授权的自有 AP 与自有客户端；无线抓包会改变接口 MAC/模式/信道并发送管理帧；离线破解是计算消耗，不接触生产网络；WPA3 SAE、802.1X/EAP 和 PMF 场景需单独评估；aircrack-ng 1.7 直接输入仅 `.cap/.pcap`、`.ivs`、`.hccapx`，`.pcapng` 需先转 `.pcap`，`.hc22000` 交 hashcat；potfile、`-l <KEY_FILE>` 与哈希文件按敏感材料管理 ｜ 占位符：`<MON_IFACE>`、`<CAPTURE_FILE>`、`<PCAP_FILE>`、`<BSSID>`、`<SSID>`、`<KEY_FILE>`、`<HASH_FILE>`、`<WORDLIST>`、`<CHANNEL_SPEC>`、`<TIMEOUT_MIN>`、`<ESSID_FILE>`、`<HCCAPX_FILE>`、`<POT>` ｜ 证据状态：文档核对（含 R-KALI-074、R-KALI-089 补写）
 
 ## 采集与接口核对
 
@@ -46,7 +46,16 @@
 条件：需要把本次 WPA 口令恢复结果写入独立 potfile、避免与其它 hashcat 任务混用时使用；`<POT>` 路径所在目录须可读写。
 作用：`-m 22000` 为 WPA-PBKDF2-PMKID+EAPOL（测试 WPA/WPA2 PSK，8–63 字符），是 2500（EAPOL）与 16800（PMKID）的统一替代；`-a 0` 字典模式读取 `<WORDLIST>`；`--potfile-path <POT>` 覆盖默认 potfile，后续查询须带同一路径；命中结果包含真实口令，按敏感数据保护。
 
-## 预期输出与失败分支
+## aircrack-ng 主入口与输入格式（R-KALI-089 补写）
+
+以下命令按 aircrack-ng 1.7 帮助、`aircrack-ng(1)` manpage、源码与 Kali 工具页核对，未在本机重新执行（文档核对）；只处理授权自有网络的抓包，`.pcap/.hccapx` 与 `-l <KEY_FILE>` 结果按敏感材料保存。aircrack-ng 1.7 直接输入格式为 `.cap/.pcap`、`.ivs` 或 `.hccapx`（manpage 与源码格式检测），**不支持** `.pcapng` 与 `.hc22000` 文本哈希；候选行的 `.pcapng`/`.hc22000` 直读分支不成立，分别走下方 `tshark` 转换与 `hashcat -m 22000`。
+
+`aircrack-ng -w <WORDLIST> -b <BSSID> -e <SSID> -l <KEY_FILE> <CAPTURE_FILE>`
+条件：授权 WPA/WPA2 PSK 抓包（`.cap/.pcap`、旧 `.ivs` 或 `.hccapx`）含完整 EAPOL 握手或 PMKID，需要字典离线核对时使用；`-b <BSSID>` 按 AP MAC 定向、`-e <SSID>` 按网络名定向（WPA 隐藏 SSID 时必须给 `-e`，含空格/引号/特殊字符按官方 FAQ 引用）；先确认抓包为 802.11 链路层；`-l <KEY_FILE>` 会覆盖已有文件，使用新路径；`.pcapng` 先 tshark 转 `.pcap`，`.hc22000` 改用上方 `hashcat -m 22000`。
+作用：`-w <WORDLIST>` 指定字典（多个文件逗号分隔，`-` 从 stdin 读入）；`-b`/`-e` 选择目标 AP/ESSID；`-a 2` 可强制 WPA-PSK 模式；`-l <KEY_FILE>` 把找到的密钥写入文件（覆盖同名文件）；`-q` 静默、`-p` CPU 数、`-N`/`-R` 后接会话文件名新建/恢复会话、`-r` 后接 airolib-ng 数据库路径（需编译启用 `HAVE_SQLITE`，不能与 `-w` 同用，也不能配合 `-N`/`-R` 会话保存/恢复）；命中输出 `KEY FOUND! [ ... ]`，未命中不证明口令强；`-I` 后接的 PMKID 字符串仅用于 hashcat -m 16800 格式，不是 22000 文件输入；结果含真实口令，按敏感材料保护。
+`tshark -F pcap -r <CAPTURE_FILE> -w <PCAP_FILE>`
+条件：`<CAPTURE_FILE>` 为 `.pcapng`（如 hcxdumptool 采集输出）且 aircrack-ng 1.7 报 `Unsupported file format (not a pcap or IVs file).` 时使用；先转成 `.pcap` 再交 aircrack-ng；若输入实际是 `.hc22000` 文本哈希，不要用本命令，直接用 `hashcat -m 22000` 或回到原始抓包；转换后核对抓包仍含目标 BSSID/ESSID 与 EAPOL/PMKID。
+作用：`-F pcap` 指定输出 pcap 格式（tshark 默认 pcapng）、`-r <CAPTURE_FILE>` 读入、`-w <PCAP_FILE>` 写出；只做本地格式转换，不接触无线网络；保留 802.11/Radiotap 链路层但可能丢失 pcapng 注释/接口元数据；可用 `tshark -r <PCAP_FILE> -Y "eapol" -c 10` 复核。
 
 ## 预期输出与失败分支
 
@@ -63,12 +72,15 @@ hcxdumptool 会主动改变接口模式、虚拟 MAC 并发送帧以促成握手
 - `-m 2500`/`-m 16800` 被 hashcat 拒绝并提示改用 22000：当前 hashcat 已弃用旧模式；回到原始抓包用 `hcxpcapngtool -o <HASH_FILE>` 生成 WPA* 文本哈希后再用 `-m 22000`；`.hccapx` 不能直接转成 22000，`--deprecated-check-disable` 不能解决格式升级。
 - 模式号辨析：`-m 2200` 是 **EncFS (AES)**，不是 WPA 也不是 bcrypt；`-m 3200` 是 bcrypt；`-m 22000` 是 WPA-PBKDF2-PMKID+EAPOL，`-m 22001` 是 WPA-PMK-PMKID+EAPOL（候选为 64 位十六进制 PMK）。把 WPA 哈希喂给 `-m 2200` 会导致格式不匹配/无法加载，不要沿用旧资料里的错误编号。
 - `--potfile-path <POT>` 报无法创建/读取或无命中：确认 `<POT>` 目录存在且可写、路径没有拼错；破解与 `--show` 查询必须使用同一个 `--potfile-path`，否则默认 potfile 中看不到独立 pot 的结果；`--show` 只跟哈希文件，不需要再加 `<WORDLIST>`。
+- `aircrack-ng` 输入格式报 `Unsupported file format (not a pcap or IVs file).`：1.7 只直接读 `.cap/.pcap`、`.ivs` 与 `.hccapx`；`.pcapng` 先用 `tshark -F pcap -r <CAPTURE_FILE> -w <PCAP_FILE>` 转换再喂给 aircrack-ng；`.hc22000` 是 hashcat 22000 文本哈希，不能传给 aircrack-ng，直接用 `hashcat -m 22000` 或从原始抓包重转；`.hccapx` 可被 1.7 读取但属旧格式，仅作兼容核对。报 `This file is not a regular 802.11 (wireless) capture.` 说明链路层不是 802.11/Prism/Radiotap/PPI，不能用于无线握手核对。
+- `aircrack-ng` 目标与结果：多 AP 或隐藏 SSID 抓包必须用 `-b <BSSID>`/`-e <SSID>` 唯一定位（隐藏 SSID 缺 `-e` 可能无法核对）；`-l <KEY_FILE>` 会覆盖同名文件，命中输出 `KEY FOUND! [ ... ]` 与 `tshark` 复核前不要把结果文件当只读证据；`-r` 不能与 `-w` 同用；`-N`/`-R` 会话文件含进度与候选信息；`-I` 的 PMKID 串是 hashcat -m 16800 格式，不是 22000；未命中/`KEY NOT FOUND` 只说明该字典/抓包未覆盖，不代表口令强。
+- `tshark` 转换失败：确认本机安装 wireshark/tshark、`-F pcap` 受当前版本支持（tshark 默认输出 pcapng，`-F pcap` 指定 pcap）、输入路径存在且非空；`-w <PCAP_FILE>` 会覆盖同名输出，选新路径；转换后仍无 EAPOL/PMKID 时回到抓包来源核对（是否抓到目标握手、信道/BSSID/PMKID、WPA3 SAE/PMF 等），转换本身不会补出未采集的帧。
 
 ## 对应检测观测
 
 - AP/无线控制器：客户端去认证/重关联、EAPOL 握手频次、异常 PMKID/关联请求、WPS/WPA 相关失败日志；WIDS 可检测 hcxdumptool 类主动探测与关联洪泛。
 - WIDS/WIPS 与频谱：短时间大量 Probe/Association/Deauth、MAC 变化、固定信道驻留异常；离线 hashcat 阶段没有射频与网络流量，只能由端点 CPU/GPU 与命令审计观察。
-- 端点审计：`hcxdumptool`/`hcxpcapngtool`/`hashcat` 进程、命令行、pcapng/hash 文件创建、USB 无线网卡热插拔；EDR/审计日志可关联起止时间。
+- 端点审计：`hcxdumptool`/`hcxpcapngtool`/`aircrack-ng`/`tshark`/`hashcat` 进程、命令行、pcap/pcapng/hash 文件与 `-l <KEY_FILE>` 密钥文件创建、USB 无线网卡热插拔；EDR/审计日志可关联起止时间；aircrack-ng 与 tshark 转换均为离线处理，不产生射频流量。
 - 网络流量检测：无线控制器与 AP 日志比 RADIUS/有线交换日志更直接；若同时存在有线抓包，可关联测试机管理接口的异常。
 - 数据保护：pcapng、`<HASH_FILE>`、`<ESSID_FILE>`、`<HCCAPX_FILE>`、`<POT>` 与 potfile 可能含真实 ESSID/MAC/口令；按最小化保存、限制访问并在测试后清理。`cap2hccapx.bin` 与 `hcxpcapngtool` 均只读取本地抓包，不接触无线网络；`--potfile-path` 指定的独立 pot 含恢复出的明文，应按敏感结果保护。
 
@@ -78,3 +90,4 @@ hcxdumptool 会主动改变接口模式、虚拟 MAC 并发送帧以促成握手
 - 来源文档：hcxdumptool/hcxtools 项目文档与帮助、hashcat WPA/WPA2 mode 22000 文档、IEEE 802.11i/WPA3 公开资料。
 - 许可：hcxdumptool/hcxtools 按其上游仓库许可；hashcat 按其上游仓库许可；本卡文字与组织采用 MIT。仅用于授权自有无线网络与隔离靶场。
 - 来源（R-KALI-074 补写）：hashcat wiki `Cracking WPA/WPA2 with hashcat`（22000/22001 与旧模式弃用说明），<https://hashcat.net/wiki/doku.php?id=cracking_wpawpa2>；hashcat wiki `hashcat_utils`（`cap2hccapx` 语法与弃用说明），<https://hashcat.net/wiki/doku.php?id=hashcat_utils>；hashcat example hashes（`2200` EncFS (AES)、`3200` bcrypt、`11600` 7-Zip 等模式表），<https://hashcat.net/wiki/doku.php?id=example_hashes>；Kali `hashcat-utils` 工具页与包文件列表（`/usr/lib/hashcat-utils/cap2hccapx.bin`），<https://www.kali.org/tools/hashcat-utils/>；取得 2026-12-28；补写命令为文档核对，仅核对参数与模式号，未复制源码；各工具许可按上游/发行版。
+- 来源（R-KALI-089 补写）：aircrack-ng 1.7 帮助、`manpages/aircrack-ng.1.in` 与源码格式检测/PMKID 处理（输入仅 `.cap/.pcap`、`.ivs`、`.hccapx`；`-b/-e/-w/-l/-r/-I` 等），<https://github.com/aircrack-ng/aircrack-ng>、<https://github.com/aircrack-ng/aircrack-ng/blob/master/manpages/aircrack-ng.1.in>；Kali `aircrack-ng` 工具页（1.7 帮助与版本），<https://www.kali.org/tools/aircrack-ng/>；Kali `aircrack-ng` 包信息（`1:1.7+git20230807.4bf83f1a-5`），<https://pkg.kali.org/pkg/aircrack-ng>；Wireshark `tshark(1)` 手册（`-F pcap` 输出格式与 `-r`/`-w`），<https://www.wireshark.org/docs/man-pages/tshark.html>；取得 2026-12-29；补写命令为文档核对，仅核对参数、输入格式与转换边界，未复制源码；各工具许可按上游/发行版（aircrack-ng GPLv2、tshark/Wireshark GPLv2）。
