@@ -2008,7 +2008,6 @@
 
 | 编号 | 细分方向 | 建议卡名 | 关键工具与命令 | 目标路径 | 动作 | 变式与缺口依据 | 来源与验证要求 | 优先级 | 归属 | 状态 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| R-KALI-093 | 无线/RFID/蓝牙/SDR/VoIP | WPS Pixie-Dust 离线 PIN 复算补写 | `pixiewps -e <PKE_HEX> -r <PKR_HEX> -s <EHASH1_HEX> -z <EHASH2_HEX> -a <AUTHKEY_HEX>`；与 `reaver -K -vv` 输出参数映射 | 知识库/网络流量/无线与射频安全/命令卡/无线命令卡/WPS测试.md | 补写 | [TMP-K05] `pixiewps` 命令仅见于 `案例与复现边界/WiFi公开案例对照.md`，命令卡内无 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P1 | 红 | 候选 |
 | R-KALI-094 | 无线/RFID/蓝牙/SDR/VoIP | 经典蓝牙 HCI 与 SDP 服务发现补写 | `hcitool dev/scan/lescan/inq`；`hciconfig`/`hciconfig hci0 up`；`sdptool browse <DEVICE_MAC>`；`l2ping -c <COUNT> <DEVICE_MAC>`（需以官方文档/--help 核对弃用状态） | 知识库/网络流量/无线与射频安全/命令卡/无线命令卡/蓝牙扫描.md | 补写 | [TMP-K06] 仅提 `hciconfig` 工具名，4 个经典蓝牙命令族在命令卡目录 0 命中 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P0 | 红 | 候选 |
 | R-KALI-095 | 无线/RFID/蓝牙/SDR/VoIP | bluetoothctl GATT 菜单读写补写 | `bluetoothctl --timeout <TIMEOUT_SEC>` 下 `menu gatt`/`gatt`、`select-attribute <HANDLE>`、`read`、`write <HEX_VALUE>`（按本机 BlueZ 版本核对） | 知识库/网络流量/无线与射频安全/命令卡/无线命令卡/BLE分析.md | 补写 | [TMP-K07] 卡内 GATT 仅覆盖 `gatttool`，未覆盖 `bluetoothctl` 的 GATT 子菜单 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 候选 |
 | R-KALI-096 | 无线/RFID/蓝牙/SDR/VoIP | libnfc/PN532 MIFARE Classic 读写与工具入口补写 | `nfc-mfclassic r a <OUTPUT_MFD> <KEY_FILE>`；`nfc-mfclassic R a <DUMP_FILE>`；`nfc-poll` 及 PN532 设备参数（需核对）；Flipper Zero 仅标非 Kali 默认边界 | 知识库/网络流量/无线与射频安全/命令卡/无线命令卡/NFC与MIFARE.md | 补写 | [TMP-K08] 卡内只有 `nfc-list -v`/`mfoc`/`mfcuk`，`nfc-mfclassic` 与 PN532 工具缺失 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 候选 |
