@@ -23,6 +23,7 @@
 | R-TOOL-15 | [出口验证.md](出口验证.md) | `cdn-cgi/trace`、`ifconfig.me`、DNS 解析器、延迟、路由 | 靶场实测 |
 | R-KALI-075 | [ncrack.md](ncrack.md) | RDP/SSH/FTP/Telnet/HTTP 口令测试、`-p` 服务列表、`-m` 服务选项、`--connection-limit` 与 `-oN` 输出 | 文档核对 |
 | R-KALI-076 | [RDP口令测试.md](RDP口令测试.md) | hydra/ncrack/medusa/crowbar/patator 的 RDP/NLA 低并发口令测试、NLA 探测与锁定标记判读 | 文档核对 |
+| R-KALI-079 | [SNMP与LDAP口令测试.md](SNMP与LDAP口令测试.md) | SNMP community（hydra/medusa，READ/写边界）与 LDAPv2/v3 简单绑定（hydra，`ldap3`/`ldap2`） | 文档核对 |
 
 ## 实测环境与证据
 
@@ -45,6 +46,7 @@
 - [DNS隧道.md](DNS隧道.md)
 - [Kerbrute.md](Kerbrute.md)
 - [RDP口令测试.md](RDP口令测试.md)
+- [SNMP与LDAP口令测试.md](SNMP与LDAP口令测试.md)
 - [chisel.md](chisel.md)
 - [frp与gost.md](frp与gost.md)
 - [hydra.md](hydra.md)
