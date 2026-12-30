@@ -13,7 +13,7 @@
 | R-SUP-05 | [Actions审计.md](Actions审计.md) | GitHub Actions 审计 | 靶场实测（静态） |
 | R-SUP-06 | [仓库配置检查.md](仓库配置检查.md) | 仓库配置与保护规则 | 本地实测 + 文档核对 |
 | R-SUP-07 | [Runner检查.md](Runner检查.md) | 构建环境与 Runner | 环境实测 + 文档核对 |
-| R-SUP-08 | [镜像扫描.md](镜像扫描.md) | 镜像与配置扫描 | 靶场实测（config） |
+| R-SUP-08 | [镜像扫描.md](镜像扫描.md) | 镜像与配置扫描；补写 `trivy --input`/`--scanners` 边界与 `docker scout cves` 核对 | 靶场实测（原卡 config/secret 等）；文档核对（R-KALI-218 补写） |
 | R-SUP-09 | [密钥泄露扫描.md](密钥泄露扫描.md) | 机密泄露扫描 | 靶场实测 |
 | R-SUP-10 | [静态审计.md](静态审计.md) | 代码静态审计 | 靶场实测（bandit） |
 | R-SUP-11 | [依赖源检查.md](依赖源检查.md) | 依赖混淆与私有源 | 靶场实测 |
