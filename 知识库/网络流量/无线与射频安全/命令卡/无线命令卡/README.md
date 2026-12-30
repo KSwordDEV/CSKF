@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | R-RF-01 | [无线网卡与监听](无线网卡与监听.md) | `iw`、`airmon-ng`、`rfkill`、`macchanger`、`iwconfig`、`nmcli` 接口/MAC/射频核对与监听启停恢复 | 文档核对 |
 | R-RF-02 | [airodump](airodump.md) | 扫描、BSSID/信道/频段过滤、主从表、pcap 与 `--ivs` WEP IV 捕获文件 | 文档核对 |
-| R-RF-03 | [aireplay](aireplay.md) | 注入测试、fakeauth、deauth、ARP 重放边界 | 文档核对 |
+| R-RF-03 | [aireplay](aireplay.md) | 注入测试、fakeauth/deauth、ARP 重放、WEP chopchop/分片与 `-D` AP detection 边界 | 文档核对 |
 | R-RF-04 | [WPA离线测试](WPA离线测试.md) | `hcxdumptool` 采集、`hcxpcapngtool` 转换、`aircrack-ng` 主入口与 pcapng 转换、`hashcat -m 22000` | 文档核对 |
 | R-RF-05 | [WPS测试](WPS测试.md) | `wash`、`reaver`、`bully` 与锁定/限速失败分支 | 文档核对 |
 | R-RF-06 | [wifite](wifite.md) | Wifite 参数、交互选择、被动模式与保存限制 | 文档核对 |
