@@ -45,7 +45,7 @@
 | R-WEB-44 | [OAuth与OIDC检查.md](OAuth与OIDC检查.md) | OIDC 元数据、JWKS、授权跳转及 redirect_uri/response_type/state 校验 |
 | R-WEB-45 | [SAML检查.md](SAML检查.md) | SAML 元数据、证书、断言解码、有效期/受众/属性与 Signature 位置检查 |
 | R-WEB-46 | [GraphQL探测.md](GraphQL探测.md) | GraphQL 内省、类型字段、只读查询、别名批量与非法字段错误 |
-| R-WEB-47 | [WebSocket测试.md](WebSocket测试.md) | WebSocket 握手 401/403/101、Origin/Cookie 校验与 Python 客户端收发 |
+| R-WEB-47 | [WebSocket测试.md](WebSocket测试.md) | WebSocket 握手 401/403/101、Origin/Cookie 校验、Python 客户端收发与 websocat 连接收发核对 |
 | R-WEB-48 | [请求走私.md](请求走私.md) | 原始报文 baseline、CL/TE 歧义请求、毫秒耗时对照与解析差分局限 |
 | R-WEB-55 | [中间件版本线索.md](中间件版本线索.md) | Tomcat/Spring/Struts/WebLogic/Shiro/Jenkins/Log4j 响应头、错误页与默认端点 |
 | R-WEB-56 | [管理后台线索.md](管理后台线索.md) | 管理路径词表、robots/登录表单/安全头、失败登录限速与授权边界 |
