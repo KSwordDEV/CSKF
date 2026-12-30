@@ -28,7 +28,7 @@
 | R-WEB-49 | [主机与转发头.md](主机与转发头.md) | Host、X-Forwarded-Host、Forwarded、X-Forwarded-For 回显 |
 | R-WEB-52 | [CRLF注入.md](CRLF注入.md) | 响应头 CRLF 注入、双重编码与框架拒绝行为 |
 | R-WEB-54 | [路径规范化.md](路径规范化.md) | 默认规范化、`--path-as-is`、双斜杠、`;` 参数与编码点段 |
-| R-WEB-26 | [sqlmap请求定制.md](sqlmap请求定制.md) | 目标 URL/请求文件、参数定位、注入点识别与 SQLite 限制 |
+| R-WEB-26 | [sqlmap请求定制.md](sqlmap请求定制.md) | URL/原始请求/参数指定；`--data`、`--cookie`、`--proxy`、`-r`/`-l`、`--dbms`、`--pivot-column` 与 `--burp`/`--pivot` 勘误 | 靶场实测；请求定制为文档核对 |
 | R-WEB-28 | [sqlmap文件与命令.md](sqlmap文件与命令.md) | `--is-dba`、`--file-read`/`--file-write`、`--os-cmd` 在 SQLite 下的限制与分支 |
 | R-WEB-29 | [sqlmap选项.md](sqlmap选项.md) | `--tables`/`--dump`、`--flush-session`、`--tamper` 与线程/代理/随机 UA 选项 |
 | R-WEB-30 | [NoSQL注入.md](NoSQL注入.md) | JSON 请求体中的 `$ne`/`$regex` 操作符探测、状态码与响应差异判读 |
