@@ -14,7 +14,7 @@
 | R-RF-06 | [wifite](wifite.md) | Wifite 参数、交互选择、被动模式与保存限制 | 文档核对 |
 | R-RF-07 | [客户端测试](客户端测试.md) | 客户端列表、探测请求、低噪声解除认证与影响 | 文档核对 |
 | R-RF-08 | [蓝牙扫描](蓝牙扫描.md) | `bluetoothctl`、`btmgmt`、`hcitool`/`hciconfig`/`sdptool`/`l2ping` 扫描、信息、配对与 SDP/L2CAP 核对 | 文档核对 |
-| R-RF-09 | [BLE分析](BLE分析.md) | BLE 扫描、GATT 读取、`gatttool` 与 `btlejack` 边界 | 文档核对 |
+| R-RF-09 | [BLE分析](BLE分析.md) | BLE 扫描、`bluetoothctl` GATT 菜单读写、`gatttool` 与 `btlejack` 边界 | 文档核对 |
 | R-RF-10 | [Zigbee](Zigbee.md) | KillerBee 适配器、抓包、PAN/信道与 beacon 注入 | 文档核对 |
 | R-RF-11 | [RFID高频](RFID高频.md) | Proxmark3 HF 扫描、ISO14443A 与 MIFARE 信息 | 文档核对 |
 | R-RF-12 | [RFID低频](RFID低频.md) | Proxmark3 LF 扫描、HID/AWID/Indala/EM/T55xx | 文档核对 |

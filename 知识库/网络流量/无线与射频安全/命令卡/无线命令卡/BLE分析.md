@@ -1,6 +1,6 @@
-# BLE 与 GATT 分析（R-RF-09）
+# BLE 与 GATT 分析（R-RF-09，含 R-KALI-095 补写）
 
-- 服务：Bluetooth Low Energy 广播/连接、GATT 服务枚举与授权读写 ｜ 端口：无 IP 端口（BLE 广播与 ATT/GATT over L2CAP） ｜ 动作：BLE 扫描与信息查询、连接/断开、Primary Service/Characteristic 枚举、Handle 读取与授权写入 ｜ 工具：`bluetoothctl`（BlueZ 5.87）、`gatttool`（BlueZ 5.87，已弃用但可用）、`btlejack`（文档核对） ｜ 适用系统与版本：Linux + BlueZ 5.87；本地 WSL2 无蓝牙/SDR 嗅探适配器；`gatttool --help` 与 `bluetoothctl` 帮助已核对 ｜ 前提：仅限授权自有 BLE 外设；GATT 写操作可能改变设备状态或写入持久配置，先读后写并确认可回滚；`btlejack` 需 micro:bit 等受支持嗅探硬件，禁止未授权 jam/hijack ｜ 占位符：`<TIMEOUT_SEC>`、`<DEVICE_MAC>`、`<ADAPTER>`、`<ADDR_TYPE>`、`<HANDLE>`、`<HEX_VALUE>`、`<UUID>` ｜ 证据状态：文档核对
+- 服务：Bluetooth Low Energy 广播/连接、GATT 服务枚举与授权读写 ｜ 端口：无 IP 端口（BLE 广播与 ATT/GATT over L2CAP） ｜ 动作：BLE 扫描与信息查询、连接/断开、bluetoothctl GATT 菜单枚举/选中/读取与授权写入、gatttool Primary Service/Characteristic 枚举与读写 ｜ 工具：`bluetoothctl`（BlueZ 5.87/5.88，含 GATT 子菜单）、`gatttool`（BlueZ 5.87，已弃用但可用）、`btlejack`（文档核对） ｜ 适用系统与版本：Linux + BlueZ 5.87/5.88（原 `gatttool` 条目按 5.87；GATT 菜单按 5.87/5.88 文档/源码核对）；本地 WSL2 无蓝牙/SDR 嗅探适配器，本机 `bluetoothctl` 5.72 且 `bluetoothd` 未运行；`gatttool --help` 与原 `bluetoothctl` 帮助已核对 ｜ 前提：仅限授权自有 BLE 外设；GATT 写操作或 WriteValue 可能改变设备状态或写入持久配置，先读后写、备份原值并确认可回滚；`bluetoothctl` GATT 选中状态只在当前交互进程有效；`btlejack` 需 micro:bit 等受支持嗅探硬件，禁止未授权 jam/hijack ｜ 占位符：`<TIMEOUT_SEC>`、`<DEVICE_MAC>`、`<ADAPTER>`、`<ADDR_TYPE>`、`<HANDLE>`、`<HEX_VALUE>`、`<ATTRIBUTE_PATH>`、`<UUID>` ｜ 证据状态：文档核对（含 R-KALI-095 补写）
 
 ## BLE 扫描与连接
 
@@ -19,6 +19,35 @@
 `bluetoothctl --timeout <TIMEOUT_SEC> disconnect <DEVICE_MAC>`
 条件：测试完成或需要释放连接以便重新枚举 GATT 时使用。
 作用：断开指定设备；完成后核对 `info` 的 Connected 状态，避免残留连接占用外设。
+
+## bluetoothctl GATT 菜单枚举与读写（R-KALI-095 补写）
+
+BlueZ 5.87/5.88 的 `bluetoothctl` 提供 `gatt` 子菜单：非交互模式每次调用都是独立进程，只适合 `gatt.list-attributes`/`gatt.attribute-info` 这类单次查询；`select-attribute` 的选中状态只在当前 `bluetoothctl` 进程有效，不能拆成多条 `bluetoothctl --timeout` 调用串联。需要选择后读取/写入时进入交互会话，先确认目标已连接并成为当前设备（在会话内 `connect <DEVICE_MAC>` 成功，或目标已连接后启动交互会话），再用 `menu gatt` 或主菜单的 `gatt.` 点号前缀（如 `gatt.list-attributes`）。`select-attribute` 接受 `list-attributes` 输出中的 D-Bus 属性对象路径（或 UUID；源码不按裸 Handle 匹配）；`read`/`write` 只作用于已选中的 Characteristic/Descriptor。
+
+`bluetoothctl --timeout <TIMEOUT_SEC> gatt.list-attributes <DEVICE_MAC>`
+条件：目标 BLE 设备已在 BlueZ 对象列表中且已连接、完成 GATT 服务解析，需要非交互单次列出 Service/Characteristic/Descriptor 时使用；`<TIMEOUT_SEC>` 取小值限制等待；`local` 只列本机注册服务。
+作用：等待 BlueZ 对象加载后输出 `Primary Service (Handle 0x....)`、`Secondary Service (Handle 0x....)`、`Characteristic (Handle 0x....)`、`Descriptor (Handle 0x....)` 及各自的 D-Bus 对象路径与 UUID（16-bit 标准 UUID 会附带名称）；设备未连接或服务未解析时可能为空；`--timeout` 到期退出。
+`bluetoothctl`
+条件：需要交互执行 `connect`/`menu gatt`/`select-attribute`/`read`/`write` 并在同一进程保留选中状态时使用；需系统 D-Bus 与 `bluetoothd` 运行且有可用控制器。
+作用：进入交互提示符；`bluetoothd` 未运行时会停在 `Waiting to connect to bluetoothd...`，无可用控制器时命令报 `No default controller available`；`quit`/`exit` 退出会话。
+`menu gatt`
+条件：已在 `bluetoothctl` 交互会话并准备操作 GATT 属性时使用。
+作用：从主菜单切换到 `gatt` 子菜单并打印 `Menu gatt:` 与命令列表；随后可直接输入 `list-attributes`/`attribute-info`/`select-attribute`/`read`/`write`，`back` 返回主菜单；主菜单也可直接使用 `gatt.list-attributes` 等点号形式；菜单不存在或拼错时报 `Unable find menu with name: ...`。
+`list-attributes <DEVICE_MAC>`
+条件：已在 `gatt` 子菜单，需要枚举指定设备的 GATT 服务、特征与描述符时使用；省略参数使用当前默认设备；目标应已连接且服务已解析。
+作用：输出 `Primary Service`/`Secondary Service`、`Characteristic`、`Descriptor` 的 Handle、对象路径与 UUID；记录目标 Characteristic/Descriptor 的对象路径供 `select-attribute` 使用；设备不存在报 `Device <DEVICE_MAC> not available`，无默认设备且省略参数报 `Missing device address argument`。
+`attribute-info <ATTRIBUTE_PATH>`
+条件：需要查看属性 UUID、Service、Value 缓存、Flags、MTU、Descriptors 等信息时使用；可在交互 `gatt` 菜单中运行，也可非交互用 `bluetoothctl --timeout <TIMEOUT_SEC> gatt.attribute-info <ATTRIBUTE_PATH>` 单次查询；省略参数使用当前选中属性。
+作用：输出 `Service - ...`/`Characteristic - ...`/`Descriptor - ...` 及属性列表，不发起 GATT Read；路径/UUID 找不到时输出 `Attribute <ATTRIBUTE_PATH> not available`，省略参数且未选中时输出 `Missing attribute argument`。
+`select-attribute <ATTRIBUTE_PATH>`
+条件：已在交互会话并连接目标（或启动时目标已连接为当前设备），需要把 Characteristic/Descriptor/Service 设为后续 `read`/`write`/`notify` 目标时使用；参数用 `list-attributes` 输出的对象路径，源码也支持完整 UUID 或 4 位短后缀（如 `2a19`，不带 `0x` 前缀；不是 `Handle 0x...` 数值）。
+作用：在已加载的属性中查找并设为当前选中项，成功时提示符附加属性路径；未连接报 `No device connected`；路径未找到时不切换选中项且通常无错误行；选中状态只在当前 `bluetoothctl` 进程有效，退出即失效。
+`read [offset]`
+条件：已在交互会话用 `select-attribute` 选中可读的 Characteristic/Descriptor，需要读取当前值或从指定字节偏移读取（可选，默认 0）时使用。
+作用：调用 ReadValue；先输出 `Attempting to read <ATTRIBUTE_PATH>`，成功后以十六进制字节和 ASCII 预览显示值（空值无 hexdump）；未选中报 `No attribute selected`，选中 Service 或偏移非法时输出 `Unable to read attribute <ATTRIBUTE_PATH>`/`Invalid offload: ...`（上游源码拼写），设备拒绝读或需要认证时报 `Failed to read: ...`。
+`write "<HEX_VALUE>" [offset] [type]`
+条件：已在交互会话选中授权可写且已备份原值的 Characteristic/Descriptor；`<HEX_VALUE>` 为空格分隔的字节串，每字节写 `0xNN` 或十进制 0–255，整体加引号；可选字节偏移（默认 0）与类型 `request`/`command`/`reliable`（默认 `request`）；不要写未授权设备。
+作用：调用 WriteValue；先输出 `Attempting to write <ATTRIBUTE_PATH>`，成功无独立成功行（需用 `read` 回读设备侧值核对），失败输出 `Failed to write: ...`；未选中报 `No attribute selected`；源码用 `strtol(...,0)` 逐字节解析，未加 `0x` 且含 A–F 的十六进制（如手册示例中的 `6C`）会报 `Invalid value at index ...`，且解析失败后仍会进入 WriteValue 调用路径，需立即修正并回读确认。
 
 ## gatttool 服务与特征枚举
 
@@ -76,26 +105,32 @@
 
 ## 预期输出与失败分支
 
-BLE 设备常使用随机地址与广播地址类型（public/random），同一设备在不同时间可能呈现不同地址；只凭 `devices` 列表里的 MAC 无法稳定识别，应结合广播名称、服务 UUID、RSSI 与授权清单核对。`gatttool` 已被 BlueZ 标记为弃用，旧版本对随机地址、MTU 和某些通知/写入语义支持有限；读取结果为十六进制原始值，不能直接把一个 Handle 的值当作可写配置。写操作前先备份原值、确认属性权限（read/write/notify/indicate）和是否需要在设备端确认；有些写入会永久改变传感器校准、配对信息或锁状态。
+BLE 设备常使用随机地址与广播地址类型（public/random），同一设备在不同时间可能呈现不同地址；只凭 `devices` 列表里的 MAC 无法稳定识别，应结合广播名称、服务 UUID、RSSI 与授权清单核对。`gatttool` 已被 BlueZ 标记为弃用，旧版本对随机地址、MTU 和某些通知/写入语义支持有限；读取结果为十六进制原始值，不能直接把一个 Handle 的值当作可写配置。写操作前先备份原值、确认属性权限（read/write/notify/indicate）和是否需要在设备端确认；有些写入会永久改变传感器校准、配对信息或锁状态。`bluetoothctl` 的 GATT 菜单同样按每个 Characteristic/Descriptor 的对象路径操作；选中状态只保存在当前交互进程，且 `write` 按源码 `strtol(...,0)` 解析字节序列（不是任意十六进制字符串），与手册示例存在差异，操作前应以 `attribute-info` 核对 Flags、MTU 与值。
 
 - `No default controller available`/`Index list with 0 items`：无蓝牙适配器或未直通；先确认 `bluetoothctl list`、`btmgmt info` 与 USB 设备。
 - `connect` 超时或 `Device not available`：目标未广播、已连接其他主机、随机地址变化、地址类型错误或距离过远；重新短时扫描并核对 `public`/`random`。
 - `Error: Characteristic Write Request failed: Request Not Supported`/`Insufficient Authentication`：特征不支持写或需要配对/加密/授权；不要反复强写，核对设备 GATT 文档与授权。
 - `char-read-uuid` 返回 `Characteristic not found`：UUID 不存在、服务未枚举或目标使用 16-bit/128-bit UUID 格式差异；先用 `primary`/`characteristics` 核对完整 UUID。
 - `gatttool` 报告 `connect error: Connection refused (111)`/`Host is down`：外设拒绝连接、已连接其他中央设备或地址类型不匹配。
+- `No device connected`/`No attribute selected`：`bluetoothctl` GATT 交互会话没有已连接目标或未执行 `select-attribute`；先确认 `connect <DEVICE_MAC>` 成功并保持同一会话，或把 `select-attribute` 放在 `read`/`write` 之前，不能拆成独立 `bluetoothctl --timeout` 调用。
+- `Device <DEVICE_MAC> not available`/`Missing device address argument`/`Attribute <ATTRIBUTE_PATH> not available`/`Missing attribute argument`：设备不在 BlueZ 对象列表、控制器不可用、未连接/服务未解析，或属性路径拼错；先运行 `gatt.list-attributes`/`list-attributes` 核对对象路径，再确认 `info` 与连接状态。
+- `Failed to read: ...`/`Failed to write: ...`/`Unable to read attribute ...`/`Unable to write attribute ...`：所选对象是 Service 而非 Characteristic/Descriptor、属性不接受读/写、需要配对/加密/授权、MTU 或偏移越界；先看 `attribute-info` 的 Flags/MTU，按设备 GATT 文档处理，不要反复强写。
+- `Invalid value at index ...`/`Too much data`/`Invalid offload: ...`：`write` 的字节序列格式或长度错误，或 `read`/`write` 偏移不是 0–65535 的有效数字（`Invalid offload` 为上游源码拼写）；`write` 解析失败后仍可能进入 WriteValue 调用路径，遇到该提示应立即修正输入并用 `read` 回读确认，不能把本次写入当作成功。
+- `Waiting to connect to bluetoothd...`/`Failed to connect to system D-Bus`：系统 D-Bus 或 `bluetoothd` 未运行、无权限或未启动蓝牙服务；交互模式会一直等待，先核对 `systemctl status bluetooth`、`rfkill` 与适配器，不要误以为已执行 GATT 命令。
 - `btlejack` 报设备/固件错误：未连接受支持的 micro:bit 适配器或固件版本不匹配；本机未安装硬件，不要用文档命令替代实测结论。
 - 写操作后外设异常或无法回连：立即停止并尝试恢复备份值；无法恢复时标记为授权设备损坏风险并上报。
 
 ## 对应检测观测
 
 - 目标外设：GATT 读写/通知日志、配对与绑定状态变化、连接间隔与断开事件；自有设备可通过调试日志记录 Handle 访问。
-- 主机 BlueZ 与 HCI：`journalctl -u bluetooth`、`btmon`/HCI snoop 日志、`bluetoothctl` 扫描/连接/配对事件；`gatttool` 进程与命令行审计。
+- 主机 BlueZ 与 HCI：`journalctl -u bluetooth`、`btmon`/HCI snoop 日志、`bluetoothctl` 扫描/连接/配对事件及 GATT 子菜单的 `select-attribute`/`read`/`write` 操作（经 D-Bus 调用 BlueZ GATT 接口）；`bluetoothctl`/`gatttool` 进程与命令行审计，可结合 D-Bus/auditd 记录关联 Handle 读写时间窗。
 - 无线侧：BLE 嗅探或频谱工具可见连接/广播活动，但无硬件时不能由主机日志推断实际射频成功；禁止用被动嗅探收集无关人员设备数据。
 - 端点审计：USB 蓝牙适配器插拔、`gatttool`/`btlejack` 进程、写入前后的配置备份文件；EDR 可关联时间窗。
 - 数据保护：GATT 读取可能包含序列号、校准值、令牌或个人信息，按授权最小化保存，不写入仓库。
 
 ## 来源与许可
 
-- 本机工具核对：`bluetoothctl --version/--help`（BlueZ 5.87）、`gatttool --help`（BlueZ 5.87：`-i`、`-b`、`-t`、`-I` 与 GATT 参数）；本机无蓝牙适配器（2026-12-23，WSL2）。
+- 本机工具核对（2026-12-23 原卡记录）：`bluetoothctl --version/--help`、`gatttool --help`（BlueZ 5.87：`-i`、`-b`、`-t`、`-I` 与 GATT 参数）；本机 WSL2 无蓝牙适配器。2026-12-29 复核本机 WSL2 `bluetoothctl --version` 为 5.72、`bluetoothd` 未运行（交互停在 `Waiting to connect to bluetoothd...`）。
 - 来源文档：BlueZ 5.87 `gatttool`/`bluetoothctl` 文档、btlejack 上游项目文档、Bluetooth SIG GATT/ATT 规范公开说明。
-- 许可：BlueZ 为 GPL-2.0；btlejack 按其上游仓库许可；本卡文字与组织采用 MIT。仅用于授权自有 BLE 设备与隔离靶场。
+- 来源（R-KALI-095 补写）：BlueZ 5.87/5.88 `doc/bluetoothctl-gatt.rst`（GATT 子菜单命令、参数与示例）、`doc/bluetoothctl.rst`（`--timeout` 非交互模式与菜单入口）、`client/main.c`（`gatt_menu` 命令表、`cmd_list_attributes`/`cmd_select_attribute`/`cmd_attribute_info`/`cmd_read`/`cmd_write` 及错误串）、`client/gatt.c`（属性列表格式、`gatt_select_attribute` 匹配、`str2bytearray` 字节解析、ReadValue/WriteValue 回调）、`src/shared/shell.c`（`menu` 与 `gatt.` 前缀子菜单调度、`--timeout` 行为），<https://github.com/bluez/bluez/tree/5.88>、<https://github.com/bluez/bluez/blob/5.88/client/gatt.c>；取得 2026-12-29；补写为文档/源码核对，未执行 GATT 读写。
+- 许可：BlueZ 工具源码为 GPL-2.0-or-later（`client/main.c`/`client/gatt.c`），`src/shared/shell.c` 为 LGPL-2.1-or-later，手册为 LGPL；btlejack 按其上游仓库许可；本卡文字与组织采用 MIT。仅用于授权自有 BLE 设备与隔离靶场。
