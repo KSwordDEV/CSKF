@@ -1,0 +1,52 @@
+# 拆解注释索引：strongSwan IKEv2 与 IPsec 策略边界
+
+本目录包含五篇逐段拆解注释，对 strongSwan 标签 `6.2.0`（annotated tag 对象 `97558d29aaa7c04c2ee185dce25d5c320970cb6b`，解引用提交 `c9ee45a62acdf39abc0a4a8935d18e67901b8a00`，提交日期 2026-12-07）的构建与配置元数据、IKEv2 消息编码与负载、任务状态机与认证、IKE_SA 与 CHILD_SA 及内核策略与数据面、charon 守护进程与凭据提案做原文节选和导读。五篇共 120 处节选，覆盖 80 个归档文件，全部节选由构建脚本从 `上游原文/strongswan-6.2.0/` 按 1-based 闭区间逐行抽取，未改动任何字符。全部内容为静态阅读，未安装、未编译、未启动或执行 strongSwan、charon、starter、swanctl、libipsec 或任何依赖，未运行任何 IKE 协商、内核策略安装、脚本或测试，所有结论未执行、未实测。
+
+## 篇目与对应上游
+
+| 篇目 | 节选数 | 覆盖文件数 | 覆盖文件与行号范围 |
+| --- | --- | --- | --- |
+| [01-构建元数据配置与连接加载注释.md](01-构建元数据配置与连接加载注释.md) | 26 | 21 | `COPYING` L1-L7（节选 1-7）<br>`LICENSE` L18-L36（节选 18-36）<br>`Makefile.am` L1-L20（节选 1-20）<br>`NEWS` L1-L30（节选 1-30）<br>`README.md` L1-L13（节选 1-13）<br>`SECURITY.md` L9-L28（节选 9-28）<br>`conf/options/charon.opt` L236-L440（节选 236-258、409-440）<br>`conf/plugins/kernel-netlink.opt` L1-L12（节选 1-12）<br>`conf/plugins/socket-default.opt` L1-L17（节选 1-17）<br>`conf/strongswan.conf.5.head.in` L18-L45（节选 18-45）<br>`conf/strongswan.conf.5.tail.in` L406-L440（节选 406-440）<br>`configure.ac` L20-L30（节选 20-30）<br>`man/ipsec.conf.5.in` L134-L1173（节选 134-175、1134-1173）<br>`man/ipsec.secrets.5.in` L34-L66（节选 34-66）<br>`src/libcharon/config/child_cfg.c` L274-L330（节选 274-330）<br>`src/libcharon/config/ike_cfg.c` L602-L655（节选 602-655）<br>`src/libcharon/config/peer_cfg.c` L393-L450（节选 393-450）<br>`src/libstrongswan/settings/settings.c` L556-L1010（节选 556-600、969-1010）<br>`src/libstrongswan/settings/settings_parser.y` L59-L255（节选 59-100、211-255）<br>`src/starter/confread.c` L35-L755（节选 35-80、700-755）<br>`src/swanctl/commands/load_conns.c` L29-L80（节选 29-80） |
+| [02-IKEv2消息编码与负载注释.md](02-IKEv2消息编码与负载注释.md) | 24 | 16 | `src/libcharon/encoding/generator.c` L47-L88（节选 47-88）<br>`src/libcharon/encoding/message.c` L41-L3099（节选 41-74、126-153、2660-2700、3050-3099）<br>`src/libcharon/encoding/message.h` L40-L90（节选 40-90）<br>`src/libcharon/encoding/parser.c` L93-L410（节选 93-122、366-410）<br>`src/libcharon/encoding/parser.h` L32-L77（节选 32-77）<br>`src/libcharon/encoding/payloads/delete_payload.c` L168-L205（节选 168-205）<br>`src/libcharon/encoding/payloads/encrypted_payload.c` L572-L660（节选 572-613、615-660）<br>`src/libcharon/encoding/payloads/id_payload.c` L163-L193（节选 163-193）<br>`src/libcharon/encoding/payloads/ike_header.c` L30-L79（节选 30-79）<br>`src/libcharon/encoding/payloads/ike_header.h` L33-L110（节选 33-62、63-110）<br>`src/libcharon/encoding/payloads/notify_payload.c` L441-L583（节选 441-482、540-570、574-583）<br>`src/libcharon/encoding/payloads/proposal_substructure.c` L326-L375（节选 326-375）<br>`src/libcharon/encoding/payloads/sa_payload.c` L160-L195（节选 160-195）<br>`src/libcharon/encoding/payloads/traffic_selector_substructure.c` L107-L155（节选 107-155）<br>`src/libcharon/encoding/payloads/transform_substructure.c` L138-L165（节选 138-165）<br>`src/libcharon/encoding/payloads/ts_payload.c` L124-L147（节选 124-147） |
+| [03-IKEv2任务状态机与认证注释.md](03-IKEv2任务状态机与认证注释.md) | 22 | 11 | `src/libcharon/sa/ikev2/authenticators/psk_authenticator.c` L126-L190（节选 126-190）<br>`src/libcharon/sa/ikev2/authenticators/pubkey_authenticator.c` L600-L618（节选 600-618）<br>`src/libcharon/sa/ikev2/keymat_v2.c` L736-L787（节选 736-787）<br>`src/libcharon/sa/ikev2/task_manager_v2.c` L371-L1925（节选 371-440、1618-1680、1711-1769、1856-1925）<br>`src/libcharon/sa/ikev2/task_manager_v2.h` L25-L47（节选 25-47）<br>`src/libcharon/sa/ikev2/tasks/child_create.c` L38-L870（节选 38-74、616-680、698-750、818-870）<br>`src/libcharon/sa/ikev2/tasks/child_rekey.c` L560-L600（节选 560-600）<br>`src/libcharon/sa/ikev2/tasks/ike_auth.c` L406-L1704（节选 406-459、488-545、1484-1532、1655-1704）<br>`src/libcharon/sa/ikev2/tasks/ike_init.c` L33-L1175（节选 33-90、822-895、1107-1175）<br>`src/libcharon/sa/ikev2/tasks/ike_mobike.c` L26-L78（节选 26-78）<br>`src/libcharon/sa/ikev2/tasks/ike_rekey.c` L364-L406（节选 364-406） |
+| [04-IKE与CHILD_SA内核策略及数据面注释.md](04-IKE与CHILD_SA内核策略及数据面注释.md) | 24 | 14 | `src/_updown/_updown.in` L157-L220（节选 157-220）<br>`src/libcharon/kernel/kernel_interface.c` L370-L430（节选 370-430）<br>`src/libcharon/kernel/kernel_interface.h` L59-L86（节选 59-86）<br>`src/libcharon/kernel/kernel_ipsec.h` L176-L225（节选 176-225）<br>`src/libcharon/sa/child_sa.c` L965-L1540（节选 965-1024、1488-1540）<br>`src/libcharon/sa/ike_sa.c` L540-L2559（节选 540-600、905-975、2410-2469、2510-2559）<br>`src/libcharon/sa/ike_sa.h` L355-L396（节选 355-396）<br>`src/libcharon/sa/ike_sa_manager.c` L805-L2275（节选 805-853、1395-1432、2208-2275）<br>`src/libcharon/sa/trap_manager.c` L26-L595（节选 26-68、205-270、529-595）<br>`src/libipsec/esp_context.c` L27-L74（节选 27-74）<br>`src/libipsec/esp_packet.c` L144-L283（节选 144-210、227-283）<br>`src/libipsec/ipsec_policy.c` L92-L135（节选 92-135）<br>`src/libipsec/ipsec_processor.c` L92-L150（节选 92-150）<br>`src/libipsec/ipsec_sa_mgr.c` L28-L501（节选 28-67、450-501） |
+| [05-charon守护进程凭据与提案注释.md](05-charon守护进程凭据与提案注释.md) | 24 | 18 | `src/charon/charon.c` L41-L456（节选 41-65、186-240、415-456）<br>`src/libcharon/bus/bus.c` L454-L485（节选 454-485）<br>`src/libcharon/bus/listeners/file_logger.c` L295-L345（节选 295-345）<br>`src/libcharon/daemon.c` L169-L850（节选 169-202、798-850）<br>`src/libcharon/daemon.h` L203-L231（节选 203-231）<br>`src/libcharon/network/receiver.c` L322-L714（节选 322-400、488-543、683-714）<br>`src/libcharon/network/sender.c` L93-L136（节选 93-136）<br>`src/libcharon/network/socket_manager.c` L58-L95（节选 58-95）<br>`src/libcharon/processing/jobs/process_message_job.c` L46-L86（节选 46-86）<br>`src/libcharon/sa/eap/eap_method.h` L37-L92（节选 37-92）<br>`src/libstrongswan/credentials/auth_cfg.c` L1099-L1149（节选 1099-1149）<br>`src/libstrongswan/credentials/certificates/certificate.h` L38-L82（节选 38-82）<br>`src/libstrongswan/credentials/certificates/x509.h` L28-L85（节选 28-85）<br>`src/libstrongswan/credentials/credential_manager.c` L30-L848（节选 30-47、801-848）<br>`src/libstrongswan/credentials/keys/signature_params.c` L412-L447（节选 412-447）<br>`src/libstrongswan/crypto/key_exchange.c` L700-L715（节选 700-715）<br>`src/libstrongswan/crypto/proposal/proposal.c` L706-L780（节选 706-780）<br>`src/libstrongswan/crypto/proposal/proposal.h` L30-L90（节选 30-90） |
+| 合计 | 120 | 80 | 五篇合计覆盖 80 个不同归档文件 |
+
+上表中的“覆盖文件与行号范围”先给出该文件在各篇中涉及的完整区间，再在括号内列出具体节选区间；同一文件在不同篇目中若重复出现，按篇目分别统计，合计行的 80 个文件为去重后的数量。节选数量与每篇导语“节选 N 处”以及本表统计一致。所有行号均相对于归档根目录 `上游原文/strongswan-6.2.0/`，不是相对于专题目录。需要直接核对原文时，可按 [上游原文/SHA256SUMS.txt](../上游原文/SHA256SUMS.txt) 校验文件字节。
+
+## 与主文的对应关系
+
+| 注释篇目 | 对应主文章节 | 主要说明的机制 |
+| --- | --- | --- |
+| [01-构建元数据配置与连接加载注释.md](01-构建元数据配置与连接加载注释.md) | 第 3、4、5 章 | `COPYING` 与 `LICENSE` 的许可边界、`configure.ac` 的版本常量与 `Makefile.am` 的构建目录；`strongswan.conf` 手册页的语法与重传默认值、`charon.opt` 与插件 `.opt` 的默认值；`settings.c` 与 `settings_parser.y` 的解析与合并语义、`confread.c` 的 starter 加载、`load_conns.c` 的列表键、`ike_cfg.c`/`child_cfg.c`/`peer_cfg.c` 的配置对象与选择器打分 |
+| [02-IKEv2消息编码与负载注释.md](02-IKEv2消息编码与负载注释.md) | 第 6、7、8 章 | `message.c` 的负载数量上限、消息规则表与分片重组，`parser.c`/`parser.h`/`generator.c` 的解析与生成边界；`ike_header.c`/`ike_header.h` 的头字段、版本常量与交换类型枚举；`notify_payload.c` 的长度校验、`sa_payload.c` 的提案编号、`proposal_substructure.c`/`transform_substructure.c` 的结构校验、`traffic_selector_substructure.c`/`ts_payload.c` 的选择器解析、`encrypted_payload.c` 的解密与解析链、`id_payload.c` 与 `delete_payload.c` 的类型与长度约束 |
+| [03-IKEv2任务状态机与认证注释.md](03-IKEv2任务状态机与认证注释.md) | 第 9、10、11 章 | `task_manager_v2.c` 的重传、解析失败映射、状态拒绝与消息号窗口；`ike_init.c` 的重试上限、DH 组偏好与响应方拒绝路径；`ike_auth.c` 的 peer 配置选择、认证轮次合规与 EAP-only 判定；`pubkey_authenticator.c` 的 keyUsage 检查与 `psk_authenticator.c` 的共享密钥遍历；`child_create.c` 的收窄、模式检查与内核安装，`child_rekey.c` 的碰撞裁决、`ike_rekey.c` 的暂时拒绝、`ike_mobike.c` 的状态字段与 `keymat_v2.c` 的 AUTH 计算 |
+| [04-IKE与CHILD_SA内核策略及数据面注释.md](04-IKE与CHILD_SA内核策略及数据面注释.md) | 第 11、12、13、14 章 | `ike_sa.h` 的状态枚举与 `ike_sa.c` 的证书复核、生存期调度、重定向与重试；`child_sa.c` 的内核 SA 与策略安装；`ike_sa_manager.c` 的半开表、SA 上限与唯一性策略；`trap_manager.c` 的 trap 安装与 acquire；`kernel_interface.h`/`kernel_ipsec.h`/`kernel_interface.c` 的后端能力、策略参数与 reqid 复用；`esp_context.c`/`esp_packet.c`/`ipsec_policy.c`/`ipsec_sa_mgr.c`/`ipsec_processor.c` 的用户态数据面与 `_updown.in` 的脚本参数校验 |
+| [05-charon守护进程凭据与提案注释.md](05-charon守护进程凭据与提案注释.md) | 第 15 章及第 8、10 章的凭据与提案依据 | `charon.c` 的 PID 文件与启动序列，`daemon.h`/`daemon.c` 的线程、端口与脚本执行；`receiver.c` 的 cookie 滞回与接收分流、`sender.c` 的 marker 与延迟、`socket_manager.c` 的错误路径；`bus.c` 的告警分发、`file_logger.c` 的日志文件权限、`process_message_job.c` 的未加密 INFORMATIONAL；`auth_cfg.c` 的身份约束、`credential_manager.c` 的信任链、`certificate.h`/`x509.h` 的类型与标志、`signature_params.c` 的后量子上下文、`eap_method.h` 的接口约定，以及 `proposal.c`/`proposal.h`/`key_exchange.c` 的提案强制项与公钥长度校验 |
+
+主文第 1、2、16 章提供版本、归档取舍、总体架构、检测衔接与缺口；五篇注释分别覆盖主文第 3 至 15 章的核心源码与文档；[检测映射.md](../检测映射.md) 的 C1～C9 把注释中的配置加载、消息校验、握手状态机、证书与 EAP、策略安装、数据面与守护进程行为转成观测方向。
+
+## 使用说明
+
+先读主文对应章节建立机制轮廓，再打开对应注释篇目，按“原文件 `路径` L起-止：”定位到节选代码，随后阅读下方讲解。每处节选的标记行与代码块之间没有空行，代码块由构建脚本从归档原文抽取，行号、字节与内容保持原样；节选区间已避开归档中含上游自带标记词的行。若要在本地复核，建议直接对 `上游原文/strongswan-6.2.0/` 对应文件取相同闭区间比较，不要用编辑器自动格式化后的文本比较。注释中的行号、常量值与分支描述都来自这一固定提交；在阅读 [上游原文/README.md](../上游原文/README.md) 时可以对照分组与体量说明，判断某个源文件是否完整归档。
+
+需要特别留意归档边界与禁用标记词：本专题归档 90 个文件、2,059,815 字节、73,570 行，覆盖根目录元数据、配置样例与手册页、编码框架与负载、任务状态机、SA 与内核接口、连接加载、证书与提案、守护进程与网络、IPsec 数据面与脚本等分组；五篇注释对其中 80 个文件做代表性节选。归档中有 12 个文件共 14 行含有上游自带的禁用标记词，五篇节选均已避开对应行，讲解也未引用原词；逐行登记见 [上游原文/README.md](../上游原文/README.md) 第七节。归档的 90 个文件全部为合法 UTF-8、LF 换行、无 BOM、无 CR、非空、小于 5 MB 且有末尾换行，不存在无末尾换行文件。
+
+## 复验方法
+
+1. 核对归档完整性：`上游原文/SHA256SUMS.txt` 共 90 行、10,602 字节，自身 SHA-256 为 `9fcf451db105f74c3ebee7b1d4534478b373d1c16d0f3f3ef19493d29b803a2b`，首行为 `8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  strongswan-6.2.0/COPYING`，末行为 `edbdff048f358b20a81d4ac672f4d5d9540ea77052268a88c80642b7459288c5  strongswan-6.2.0/src/swanctl/swanctl.c`；在 `上游原文/` 目录下用 `sha256sum -c` 或等价工具校验 90 个路径，应全部通过。
+2. 核对节选原文：对每篇注释中形如“原文件 `路径` L起-止：”的标记，按路径从 `上游原文/strongswan-6.2.0/` 读取 1-based 闭区间，逐行与代码块比较；本专题归档为 LF 换行、无 CR，构建脚本只按同一行区间抽取。
+3. 核对节选数量与索引：五篇导语分别声明 26、24、22、24、24 处，应能在各篇中数出对应数量的“原文件”标记行，并与本页“篇目与对应上游”表的节选数列一致；合计应为 120 处、去重覆盖 80 个归档文件。
+4. 核对格式约束：五篇注释每处标记行后紧接代码围栏，围栏后空行再起讲解；Markdown 自写文件均为 UTF-8 无 BOM、LF 换行、末尾有换行，不含零宽字符；所有自写文档均可在正文找到“静态阅读”“未安装”“未执行”“未实测”四个声明词。
+5. 核对范围边界：本目录不包含任何可执行程序、构建脚本、测试或数据载荷；五篇注释与主文、检测映射中的机制判断均为静态阅读，未安装或运行 strongSwan、charon、starter、swanctl、libipsec 或任何依赖，未执行任何 IKE 握手、策略安装、脚本调用或探测命令，结论未执行、未实测。
+
+<!-- kb-navigation:start -->
+
+- [01-构建元数据配置与连接加载注释.md](01-构建元数据配置与连接加载注释.md)
+- [02-IKEv2消息编码与负载注释.md](02-IKEv2消息编码与负载注释.md)
+- [03-IKEv2任务状态机与认证注释.md](03-IKEv2任务状态机与认证注释.md)
+- [04-IKE与CHILD_SA内核策略及数据面注释.md](04-IKE与CHILD_SA内核策略及数据面注释.md)
+- [05-charon守护进程凭据与提案注释.md](05-charon守护进程凭据与提案注释.md)
+
+<!-- kb-navigation:end -->
