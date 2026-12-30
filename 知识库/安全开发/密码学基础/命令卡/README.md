@@ -35,7 +35,7 @@
 | R-CRY-04 | [证书解析.md](证书解析.md) | `x509 -text`、SAN、有效期、DER/PEM 互转、`verify` | 靶场实测 |
 | R-CRY-05 | [CSR与CA.md](CSR与CA.md) | 自签 CA、CSR、用 CA 签发、链拼接 | 靶场实测 |
 | R-CRY-06 | [TLS连接验证.md](TLS连接验证.md) | `s_client`、SNI、`-showcerts`、`-verify_return_error`、版本不匹配告警 | 靶场实测 |
-| R-CRY-07 | [TLS配置检查.md](TLS配置检查.md) | `-tls1_2`/`-cipher`、sslyze、testssl、sslscan 解读 | 靶场实测 |
+| R-CRY-07 | [TLS配置检查.md](TLS配置检查.md) | `-tls1_2`/`-cipher`、testssl `--full`/`--severity`/`--jsonfile`、sslscan `--show-certificate`/`--xml`、sslyze 默认集/`--json_out` 参数与退出码 | 靶场实测（原卡）；文档核对（R-KALI-159 补写） |
 | R-CRY-08 | [吊销检查.md](吊销检查.md) | CA 吊销、生成 CRL、`verify -crl_check`、OCSP 查询 | 靶场实测（OCSP 文档核对） |
 | R-CRY-09 | [SSH密钥.md](SSH密钥.md) | `ssh-keygen` 密钥、指纹、改口令、known_hosts、SSH 用户证书 | 靶场实测 |
 | R-CRY-10 | [GPG.md](GPG.md) | 密钥生成/导出、加解密、签名验证、对称加密与 S2K | 靶场实测 |
