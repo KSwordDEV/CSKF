@@ -2085,7 +2085,6 @@
 | R-KALI-163 | 服务/数据库/远程访问/TLS/VPN/网络设备 | DHCP/NTP 客户端探测与时间偏差核对 | `dhcping -s <TARGET_IP> -h <CLIENT_MAC>`、`ntpdate -q <TARGET_IP>`、`ntpq -p <TARGET_IP>`（dhcping 需以官方文档核对；yersinia 为交互界面，不按命令行卡硬套） | 知识库/网络流量/网络基础设施攻击面/命令卡/DHCP与NTP客户端探测.md | 新建 | [TMP-K18] DHCP 主动命令在 DHCP 机制卡明确排除；NTP 命令仅文档核对/防守检查卡 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 候选 |
 | R-KALI-164 | 服务/数据库/远程访问/TLS/VPN/网络设备 | MongoDB 交互式 shell 常用命令 | `mongosh --host <TARGET_IP> --port <PORT> -u <USER> -p <PASS> --authenticationDatabase <AUTHDB>` 后 `show dbs`、`show collections`、`db.stats()` | 知识库/数据库/操作命令卡/MongoDB连接.md | 新建 | [TMP-K19] 现卡以 `--eval` 为主，`show dbs` 仅在 README 索引中出现，正文无命令 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 候选 |
 | R-KALI-165 | 服务/数据库/远程访问/TLS/VPN/网络设备 | NoSQLMap 自动化探测与结果核对 | `nosqlmap`（交互菜单入口与目标配置；需以官方文档核对当前 Kali 是否提供及具体子命令） | 知识库/数据库/操作命令卡/NoSQLMap探测.md | 新建 | [TMP-K20] 仅在渗透测试维基原文出现，命令卡零覆盖；标注版本可用性核对 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 候选 |
-| R-KALI-166 | 服务/数据库/远程访问/TLS/VPN/网络设备 | Oracle 监听与 SID 探测 | `nmap -Pn -p 1521 --script oracle-sid-brute <TARGET_IP>`、`oscanner -s <TARGET_IP> -p 1521`、`sidguesser -s <TARGET_IP> -p 1521`（后两项需以官方文档核对是否在 Kali 可用） | 知识库/数据库/操作命令卡/Oracle监听与SID探测.md | 新建 | [TMP-K21] 数据库指纹卡仅列 1521 端口；范围内点名工具无命令卡 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 候选 |
 
 ### K09 AD、Kerberos、凭证与横向（22 项）
 
