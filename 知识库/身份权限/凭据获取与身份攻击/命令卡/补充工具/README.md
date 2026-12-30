@@ -15,7 +15,7 @@
 | R-TOOL-07 | [ligolo-ng.md](ligolo-ng.md) | proxy/agent、`session`/`ifcreate`/`route_add`/`tunnel_start`、stdin 保持 | 靶场实测 |
 | R-TOOL-08 | [chisel.md](chisel.md) | `--socks5` + `11081:socks`、`--auth`、端口转发、`R:` 反连 | 靶场实测 |
 | R-TOOL-09 | [proxychains.md](proxychains.md) | 配置文件、`-f`、链模式、混合协议代理与 HTTP Basic 认证核对、`-N` 非选项纠错、verbose 校验 | 靶场实测（原卡）；文档核对（R-KALI-142 补写） |
-| R-TOOL-10 | [sshuttle与SSH隧道.md](sshuttle与SSH隧道.md) | `-N -L/-R/-D`、`sshuttle` nat 模式与 iptables 规则 | 靶场实测（需 root） |
+| R-TOOL-10 | [sshuttle与SSH隧道.md](sshuttle与SSH隧道.md) | `-N -L/-R/-D`、`sshuttle` nat 模式；`-x` 排除、`--dns`/`--to-ns`、多网段与 `-e` | 靶场实测（需 root）；子网/DNS 为文档核对 |
 | R-TOOL-11 | [frp与gost.md](frp与gost.md) | frps/frpc toml、token 错配、gost http/socks5/tcp/认证 | 靶场实测 |
 | R-TOOL-12 | [DNS隧道.md](DNS隧道.md) | `iodined`/`iodine`、`dnscat2-server`/`dnscat --ping`、stdin 保持 | 靶场实测（需 root 或 CAP_NET_ADMIN） |
 | R-TOOL-13 | [端口复用.md](端口复用.md) | `sslh --ssh/--http`、`iptables -t nat -A OUTPUT -j REDIRECT` | 靶场实测（回环需 OUTPUT 链） |
