@@ -23,7 +23,7 @@
 | R-WEB-19 | [CMS扫描.md](CMS扫描.md) | whatweb/curl 指纹、joomscan Joomla 枚举、droopescan/CMSmap 文档用法 |
 | R-WEB-20 | [wpscan.md](wpscan.md) | wpscan 版本与数据库依赖、WordPress 生成器/REST/插件线索、枚举参数与缺库失败 |
 | R-WEB-21 | [API端点发现.md](API端点发现.md) | API 词表枚举、版本前缀、401/403/404 区分与 Swagger JSON 核对 |
-| R-WEB-22 | [参数枚举.md](参数枚举.md) | arjun 的 GET、POST、JSON 隐藏参数发现 |
+| R-WEB-22 | [参数枚举.md](参数枚举.md) | arjun GET/POST/JSON 隐藏参数；`--headers`/`--passive`/`-i` 批量，paramspider 归档 URL 挖掘与 `-o` 勘误 | 靶场实测；批量/paramspider 为文档核对 |
 | R-WEB-35 | [文件包含.md](文件包含.md) | PHP 本地文件包含、目录遍历、`php://filter` 与日志包含 |
 | R-WEB-49 | [主机与转发头.md](主机与转发头.md) | Host、X-Forwarded-Host、Forwarded、X-Forwarded-For 回显 |
 | R-WEB-52 | [CRLF注入.md](CRLF注入.md) | 响应头 CRLF 注入、双重编码与框架拒绝行为 |
