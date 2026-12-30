@@ -27,7 +27,7 @@
 | R-WEB-07 | [ffuf目录枚举.md](ffuf目录枚举.md) | 目录枚举、状态码过滤、非交互运行 |
 | R-WEB-09 | [gobuster.md](gobuster.md) | `dir` 模式、结果解读、版本差异 |
 | R-WEB-11 | [dirsearch与dirb.md](dirsearch与dirb.md) | `dirsearch` 字典枚举与默认响应过滤 |
-| R-WEB-13 | [whatweb.md](whatweb.md) | 指纹识别、JSON 输出、伪造头误报 |
+| R-WEB-13 | [whatweb.md](whatweb.md) | 默认指纹、`-a` 级别、JSON 输出；`-v` 详细匹配、`-i` 批量、`--log-brief` 与 `-a` 取值勘误 | 靶场实测；详细/批量参数为文档核对 |
 | R-WEB-14 | [手工指纹.md](手工指纹.md) | 响应头与 HTML 特征核对 |
 | R-WEB-16 | [nuclei基础.md](nuclei基础.md) | 基础扫描、模板误报、版本判读 |
 | R-WEB-18 | [nikto.md](nikto.md) | 扫描、交互提示处理、条目含义 |
