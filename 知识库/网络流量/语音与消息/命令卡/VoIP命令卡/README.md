@@ -1,12 +1,13 @@
 # VoIP 命令卡
 
-本目录收录 SIP/VoIP 授权测试命令卡，当前以服务发现、分机枚举与信令抓包核对为主；仅用于授权自有 PBX、隔离靶场或书面授权系统，不针对真实运营商或第三方 SIP 系统测试。
+本目录收录 SIP/VoIP 授权测试命令卡，当前覆盖服务发现、分机枚举、信令抓包核对以及语音 VLAN 与 SCTP 承载探测；仅用于授权自有 PBX、隔离靶场或书面授权系统，不针对真实运营商、办公生产 VLAN 或第三方系统测试。
 
 ## 卡片索引
 
 | 编号 | 卡片 | 主题 | 证据状态 |
 | --- | --- | --- | --- |
 | R-KALI-107 | [SIP服务发现与分机枚举](SIP服务发现与分机枚举.md) | `svmap` 发现 SIP 服务器、`svwar` 枚举分机与认证需求 | 文档核对 |
+| R-KALI-110 | [VoIP二层与SCTP探测](VoIP二层与SCTP探测.md) | nmap/sctpscan SCTP 探测（`-Z` 关闭外发上报）与 voiphopper 语音 VLAN/MAC 变更及清理回滚 | 文档核对 |
 
 ## 相关导航
 
@@ -19,5 +20,6 @@
 <!-- kb-navigation:start -->
 
 - [SIP服务发现与分机枚举.md](SIP服务发现与分机枚举.md)
+- [VoIP二层与SCTP探测.md](VoIP二层与SCTP探测.md)
 
 <!-- kb-navigation:end -->
