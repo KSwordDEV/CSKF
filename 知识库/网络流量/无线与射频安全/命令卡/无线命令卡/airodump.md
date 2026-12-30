@@ -39,7 +39,7 @@
 
 `ls -lh <PREFIX>-01.cap`
 条件：`airodump-ng --write` 以 pcap 格式运行后需要确认捕获文件大小与时间戳时使用。
-作用：aircrack-ng 默认按 `<前缀>-01.cap` 命名输出；使用 `--output-format pcap,csv` 时同时生成同名 `.csv`，`--ivs` 则不生成 `.cap` 而生成 `.ivs`；同前缀任一已知输出后缀的 `NN` 文件已存在时序号递增，实际文件名以目录列表为准。
+作用：aircrack-ng 默认按 `<PREFIX>-01.cap` 命名输出；使用 `--output-format pcap,csv` 时同时生成同名 `.csv`，`--ivs` 则不生成 `.cap` 而生成 `.ivs`；同前缀任一已知输出后缀的 `NN` 文件已存在时序号递增，实际文件名以目录列表为准。
 `ls -lh <PREFIX>-01.ivs`
 条件：`airodump-ng --ivs -w <PREFIX>` 运行后需要确认 IVS 捕获文件是否创建及大小时使用。
 作用：`--ivs` 写出 IVS2 格式文件，首个文件为 `<PREFIX>-01.ivs`；该格式只保存 IV/必要元数据，供 aircrack-ng 等 IVS 工具使用，不是 pcap，`tshark -r` 不能直接解析；若同前缀已有 `-01` 等已知输出文件，实际序号会递增。
