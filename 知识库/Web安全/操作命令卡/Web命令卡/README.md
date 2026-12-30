@@ -40,7 +40,7 @@
 | R-WEB-39 | [Java反序列化.md](Java反序列化.md) | ysoserial 链与依赖、URLDNS/CommonsCollections1 载荷、序列化头与上传验证 |
 | R-WEB-40 | [DotNet反序列化.md](DotNet反序列化.md) | ViewState 提取与二进制头、ysoserial.net Mono 分支与 Windows 依赖限制 |
 | R-WEB-41 | [PHP反序列化.md](PHP反序列化.md) | phpggc 链与版本、serialized/base64/URL/phar 输出、`phar.readonly` 与良性类触发 |
-| R-WEB-42 | [JWT测试.md](JWT测试.md) | 获取/解码令牌、篡改声明、`alg: none` 与角色端点校验 |
+| R-WEB-42 | [JWT测试.md](JWT测试.md) | 获取/解码令牌、篡改声明、`alg: none`；jwt_tool `-M pb`/`-C`/`-X a`/`-X k` 与 kid 注入 | 靶场实测；jwt_tool 为文档核对 |
 | R-WEB-43 | [JWT密钥爆破.md](JWT密钥爆破.md) | hashcat 16500 字典验证、`--show`、Python HMAC 复核与 OpenCL 失败分支 |
 | R-WEB-44 | [OAuth与OIDC检查.md](OAuth与OIDC检查.md) | OIDC 元数据、JWKS、授权跳转及 redirect_uri/response_type/state 校验 |
 | R-WEB-45 | [SAML检查.md](SAML检查.md) | SAML 元数据、证书、断言解码、有效期/受众/属性与 Signature 位置检查 |
