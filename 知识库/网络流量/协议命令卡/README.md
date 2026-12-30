@@ -13,7 +13,7 @@
 
 | 命令卡 | 覆盖任务 | 要点 |
 | --- | --- | --- |
-| [tcpdump基础.md](tcpdump基础.md) | R-PROTO-01 | 接口/权限、写 pcap、读 pcap、计数与解析错误 |
+| [tcpdump基础.md](tcpdump基础.md) | R-PROTO-01 | 接口/权限、写读 pcap、计数排错；`-X`/`-XX` 载荷、`-l`/`-U` 缓冲、`-e` 链路头、`-Z` 降权与 `-w -` 管道 |
 | [BPF过滤.md](BPF过滤.md) | R-PROTO-02 | host/port/portrange、TCP flags、载荷匹配、`-d` 调试 |
 | [抓包轮转.md](抓包轮转.md) | R-PROTO-03 | `-C`/`-G`/`-W`/`-z`、SSH 远程抓包、editcap/mergecap |
 | [tshark读取.md](tshark读取.md) | R-PROTO-04 | `-r`、`-Y`、`-q -z io,phs/conv/endpoints/http` |
