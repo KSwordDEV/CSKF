@@ -20,6 +20,7 @@
 | R-REC-12 | [凭据位置搜索.md](凭据位置搜索.md) | `cmdkey /list`、PSReadLine 历史、`.ssh`/`.aws`、`/etc/shadow` 权限前提与超时 | 靶场实测 |
 | R-REC-13 | [云凭证位置.md](云凭证位置.md) | IMDS 超时判读、`aws sts get-caller-identity`/`aws configure list`、CLI 凭证路径与 docker.sock | 靶场实测 |
 | R-REC-14 | [证据保存.md](证据保存.md) | UTC 时间戳文件头、SHA-256 清单与篡改校验、两系统时区对齐 | 靶场实测 |
+| R-KALI-155 | [明文远程服务.md](明文远程服务.md) | Telnet/FTP 明文登录与只读探查、`lftp` 与 `tftp`/`atftp` 下载参数和退出码核对 | 文档核对（R-KALI-155） |
 
 ## 相关
 
