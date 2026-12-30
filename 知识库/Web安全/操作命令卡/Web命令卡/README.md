@@ -15,7 +15,7 @@
 | R-WEB-04 | [curl代理与TLS.md](curl代理与TLS.md) | `--resolve`、代理请求行、`--http1.0`、限速超时、自签证书与 `--cacert` |
 | R-WEB-05 | [原始HTTP报文.md](原始HTTP报文.md) | 自定义头与重复头、分块请求、路径/请求目标、重复 CL/obs-fold、TLS 原始报文、`--raw` 与 trace 边界 |
 | R-WEB-06 | [下载与替代工具.md](下载与替代工具.md) | wget 递归限速下载、httpie GET/POST 与下载保存 |
-| R-WEB-08 | [ffuf主机与参数.md](ffuf主机与参数.md) | Host 虚拟主机枚举、JSON 字段名枚举与 jq 提取 |
+| R-WEB-08 | [ffuf主机与参数.md](ffuf主机与参数.md) | Host 虚拟主机枚举、JSON 字段名枚举与 jq 提取；非 GET 方法与 JSON 值探测、405/`-mc` 与基线过滤判读（文档核对） |
 | R-WEB-10 | [feroxbuster.md](feroxbuster.md) | 递归扫描、状态码白名单/黑名单、JSON Lines 结果 |
 | R-WEB-12 | [字典选择.md](字典选择.md) | SecLists raft 分类与计数、按长度裁剪、ffuf 扩展名与 JSON 结果 |
 | R-WEB-15 | [WAF识别.md](WAF识别.md) | wafw00f 通用检测、路径探测与请求计数；补写 `-a` 多签名、`-i` 批量输入与 `-o`/`-f` 导出（补写部分文档核对） |
