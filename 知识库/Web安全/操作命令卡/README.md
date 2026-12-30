@@ -25,7 +25,7 @@
 | R-WEB-02 | [curl认证与Cookie.md](curl认证与Cookie.md) | Basic 认证成功/失败、Cookie 保存与复用 |
 | R-WEB-03 | [curl数据提交.md](curl数据提交.md) | 表单、JSON、multipart 上传 |
 | R-WEB-07 | [ffuf目录枚举.md](ffuf目录枚举.md) | 目录枚举、状态码过滤、非交互运行 |
-| R-WEB-09 | [gobuster.md](gobuster.md) | `dir` 模式、结果解读、版本差异 |
+| R-WEB-09 | [gobuster.md](gobuster.md) | `dir`/`vhost` 枚举；`dns -do`、`fuzz` 的 FUZZ 与 `-b`、`s3`/`gcs` 桶枚举及 `-d`/`-x` 勘误 | 靶场实测；扩展模式为文档核对 |
 | R-WEB-11 | [dirsearch与dirb.md](dirsearch与dirb.md) | `dirsearch` 字典枚举与默认响应过滤 |
 | R-WEB-13 | [whatweb.md](whatweb.md) | 指纹识别、JSON 输出、伪造头误报 |
 | R-WEB-14 | [手工指纹.md](手工指纹.md) | 响应头与 HTML 特征核对 |
