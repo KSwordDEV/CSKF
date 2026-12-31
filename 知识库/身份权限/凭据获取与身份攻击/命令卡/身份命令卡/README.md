@@ -29,6 +29,7 @@
 | R-IDN-22 | [会话检查.md](会话检查.md) | Cookie 属性、固定会话、登出后失效与 Cookie 复用检查 | 靶场实测 |
 | R-IDN-23 | [Linux认证配置.md](Linux认证配置.md) | `passwd -S`/`chage`、shadow 权限、PAM 堆栈、faillock、SSSD 与 `sshd -T/-t` | 靶场实测 |
 | R-IDN-24 | [身份日志读取.md](身份日志读取.md) | 4624/4625/4768/4769/4776/5136 的 wevtutil/Get-WinEvent 读取与字段关联 | 文档核对（非提权拒绝分支实测） |
+| R-KALI-183 | [证书身份提权与PassTheCert.md](证书身份提权与PassTheCert.md) | PassTheCert C#/Python 与 `certipy-ad auth -ldap-shell` 的 Schannel 证书认证、提权与恢复、RBCD、加机器账户及证书映射失败边界 | 文档核对 |
 
 ## 相关
 
@@ -41,6 +42,7 @@
 ## 来源与许可
 
 - dig 9.20.31、nmap 7.991、ldapsearch 2.6.14、nxc、rpcclient、smbmap 实测；Impacket 0.13.1、Certipy v5.1.0、Responder 3.x、Hashcat 7.1.2、FreeRDP 3.32.2 与 Windows PowerShell 7.4.15 以本机帮助和失败分支核对；工具许可按各自上游仓库。
+- `证书身份提权与PassTheCert.md`（R-KALI-183，`文档核对`）依据 AlmondOffSec/PassTheCert 提交 `b210d0f16e`（Apache-2.0）的 C#/Python README 与源码、Certipy v5.1.0（MIT）`auth`/`cert` 解析器及 KB5014754 证书映射说明整理，未在真实域控运行工具或使用真实证书。
 
 <!-- kb-navigation:start -->
 
@@ -66,6 +68,7 @@
 - [委派查询.md](委派查询.md)
 - [票据申请与转换.md](票据申请与转换.md)
 - [组成员枚举.md](组成员枚举.md)
+- [证书身份提权与PassTheCert.md](证书身份提权与PassTheCert.md)
 - [身份日志读取.md](身份日志读取.md)
 
 <!-- kb-navigation:end -->
