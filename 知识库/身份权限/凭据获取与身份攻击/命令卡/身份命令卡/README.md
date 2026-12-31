@@ -29,6 +29,7 @@
 | R-IDN-22 | [会话检查.md](会话检查.md) | Cookie 属性、固定会话、登出后失效与 Cookie 复用检查 | 靶场实测 |
 | R-IDN-23 | [Linux认证配置.md](Linux认证配置.md) | `passwd -S`/`chage`、shadow 权限、PAM 堆栈、faillock、SSSD 与 `sshd -T/-t` | 靶场实测 |
 | R-IDN-24 | [身份日志读取.md](身份日志读取.md) | 4624/4625/4768/4769/4776/5136 的 wevtutil/Get-WinEvent 读取与字段关联 | 文档核对（非提权拒绝分支实测） |
+| R-KALI-181 | [子域信任提升到父域.md](子域信任提升到父域.md) | `impacket-getST` 跨域 referral TGT、`impacket-raiseChild` ExtraSids 金色票据、`-targetRID`/`-target-exec` 与信任边界 | 文档核对 |
 
 ## 相关
 
@@ -41,6 +42,7 @@
 ## 来源与许可
 
 - dig 9.20.31、nmap 7.991、ldapsearch 2.6.14、nxc、rpcclient、smbmap 实测；Impacket 0.13.1、Certipy v5.1.0、Responder 3.x、Hashcat 7.1.2、FreeRDP 3.32.2 与 Windows PowerShell 7.4.15 以本机帮助和失败分支核对；工具许可按各自上游仓库。
+- `子域信任提升到父域.md`（R-KALI-181，`文档核对`）依据 Impacket 0.13.1（tag `impacket_0_13_1`，提交 `c456746d`）的 `raiseChild.py`/`getST.py` 源码与 Kali `impacket-scripts 1.10` 包装器核对，未在真实父子域运行或读取真实哈希。
 
 <!-- kb-navigation:start -->
 
@@ -63,6 +65,7 @@
 - [域信任.md](域信任.md)
 - [域控发现.md](域控发现.md)
 - [域账户与SPN.md](域账户与SPN.md)
+- [子域信任提升到父域.md](子域信任提升到父域.md)
 - [委派查询.md](委派查询.md)
 - [票据申请与转换.md](票据申请与转换.md)
 - [组成员枚举.md](组成员枚举.md)
