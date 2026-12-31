@@ -22,7 +22,7 @@
 | R-IDN-15 | [DCSync.md](DCSync.md) | 复制权限核对、`secretsdump -just-dc`、Kerberos/哈希认证与 4662 检测 | 文档核对 |
 | R-IDN-16 | [RBCD.md](RBCD.md) | `ms-DS-MachineAccountQuota`、addcomputer、rbcd 读写/清理与 getST | 文档核对 |
 | R-IDN-17 | [ShadowCredentials.md](ShadowCredentials.md) | `msDS-KeyCredentialLink` 基线、`shadow auto`、PFX 认证与清理 | 文档核对 |
-| R-IDN-18 | [令牌模拟.md](令牌模拟.md) | `runas /netonly`、`whoami /priv`、Mimikatz 令牌与 Invoke-Command | 文档核对 |
+| R-IDN-18 | [令牌模拟.md](令牌模拟.md) | `runas /netonly`、`whoami /priv`、Mimikatz 令牌、`klist` 与 `kerberos::list/ptt/purge`、`sekurlsa::tickets`（R-KALI-187 补写） | 文档核对；文档核对（R-KALI-187 补写） |
 | R-IDN-19 | [哈希传递.md](哈希传递.md) | nxc SMB/WinRM/LDAP/MSSQL、Impacket 与 FreeRDP Restricted Admin | 文档核对 |
 | R-IDN-20 | [OIDC配置检查.md](OIDC配置检查.md) | OIDC discovery、JWKS 字段、授权跳转与 invalid_grant/state/redirect_uri 分支 | 靶场实测 |
 | R-IDN-21 | [SAML解析.md](SAML解析.md) | 元数据 EntityID/NameIDFormat/SSO 地址、证书、断言字段与有效期 | 靶场实测 |
@@ -41,6 +41,7 @@
 ## 来源与许可
 
 - dig 9.20.31、nmap 7.991、ldapsearch 2.6.14、nxc、rpcclient、smbmap 实测；Impacket 0.13.1、Certipy v5.1.0、Responder 3.x、Hashcat 7.1.2、FreeRDP 3.32.2 与 Windows PowerShell 7.4.15 以本机帮助和失败分支核对；工具许可按各自上游仓库。
+- `令牌模拟.md` 的 R-KALI-187 补写（`文档核对`）依据 Mimikatz master 提交 `7663c7ca`（2026-12-12，源码文件头标注 CC BY 4.0）的 `kerberos`/`sekurlsa`/`token` 模块源码、官方 wiki 与 Microsoft Learn `klist` 文档核对，未运行 Mimikatz 或注入票据。
 
 <!-- kb-navigation:start -->
 
