@@ -13,7 +13,7 @@
 | R-WIN-03 | [impacket-WMIExec](impacket-WMIExec.md) | 通过 `Win32_Process.Create` 远程执行、SMB 输出回读、半交互与静默/编码选项 | `impacket-wmiexec`、`wevtutil` | 文档核对 |
 | R-WIN-04 | [impacket-ATExec](impacket-ATExec.md) | 通过任务计划 RPC 创建随机任务、读取 `%windir%\Temp` 输出、删除任务与残留核对 | `impacket-atexec`、`schtasks`、`Get-ScheduledTask` | 文档核对 |
 | R-WIN-05 | [impacket-DCOMExec](impacket-DCOMExec.md) | 通过 `ShellWindows`、`ShellBrowserWindow`、`MMC20` 三个 DCOM 对象远程执行与输出回读 | `impacket-dcomexec` | 文档核对 |
-| R-WIN-06 | [WinRM](WinRM.md) | WinRM 端点探测、PowerShell Remoting/WinRS、Evil-WinRM 口令与哈希登录语法、WinRM 日志 | `Test-WSMan`、`New-PSSession`、`Invoke-Command`、`winrs`、`evil-winrm`、`wevtutil` | 靶场实测 |
+| R-WIN-06 | [WinRM](WinRM.md) | WinRM 端点探测、PowerShell Remoting/WinRS、Evil-WinRM 口令/哈希/脚本加载/证书/Kerberos 登录语法、WinRM 日志 | `Test-WSMan`、`New-PSSession`、`Invoke-Command`、`winrs`、`evil-winrm`、`nxc`、`wevtutil` | 靶场实测；文档核对（R-KALI-174 补写） |
 | R-WIN-07 | [WMI](WMI.md) | WMIC/CIM 查询、`Win32_Process.Create` 本地与远程调用、Impacket WMI 执行语法、WMI 活动日志 | `wmic`、`Invoke-CimMethod`、`Get-CimInstance`、`impacket-wmiexec`、`wevtutil` | 靶场实测 |
 | R-WIN-08 | [SMB管理共享](SMB管理共享.md) | `net share`/`Get-SmbShare` 枚举、ACL 核对、UNC 读写与执行、Linux SMB 客户端语法 | `net`、`Get-SmbShare`、`Get-SmbShareAccess`、`cmd.exe`、`smbclient`、`impacket-smbclient`、`nxc` | 靶场实测 |
 | R-WIN-09 | [计划任务](计划任务.md) | 本机任务查询、任务创建/删除语法、远程 `schtasks`、TaskScheduler 日志通道核对 | `schtasks`、`Get-ScheduledTask`、`wevtutil`、`Get-WinEvent` | 靶场实测 |
@@ -37,6 +37,7 @@
 ## 判读要点
 
 - WinRM 先确认服务与 5985/5986 监听，再用 `Test-WSMan` 判断端点是否响应；Identify 成功只证明协议栈可达，认证拒绝（如 `Access is denied`）与端口不可达必须区分。
+- Evil-WinRM 4.1 没有 `-x` 单命令选项；`-s` 脚本与 `Invoke-Binary` 在会话内以 Base64 加 `IEX`/`Assembly.Load` 内存加载，`-c`/`-k` 需配 `-S`，`-K` 需配 `-r` 且目标用 FQDN，`--spn` 在 `-S -r` 组合下源码不传 `service`。
 - WMI 同时观察 `Win32_Process.Create` 的 `ReturnValue` 与实际子进程/输出；`ReturnValue=0` 只表示调用被接受。较新 Windows 可能移除 `wmic`，此时改用 `Invoke-CimMethod`/`Get-CimInstance`。
 - SMB 管理共享在 Windows 本机会默认存在，但远程可达性取决于 445/tcp、账户、共享 ACL 与 NTFS 权限；环回 UNC 读取成功不等于远程 SMB 对外暴露。WSL 的 `localhost` 是独立环回，不能用它判断 Windows SMB 服务状态。
 - 计划任务与服务创建都属于系统改动操作：先确认权限与授权范围，测试后删除并核对；非提权环境中的 `Access is denied.` 属于正常失败分支，不代表目标不存在对应机制。
