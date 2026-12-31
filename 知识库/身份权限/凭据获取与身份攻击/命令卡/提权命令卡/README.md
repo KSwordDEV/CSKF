@@ -21,12 +21,14 @@
 | R-PE-06 | [云IAM提权.md](云IAM提权.md) | AWS PassRole/策略版本/信任策略/联盟令牌；Entra 应用凭据；Azure RBAC 与托管身份；GCP actAs/setIamPolicy | 靶场实测 |
 | R-PE-07 | [K8s提权.md](K8s提权.md) | RBAC escalate/bind/impersonate、nodes/proxy、kubelet 10250、etcd、特权容器与宿主挂载 | 靶场实测 |
 | R-PE-08 | [检测与修复映射.md](检测与修复映射.md) | 事件 ID/日志、文件与注册表痕迹、失败原因、修复回滚验证与检测规则对照 | 文档核对 |
+| R-KALI-192 | [Windows自动化枚举提权脚本.md](Windows自动化枚举提权脚本.md) | Seatbelt、winPEAS、PowerUp、SharpUp 的固定版本调用、参数与失败边界 | 文档核对 |
 
 ## 实测环境与证据
 
 - 原始输出：`work/redteam/lab-20261234/raw/run_w1.txt`..`run_w4.txt`（Windows）、`run_k1.txt`..`run_k3.txt`（Kali），位于本地且被 `.gitignore` 忽略。
 - 工具版本：accesschk 6.15、sigcheck 2.93（Sysinternals）；`find`、`getcap`、`sudo`、`unshare`、`docker` 28.5.2、`ctr` 2.1.9（Kali 2026.3）。
 - 卡片中的账户名、SID 来自本机实测样本；不包含口令或哈希。
+- R-KALI-192 的 `Windows自动化枚举提权脚本.md` 为文档核对：依据库内 Seatbelt v1.2.1 README 与 PEASS-ng/PowerSploit/SharpUp 固定提交整理，未在真实主机运行；工具参数与输出需在授权靶场复核。
 
 ## 相关
 
@@ -39,6 +41,7 @@
 
 - 各工具许可按上游：Sysinternals 工具（Microsoft 许可）、Kali 预装工具（各自上游许可，如 GPL/MIT/BSD）。
 - 项目自行补写；靶场输出在 `work/redteam/lab-20261234/raw/`。
+- `Windows自动化枚举提权脚本.md` 依据库内 Seatbelt v1.2.1 README（源码提交 `392171df`，BSD-3-Clause）、PEASS-ng release `20261231-ef747286`、PowerSploit `d943001a` 与 SharpUp `8a757917` 的 README/源码核对，未执行；命令只限授权靶场。
 
 <!-- kb-navigation:start -->
 
@@ -48,6 +51,7 @@
 - [Potato家族.md](Potato家族.md)
 - [UAC绕过.md](UAC绕过.md)
 - [Windows令牌.md](Windows令牌.md)
+- [Windows自动化枚举提权脚本.md](Windows自动化枚举提权脚本.md)
 - [systemd与PAM.md](systemd与PAM.md)
 - [云IAM提权.md](云IAM提权.md)
 - [任务与COM.md](任务与COM.md)
