@@ -29,6 +29,7 @@
 | R-IDN-22 | [会话检查.md](会话检查.md) | Cookie 属性、固定会话、登出后失效与 Cookie 复用检查 | 靶场实测 |
 | R-IDN-23 | [Linux认证配置.md](Linux认证配置.md) | `passwd -S`/`chage`、shadow 权限、PAM 堆栈、faillock、SSSD 与 `sshd -T/-t` | 靶场实测 |
 | R-IDN-24 | [身份日志读取.md](身份日志读取.md) | 4624/4625/4768/4769/4776/5136 的 wevtutil/Get-WinEvent 读取与字段关联 | 文档核对（非提权拒绝分支实测） |
+| R-KALI-176 | [AD DNS记录枚举与修改.md](AD DNS记录枚举与修改.md) | adidnsdump 区域/记录枚举、`dnstool` 查询/新增/修改 A 记录与失败边界 | 文档核对 |
 
 ## 相关
 
@@ -41,9 +42,11 @@
 ## 来源与许可
 
 - dig 9.20.31、nmap 7.991、ldapsearch 2.6.14、nxc、rpcclient、smbmap 实测；Impacket 0.13.1、Certipy v5.1.0、Responder 3.x、Hashcat 7.1.2、FreeRDP 3.32.2 与 Windows PowerShell 7.4.15 以本机帮助和失败分支核对；工具许可按各自上游仓库。
+- `AD DNS记录枚举与修改.md`（R-KALI-176）为文档核对：依据 `adidnsdump 1.5.0`（PyPI/上游提交 `c6bff9a9cc`）与 Kali `krbrelayx` 的 `dnstool` 源码核对；`impacket-dnstool` 不是 Impacket 命令，已在卡内更正为 `dnstool`；未连接真实 AD/DNS。
 
 <!-- kb-navigation:start -->
 
+- [AD DNS记录枚举与修改.md](AD DNS记录枚举与修改.md)
 - [DCSync.md](DCSync.md)
 - [GPO与SYSVOL.md](GPO与SYSVOL.md)
 - [Kerberoast与ASREP.md](Kerberoast与ASREP.md)
