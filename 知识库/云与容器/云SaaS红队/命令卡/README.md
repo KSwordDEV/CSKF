@@ -28,6 +28,7 @@
 | R-CLD3-08 | [云持久化.md](云持久化.md) | AWS IAM/Lambda/EventBridge、Entra 应用凭据、GCP 服务账号 IAM：建立与复核 | 靶场实测 |
 | R-CLD3-09 | [云审计日志.md](云审计日志.md) | CloudTrail/GuardDuty、Azure 诊断设置、GCP Audit 与日志桶保留 | 靶场实测 |
 | R-CLD3-10 | [云清理撤收.md](云清理撤收.md) | 按逆序删除密钥/用户/策略/规则/函数/应用凭据/信任并复核 | 靶场实测 |
+| R-KALI-203 | [AWS密钥与SSM命令执行.md](AWS密钥与SSM命令执行.md) | Secrets Manager 取值、SSM 下发/取回命令、Lambda 调用与 S3 sync | 文档核对 |
 
 ## 判读要点
 
@@ -36,6 +37,7 @@
 - `gcloud --access-token-file` 只用于携带令牌，不生成 credentialed account；`az` 对自签 ARM 端点需要 `REQUESTS_CA_BUNDLE`。
 - 对象存储的公开读看 ACL（AllUsers READ）或匿名访问状态码；私有对象通常是 403/AccessDenied，不要把 403 误判成对象不存在。
 - 角色信任看 `AssumeRolePolicyDocument` 的 `Principal` 与 `Condition`（`sts:ExternalId`、OIDC `aud`/`sub`）；创建类操作（IAM 用户/密钥、规则、函数、应用凭据）必须按清理卡逆序删除并复核。
+- Secrets Manager 取值、SSM 命令执行、Lambda 调用与 S3 同步都会留下 CloudTrail/服务日志并可能改变资源；只在沙箱测试账号使用最小权限凭据，先 dryrun/无害命令，测试后清理 Secret、函数、实例与同步目录。
 
 ## 相关目录
 
@@ -51,6 +53,7 @@
 
 <!-- kb-navigation:start -->
 
+- [AWS密钥与SSM命令执行.md](AWS密钥与SSM命令执行.md)
 - [云工具命令卡/](云工具命令卡/README.md)
 - [AWS EC2实例枚举.md](AWS%20EC2实例枚举.md)
 - [AWS IAM枚举.md](AWS%20IAM枚举.md)
