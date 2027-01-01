@@ -11,6 +11,7 @@
 | R-CLD2-13 | [权限验证.md](权限验证.md) | kubectl：当前身份、`can-i` 权限枚举、`--as` 身份模拟与 ServiceAccount 令牌 | 靶场实测 |
 | R-CLD2-14 | [镜像检查.md](镜像检查.md) | Docker、tar：镜像元数据、构建历史、层与离线镜像 tar 检查 | 靶场实测 |
 | R-CLD2-15 | [逃逸条件.md](逃逸条件.md) | kubectl、Pod 内只读检查：特权、capability、hostPath、宿主命名空间与 socket 挂载 | 靶场实测 |
+| R-KALI-212 | [kubelet与etcd高价值端点.md](kubelet与etcd高价值端点.md) | kubelet 10250 `/pods`/`/metrics`/`/containerLogs`/`/run` 与 etcd 2379 `get --prefix`/`snapshot save` | 文档核对 |
 
 ## 判读要点
 
@@ -19,6 +20,7 @@
 - kubectl `--as` 依赖调用者的 `impersonate` 权限；`create token` 依赖 `serviceaccounts/token` create 权限且不支持 `--dry-run`。`auth can-i` 只检查授权，不读取对象内容。
 - 镜像检查中 `Config.User` 为空通常代表 root 默认用户；`Config.Env` 与镜像层可能包含硬编码密钥，提取结果不要写入仓库或工单。
 - 逃逸条件卡只做配置与可见性检查；实际容器逃逸机制、默认能力差异和 Docker socket 利用细节与 R-LNX-02 命令卡对照，且只在隔离靶场执行验证。
+- kubelet 10250 的匿名访问与授权模式取决于启动参数；`/run` 会执行容器命令，etcd `snapshot save` 会留下全量键值快照，二者只应在明确授权、限定范围并准备清理的靶场使用。
 
 ## 相关目录
 
@@ -33,6 +35,7 @@
 
 <!-- kb-navigation:start -->
 
+- [kubelet与etcd高价值端点.md](kubelet与etcd高价值端点.md)
 - [基线工具.md](基线工具.md)
 - [安全检查工具.md](安全检查工具.md)
 - [权限验证.md](权限验证.md)
