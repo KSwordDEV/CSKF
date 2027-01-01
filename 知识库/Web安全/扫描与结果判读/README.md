@@ -1,6 +1,6 @@
 # 扫描与结果判读
 
-本目录收录 RED-HANDOFF「四、命令卡：扫描工具与结果判读」（R-SCN-*）中已实测/已交付的命令卡，以及把扫描输出转成可复核结论的方法。当前条目均为 `靶场实测`：在 Kali GNU/Linux Rolling 2026.3（WSL2）本地授权靶场（`work/redteam/lab-20261221/` 的 Web 服务 `127.0.0.1:8080` 与 `work/redteam/lab-20261222/` 的 DNS/LDAP/SMB/SNMP 服务）上运行，未扫描任何外部目标。R-SCN-01/08/09/12–17/21–25 的实测输出在 `work/redteam/lab-20261233/`（`run1.txt`–`run10.txt`，本地，被 `.gitignore` 忽略）；公开资产数据卡中查询语法部分为文档核对，CLI 失败分支为实测。
+本目录收录 RED-HANDOFF「四、命令卡：扫描工具与结果判读」（R-SCN-*）中已实测/已交付的命令卡，以及把扫描输出转成可复核结论的方法。当前条目中 R-KALI-677 为 `文档核对`，其余均为 `靶场实测`：在 Kali GNU/Linux Rolling 2026.3（WSL2）本地授权靶场（`work/redteam/lab-20261221/` 的 Web 服务 `127.0.0.1:8080` 与 `work/redteam/lab-20261222/` 的 DNS/LDAP/SMB/SNMP 服务）上运行，未扫描任何外部目标。R-SCN-01/08/09/12–17/21–25 的实测输出在 `work/redteam/lab-20261233/`（`run1.txt`–`run10.txt`，本地，被 `.gitignore` 忽略）；公开资产数据卡中查询语法部分为文档核对，CLI 失败分支为实测。
 
 ## 索引
 
@@ -31,6 +31,7 @@
 | R-SCN-23 | [结果判读.md](结果判读.md) | 伪造 `Server` 头、客户端权限错误、端口差异与残留进程 | 靶场实测 |
 | R-SCN-24 | [速率与告警控制.md](速率与告警控制.md) | `--min-rate`/`-rate`/`-threads`、tcpdump 与 Suricata 实测 | 靶场实测 |
 | R-SCN-25 | [报告结构.md](报告结构.md) | 报告字段、证据行号引用、风险分级与未覆盖项 | 靶场实测 |
+| R-KALI-677 | [HTTP探测诊断与续扫.md](HTTP探测诊断与续扫.md) | httpx `-hc` 健康检查、`-debug-req/-debug-resp/-stats` 诊断、`-resume` 续扫与 `-nf/-nfs/-pr/-tlsi` 协议对照（文档核对） | 文档核对 |
 | R-EXTRA | [中间件版本线索.md](../操作命令卡/中间件版本线索.md) | 伪造 `Server` 头交叉核对方法 | 靶场实测 |
 
 ## 判读原则
@@ -38,6 +39,7 @@
 - 工具结论只是线索，必须能回到原始响应或原始包核对；例如 `nmap -sV` 与 `whatweb` 被伪造 `Server: nginx/1.24.0` 误导，但 `-sV` 的 `http-server-header` 脚本同时给出了真实的 `Werkzeug/3.1.9 Python/3.14.8`。
 - 保存命令原文、退出码、原始输出与时间；同一结论至少有两个独立来源时再升级为「已确认」。
 - 错误行要分清「客户端问题」与「服务端问题」：`dnsrecon` 的 DNSSEC 错误、MIB 缺失、dnsenum 的 `AXFR failed` 都可能由客户端环境引起；nmap NSE 参数缺失会静默跳过脚本。
+- `httpx-toolkit -hc` 的 `scanme.sh` 连通性检查受出站策略影响，`Ko` 不能直接推断目标不可达；`-resume` 只按 `resume.cfg` 的序号跳过输入，列表顺序变化会错位，且 `-o` 追加可能产生重复行。
 - 详细判读示例见 [中间件版本线索.md](../操作命令卡/中间件版本线索.md)。
 
 ## 相关
@@ -53,6 +55,7 @@
 
 <!-- kb-navigation:start -->
 
+- [HTTP探测诊断与续扫.md](HTTP探测诊断与续扫.md)
 - [NetBIOS与RPC.md](NetBIOS与RPC.md)
 - [SMB共享枚举.md](SMB共享枚举.md)
 - [SNMP枚举.md](SNMP枚举.md)
