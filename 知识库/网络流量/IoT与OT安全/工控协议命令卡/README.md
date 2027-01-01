@@ -17,13 +17,15 @@
 | R-OT-09 | [测绘与分区.md](测绘与分区.md) | 工控网络测绘与分区映射 | 靶场实测 |
 | R-OT-11 | [OT检测.md](OT检测.md) | OT 协议流量检测与 Suricata 规则核验 | 靶场实测 |
 | R-OT-12 | [安全边界.md](安全边界.md) | 工控实验安全边界与快照回滚 | 靶场实测 |
+| R-KALI-254 | [MQTT.md](MQTT.md) | MQTT 主题有界订阅、测试发布、TLS 与 ACL 失败判读 | 文档核对 |
 
 代码卡：[协议fuzz.md](代码卡/协议fuzz.md)（R-OT-10，工控协议 fuzz 实验台）。
 
-补充主题：[IEC61850变电站协议/README.md](IEC61850变电站协议/README.md)（R-AUDIT-67，MMS/GOOSE/SV 机制与只读核查）；[IEC61850.md](IEC61850.md)（R-DEEP-018，MMS 端点浏览与 GOOSE/SV 离线 pcap 解析，文档核对）；[CoAP.md](CoAP.md)（R-KALI-255，CoAP 资源只读与写入探测，文档核对）。
+补充主题：[IEC61850变电站协议/README.md](IEC61850变电站协议/README.md)（R-AUDIT-67，MMS/GOOSE/SV 机制与只读核查）；[IEC61850.md](IEC61850.md)（R-DEEP-018，MMS 端点浏览与 GOOSE/SV 离线 pcap 解析，文档核对）；[CoAP.md](CoAP.md)（R-KALI-255，CoAP 资源只读与写入探测，文档核对）；[MQTT.md](MQTT.md)（R-KALI-254，MQTT 主题订阅与测试发布，文档核对）。
 
 <!-- kb-navigation:start -->
 
+- [MQTT.md](MQTT.md)
 - [代码卡/](代码卡/README.md)
 - [BACnet.md](BACnet.md)
 - [DNP3.md](DNP3.md)
