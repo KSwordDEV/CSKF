@@ -10,6 +10,7 @@
 | R-LNX-01 | [SSH密钥与口令登录验证.md](SSH密钥与口令登录验证.md) | SSH：验证密钥/口令/受限密钥登录与失败回显 | 靶场实测 |
 | R-LNX-01 | [SSH代理转发检查.md](SSH代理转发检查.md) | SSH：检查 ssh-agent 与 `-A` 转发 | 靶场实测 |
 | R-LNX-02 | [Docker守护进程套接字访问.md](Docker守护进程套接字访问.md) | Docker：检查 daemon socket 权限与访问控制 | 靶场实测 |
+| R-KALI-208 | [Docker容器交互与文件操作.md](Docker容器交互与文件操作.md) | Docker：exec/cp、save/load、build、Compose、bind mount 与 socket 挂载 | 文档核对 |
 | R-LNX-02 | [容器默认权限与特权检查.md](容器默认权限与特权检查.md) | Docker：对比默认/特权/附加能力容器 | 靶场实测 |
 | R-LNX-02 | [容器命名空间与运行时枚举.md](容器命名空间与运行时枚举.md) | Docker/containerd/CRI：枚举容器、命名空间与运行时 | 靶场实测 |
 | R-LNX-02 | [容器镜像元数据检查.md](容器镜像元数据检查.md) | Docker：查看镜像元数据与构建历史 | 靶场实测 |
@@ -31,6 +32,7 @@
 
 - SSH 认证失败先看服务端回显中的方法列表（`publickey,password,keyboard-interactive`）与 sshd 日志中的具体原因；`authorized_keys` 或 `.ssh` 权限过宽会直接拒绝。
 - 容器默认权限需要同时看 `CapEff`、`Seccomp` 与 `/proc/1/cgroup`；`--privileged` 与 `--cap-add` 的差异体现在 CapEff 位图。
+- Docker socket 挂载等同于宿主 root 级控制，bind mount 可写时也能修改宿主目录；`docker build` 的上下文和 `RUN` 会真实执行，Compose `down -v` 会删除卷，均只在授权靶场使用并清理。
 - `docker inspect --format` 读取网络模式时使用 `.HostConfig.NetworkMode`，`.NetworkMode` 不会得到容器网络配置。
 - kubeconfig 中的 token 不要直接打印；先用 jsonpath 取长度/前缀确认存在，再按需使用。
 - `kubectl auth can-i` 输出 `no` 只是当前身份的授权结果，不代表服务端不存在该资源；`--list` 可看到完整授权表。
@@ -50,6 +52,7 @@
 <!-- kb-navigation:start -->
 
 - [Docker守护进程套接字访问.md](Docker守护进程套接字访问.md)
+- [Docker容器交互与文件操作.md](Docker容器交互与文件操作.md)
 - [Kubernetes RBAC权限自检.md](Kubernetes%20RBAC权限自检.md)
 - [Kubernetes kubeconfig与API枚举.md](Kubernetes%20kubeconfig与API枚举.md)
 - [SSH主机密钥采集.md](SSH主机密钥采集.md)
