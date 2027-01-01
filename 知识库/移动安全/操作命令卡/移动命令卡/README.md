@@ -19,6 +19,7 @@
 | R-MOB-14 | [WebView 与深链接检查](./WebView与深链接.md) | intent-filter 深链接、导出 Activity、WebView 配置与 JS 桥 |
 | R-MOB-15 | [移动抓包与 SSL Pinning 定位](./移动抓包.md) | mitmproxy/mitmdump、代理与 tcpdump、tshark 离线分析、静态 pinning 线索 |
 | R-MOB-16 | [应用更新与分发校验](./更新与分发.md) | versionCode、包名、签名证书连续性、哈希与对齐校验 |
+| R-KALI-240 | [iOS Mach-O 静态分析](./iOS%20Mach-O静态分析.md) | lipo/otool/nm/codesign/class-dump：架构、头、依赖、符号、加密与签名 |
 
 判读要点：
 
@@ -30,6 +31,7 @@
 - 深链接启动、代理抓包、证书固定绕过、Frida/objection、root/越狱设备与真机安装均需独立授权测试设备和测试账号；模拟器系统 CA、全局代理与反向端口测试后要清理并回滚快照。
 - 移动应用本地存储、Keychain、流文件与抓包可能含令牌和个人信息，应隔离保存、限制访问并在交付前脱敏。
 - 所有样本、签名密钥、口令与解包产物应放在隔离工作目录，不写入仓库、日志或公开报告。
+- iOS Mach-O 静态分析需要 macOS Xcode CLT；`cryptid 1` 的 FairPlay 加密样本、Swift-only/arm64e 可能无法完整解析，`class-dump` 只覆盖 ObjC，签名无效时应回到原始 `.app` 核对而不能为重签而改样本。
 
 相关入口：[移动端代码卡](../代码卡/README.md)、[安卓安全](../../安卓/README.md)、[安卓组件安全](../../安卓/组件安全/README.md)、[安卓权限模型](../../安卓/权限模型/README.md)、[安卓网络通信](../../安卓/网络通信/README.md)、[安卓逆向分析](../../安卓/逆向分析/README.md)、[安卓工具与调试](../../安卓/工具与调试/README.md)、[iOS](../../iOS/README.md)、[移动安全](../../README.md)、[RED-HANDOFF](../../../../RED-HANDOFF.md)、[数据契约](../../../../项目文档/数据契约.md)。
 
@@ -40,6 +42,7 @@
 - [APK签名.md](APK签名.md)
 - [WebView与深链接.md](WebView与深链接.md)
 - [iOS分析.md](iOS分析.md)
+- [iOS Mach-O静态分析.md](iOS%20Mach-O静态分析.md)
 - [iOS动态分析.md](iOS动态分析.md)
 - [objection.md](objection.md)
 - [反编译与字符串.md](反编译与字符串.md)
