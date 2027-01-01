@@ -23,7 +23,7 @@
 | R-LAT-15 | [Diamond与Sapphire](Diamond与Sapphire.md) | 票据伪造、S4U2Self/S4U2Proxy、PAC 与 Sapphire 票据链 | `impacket-ticketer`、`impacket-getST`、`impacket-describeTicket` | 文档核对 |
 | R-LAT-16 | [跨域信任](跨域信任.md) | 域信任枚举、信任密钥、跨域票据申请与成员枚举 | PowerShell AD、`nltest`、`ldapsearch`、`impacket-ticketer`、`impacket-getST` | 文档核对 |
 | R-LAT-17 | [Kerberos中继](Kerberos中继.md) | IPv6/DNS 中继、krbrelayx 与 ADCS/LDAP 中继路径 | `krbrelayx`、`mitm6`、`impacket-ntlmrelayx` | 文档核对 |
-| R-LAT-18 | [强制认证工具族](强制认证工具族.md) | 多协议强制认证方法扫描与触发工具族对照 | `coercer`、`printerbug`、`mitm6`、`impacket-ntlmrelayx` | 文档核对 |
+| R-LAT-18 | [强制认证工具族](强制认证工具族.md) | 多协议强制认证方法扫描与触发工具族对照；`impacket-rpcdump` 端点枚举（R-KALI-186 补写） | `coercer`、`impacket-rpcdump`、`printerbug`、`mitm6`、`impacket-ntlmrelayx` | 文档核对；文档核对（R-KALI-186 补写） |
 | R-LAT-19 | [ADCS扩展与CA持久化](ADCS扩展与CA持久化.md) | ADCS 模板/CA 权限、证书申请认证与 CA 持久化面核对 | `certipy-ad`、`certutil` | 文档核对 |
 | R-LAT-20 | [DCShadow](DCShadow.md) | 临时域控注册、属性推送与目录修改观测 | `mimikatz`、`impacket-secretsdump`、`repadmin`、PowerShell AD | 文档核对 |
 | R-LAT-21 | [混合身份链](混合身份链.md) | AD FS、Entra Connect 与混合同步凭据/配置核对 | AD FS/ADSync PowerShell、`impacket-secretsdump`、`az` | 文档核对 |
