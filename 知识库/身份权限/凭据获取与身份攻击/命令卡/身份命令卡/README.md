@@ -15,7 +15,7 @@
 | R-IDN-08 | [Responder.md](Responder.md) | 被动分析、LLMNR/NBT-NS/WPAD/DHCP 监听、日志定位与 Hashcat 5600/5500 | 文档核对（帮助与格式核对） |
 | R-IDN-09 | [ntlmrelayx.md](ntlmrelayx.md) | SMB/LDAP 中继、命令执行、SOCKS/交互模式、目标列表与签名前提 | 文档核对 |
 | R-IDN-10 | [certipy.md](certipy.md) | `certipy-ad find/req/auth/ca/shadow`、ESC 线索、PFX 认证与清理 | 文档核对 |
-| R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询、非域失败分支 | 文档核对（非域失败分支实测） |
+| R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询；PowerView 域/用户/计算机/DC 枚举与 `impacket-samrdump`（R-KALI-177 补写） | 文档核对（非域失败分支实测）；文档核对（R-KALI-177 补写） |
 | R-IDN-12 | [组成员枚举.md](组成员枚举.md) | 组列表、递归成员、`net group`、LDAP 匹配规则与权限映射 | 文档核对 |
 | R-IDN-13 | [GPO与SYSVOL.md](GPO与SYSVOL.md) | `Get-GPO`/`gpresult`、`gPLink`、SYSVOL ACL 与 cpassword 检查 | 文档核对 |
 | R-IDN-14 | [域信任.md](域信任.md) | `Get-ADTrust`、trustedDomain 属性、`nltest`、域 SID 与信任方向 | 文档核对 |
@@ -41,6 +41,7 @@
 ## 来源与许可
 
 - dig 9.20.31、nmap 7.991、ldapsearch 2.6.14、nxc、rpcclient、smbmap 实测；Impacket 0.13.1、Certipy v5.1.0、Responder 3.x、Hashcat 7.1.2、FreeRDP 3.32.2 与 Windows PowerShell 7.4.15 以本机帮助和失败分支核对；工具许可按各自上游仓库。
+- `域账户与SPN.md` 的 R-KALI-177 补写（`文档核对`）依据 PowerSploit 提交 `d943001a`（2020-08-17，BSD-3-Clause）的 `PowerView.ps1` 归档副本与 Impacket 0.13.1 `samrdump.py`/`impacket-samrdump` 核对，未运行 PowerView 或 SAMR 枚举。
 
 <!-- kb-navigation:start -->
 
