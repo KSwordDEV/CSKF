@@ -11,7 +11,7 @@
 ## 自动填表与配置
 
 `katana -u <TARGET_URL> -hl -aff -fc <FORM_CONFIG> -retry 2 -j -o <OUT_JSONL>`
-条件：仅在隔离、书面授权的自建测试站使用；`-aff` 为实验特性，必须用纯无头 `-hl`（`-hh` 混合模式会自动禁用该选项），且表单提交可能创建或修改数据。
+条件：仅在隔离、书面授权的自建测试站使用；`-aff` 为实验特性，只有在纯无头 `-hl` 下才会执行填表（`-hh` 混合模式会自动禁用该选项），且表单提交可能创建或修改数据。
 作用：`-aff`（`-automatic-form-fill`）按字段语义/默认值或 `-fc` 的 `<FORM_CONFIG>` 填充输入框、选择下拉项，若存在首个提交按钮则点击；提交是真实写请求，生产系统禁用；`-retry 2` 对失败请求重试，`-j` 写 JSONL。
 
 `katana -u <TARGET_URL> -j -flc <CUSTOM_FIELD_YAML> -o <OUT_JSONL>`
