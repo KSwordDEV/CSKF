@@ -25,7 +25,7 @@
 | R-WIN-15 | [BloodHound采集](BloodHound采集.md) | `bloodhound-python`/CE 采集条与 SharpHound 参数、采集集合、认证方式与输出包 | `bloodhound-python`、`bloodhound-ce-python`、`SharpHound.exe` | 文档核对 |
 | R-WIN-16 | [AD枚举](AD枚举.md) | ActiveDirectory/PowerShell、dsquery、nltest、ldapsearch 与 Impacket 枚举用户、计算机、组、SPN 和对象属性 | `Get-ADUser`、`Get-ADComputer`、`Get-ADGroup`、`dsquery`、`nltest`、`impacket-GetADUsers`、`impacket-lookupsid` | 靶场实测 |
 | R-WIN-17 | [域与信任](域与信任.md) | 枚举域基础属性、域控清单、信任方向/类型、选择性认证、SID 过滤与域发现路径 | `Get-ADDomain`、`Get-ADTrust`、`Get-ADObject`、`nltest`、`dsquery`、`impacket-lookupsid` | 文档核对 |
-| R-WIN-18 | [ACL查询](ACL查询.md) | 文件/目录与 AD 对象 DACL、Owner、ACE、继承权限及指定主体权限读取 | `Get-Acl`、`icacls`、`dsacls`、`impacket-dacledit` | 靶场实测 |
+| R-WIN-18 | [ACL查询](ACL查询.md) | 文件/目录与 AD 对象 DACL、Owner、ACE、继承权限及指定主体权限读取；PowerView 单对象 ACL 与域级危险 ACE 扫描（R-KALI-178 补写） | `Get-Acl`、`icacls`、`dsacls`、`impacket-dacledit`、`PowerView.ps1` | 靶场实测；文档核对（R-KALI-178 补写） |
 | R-WIN-19 | [ADCS命令](ADCS命令.md) | ADCS CA/模板枚举、可滥用模板查找、证书申请、PFX 认证与 Shadow Credentials 检查 | `certipy-ad`、`certutil`、`ldapsearch` | 文档核对 |
 | R-WIN-20 | [Kerberos攻击命令](Kerberos攻击命令.md) | SPN 与 AS-REP 枚举、TGT/ST 请求、ccache/kirbi 转换、Kerberos 哈希离线校验 | `impacket-GetUserSPNs`、`impacket-GetNPUsers`、`impacket-getTGT`、`impacket-ticketConverter`、`hashcat` | 文档核对 |
 | R-WIN-21 | [DCSync](DCSync.md) | 复制权限与对象 ACL 核对、DRSUAPI 域凭据导出、输出文件权限与清理 | `impacket-secretsdump`、`impacket-dacledit`、`repadmin` | 文档核对 |
