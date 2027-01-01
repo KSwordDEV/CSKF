@@ -6,7 +6,7 @@
 
 | 编号 | 场景卡 | 服务与动作 | 证据状态 |
 | --- | --- | --- | --- |
-| R-CLD-01 | [AWS当前身份确认.md](AWS当前身份确认.md) | AWS STS/IAM：凭据来源与调用者身份 | 靶场实测 |
+| R-CLD-01 | [AWS当前身份确认.md](AWS当前身份确认.md) | AWS STS/IAM：凭据来源与调用者身份；profile 列表/切换与 EKS kubeconfig 接入（R-KALI-204 补写） | 靶场实测；文档核对（R-KALI-204 补写） |
 | R-CLD-01 | [AWS IAM枚举.md](AWS IAM枚举.md) | AWS IAM：用户、角色、策略与密钥元数据 | 靶场实测 |
 | R-CLD-01 | [AWS EC2实例枚举.md](AWS EC2实例枚举.md) | AWS EC2：实例与实例配置文件枚举 | 靶场实测 |
 | R-CLD-02 | [AWS IMDSv2元数据读取.md](AWS IMDSv2元数据读取.md) | AWS IMDS：令牌获取与实例元数据 | 靶场实测 |
@@ -36,6 +36,7 @@
 - `gcloud --access-token-file` 只用于携带令牌，不生成 credentialed account；`az` 对自签 ARM 端点需要 `REQUESTS_CA_BUNDLE`。
 - 对象存储的公开读看 ACL（AllUsers READ）或匿名访问状态码；私有对象通常是 403/AccessDenied，不要把 403 误判成对象不存在。
 - 角色信任看 `AssumeRolePolicyDocument` 的 `Principal` 与 `Condition`（`sts:ExternalId`、OIDC `aud`/`sub`）；创建类操作（IAM 用户/密钥、规则、函数、应用凭据）必须按清理卡逆序删除并复核。
+- profile 名称不代表权限，先 `aws configure list-profiles` 再 `sts get-caller-identity --profile` 核对；`aws configure` 会写 `~/.aws`，EKS `update-kubeconfig` 会写/合并 kubeconfig，先 `--dry-run` 并用隔离 `--kubeconfig`，测试后清理。
 
 ## 相关目录
 
