@@ -1,6 +1,6 @@
 # 扫描与结果判读
 
-本目录收录 RED-HANDOFF「四、命令卡：扫描工具与结果判读」（R-SCN-*）中已实测/已交付的命令卡，以及把扫描输出转成可复核结论的方法。当前条目均为 `靶场实测`：在 Kali GNU/Linux Rolling 2026.3（WSL2）本地授权靶场（`work/redteam/lab-20261221/` 的 Web 服务 `127.0.0.1:8080` 与 `work/redteam/lab-20261222/` 的 DNS/LDAP/SMB/SNMP 服务）上运行，未扫描任何外部目标。R-SCN-01/08/09/12–17/21–25 的实测输出在 `work/redteam/lab-20261233/`（`run1.txt`–`run10.txt`，本地，被 `.gitignore` 忽略）；公开资产数据卡中查询语法部分为文档核对，CLI 失败分支为实测。
+本目录收录 RED-HANDOFF「四、命令卡：扫描工具与结果判读」（R-SCN-*）中已实测/已交付的命令卡，以及把扫描输出转成可复核结论的方法。当前条目中 R-SCN-22 含 `文档核对` 补写，其余均为 `靶场实测`：在 Kali GNU/Linux Rolling 2026.3（WSL2）本地授权靶场（`work/redteam/lab-20261221/` 的 Web 服务 `127.0.0.1:8080` 与 `work/redteam/lab-20261222/` 的 DNS/LDAP/SMB/SNMP 服务）上运行，未扫描任何外部目标。R-SCN-01/08/09/12–17/21–25 的实测输出在 `work/redteam/lab-20261233/`（`run1.txt`–`run10.txt`，本地，被 `.gitignore` 忽略）；公开资产数据卡中查询语法部分为文档核对，CLI 失败分支为实测。
 
 ## 索引
 
@@ -27,7 +27,7 @@
 | R-SCN-19 | [SNMP枚举.md](SNMP枚举.md) | `onesixtyone`、数字 OID、MIB 缺失、错误 community 超时 | 靶场实测 |
 | R-SCN-20 | [NetBIOS与RPC.md](NetBIOS与RPC.md) | `nbtscan`/`nmblookup`、`rpcclient` 各命令、NetBIOS 禁用判读 | 靶场实测 |
 | R-SCN-21 | [漏洞检索.md](漏洞检索.md) | searchsploit 文本/JSON、`--exclude`、`--nmap` 版本匹配边界 | 靶场实测 |
-| R-SCN-22 | [结果合并.md](结果合并.md) | gnmap/XML/naabu 合并、awk 残行、Python 去重与来源列 | 靶场实测 |
+| R-SCN-22 | [结果合并.md](结果合并.md) | gnmap/XML/naabu 合并、awk 残行、Python 去重与来源列；补写 naabu/httpx CSV 与 masscan XML 矩阵（文档核对） | 靶场实测（原卡）+ 文档核对（补写） |
 | R-SCN-23 | [结果判读.md](结果判读.md) | 伪造 `Server` 头、客户端权限错误、端口差异与残留进程 | 靶场实测 |
 | R-SCN-24 | [速率与告警控制.md](速率与告警控制.md) | `--min-rate`/`-rate`/`-threads`、tcpdump 与 Suricata 实测 | 靶场实测 |
 | R-SCN-25 | [报告结构.md](报告结构.md) | 报告字段、证据行号引用、风险分级与未覆盖项 | 靶场实测 |
