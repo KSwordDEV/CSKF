@@ -18,6 +18,8 @@
 | R-IDN-09 | [ntlmrelayx.md](ntlmrelayx.md) | SMB/LDAP 中继、命令执行、SOCKS/交互模式；RBCD 委派、LAPS、Shadow Credentials 与 WPAD 代理认证（R-KALI-173 补写） | 文档核对 |
 | R-IDN-10 | [certipy.md](certipy.md) | `certipy-ad find/req/auth/ca/shadow`、ESC 线索、PFX 认证与清理 | 文档核对 |
 | R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询；PowerView 域/用户/计算机/DC 枚举与 `impacket-samrdump`（R-KALI-177 补写） | 文档核对（非域失败分支实测）；文档核对（R-KALI-177 补写） |
+| R-IDN-10 | [certipy.md](certipy.md) | `certipy-ad find/req/auth/ca/shadow/relay/account`、Certify 2.0.0 `enum-templates`/`request`、ESC 线索、PFX 认证与清理（R-KALI-182 补写） | 文档核对；文档核对（R-KALI-182 补写） |
+| R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询、非域失败分支 | 文档核对（非域失败分支实测） |
 | R-IDN-12 | [组成员枚举.md](组成员枚举.md) | 组列表、递归成员、`net group`、LDAP 匹配规则与权限映射 | 文档核对 |
 | R-IDN-13 | [GPO与SYSVOL.md](GPO与SYSVOL.md) | `Get-GPO`/`gpresult`、`gPLink`、SYSVOL ACL 与 cpassword；`gpp-decrypt`/`Get-GPPPassword`/`nxc gpp_password` 解密（R-KALI-184 补写） | 文档核对；文档核对（R-KALI-184 补写） |
 | R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询、非域失败分支 | 文档核对（非域失败分支实测） |
@@ -59,6 +61,7 @@
 - `子域信任提升到父域.md`（R-KALI-181，`文档核对`）依据 Impacket 0.13.1（tag `impacket_0_13_1`，提交 `c456746d`）的 `raiseChild.py`/`getST.py` 源码与 Kali `impacket-scripts 1.10` 包装器核对，未在真实父子域运行或读取真实哈希。
 - `域账户与SPN.md` 的 R-KALI-177 补写（`文档核对`）依据 PowerSploit 提交 `d943001a`（2020-08-17，BSD-3-Clause）的 `PowerView.ps1` 归档副本与 Impacket 0.13.1 `samrdump.py`/`impacket-samrdump` 核对，未运行 PowerView 或 SAMR 枚举。
 - `组成员枚举.md` 的 R-KALI-179 补写（`文档核对`）依据 PowerSploit 提交 `d943001a`（2020-08-17，BSD-3-Clause）的 `PowerView.ps1` 归档副本核对，未运行 PowerView 或本地管理员扫描。
+- `certipy.md` 的 R-KALI-182 补写（`文档核对`）依据 GhostPack/Certify 2.0.0（提交 `ce9a4d27`，BSD-3-Clause）源码与 Certipy v5.1.0 `relay`/`account` 解析器核对，未运行 Certify/Certipy、未签发或中继真实证书。
 
 <!-- kb-navigation:start -->
 
