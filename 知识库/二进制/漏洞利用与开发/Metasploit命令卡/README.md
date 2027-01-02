@@ -23,7 +23,7 @@
 
 | 编号 | 命令卡 | 内容 | 证据状态 |
 | --- | --- | --- | --- |
-| [启动与工作区.md](启动与工作区.md) | 版本、无库/资源脚本启动、`msfdb` 状态；`workspace`、`db_nmap`/`--save`、`db_import`、`save` 与 msfdb 用户差异 | 靶场实测；工作区/数据库命令为文档核对 |
+| R-MSF-01 | [启动与工作区.md](启动与工作区.md) | 版本、无库/资源脚本启动、`msfdb` 状态；`workspace`、`db_nmap`/`--save`、`db_import`、`save` 与 msfdb 用户差异 | 靶场实测；工作区/数据库命令为文档核对 |
 | R-MSF-02 | [搜索与模块信息.md](搜索与模块信息.md) | `search` 过滤、`use`/`info`/`show options` | 靶场实测 |
 | R-MSF-03 | [目标与参数.md](目标与参数.md) | `set`/`setg`/`unset`、`RHOSTS`/`RPORT`、批量目标与线程 | 靶场实测 |
 | R-MSF-04 | [执行模块.md](执行模块.md) | `check`、`run`/`exploit`、`-j`、超时与失败输出 | 靶场实测 |

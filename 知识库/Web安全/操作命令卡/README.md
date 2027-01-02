@@ -25,12 +25,12 @@
 | R-WEB-02 | [curl认证与Cookie.md](curl认证与Cookie.md) | Basic 认证成功/失败、Cookie 保存与复用 |
 | R-WEB-03 | [curl数据提交.md](curl数据提交.md) | 表单、JSON、multipart 上传 |
 | R-WEB-07 | [ffuf目录枚举.md](ffuf目录枚举.md) | 目录枚举、状态码过滤、非交互运行 |
-| R-WEB-09 | [gobuster.md](gobuster.md) | `dir`/`vhost` 枚举；`dns -do`、`fuzz` 的 FUZZ 与 `-b`、`s3`/`gcs` 桶枚举及 `-d`/`-x` 勘误 | 靶场实测；扩展模式为文档核对 |
+| R-WEB-09 | [gobuster.md](gobuster.md) | `dir`/`vhost` 枚举；`dns -do`、`fuzz` 的 FUZZ 与 `-b`、`s3`/`gcs` 桶枚举及 `-d`/`-x` 勘误；靶场实测；扩展模式为文档核对 |
 | R-WEB-11 | [dirsearch与dirb.md](dirsearch与dirb.md) | `dirsearch` 字典枚举与默认响应过滤 |
-| R-WEB-13 | [whatweb.md](whatweb.md) | 默认指纹、`-a` 级别、JSON 输出；`-v` 详细匹配、`-i` 批量、`--log-brief` 与 `-a` 取值勘误 | 靶场实测；详细/批量参数为文档核对 |
+| R-WEB-13 | [whatweb.md](whatweb.md) | 默认指纹、`-a` 级别、JSON 输出；`-v` 详细匹配、`-i` 批量、`--log-brief` 与 `-a` 取值勘误；靶场实测；详细/批量参数为文档核对 |
 | R-WEB-14 | [手工指纹.md](手工指纹.md) | 响应头与 HTML 特征核对 |
 | R-WEB-16 | [nuclei基础.md](nuclei基础.md) | 基础扫描、模板误报、版本判读 |
-| R-WEB-18 | [nikto.md](nikto.md) | `-h`/`-maxtime` 基本扫描、`-port`/`-ssl`、`-Tuning` 类别与 `x` 反转、`-C`/`-output` 参数勘误 | 靶场实测；端口/TLS/Tuning 为文档核对 |
+| R-WEB-18 | [nikto.md](nikto.md) | `-h`/`-maxtime` 基本扫描、`-port`/`-ssl`、`-Tuning` 类别与 `x` 反转、`-C`/`-output` 参数勘误；靶场实测；端口/TLS/Tuning 为文档核对 |
 | R-WEB-23 | [HTTP方法枚举.md](HTTP方法枚举.md) | OPTIONS、TRACE、PUT 响应差异 |
 | R-WEB-24 | [敏感文件发现.md](敏感文件发现.md) | `.env`、`backup.zip`、路径规范化 |
 | R-WEB-25 | [sqlmap基础.md](sqlmap基础.md) | 注入点检测、报错信号、DBMS 指纹 |

@@ -18,7 +18,7 @@
 | [Redis探查.md](Redis探查.md) | R-DB-09 | `redis-cli -h -p`、`PING`/`INFO`/`CONFIG GET`/`ACL LIST`、未授权判断 |
 | [Redis危险命令.md](Redis危险命令.md) | R-DB-10 | `KEYS`/`SCAN`/`TYPE`/`GET`、`EVAL`、`MODULE LOAD`/`CONFIG SET` 的拒绝文本与 MONITOR 可见范围、`--scan`/`--raw` 与 `-e` 退出码 |
 | [Redis认证.md](Redis认证.md) | R-DB-11 | 无 `requirepass` 与带 `requirepass` 的对比、`AUTH`、`--user`/ACL 用户、`NOAUTH`/`WRONGPASS` |
-| R-DB-12 | [MongoDB连接.md](MongoDB连接.md) | 连接/认证、枚举与权限边界；mongosh 交互 shell、`show dbs`/`show collections`/`db.stats()` 与 `-p` 提示 | 靶场实测；mongosh 交互为文档核对 |
+| [MongoDB连接.md](MongoDB连接.md) | R-DB-12 | 连接/认证、枚举与权限边界；mongosh 交互 shell、`show dbs`/`show collections`/`db.stats()` 与 `-p` 提示；靶场实测；mongosh 交互为文档核对 |
 | [MongoDB查询.md](MongoDB查询.md) | R-DB-13 | `find` 投影、`$ne`/`$gt`/`$regex`/`$where`、聚合、认证后的权限边界 |
 | [NoSQLMap探测.md](NoSQLMap探测.md) | R-KALI-165 | NoSQLMap 0.7 可用性、交互菜单/CLI 参数、MongoDB 枚举与 Web 注入输出（文档核对；Kali 与 PyPI 均无包） |
 | [SQLite.md](SQLite.md) | R-DB-14 | `sqlite3` `.tables`/`.schema`/`sqlite_master`、`PRAGMA journal_mode`、文件大小与 strings |

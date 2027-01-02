@@ -7,7 +7,6 @@
 | R-HW-01 | [binwalk提取.md](binwalk提取.md) | 固件签名扫描、偏移识别与自动提取 |
 | R-HW-02 | [固件解析工具.md](固件解析工具.md) | unblob 复合镜像分解、chunk 比例与 firmware-mod-kit 备份重建 |
 | R-HW-03 | [文件系统解包.md](文件系统解包.md) | SquashFS、JFFS2、UBI 与 ZIP 的解包工具选择；`sasquatch` 变体、`ubidump` 展开与 `mksquashfs` 复包（R-KALI-245 补写） |
-| R-HW-03 | [文件系统解包.md](文件系统解包.md) | SquashFS、JFFS2、UBI 与 ZIP 的解包工具选择 |
 | R-KALI-247 | [ESP32 Flash读写.md](ESP32%20Flash读写.md) | esptool 5.7：chip-id/flash-id、read-flash 备份、write-flash 与 eFuse summary |
 | R-KALI-251 | [固件自动化扫描.md](固件自动化扫描.md) | firmwalker 线索扫描与 EMBA v2.0.6 固件组件/SBOM/漏洞报告 |
 | R-HW-04 | [UART连接.md](UART连接.md) | 串口参数、screen/minicom 连接与日志记录 |

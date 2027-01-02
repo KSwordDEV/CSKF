@@ -18,9 +18,8 @@
 | R-NET-03 | [DNS区域传送与子域枚举.md](DNS区域传送与子域枚举.md) | DNS：AXFR、字典枚举与 PTR | 靶场实测 |
 | R-NET-03 | [DNSSEC链与信任锚验证.md](DNSSEC链与信任锚验证.md) | DNSSEC：签名/DS 与 delv 信任链校验 | 靶场实测 |
 | R-NET-03 | [DNS动态更新检查.md](DNS动态更新检查.md) | DNS：nsupdate 无密钥/TSIG 更新判读 | 靶场实测 |
-| R-NET-03 | [IPv6地址路由与连通性检查.md](IPv6地址路由与连通性检查.md) | IPv6：地址、路由、邻居、监听与连通性 | 靶场实测 |
-| R-KALI-161 | [RDP安全层探测.md](RDP安全层探测.md) | RDP：安全层/加密等级枚举、NLA 主机信息与 rdp-sec-check 参数边界 | 文档核对 |
 | R-NET-03 | [IPv6地址路由与连通性检查.md](IPv6地址路由与连通性检查.md) | IPv6：地址、路由、邻居、监听与连通性；补写 nmap IPv6 全端口/服务扫描、traceroute6、ping6 -I 与 AAAA 解析 | 靶场实测（原卡）；文档核对（R-KALI-018 补写） |
+| R-KALI-161 | [RDP安全层探测.md](RDP安全层探测.md) | RDP：安全层/加密等级枚举、NLA 主机信息与 rdp-sec-check 参数边界 | 文档核对 |
 | R-KALI-162 | [IKE服务识别.md](IKE服务识别.md) | IPsec/IKE：UDP 500/4500 探测、Main/Aggressive/IKEv2 握手与 PSK 参数边界 | 文档核对 |
 | R-KALI-163 | [DHCP与NTP客户端探测.md](DHCP与NTP客户端探测.md) | DHCP：dhcping 请求/通知探测；NTP：ntpdate/ntpq/chronyc 时间偏差与源状态 | 文档核对 |
 

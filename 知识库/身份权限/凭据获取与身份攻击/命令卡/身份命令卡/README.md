@@ -12,19 +12,12 @@
 | R-IDN-05 | [Kerberoast与ASREP.md](Kerberoast与ASREP.md) | GetNPUsers AS-REP、GetUserSPNs TGS 请求、Hashcat 模式选择与无后端限制 | 靶场实测；LDAP/Kerberoast 与破解分支文档核对 |
 | R-IDN-06 | [委派查询.md](委派查询.md) | 非约束/约束/RBCD 属性、`impacket-findDelegation`、PowerShell 与 ldapsearch 位筛选 | 文档核对 |
 | R-IDN-07 | [NTLM中继条件.md](NTLM中继条件.md) | `nxc`/nmap 签名措辞差异、空会话、共享可写性与 Responder 检查项 | 靶场实测；Responder/ntlmrelayx 为文档核对 |
-| [Responder.md](Responder.md) | `-I`/`-A`/`-w`/`-P`/`-d` 监听与日志校验；`--lm`、`--disable-ess` 降级、`-F`/`-Q`/`-E` 开关与 `-r`/`-wrf`/`--disable-essential-tools` 勘误 | 文档核对 |
-| R-IDN-09 | [ntlmrelayx.md](ntlmrelayx.md) | SMB/LDAP 中继、命令执行、SOCKS/交互模式、目标列表与签名前提 | 文档核对 |
-| R-IDN-08 | [Responder.md](Responder.md) | 被动分析、LLMNR/NBT-NS/WPAD/DHCP 监听、日志定位与 Hashcat 5600/5500 | 文档核对（帮助与格式核对） |
+| R-IDN-08 | [Responder.md](Responder.md) | `-I`/`-A`/`-w`/`-P`/`-d` 监听与日志校验；`--lm`、`--disable-ess` 降级、`-F`/`-Q`/`-E` 开关与 `-r`/`-wrf`/`--disable-essential-tools` 勘误 | 文档核对 |
 | R-IDN-09 | [ntlmrelayx.md](ntlmrelayx.md) | SMB/LDAP 中继、命令执行、SOCKS/交互模式；RBCD 委派、LAPS、Shadow Credentials 与 WPAD 代理认证（R-KALI-173 补写） | 文档核对 |
-| R-IDN-10 | [certipy.md](certipy.md) | `certipy-ad find/req/auth/ca/shadow`、ESC 线索、PFX 认证与清理 | 文档核对 |
-| R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询；PowerView 域/用户/计算机/DC 枚举与 `impacket-samrdump`（R-KALI-177 补写） | 文档核对（非域失败分支实测）；文档核对（R-KALI-177 补写） |
 | R-IDN-10 | [certipy.md](certipy.md) | `certipy-ad find/req/auth/ca/shadow/relay/account`、Certify 2.0.0 `enum-templates`/`request`、ESC 线索、PFX 认证与清理（R-KALI-182 补写） | 文档核对；文档核对（R-KALI-182 补写） |
-| R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询、非域失败分支 | 文档核对（非域失败分支实测） |
-| R-IDN-12 | [组成员枚举.md](组成员枚举.md) | 组列表、递归成员、`net group`、LDAP 匹配规则与权限映射 | 文档核对 |
-| R-IDN-13 | [GPO与SYSVOL.md](GPO与SYSVOL.md) | `Get-GPO`/`gpresult`、`gPLink`、SYSVOL ACL 与 cpassword；`gpp-decrypt`/`Get-GPPPassword`/`nxc gpp_password` 解密（R-KALI-184 补写） | 文档核对；文档核对（R-KALI-184 补写） |
-| R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询、非域失败分支 | 文档核对（非域失败分支实测） |
+| R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询；PowerView 域/用户/计算机/DC 枚举与 `impacket-samrdump`（R-KALI-177 补写） | 文档核对（非域失败分支实测）；文档核对（R-KALI-177 补写） |
 | R-IDN-12 | [组成员枚举.md](组成员枚举.md) | 组列表、递归成员、`net group`、LDAP 匹配规则与权限映射；PowerView 组递归/用户组反查/本地管理员可达性（R-KALI-179 补写） | 文档核对；文档核对（R-KALI-179 补写） |
-| R-IDN-13 | [GPO与SYSVOL.md](GPO与SYSVOL.md) | `Get-GPO`/`gpresult`、`gPLink`、SYSVOL ACL 与 cpassword 检查 | 文档核对 |
+| R-IDN-13 | [GPO与SYSVOL.md](GPO与SYSVOL.md) | `Get-GPO`/`gpresult`、`gPLink`、SYSVOL ACL 与 cpassword；`gpp-decrypt`/`Get-GPPPassword`/`nxc gpp_password` 解密（R-KALI-184 补写） | 文档核对；文档核对（R-KALI-184 补写） |
 | R-IDN-14 | [域信任.md](域信任.md) | `Get-ADTrust`、trustedDomain 属性、`nltest`、域 SID 与信任方向；PowerView 域/林信任枚举与递归映射（R-KALI-180 补写） | 文档核对；文档核对（R-KALI-180 补写） |
 | R-IDN-15 | [DCSync.md](DCSync.md) | 复制权限核对、`secretsdump -just-dc`、Kerberos/哈希认证与 4662 检测 | 文档核对 |
 | R-IDN-16 | [RBCD.md](RBCD.md) | `ms-DS-MachineAccountQuota`、addcomputer、rbcd 读写/清理与 getST | 文档核对 |

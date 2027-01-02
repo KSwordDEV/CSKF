@@ -33,14 +33,12 @@
 | R-WEB-19 | [CMS扫描.md](CMS扫描.md) | whatweb/curl 指纹、joomscan Joomla 枚举、droopescan/CMSmap 文档用法 |
 | R-WEB-20 | [wpscan.md](wpscan.md) | wpscan 版本与数据库依赖、WordPress 生成器/REST/插件线索、枚举参数与缺库失败 |
 | R-WEB-21 | [API端点发现.md](API端点发现.md) | API 词表枚举、版本前缀、401/403/404 区分与 Swagger JSON 核对 |
-| R-WEB-22 | [参数枚举.md](参数枚举.md) | arjun GET/POST/JSON 隐藏参数；`--headers`/`--passive`/`-i` 批量，paramspider 归档 URL 挖掘与 `-o` 勘误 | 靶场实测；批量/paramspider 为文档核对 |
-| R-WEB-35 | [文件包含.md](文件包含.md) | PHP 本地文件包含、目录遍历、`php://filter` 与日志包含 |
-| R-WEB-22 | [参数枚举.md](参数枚举.md) | arjun 的 GET、POST、JSON 隐藏参数发现 |
-| R-WEB-35 | [文件包含.md](文件包含.md) | PHP LFI/遍历、`php://filter`、日志包含；ffuf 批量遍历/封装器、`-fs` 基线、`-request`/`-enc` | 靶场实测；ffuf 批量为文档核对 |
+| R-WEB-22 | [参数枚举.md](参数枚举.md) | arjun GET/POST/JSON 隐藏参数；`--headers`/`--passive`/`-i` 批量，paramspider 归档 URL 挖掘与 `-o` 勘误；靶场实测；批量/paramspider 为文档核对 |
+| R-WEB-35 | [文件包含.md](文件包含.md) | PHP LFI/遍历、`php://filter`、日志包含；ffuf 批量遍历/封装器、`-fs` 基线、`-request`/`-enc`；靶场实测；ffuf 批量为文档核对 |
 | R-WEB-49 | [主机与转发头.md](主机与转发头.md) | Host、X-Forwarded-Host、Forwarded、X-Forwarded-For 回显 |
 | R-WEB-52 | [CRLF注入.md](CRLF注入.md) | 响应头 CRLF 注入、双重编码与框架拒绝行为 |
 | R-WEB-54 | [路径规范化.md](路径规范化.md) | 默认规范化、`--path-as-is`、双斜杠、`;` 参数与编码点段 |
-| R-WEB-26 | [sqlmap请求定制.md](sqlmap请求定制.md) | URL/原始请求/参数指定；`--data`、`--cookie`、`--proxy`、`-r`/`-l`、`--dbms`、`--pivot-column` 与 `--burp`/`--pivot` 勘误 | 靶场实测；请求定制为文档核对 |
+| R-WEB-26 | [sqlmap请求定制.md](sqlmap请求定制.md) | URL/原始请求/参数指定；`--data`、`--cookie`、`--proxy`、`-r`/`-l`、`--dbms`、`--pivot-column` 与 `--burp`/`--pivot` 勘误；靶场实测；请求定制为文档核对 |
 | R-WEB-28 | [sqlmap文件与命令.md](sqlmap文件与命令.md) | `--is-dba`、`--file-read`/`--file-write`、`--os-cmd` 在 SQLite 下的限制与分支 |
 | R-WEB-29 | [sqlmap选项.md](sqlmap选项.md) | `--tables`/`--dump`、`--flush-session`、`--tamper` 与线程/代理/随机 UA 选项 |
 | R-WEB-30 | [NoSQL注入.md](NoSQL注入.md) | JSON 请求体中的 `$ne`/`$regex` 操作符探测、状态码与响应差异判读 |
@@ -52,9 +50,9 @@
 | R-WEB-39 | [Java反序列化.md](Java反序列化.md) | ysoserial 链与依赖、URLDNS/CommonsCollections1 载荷、序列化头与上传验证 |
 | R-WEB-40 | [DotNet反序列化.md](DotNet反序列化.md) | ViewState 提取与二进制头、ysoserial.net Mono 分支与 Windows 依赖限制 |
 | R-WEB-41 | [PHP反序列化.md](PHP反序列化.md) | phpggc 链与版本、serialized/base64/URL/phar 输出、`phar.readonly` 与良性类触发 |
-| R-WEB-42 | [JWT测试.md](JWT测试.md) | 获取/解码令牌、篡改声明、`alg: none`；jwt_tool `-M pb`/`-C`/`-X a`/`-X k` 与 kid 注入 | 靶场实测；jwt_tool 为文档核对 |
+| R-WEB-42 | [JWT测试.md](JWT测试.md) | 获取/解码令牌、篡改声明、`alg: none`；jwt_tool `-M pb`/`-C`/`-X a`/`-X k` 与 kid 注入；靶场实测；jwt_tool 为文档核对 |
 | R-WEB-43 | [JWT密钥爆破.md](JWT密钥爆破.md) | hashcat 16500 字典验证、`--show`、Python HMAC 复核与 OpenCL 失败分支 |
-| R-WEB-44 | [OAuth与OIDC检查.md](OAuth与OIDC检查.md) | discovery/JWKS、`/authorize` 参数校验；`/token` 授权码兑换、PKCE verifier 与 redirect_uri 绑定 | 靶场实测；令牌兑换/PKCE 为文档核对 |
+| R-WEB-44 | [OAuth与OIDC检查.md](OAuth与OIDC检查.md) | discovery/JWKS、`/authorize` 参数校验；`/token` 授权码兑换、PKCE verifier 与 redirect_uri 绑定；靶场实测；令牌兑换/PKCE 为文档核对 |
 | R-WEB-45 | [SAML检查.md](SAML检查.md) | SAML 元数据、证书、断言解码、有效期/受众/属性与 Signature 位置检查 |
 | R-WEB-46 | [GraphQL探测.md](GraphQL探测.md) | GraphQL 内省、类型字段、只读查询、别名批量与非法字段错误 |
 | R-WEB-47 | [WebSocket测试.md](WebSocket测试.md) | WebSocket 握手 401/403/101、Origin/Cookie 校验、Python 客户端收发与 websocat 连接收发核对 |
