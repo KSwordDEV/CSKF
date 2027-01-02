@@ -29,6 +29,7 @@
 | [Suricata配置.md](Suricata配置.md) | R-PROTO-14 | YAML 关键段、`--set`、自定义规则语法 |
 | [dig排查.md](dig排查.md) | R-PROTO-15 | 记录类型、`+short`/`+tcp`/`+norecurse`、NXDOMAIN/SERVFAIL/超时 |
 | [DNS解析链路诊断.md](DNS解析链路诊断.md) | R-KALI-684 | dnsx `-trace` 逐跳链、`-retry/-timeout/-hf/-raw` 诊断、`-resume` 续扫与 `-stream` 边界（文档核对） |
+| [网络路径与跳数探测.md](网络路径与跳数探测.md) | R-KALI-017 | traceroute ICMP/TCP、tcptraceroute、mtr 报表、firewalk 网关 ACL 与 `-p`/`-S` 参数纠错（文档核对） |
 | [DNS校验.md](DNS校验.md) | R-PROTO-16 | AXFR、`+dnssec`、DNSKEY/DS、区快照对比 |
 | [DNS批量.md](DNS批量.md) | R-PROTO-17 | dnsx、massdns、限速与输入格式 |
 | [TLS握手.md](TLS握手.md) | R-PROTO-18 | `s_client`、ALPN/SNI、证书校验与 curl `--cacert` |
@@ -72,6 +73,7 @@
 - [样本脱敏.md](样本脱敏.md)
 - [流跟踪与重组.md](流跟踪与重组.md)
 - [端口连通性.md](端口连通性.md)
+- [网络路径与跳数探测.md](网络路径与跳数探测.md)
 - [隧道与转发.md](隧道与转发.md)
 
 <!-- kb-navigation:end -->
