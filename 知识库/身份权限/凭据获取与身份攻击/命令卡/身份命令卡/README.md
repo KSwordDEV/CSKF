@@ -25,7 +25,7 @@
 | R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询、非域失败分支 | 文档核对（非域失败分支实测） |
 | R-IDN-12 | [组成员枚举.md](组成员枚举.md) | 组列表、递归成员、`net group`、LDAP 匹配规则与权限映射；PowerView 组递归/用户组反查/本地管理员可达性（R-KALI-179 补写） | 文档核对；文档核对（R-KALI-179 补写） |
 | R-IDN-13 | [GPO与SYSVOL.md](GPO与SYSVOL.md) | `Get-GPO`/`gpresult`、`gPLink`、SYSVOL ACL 与 cpassword 检查 | 文档核对 |
-| R-IDN-14 | [域信任.md](域信任.md) | `Get-ADTrust`、trustedDomain 属性、`nltest`、域 SID 与信任方向 | 文档核对 |
+| R-IDN-14 | [域信任.md](域信任.md) | `Get-ADTrust`、trustedDomain 属性、`nltest`、域 SID 与信任方向；PowerView 域/林信任枚举与递归映射（R-KALI-180 补写） | 文档核对；文档核对（R-KALI-180 补写） |
 | R-IDN-15 | [DCSync.md](DCSync.md) | 复制权限核对、`secretsdump -just-dc`、Kerberos/哈希认证与 4662 检测 | 文档核对 |
 | R-IDN-16 | [RBCD.md](RBCD.md) | `ms-DS-MachineAccountQuota`、addcomputer、rbcd 读写/清理与 getST | 文档核对 |
 | R-IDN-17 | [ShadowCredentials.md](ShadowCredentials.md) | `msDS-KeyCredentialLink` 基线、`shadow auto`、PFX 认证与清理 | 文档核对 |
@@ -62,6 +62,7 @@
 - `域账户与SPN.md` 的 R-KALI-177 补写（`文档核对`）依据 PowerSploit 提交 `d943001a`（2020-08-17，BSD-3-Clause）的 `PowerView.ps1` 归档副本与 Impacket 0.13.1 `samrdump.py`/`impacket-samrdump` 核对，未运行 PowerView 或 SAMR 枚举。
 - `组成员枚举.md` 的 R-KALI-179 补写（`文档核对`）依据 PowerSploit 提交 `d943001a`（2020-08-17，BSD-3-Clause）的 `PowerView.ps1` 归档副本核对，未运行 PowerView 或本地管理员扫描。
 - `certipy.md` 的 R-KALI-182 补写（`文档核对`）依据 GhostPack/Certify 2.0.0（提交 `ce9a4d27`，BSD-3-Clause）源码与 Certipy v5.1.0 `relay`/`account` 解析器核对，未运行 Certify/Certipy、未签发或中继真实证书。
+- `域信任.md` 的 R-KALI-180 补写（`文档核对`）依据 PowerSploit 提交 `d943001a`（2020-08-17，BSD-3-Clause）的 `PowerView.ps1` 归档副本核对，未运行 PowerView 或信任枚举。
 
 <!-- kb-navigation:start -->
 
