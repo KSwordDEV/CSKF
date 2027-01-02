@@ -23,6 +23,7 @@
 | R-OSINT-15 | [IP与ASN](IP与ASN.md) | WHOIS/RDAP IP、ASN、PTR 与归属补充 | 靶场实测 |
 | R-OSINT-16 | [泄漏查询](泄漏查询.md) | Pwned Passwords k-anonymity 与 HIBP API | 靶场实测 |
 | R-OSINT-17 | [邮件头分析](邮件头分析.md) | 邮件头解析与 SPF/DMARC/DKIM 核对 | 靶场实测 |
+| R-KALI-016 | [域名与邮箱基础情报](域名与邮箱基础情报.md) | dmitry `-winsepo <file> <host>`、GHunt 登录/邮箱查询/JSON 输出与凭据清理（文档核对） | 文档核对 |
 
 ## 判读要点
 
@@ -50,6 +51,7 @@
 - [urlscan.md](urlscan.md)
 - [元数据提取.md](元数据提取.md)
 - [公开文件.md](公开文件.md)
+- [域名与邮箱基础情报.md](域名与邮箱基础情报.md)
 - [域名注册.md](域名注册.md)
 - [搜索语法.md](搜索语法.md)
 - [泄漏查询.md](泄漏查询.md)
