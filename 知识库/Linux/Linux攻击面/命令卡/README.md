@@ -26,6 +26,7 @@
 | R-LNX2-08 | [内核观测.md](内核观测.md) | Linux 观测：auditd/journald、tracefs kprobe、eBPF、AppArmor、完整性 | 靶场实测 |
 | R-LNX2-09 | [横向.md](横向.md) | SSH/编排/K8s 节点：版本、密钥登录与 agent、工具存在性、元数据路由 | 靶场实测 |
 | R-LNX2-10 | [痕迹与清理.md](痕迹与清理.md) | Linux 日志：auth.log/journald/wtmp/btmp/历史与清理残留 | 靶场实测 |
+| R-KALI-191 | [自动化枚举与提权脚本.md](自动化枚举与提权脚本.md) | Linux：linPEAS、linux-exploit-suggester、linuxprivchecker、pspy 的固定版本调用与输出边界 | 文档核对 |
 
 ## 判读要点
 
@@ -35,6 +36,7 @@
 - kubeconfig 中的 token 不要直接打印；先用 jsonpath 取长度/前缀确认存在，再按需使用。
 - `kubectl auth can-i` 输出 `no` 只是当前身份的授权结果，不代表服务端不存在该资源；`--list` 可看到完整授权表。
 - etcd 明文或无客户端证书的拒绝表现是 `DeadlineExceeded`、`broken pipe` 或 `EOF`，不是「端口关闭」。
+- 自动化枚举脚本先固定版本（linPEAS release tag、LES/LPC/pspy 提交或 release），下载后核对哈希；linPEAS `-a`/`-P` 的噪声与口令暴露、`-V` 外发清单、LES 的 `-k`/`--checksec` 互斥、pspy 的架构与 inotify 上限是主要失败点。
 
 ## 相关目录
 
@@ -46,6 +48,7 @@
 ## 来源与许可
 
 - 项目自行补写，MIT 许可；命令依据隔离靶场中 OpenSSH、Docker、containerd、kubectl、etcd 等工具的实测输出整理。
+- `自动化枚举与提权脚本.md`（R-KALI-191）为文档核对：依据 PEASS-ng release `20261231-ef747286`、linux-exploit-suggester 提交 `ac83741d8f`、linuxprivchecker 提交 `0d701080bb`、pspy release `v1.2.1` 的 README/脚本帮助核对，未在真实主机运行。
 
 <!-- kb-navigation:start -->
 
@@ -69,5 +72,6 @@
 - [本地枚举.md](本地枚举.md)
 - [横向.md](横向.md)
 - [痕迹与清理.md](痕迹与清理.md)
+- [自动化枚举与提权脚本.md](自动化枚举与提权脚本.md)
 
 <!-- kb-navigation:end -->
