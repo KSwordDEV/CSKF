@@ -23,6 +23,7 @@
 | R-PE-08 | [检测与修复映射.md](检测与修复映射.md) | 事件 ID/日志、文件与注册表痕迹、失败原因、修复回滚验证与检测规则对照 | 文档核对 |
 | R-KALI-190 | [SUID二进制提权.md](SUID二进制提权.md) | SUID/SGID 枚举与 GTFOBins 高频条目（find/bash/python/env/tar/vi/cp/mv）的授权核对与失败边界 | 文档核对 |
 | R-KALI-189 | [sudo允许列表命令提权.md](sudo允许列表命令提权.md) | `sudo -l`/`-l -l`/`-V` 判读与 GTFOBins sudo 高频条目（find/vi/mawk/perl/python/tar/zip/env/less/man/git）的失败边界 | 文档核对 |
+| R-KALI-192 | [Windows自动化枚举提权脚本.md](Windows自动化枚举提权脚本.md) | Seatbelt、winPEAS、PowerUp、SharpUp 的固定版本调用、参数与失败边界 | 文档核对 |
 
 ## 实测环境与证据
 
@@ -31,6 +32,7 @@
 - 卡片中的账户名、SID 来自本机实测样本；不包含口令或哈希。
 - R-KALI-190 的 `SUID二进制提权.md` 为文档核对：依据库内 GTFOBins 固定提交与工具 man 页整理，未在真实主机执行提权；SUID 条目需在授权靶场按 `id`、`findmnt` 与实际输出复核。
 - R-KALI-189 的 `sudo允许列表命令提权.md` 为文档核对：依据库内 GTFOBins 固定提交与 sudo 1.9.17p2 man 页整理，未在真实主机执行 sudo 提权；实际规则需在授权靶场用 `sudo -l` 复核。
+- R-KALI-192 的 `Windows自动化枚举提权脚本.md` 为文档核对：依据库内 Seatbelt v1.2.1 README 与 PEASS-ng/PowerSploit/SharpUp 固定提交整理，未在真实主机运行；工具参数与输出需在授权靶场复核。
 
 ## 相关
 
@@ -45,6 +47,7 @@
 - 项目自行补写；靶场输出在 `work/redteam/lab-20261234/raw/`。
 - `SUID二进制提权.md` 依据库内 GTFOBins（提交 `acd52462`，GPL-3.0）与 findutils 4.11.0、bash 5.3、GNU tar 1.35、coreutils 9.12 对照，未执行提权；命令只限授权靶场。
 - `sudo允许列表命令提权.md` 依据库内 GTFOBins（提交 `acd52462`，GPL-3.0）与 Kali `sudo 1.9.17p2-14` man 页（deb SHA-256 `089fa83b51fb23a7e50b5f93b978fc695097e18134a2b802ef265cf093c836a3`）核对，未执行提权；命令只限授权靶场。
+- `Windows自动化枚举提权脚本.md` 依据库内 Seatbelt v1.2.1 README（源码提交 `392171df`，BSD-3-Clause）、PEASS-ng release `20261231-ef747286`、PowerSploit `d943001a` 与 SharpUp `8a757917` 的 README/源码核对，未执行；命令只限授权靶场。
 
 <!-- kb-navigation:start -->
 
@@ -56,6 +59,7 @@
 - [UAC绕过.md](UAC绕过.md)
 - [Windows令牌.md](Windows令牌.md)
 - [sudo允许列表命令提权.md](sudo允许列表命令提权.md)
+- [Windows自动化枚举提权脚本.md](Windows自动化枚举提权脚本.md)
 - [systemd与PAM.md](systemd与PAM.md)
 - [云IAM提权.md](云IAM提权.md)
 - [任务与COM.md](任务与COM.md)
