@@ -7,6 +7,8 @@
 | R-HW-01 | [binwalk提取.md](binwalk提取.md) | 固件签名扫描、偏移识别与自动提取 |
 | R-HW-02 | [固件解析工具.md](固件解析工具.md) | unblob 复合镜像分解、chunk 比例与 firmware-mod-kit 备份重建 |
 | R-HW-03 | [文件系统解包.md](文件系统解包.md) | SquashFS、JFFS2、UBI 与 ZIP 的解包工具选择；`sasquatch` 变体、`ubidump` 展开与 `mksquashfs` 复包（R-KALI-245 补写） |
+| R-HW-03 | [文件系统解包.md](文件系统解包.md) | SquashFS、JFFS2、UBI 与 ZIP 的解包工具选择 |
+| R-KALI-247 | [ESP32 Flash读写.md](ESP32%20Flash读写.md) | esptool 5.7：chip-id/flash-id、read-flash 备份、write-flash 与 eFuse summary |
 | R-HW-04 | [UART连接.md](UART连接.md) | 串口参数、screen/minicom 连接与日志记录 |
 | R-HW-05 | [JTAG调试.md](JTAG调试.md) | OpenOCD 适配器、TAP 检查、内存读取与 ST-Link 调试 |
 | R-HW-06 | [Flash提取.md](Flash提取.md) | SPI Flash 识别、CH341A 备份校验与写保护 |
@@ -34,6 +36,7 @@
 - 逻辑分析仪先核对被测信号电压、采样率和触发条件；`sigrok-cli --scan` 找不到硬件或采样率不足会导致解码失败，PulseView 与真实 `fx2lafw` 采集需按本地安装和接线核对。
 - 板级总线与电平判读的共用前提见 [板级总线与电平判读.md](板级总线与电平判读.md)：共地先于信号、电平匹配先于接线、采样率匹配总线速率、写保护与供电核对先于任何写入；CH341A 黑板 5 V 输出风险见上游 `ch341ab.rst`。
 - QEMU/OVMF 启动使用 pflash 成对挂载 4M 代码与可写变量副本；`-bios` 对 4M OVMF 会报错，虚拟网络应保持隔离并检查内核网络驱动。FirmAE/Firmadyne 仅在上游依赖和授权环境就绪后使用，缺 root、依赖或镜像格式不支持时会提前失败。
+- esptool v5 使用 `chip-id`/`flash-id`/`read-flash`/`write-flash` 连字符子命令，`-p`/`-c` 在子命令前；写入前必须完成 Flash 备份与校验，eFuse 写入不可逆，本卡只做 summary。
 - 管理面识别先做低请求量的服务和版本确认，再在授权窗口内做目录枚举与登录测试；软 404、401/403 响应和设备负载要结合响应长度、标题、日志和锁定策略判读，版本漏洞检索命中需核对受影响组件与利用前提。
 
 ## 相关导航
@@ -48,6 +51,7 @@
 <!-- kb-navigation:start -->
 
 - [DFU固件读写.md](DFU固件读写.md)
+- [ESP32 Flash读写.md](ESP32%20Flash读写.md)
 - [Flash提取.md](Flash提取.md)
 - [JTAG调试.md](JTAG调试.md)
 - [UART连接.md](UART连接.md)
