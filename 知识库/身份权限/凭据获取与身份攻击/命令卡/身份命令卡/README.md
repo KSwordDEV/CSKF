@@ -24,7 +24,7 @@
 | R-IDN-15 | [DCSync.md](DCSync.md) | 复制权限核对、`secretsdump -just-dc`、Kerberos/哈希认证与 4662 检测 | 文档核对 |
 | R-IDN-16 | [RBCD.md](RBCD.md) | `ms-DS-MachineAccountQuota`、addcomputer、rbcd 读写/清理与 getST | 文档核对 |
 | R-IDN-17 | [ShadowCredentials.md](ShadowCredentials.md) | `msDS-KeyCredentialLink` 基线、`shadow auto`、PFX 认证与清理 | 文档核对 |
-| R-IDN-18 | [令牌模拟.md](令牌模拟.md) | `runas /netonly`、`whoami /priv`、Mimikatz 令牌与 Invoke-Command | 文档核对 |
+| R-IDN-18 | [令牌模拟.md](令牌模拟.md) | `runas /netonly`、`whoami /priv`、Mimikatz 令牌、`klist` 与 `kerberos::list/ptt/purge`、`sekurlsa::tickets`（R-KALI-187 补写） | 文档核对；文档核对（R-KALI-187 补写） |
 | R-IDN-19 | [哈希传递.md](哈希传递.md) | nxc SMB/WinRM/LDAP/MSSQL、Impacket 与 FreeRDP Restricted Admin | 文档核对 |
 | R-IDN-20 | [OIDC配置检查.md](OIDC配置检查.md) | OIDC discovery、JWKS 字段、授权跳转与 invalid_grant/state/redirect_uri 分支 | 靶场实测 |
 | R-IDN-21 | [SAML解析.md](SAML解析.md) | 元数据 EntityID/NameIDFormat/SSO 地址、证书、断言字段与有效期 | 靶场实测 |
@@ -51,6 +51,7 @@
 - `AD DNS记录枚举与修改.md`（R-KALI-176）为文档核对：依据 `adidnsdump 1.5.0`（PyPI/上游提交 `c6bff9a9cc`）与 Kali `krbrelayx` 的 `dnstool` 源码核对；`impacket-dnstool` 不是 Impacket 命令，已在卡内更正为 `dnstool`；未连接真实 AD/DNS。
 - `GPO与SYSVOL.md` 的 R-KALI-184 补写（`文档核对`）依据 Kali `gpp-decrypt 0.1-1kali3`、Impacket 0.13.1 `Get-GPPPassword.py` 与 NetExec 1.5.1 `gpp_password` 模块源码核对，未连接真实 AD/SYSVOL。
 - `证书身份提权与PassTheCert.md`（R-KALI-183，`文档核对`）依据 AlmondOffSec/PassTheCert 提交 `b210d0f16e`（Apache-2.0）的 C#/Python README 与源码、Certipy v5.1.0（MIT）`auth`/`cert` 解析器及 KB5014754 证书映射说明整理，未在真实域控运行工具或使用真实证书。
+- `令牌模拟.md` 的 R-KALI-187 补写（`文档核对`）依据 Mimikatz master 提交 `7663c7ca`（2026-12-12，源码文件头标注 CC BY 4.0）的 `kerberos`/`sekurlsa`/`token` 模块源码、官方 wiki 与 Microsoft Learn `klist` 文档核对，未运行 Mimikatz 或注入票据。
 
 <!-- kb-navigation:start -->
 
