@@ -26,6 +26,9 @@
 <!-- kb-navigation:start -->
 
 - [RTSP与ONVIF.md](RTSP与ONVIF.md)
+| R-KALI-254 | [MQTT.md](MQTT.md) | MQTT 主题有界订阅、测试发布、TLS 与 ACL 失败判读 | 文档核对 |
+补充主题：[IEC61850变电站协议/README.md](IEC61850变电站协议/README.md)（R-AUDIT-67，MMS/GOOSE/SV 机制与只读核查）；[IEC61850.md](IEC61850.md)（R-DEEP-018，MMS 端点浏览与 GOOSE/SV 离线 pcap 解析，文档核对）；[CoAP.md](CoAP.md)（R-KALI-255，CoAP 资源只读与写入探测，文档核对）；[MQTT.md](MQTT.md)（R-KALI-254，MQTT 主题订阅与测试发布，文档核对）。
+- [MQTT.md](MQTT.md)
 - [代码卡/](代码卡/README.md)
 - [BACnet.md](BACnet.md)
 - [DNP3.md](DNP3.md)
