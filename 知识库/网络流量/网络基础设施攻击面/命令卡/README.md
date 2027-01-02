@@ -19,6 +19,7 @@
 | R-NET-03 | [DNSSEC链与信任锚验证.md](DNSSEC链与信任锚验证.md) | DNSSEC：签名/DS 与 delv 信任链校验 | 靶场实测 |
 | R-NET-03 | [DNS动态更新检查.md](DNS动态更新检查.md) | DNS：nsupdate 无密钥/TSIG 更新判读 | 靶场实测 |
 | R-NET-03 | [IPv6地址路由与连通性检查.md](IPv6地址路由与连通性检查.md) | IPv6：地址、路由、邻居、监听与连通性 | 靶场实测 |
+| R-KALI-161 | [RDP安全层探测.md](RDP安全层探测.md) | RDP：安全层/加密等级枚举、NLA 主机信息与 rdp-sec-check 参数边界 | 文档核对 |
 | R-KALI-162 | [IKE服务识别.md](IKE服务识别.md) | IPsec/IKE：UDP 500/4500 探测、Main/Aggressive/IKEv2 握手与 PSK 参数边界 | 文档核对 |
 
 ## 判读要点
@@ -32,6 +33,7 @@
 - DNSSEC 验证依赖信任锚文件；`delv` 未加载锚显示 `No trusted keys were loaded`，锚错误显示 `broken trust chain`。
 - IPv6 只有 link-local 路由时访问文档/公网地址会得到 `Network is unreachable`；目标是否监听 `[::]` 可用 `ss` 与 `nmap -6` 核对。
 - IKE 服务 UDP 扫描常为 `open|filtered`；`ike-scan` 汇总 `returned notify > 0` 已证明有 IKE 应答，`returned handshake` 为 0 与退出码 0 都不能单独判死；`-M` 是多行排版而非 Main Mode，`-P` 文件名必须紧贴选项或用 `--pskcrack=`。
+- RDP 安全层探测在 Nmap 非调试模式下只显示成功项；Kali 7.993 的 `nselib/rdp.lua` 仍带“把解析结果当函数调用”的 `pcall` 旧写法，`rdp-enum-encryption` 可能只输出错误文本，需先核对脚本或用 `rdp-sec-check` 取得同一组结论。
 
 ## 相关目录
 
@@ -44,6 +46,7 @@
 
 - 项目自行补写，MIT 许可；命令依据隔离靶场中 NET-SNMP、Nmap、curl、proxychains-ng、mitmproxy、WireGuard、OpenVPN、BIND 9 等工具的实测输出整理。
 - `IKE服务识别.md` 为文档核对补写（项目补写文字 MIT）：依据 ike-scan 1.9.5 源码与 `--help`、Kali `ike-scan` 1.9.5-2 包信息、nmap v7.991 `ike-version.nse`/`shortport.lua`/`nmap-services` 核对，未在本靶场运行；ike-scan 源码许可为 GPL-3.0-or-later（附 OpenSSL 链接例外），Nmap 脚本按 Nmap 上游许可。
+- `RDP安全层探测.md` 为文档核对补写（项目补写文字 MIT）：依据 Kali `nmap-common 7.993+dfsg-1kali1` 包内 `rdp.lua`/`rdp-enum-encryption.nse`/`rdp-ntlm-info.nse`、Nmap `v7.992` 与 master `843b78e` 修复提交、`rdp-sec-check 0.9-beta`（`d0cc143e`）源码核对，未对真实 RDP 服务运行；Nmap 脚本按 `Same as Nmap` 许可，`rdp-sec-check` 为 GPL-2.0，CPAN `Encoding::BER 1.02` 的许可字段在 MetaCPAN 标为 unknown。
 
 <!-- kb-navigation:start -->
 
@@ -55,6 +58,7 @@
 - [IKE服务识别.md](IKE服务识别.md)
 - [IPv6地址路由与连通性检查.md](IPv6地址路由与连通性检查.md)
 - [OpenVPN配置与连通性检查.md](OpenVPN配置与连通性检查.md)
+- [RDP安全层探测.md](RDP安全层探测.md)
 - [SNMP系统信息读取.md](SNMP系统信息读取.md)
 - [VPN接口与路由痕迹检查.md](VPN接口与路由痕迹检查.md)
 - [WireGuard配置与接口检查.md](WireGuard配置与接口检查.md)
