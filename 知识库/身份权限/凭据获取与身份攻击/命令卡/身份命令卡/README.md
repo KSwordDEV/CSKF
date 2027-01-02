@@ -33,6 +33,7 @@
 | R-IDN-24 | [身份日志读取.md](身份日志读取.md) | 4624/4625/4768/4769/4776/5136 的 wevtutil/Get-WinEvent 读取与字段关联 | 文档核对（非提权拒绝分支实测） |
 | R-KALI-175 | [LDAP目录全量转储.md](LDAP目录全量转储.md) | ldapdomaindump 全量导出、impacket-GetADUsers 用户列表、nxc ldap `--users`/`--users-export` 与失败边界 | 文档核对 |
 | R-KALI-176 | [AD DNS记录枚举与修改.md](AD DNS记录枚举与修改.md) | adidnsdump 区域/记录枚举、`dnstool` 查询/新增/修改 A 记录与失败边界 | 文档核对 |
+| R-KALI-183 | [证书身份提权与PassTheCert.md](证书身份提权与PassTheCert.md) | PassTheCert C#/Python 与 `certipy-ad auth -ldap-shell` 的 Schannel 证书认证、提权与恢复、RBCD、加机器账户及证书映射失败边界 | 文档核对 |
 
 ## 相关
 
@@ -49,6 +50,7 @@
 - `LDAP目录全量转储.md` 的 R-KALI-175 补写（`文档核对`）依据 `ldapdomaindump 0.10.0`（上游提交 `d559463eb2`，MIT）、Kali `python3-impacket 0.13.1` 与 NetExec 1.5.1 源码核对，未连接真实 AD/LDAP。
 - `AD DNS记录枚举与修改.md`（R-KALI-176）为文档核对：依据 `adidnsdump 1.5.0`（PyPI/上游提交 `c6bff9a9cc`）与 Kali `krbrelayx` 的 `dnstool` 源码核对；`impacket-dnstool` 不是 Impacket 命令，已在卡内更正为 `dnstool`；未连接真实 AD/DNS。
 - `GPO与SYSVOL.md` 的 R-KALI-184 补写（`文档核对`）依据 Kali `gpp-decrypt 0.1-1kali3`、Impacket 0.13.1 `Get-GPPPassword.py` 与 NetExec 1.5.1 `gpp_password` 模块源码核对，未连接真实 AD/SYSVOL。
+- `证书身份提权与PassTheCert.md`（R-KALI-183，`文档核对`）依据 AlmondOffSec/PassTheCert 提交 `b210d0f16e`（Apache-2.0）的 C#/Python README 与源码、Certipy v5.1.0（MIT）`auth`/`cert` 解析器及 KB5014754 证书映射说明整理，未在真实域控运行工具或使用真实证书。
 
 <!-- kb-navigation:start -->
 
@@ -76,6 +78,7 @@
 - [委派查询.md](委派查询.md)
 - [票据申请与转换.md](票据申请与转换.md)
 - [组成员枚举.md](组成员枚举.md)
+- [证书身份提权与PassTheCert.md](证书身份提权与PassTheCert.md)
 - [身份日志读取.md](身份日志读取.md)
 
 <!-- kb-navigation:end -->
