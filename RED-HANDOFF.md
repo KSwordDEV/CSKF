@@ -2081,7 +2081,6 @@
 
 | 编号 | 细分方向 | 建议卡名 | 关键工具与命令 | 目标路径 | 动作 | 变式与缺口依据 | 来源与验证要求 | 优先级 | 归属 | 状态 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| R-KALI-204 | 云容器K8s/API/SaaS | AWS CLI profile 与 EKS 接入 | `aws configure`、`configure list-profiles`、`--profile <PROFILE>`、`eks describe-cluster/update-kubeconfig` | 知识库/云与容器/云SaaS红队/命令卡/AWS当前身份确认.md | 补写 | [TMP-K02] profile 切换与 EKS kubeconfig 接入无场景卡 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P0 | 红 | 候选 |
 | R-KALI-205 | 云容器K8s/API/SaaS | Azure Key Vault 与 AKS 接入 | `az keyvault secret list/show`、`aks get-credentials`、`storage blob download`、`ad group member list` | 知识库/云与容器/云SaaS红队/命令卡/Azure密钥库与AKS接入.md | 新建 | [TMP-K03] 密钥库与托管集群凭据接入全缺 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P0 | 红 | 候选 |
 | R-KALI-206 | 云容器K8s/API/SaaS | GCP 计算实例、Secret 与 GKE 接入 | `gcloud compute instances list/describe`、`secrets versions access`、`container clusters get-credentials`、`auth activate-service-account` | 知识库/云与容器/云SaaS红队/命令卡/云工具命令卡/GCP枚举.md | 补写 | [TMP-K04] 现有 GCP 卡止于 IAM/Storage/Logging | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P0 | 红 | 候选 |
 | R-KALI-207 | 云容器K8s/API/SaaS | 云元数据端点补缺（Azure wireserver） | `curl -s -H 'Metadata: true' http://100.100.100.200/latest/meta-data/`、`identity-credentials/ec2/security-credentials/ec2-instance`、GCP `metadata.google.internal` 主机名分支 | 知识库/云与容器/云SaaS红队/命令卡/元数据.md | 补写 | [TMP-K05] wireserver 仅见 SSRF 载荷文档 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P0 | 红 | 候选 |
