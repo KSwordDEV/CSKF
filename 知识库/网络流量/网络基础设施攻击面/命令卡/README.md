@@ -18,7 +18,7 @@
 | R-NET-03 | [DNS区域传送与子域枚举.md](DNS区域传送与子域枚举.md) | DNS：AXFR、字典枚举与 PTR | 靶场实测 |
 | R-NET-03 | [DNSSEC链与信任锚验证.md](DNSSEC链与信任锚验证.md) | DNSSEC：签名/DS 与 delv 信任链校验 | 靶场实测 |
 | R-NET-03 | [DNS动态更新检查.md](DNS动态更新检查.md) | DNS：nsupdate 无密钥/TSIG 更新判读 | 靶场实测 |
-| R-NET-03 | [IPv6地址路由与连通性检查.md](IPv6地址路由与连通性检查.md) | IPv6：地址、路由、邻居、监听与连通性 | 靶场实测 |
+| R-NET-03 | [IPv6地址路由与连通性检查.md](IPv6地址路由与连通性检查.md) | IPv6：地址、路由、邻居、监听与连通性；补写 nmap IPv6 全端口/服务扫描、traceroute6、ping6 -I 与 AAAA 解析 | 靶场实测（原卡）；文档核对（R-KALI-018 补写） |
 | R-KALI-162 | [IKE服务识别.md](IKE服务识别.md) | IPsec/IKE：UDP 500/4500 探测、Main/Aggressive/IKEv2 握手与 PSK 参数边界 | 文档核对 |
 
 ## 判读要点
@@ -31,6 +31,7 @@
 - DNS 泛解析会让不存在的子域也返回同一 IP；枚举前先用随机名字确认并过滤。AXFR 需要 TCP 53 且被服务器允许。
 - DNSSEC 验证依赖信任锚文件；`delv` 未加载锚显示 `No trusted keys were loaded`，锚错误显示 `broken trust chain`。
 - IPv6 只有 link-local 路由时访问文档/公网地址会得到 `Network is unreachable`；目标是否监听 `[::]` 可用 `ss` 与 `nmap -6` 核对。
+- IPv6 全端口 SYN 扫描需 root/CAP_NET_RAW 且要单独授权；link-local 目标要带 `%<IFACE>`，`traceroute6` 只显示部分跳不等于单跳。
 - IKE 服务 UDP 扫描常为 `open|filtered`；`ike-scan` 汇总 `returned notify > 0` 已证明有 IKE 应答，`returned handshake` 为 0 与退出码 0 都不能单独判死；`-M` 是多行排版而非 Main Mode，`-P` 文件名必须紧贴选项或用 `--pskcrack=`。
 
 ## 相关目录

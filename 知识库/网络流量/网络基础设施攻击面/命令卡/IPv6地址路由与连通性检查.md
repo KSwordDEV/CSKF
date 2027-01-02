@@ -1,6 +1,6 @@
 # IPv6 地址、路由与连通性检查（R-NET-03）
 
-- 服务：IPv6 网络栈 / HTTP 目标 ｜ 端口：不固定（例如 `<PORT>`） ｜ 动作：检查 IPv6 地址、路由、邻居、监听与回路/外部连通性 ｜ 工具：`ip`、`ping6`/`ping`、`curl`、`ss`、`nmap` ｜ 适用系统与版本：iproute2、iputils（Kali Rolling 2026.3 核对）；curl 8.x、Nmap 7.9x ｜ 前提：本机或授权目标启用 IPv6；仅检查授权网段 ｜ 占位符：`<PORT>` ｜ 证据状态：靶场实测
+- 服务：IPv6 网络栈 / HTTP 目标 ｜ 端口：不固定（例如 `<PORT>`） ｜ 动作：检查 IPv6 地址、路由、邻居、监听与回路/外部连通性；补写 IPv6 目标扫描、路径与 AAAA 解析 ｜ 工具：`ip`、`ping6`/`ping`、`curl`、`ss`、`nmap`、`traceroute6`、`dig` ｜ 适用系统与版本：iproute2、iputils（Kali Rolling 2026.3 核对）；curl 8.x、Nmap 7.9x ｜ 前提：本机或授权目标启用 IPv6；仅检查授权网段；`nmap -sS` 需 root/CAP_NET_RAW，`-p-` 全端口扫描需单独授权 ｜ 占位符：`<PORT>`、`<IPv6_TARGET>`、`<IFACE>`、`<DOMAIN>`、`<HOPS>` ｜ 证据状态：靶场实测（原卡）；文档核对（R-KALI-018 补写）
 
 ## 地址与路由
 
@@ -41,6 +41,28 @@
 条件：对 IPv6 回环目标做 TCP 连接探测时使用。
 作用：`-6` 启用 IPv6，`-sT` TCP 连接扫描，`-Pn` 跳过发现，`-p` 指定端口。
 
+## IPv6 目标扫描与路径（R-KALI-018 补写）
+
+`nmap -6 -sS -p- --open <IPv6_TARGET>`
+条件：已获授权、需要对 IPv6 目标做全端口 SYN 扫描并只看开放端口时使用；`-sS` 需 root/CAP_NET_RAW，全端口扫描量大。
+作用：`-6` 启用 IPv6，`-sS` SYN 扫描，`-p-` 覆盖 1–65535，`--open` 只输出开放端口；IPv6 无 ARP，主机发现与 IPv4 行为不同，通常配合 `-Pn` 或先确认路由。
+
+`nmap -6 -sV -Pn -p <PORT> <IPv6_TARGET>`
+条件：需要对已确认开放的 IPv6 端口做服务/版本识别时使用；比全端口扫描温和。
+作用：`-6` IPv6、`-sV` 版本探测、`-Pn` 跳过发现、`-p` 指定端口；版本识别会产生额外探针，按授权范围限制。
+
+`traceroute6 <IPv6_TARGET>`
+条件：需要观察 IPv6 路径与跳数、定位过滤/黑洞时使用；链路可能过滤 ICMP/UDP，结果不完整不代表单跳。
+作用：默认用 UDP/ICMP 逐步增加跳数；`-n` 不解析名称、`-m <HOPS>` 限制最大跳数（按 iputils 版本核对），需要相应权限。
+
+`ping6 -I <IFACE> <IPv6_TARGET>`
+条件：目标为 link-local 地址或需要指定出接口/源地址时使用；全局地址通常不需要 `-I`。
+作用：`-I` 指定接口（或源地址），link-local 目标需带 zone/接口；`-c 1 -W 1` 可限制次数与超时；无路由时返回 `Network is unreachable`。
+
+`dig <DOMAIN> AAAA +short`
+条件：需要从 DNS 取得目标域名的 IPv6 地址、再决定扫描目标时使用。
+作用：只查询 AAAA 记录并输出地址；`+short` 去掉段与统计，CDN/多地址会返回多行，需逐个核对授权范围。
+
 ## 预期输出与失败分支
 
 - 地址：`inet6 ::1/128 scope host`、`inet6 fe80::.../64 scope link`；`if_inet6` 每行 `<32位hex地址> <接口索引> <前缀长度> <scope> <flags> <接口名>`。
@@ -49,13 +71,21 @@
 - 监听：`ss -ltn` 显示 `[::1]:<PORT> LISTEN`；`nmap -6` 显示 `<PORT>/tcp open`。
 - 邻居：`ip -6 neigh show` 无输出表示尚未缓存邻居。
 - IPv6 被禁用：`ping6`/`curl` 返回 `Network is unreachable` 或 `Address family not supported`；先检查 `disable_ipv6`。
+- `nmap -6 -sS` 非 root 会报权限错误（或退回连接扫描）；`-p-` 全端口扫描请求量大，必须确认授权与速率，`--open` 只影响输出不代表只发少量包。
+- link-local 目标需要 zone/接口（如 `fe80::1%<IFACE>`），`ping6 -I <IFACE>` 与 `traceroute6` 的接口选项按 iputils 版本核对；漏写 zone 会得到 `Invalid argument`/不可达。
+- `traceroute6` 依赖 ICMPv6/UDP 返回，路径中间过滤时只显示部分跳或星号；无输出不能推断目标只有一跳，需结合 `-I`/`-T`（若版本支持）与目标侧日志。
+- `dig AAAA +short` 可能返回多个地址、CDN 地址或过期记录；扫描前逐个对照授权清单，不能把 DNS 结果直接当作可扫范围。
+- 旧版 nmap 或缺少 IPv6 支持时 `-6` 报错；记录 `nmap --version`，不要用 IPv4 的回退结果代替 IPv6 结论。
 
 ## 对应检测观测
 
 - 主机 IPv6 地址/路由变更、IPv6 监听端口与邻居表异常。
+- IPv6 全端口 SYN、服务版本探针、ICMPv6 echo 与 traceroute 的逐跳 TTL/ICMPv6 超时可在流量日志/IDS 中看到；`-p-` 会形成明显的端口扫描序列。
+- `dig AAAA` 只产生 DNS 查询，不直接触达目标；随后对返回地址的扫描才进入网络流量，需把 DNS 与扫描日志按时间窗关联。
 - IPv6 隧道/扫描与异常出站，见 [网络检测与协议日志检测映射](../../../检测响应/检测工程与证据/网络检测与协议日志/检测映射.md)。
 - 内网横向的 IPv6 探测模式，见 [横向移动机制检测映射](../../网络与内网移动/横向移动机制/检测映射.md)。
 
 ## 来源与许可
 
 - 项目自行补写，MIT 许可；命令依据 Kali Rolling 2026.3 的系统工具靶场实测及 `man ip-address`、`man ping`、`man ss`。
+- R-KALI-018 补写（`文档核对`）：nmap 7.9x `-6 -sS/-sV/-p-`、iputils `ping6 -I`/`traceroute6`、`dig AAAA +short`；未在本机运行 IPv6 扫描或路径探测。取得 2027-01-02 UTC。
