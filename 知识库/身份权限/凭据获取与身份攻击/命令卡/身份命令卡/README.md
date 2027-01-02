@@ -12,7 +12,7 @@
 | R-IDN-05 | [Kerberoast与ASREP.md](Kerberoast与ASREP.md) | GetNPUsers AS-REP、GetUserSPNs TGS 请求、Hashcat 模式选择与无后端限制 | 靶场实测；LDAP/Kerberoast 与破解分支文档核对 |
 | R-IDN-06 | [委派查询.md](委派查询.md) | 非约束/约束/RBCD 属性、`impacket-findDelegation`、PowerShell 与 ldapsearch 位筛选 | 文档核对 |
 | R-IDN-07 | [NTLM中继条件.md](NTLM中继条件.md) | `nxc`/nmap 签名措辞差异、空会话、共享可写性与 Responder 检查项 | 靶场实测；Responder/ntlmrelayx 为文档核对 |
-| R-IDN-08 | [Responder.md](Responder.md) | 被动分析、LLMNR/NBT-NS/WPAD/DHCP 监听、日志定位与 Hashcat 5600/5500 | 文档核对（帮助与格式核对） |
+| [Responder.md](Responder.md) | `-I`/`-A`/`-w`/`-P`/`-d` 监听与日志校验；`--lm`、`--disable-ess` 降级、`-F`/`-Q`/`-E` 开关与 `-r`/`-wrf`/`--disable-essential-tools` 勘误 | 文档核对 |
 | R-IDN-09 | [ntlmrelayx.md](ntlmrelayx.md) | SMB/LDAP 中继、命令执行、SOCKS/交互模式、目标列表与签名前提 | 文档核对 |
 | R-IDN-10 | [certipy.md](certipy.md) | `certipy-ad find/req/auth/ca/shadow`、ESC 线索、PFX 认证与清理 | 文档核对 |
 | R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询、非域失败分支 | 文档核对（非域失败分支实测） |
