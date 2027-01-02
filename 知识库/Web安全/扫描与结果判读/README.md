@@ -1,6 +1,6 @@
 # 扫描与结果判读
 
-本目录收录 RED-HANDOFF「四、命令卡：扫描工具与结果判读」（R-SCN-*）中已实测/已交付的命令卡，以及把扫描输出转成可复核结论的方法。当前条目均为 `靶场实测`：在 Kali GNU/Linux Rolling 2026.3（WSL2）本地授权靶场（`work/redteam/lab-20261221/` 的 Web 服务 `127.0.0.1:8080` 与 `work/redteam/lab-20261222/` 的 DNS/LDAP/SMB/SNMP 服务）上运行，未扫描任何外部目标。R-SCN-01/08/09/12–17/21–25 的实测输出在 `work/redteam/lab-20261233/`（`run1.txt`–`run10.txt`，本地，被 `.gitignore` 忽略）；公开资产数据卡中查询语法部分为文档核对，CLI 失败分支为实测。
+本目录收录 RED-HANDOFF「四、命令卡：扫描工具与结果判读」（R-SCN-*）中已实测/已交付的命令卡，以及把扫描输出转成可复核结论的方法。当前条目中 R-KALI-690 为 `文档核对`，其余均为 `靶场实测`：在 Kali GNU/Linux Rolling 2026.3（WSL2）本地授权靶场（`work/redteam/lab-20261221/` 的 Web 服务 `127.0.0.1:8080` 与 `work/redteam/lab-20261222/` 的 DNS/LDAP/SMB/SNMP 服务）上运行，未扫描任何外部目标。R-SCN-01/08/09/12–17/21–25 的实测输出在 `work/redteam/lab-20261233/`（`run1.txt`–`run10.txt`，本地，被 `.gitignore` 忽略）；公开资产数据卡中查询语法部分为文档核对，CLI 失败分支为实测。
 
 ## 索引
 
@@ -15,6 +15,7 @@
 | R-SCN-07 | [nmap性能与输出.md](nmap性能与输出.md) | `-T`、`--min-rate`、`--top-ports`、`-oN/-oX/-oG` | 靶场实测 |
 | R-SCN-08 | [masscan.md](masscan.md) | 权限与网卡、`-oL`/`-oJ`、`found=0` 误读、与 nmap 交叉验证 | 靶场实测 |
 | R-SCN-09 | [rustscan与naabu.md](rustscan与naabu.md) | `-g` 列表、`-- -sV -Pn` 管道、naabu JSON 与限速 | 靶场实测 |
+| R-KALI-690 | [naabu被动端口与外发控制.md](naabu被动端口与外发控制.md) | naabu `-hc`、`-passive` Shodan InternetDB、`-rev-ptr`、`-auth/-pd/-duc/-mp` 外发控制（文档核对） | 文档核对 |
 | R-SCN-10 | [dnsrecon.md](dnsrecon.md) | `-t std`/`axfr`/`brt`、DNSSEC 与递归错误行、版本绑定 | 靶场实测 |
 | R-SCN-11 | [dnsenum与fierce.md](dnsenum与fierce.md) | 字典爆破、AXFR 失败误报、fierce 区域传送 | 靶场实测 |
 | R-SCN-12 | [subfinder.md](subfinder.md) | 数据源与 key 配置、`-all`、被动结果与 dnsx 校验 | 靶场实测 |
@@ -61,6 +62,7 @@
 - [dnsrecon.md](dnsrecon.md)
 - [httpx.md](httpx.md)
 - [masscan.md](masscan.md)
+- [naabu被动端口与外发控制.md](naabu被动端口与外发控制.md)
 - [nmap主机发现.md](nmap主机发现.md)
 - [nmap性能与输出.md](nmap性能与输出.md)
 - [nmap服务探测.md](nmap服务探测.md)
