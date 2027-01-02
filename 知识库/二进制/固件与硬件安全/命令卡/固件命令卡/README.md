@@ -11,7 +11,7 @@
 | R-KALI-247 | [ESP32 Flash读写.md](ESP32%20Flash读写.md) | esptool 5.7：chip-id/flash-id、read-flash 备份、write-flash 与 eFuse summary |
 | R-KALI-251 | [固件自动化扫描.md](固件自动化扫描.md) | firmwalker 线索扫描与 EMBA v2.0.6 固件组件/SBOM/漏洞报告 |
 | R-HW-04 | [UART连接.md](UART连接.md) | 串口参数、screen/minicom 连接与日志记录 |
-| R-HW-05 | [JTAG调试.md](JTAG调试.md) | OpenOCD 适配器、TAP 检查、内存读取与 ST-Link 调试 |
+| R-HW-05 | [JTAG调试.md](JTAG调试.md) | OpenOCD 适配器、TAP 检查、内存读取与 ST-Link 调试；st-info/st-flash 写入、擦除与 OpenOCD 校验（R-KALI-250 补写） |
 | R-HW-06 | [Flash提取.md](Flash提取.md) | SPI Flash 识别、CH341A 备份校验与写保护 |
 | R-HW-07 | [逻辑分析仪.md](逻辑分析仪.md) | sigrok-cli 采样、触发配置与协议解码 |
 | R-HW-08 | [UEFI检查.md](UEFI检查.md) | UEFI 卷解析、uefi-firmware-parser/CHIPSEC 解码与只读检查 |
