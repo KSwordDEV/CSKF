@@ -1,6 +1,7 @@
 # 信息收集命令卡（R-REC）
 
 本目录收录 RED-HANDOFF「二、命令卡：基础信息收集」（R-REC-*）中已交付的命令卡。当前条目主体为 `靶场实测`（R-REC-09 的广播类 NSE 补写、R-REC-02 的 TLS 套件枚举补写为 `文档核对`）：在 Kali GNU/Linux Rolling 2026.3（WSL2）的本地授权靶场（Web 靶场 `127.0.0.1:8080`，第二批靶场 `127.0.0.1` 的 53/389/445/161，目录 `work/redteam/lab-20261221/` 与 `work/redteam/lab-20261222/`；R-REC-07/09/10/11/12/13/14 另在 `work/redteam/lab-20261232/` 对 Kali 本机与 Windows 宿主 `172.27.96.1` 实测）上运行，未对环境外目标执行。
+本目录收录 RED-HANDOFF「二、命令卡：基础信息收集」（R-REC-*）中已交付的命令卡。当前条目主体为 `靶场实测`（R-REC-09 的广播类 NSE 补写、R-REC-14 的归档清理补写为 `文档核对`）：在 Kali GNU/Linux Rolling 2026.3（WSL2）的本地授权靶场（Web 靶场 `127.0.0.1:8080`，第二批靶场 `127.0.0.1` 的 53/389/445/161，目录 `work/redteam/lab-20261221/` 与 `work/redteam/lab-20261222/`；R-REC-07/09/10/11/12/13/14 另在 `work/redteam/lab-20261232/` 对 Kali 本机与 Windows 宿主 `172.27.96.1` 实测）上运行，未对环境外目标执行。
 
 ## 索引
 
@@ -19,7 +20,7 @@
 | R-REC-11 | [Linux本机查询.md](Linux本机查询.md) | `uname`/`id`/`systemctl`/`ss`/`findmnt`、`sudo -n -l` 与缺失 `last` 的分支 | 靶场实测 |
 | R-REC-12 | [凭据位置搜索.md](凭据位置搜索.md) | `cmdkey /list`、PSReadLine 历史、`.ssh`/`.aws`、`/etc/shadow` 权限前提与超时 | 靶场实测 |
 | R-REC-13 | [云凭证位置.md](云凭证位置.md) | IMDS 超时判读、`aws sts get-caller-identity`/`aws configure list`、CLI 凭证路径与 docker.sock | 靶场实测 |
-| R-REC-14 | [证据保存.md](证据保存.md) | UTC 时间戳文件头、SHA-256 清单与篡改校验、两系统时区对齐 | 靶场实测 |
+| R-REC-14 | [证据保存.md](证据保存.md) | UTC 时间戳文件头、SHA-256 清单与篡改校验、两系统时区对齐；补写批量产物清单、tar 归档与 `-cdd` 目录清理 | 靶场实测（原卡）+ 文档核对（R-KALI-688 补写） |
 | R-KALI-155 | [明文远程服务.md](明文远程服务.md) | Telnet/FTP 明文登录与只读探查、`lftp` 与 `tftp`/`atftp` 下载参数和退出码核对 | 文档核对（R-KALI-155） |
 
 ## 相关
