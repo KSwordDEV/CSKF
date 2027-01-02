@@ -1,6 +1,6 @@
 # 协议命令卡
 
-本目录收录网络协议抓包、分析与隧道相关的可复制命令卡，每张卡对应 `RED-HANDOFF.md` 的 R-PROTO 任务一行。
+本目录收录网络协议抓包、分析与隧道相关的可复制命令卡，主要对应 `RED-HANDOFF.md` 的 R-PROTO 任务一行；另收录 R-KALI-684 dnsx 解析链诊断卡。
 
 ## 实测环境
 
@@ -28,6 +28,7 @@
 | [SuricataEVE.md](SuricataEVE.md) | R-PROTO-13 | `eve.json` 事件计数、alert/http/dns 字段、stats.log |
 | [Suricata配置.md](Suricata配置.md) | R-PROTO-14 | YAML 关键段、`--set`、自定义规则语法 |
 | [dig排查.md](dig排查.md) | R-PROTO-15 | 记录类型、`+short`/`+tcp`/`+norecurse`、NXDOMAIN/SERVFAIL/超时 |
+| [DNS解析链路诊断.md](DNS解析链路诊断.md) | R-KALI-684 | dnsx `-trace` 逐跳链、`-retry/-timeout/-hf/-raw` 诊断、`-resume` 续扫与 `-stream` 边界（文档核对） |
 | [DNS校验.md](DNS校验.md) | R-PROTO-16 | AXFR、`+dnssec`、DNSKEY/DS、区快照对比 |
 | [DNS批量.md](DNS批量.md) | R-PROTO-17 | dnsx、massdns、限速与输入格式 |
 | [TLS握手.md](TLS握手.md) | R-PROTO-18 | `s_client`、ALPN/SNI、证书校验与 curl `--cacert` |
@@ -50,6 +51,7 @@
 - [BPF过滤.md](BPF过滤.md)
 - [DNS批量.md](DNS批量.md)
 - [DNS校验.md](DNS校验.md)
+- [DNS解析链路诊断.md](DNS解析链路诊断.md)
 - [IPv6检查.md](IPv6检查.md)
 - [SMB观察.md](SMB观察.md)
 - [SuricataEVE.md](SuricataEVE.md)
