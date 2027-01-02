@@ -14,6 +14,8 @@
 | R-IDN-07 | [NTLM中继条件.md](NTLM中继条件.md) | `nxc`/nmap 签名措辞差异、空会话、共享可写性与 Responder 检查项 | 靶场实测；Responder/ntlmrelayx 为文档核对 |
 | [Responder.md](Responder.md) | `-I`/`-A`/`-w`/`-P`/`-d` 监听与日志校验；`--lm`、`--disable-ess` 降级、`-F`/`-Q`/`-E` 开关与 `-r`/`-wrf`/`--disable-essential-tools` 勘误 | 文档核对 |
 | R-IDN-09 | [ntlmrelayx.md](ntlmrelayx.md) | SMB/LDAP 中继、命令执行、SOCKS/交互模式、目标列表与签名前提 | 文档核对 |
+| R-IDN-08 | [Responder.md](Responder.md) | 被动分析、LLMNR/NBT-NS/WPAD/DHCP 监听、日志定位与 Hashcat 5600/5500 | 文档核对（帮助与格式核对） |
+| R-IDN-09 | [ntlmrelayx.md](ntlmrelayx.md) | SMB/LDAP 中继、命令执行、SOCKS/交互模式；RBCD 委派、LAPS、Shadow Credentials 与 WPAD 代理认证（R-KALI-173 补写） | 文档核对 |
 | R-IDN-10 | [certipy.md](certipy.md) | `certipy-ad find/req/auth/ca/shadow`、ESC 线索、PFX 认证与清理 | 文档核对 |
 | R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询、非域失败分支 | 文档核对（非域失败分支实测） |
 | R-IDN-12 | [组成员枚举.md](组成员枚举.md) | 组列表、递归成员、`net group`、LDAP 匹配规则与权限映射 | 文档核对 |
@@ -41,6 +43,7 @@
 ## 来源与许可
 
 - dig 9.20.31、nmap 7.991、ldapsearch 2.6.14、nxc、rpcclient、smbmap 实测；Impacket 0.13.1、Certipy v5.1.0、Responder 3.x、Hashcat 7.1.2、FreeRDP 3.32.2 与 Windows PowerShell 7.4.15 以本机帮助和失败分支核对；工具许可按各自上游仓库。
+- `ntlmrelayx.md` 的 R-KALI-173 补写（`文档核对`）依据 Kali `python3-impacket 0.13.1-1` 包内 `ntlmrelayx.py`、`ldapattack.py`、`httprelayserver.py`，覆盖 `--delegate-access`、`--dump-laps`、`--shadow-credentials`、`-wh`/`-wa` 的条件、输出与失败分支。
 
 <!-- kb-navigation:start -->
 
