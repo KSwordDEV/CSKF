@@ -1,10 +1,10 @@
 # Web 命令卡
 
-本目录收录 [RED-HANDOFF](../../../../RED-HANDOFF.md) Web 任务中新增的命令卡，覆盖请求构造、字典选择、目录与 API 端点枚举、参数枚举、WAF 识别、模板扫描、文件包含、Host/转发头、CRLF 注入、请求走私、路径规范化、中间件版本线索、管理后台线索、CMS 指纹与扫描、WordPress 检查、SQL/NoSQL 注入、XSS、SSTI、PHP/Java/.NET 反序列化、SSRF、XXE、JWT、OAuth/OIDC、SAML、GraphQL 与 WebSocket 检查，以及代理自动化、反弹 Shell 对照、TTY 分配与文件传输校验。每张卡遵循统一格式：单行八字段卡头、三行命令单元（命令、条件、作用）、`预期输出与失败分支`、`对应检测观测`、`来源与许可`。
+本目录收录 [RED-HANDOFF](../../../../RED-HANDOFF.md) Web 任务中新增的命令卡，覆盖请求构造、字典选择、目录与 API 端点枚举、参数枚举、WAF 识别、模板扫描、文件包含、Host/转发头、CRLF 注入、请求走私、路径规范化、中间件版本线索、管理后台线索、CMS 指纹与扫描、WordPress 检查、SQL/NoSQL 注入、XSS、SSTI、PHP/Java/.NET 反序列化、SSRF、XXE、JWT、OAuth/OIDC、SAML、GraphQL 与 WebSocket 检查、无头爬取与 XHR 捕获，以及代理自动化、反弹 Shell 对照、TTY 分配与文件传输校验。每张卡遵循统一格式：单行八字段卡头、三行命令单元（命令、条件、作用）、`预期输出与失败分支`、`对应检测观测`、`来源与许可`。
 
 ## 证据状态
 
-- 本目录 41 张卡中 40 张为 `靶场实测`，1 张（R-WEB-20 [wpscan.md](wpscan.md)）为 `文档核对`：在 Kali GNU/Linux Rolling（WSL2，curl 8.22.0、ffuf 2.3.0、feroxbuster 2.13.1、wafw00f 2.4.2、nuclei v3.11.1、arjun v2.2.7、wget 1.25.0、httpie 3.2.4、PHP 8.4.27、phpggc、sqlmap 1.10.10、dalfox v3.2.4、SSTImap 1.4.0、hashcat 7.1.2、PyJWT 2.15.1、lxml 6.1.3、zaproxy 2.17.0、PowerShell 7、ncat 7.991、socat 1.8.1.3、xmllint、OpenSSL 3.6.5、whatweb 2.4.2、joomscan 0.0.7、OpenJDK 25.0.5、ysoserial v0.0.6、ysoserial.net v1.36（Mono 6.14.1）、mcs、websockets 17.1、jq、file、GNU date）的本地授权隔离靶场上执行并记录输出；部分工具化分支在卡内标注为文档核对。
+- 本目录 42 张卡中 40 张为 `靶场实测`，2 张（R-WEB-20 [wpscan.md](wpscan.md)、R-KALI-681 [Web无头爬取与XHR提取.md](Web无头爬取与XHR提取.md)）为 `文档核对`：在 Kali GNU/Linux Rolling（WSL2，curl 8.22.0、ffuf 2.3.0、feroxbuster 2.13.1、wafw00f 2.4.2、nuclei v3.11.1、arjun v2.2.7、wget 1.25.0、httpie 3.2.4、PHP 8.4.27、phpggc、sqlmap 1.10.10、dalfox v3.2.4、SSTImap 1.4.0、hashcat 7.1.2、PyJWT 2.15.1、lxml 6.1.3、zaproxy 2.17.0、PowerShell 7、ncat 7.991、socat 1.8.1.3、xmllint、OpenSSL 3.6.5、whatweb 2.4.2、joomscan 0.0.7、OpenJDK 25.0.5、ysoserial v0.0.6、ysoserial.net v1.36（Mono 6.14.1）、mcs、websockets 17.1、jq、file、GNU date）的本地授权隔离靶场上执行并记录输出；部分工具化分支在卡内标注为文档核对。
 - 靶场包括 Flask HTTP 服务、原始 HTTP 回显/解析差分服务、自签 TLS 服务、PHP 文件包含与 PHAR/良性反序列化服务、Joomla/WordPress 模拟站点与 ASP.NET ViewState 模拟页面、SQLite/模拟 NoSQL 接口、XSS/SSTI 页面、SSRF/XXE 接口、JWT/OIDC 模拟端点、中间件与管理登录响应指纹端点、ZAP 快速扫描目标、本地 Python HTTP 下载服务以及仅监听回环地址的反弹/绑定 Shell 测试端；源码保存在仓库忽略目录，不提交。卡中命令统一使用 `<TARGET_IP>`、`<PORT>` 等占位符。
 - 靶场命令与真实目标命令的差别主要是主机、端口、字典和响应内容；预期输出中的长度、耗时与页面文本会随目标变化。涉及外部 WAF、未安装工具、wpscan 数据库更新、droopescan/CMSmap、Windows/.NET Framework gadget、外部回连、Burp Suite 界面、Windows `certutil`/`bitsadmin` 或环境开关的分支在卡内单独标注。
 
@@ -53,6 +53,7 @@
 | R-WEB-59 | [反弹Shell对照.md](反弹Shell对照.md) | 回连监听、bash/Python/Perl/PHP/PowerShell 回连、nc/ncat/socat 绑定 Shell |
 | R-WEB-60 | [TTY与执行确认.md](TTY与执行确认.md) | `script`/`pty.spawn` 分配 PTY、`stty` 尺寸与 TERM、socat PTY、身份确认 |
 | R-WEB-61 | [文件传输.md](文件传输.md) | Python HTTP 服务、curl/wget/Invoke-WebRequest 下载、404 诊断、哈希校验与 Windows 原生命令 |
+| R-KALI-681 | [Web无头爬取与XHR提取.md](Web无头爬取与XHR提取.md) | katana `-hh/-xhr` 混合爬取、`-pls/-dwt/-mfc` 等待与失败上限、`-hl/-sc/-nos/-cdd` 纯无头会话（文档核对） |
 
 ## 判读要点
 
@@ -105,6 +106,7 @@
 - [TTY与执行确认.md](TTY与执行确认.md)
 - [WAF识别.md](WAF识别.md)
 - [WebSocket测试.md](WebSocket测试.md)
+- [Web无头爬取与XHR提取.md](Web无头爬取与XHR提取.md)
 - [XSS上下文.md](XSS上下文.md)
 - [XSS探测.md](XSS探测.md)
 - [XXE探测.md](XXE探测.md)
