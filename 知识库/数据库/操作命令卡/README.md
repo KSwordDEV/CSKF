@@ -18,7 +18,7 @@
 | [Redis探查.md](Redis探查.md) | R-DB-09 | `redis-cli -h -p`、`PING`/`INFO`/`CONFIG GET`/`ACL LIST`、未授权判断 |
 | [Redis危险命令.md](Redis危险命令.md) | R-DB-10 | `KEYS`/`SCAN`/`TYPE`/`GET`、`EVAL`、`MODULE LOAD`/`CONFIG SET` 的拒绝文本与 MONITOR 可见范围、`--scan`/`--raw` 与 `-e` 退出码 |
 | [Redis认证.md](Redis认证.md) | R-DB-11 | 无 `requirepass` 与带 `requirepass` 的对比、`AUTH`、`--user`/ACL 用户、`NOAUTH`/`WRONGPASS` |
-| [MongoDB连接.md](MongoDB连接.md) | R-DB-12 | `mongo`/`mongosh` URI、`authSource`、`show dbs`、`db.getCollectionNames()`、`--auth` 前后差异 |
+| R-DB-12 | [MongoDB连接.md](MongoDB连接.md) | 连接/认证、枚举与权限边界；mongosh 交互 shell、`show dbs`/`show collections`/`db.stats()` 与 `-p` 提示 | 靶场实测；mongosh 交互为文档核对 |
 | [MongoDB查询.md](MongoDB查询.md) | R-DB-13 | `find` 投影、`$ne`/`$gt`/`$regex`/`$where`、聚合、认证后的权限边界 |
 | [SQLite.md](SQLite.md) | R-DB-14 | `sqlite3` `.tables`/`.schema`/`sqlite_master`、`PRAGMA journal_mode`、文件大小与 strings |
 | [MSSQL连接.md](MSSQL连接.md) | R-DB-15 | `impacket-mssqlclient` 参数与交互命令、`mssqlpwner` 子命令、NSE 脚本（文档核对） |
