@@ -12,7 +12,7 @@
 | R-NET-02 | [代理环境与proxychains链检查.md](代理环境与proxychains链检查.md) | 代理链：环境变量、配置与转发验证 | 靶场实测 |
 | R-NET-02 | [HTTP中间人代理连通性检查.md](HTTP中间人代理连通性检查.md) | mitmproxy：HTTP/HTTPS 拦截与失败判读 | 靶场实测 |
 | R-NET-02 | [WireGuard配置与接口检查.md](WireGuard配置与接口检查.md) | WireGuard：密钥、配置、启动与接口状态 | 靶场实测 |
-| R-NET-02 | [OpenVPN配置与连通性检查.md](OpenVPN配置与连通性检查.md) | OpenVPN：静态密钥、TLS 报错与握手确认 | 靶场实测 |
+| R-NET-02 | [OpenVPN配置与连通性检查.md](OpenVPN配置与连通性检查.md) | 静态密钥/TLS 启动；`--version`/`--show-ciphers`、`--auth-user-pass`/`--auth-nocache`、`--status` 与自检 | 靶场实测；口令认证/自检为文档核对 |
 | R-NET-02 | [VPN接口与路由痕迹检查.md](VPN接口与路由痕迹检查.md) | 本机网络栈：隧道接口、路由、DNS 与套接字 | 靶场实测 |
 | R-NET-03 | [DNS资源记录查询.md](DNS资源记录查询.md) | DNS：常见 RR、版本绑定与递归状态 | 靶场实测 |
 | R-NET-03 | [DNS区域传送与子域枚举.md](DNS区域传送与子域枚举.md) | DNS：AXFR、字典枚举与 PTR | 靶场实测 |
