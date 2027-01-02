@@ -31,6 +31,7 @@
 | R-IDN-22 | [会话检查.md](会话检查.md) | Cookie 属性、固定会话、登出后失效与 Cookie 复用检查 | 靶场实测 |
 | R-IDN-23 | [Linux认证配置.md](Linux认证配置.md) | `passwd -S`/`chage`、shadow 权限、PAM 堆栈、faillock、SSSD 与 `sshd -T/-t` | 靶场实测 |
 | R-IDN-24 | [身份日志读取.md](身份日志读取.md) | 4624/4625/4768/4769/4776/5136 的 wevtutil/Get-WinEvent 读取与字段关联 | 文档核对（非提权拒绝分支实测） |
+| R-KALI-175 | [LDAP目录全量转储.md](LDAP目录全量转储.md) | ldapdomaindump 全量导出、impacket-GetADUsers 用户列表、nxc ldap `--users`/`--users-export` 与失败边界 | 文档核对 |
 
 ## 相关
 
@@ -44,6 +45,7 @@
 
 - dig 9.20.31、nmap 7.991、ldapsearch 2.6.14、nxc、rpcclient、smbmap 实测；Impacket 0.13.1、Certipy v5.1.0、Responder 3.x、Hashcat 7.1.2、FreeRDP 3.32.2 与 Windows PowerShell 7.4.15 以本机帮助和失败分支核对；工具许可按各自上游仓库。
 - `ntlmrelayx.md` 的 R-KALI-173 补写（`文档核对`）依据 Kali `python3-impacket 0.13.1-1` 包内 `ntlmrelayx.py`、`ldapattack.py`、`httprelayserver.py`，覆盖 `--delegate-access`、`--dump-laps`、`--shadow-credentials`、`-wh`/`-wa` 的条件、输出与失败分支。
+- `LDAP目录全量转储.md` 的 R-KALI-175 补写（`文档核对`）依据 `ldapdomaindump 0.10.0`（上游提交 `d559463eb2`，MIT）、Kali `python3-impacket 0.13.1` 与 NetExec 1.5.1 源码核对，未连接真实 AD/LDAP。
 
 <!-- kb-navigation:start -->
 
@@ -51,6 +53,7 @@
 - [GPO与SYSVOL.md](GPO与SYSVOL.md)
 - [Kerberoast与ASREP.md](Kerberoast与ASREP.md)
 - [Kerberos基础.md](Kerberos基础.md)
+- [LDAP目录全量转储.md](LDAP目录全量转储.md)
 - [Linux认证配置.md](Linux认证配置.md)
 - [NTLM中继条件.md](NTLM中继条件.md)
 - [OIDC配置检查.md](OIDC配置检查.md)
