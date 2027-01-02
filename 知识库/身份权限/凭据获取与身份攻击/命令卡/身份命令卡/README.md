@@ -19,7 +19,7 @@
 | R-IDN-10 | [certipy.md](certipy.md) | `certipy-ad find/req/auth/ca/shadow`、ESC 线索、PFX 认证与清理 | 文档核对 |
 | R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询、非域失败分支 | 文档核对（非域失败分支实测） |
 | R-IDN-12 | [组成员枚举.md](组成员枚举.md) | 组列表、递归成员、`net group`、LDAP 匹配规则与权限映射 | 文档核对 |
-| R-IDN-13 | [GPO与SYSVOL.md](GPO与SYSVOL.md) | `Get-GPO`/`gpresult`、`gPLink`、SYSVOL ACL 与 cpassword 检查 | 文档核对 |
+| R-IDN-13 | [GPO与SYSVOL.md](GPO与SYSVOL.md) | `Get-GPO`/`gpresult`、`gPLink`、SYSVOL ACL 与 cpassword；`gpp-decrypt`/`Get-GPPPassword`/`nxc gpp_password` 解密（R-KALI-184 补写） | 文档核对；文档核对（R-KALI-184 补写） |
 | R-IDN-14 | [域信任.md](域信任.md) | `Get-ADTrust`、trustedDomain 属性、`nltest`、域 SID 与信任方向 | 文档核对 |
 | R-IDN-15 | [DCSync.md](DCSync.md) | 复制权限核对、`secretsdump -just-dc`、Kerberos/哈希认证与 4662 检测 | 文档核对 |
 | R-IDN-16 | [RBCD.md](RBCD.md) | `ms-DS-MachineAccountQuota`、addcomputer、rbcd 读写/清理与 getST | 文档核对 |
@@ -48,6 +48,7 @@
 - `ntlmrelayx.md` 的 R-KALI-173 补写（`文档核对`）依据 Kali `python3-impacket 0.13.1-1` 包内 `ntlmrelayx.py`、`ldapattack.py`、`httprelayserver.py`，覆盖 `--delegate-access`、`--dump-laps`、`--shadow-credentials`、`-wh`/`-wa` 的条件、输出与失败分支。
 - `LDAP目录全量转储.md` 的 R-KALI-175 补写（`文档核对`）依据 `ldapdomaindump 0.10.0`（上游提交 `d559463eb2`，MIT）、Kali `python3-impacket 0.13.1` 与 NetExec 1.5.1 源码核对，未连接真实 AD/LDAP。
 - `AD DNS记录枚举与修改.md`（R-KALI-176）为文档核对：依据 `adidnsdump 1.5.0`（PyPI/上游提交 `c6bff9a9cc`）与 Kali `krbrelayx` 的 `dnstool` 源码核对；`impacket-dnstool` 不是 Impacket 命令，已在卡内更正为 `dnstool`；未连接真实 AD/DNS。
+- `GPO与SYSVOL.md` 的 R-KALI-184 补写（`文档核对`）依据 Kali `gpp-decrypt 0.1-1kali3`、Impacket 0.13.1 `Get-GPPPassword.py` 与 NetExec 1.5.1 `gpp_password` 模块源码核对，未连接真实 AD/SYSVOL。
 
 <!-- kb-navigation:start -->
 
