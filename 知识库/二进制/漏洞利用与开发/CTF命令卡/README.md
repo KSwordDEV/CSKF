@@ -11,7 +11,7 @@
 | R-CTF-04 | [libc匹配.md](libc匹配.md) | one_gadget、LibcSearcher、符号偏移与 libc 版本匹配 |
 | R-CTF-05 | [seccomp.md](seccomp.md) | seccomp-tools 反汇编、strace 观察与 allowlist 解释 |
 | R-CTF-06 | [patchelf与pwninit.md](patchelf与pwninit.md) | patchelf 修改解释器/RPATH、pwninit 准备运行环境 |
-| R-CTF-07 | [跨架构.md](跨架构.md) | qemu-user、gdb-multiarch 与交叉编译/链接 |
+| [跨架构.md](跨架构.md) | R-CTF-07 | qemu-user 运行/`-L` sysroot、`-g` GDB stub 附加、`set architecture` 与断点流程、交叉链接 |
 | R-CTF-10 | [radare2.md](radare2.md) | radare2/rizin 分析、函数、字符串与反汇编 |
 | R-CTF-11 | [Ghidra无界面.md](Ghidra无界面.md) | analyzeHeadless 导入、脚本执行与反编译文本导出 |
 | R-CTF-14 | [堆观察.md](堆观察.md) | pwndbg heap、bins、tcache、vis 观察 glibc 堆 |

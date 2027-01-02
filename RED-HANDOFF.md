@@ -2031,7 +2031,6 @@
 | R-KALI-122 | Metasploit/ExploitDB/逆向 | radare2/rizin 脚本化与可视化分析 | `r2 -AA <BINARY>`、`aflj`、`pdg`、`izz`、`iI`、`ii`、`axtj @ <ADDR>`、`VV`、`o <BINARY>`、`wx <HEX> @ <ADDR>`、`/R RopSearch`（子命令与版本差异需以 `--help` 核对） | 知识库/二进制/漏洞利用与开发/CTF命令卡/radare2.md | 补写 | [TMP-K11] 现有卡仅 `aaa`/`afl`/`pdf`/`iz`，任务要求的 JSON、图、可视化、ROP 搜索与打补丁命令均缺 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P1 | 红 | 候选 |
 | R-KALI-123 | Metasploit/ExploitDB/逆向 | GDB 附加运行中进程与插件调试 | `gdb -q -p <PID>`、`gdb -q ./<BINARY> -ex "attach <PID>"`、`ni`/`si`、`find <START>, <END>, "<STRING>"`、peda 加载与 `pattern_create`/`pattern_offset` 边界（需核对 Kali 默认插件） | 知识库/二进制/漏洞利用与开发/CTF命令卡/GDB进程附加与插件调试.md | 新建 | [TMP-K12] 现有 GDB 卡均为启动子进程调试，无 `attach`/`-p`、`ni`/`si`、`find`、peda | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P1 | 红 | 候选 |
 | R-KALI-125 | Metasploit/ExploitDB/逆向 | CTF 常用 Python 一行式与 Sage 入口 | `python3 -c "from pwn import *; ..."`（`p64`/`u64`/`flat`）、`python3 -c "import struct; ..."`、`sage <SCRIPT>.sage`（是否在 Kali 默认源需核对） | 知识库/二进制/漏洞利用与开发/CTF命令卡/Python与Sage脚本边界.md | 新建 | [TMP-K14] Python 一行式散见于多卡但无场景入口；`sage` 仅在 CTF-Wiki 上游出现 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 候选 |
-| R-KALI-126 | Metasploit/ExploitDB/逆向 | qemu-user GDB stub 远程附加 | `qemu-<ARCH> -g <GDB_PORT> ./<BINARY>`、`gdb-multiarch -q -ex "set architecture <ARCH>" -ex "target remote :<GDB_PORT>"` | 知识库/二进制/漏洞利用与开发/CTF命令卡/跨架构.md | 补写 | [TMP-K15] `target remote :<GDB_PORT>` 仅在失败分支散文提到；固件卡 `qemu-user.md` 有类似命令但非 CTF 卡 | 对应工具 --help/官方文档核对；隔离授权靶场复测；按四级标注证据状态 | P2 | 红 | 候选 |
 
 ### K07 嗅探、MITM、隧道与代理（18 项）
 
