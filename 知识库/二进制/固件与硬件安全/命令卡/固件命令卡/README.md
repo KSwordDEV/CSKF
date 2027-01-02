@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | R-HW-01 | [binwalk提取.md](binwalk提取.md) | 固件签名扫描、偏移识别与自动提取 |
 | R-HW-02 | [固件解析工具.md](固件解析工具.md) | unblob 复合镜像分解、chunk 比例与 firmware-mod-kit 备份重建 |
-| R-HW-03 | [文件系统解包.md](文件系统解包.md) | SquashFS、JFFS2、UBI 与 ZIP 的解包工具选择 |
+| R-HW-03 | [文件系统解包.md](文件系统解包.md) | SquashFS、JFFS2、UBI 与 ZIP 的解包工具选择；`sasquatch` 变体、`ubidump` 展开与 `mksquashfs` 复包（R-KALI-245 补写） |
 | R-HW-04 | [UART连接.md](UART连接.md) | 串口参数、screen/minicom 连接与日志记录 |
 | R-HW-05 | [JTAG调试.md](JTAG调试.md) | OpenOCD 适配器、TAP 检查、内存读取与 ST-Link 调试 |
 | R-HW-06 | [Flash提取.md](Flash提取.md) | SPI Flash 识别、CH341A 备份校验与写保护 |
@@ -25,6 +25,7 @@
 
 - 先确认格式和架构，再选工具：`file` 只能看外层，`binwalk` 用于查找嵌入偏移；`qemu-arm`、`qemu-aarch64`、`qemu-mipsel` 必须与 ELF 架构匹配。
 - 解包工具存在格式边界：`unsquashfs`/`7z` 适合 SquashFS，jefferson 对部分新镜像可能报 CRC/属性兼容错误，UBI 需要 `python3-lzo`；失败后保留原始切片并记录错误，不要把空目录当成空文件系统。
+- `sasquatch` 需以 squashfs-tools 4.3 补丁构建，`ubidump` 用 `-s/--savedir` 而非 `-r/-o`；`mksquashfs -noappend` 复包只用于验证副本，三者都只处理授权镜像。
 - 签名验证的可信根必须来自设备厂商或独立核对的证书指纹；`Verified OK` 只说明与所给公钥匹配，拒绝降级和防回滚还需比较版本、签发时间和计数器。
 - 串口先核对设备节点、波特率和电平，再使用 screen/minicom/picocom；本机以虚拟 PTY 验证了参数设置和日志捕获，真实硬件需结合板卡资料确认引脚。
 - 复合镜像先看 unblob 的 chunk 表与识别比例：未知头、多个文件系统或压缩层要保留 offset 与切片，再逐层解包；`firmware-mod-kit` 的备份/重建流程需在可回滚副本中执行，不能直接刷写设备。
