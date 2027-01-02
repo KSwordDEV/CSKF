@@ -6,6 +6,7 @@
 本目录收录 RED-HANDOFF「四、命令卡：扫描工具与结果判读」（R-SCN-*）中已实测/已交付的命令卡，以及把扫描输出转成可复核结论的方法。当前条目中 R-KALI-675 为 `文档核对`，其余均为 `靶场实测`：在 Kali GNU/Linux Rolling 2026.3（WSL2）本地授权靶场（`work/redteam/lab-20261221/` 的 Web 服务 `127.0.0.1:8080` 与 `work/redteam/lab-20261222/` 的 DNS/LDAP/SMB/SNMP 服务）上运行，未扫描任何外部目标。R-SCN-01/08/09/12–17/21–25 的实测输出在 `work/redteam/lab-20261233/`（`run1.txt`–`run10.txt`，本地，被 `.gitignore` 忽略）；公开资产数据卡中查询语法部分为文档核对，CLI 失败分支为实测。
 本目录收录 RED-HANDOFF「四、命令卡：扫描工具与结果判读」（R-SCN-*）中已实测/已交付的命令卡，以及把扫描输出转成可复核结论的方法。当前条目中 R-SCN-08 含 `文档核对` 补写，其余均为 `靶场实测`：在 Kali GNU/Linux Rolling 2026.3（WSL2）本地授权靶场（`work/redteam/lab-20261221/` 的 Web 服务 `127.0.0.1:8080` 与 `work/redteam/lab-20261222/` 的 DNS/LDAP/SMB/SNMP 服务）上运行，未扫描任何外部目标。R-SCN-01/08/09/12–17/21–25 的实测输出在 `work/redteam/lab-20261233/`（`run1.txt`–`run10.txt`，本地，被 `.gitignore` 忽略）；公开资产数据卡中查询语法部分为文档核对，CLI 失败分支为实测。
 本目录收录 RED-HANDOFF「四、命令卡：扫描工具与结果判读」（R-SCN-*）中已实测/已交付的命令卡，以及把扫描输出转成可复核结论的方法。当前条目中 R-KALI-690 为 `文档核对`，其余均为 `靶场实测`：在 Kali GNU/Linux Rolling 2026.3（WSL2）本地授权靶场（`work/redteam/lab-20261221/` 的 Web 服务 `127.0.0.1:8080` 与 `work/redteam/lab-20261222/` 的 DNS/LDAP/SMB/SNMP 服务）上运行，未扫描任何外部目标。R-SCN-01/08/09/12–17/21–25 的实测输出在 `work/redteam/lab-20261233/`（`run1.txt`–`run10.txt`，本地，被 `.gitignore` 忽略）；公开资产数据卡中查询语法部分为文档核对，CLI 失败分支为实测。
+本目录收录 RED-HANDOFF「四、命令卡：扫描工具与结果判读」（R-SCN-*）中已实测/已交付的命令卡，以及把扫描输出转成可复核结论的方法。当前条目中 R-KALI-687 为 `文档核对`，其余均为 `靶场实测`：在 Kali GNU/Linux Rolling 2026.3（WSL2）本地授权靶场（`work/redteam/lab-20261221/` 的 Web 服务 `127.0.0.1:8080` 与 `work/redteam/lab-20261222/` 的 DNS/LDAP/SMB/SNMP 服务）上运行，未扫描任何外部目标。R-SCN-01/08/09/12–17/21–25 的实测输出在 `work/redteam/lab-20261233/`（`run1.txt`–`run10.txt`，本地，被 `.gitignore` 忽略）；公开资产数据卡中查询语法部分为文档核对，CLI 失败分支为实测。
 
 ## 索引
 
@@ -40,6 +41,7 @@
 | R-KALI-677 | [HTTP探测诊断与续扫.md](HTTP探测诊断与续扫.md) | httpx `-hc` 健康检查、`-debug-req/-debug-resp/-stats` 诊断、`-resume` 续扫与 `-nf/-nfs/-pr/-tlsi` 协议对照（文档核对） | 文档核对 |
 | R-KALI-678 | [HTTP响应内容提取与子域回采.md](HTTP响应内容提取与子域回采.md) | httpx `-ep/-er/-efqdn` 响应提取、CSP/TLS 域主动探测与 `-allow/-deny` 边界（文档核对） | 文档核对 |
 | R-KALI-675 | [HTTP响应证据保存与多格式输出.md](HTTP响应证据保存与多格式输出.md) | httpx `-irh/-include-chain` JSON 证据、`-sr/-srd/-store-chain` 原始响应、`-oa/-csv` 多格式与 `-ob/-rstr/-rsts` 裁剪（文档核对） | 文档核对 |
+| R-KALI-687 | [侦察链代理与离线边界.md](侦察链代理与离线边界.md) | subfinder/httpx/katana/naabu 代理参数差异、`-auth/-pd/-pdu/-kb-validate-secrets/-duc` 外发控制（文档核对） | 文档核对 |
 | R-EXTRA | [中间件版本线索.md](../操作命令卡/中间件版本线索.md) | 伪造 `Server` 头交叉核对方法 | 靶场实测 |
 
 ## 判读原则
@@ -84,6 +86,7 @@
 - [rustscan与naabu.md](rustscan与naabu.md)
 - [subfinder.md](subfinder.md)
 - [theHarvester.md](theHarvester.md)
+- [侦察链代理与离线边界.md](侦察链代理与离线边界.md)
 - [公开资产数据.md](公开资产数据.md)
 - [报告结构.md](报告结构.md)
 - [漏洞检索.md](漏洞检索.md)
