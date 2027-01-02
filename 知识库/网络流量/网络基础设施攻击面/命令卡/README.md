@@ -20,6 +20,7 @@
 | R-NET-03 | [DNS动态更新检查.md](DNS动态更新检查.md) | DNS：nsupdate 无密钥/TSIG 更新判读 | 靶场实测 |
 | R-NET-03 | [IPv6地址路由与连通性检查.md](IPv6地址路由与连通性检查.md) | IPv6：地址、路由、邻居、监听与连通性 | 靶场实测 |
 | R-KALI-161 | [RDP安全层探测.md](RDP安全层探测.md) | RDP：安全层/加密等级枚举、NLA 主机信息与 rdp-sec-check 参数边界 | 文档核对 |
+| R-NET-03 | [IPv6地址路由与连通性检查.md](IPv6地址路由与连通性检查.md) | IPv6：地址、路由、邻居、监听与连通性；补写 nmap IPv6 全端口/服务扫描、traceroute6、ping6 -I 与 AAAA 解析 | 靶场实测（原卡）；文档核对（R-KALI-018 补写） |
 | R-KALI-162 | [IKE服务识别.md](IKE服务识别.md) | IPsec/IKE：UDP 500/4500 探测、Main/Aggressive/IKEv2 握手与 PSK 参数边界 | 文档核对 |
 | R-KALI-163 | [DHCP与NTP客户端探测.md](DHCP与NTP客户端探测.md) | DHCP：dhcping 请求/通知探测；NTP：ntpdate/ntpq/chronyc 时间偏差与源状态 | 文档核对 |
 
@@ -33,6 +34,7 @@
 - DNS 泛解析会让不存在的子域也返回同一 IP；枚举前先用随机名字确认并过滤。AXFR 需要 TCP 53 且被服务器允许。
 - DNSSEC 验证依赖信任锚文件；`delv` 未加载锚显示 `No trusted keys were loaded`，锚错误显示 `broken trust chain`。
 - IPv6 只有 link-local 路由时访问文档/公网地址会得到 `Network is unreachable`；目标是否监听 `[::]` 可用 `ss` 与 `nmap -6` 核对。
+- IPv6 全端口 SYN 扫描需 root/CAP_NET_RAW 且要单独授权；link-local 目标要带 `%<IFACE>`，`traceroute6` 只显示部分跳不等于单跳。
 - IKE 服务 UDP 扫描常为 `open|filtered`；`ike-scan` 汇总 `returned notify > 0` 已证明有 IKE 应答，`returned handshake` 为 0 与退出码 0 都不能单独判死；`-M` 是多行排版而非 Main Mode，`-P` 文件名必须紧贴选项或用 `--pskcrack=`。
 - RDP 安全层探测在 Nmap 非调试模式下只显示成功项；Kali 7.993 的 `nselib/rdp.lua` 仍带“把解析结果当函数调用”的 `pcall` 旧写法，`rdp-enum-encryption` 可能只输出错误文本，需先核对脚本或用 `rdp-sec-check` 取得同一组结论。
 - `dhcping` 只校验应答来源 IP，同服务器返回的 DHCPNAK 也会显示 `Got answer from`；Kali 的 `ntpdate` 是 `ntpdig` shim，输出单行 offset 且 `-p/-o/-e` 已不支持，`ntpq` 依赖 mode 6 而 chrony 目标只能接受 `chronyc`。
