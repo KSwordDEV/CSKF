@@ -34,6 +34,7 @@
 | R-KALI-175 | [LDAP目录全量转储.md](LDAP目录全量转储.md) | ldapdomaindump 全量导出、impacket-GetADUsers 用户列表、nxc ldap `--users`/`--users-export` 与失败边界 | 文档核对 |
 | R-KALI-176 | [AD DNS记录枚举与修改.md](AD DNS记录枚举与修改.md) | adidnsdump 区域/记录枚举、`dnstool` 查询/新增/修改 A 记录与失败边界 | 文档核对 |
 | R-KALI-183 | [证书身份提权与PassTheCert.md](证书身份提权与PassTheCert.md) | PassTheCert C#/Python 与 `certipy-ad auth -ldap-shell` 的 Schannel 证书认证、提权与恢复、RBCD、加机器账户及证书映射失败边界 | 文档核对 |
+| R-KALI-181 | [子域信任提升到父域.md](子域信任提升到父域.md) | `impacket-getST` 跨域 referral TGT、`impacket-raiseChild` ExtraSids 金色票据、`-targetRID`/`-target-exec` 与信任边界 | 文档核对 |
 
 ## 相关
 
@@ -52,6 +53,7 @@
 - `GPO与SYSVOL.md` 的 R-KALI-184 补写（`文档核对`）依据 Kali `gpp-decrypt 0.1-1kali3`、Impacket 0.13.1 `Get-GPPPassword.py` 与 NetExec 1.5.1 `gpp_password` 模块源码核对，未连接真实 AD/SYSVOL。
 - `证书身份提权与PassTheCert.md`（R-KALI-183，`文档核对`）依据 AlmondOffSec/PassTheCert 提交 `b210d0f16e`（Apache-2.0）的 C#/Python README 与源码、Certipy v5.1.0（MIT）`auth`/`cert` 解析器及 KB5014754 证书映射说明整理，未在真实域控运行工具或使用真实证书。
 - `令牌模拟.md` 的 R-KALI-187 补写（`文档核对`）依据 Mimikatz master 提交 `7663c7ca`（2026-12-12，源码文件头标注 CC BY 4.0）的 `kerberos`/`sekurlsa`/`token` 模块源码、官方 wiki 与 Microsoft Learn `klist` 文档核对，未运行 Mimikatz 或注入票据。
+- `子域信任提升到父域.md`（R-KALI-181，`文档核对`）依据 Impacket 0.13.1（tag `impacket_0_13_1`，提交 `c456746d`）的 `raiseChild.py`/`getST.py` 源码与 Kali `impacket-scripts 1.10` 包装器核对，未在真实父子域运行或读取真实哈希。
 
 <!-- kb-navigation:start -->
 
@@ -76,6 +78,7 @@
 - [域信任.md](域信任.md)
 - [域控发现.md](域控发现.md)
 - [域账户与SPN.md](域账户与SPN.md)
+- [子域信任提升到父域.md](子域信任提升到父域.md)
 - [委派查询.md](委派查询.md)
 - [票据申请与转换.md](票据申请与转换.md)
 - [组成员枚举.md](组成员枚举.md)
