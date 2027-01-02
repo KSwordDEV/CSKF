@@ -20,6 +20,7 @@
 | [Redis认证.md](Redis认证.md) | R-DB-11 | 无 `requirepass` 与带 `requirepass` 的对比、`AUTH`、`--user`/ACL 用户、`NOAUTH`/`WRONGPASS` |
 | R-DB-12 | [MongoDB连接.md](MongoDB连接.md) | 连接/认证、枚举与权限边界；mongosh 交互 shell、`show dbs`/`show collections`/`db.stats()` 与 `-p` 提示 | 靶场实测；mongosh 交互为文档核对 |
 | [MongoDB查询.md](MongoDB查询.md) | R-DB-13 | `find` 投影、`$ne`/`$gt`/`$regex`/`$where`、聚合、认证后的权限边界 |
+| [NoSQLMap探测.md](NoSQLMap探测.md) | R-KALI-165 | NoSQLMap 0.7 可用性、交互菜单/CLI 参数、MongoDB 枚举与 Web 注入输出（文档核对；Kali 与 PyPI 均无包） |
 | [SQLite.md](SQLite.md) | R-DB-14 | `sqlite3` `.tables`/`.schema`/`sqlite_master`、`PRAGMA journal_mode`、文件大小与 strings |
 | [MSSQL连接.md](MSSQL连接.md) | R-DB-15 | `impacket-mssqlclient` 参数与交互命令、`mssqlpwner` 子命令、NSE 脚本（文档核对） |
 | [MSSQL命令执行.md](MSSQL命令执行.md) | R-DB-16 | `xp_cmdshell` 开关链、`sp_configure`、`impacket` 交互命令（文档核对） |
@@ -42,6 +43,7 @@
 
 - 标「靶场实测」的命令在当前 Kali WSL 靶场有真实输出可复核。
 - 标「文档核对」的命令因本机没有对应服务端或客户端（MSSQL 无服务端、Kafka/Elasticsearch 无实例）只能对照官方文档与工具 `--help` 写成，执行前需自行在具备对应服务的环境验证。
+- NoSQLMap 不在 Kali 源或 PyPI，只能按固定提交自取；它仅支持 Python 2.7，`--dbPort` 的帮助文本与实际语义不一致，`setup.py` 的 `NoSQLMap` console 入口按源码调用链不可用，需以 `python2 nosqlmap.py` 运行。
 
 ## 相关机制原文
 
@@ -67,6 +69,7 @@
 - [MySQL文件与提权.md](MySQL文件与提权.md)
 - [MySQL枚举.md](MySQL枚举.md)
 - [MySQL连接.md](MySQL连接.md)
+- [NoSQLMap探测.md](NoSQLMap探测.md)
 - [Oracle监听与SID探测.md](Oracle监听与SID探测.md)
 - [PostgreSQL导出.md](PostgreSQL导出.md)
 - [PostgreSQL提权.md](PostgreSQL提权.md)
