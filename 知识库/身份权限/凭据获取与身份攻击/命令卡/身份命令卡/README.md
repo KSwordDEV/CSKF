@@ -17,7 +17,7 @@
 | R-IDN-08 | [Responder.md](Responder.md) | 被动分析、LLMNR/NBT-NS/WPAD/DHCP 监听、日志定位与 Hashcat 5600/5500 | 文档核对（帮助与格式核对） |
 | R-IDN-09 | [ntlmrelayx.md](ntlmrelayx.md) | SMB/LDAP 中继、命令执行、SOCKS/交互模式；RBCD 委派、LAPS、Shadow Credentials 与 WPAD 代理认证（R-KALI-173 补写） | 文档核对 |
 | R-IDN-10 | [certipy.md](certipy.md) | `certipy-ad find/req/auth/ca/shadow`、ESC 线索、PFX 认证与清理 | 文档核对 |
-| R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询、非域失败分支 | 文档核对（非域失败分支实测） |
+| R-IDN-11 | [域账户与SPN.md](域账户与SPN.md) | PowerShell/Impacket/ldapsearch/nxc 用户与 SPN 查询；PowerView 域/用户/计算机/DC 枚举与 `impacket-samrdump`（R-KALI-177 补写） | 文档核对（非域失败分支实测）；文档核对（R-KALI-177 补写） |
 | R-IDN-12 | [组成员枚举.md](组成员枚举.md) | 组列表、递归成员、`net group`、LDAP 匹配规则与权限映射 | 文档核对 |
 | R-IDN-13 | [GPO与SYSVOL.md](GPO与SYSVOL.md) | `Get-GPO`/`gpresult`、`gPLink`、SYSVOL ACL 与 cpassword；`gpp-decrypt`/`Get-GPPPassword`/`nxc gpp_password` 解密（R-KALI-184 补写） | 文档核对；文档核对（R-KALI-184 补写） |
 | R-IDN-14 | [域信任.md](域信任.md) | `Get-ADTrust`、trustedDomain 属性、`nltest`、域 SID 与信任方向 | 文档核对 |
@@ -54,6 +54,7 @@
 - `证书身份提权与PassTheCert.md`（R-KALI-183，`文档核对`）依据 AlmondOffSec/PassTheCert 提交 `b210d0f16e`（Apache-2.0）的 C#/Python README 与源码、Certipy v5.1.0（MIT）`auth`/`cert` 解析器及 KB5014754 证书映射说明整理，未在真实域控运行工具或使用真实证书。
 - `令牌模拟.md` 的 R-KALI-187 补写（`文档核对`）依据 Mimikatz master 提交 `7663c7ca`（2026-12-12，源码文件头标注 CC BY 4.0）的 `kerberos`/`sekurlsa`/`token` 模块源码、官方 wiki 与 Microsoft Learn `klist` 文档核对，未运行 Mimikatz 或注入票据。
 - `子域信任提升到父域.md`（R-KALI-181，`文档核对`）依据 Impacket 0.13.1（tag `impacket_0_13_1`，提交 `c456746d`）的 `raiseChild.py`/`getST.py` 源码与 Kali `impacket-scripts 1.10` 包装器核对，未在真实父子域运行或读取真实哈希。
+- `域账户与SPN.md` 的 R-KALI-177 补写（`文档核对`）依据 PowerSploit 提交 `d943001a`（2020-08-17，BSD-3-Clause）的 `PowerView.ps1` 归档副本与 Impacket 0.13.1 `samrdump.py`/`impacket-samrdump` 核对，未运行 PowerView 或 SAMR 枚举。
 
 <!-- kb-navigation:start -->
 
