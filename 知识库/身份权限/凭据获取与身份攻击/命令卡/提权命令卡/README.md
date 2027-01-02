@@ -19,7 +19,7 @@
 | R-PE-04 | [漏洞与中继提权.md](../../代码卡/漏洞与中继提权.md) | PrintNightmare、HiveNightmare、PetitPotam、KrbRelayUp 前提与检测；代码卡 | 文档核对 |
 | R-PE-05 | [Linux新链.md](../../代码卡/Linux新链.md) | CVE-2025-6018/6019、CVE-2023-4911、Dirty Pipe、CVE-2024-1086、overlayfs、sudo CVE-2025-32462/63；代码卡 | 文档核对 |
 | R-PE-06 | [云IAM提权.md](云IAM提权.md) | AWS PassRole/策略版本/信任策略/联盟令牌；Entra 应用凭据；Azure RBAC 与托管身份；GCP actAs/setIamPolicy | 靶场实测 |
-| R-PE-07 | [K8s提权.md](K8s提权.md) | RBAC escalate/bind/impersonate、nodes/proxy、kubelet 10250、etcd、特权容器与宿主挂载 | 靶场实测 |
+| R-PE-07 | [K8s提权.md](K8s提权.md) | RBAC escalate/bind/impersonate、nodes/proxy、kubelet 10250、etcd、特权容器与宿主挂载；clusterrolebinding/apply/describe/cp 落地（R-KALI-210 补写） | 靶场实测；文档核对（R-KALI-210 补写） |
 | R-PE-08 | [检测与修复映射.md](检测与修复映射.md) | 事件 ID/日志、文件与注册表痕迹、失败原因、修复回滚验证与检测规则对照 | 文档核对 |
 | R-KALI-190 | [SUID二进制提权.md](SUID二进制提权.md) | SUID/SGID 枚举与 GTFOBins 高频条目（find/bash/python/env/tar/vi/cp/mv）的授权核对与失败边界 | 文档核对 |
 | R-KALI-189 | [sudo允许列表命令提权.md](sudo允许列表命令提权.md) | `sudo -l`/`-l -l`/`-V` 判读与 GTFOBins sudo 高频条目（find/vi/mawk/perl/python/tar/zip/env/less/man/git）的失败边界 | 文档核对 |
